@@ -1,7 +1,6 @@
 import { Config } from "@remotion/cli/config";
 import fs from "fs";
 
-// Render headless di Linux tanpa GPU: pakai swangle (ANGLE + SwiftShader).
 const termuxChromium = "/data/data/com.termux/files/usr/bin/chromium";
 if (fs.existsSync(termuxChromium)) {
   Config.setBrowserExecutable(termuxChromium);
@@ -13,7 +12,14 @@ Config.setVideoImageFormat("jpeg");
 Config.setOverwriteOutput(true);
 Config.setChromiumDisableWebSecurity(true);
 Config.setChromiumIgnoreCertificateErrors(true);
-Config.setChromiumFlags({
-  "enable-unsafe-swiftshader": true,
-  "disable-gpu-sandbox": true,
-});
+Config.setChromiumOpenGlRenderer("swangle");
+Config.setTimeoutInMilliseconds(180000);
+Config.setChromiumFlags([
+  "--enable-unsafe-swiftshader",
+  "--disable-gpu-sandbox",
+  "--no-sandbox",
+  "--disable-setuid-sandbox",
+  "--disable-dev-shm-usage",
+  "--ignore-gpu-blocklist",
+  "--enable-webgl",
+]);
