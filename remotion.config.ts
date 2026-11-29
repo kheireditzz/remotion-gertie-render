@@ -14,12 +14,12 @@ Config.setChromiumDisableWebSecurity(true);
 Config.setChromiumIgnoreCertificateErrors(true);
 Config.setChromiumOpenGlRenderer("swangle");
 Config.setTimeoutInMilliseconds(180000);
-Config.setChromiumFlags([
-  "--enable-unsafe-swiftshader",
-  "--disable-gpu-sandbox",
-  "--no-sandbox",
-  "--disable-setuid-sandbox",
-  "--disable-dev-shm-usage",
-  "--ignore-gpu-blocklist",
-  "--enable-webgl",
-]);
+Config.setChromiumFlags({
+  "enable-unsafe-swiftshader": true,
+  "disable-gpu-sandbox": true,
+  "no-sandbox": true,
+  "disable-setuid-sandbox": true,
+  "disable-dev-shm-usage": true,
+  "ignore-gpu-blocklist": true,
+  "enable-webgl": true,
+});
