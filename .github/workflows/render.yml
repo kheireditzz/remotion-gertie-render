@@ -1,31 +1,25 @@
-name: Render Remotion Video (Super Fast 720p / 1080p)
+name: Render Remotion Video (Direct Cloud)
 
 on:
   workflow_dispatch:
     inputs:
       composition:
-        description: 'Nama Composition (StHelensShort, WrightShort, NiagaraShort, GertieShort, dll)'
+        description: 'Nama Video (StHelensShort, GertieShort, WrightShort, dll)'
         required: true
         default: 'StHelensShort'
       resolution:
-        description: 'Pilihan Resolusi: 720p (Ngebut) atau 1080p (FHD)'
+        description: 'Pilihan: 480p atau 720p'
         required: true
-        default: '720p'
-      frames:
-        description: 'Rentang Frame (kosongkan untuk semua)'
-        required: false
-        default: ''
+        default: '480p'
 
 jobs:
   render:
     runs-on: ubuntu-22.04
-    timeout-minutes: 60
+    timeout-minutes: 180
 
     steps:
       - name: 📥 Checkout Repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: ⚙️ Setup Node.js
         uses: actions/setup-node@v4
@@ -33,10 +27,8 @@ jobs:
           node-version: 20
           cache: 'npm'
 
-      - name: 📦 Install FFmpeg, Rclone & GitHub CLI
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg rclone gh
+      - name: 📦 Install FFmpeg & Rclone
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg rclone
 
       - name: 📥 Install Dependencies
         run: npm ci || npm install
@@ -44,27 +36,19 @@ jobs:
       - name: 🌐 Ensure Remotion Headless Chrome
         run: npx remotion browser ensure
 
-      - name: 🎬 Render Remotion Video (${{ github.event.inputs.resolution }})
+      - name: 🎬 Render Remotion Video
         run: |
           COMP="${{ github.event.inputs.composition }}"
           RES="${{ github.event.inputs.resolution }}"
-          FRAMES_ARG="${{ github.event.inputs.frames }}"
           mkdir -p "out/${COMP}_frames" out
 
-          SCALE_OPT="--scale=0.6667"
-          if [ "$RES" = "1080p" ]; then
-            SCALE_OPT="--scale=1"
-          elif [ "$RES" = "480p" ]; then
-            SCALE_OPT="--scale=0.4444"
+          SCALE="--scale=0.4444"
+          if [ "$RES" = "720p" ]; then
+            SCALE="--scale=0.6667"
           fi
 
-          echo "🚀 Memulai render $COMP dengan resolusi $RES ($SCALE_OPT)..."
-          
-          if [ -n "$FRAMES_ARG" ]; then
-            npx remotion render src/index.ts "$COMP" "out/${COMP}_frames" --sequence --frames="$FRAMES_ARG" $SCALE_OPT --concurrency=2 --overwrite
-          else
-            npx remotion render src/index.ts "$COMP" "out/${COMP}_frames" --sequence $SCALE_OPT --concurrency=2 --overwrite
-          fi
+          echo "🚀 Memulai render $COMP mode $RES ($SCALE)..."
+          npx remotion render src/index.ts "$COMP" "out/${COMP}_frames" --sequence $SCALE --concurrency=2 --overwrite
 
       - name: 🔊 Gabungkan Audio Narasi & Video (FFmpeg)
         run: |
@@ -72,18 +56,13 @@ jobs:
           OUT_DIR="out/${COMP}_frames"
           OUTPUT_MP4="out/${COMP}.mp4"
 
-          # Cari audio narasi yang cocok
           AUDIO_FILE=""
           if [ -f "audio-all/${COMP}.wav" ]; then
             AUDIO_FILE="audio-all/${COMP}.wav"
-          elif [ "$COMP" = "GertieShort" ] && [ -f "audio-gertie/mix.wav" ]; then
-            AUDIO_FILE="audio-gertie/mix.wav"
           elif [ "$COMP" = "StHelensShort" ] && [ -f "audio-all/st-helens.wav" ]; then
             AUDIO_FILE="audio-all/st-helens.wav"
-          elif [ "$COMP" = "WrightShort" ] && [ -f "audio-all/wright-brothers.wav" ]; then
-            AUDIO_FILE="audio-all/wright-brothers.wav"
-          elif [ "$COMP" = "NiagaraShort" ] && [ -f "audio-all/niagara-barrel.wav" ]; then
-            AUDIO_FILE="audio-all/niagara-barrel.wav"
+          elif [ "$COMP" = "GertieShort" ] && [ -f "audio-gertie/mix.wav" ]; then
+            AUDIO_FILE="audio-gertie/mix.wav"
           elif [ -f "audio-all/$(echo "$COMP" | sed 's/Short//' | tr '[:upper:]' '[:lower:]').wav" ]; then
             AUDIO_FILE="audio-all/$(echo "$COMP" | sed 's/Short//' | tr '[:upper:]' '[:lower:]').wav"
           fi
@@ -120,44 +99,6 @@ jobs:
           echo "Mengunggah $COMP.mp4 ke Google Drive folder Remotion_Renders..."
           rclone copy "out/${COMP}.mp4" Drive:Remotion_Renders/ -v
           echo "✅ Selesai diunggah ke Google Drive!"
-
-      - name: 🏷️ Buat Release & Masukkan Link ke README
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          COMP="${{ github.event.inputs.composition }}"
-          TAG_NAME="release-${COMP}"
-          gh release delete "$TAG_NAME" -y || true
-          git tag -d "$TAG_NAME" || true
-          git push origin ":refs/tags/$TAG_NAME" || true
-          
-          gh release create "$TAG_NAME" "out/${COMP}.mp4" \
-            --title "🎬 Video $COMP (720p)" \
-            --notes "Hasil render otomatis Remotion 720p ($COMP.mp4)."
-            
-          RELEASE_URL="https://github.com/${{ github.repository }}/releases/download/${TAG_NAME}/${COMP}.mp4"
-          
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git pull origin main --rebase || true
-          
-          python3 -c "
-with open('README.md', 'r') as f:
-    content = f.read()
-
-comp = '${COMP}'
-url = '${RELEASE_URL}'
-target = f'\`{comp}\`'
-link_badge = f'[\`{comp}\`]({url})'
-
-if target in content and url:
-    content = content.replace(target, link_badge)
-    with open('README.md', 'w') as f:
-        f.write(content)
-"
-          git add README.md
-          git commit -m "docs: add direct watch video link for $COMP" || true
-          git push origin main || true
 
       - name: 📤 Upload Artifact Cadangan ke GitHub
         uses: actions/upload-artifact@v4
