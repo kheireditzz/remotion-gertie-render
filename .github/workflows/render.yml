@@ -44,13 +44,11 @@ jobs:
 
           echo "Rendering composition: $COMP..."
           
-          CMD="npx remotion render src/index.ts \"$COMP\" out/gertie_frames --sequence --gl=swangle --timeout-in-milliseconds=120000 --chromium-flags={\"enable-unsafe-swiftshader\":true,\"disable-gpu-sandbox\":true} --concurrency=2 --overwrite"
-          
           if [ -n "$FRAMES_ARG" ]; then
-            CMD="$CMD --frames=\"$FRAMES_ARG\""
+            npx remotion render src/index.ts "$COMP" out/gertie_frames --sequence --gl=swangle --timeout-in-milliseconds=120000 --frames="$FRAMES_ARG" --concurrency=2 --overwrite
+          else
+            npx remotion render src/index.ts "$COMP" out/gertie_frames --sequence --gl=swangle --timeout-in-milliseconds=120000 --concurrency=2 --overwrite
           fi
-
-          eval "$CMD"
 
       - name: 🔊 Gabungkan Audio & Video (FFmpeg)
         run: |
