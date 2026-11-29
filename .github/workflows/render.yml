@@ -4,22 +4,24 @@ on:
   workflow_dispatch:
     inputs:
       composition:
-        description: 'Nama Composition Remotion (atau ketik ALL untuk semua video)'
+        description: 'Nama Composition (GertieShort, BridgeShort, StHelensShort, dll)'
         required: true
         default: 'GertieShort'
       frames:
         description: 'Rentang Frame (kosongkan untuk semua)'
         required: false
-        default: '0-2458'
+        default: ''
 
 jobs:
   render:
     runs-on: ubuntu-22.04
-    timeout-minutes: 60
+    timeout-minutes: 90
 
     steps:
       - name: 📥 Checkout Repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: ⚙️ Setup Node.js
         uses: actions/setup-node@v4
@@ -27,10 +29,10 @@ jobs:
           node-version: 20
           cache: 'npm'
 
-      - name: 📦 Install FFmpeg & Rclone
+      - name: 📦 Install FFmpeg, Rclone & GitHub CLI
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg rclone
+          sudo apt-get install -y ffmpeg rclone gh
 
       - name: 📥 Install Dependencies
         run: npm ci || npm install
@@ -40,24 +42,32 @@ jobs:
 
       - name: 🎬 Render Remotion Video
         run: |
-          mkdir -p out/gertie_frames out
-
-          FRAMES_ARG="${{ github.event.inputs.frames }}"
           COMP="${{ github.event.inputs.composition }}"
+          FRAMES_ARG="${{ github.event.inputs.frames }}"
+          mkdir -p "out/${COMP}_frames" out
 
-          echo "Rendering composition: $COMP..."
-          
+          echo "🚀 Memulai render komposisi: $COMP..."
           if [ -n "$FRAMES_ARG" ]; then
-            npx remotion render src/index.ts "$COMP" out/gertie_frames --sequence --frames="$FRAMES_ARG" --concurrency=2 --overwrite
+            npx remotion render src/index.ts "$COMP" "out/${COMP}_frames" --sequence --frames="$FRAMES_ARG" --concurrency=2 --overwrite
           else
-            npx remotion render src/index.ts "$COMP" out/gertie_frames --sequence --concurrency=2 --overwrite
+            npx remotion render src/index.ts "$COMP" "out/${COMP}_frames" --sequence --concurrency=2 --overwrite
           fi
 
-      - name: 🔊 Gabungkan Audio & Video (FFmpeg)
+      - name: 🔊 Gabungkan Audio Narasi & Video (FFmpeg)
         run: |
-          OUT_DIR="out/gertie_frames"
-          AUDIO_MIX="audio-gertie/mix.wav"
-          OUTPUT_MP4="out/GertieShort.mp4"
+          COMP="${{ github.event.inputs.composition }}"
+          OUT_DIR="out/${COMP}_frames"
+          OUTPUT_MP4="out/${COMP}.mp4"
+
+          # Cari audio yang cocok
+          AUDIO_FILE=""
+          if [ -f "audio-all/${COMP}.wav" ]; then
+            AUDIO_FILE="audio-all/${COMP}.wav"
+          elif [ "$COMP" = "GertieShort" ] && [ -f "audio-gertie/mix.wav" ]; then
+            AUDIO_FILE="audio-gertie/mix.wav"
+          elif [ -f "audio-all/$(echo "$COMP" | sed 's/Short//' | tr '[:upper:]' '[:lower:]').wav" ]; then
+            AUDIO_FILE="audio-all/$(echo "$COMP" | sed 's/Short//' | tr '[:upper:]' '[:lower:]').wav"
+          fi
 
           if [ -f "$OUT_DIR/element-0000.jpeg" ]; then
             PATTERN="$OUT_DIR/element-%04d.jpeg"
@@ -67,14 +77,14 @@ jobs:
             PATTERN="$OUT_DIR/element-%04d.jpeg"
           fi
 
-          if [ -f "$AUDIO_MIX" ]; then
-            echo "Menggabungkan video dengan audio $AUDIO_MIX..."
-            ffmpeg -y -framerate 30 -i "$PATTERN" -i "$AUDIO_MIX" \
+          if [ -n "$AUDIO_FILE" ] && [ -f "$AUDIO_FILE" ]; then
+            echo "Menggabungkan video dengan audio: $AUDIO_FILE..."
+            ffmpeg -y -framerate 30 -i "$PATTERN" -i "$AUDIO_FILE" \
               -c:v libx264 -pix_fmt yuv420p -preset fast -crf 18 \
               -c:a aac -b:a 192k -shortest \
               "$OUTPUT_MP4"
           else
-            echo "Audio tidak ditemukan, merender video saja..."
+            echo "Audio narasi tidak ditemukan, membuat video tanpa audio..."
             ffmpeg -y -framerate 30 -i "$PATTERN" \
               -c:v libx264 -pix_fmt yuv420p -preset fast -crf 18 \
               "$OUTPUT_MP4"
@@ -85,15 +95,54 @@ jobs:
         env:
           RCLONE_CONFIG: ${{ secrets.RCLONE_CONFIG }}
         run: |
+          COMP="${{ github.event.inputs.composition }}"
           mkdir -p ~/.config/rclone
           echo "$RCLONE_CONFIG" > ~/.config/rclone/rclone.conf
-          echo "Mengunggah video final ke Google Drive di folder 'Remotion_Renders'..."
-          rclone copy out/GertieShort.mp4 Drive:Remotion_Renders/ -v
-          echo "✅ Berhasil terunggah ke Google Drive!"
+          echo "Mengunggah $COMP.mp4 ke Google Drive folder Remotion_Renders..."
+          rclone copy "out/${COMP}.mp4" Drive:Remotion_Renders/ -v
+          echo "✅ Selesai diunggah ke Google Drive!"
 
-      - name: 📤 Upload Hasil Video MP4 (GitHub Artifact)
+      - name: 🏷️ Buat Release & Masukkan Link ke README
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          COMP="${{ github.event.inputs.composition }}"
+          TAG_NAME="release-${COMP}"
+          gh release delete "$TAG_NAME" -y || true
+          git tag -d "$TAG_NAME" || true
+          git push origin ":refs/tags/$TAG_NAME" || true
+          
+          gh release create "$TAG_NAME" "out/${COMP}.mp4" \
+            --title "🎬 Video $COMP" \
+            --notes "Hasil render otomatis Remotion ($COMP.mp4)."
+            
+          RELEASE_URL="https://github.com/${{ github.repository }}/releases/download/${TAG_NAME}/${COMP}.mp4"
+          
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git pull origin main --rebase || true
+          
+          python3 -c "
+with open('README.md', 'r') as f:
+    content = f.read()
+
+comp = '${COMP}'
+url = '${RELEASE_URL}'
+target = f'\`{comp}\`'
+link_badge = f'[\`{comp}\`]({url})'
+
+if target in content and url:
+    content = content.replace(target, link_badge)
+    with open('README.md', 'w') as f:
+        f.write(content)
+"
+          git add README.md
+          git commit -m "docs: add direct watch video link for $COMP" || true
+          git push origin main || true
+
+      - name: 📤 Upload Artifact Cadangan ke GitHub
         uses: actions/upload-artifact@v4
         with:
-          name: GertieShort-MP4
-          path: out/GertieShort.mp4
+          name: ${{ github.event.inputs.composition }}-MP4
+          path: out/${{ github.event.inputs.composition }}.mp4
           retention-days: 7
