@@ -1,0 +1,177 @@
+name: Render Massal Semua Video (Parallel Cloud)
+
+on:
+  workflow_dispatch:
+    inputs:
+      render_mode:
+        description: 'Pilih: all (Semua Video) atau spesifik'
+        required: true
+        default: 'all'
+
+jobs:
+  render-matrix:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        video:
+          - comp: "StHelensShort"
+            audio: "st-helens"
+            out: "StHelensShort.mp4"
+            title: "Mt. St. Helens Eruption (1980)"
+          - comp: "WrightShort"
+            audio: "wright-brothers"
+            out: "WrightShort.mp4"
+            title: "Wright Brothers First Flight"
+          - comp: "Apollo11Short"
+            audio: "apollo-11"
+            out: "Apollo11Short.mp4"
+            title: "Apollo 11 Moon Landing"
+          - comp: "Apollo13Short"
+            audio: "apollo-13"
+            out: "Apollo13Short.mp4"
+            title: "Apollo 13 Dramatic Survival"
+          - comp: "AlaskaShort"
+            audio: "alaska-quake"
+            out: "AlaskaShort.mp4"
+            title: "Great Alaska Earthquake (1964)"
+          - comp: "ChicagoShort"
+            audio: "chicago-fire"
+            out: "ChicagoShort.mp4"
+            title: "Great Chicago Fire (1871)"
+          - comp: "HindenburgShort"
+            audio: "hindenburg"
+            out: "HindenburgShort.mp4"
+            title: "Hindenburg Airship Disaster"
+          - comp: "HudsonShort"
+            audio: "hudson"
+            out: "HudsonShort.mp4"
+            title: "Miracle on the Hudson River"
+          - comp: "NiagaraShort"
+            audio: "niagara-barrel"
+            out: "NiagaraShort.mp4"
+            title: "Niagara Falls in a Barrel"
+
+    steps:
+      - name: 📥 Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: ⚙️ Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: 📦 Install FFmpeg, Rclone & GitHub CLI
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg rclone gh
+
+      - name: 📥 Install Dependencies
+        run: npm ci || npm install
+
+      - name: 🌐 Ensure Remotion Headless Chrome
+        run: npx remotion browser ensure
+
+      - name: 🎬 Render Remotion Video (${{ matrix.video.comp }})
+        run: |
+          COMP="${{ matrix.video.comp }}"
+          mkdir -p "out/${COMP}_frames" out
+
+          echo "🚀 Memulai render $COMP..."
+          npx remotion render src/index.ts "$COMP" "out/${COMP}_frames" --sequence --concurrency=2 --overwrite
+
+      - name: 🔊 Gabungkan Audio Narasi & Video (FFmpeg)
+        run: |
+          COMP="${{ matrix.video.comp }}"
+          OUT_DIR="out/${COMP}_frames"
+          AUDIO_FILE="audio-all/${{ matrix.video.audio }}.wav"
+          OUTPUT_MP4="out/${{ matrix.video.out }}"
+
+          if [ -f "$OUT_DIR/element-0000.jpeg" ]; then
+            PATTERN="$OUT_DIR/element-%04d.jpeg"
+          elif [ -f "$OUT_DIR/element-0.jpeg" ]; then
+            PATTERN="$OUT_DIR/element-%d.jpeg"
+          else
+            PATTERN="$OUT_DIR/element-%04d.jpeg"
+          fi
+
+          if [ -f "$AUDIO_FILE" ]; then
+            echo "Menggabungkan video dengan audio $AUDIO_FILE..."
+            ffmpeg -y -framerate 30 -i "$PATTERN" -i "$AUDIO_FILE" \
+              -c:v libx264 -pix_fmt yuv420p -preset fast -crf 18 \
+              -c:a aac -b:a 192k -shortest \
+              "$OUTPUT_MP4"
+          else
+            echo "Audio narasi tidak ditemukan, membuat video tanpa audio..."
+            ffmpeg -y -framerate 30 -i "$PATTERN" \
+              -c:v libx264 -pix_fmt yuv420p -preset fast -crf 18 \
+              "$OUTPUT_MP4"
+          fi
+
+      - name: ☁️ Upload Otomatis ke Google Drive Dev
+        if: ${{ env.RCLONE_CONFIG != '' }}
+        env:
+          RCLONE_CONFIG: ${{ secrets.RCLONE_CONFIG }}
+        run: |
+          mkdir -p ~/.config/rclone
+          echo "$RCLONE_CONFIG" > ~/.config/rclone/rclone.conf
+          echo "Mengunggah ${{ matrix.video.out }} ke Google Drive folder Remotion_Renders..."
+          rclone copy "out/${{ matrix.video.out }}" Drive:Remotion_Renders/ -v
+          echo "✅ Selesai diunggah ke Google Drive!"
+
+      - name: 🏷️ Buat Release & Upload Video MP4 ke GitHub Releases
+        id: create_release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG_NAME="release-${{ matrix.video.comp }}"
+          gh release delete "$TAG_NAME" -y || true
+          git tag -d "$TAG_NAME" || true
+          git push origin ":refs/tags/$TAG_NAME" || true
+          
+          gh release create "$TAG_NAME" "out/${{ matrix.video.out }}" \
+            --title "🎬 ${{ matrix.video.title }}" \
+            --notes "Hasil render otomatis video kartun 3D ${{ matrix.video.title }} (1080x1920 Vertikal MP4)."
+            
+          RELEASE_URL="https://github.com/${{ github.repository }}/releases/download/${TAG_NAME}/${{ matrix.video.out }}"
+          echo "RELEASE_URL=$RELEASE_URL" >> $GITHUB_ENV
+
+      - name: 📝 Update Link Video di README.md
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git pull origin main --rebase || true
+          
+          # Update link di tabel README
+          python3 -c "
+with open('README.md', 'r') as f:
+    content = f.read()
+
+comp = '${{ matrix.video.comp }}'
+url = '${{ env.RELEASE_URL }}'
+target = f'\`{comp}\`'
+link_badge = f'[\`{comp}\`]({url})'
+
+if target in content and url:
+    content = content.replace(target, link_badge)
+    with open('README.md', 'w') as f:
+        f.write(content)
+    print('Updated README with video link!')
+"
+          git add README.md
+          git commit -m "docs: add direct watch video link for ${{ matrix.video.comp }}" || true
+          git push origin main || true
+
+      - name: 📤 Upload Artifact Cadangan ke GitHub
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.video.out }}
+          path: out/${{ matrix.video.out }}
+          retention-days: 7
