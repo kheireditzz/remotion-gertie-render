@@ -47,8 +47,8 @@ jobs:
             SCALE="--scale=0.6667"
           fi
 
-          echo "🚀 Memulai render $COMP mode $RES ($SCALE) dengan Concurrency Maksimal (4x)..."
-          npx remotion render src/index.ts "$COMP" "out/${COMP}_frames" --sequence $SCALE --concurrency=4 --gl=angle-egl --chromium-flags='{"enable-unsafe-swiftshader": true, "disable-gpu-sandbox": true}' --overwrite
+          echo "🚀 Memulai render $COMP mode $RES ($SCALE) dengan Concurrency Maksimal (8x)..."
+          npx remotion render src/index.ts "$COMP" "out/${COMP}_frames" --sequence $SCALE --concurrency=8 --gl=angle-egl --chromium-flags='{"enable-unsafe-swiftshader": true, "disable-gpu-sandbox": true}' --overwrite
 
       - name: 🔊 Gabungkan Audio Narasi & Video (FFmpeg)
         run: |
