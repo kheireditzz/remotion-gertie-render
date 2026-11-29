@@ -1,30 +1,31 @@
-name: Render Remotion Video (Chunked Paralel & Fast)
+name: Render Remotion Video (Super Fast 720p / 1080p)
 
 on:
   workflow_dispatch:
     inputs:
       composition:
-        description: 'Nama Composition Remotion'
+        description: 'Nama Composition (StHelensShort, WrightShort, NiagaraShort, GertieShort, dll)'
         required: true
-        default: 'GertieShort'
+        default: 'StHelensShort'
+      resolution:
+        description: 'Pilihan Resolusi: 720p (Ngebut) atau 1080p (FHD)'
+        required: true
+        default: '720p'
+      frames:
+        description: 'Rentang Frame (kosongkan untuk semua)'
+        required: false
+        default: ''
 
 jobs:
-  render-chunks:
+  render:
     runs-on: ubuntu-22.04
-    timeout-minutes: 45
-    strategy:
-      fail-fast: false
-      matrix:
-        chunk:
-          - { id: 0, frames: "0-499" }
-          - { id: 1, frames: "500-999" }
-          - { id: 2, frames: "1000-1499" }
-          - { id: 3, frames: "1500-1999" }
-          - { id: 4, frames: "2000-2458" }
+    timeout-minutes: 60
 
     steps:
       - name: 📥 Checkout Repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: ⚙️ Setup Node.js
         uses: actions/setup-node@v4
@@ -32,8 +33,10 @@ jobs:
           node-version: 20
           cache: 'npm'
 
-      - name: 📦 Install FFmpeg
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: 📦 Install FFmpeg, Rclone & GitHub CLI
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg rclone gh
 
       - name: 📥 Install Dependencies
         run: npm ci || npm install
@@ -41,79 +44,72 @@ jobs:
       - name: 🌐 Ensure Remotion Headless Chrome
         run: npx remotion browser ensure
 
-      - name: 🎬 Render Chunk ${{ matrix.chunk.id }} (${{ matrix.chunk.frames }})
+      - name: 🎬 Render Remotion Video (${{ github.event.inputs.resolution }})
         run: |
           COMP="${{ github.event.inputs.composition }}"
-          OUT_CHUNK="out/chunk_${{ matrix.chunk.id }}"
-          mkdir -p "$OUT_CHUNK"
+          RES="${{ github.event.inputs.resolution }}"
+          FRAMES_ARG="${{ github.event.inputs.frames }}"
+          mkdir -p "out/${COMP}_frames" out
 
-          echo "🚀 Merender chunk ${{ matrix.chunk.id }} frames ${{ matrix.chunk.frames }}..."
-          npx remotion render src/index.ts "$COMP" "$OUT_CHUNK" --sequence --frames="${{ matrix.chunk.frames }}" --concurrency=2 --overwrite
+          SCALE_OPT="--scale=0.6667"
+          if [ "$RES" = "1080p" ]; then
+            SCALE_OPT="--scale=1"
+          elif [ "$RES" = "480p" ]; then
+            SCALE_OPT="--scale=0.4444"
+          fi
 
-      - name: 📤 Upload Chunk Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: chunk-${{ matrix.chunk.id }}
-          path: out/chunk_${{ matrix.chunk.id }}
-          retention-days: 1
+          echo "🚀 Memulai render $COMP dengan resolusi $RES ($SCALE_OPT)..."
+          
+          if [ -n "$FRAMES_ARG" ]; then
+            npx remotion render src/index.ts "$COMP" "out/${COMP}_frames" --sequence --frames="$FRAMES_ARG" $SCALE_OPT --concurrency=2 --overwrite
+          else
+            npx remotion render src/index.ts "$COMP" "out/${COMP}_frames" --sequence $SCALE_OPT --concurrency=2 --overwrite
+          fi
 
-  merge-and-upload:
-    needs: render-chunks
-    runs-on: ubuntu-22.04
-    timeout-minutes: 20
-
-    steps:
-      - name: 📥 Checkout Repository
-        uses: actions/checkout@v4
-
-      - name: 📦 Install FFmpeg & Rclone
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg rclone
-
-      - name: 📥 Download All Chunk Artifacts
-        uses: actions/download-artifact@v4
-        with:
-          path: all_chunks
-
-      - name: 🧩 Gabungkan Semua Frame Menjadi Video MP4
+      - name: 🔊 Gabungkan Audio Narasi & Video (FFmpeg)
         run: |
           COMP="${{ github.event.inputs.composition }}"
-          mkdir -p combined_frames out
+          OUT_DIR="out/${COMP}_frames"
+          OUTPUT_MP4="out/${COMP}.mp4"
 
-          echo "Mengumpulkan semua frame..."
-          cp -f all_chunks/chunk-*/* combined_frames/ 2>/dev/null || true
-
+          # Cari audio narasi yang cocok
           AUDIO_FILE=""
           if [ -f "audio-all/${COMP}.wav" ]; then
             AUDIO_FILE="audio-all/${COMP}.wav"
           elif [ "$COMP" = "GertieShort" ] && [ -f "audio-gertie/mix.wav" ]; then
             AUDIO_FILE="audio-gertie/mix.wav"
+          elif [ "$COMP" = "StHelensShort" ] && [ -f "audio-all/st-helens.wav" ]; then
+            AUDIO_FILE="audio-all/st-helens.wav"
+          elif [ "$COMP" = "WrightShort" ] && [ -f "audio-all/wright-brothers.wav" ]; then
+            AUDIO_FILE="audio-all/wright-brothers.wav"
+          elif [ "$COMP" = "NiagaraShort" ] && [ -f "audio-all/niagara-barrel.wav" ]; then
+            AUDIO_FILE="audio-all/niagara-barrel.wav"
           elif [ -f "audio-all/$(echo "$COMP" | sed 's/Short//' | tr '[:upper:]' '[:lower:]').wav" ]; then
             AUDIO_FILE="audio-all/$(echo "$COMP" | sed 's/Short//' | tr '[:upper:]' '[:lower:]').wav"
           fi
 
-          if [ -f "combined_frames/element-0000.jpeg" ]; then
-            PATTERN="combined_frames/element-%04d.jpeg"
-          elif [ -f "combined_frames/element-0.jpeg" ]; then
-            PATTERN="combined_frames/element-%d.jpeg"
+          if [ -f "$OUT_DIR/element-0000.jpeg" ]; then
+            PATTERN="$OUT_DIR/element-%04d.jpeg"
+          elif [ -f "$OUT_DIR/element-0.jpeg" ]; then
+            PATTERN="$OUT_DIR/element-%d.jpeg"
           else
-            PATTERN="combined_frames/element-%04d.jpeg"
+            PATTERN="$OUT_DIR/element-%04d.jpeg"
           fi
 
-          OUTPUT_MP4="out/${COMP}.mp4"
-
           if [ -n "$AUDIO_FILE" ] && [ -f "$AUDIO_FILE" ]; then
-            echo "Menggabungkan dengan audio $AUDIO_FILE..."
+            echo "Menggabungkan video dengan audio: $AUDIO_FILE..."
             ffmpeg -y -framerate 30 -i "$PATTERN" -i "$AUDIO_FILE" \
               -c:v libx264 -pix_fmt yuv420p -preset fast -crf 18 \
               -c:a aac -b:a 192k -shortest \
               "$OUTPUT_MP4"
           else
+            echo "Audio narasi tidak ditemukan, membuat video tanpa audio..."
             ffmpeg -y -framerate 30 -i "$PATTERN" \
               -c:v libx264 -pix_fmt yuv420p -preset fast -crf 18 \
               "$OUTPUT_MP4"
           fi
 
-      - name: ☁️ Upload Otomatis ke Google Drive
+      - name: ☁️ Upload Otomatis ke Google Drive Dev
         if: ${{ env.RCLONE_CONFIG != '' }}
         env:
           RCLONE_CONFIG: ${{ secrets.RCLONE_CONFIG }}
@@ -121,10 +117,49 @@ jobs:
           COMP="${{ github.event.inputs.composition }}"
           mkdir -p ~/.config/rclone
           echo "$RCLONE_CONFIG" > ~/.config/rclone/rclone.conf
+          echo "Mengunggah $COMP.mp4 ke Google Drive folder Remotion_Renders..."
           rclone copy "out/${COMP}.mp4" Drive:Remotion_Renders/ -v
           echo "✅ Selesai diunggah ke Google Drive!"
 
-      - name: 📤 Upload Artifact Final ke GitHub
+      - name: 🏷️ Buat Release & Masukkan Link ke README
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          COMP="${{ github.event.inputs.composition }}"
+          TAG_NAME="release-${COMP}"
+          gh release delete "$TAG_NAME" -y || true
+          git tag -d "$TAG_NAME" || true
+          git push origin ":refs/tags/$TAG_NAME" || true
+          
+          gh release create "$TAG_NAME" "out/${COMP}.mp4" \
+            --title "🎬 Video $COMP (720p)" \
+            --notes "Hasil render otomatis Remotion 720p ($COMP.mp4)."
+            
+          RELEASE_URL="https://github.com/${{ github.repository }}/releases/download/${TAG_NAME}/${COMP}.mp4"
+          
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git pull origin main --rebase || true
+          
+          python3 -c "
+with open('README.md', 'r') as f:
+    content = f.read()
+
+comp = '${COMP}'
+url = '${RELEASE_URL}'
+target = f'\`{comp}\`'
+link_badge = f'[\`{comp}\`]({url})'
+
+if target in content and url:
+    content = content.replace(target, link_badge)
+    with open('README.md', 'w') as f:
+        f.write(content)
+"
+          git add README.md
+          git commit -m "docs: add direct watch video link for $COMP" || true
+          git push origin main || true
+
+      - name: 📤 Upload Artifact Cadangan ke GitHub
         uses: actions/upload-artifact@v4
         with:
           name: ${{ github.event.inputs.composition }}-MP4
