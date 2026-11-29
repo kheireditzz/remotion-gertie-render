@@ -27,31 +27,30 @@ jobs:
           node-version: 20
           cache: 'npm'
 
-      - name: 📦 Install FFmpeg
+      - name: 📦 Install FFmpeg & GL Dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg
+          sudo apt-get install -y ffmpeg libgl1-mesa-glx libgl1-mesa-dri xvfb
 
       - name: 📥 Install Dependencies
         run: npm ci || npm install
 
-      - name: 🌐 Install Browser (Remotion / Puppeteer)
-        run: |
-          npx puppeteer browsers install chrome || true
-
-      - name: 🎬 Render Remotion Video
+      - name: 🎬 Render Remotion Video (Headless WebGL + Timeout Extension)
         run: |
           mkdir -p out/gertie_frames out
 
           FRAMES_ARG="${{ github.event.inputs.frames }}"
           COMP="${{ github.event.inputs.composition }}"
 
-          echo "Rendering composition: $COMP..."
+          echo "Rendering composition: $COMP with WebGL swangle / swiftshader flags..."
+          
+          CMD="npx remotion render src/index.ts \"$COMP\" out/gertie_frames --sequence --gl=swangle --timeout-in-milliseconds=120000 --chromium-flags={\"enable-unsafe-swiftshader\":true,\"disable-gpu-sandbox\":true} --concurrency=2 --overwrite"
+          
           if [ -n "$FRAMES_ARG" ]; then
-            npx remotion render src/index.ts "$COMP" out/gertie_frames --sequence --frames="$FRAMES_ARG" --concurrency=2 --overwrite
-          else
-            npx remotion render src/index.ts "$COMP" out/gertie_frames --sequence --concurrency=2 --overwrite
+            CMD="$CMD --frames=\"$FRAMES_ARG\""
           fi
+
+          eval "$CMD"
 
       - name: 🔊 Gabungkan Audio & Video (FFmpeg)
         run: |
