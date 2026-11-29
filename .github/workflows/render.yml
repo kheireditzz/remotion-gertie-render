@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       composition:
-        description: 'Nama Composition Remotion'
+        description: 'Nama Composition Remotion (atau ketik ALL untuk semua video)'
         required: true
         default: 'GertieShort'
       frames:
