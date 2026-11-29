@@ -46,11 +46,11 @@ jobs:
           FRAMES_ARG="${{ github.event.inputs.frames }}"
           COMP="${{ github.event.inputs.composition }}"
 
-          echo "Rendering composition: $COMP with concurrency 4..."
+          echo "Rendering composition: $COMP..."
           if [ -n "$FRAMES_ARG" ]; then
-            npx remotion render src/index.ts "$COMP" out/gertie_frames --sequence --frames="$FRAMES_ARG" --concurrency=4 --overwrite
+            npx remotion render src/index.ts "$COMP" out/gertie_frames --sequence --frames="$FRAMES_ARG" --concurrency=2 --overwrite
           else
-            npx remotion render src/index.ts "$COMP" out/gertie_frames --sequence --concurrency=4 --overwrite
+            npx remotion render src/index.ts "$COMP" out/gertie_frames --sequence --concurrency=2 --overwrite
           fi
 
       - name: 🔊 Gabungkan Audio & Video (FFmpeg)
