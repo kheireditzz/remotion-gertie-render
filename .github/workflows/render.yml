@@ -15,7 +15,7 @@ on:
 jobs:
   render:
     runs-on: ubuntu-22.04
-    timeout-minutes: 180
+    timeout-minutes: 360
 
     steps:
       - name: 📥 Checkout Repository
