@@ -234,7 +234,7 @@ const annieIntro = (cam: CamInfo, t: number, out: Stage) => {
 /** the escalation (shot 3): Annie in the rowboat at Goat Island, climbing into the barrel */
 const annieBoat = (cam: CamInfo, t: number, out: Stage) => {
   const climbing = t < 23.8 - LEAD; // "she climbed in" (23.8)
-  out.places.push(person(cam, { i: 530, o: ANNIE, okey: "annie" }, -4, 0.3, -45, { side: false, mirror: false },
+  out.places.push(person(cam, { i: 530, o: ANNIE, okey: "annie" }, -11.5, 0.3, -45, { side: false, mirror: false },
     { mode: climbing ? "march" : "stand", phase: q(((t * 0.5) % 1), 120), expr: climbing ? "nervous" : "grin", blink: lidAt(t, 530, [23.8]) }, {}));
 };
 
