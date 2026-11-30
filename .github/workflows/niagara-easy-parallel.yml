@@ -77,6 +77,12 @@ jobs:
           path: chunks
           merge-multiple: true
 
+      - name: Install ffmpeg
+        run: |
+          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          ffmpeg -version | head -1
+          ffprobe -version | head -1
+
       - name: Jahit video + mux suara + bakar subtitle
         run: |
           # daftar concat (urut chunk 0-19)
