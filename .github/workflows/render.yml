@@ -6,7 +6,7 @@ on:
       composition:
         description: 'Nama Video (StHelensShort, GertieShort, WrightShort, dll)'
         required: true
-        default: 'StHelensShort'
+        default: 'Apollo11Short'
       resolution:
         description: 'Pilihan: 480p atau 720p'
         required: true
@@ -33,10 +33,21 @@ jobs:
       - name: 📥 Install Dependencies
         run: npm ci || npm install
 
+      - name: 💾 Cache / Restore Rendered Frames
+        id: cache-frames
+        uses: actions/cache@v4
+        with:
+          path: out/${{ github.event.inputs.composition }}_frames
+          key: frames-${{ github.event.inputs.composition }}-${{ github.event.inputs.resolution }}-${{ github.sha }}
+          restore-keys: |
+            frames-${{ github.event.inputs.composition }}-${{ github.event.inputs.resolution }}-
+
       - name: 🌐 Ensure Remotion Headless Chrome
+        if: steps.cache-frames.outputs.cache-hit != 'true'
         run: npx remotion browser ensure
 
       - name: 🎬 Render Remotion Video
+        if: steps.cache-frames.outputs.cache-hit != 'true'
         run: |
           COMP="${{ github.event.inputs.composition }}"
           RES="${{ github.event.inputs.resolution }}"
@@ -56,11 +67,9 @@ jobs:
           OUT_DIR="out/${COMP}_frames"
           OUTPUT_MP4="out/${COMP}.mp4"
 
-          # Cari audio narasi dengan berbagai kemungkinan nama
           AUDIO_FILE=""
           COMP_LOWER=$(echo "$COMP" | sed 's/Short//I' | tr '[:upper:]' '[:lower:]')
           
-          # Cek pola seperti apollo11 -> apollo-11, sthelens -> st-helens
           if [ -f "audio-all/${COMP}.wav" ]; then
             AUDIO_FILE="audio-all/${COMP}.wav"
           elif [ -f "audio-all/${COMP_LOWER}.wav" ]; then
@@ -95,7 +104,6 @@ jobs:
             PATTERN="$OUT_DIR/element-%04d.jpeg"
           fi
 
-          # Wajib pad/scale genap (trunc(ih/2)*2) agar H264 tidak error (height not divisible by 2)
           VF_FILTER="scale=trunc(iw/2)*2:trunc(ih/2)*2"
 
           if [ -n "$AUDIO_FILE" ] && [ -f "$AUDIO_FILE" ]; then
