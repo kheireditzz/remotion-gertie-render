@@ -1,65 +1,262 @@
 import React from "react";
 import { Composition } from "remotion";
-
 import { BridgeShort } from "./videos/bridge/Bridge";
-import { FPS as B_FPS, TOTAL as B_TOTAL } from "./videos/bridge/story";
-
-import { GertieShort } from "./videos/gertie/Gertie";
-import { FPS as G_FPS, TOTAL as G_TOTAL } from "./videos/gertie/story";
-
-import { StHelensShort } from "./videos/st-helens/StHelens";
-import { FPS as S_FPS, TOTAL as S_TOTAL } from "./videos/st-helens/story";
-
-import { WrightShort } from "./videos/wright-brothers/Wright";
-import { FPS as W_FPS, TOTAL as W_TOTAL } from "./videos/wright-brothers/story";
-
+import { FPS, TOTAL } from "./videos/bridge/story";
 import { MolassesShort } from "./videos/molasses/Molasses";
-import { FPS as M_FPS, TOTAL as M_TOTAL } from "./videos/molasses/story";
-
+import { FPS as MFPS, TOTAL as MTOTAL } from "./videos/molasses/story";
 import { MolassesVertical } from "./videos/molasses-vertical/Molasses";
-import { FPS as MV_FPS, TOTAL as MV_TOTAL } from "./videos/molasses-vertical/story";
-
-import { AlaskaShort } from "./videos/alaska-quake/Alaska";
-import { FPS as A_FPS, TOTAL as A_TOTAL } from "./videos/alaska-quake/story";
-
-import { Apollo11Short } from "./videos/apollo-11/Apollo11";
-import { FPS as A11_FPS, TOTAL as A11_TOTAL } from "./videos/apollo-11/story";
-
+import { FPS as VFPS, TOTAL as VTOTAL } from "./videos/molasses-vertical/story";
+import { GertieShort } from "./videos/gertie/Gertie";
+import { FPS as GFPS, TOTAL as GTOTAL } from "./videos/gertie/story";
+import { StHelensShort } from "./videos/st-helens/StHelens";
+import { FPS as SFPS, TOTAL as STOTAL } from "./videos/st-helens/story";
+import { WrightShort } from "./videos/wright-brothers/Wright";
+import { FPS as WFPS, TOTAL as WTOTAL } from "./videos/wright-brothers/story";
 import { Apollo13Short } from "./videos/apollo-13/Apollo13";
-import { FPS as A13_FPS, TOTAL as A13_TOTAL } from "./videos/apollo-13/story";
-
-import { ChicagoShort } from "./videos/chicago-fire/Chicago";
-import { FPS as C_FPS, TOTAL as C_TOTAL } from "./videos/chicago-fire/story";
-
-import { HindenburgShort } from "./videos/hindenburg/Hindenburg";
-import { FPS as H_FPS, TOTAL as H_TOTAL } from "./videos/hindenburg/story";
-
-import { HudsonShort } from "./videos/hudson/Hudson";
-import { FPS as HUD_FPS, TOTAL as HUD_TOTAL } from "./videos/hudson/story";
-
+import { FPS as A13FPS, TOTAL as A13TOTAL } from "./videos/apollo-13/story";
 import { NiagaraShort } from "./videos/niagara-barrel/Niagara";
-import { FPS as N_FPS, TOTAL as N_TOTAL } from "./videos/niagara-barrel/story";
-
+import { FPS as NFPS, TOTAL as NTOTAL } from "./videos/niagara-barrel/story";
 import { NiagaraEasy } from "./videos/niagara-easy/NiagaraEasy";
-import { FPS as NE_FPS, TOTAL as NE_TOTAL } from "./videos/niagara-easy/story";
+import { FPS as NEFPS, TOTAL as NETOTAL } from "./videos/niagara-easy/story";
+import { NiagaraEasy480 } from "./videos/niagara-easy480/NiagaraEasy480";
+import { FPS as NE480FPS, TOTAL as NE480TOTAL } from "./videos/niagara-easy480/story";
+import { HudsonShort } from "./videos/hudson/Hudson";
+import { FPS as HFPS, TOTAL as HTOTAL } from "./videos/hudson/story";
+import { ChicagoShort } from "./videos/chicago-fire/Chicago";
+import { FPS as CFPS, TOTAL as CTOTAL } from "./videos/chicago-fire/story";
+import { Apollo11Short } from "./videos/apollo-11/Apollo11";
+import { FPS as A11FPS, TOTAL as A11TOTAL } from "./videos/apollo-11/story";
+import { HindenburgShort } from "./videos/hindenburg/Hindenburg";
+import { FPS as HBFPS, TOTAL as HBTOTAL } from "./videos/hindenburg/story";
+import { AlaskaShort } from "./videos/alaska-quake/Alaska";
+import { FPS as AKFPS, TOTAL as AKTOTAL } from "./videos/alaska-quake/story";
+import { GertieEasy } from "./videos/gertie-easy/GertieEasy";
+import { FPS as GEFPS, TOTAL as GETOTAL } from "./videos/gertie-easy/story";
+import { StHelensEasy } from "./videos/st-helens-easy/StHelensEasy";
+import { FPS as SEFPS, TOTAL as SETOTAL } from "./videos/st-helens-easy/story";
+import { Apollo13Easy } from "./videos/apollo-13-easy/Apollo13Easy";
+import { FPS as A13EFPS, TOTAL as A13ETOTAL } from "./videos/apollo-13-easy/story";
+import { Apollo11Easy } from "./videos/apollo-11-easy/Apollo11Easy";
+import { FPS as A11EFPS, TOTAL as A11ETOTAL } from "./videos/apollo-11-easy/story";
+import { WrightEasy } from "./videos/wright-brothers-easy/WrightEasy";
+import { FPS as WEFPS, TOTAL as WETOTAL } from "./videos/wright-brothers-easy/story";
+import { HudsonEasy } from "./videos/hudson-easy/HudsonEasy";
+import { FPS as HEFPS, TOTAL as HETOTAL } from "./videos/hudson-easy/story";
+import { HindenburgEasy } from "./videos/hindenburg-easy/HindenburgEasy";
+import { FPS as HBEFPS, TOTAL as HBETOTAL } from "./videos/hindenburg-easy/story";
+import { AlaskaEasy } from "./videos/alaska-quake-easy/AlaskaEasy";
+import { FPS as AKEFPS, TOTAL as AKETOTAL } from "./videos/alaska-quake-easy/story";
+import { ChicagoEasy } from "./videos/chicago-fire-easy/ChicagoEasy";
+import { FPS as CEFPS, TOTAL as CETOTAL } from "./videos/chicago-fire-easy/story";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
-      <Composition id="GertieShort" component={GertieShort} durationInFrames={G_TOTAL} fps={G_FPS} width={1080} height={1920} />
-      <Composition id="BridgeShort" component={BridgeShort} durationInFrames={B_TOTAL} fps={B_FPS} width={1080} height={1920} />
-      <Composition id="StHelensShort" component={StHelensShort} durationInFrames={S_TOTAL} fps={S_FPS} width={1080} height={1920} />
-      <Composition id="WrightShort" component={WrightShort} durationInFrames={W_TOTAL} fps={W_FPS} width={1080} height={1920} />
-      <Composition id="AlaskaShort" component={AlaskaShort} durationInFrames={A_TOTAL} fps={A_FPS} width={1080} height={1920} />
-      <Composition id="Apollo11Short" component={Apollo11Short} durationInFrames={A11_TOTAL} fps={A11_FPS} width={1080} height={1920} />
-      <Composition id="Apollo13Short" component={Apollo13Short} durationInFrames={A13_TOTAL} fps={A13_FPS} width={1080} height={1920} />
-      <Composition id="ChicagoShort" component={ChicagoShort} durationInFrames={C_TOTAL} fps={C_FPS} width={1080} height={1920} />
-      <Composition id="HindenburgShort" component={HindenburgShort} durationInFrames={H_TOTAL} fps={H_FPS} width={1080} height={1920} />
-      <Composition id="HudsonShort" component={HudsonShort} durationInFrames={HUD_TOTAL} fps={HUD_FPS} width={1080} height={1920} />
-      <Composition id="NiagaraShort" component={NiagaraShort} durationInFrames={N_TOTAL} fps={N_FPS} width={1080} height={1920} />
-      <Composition id="NiagaraEasy" component={NiagaraEasy} durationInFrames={NE_TOTAL} fps={NE_FPS} width={720} height={1280} />
-      <Composition id="MolassesShort" component={MolassesShort} durationInFrames={M_TOTAL} fps={M_FPS} width={1920} height={1080} />
-      <Composition id="MolassesVertical" component={MolassesVertical} durationInFrames={MV_TOTAL} fps={MV_FPS} width={1080} height={1920} />
+      <Composition
+        id="BridgeShort"
+        component={BridgeShort}
+        durationInFrames={TOTAL}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="MolassesShort"
+        component={MolassesShort}
+        durationInFrames={MTOTAL}
+        fps={MFPS}
+        width={1920}
+        height={1080}
+      />
+      {/* MolassesVertical: 9:16 version for YouTube Shorts (1080x1920, 30 fps, same 8734 frames, same voice
+          and mix). Cameras reframed for vertical in src/videos/molasses-vertical/story.ts — NOT a crop.
+          Delivered as 3 episodes: Ep1 f 0-2985, Ep2 f 2986-5865, Ep3 f 5866-8733. */}
+      <Composition
+        id="GertieShort"
+        component={GertieShort}
+        durationInFrames={GTOTAL}
+        fps={GFPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="StHelensShort"
+        component={StHelensShort}
+        durationInFrames={STOTAL}
+        fps={SFPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="WrightShort"
+        component={WrightShort}
+        durationInFrames={WTOTAL}
+        fps={WFPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Apollo13Short"
+        component={Apollo13Short}
+        durationInFrames={A13TOTAL}
+        fps={A13FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="NiagaraShort"
+        component={NiagaraShort}
+        durationInFrames={NTOTAL}
+        fps={NFPS}
+        width={1080}
+        height={1920}
+      />
+      {/* NiagaraEasy: EASY-RENDER version (720x1280, 30 fps, 1748 frames = 58.27 s, words-easy60.json).
+          7 shots, no DOF, no bloom, MSAA 0, shadow map 1024, no Kenney kit, Annie only. */}
+      <Composition
+        id="NiagaraEasy"
+        component={NiagaraEasy}
+        durationInFrames={NETOTAL}
+        fps={NEFPS}
+        width={720}
+        height={1280}
+      />
+      {/* NiagaraEasy480: 480p 24 fps version (854x480, 1398 frames = 58.27 s). Shadow map OFF, local render. */}
+      <Composition
+        id="NiagaraEasy480"
+        component={NiagaraEasy480}
+        durationInFrames={NE480TOTAL}
+        fps={NE480FPS}
+        width={854}
+        height={480}
+      />
+      <Composition
+        id="HudsonShort"
+        component={HudsonShort}
+        durationInFrames={HTOTAL}
+        fps={HFPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="ChicagoShort"
+        component={ChicagoShort}
+        durationInFrames={CTOTAL}
+        fps={CFPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Apollo11Short"
+        component={Apollo11Short}
+        durationInFrames={A11TOTAL}
+        fps={A11FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="HindenburgShort"
+        component={HindenburgShort}
+        durationInFrames={HBTOTAL}
+        fps={HBFPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="AlaskaShort"
+        component={AlaskaShort}
+        durationInFrames={AKTOTAL}
+        fps={AKFPS}
+        width={1080}
+        height={1920}
+      />
+      {/* EASY-RENDER versions of the 9 series stories (720x1280, 30 fps, no DOF/bloom,
+          MSAA 0, shadow map 1024, full-but-light worlds, <60 meshes). Same voices/mixes
+          as the full versions. Rendered via GitHub Actions (series-easy-parallel.yml). */}
+      <Composition
+        id="GertieEasy"
+        component={GertieEasy}
+        durationInFrames={GETOTAL}
+        fps={GEFPS}
+        width={720}
+        height={1280}
+      />
+      <Composition
+        id="StHelensEasy"
+        component={StHelensEasy}
+        durationInFrames={SETOTAL}
+        fps={SEFPS}
+        width={720}
+        height={1280}
+      />
+      <Composition
+        id="Apollo13Easy"
+        component={Apollo13Easy}
+        durationInFrames={A13ETOTAL}
+        fps={A13EFPS}
+        width={720}
+        height={1280}
+      />
+      <Composition
+        id="Apollo11Easy"
+        component={Apollo11Easy}
+        durationInFrames={A11ETOTAL}
+        fps={A11EFPS}
+        width={720}
+        height={1280}
+      />
+      <Composition
+        id="WrightEasy"
+        component={WrightEasy}
+        durationInFrames={WETOTAL}
+        fps={WEFPS}
+        width={720}
+        height={1280}
+      />
+      <Composition
+        id="HudsonEasy"
+        component={HudsonEasy}
+        durationInFrames={HETOTAL}
+        fps={HEFPS}
+        width={720}
+        height={1280}
+      />
+      <Composition
+        id="HindenburgEasy"
+        component={HindenburgEasy}
+        durationInFrames={HBETOTAL}
+        fps={HBEFPS}
+        width={720}
+        height={1280}
+      />
+      <Composition
+        id="AlaskaEasy"
+        component={AlaskaEasy}
+        durationInFrames={AKETOTAL}
+        fps={AKEFPS}
+        width={720}
+        height={1280}
+      />
+      <Composition
+        id="ChicagoEasy"
+        component={ChicagoEasy}
+        durationInFrames={CETOTAL}
+        fps={CEFPS}
+        width={720}
+        height={1280}
+      />
+      <Composition
+        id="MolassesVertical"
+        component={MolassesVertical}
+        durationInFrames={VTOTAL}
+        fps={VFPS}
+        width={1080}
+        height={1920}
+      />
+      {/* NOTE: 1920x1080 native (no --scale): Remotion 4.0.547 passes the unrounded product
+          (1080*1.3333 = 1439.964) to stitchFramesToVideo, which rejects non-integers — so a 2K
+          target would need a native 2560x1440 composition instead. Same 16:9 framing; the post
+          chain scales pixel params with output size, so the look matches. */}
     </>
   );
 };
