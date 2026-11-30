@@ -40,6 +40,9 @@ import { FPS as HUD_FPS, TOTAL as HUD_TOTAL } from "./videos/hudson/story";
 import { NiagaraShort } from "./videos/niagara-barrel/Niagara";
 import { FPS as N_FPS, TOTAL as N_TOTAL } from "./videos/niagara-barrel/story";
 
+import { NiagaraEasy } from "./videos/niagara-easy/NiagaraEasy";
+import { FPS as NE_FPS, TOTAL as NE_TOTAL } from "./videos/niagara-easy/story";
+
 export const RemotionRoot: React.FC = () => {
   return (
     <>
@@ -54,6 +57,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="HindenburgShort" component={HindenburgShort} durationInFrames={H_TOTAL} fps={H_FPS} width={1080} height={1920} />
       <Composition id="HudsonShort" component={HudsonShort} durationInFrames={HUD_TOTAL} fps={HUD_FPS} width={1080} height={1920} />
       <Composition id="NiagaraShort" component={NiagaraShort} durationInFrames={N_TOTAL} fps={N_FPS} width={1080} height={1920} />
+      <Composition id="NiagaraEasy" component={NiagaraEasy} durationInFrames={NE_TOTAL} fps={NE_FPS} width={720} height={1280} />
       <Composition id="MolassesShort" component={MolassesShort} durationInFrames={M_TOTAL} fps={M_FPS} width={1920} height={1080} />
       <Composition id="MolassesVertical" component={MolassesVertical} durationInFrames={MV_TOTAL} fps={MV_FPS} width={1080} height={1920} />
     </>

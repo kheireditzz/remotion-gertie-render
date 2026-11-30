@@ -1,0 +1,106 @@
+# Render NiagaraEasy Paralel — GitHub Actions
+# Merender video Niagara 1 menit (1.748 frame, 720x1280, 30fps) dalam ~25-30 menit
+# dengan 20 job paralel (masing-masing ~88 frame), lalu dijahit + suara + subtitle.
+# Repo HARUS PUBLIK supaya menit Actions gratis tanpa batas.
+# Cara pakai: taruh file ini di .github/workflows/niagara-easy-parallel.yml di repo,
+# lalu jalankan dari tab Actions > Run workflow (tanpa input).
+# Prasyarat di repo (root = proyek remotion-cartoon):
+#   - package.json, src/, public/ (proyek Remotion, termasuk komposisi NiagaraEasy)
+#   - audio-niagara-easy60/voice-easy60.mp3 (narasi Casper, 58,272 dtk)
+#   - audio-niagara-easy60/easy60.ass (subtitle kata-per-kata, 193 event)
+#   - fonts/Montserrat-Black.ttf (font subtitle)
+# Video: 1.748 frame @30fps = 58,27 dtk. Chunk: 20 x ~88 frame.
+
+name: Render NiagaraEasy Paralel
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    name: Render chunk ${{ matrix.chunk }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+      fail-fast: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Hitung frame chunk
+        id: frames
+        run: |
+          CHUNK=${{ matrix.chunk }}
+          START=$((CHUNK * 88))
+          END=$((START + 87))
+          if [ "$END" -gt 1747 ]; then END=1747; fi
+          echo "start=$START" >> "$GITHUB_OUTPUT"
+          echo "end=$END" >> "$GITHUB_OUTPUT"
+          echo "Chunk $CHUNK: frame $START-$END"
+
+      - name: Render chunk
+        run: |
+          npx remotion render src/index.ts NiagaraEasy out/chunk-${{ matrix.chunk }}.mp4 \
+            --codec=h264 --crf 16 --concurrency=2 \
+            --frames=${{ steps.frames.outputs.start }}-${{ steps.frames.outputs.end }} \
+            --chromium-flags='{"enable-unsafe-swiftshader": true}' \
+            --timeout=180000
+
+      - name: Upload chunk
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.chunk }}
+          path: out/chunk-${{ matrix.chunk }}.mp4
+          retention-days: 1
+
+  stitch:
+    name: Jahit + suara + subtitle
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download semua chunk
+        uses: actions/download-artifact@v4
+        with:
+          path: chunks
+          merge-multiple: true
+
+      - name: Jahit video + mux suara + bakar subtitle
+        run: |
+          # daftar concat (urut chunk 0-19)
+          : > concat.txt
+          for i in $(seq 0 19); do
+            f="chunks/chunk-$i.mp4"
+            [ -f "$f" ] && echo "file '$f'" >> concat.txt
+          done
+          echo "Chunk yang dijahit:"; cat concat.txt
+          # jahit video
+          ffmpeg -y -v error -f concat -safe 0 -i concat.txt -c copy niagara-video.mp4
+          # mux suara Casper (58,272 dtk)
+          ffmpeg -y -v error -i niagara-video.mp4 -i audio-niagara-easy60/voice-easy60.mp3 \
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -shortest niagara.mp4
+          # bakar subtitle kata-per-kata
+          ffmpeg -y -v error -i niagara.mp4 \
+            -vf "subtitles=audio-niagara-easy60/easy60.ass:fontsdir=fonts" \
+            -c:v libx264 -preset veryfast -crf 16 -pix_fmt yuv420p -c:a copy "niagara-easy720p.mp4"
+          ffprobe -v error -show_entries format=duration -of csv=p=0 "niagara-easy720p.mp4"
+          ls -lh "niagara-easy720p.mp4"
+
+      - name: Upload video jadi
+        uses: actions/upload-artifact@v4
+        with:
+          name: niagara-easy720p
+          path: niagara-easy720p.mp4
+          retention-days: 7
