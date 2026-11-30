@@ -44,7 +44,7 @@ export const barrelPose = (tau: number): BarrelPose => {
     return { x: 0, y: -50.4 + 0.25 * Math.sin(tau * 2.5), z: 10 + (tau - (CAT_DROP + 1.4)) * 2, roll: 0.2, visible: true };
   }
   if (tau >= 24.5 && tau < DRIFT) { // Annie's barrel in the rowboat, waiting at Goat Island
-    return { x: -4, y: 0.35 + 0.05 * Math.sin(tau * 2), z: -45, roll: 0, visible: true };
+    return { x: -11.5, y: 0.35 + 0.05 * Math.sin(tau * 2), z: -45, roll: 0, visible: true };
   }
   if (tau >= DRIFT && tau < DROP) { // adrift: the river carries her toward Horseshoe Falls
     const u = easeOut((tau - DRIFT) / (DROP - DRIFT));
@@ -142,7 +142,7 @@ const S2b = (f: number) => dolly([20, 2, -14], [18, 1.5, -22], pushK(f, 330, 0.0
 // then a cut to the Goat Island rowboat as Annie climbs in (the crest cameras look away from the boat)
 const S3a = (f: number) => zoom([14, 18, -60], [0, 0, -20], 50, pushK(f, 490, 0.0012));
 const S3b = (f: number) => dolly([8, 3, -38], [0, 0.5, -8], pushK(f, 620, 0.0015), { fov: 46 }); // cut on the cat's drop (~630)
-const S3c = (f: number) => dolly([2, 2.5, -32], [-4, 1, -45], pushK(f, 700, 0.0015), { fov: 46 }); // Goat Island rowboat, Annie climbs in (714)
+const S3c = (f: number) => dolly([-4, 2.5, -32], [-11.5, 1, -45], pushK(f, 700, 0.0015), { fov: 46 }); // Goat Island rowboat, Annie climbs in (714)
 // shot 4 (snap): aerial of the drift, then the low falls shot as she goes over
 const S4a = (f: number) => dolly([20, 22, -70], [0, 0, -10], pushK(f, 855, 0.0012), { fov: 50 });
 const S4b = (f: number) => dolly([6, -38, 52], [0, -10, 3], pushK(f, 1027, 0.0015), { fov: 44 }); // cut on "went over the edge" (1027)
