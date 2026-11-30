@@ -6,7 +6,7 @@
 // everything for shot `id` at frame f (pure function of id + f).
 import * as THREE from "three";
 import { Batch, V, lam } from "./build";
-import { ctex } from "./paint";
+import { ctex, grass, rep } from "./paint";
 import { Pen } from "./toon";
 import { LIGHTS, LOOK, LightPreset } from "./lights";
 import { TONE, CHAR, twoTone, untone } from "./shade";
@@ -15,21 +15,39 @@ import { Pool, Actor, Fx, stage, CATGEO } from "./cast";
 import { FPS, D0, SHOTS, FALLS_Y, camAt, niagaraState, NiagaraState, V3, smooth, clamp01, FOREGROUND, ShotDef } from "./story";
 
 // ---------------- falls curtain texture (one-time canvas, cheap) ----------------
-// vertical white streaks over blue-green water: the curtain of Horseshoe Falls
+// vertical white streaks over bright blue water: the curtain of Horseshoe Falls.
+// v2: much brighter + higher contrast so the water READS as water (washed-out pale in v1).
 const fallsTex = () => ctex("falls", 512, 512, (g, r) => {
   const gr = g.createLinearGradient(0, 0, 0, 512);
-  gr.addColorStop(0, "#cfe8f2"); gr.addColorStop(0.25, "#9fd0e8"); gr.addColorStop(0.7, "#5a9ec4"); gr.addColorStop(1, "#3a7a9e");
+  gr.addColorStop(0, "#eaf7fd"); gr.addColorStop(0.22, "#a8d8ef"); gr.addColorStop(0.55, "#4f9ecb"); gr.addColorStop(0.85, "#2c7ba6"); gr.addColorStop(1, "#1f6a92");
   g.fillStyle = gr; g.fillRect(0, 0, 512, 512);
-  for (let k = 0; k < 90; k++) {
-    const x = r() * 512, w = 2 + r() * 10, y0 = r() * 200, drift = (r() - 0.5) * 40;
-    g.strokeStyle = r() < 0.6 ? "rgba(255,255,255,0.75)" : "rgba(220,240,250,0.55)";
+  for (let k = 0; k < 150; k++) {
+    const x = r() * 512, w = 3 + r() * 12, y0 = r() * 160, drift = (r() - 0.5) * 40;
+    g.strokeStyle = r() < 0.65 ? "rgba(255,255,255,0.92)" : "rgba(225,245,255,0.7)";
     g.lineWidth = w; g.lineCap = "round";
     g.beginPath(); g.moveTo(x, y0); g.lineTo(x + drift, 512); g.stroke();
   }
-  // foam band where the curtain hits the lower river (bottom rows of the texture)
-  for (let k = 0; k < 40; k++) {
-    g.fillStyle = "rgba(255,255,255,0.65)";
-    g.beginPath(); g.ellipse(r() * 512, 470 + r() * 42, 14 + r() * 30, 5 + r() * 9, 0, 0, 7); g.fill();
+  // thick bright foam band where the curtain hits the lower river (bottom rows of the texture)
+  for (let k = 0; k < 70; k++) {
+    g.fillStyle = "rgba(255,255,255,0.9)";
+    g.beginPath(); g.ellipse(r() * 512, 460 + r() * 52, 18 + r() * 38, 6 + r() * 11, 0, 0, 7); g.fill();
+  }
+});
+
+/** river flow texture: bright blue with white flow streaks + foam flecks (tiles along the flow) */
+const riverTex = () => ctex("riverFlow", 256, 256, (g, r) => {
+  const gr = g.createLinearGradient(0, 0, 256, 0);
+  gr.addColorStop(0, "#1e8ab8"); gr.addColorStop(0.5, "#2aa5cf"); gr.addColorStop(1, "#1e8ab8");
+  g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+  for (let k = 0; k < 46; k++) { // flow streaks running down the tile (v axis = flow direction)
+    const x = r() * 256, y = r() * 256, len = 30 + r() * 90;
+    g.strokeStyle = r() < 0.7 ? "rgba(255,255,255,0.55)" : "rgba(220,245,255,0.4)";
+    g.lineWidth = 1.5 + r() * 3; g.lineCap = "round";
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 6, y + len); g.stroke();
+  }
+  for (let k = 0; k < 26; k++) { // foam flecks
+    g.fillStyle = "rgba(255,255,255,0.75)";
+    g.beginPath(); g.ellipse(r() * 256, r() * 256, 3 + r() * 7, 2 + r() * 4, 0, 0, 7); g.fill();
   }
 });
 
@@ -127,47 +145,103 @@ export class World {
       blob(128, 78, 55); blob(78, 88, 42); blob(180, 88, 42); blob(128, 55, 38);
       const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
     })();
-    for (let i = 0; i < 3; i++) {
-      const a = (i / 3) * Math.PI * 2 + 0.5, d = 600;
+    for (let i = 0; i < 4; i++) {
+      const a = (i / 4) * Math.PI * 2 + 0.5, d = 600;
       const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: cloudTex, transparent: true, opacity: 0.95, depthWrite: false, fog: false }));
       const w = 150 + i * 40;
-      m.position.set(Math.cos(a) * d, 130 + i * 35, Math.sin(a) * d); m.scale.set(w, w / 2, 1);
+      m.position.set(Math.cos(a) * d, 130 + i * 30, Math.sin(a) * d); m.scale.set(w, w / 2, 1);
       m.layers.set(NOINK);
       this.clouds.push(m); R.add(m);
     }
 
-    // ---- ground: upper river, lower river, promenade + banks (FLAT colours, no HD textures) ----
+    // ---- ground: upper river, lower river, promenade + banks ----
+    // v2: rivers use the bright flow texture (white streaks = moving water), lawns use the painted
+    // grass texture (blades + 2-3 greens) instead of one flat colour, plus 3D grass tufts below.
     const b = new Batch();
     M.stone = lam("flatStone", () => ({ color: "#cbbfa6" }));
-    M.grass = lam("flatGrass", () => ({ color: "#6a9a4a" }));
+    M.grass = lam("grassTex", () => ({ map: rep(grass(), 1, 1) }));
+    M.grassDark = lam("grassTexDark", () => ({ map: rep(grass(), 1, 1), color: "#7fae62" }));
     M.dark = lam("darkGround", () => ({ color: "#5a6a4a" }));
-    const waterMat = twoTone(new THREE.MeshPhongMaterial({ color: "#2e6f8e", specular: "#7a9ab0", shininess: 80, transparent: true, opacity: 0.92 }), 0.15);
-    const waterLow = twoTone(new THREE.MeshPhongMaterial({ color: "#27617d", specular: "#7a9ab0", shininess: 80, transparent: true, opacity: 0.92 }), 0.15);
+    const waterMat = twoTone(new THREE.MeshPhongMaterial({ map: rep(riverTex(), 1, 1), color: "#7fd4ea", specular: "#cfeef8", shininess: 120, transparent: true, opacity: 0.95 }), 0.15);
+    const waterLow = twoTone(new THREE.MeshPhongMaterial({ map: rep(riverTex(), 1, 1), color: "#6fc4de", specular: "#cfeef8", shininess: 120, transparent: true, opacity: 0.95 }), 0.15);
     // upper river (y = 0), running toward the crest at z = 0
     const up = new THREE.Mesh(quadUp(-60, 60, -120, 0, 60, 60), waterMat);
     up.receiveShadow = true; R.add(up);
     // lower river (y = -51), below the falls
     const low = new THREE.Mesh(quadUp(-60, 60, 0, 140, 60, 70, FALLS_Y), waterLow);
     low.receiveShadow = true; R.add(low);
-    // east promenade (stone strip + grass bank) and west bank, both at y = 0
-    b.add(quadUp(12, 18, -70, 60, 3, 65, 0.02), M.stone); // promenade walk
-    b.add(quadUp(18, 34, -70, 60, 8, 65), M.grass); // east lawn
-    b.add(quadUp(-34, -12, -70, 20, 11, 45), M.grass); // west bank
-    b.add(quadUp(-300, 300, -120, -70, 150, 12, -0.06), M.dark); // ground past the far end
+    // east promenade (stone strip + grass bank) and west bank, both ABOVE the river (y = 0.15/0.18):
+    // v2-bugfix — lawns used to sit at y = 0, exactly coplanar with the river, and overlapped it in
+    // x 18..34 / -34..-12, z -70..0 -> Z-FIGHTING (grass flickered and vanished where water won).
+    b.add(quadUp(12, 18, -70, 60, 3, 65, 0.18), M.stone); // promenade walk
+    b.add(quadUp(18, 34, -70, 60, 8, 65, 0.15), M.grass); // east lawn
+    b.add(quadUp(-34, -12, -70, 20, 11, 45, 0.15), M.grass); // west bank
+    b.add(quadUp(-300, 300, -120, -70, 150, 12, -0.3), M.dark); // ground past the far end (well below the river)
     b.add(quadUp(12, 34, 60, 140, 11, 40, -0.06), M.dark); // ground past the lower river
     // Goat Island in the upper river (where the rowboat waits)
     b.add(quadUp(-10, -2, -62, -20, 4, 21, 0.3), M.grass);
-    // 2 simple flat trees (trunk + 2 green spheres each) on the east bank + Goat Island
+    // v2: trees brighter + bushier (3 leaf balls each); grass tufts along the lawn edges so the
+    // grass reads as 3D grass, not a flat green wedge (tufts merged into the batch = 2 meshes).
     const trunkM = lam("treeTrunk", () => ({ color: "#6e4b33" }));
-    const leafM = twoTone(new THREE.MeshLambertMaterial({ color: "#4c8a37" }), 0.15);
+    const leafM = twoTone(new THREE.MeshLambertMaterial({ color: "#57a844" }), 0.15);
     for (const [tx, tz, th] of [[26, -40, 9], [-16, -55, 7]] as const) {
       const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.35, th * 0.4, 8), trunkM);
-      trunk.position.set(tx, th * 0.2, tz); trunk.castShadow = true;
+      trunk.position.set(tx, 0.15 + th * 0.2, tz); trunk.castShadow = true;
       R.add(trunk);
-      for (const [ox, oy, oz, r] of [[0, th * 0.55, 0, th * 0.28], [0.4, th * 0.42, 0.2, th * 0.18]] as const) {
+      for (const [ox, oy, oz, r] of [[0, th * 0.55, 0, th * 0.28], [0.4, th * 0.42, 0.2, th * 0.18], [-0.35, th * 0.45, -0.15, th * 0.16]] as const) {
         const leaf = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 10), leafM);
-        leaf.position.set(tx + ox, oy, tz + oz); leaf.castShadow = true;
+        leaf.position.set(tx + ox, 0.15 + oy, tz + oz); leaf.castShadow = true;
         R.add(leaf);
+      }
+    }
+    // v2-bugfix: tufts BIGGER + rounder (8 segments, not 5 = no pyramid look) + lighter greens,
+    // seated ON the raised lawn (y = 0.15 + half height) so no base coplanar with the ground.
+    const tuftGeo = new THREE.ConeGeometry(0.4, 0.9, 8);
+    const tuftA = lam("tuftA", () => ({ color: "#7cc45e" }));
+    const tuftB = lam("tuftB", () => ({ color: "#63b04a" }));
+    const tuftSpots: [number, number, number][] = [ // [x, z, scale] on the lawn + Goat Island (kept off the promenade camera lines)
+      [26, -55, 1.2], [28, -30, 1], [27, -5, 1.3], [30, 15, 1], [32, -45, 1.1], [33, -10, 1.2], [31, 30, 1],
+      [33, 45, 1], [-13, -5, 1.1], [-20, 5, 1], [-30, -30, 1.2], [-28, 10, 1], [-8, -58, 1], [-4, -25, 1.1],
+      [14, -65, 1], [16, 55, 1], [-12, -65, 1],
+      [25, -48, 1.4], [26, -18, 1.2], [25, 8, 1.4], [29, 42, 1.3], [28, -58, 1.2], [-6, -45, 1.3], [-24, -18, 1.2], [32, 22, 1.3],
+      [22, -62, 1.3], [29, -52, 1], [24, 25, 1.4], [31, -22, 1], [-16, -12, 1.2], [-22, 14, 1.3], [-9, -50, 1.2], [20, 52, 1.2],
+    ];
+    tuftSpots.forEach(([tx, tz, ts], i) => {
+      const m4 = new THREE.Matrix4().compose(new THREE.Vector3(tx, 0.15 + 0.45 * ts, tz), new THREE.Quaternion(), new THREE.Vector3(ts, ts, ts));
+      b.add(tuftGeo, i % 2 ? tuftA : tuftB, m4);
+    });
+    // v2-full: round bushes on the lawn + Goat Island (merged, leaf material = 1 mesh), seated on the raised lawn
+    const bushGeo = new THREE.SphereGeometry(1, 12, 8);
+    for (const [bx, bz, s] of [[24, -20, 1.1], [30, 10, 1.3], [20, 40, 1], [-6, -35, 1.2], [-25, -10, 1.1]] as const) {
+      b.add(bushGeo, leafM, new THREE.Matrix4().compose(new THREE.Vector3(bx, 0.15 + 0.55 * s, bz), new THREE.Quaternion(), new THREE.Vector3(s, s * 0.65, s)));
+    }
+    // v2-full: promenade railing (river side, two open gaps where Annie stands) + 2 lamp posts (1901)
+    // seated on the raised promenade (y = 0.18)
+    const railIronM = lam("promIron", () => ({ color: "#3a3a40" }));
+    const postGeo = new THREE.BoxGeometry(0.09, 1.1, 0.09);
+    const railGeo = new THREE.BoxGeometry(0.07, 0.07, 1);
+    for (const [z0, z1] of [[-60, -38], [18, 50]] as const) {
+      for (let z = z0; z <= z1; z += 5) {
+        b.add(postGeo, railIronM, new THREE.Matrix4().makeTranslation(12.5, 0.73, z));
+      }
+      for (const ry of [0.78, 1.23]) {
+        const m4 = new THREE.Matrix4().compose(new THREE.Vector3(12.5, ry, (z0 + z1) / 2), new THREE.Quaternion(), new THREE.Vector3(1, 1, z1 - z0));
+        b.add(railGeo, railIronM, m4);
+      }
+    }
+    for (const lz of [-45, 25]) {
+      b.add(new THREE.CylinderGeometry(0.06, 0.09, 3, 8), railIronM, new THREE.Matrix4().makeTranslation(13.5, 1.68, lz));
+      b.add(new THREE.SphereGeometry(0.22, 10, 8), railIronM, new THREE.Matrix4().makeTranslation(13.5, 3.28, lz));
+    }
+    // v2-full: birds in the sky (flat dark V shapes, merged = 1 mesh)
+    const birdM = lam("birdDark", () => ({ color: "#2a2a30" }));
+    const wingGeo = new THREE.BoxGeometry(0.9, 0.06, 0.18);
+    for (const [bx, by, bz, yaw] of [[-25, 55, -70, 0.4], [20, 65, -30, -0.3], [-5, 50, 40, 0.9], [35, 60, 10, -0.8]] as const) {
+      for (const s of [-1, 1]) {
+        const m4 = new THREE.Matrix4().compose(new THREE.Vector3(bx, by, bz),
+          new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), yaw + s * 0.5),
+          new THREE.Vector3(1, 1, 1));
+        b.add(wingGeo, birdM, m4);
       }
     }
     b.build(R);
@@ -182,28 +256,43 @@ export class World {
       twoTone(new THREE.MeshLambertMaterial({ color: "#f2fbff" }), 0.15));
     lip.position.set(0, 0.1, 0.5);
     falls.add(lip);
-    const rockM = twoTone(new THREE.MeshLambertMaterial({ color: "#6a5a48" }), 0.15);
+    const rockM = twoTone(new THREE.MeshLambertMaterial({ color: "#57483a" }), 0.15);
     for (const sx of [-1, 1]) {
       const rock = new THREE.Mesh(new THREE.BoxGeometry(22, 51, 5), rockM);
       rock.position.set(sx * 49, FALLS_Y / 2, 0); rock.castShadow = true; rock.receiveShadow = true;
       falls.add(rock);
-      const cap = new THREE.Mesh(new THREE.BoxGeometry(22, 1.2, 6), lam("cliffGrass", () => ({ color: "#4c8a37" })));
+      const cap = new THREE.Mesh(new THREE.BoxGeometry(22, 1.2, 6), lam("cliffGrass", () => ({ color: "#57a844" })));
       cap.position.set(sx * 49, 0.6, 0);
       falls.add(cap);
     }
     this.fallsGroup = falls;
     R.add(falls);
 
-    // ---- foam where the falls hit the lower river ----
-    const foamM = twoTone(new THREE.MeshLambertMaterial({ color: "#eef7fb", transparent: true, opacity: 0.85 }), 0.15);
-    this.foamMesh = new THREE.Mesh(new THREE.BoxGeometry(70, 0.4, 18), foamM);
-    this.foamMesh.position.set(0, FALLS_Y + 0.2, 10);
+    // ---- foam where the falls hit the lower river (v2: wider, whiter, thicker) ----
+    const foamM = twoTone(new THREE.MeshLambertMaterial({ color: "#f6fcff", transparent: true, opacity: 0.95 }), 0.15);
+    this.foamMesh = new THREE.Mesh(new THREE.BoxGeometry(76, 0.5, 24), foamM);
+    this.foamMesh.position.set(0, FALLS_Y + 0.2, 12);
     R.add(this.foamMesh);
+    // foam blobs + dark boulders at the foot of the falls (one merged batch = 2 meshes)
+    const fb = new Batch();
+    const blobGeo = new THREE.SphereGeometry(1, 12, 8);
+    for (const [bx, bz, s, sy] of [[-28, 8, 5, 1.2], [-12, 16, 6.5, 1.5], [4, 10, 5.5, 1.3], [18, 18, 6, 1.4], [30, 8, 4.5, 1.1]] as const) {
+      fb.add(blobGeo, foamM, new THREE.Matrix4().compose(new THREE.Vector3(bx, FALLS_Y + 0.3, bz), new THREE.Quaternion(), new THREE.Vector3(s, sy, s * 0.7)));
+    }
+    const boulderM = twoTone(new THREE.MeshLambertMaterial({ color: "#453d36" }), 0.15);
+    for (const [bx, bz, s] of [[-38, 20, 3.2], [38, 22, 2.6]] as const) {
+      fb.add(blobGeo, boulderM, new THREE.Matrix4().compose(new THREE.Vector3(bx, FALLS_Y + 0.8, bz), new THREE.Quaternion(), new THREE.Vector3(s, s * 0.7, s)));
+    }
+    // v2-full: rocks on the river banks (same boulder material, no extra mesh)
+    for (const [bx, bz, s] of [[12.5, -20, 1.4], [13, 30, 1.1], [-12, -15, 1.2], [-10.5, -40, 1]] as const) {
+      fb.add(blobGeo, boulderM, new THREE.Matrix4().compose(new THREE.Vector3(bx, 0.3, bz), new THREE.Quaternion(), new THREE.Vector3(s, s * 0.6, s)));
+    }
+    fb.build(R);
 
-    // ---- the barrel "Queen of the Mist": oak, iron hoops, lid (posed per frame from story.ts) ----
+    // ---- the barrel "Queen of the Mist": warm oak, dark iron hoops (v2: warmer + more contrast) ----
     const barrel = new THREE.Group();
-    const oakM = lam("barrelOak", () => ({ color: "#8a5a3c" }));
-    const ironM = twoTone(new THREE.MeshPhongMaterial({ color: "#3a3a3a", specular: "#6a6a6a", shininess: 30 }), 0.15);
+    const oakM = lam("barrelOak", () => ({ color: "#9c6537" }));
+    const ironM = twoTone(new THREE.MeshPhongMaterial({ color: "#26262a", specular: "#6a6a6a", shininess: 30 }), 0.15);
     const bblBody = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 1.4, 16), oakM);
     bblBody.position.y = 0.7; bblBody.castShadow = true; bblBody.receiveShadow = true;
     barrel.add(bblBody);
@@ -272,13 +361,13 @@ export class World {
     this.anvilGroup = anvil;
     R.add(anvil);
 
-    // ---- mist at the foot of the falls (4 puffs, thicker after the drop) ----
+    // ---- mist at the foot of the falls (v2: 6 puffs, whiter, thicker) ----
     const mistT = smokeTex();
-    for (let k = 0; k < 4; k++) {
-      const mat = new THREE.MeshLambertMaterial({ map: mistT, transparent: true, depthWrite: false, color: "#eef4f8" });
+    for (let k = 0; k < 6; k++) {
+      const mat = new THREE.MeshLambertMaterial({ map: mistT, transparent: true, depthWrite: false, color: "#ffffff" });
       const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
       m.layers.set(NOINK);
-      this.mist.push({ m, mat, base: [-18 + k * 12, 0, 8 + (k % 2) * 5] as V3, k: k / 4 }); R.add(m);
+      this.mist.push({ m, mat, base: [-24 + k * 10, 0, 8 + (k % 2) * 5] as V3, k: k / 6 }); R.add(m);
     }
   }
 
@@ -354,9 +443,9 @@ export class World {
     this.barrelGroup.visible = m.barrel.visible;
     this.barrelGroup.position.set(m.barrel.x, m.barrel.y, m.barrel.z);
     this.barrelGroup.rotation.set(0, 0, m.barrel.roll);
-    // ---- rowboat at Goat Island (shot 3 only) ----
+    // ---- rowboat at Goat Island (shot 3 only) — floating in the river just off the island shore ----
     this.boatGroup.visible = id === 3;
-    this.boatGroup.position.set(-4, 0.05 * Math.sin(t * 1.5), -45);
+    this.boatGroup.position.set(-11.5, 0.05 * Math.sin(t * 1.5), -45);
     // ---- explanation set pieces (shot 6 only) ----
     this.eggGroup.visible = id === 6;
     this.anvilGroup.visible = id === 6;
@@ -365,7 +454,7 @@ export class World {
       const u = (t * 0.12 + mi.k) % 1, sz = 6 + u * 16;
       mi.m.position.set(mi.base[0] + Math.sin(t * 0.4 + mi.k * 9) * 2, FALLS_Y + 2 + u * 12, mi.base[2]);
       mi.m.scale.set(sz, sz * 0.8, 1); mi.m.quaternion.copy(cam.quaternion);
-      mi.mat.opacity = 0.6 * m.mist * (1 - u) ** 1.1;
+      mi.mat.opacity = 0.75 * m.mist * (1 - u) ** 1.1;
     }
     // ---- foam at the foot of the falls ----
     const fp = 1 + 0.06 * Math.sin(t * 2.4);
