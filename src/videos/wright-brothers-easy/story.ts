@@ -209,12 +209,12 @@ const CAMS: Record<number, Key[]> = {
   ],
   3: [
     { f: 529, s: S3a },
-    { f: 700, dur: 40, s: S3b }, // slowed 24 -> 40 f (QA whip 23.63-24.10 s, 1 Des 2026); ends 740, before the S3c cut at 760
+    { f: 700, cut: true, s: S3b }, // CUT (was 40 f glide, still YDIF 18.6: 44 m dolly is a big jump) per skill "big jumps are cuts"; lands 16 f before the coin toss (716)
     { f: 760, cut: true, s: S3c }, // cut to the crash + repairs (751)
   ],
   4: [
     { f: 926, s: S4a },
-    { f: 1060, dur: 40, s: S4b }, // slowed 24 -> 40 f (QA whip 35.67-35.83 s, 1 Des 2026); liftoff kick at 1082 rides mid-glide
+    { f: 1060, cut: true, s: S4b }, // CUT (was 40 f glide + fast Flyer roll past the lens, YDIF 26.9): 30 m camera + 20 m look jump -> hard cut per skill; liftoff kick at 1082 rides on the static wide
     { f: 1180, dur: 24, s: S4c },
   ],
   5: [{ f: 1366, s: S5a }],
