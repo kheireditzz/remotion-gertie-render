@@ -5,8 +5,8 @@
 // One three.js scene posed per frame from the story timeline (story.ts). update(id, f, camera) poses
 // everything for shot `id` at frame f (pure function of id + f).
 import * as THREE from "three";
-import { Batch, V, lam } from "./build";
-import { ctex, grass, rep } from "./paint";
+import { Batch, V, lam, house } from "./build";
+import { ctex, grass, rep, stoneHD } from "./paint";
 import { Pen } from "./toon";
 import { LIGHTS, LOOK, LightPreset } from "./lights";
 import { TONE, CHAR, twoTone, untone } from "./shade";
@@ -19,11 +19,11 @@ import { FPS, D0, SHOTS, FALLS_Y, camAt, niagaraState, NiagaraState, V3, smooth,
 // v2: much brighter + higher contrast so the water READS as water (washed-out pale in v1).
 const fallsTex = () => ctex("falls", 512, 512, (g, r) => {
   const gr = g.createLinearGradient(0, 0, 0, 512);
-  gr.addColorStop(0, "#eaf7fd"); gr.addColorStop(0.22, "#a8d8ef"); gr.addColorStop(0.55, "#4f9ecb"); gr.addColorStop(0.85, "#2c7ba6"); gr.addColorStop(1, "#1f6a92");
+  gr.addColorStop(0, "#d8f0fa"); gr.addColorStop(0.22, "#8ec8e8"); gr.addColorStop(0.55, "#3d94c6"); gr.addColorStop(0.85, "#22739f"); gr.addColorStop(1, "#175e85");
   g.fillStyle = gr; g.fillRect(0, 0, 512, 512);
   for (let k = 0; k < 150; k++) {
-    const x = r() * 512, w = 3 + r() * 12, y0 = r() * 160, drift = (r() - 0.5) * 40;
-    g.strokeStyle = r() < 0.65 ? "rgba(255,255,255,0.92)" : "rgba(225,245,255,0.7)";
+    const x = r() * 512, w = 4 + r() * 14, y0 = r() * 160, drift = (r() - 0.5) * 40;
+    g.strokeStyle = r() < 0.65 ? "rgba(255,255,255,0.95)" : "rgba(225,245,255,0.8)";
     g.lineWidth = w; g.lineCap = "round";
     g.beginPath(); g.moveTo(x, y0); g.lineTo(x + drift, 512); g.stroke();
   }
@@ -34,20 +34,25 @@ const fallsTex = () => ctex("falls", 512, 512, (g, r) => {
   }
 });
 
-/** river flow texture: bright blue with white flow streaks + foam flecks (tiles along the flow) */
+/** river flow texture: bright blue with LONG sparse white flow streaks + foam patches (tiles along the flow).
+ *  v3: was 46 short dense streaks that aliased into flat vertical LINES from above — now 24 long soft streaks. */
 const riverTex = () => ctex("riverFlow", 256, 256, (g, r) => {
   const gr = g.createLinearGradient(0, 0, 256, 0);
   gr.addColorStop(0, "#1e8ab8"); gr.addColorStop(0.5, "#2aa5cf"); gr.addColorStop(1, "#1e8ab8");
   g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
-  for (let k = 0; k < 46; k++) { // flow streaks running down the tile (v axis = flow direction)
-    const x = r() * 256, y = r() * 256, len = 30 + r() * 90;
-    g.strokeStyle = r() < 0.7 ? "rgba(255,255,255,0.55)" : "rgba(220,245,255,0.4)";
-    g.lineWidth = 1.5 + r() * 3; g.lineCap = "round";
-    g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 6, y + len); g.stroke();
+  for (let k = 0; k < 24; k++) { // flow streaks running down the tile (v axis = flow direction): long + soft
+    const x = r() * 256, y = r() * 256, len = 60 + r() * 110;
+    g.strokeStyle = r() < 0.7 ? "rgba(255,255,255,0.38)" : "rgba(220,245,255,0.3)";
+    g.lineWidth = 2 + r() * 3; g.lineCap = "round";
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 8, y + len); g.stroke();
   }
-  for (let k = 0; k < 26; k++) { // foam flecks
-    g.fillStyle = "rgba(255,255,255,0.75)";
+  for (let k = 0; k < 18; k++) { // foam flecks
+    g.fillStyle = "rgba(255,255,255,0.6)";
     g.beginPath(); g.ellipse(r() * 256, r() * 256, 3 + r() * 7, 2 + r() * 4, 0, 0, 7); g.fill();
+  }
+  for (let k = 0; k < 8; k++) { // bigger foam patches so the water reads as moving water, not flat paint
+    g.fillStyle = "rgba(255,255,255,0.45)";
+    g.beginPath(); g.ellipse(r() * 256, r() * 256, 10 + r() * 14, 4 + r() * 6, 0, 0, 7); g.fill();
   }
 });
 
@@ -153,12 +158,20 @@ export class World {
       m.layers.set(NOINK);
       this.clouds.push(m); R.add(m);
     }
+    // v3: 3 closer, bigger clouds in the main view directions (the 4 far ones read as specks)
+    for (const [a, cy, w] of [[-Math.PI / 2, 110, 260], [Math.PI / 2, 130, 300], [Math.PI, 100, 240]] as const) {
+      const d = 320;
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: cloudTex, transparent: true, opacity: 0.95, depthWrite: false, fog: false }));
+      m.position.set(Math.cos(a) * d, cy, Math.sin(a) * d); m.scale.set(w, w / 2, 1);
+      m.layers.set(NOINK);
+      this.clouds.push(m); R.add(m);
+    }
 
     // ---- ground: upper river, lower river, promenade + banks ----
     // v2: rivers use the bright flow texture (white streaks = moving water), lawns use the painted
     // grass texture (blades + 2-3 greens) instead of one flat colour, plus 3D grass tufts below.
     const b = new Batch();
-    M.stone = lam("flatStone", () => ({ color: "#cbbfa6" }));
+    M.stone = lam("promStone", () => ({ map: stoneHD("promStone") })); // v3: painted stone tiles, not flat beige
     M.grass = lam("grassTex", () => ({ map: rep(grass(), 1, 1) }));
     M.grassDark = lam("grassTexDark", () => ({ map: rep(grass(), 1, 1), color: "#7fae62" }));
     M.dark = lam("darkGround", () => ({ color: "#5a6a4a" }));
@@ -194,6 +207,20 @@ export class World {
         R.add(leaf);
       }
     }
+    // v3: 9 more trees, merged into the batch (2 meshes for all): promenade edge (right of the flipped
+    // shore shots), Goat Island (behind the explanation set), west bank
+    const trunkGeo = new THREE.CylinderGeometry(0.25, 0.35, 1, 8);
+    const leafGeo = new THREE.SphereGeometry(1, 12, 10);
+    for (const [tx, tz, th] of [
+      [24, -40, 8], [24, -8, 7], [25, 2, 9],
+      [-3, -55, 7], [-14, -55, 8], [-6, -52, 6],
+      [-16, -45, 9], [-20, -25, 8], [-15, -5, 7],
+    ] as const) {
+      b.add(trunkGeo, trunkM, new THREE.Matrix4().compose(new THREE.Vector3(tx, 0.15 + th * 0.2, tz), new THREE.Quaternion(), new THREE.Vector3(1, th * 0.4, 1)));
+      for (const [ox, oy, oz, r] of [[0, th * 0.55, 0, th * 0.28], [0.4, th * 0.42, 0.2, th * 0.18], [-0.35, th * 0.45, -0.15, th * 0.16]] as const) {
+        b.add(leafGeo, leafM, new THREE.Matrix4().compose(new THREE.Vector3(tx + ox, 0.15 + oy, tz + oz), new THREE.Quaternion(), new THREE.Vector3(r, r, r)));
+      }
+    }
     // v2-bugfix: tufts BIGGER + rounder (8 segments, not 5 = no pyramid look) + lighter greens,
     // seated ON the raised lawn (y = 0.15 + half height) so no base coplanar with the ground.
     const tuftGeo = new THREE.ConeGeometry(0.4, 0.9, 8);
@@ -205,6 +232,10 @@ export class World {
       [14, -65, 1], [16, 55, 1], [-12, -65, 1],
       [25, -48, 1.4], [26, -18, 1.2], [25, 8, 1.4], [29, 42, 1.3], [28, -58, 1.2], [-6, -45, 1.3], [-24, -18, 1.2], [32, 22, 1.3],
       [22, -62, 1.3], [29, -52, 1], [24, 25, 1.4], [31, -22, 1], [-16, -12, 1.2], [-22, 14, 1.3], [-9, -50, 1.2], [20, 52, 1.2],
+      // v3: more + bigger tufts along the promenade lawn edge, Goat Island, west bank (was 33 small tufts)
+      [20, -28, 1.5], [21, -16, 1.4], [20, -8, 1.5], [22, -38, 1.4], [19, 28, 1.4], [21, 48, 1.3],
+      [-5, -55, 1.4], [-7, -35, 1.5], [-3, -24, 1.3], [-14, -48, 1.4], [-18, -28, 1.5], [-13, -2, 1.4],
+      [24, -52, 1.5], [26, -24, 1.4], [25, 18, 1.5], [27, 38, 1.4], [19, -42, 1.4], [23, 12, 1.5],
     ];
     tuftSpots.forEach(([tx, tz, ts], i) => {
       const m4 = new THREE.Matrix4().compose(new THREE.Vector3(tx, 0.15 + 0.45 * ts, tz), new THREE.Quaternion(), new THREE.Vector3(ts, ts, ts));
@@ -212,7 +243,7 @@ export class World {
     });
     // v2-full: round bushes on the lawn + Goat Island (merged, leaf material = 1 mesh), seated on the raised lawn
     const bushGeo = new THREE.SphereGeometry(1, 12, 8);
-    for (const [bx, bz, s] of [[24, -20, 1.1], [30, 10, 1.3], [20, 40, 1], [-6, -35, 1.2], [-25, -10, 1.1]] as const) {
+    for (const [bx, bz, s] of [[24, -20, 1.1], [30, 10, 1.3], [20, 40, 1], [-4, -42, 1.2], [-25, -10, 1.1], [22, -24, 1.2], [20, 18, 1.3], [-9, -24, 1.2], [-18, -38, 1.3], [-14, 8, 1.1]] as const) { // v3g: bush (-6,-35) moved south so it no longer blocks Annie in shot 6
       b.add(bushGeo, leafM, new THREE.Matrix4().compose(new THREE.Vector3(bx, 0.15 + 0.55 * s, bz), new THREE.Quaternion(), new THREE.Vector3(s, s * 0.65, s)));
     }
     // v2-full: promenade railing (river side, two open gaps where Annie stands) + 2 lamp posts (1901)
@@ -244,6 +275,18 @@ export class World {
         b.add(wingGeo, birdM, m4);
       }
     }
+    // v3: houses on the west bank (visible from the Goat Island / explanation cameras) —
+    // gabled, warm, chimneys; house() skips any that would block a shot
+    house(b, -24, -48, Math.PI / 2, 7, 8, 5.5, 0, 0.15);
+    house(b, -28, -30, Math.PI / 2, 6, 7, 5, 2, 0.15);
+    house(b, -20, -58, Math.PI / 2, 7, 8, 6, 4, 0.15);
+    // v3: a bench + crates on the promenade (dressing for the postcard stall, shot 7)
+    const woodM = lam("benchWood", () => ({ color: "#6e4b33" }));
+    b.add(new THREE.BoxGeometry(2.2, 0.12, 0.6), woodM, new THREE.Matrix4().makeTranslation(20, 0.62, -21));
+    b.add(new THREE.BoxGeometry(2.2, 0.5, 0.08), woodM, new THREE.Matrix4().makeTranslation(20, 1.05, -21.3));
+    for (const lx of [19.1, 20.9]) b.add(new THREE.BoxGeometry(0.1, 0.5, 0.55), woodM, new THREE.Matrix4().makeTranslation(lx, 0.4, -21));
+    b.add(new THREE.BoxGeometry(0.55, 0.55, 0.55), woodM, new THREE.Matrix4().makeTranslation(18.8, 0.42, -25.8));
+    b.add(new THREE.BoxGeometry(0.45, 0.45, 0.45), woodM, new THREE.Matrix4().makeTranslation(19.4, 0.38, -25.4));
     b.build(R);
 
     // ---- Horseshoe Falls: ONE curtain layer, the crest foam lip, the rock cliff at each side ----
@@ -252,7 +295,7 @@ export class World {
       twoTone(new THREE.MeshLambertMaterial({ map: fallsTex(), side: THREE.DoubleSide }), 0.15));
     curtain.position.set(0, FALLS_Y / 2, 0.5);
     falls.add(curtain);
-    const lip = new THREE.Mesh(new THREE.BoxGeometry(76, 0.9, 2.5),
+    const lip = new THREE.Mesh(new THREE.BoxGeometry(76, 0.5, 2.5),
       twoTone(new THREE.MeshLambertMaterial({ color: "#f2fbff" }), 0.15));
     lip.position.set(0, 0.1, 0.5);
     falls.add(lip);
@@ -273,6 +316,10 @@ export class World {
     this.foamMesh = new THREE.Mesh(new THREE.BoxGeometry(76, 0.5, 24), foamM);
     this.foamMesh.position.set(0, FALLS_Y + 0.2, 12);
     R.add(this.foamMesh);
+    // v3: foam strip along the crest lip so the top of the falls reads as white water from above
+    const crestFoam = new THREE.Mesh(new THREE.BoxGeometry(76, 0.25, 5), foamM);
+    crestFoam.position.set(0, 0.15, -1.5);
+    R.add(crestFoam);
     // foam blobs + dark boulders at the foot of the falls (one merged batch = 2 meshes)
     const fb = new Batch();
     const blobGeo = new THREE.SphereGeometry(1, 12, 8);
@@ -284,8 +331,13 @@ export class World {
       fb.add(blobGeo, boulderM, new THREE.Matrix4().compose(new THREE.Vector3(bx, FALLS_Y + 0.8, bz), new THREE.Quaternion(), new THREE.Vector3(s, s * 0.7, s)));
     }
     // v2-full: rocks on the river banks (same boulder material, no extra mesh)
-    for (const [bx, bz, s] of [[12.5, -20, 1.4], [13, 30, 1.1], [-12, -15, 1.2], [-10.5, -40, 1]] as const) {
+    for (const [bx, bz, s] of [[12.5, -20, 1.4], [13, 30, 1.1], [-12, -15, 1.2], [-14, -44, 1]] as const) { // v3g: rock (-10.5,-40) moved south-west so it no longer blocks Annie in shot 6
       fb.add(blobGeo, boulderM, new THREE.Matrix4().compose(new THREE.Vector3(bx, 0.3, bz), new THREE.Quaternion(), new THREE.Vector3(s, s * 0.6, s)));
+    }
+    // v3: rocks poking out of the upper river WEST of the drift path (was x 4..6: right under the
+    // tracking cameras at x 10, filling the foreground as giant dark blobs)
+    for (const [bx, bz, s] of [[-8, -32, 1.6], [-10, -20, 1.9], [-12, -10, 1.3], [-12, -38, 1.5], [-8, -46, 1.2]] as const) {
+      fb.add(blobGeo, boulderM, new THREE.Matrix4().compose(new THREE.Vector3(bx, 0.25, bz), new THREE.Quaternion(), new THREE.Vector3(s, s * 0.55, s)));
     }
     fb.build(R);
 
@@ -335,39 +387,39 @@ export class World {
     // ---- explanation set pieces (shot 6 only): an egg in a padded box + the anvil ----
     const egg = new THREE.Group();
     const boxM = lam("eggBox", () => ({ color: "#a8724a" }));
-    const ebox = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.35, 0.7), boxM);
-    ebox.position.y = 0.18; ebox.castShadow = true;
+    const ebox = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.4, 0.8), boxM);
+    ebox.position.y = 0.2; ebox.castShadow = true;
     egg.add(ebox);
-    const eggBall = new THREE.Mesh(new THREE.SphereGeometry(0.22, 16, 12), lam("eggShell", () => ({ color: "#f6ead0" })));
-    eggBall.position.y = 0.5; eggBall.scale.set(1, 1.3, 1); eggBall.castShadow = true;
+    const eggBall = new THREE.Mesh(new THREE.SphereGeometry(0.3, 16, 12), lam("eggShell", () => ({ color: "#f6ead0" })));
+    eggBall.position.y = 0.62; eggBall.scale.set(1, 1.3, 1); eggBall.castShadow = true;
     egg.add(eggBall);
-    egg.position.set(0, 0, -24);
+    egg.position.set(-6.8, 0, -28); // v3: on Goat Island (was floating on the river at x 0)
     egg.visible = false;
     this.eggGroup = egg;
     R.add(egg);
     const anvil = new THREE.Group();
     const anvM = twoTone(new THREE.MeshPhongMaterial({ color: "#2a2a2e", specular: "#5a5a5a", shininess: 40 }), 0.15);
-    const aBase = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.15, 0.3), anvM);
-    aBase.position.y = 0.08;
+    const aBase = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.21, 0.42), anvM);
+    aBase.position.y = 0.11;
     anvil.add(aBase);
-    const aBody = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.25, 0.25), anvM);
-    aBody.position.y = 0.28; aBody.castShadow = true;
+    const aBody = new THREE.Mesh(new THREE.BoxGeometry(0.49, 0.35, 0.35), anvM);
+    aBody.position.y = 0.39; aBody.castShadow = true;
     anvil.add(aBody);
-    const aHorn = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.11, 0.4, 10), anvM);
-    aHorn.rotation.z = Math.PI / 2; aHorn.position.set(0.35, 0.4, 0);
+    const aHorn = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.15, 0.56, 10), anvM);
+    aHorn.rotation.z = Math.PI / 2; aHorn.position.set(0.49, 0.56, 0);
     anvil.add(aHorn);
-    anvil.position.set(2, 0, -24);
+    anvil.position.set(-2.8, 0, -28); // v3: on Goat Island (was floating on the river at x 2)
     anvil.visible = false;
     this.anvilGroup = anvil;
     R.add(anvil);
 
-    // ---- mist at the foot of the falls (v2: 6 puffs, whiter, thicker) ----
+    // ---- mist at the foot of the falls (v2: 6 puffs, whiter, thicker; v3: 8 puffs) ----
     const mistT = smokeTex();
-    for (let k = 0; k < 6; k++) {
+    for (let k = 0; k < 8; k++) {
       const mat = new THREE.MeshLambertMaterial({ map: mistT, transparent: true, depthWrite: false, color: "#ffffff" });
       const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
       m.layers.set(NOINK);
-      this.mist.push({ m, mat, base: [-24 + k * 10, 0, 8 + (k % 2) * 5] as V3, k: k / 6 }); R.add(m);
+      this.mist.push({ m, mat, base: [-28 + k * 8, 0, 8 + (k % 2) * 5] as V3, k: k / 8 }); R.add(m);
     }
   }
 

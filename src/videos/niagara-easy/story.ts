@@ -58,13 +58,15 @@ export const barrelPose = (tau: number): BarrelPose => {
     return { x: 0, y: -50.4 + 0.3 * Math.sin(tau * 2.2), z: 11 + (tau - (DROP + 1.5)) * 2.2, roll: 0.25, visible: true };
   }
   if (tau >= LUCKILY && tau < 46.24) { // back on the shore beside Annie for the deadpan (no manager steal in EASY)
-    return { x: 16.5, y: 0.4, z: -16, roll: 0, visible: true };
+    // v3: moved left + toward the camera so it reads BESIDE seated Annie, never on her head
+    return { x: 16.5, y: 0.4, z: -17, roll: 0, visible: true };
   }
   if (tau >= LUCKILY + 7.32 && tau < 52.46) { // the explanation: barrel close-up, beside the egg box (46.24-52.46)
-    return { x: 1.2, y: 0.4, z: -24, roll: 0, visible: true };
+    // v3: onto Goat Island with the egg + anvil (was floating on the river at x 1.2)
+    return { x: -4.8, y: 0.4, z: -29, roll: 0, visible: true };
   }
-  if (tau >= 13.5 && tau < 16.32) return { x: 16, y: 0.4, z: -30, roll: 0, visible: true }; // being built
-  return { x: 16, y: 0.4, z: -30, roll: 0, visible: tau < 13.5 };
+  if (tau >= 13.5 && tau < 16.32) return { x: 16, y: 0.4, z: -19, roll: 0, visible: true }; // being built, beside Annie
+  return { x: 16, y: 0.4, z: -19, roll: 0, visible: tau < 13.5 };
 };
 
 export type NiagaraState = { tau: number; barrel: BarrelPose; mist: number };
@@ -127,36 +129,49 @@ const pushK = (f: number, f0: number, rate: number, punch = 0, n = 35) => {
 };
 const dolly = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot =>
   ({ pos: [look[0] + (pos[0] - look[0]) * k, look[1] + (pos[1] - look[1]) * k, look[2] + (pos[2] - look[2]) * k], look, ...rest });
-const zoom = (pos: V3, look: V3, fov: number, k: number, rest: Partial<Cam> = {}): Shot =>
-  ({ pos, look, fov: (360 / Math.PI) * Math.atan(Math.tan((fov * Math.PI) / 360) * k), ...rest });
 
-// ---- framings (vertical 9:16: subjects centred, cameras close, wides centred over the river) ----
-// shot 1 (hook): wide over the lower river — full falls curtain, barrel falling in the upper third,
-// lower river + foam along the bottom edge (pulled back: the close camera filled the frame with curtain)
-const S1a = (f: number) => dolly([8, -30, 80], [0, -20, 0], pushK(f, 0, 0.002), { fov: 46 });
-const S1b = (f: number) => dolly([4, -44, 34], [2, -50, 12], pushK(f, 150, 0.002, 0.006, 35), { fov: 46, roll: -0.03 });
-// shot 2 (setting): Annie on the east promenade, the falls behind her
-const S2a = (f: number) => dolly([22, 2.5, -10], [18, 1.4, -22], pushK(f, 236, 0.0015), { fov: 46 });
-const S2b = (f: number) => dolly([20, 2, -14], [18, 1.5, -22], pushK(f, 330, 0.0018, 0.005, 30), { fov: 42 });
-// shot 3 (escalation): aerial of the upper river, then low as the barrel goes over (cat test),
-// then a cut to the Goat Island rowboat as Annie climbs in (the crest cameras look away from the boat)
-const S3a = (f: number) => zoom([14, 18, -60], [0, 0, -20], 50, pushK(f, 490, 0.0012));
-const S3b = (f: number) => dolly([8, 3, -38], [0, 0.5, -8], pushK(f, 620, 0.0015), { fov: 46 }); // cut on the cat's drop (~630)
+// v3 (1 Des 2026 — dari 5 screenshot Kondo): kamera yang tadinya membelakangi air terjun DIBALIK
+// menghadap air terjun (latar jadi air terjun + buih + mist, bukan blok warna datar), dan shot
+// sungai jadi TRACKING mengikuti tong supaya tong besar dan terbaca, bukan titik kecil di kejauhan.
+// shot 1 (hook): low in the lower river, closer to the falling barrel — full falls curtain behind it
+const S1a = (f: number) => dolly([3, -12, 18], [0, -4, 1], pushK(f, 0, 0.002), { fov: 46 });
+const S1b = (f: number) => dolly([3, -46, 26], [2, -50, 12], pushK(f, 150, 0.002, 0.006, 35), { fov: 46, roll: -0.03 });
+// shot 2 (setting): Annie on the east promenade, camera looking north along the promenade.
+// (The falls can NOT be the background here: from upstream the flat river plane hides the curtain's
+// face from any camera above the water — so the background is the promenade + lawn + trees + river + sky,
+// all dense in v3, not the flat colour blocks of v2.)
+const S2a = (f: number) => dolly([16.5, 2.5, -38], [18, 1.4, -20], pushK(f, 236, 0.0015), { fov: 46 });
+const S2b = (f: number) => dolly([17, 2, -34], [18, 1.5, -20], pushK(f, 330, 0.0018, 0.005, 30), { fov: 42 });
+// shot 3 (escalation): TRACKING the barrel down the upper river (was a far aerial: barrel was a dot,
+// falls invisible). Camera stays ~22 m behind and 8 m above the barrel so it stays big AND the falls
+// curtain reads behind it; crest + falls behind it. Before the barrel appears (tau < 17) the camera
+// waits at the entry point (0,0,-45).
+const S3a = (f: number) => {
+  const tau = T(f), bp = barrelPose(tau);
+  const lx = tau < CAT_SEND ? 0 : bp.x, lz = tau < CAT_SEND ? -45 : bp.z;
+  return dolly([lx + 10, 8, lz - 22], [lx, 0.5, lz], pushK(f, 490, 0.0012), { fov: 48 });
+};
+const S3b = (f: number) => dolly([4, -25, 30], [0, -15, 4], pushK(f, 620, 0.0015), { fov: 48 }); // cut on the cat's drop (~630): FRONT view from the lower river — the drop is visible against the curtain (was upstream-low: the barrel hid behind the curtain, falls edge-on)
+const S3b2 = (f: number) => dolly([3, -49, 20], [0, -50, 10], pushK(f, 672, 0.002), { fov: 46 }); // cut at the pop-up (672): close on the cat's barrel bobbing at the foot, foam + mist around it
 const S3c = (f: number) => dolly([-4, 2.5, -32], [-11.5, 1, -45], pushK(f, 700, 0.0015), { fov: 46 }); // Goat Island rowboat, Annie climbs in (714)
-// shot 4 (snap): aerial of the drift, then the low falls shot as she goes over
-const S4a = (f: number) => dolly([20, 22, -70], [0, 0, -10], pushK(f, 855, 0.0012), { fov: 50 });
-const S4b = (f: number) => dolly([6, -38, 52], [0, -10, 3], pushK(f, 1027, 0.0015), { fov: 44 }); // cut on "went over the edge" (1027)
-const S4c = (f: number) => dolly([5, -46, 30], [2, -50, 12], pushK(f, 1055, 0.002), { fov: 44 }); // the barrel pops back up (1055)
-// shot 5 (deadpan): Annie seated on the shore, the barrel slides away
-const S5a = (f: number) => dolly([21, 2, -6], [18, 1, -16], pushK(f, 1168, 0.0018), { fov: 44, roll: -0.03 });
-const S5b = (f: number) => dolly([24, 2.2, -10], [20, 1, -20], pushK(f, 1278, 0.0018), { fov: 42 }); // "Unluckily" (1278)
-// shot 6 (explanation): the egg in a padded box, then the barrel + anvil CU — pulled back so the
-// barrel (1.4 m) does not fill the frame and Annie + anvil stay in view (was 6 m, now ~11 m)
-const S6a = (f: number) => dolly([4, 2, -14], [-0.5, 0.7, -24], pushK(f, 1387, 0.002), { fov: 44 }); // egg insert
-const S6b = (f: number) => dolly([5, 2, -13], [0.2, 0.8, -24], pushK(f, 1518, 0.002, 0.005, 30), { fov: 44 }); // "the anvil kept it upright" (1518)
-// shot 7 (consequence + callback): Annie selling postcards at her stall, golden, then waving
-const S7a = (f: number) => dolly([24, 2.5, -12], [19, 1.2, -24], pushK(f, 1574, 0.0015), { fov: 46 });
-const S7b = (f: number) => dolly([20, 2, -12], [18, 1.4, -22], pushK(f, 1700, 0.0018), { fov: 44 }); // "No one ought ever do that again" (1723)
+// shot 4 (snap): TRACKING the drift (was a far aerial), then the low falls shot as she goes over
+const S4a = (f: number) => {
+  const bp = barrelPose(T(f));
+  return dolly([bp.x + 10, 8, bp.z - 22], [bp.x, 0.5, bp.z], pushK(f, 855, 0.0012), { fov: 48 });
+};
+const S4b = (f: number) => dolly([2, -16, 22], [0, -3, 3], pushK(f, 1027, 0.0015), { fov: 44 }); // cut on "went over the edge" (1027): look raised so the falling barrel stays centred, not at the top edge
+const S4c = (f: number) => dolly([4, -46, 26], [2, -50, 12], pushK(f, 1055, 0.002), { fov: 44 }); // the barrel pops back up (1055)
+// shot 5 (deadpan): Annie seated on the shore, camera looking north along the promenade (falls not
+// visible from upstream — see shot 2 note); barrel beside her on the ground, never on her head
+const S5a = (f: number) => dolly([16.5, 2, -30], [18, 1, -16.5], pushK(f, 1168, 0.0018), { fov: 44, roll: -0.03 });
+const S5b = (f: number) => dolly([17.5, 2.2, -28], [19, 1, -18], pushK(f, 1278, 0.0018), { fov: 42 }); // "Unluckily" (1278)
+// shot 6 (explanation): the egg + barrel + anvil on GOAT ISLAND (was floating on the river at x 0..2)
+const S6a = (f: number) => dolly([1, 3.5, -18], [-5.8, 0.8, -29], pushK(f, 1387, 0.002), { fov: 44 }); // egg insert — raised to y 3.5 to look OVER the island bushes/rocks that hid Annie's body
+const S6b = (f: number) => dolly([1.5, 3.5, -17], [-4, 0.8, -28.5], pushK(f, 1518, 0.002, 0.005, 30), { fov: 44 }); // "the anvil kept it upright" (1518)
+// shot 7 (consequence + callback): Annie selling postcards at her stall, golden, camera looking north
+// along the promenade (falls not visible from upstream — see shot 2 note)
+const S7a = (f: number) => dolly([17, 2.5, -38], [19, 1.2, -23], pushK(f, 1574, 0.0015), { fov: 46 });
+const S7b = (f: number) => dolly([18, 2, -34], [19, 1.4, -23], pushK(f, 1700, 0.0018), { fov: 44 }); // "No one ought ever do that again" (1723)
 
 const CAMS: Record<number, Key[]> = {
   1: [
@@ -169,7 +184,8 @@ const CAMS: Record<number, Key[]> = {
   ],
   3: [
     { f: 490, s: S3a },
-    { f: 620, cut: true, s: S3b },
+    { f: 630, cut: true, s: S3b },
+    { f: 672, cut: true, s: S3b2 },
     { f: 700, cut: true, s: S3c },
   ],
   4: [
