@@ -60,6 +60,8 @@ import { DBCooperEasy } from "./videos/db-cooper-easy/DBCooperEasy";
 import { FPS as DBEFPS, TOTAL as DBETOTAL } from "./videos/db-cooper-easy/story";
 import { IceCreamEasy } from "./videos/ice-cream-easy/IceCreamEasy";
 import { FPS as ICEFPS, TOTAL as ICETOTAL } from "./videos/ice-cream-easy/story";
+import { LustigLong } from "./videos/lustig-long/LustigLong";
+import { FPS as LUSTIGFPS, TOTAL as LUSTIGTOTAL } from "./videos/lustig-long/story";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -326,6 +328,16 @@ export const RemotionRoot: React.FC = () => {
         fps={ICEFPS}
         width={720}
         height={1280}
+      />
+      {/* LustigLong: "The Man Who Sold the Eiffel Tower. Twice." (Long 1, True Toon Tales; 1920x1080, 30 fps, 6774 frames = 225.8 s, voice 225.79 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Victor Lustig, Paris 1925 — the Crillon meeting, the limousine + tower inspection, the bribe, the train to Vienna, the Rumanian Box, Al Capone, the prison escape. Kualitas Referensi: Video Es Puter. */}
+      <Composition
+        id="LustigLong"
+        component={LustigLong}
+        durationInFrames={LUSTIGTOTAL}
+        fps={LUSTIGFPS}
+        width={1920}
+        height={1080}
       />
       {/* NOTE: 1920x1080 native (no --scale): Remotion 4.0.547 passes the unrounded product
           (1080*1.3333 = 1439.964) to stitchFramesToVideo, which rejects non-integers — so a 2K
