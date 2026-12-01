@@ -310,7 +310,12 @@ export class World {
         addTree(trunks, leaves, x, z, 9 + rnd() * 5, i * 1.7 + 1);
       }
       const spots: [number, number, number][] = [
-        [-24, 2, 11], [22, -2, 9], [-20, 34, 8], [20, 38, 10], [-18, 44, 8], [24, 44, 9],
+        // V17 FIX ROUND 3 (1 Des 2026): the first spot was (-24, 2, 11) — its trunk
+        // (radius ~1.4 m at camera height) stood only 1.3 m from the S1b camera, so the
+        // 0.43 m pull-out swept its dark-brown trunk across the frame (0% at f=90 to a
+        // 98% dark-red void by f=210). Moved to (-33, 4, 11): 7.9 m from the S1b camera
+        // and BEHIND it (and behind the S1a camera), so S1b/S1a framing is unchanged.
+        [-33, 4, 11], [22, -2, 9], [-20, 34, 8], [20, 38, 10], [-18, 44, 8], [24, 44, 9],
       ];
       spots.forEach(([x, z, h], i) => addTree(trunks, leaves, x, z, h, i * 2.3 + 4));
       for (let i = 0; i < 10; i++) {
