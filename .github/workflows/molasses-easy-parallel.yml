@@ -1,0 +1,154 @@
+# Render "The Wave of Molasses" 3 episode — versi EASY — GitHub Actions (paralel)
+# Merender 3 episode Molasses dengan komposisi EASY (MolassesVerticalEasy,
+# seperti pola seri): 720x1280 langsung, shadow 1024, tanpa DOF/bloom, MSAA 0.
+# Tiap episode dipecah jadi 20 chunk ~150 frame yang jalan bersamaan
+# (matrix episode x chunk), lalu satu job stitch per episode menjahit chunk +
+# memasang potongan audio mix + membakar subtitle kata-per-kata episode itu.
+# Output SUDAH 720p — tidak perlu downscale.
+# Subtitle kata-per-kata WAJIB untuk Molasses (aturan khusus, mengalahkan aturan
+# skill tanpa caption). File .ass sudah skala 720p (PlayRes 720x1280, font 70,
+# outline 6, MarginV 333) dan waktunya relatif terhadap awal episode.
+# Repo HARUS PUBLIK supaya menit Actions gratis tanpa batas.
+# Cara pakai: taruh file ini di .github/workflows/molasses-easy-parallel.yml di repo,
+# lalu jalankan dari tab Actions > Run workflow. Semua 3 episode jalan bersamaan;
+# kalau satu job gagal, jalankan ulang job itu saja dari halaman run-nya.
+# PELAJARAN dari render Niagara/seri: runner ubuntu-latest TIDAK punya ffmpeg di PATH
+# (exit 127 di job stitch). Karena itu job stitch WAJIB install ffmpeg dulu.
+# Prasyarat di repo (root = proyek remotion-cartoon):
+#   - package.json, src/, public/ (proyek Remotion; Root.tsx sudah mendaftarkan
+#     komposisi MolassesVerticalEasy; public/bridge/kenney berisi GLB kit yang
+#     dipakai world: lantern, stall, cart, tree)
+#   - audio-molasses/ep1.wav, ep2.wav, ep3.wav (potongan mix.wav per episode)
+#   - audio-molasses/ep1-720.ass, ep2-720.ass, ep3-720.ass (subtitle per episode)
+#   - fonts/Montserrat-Black.ttf (font subtitle, sudah di repo dari Niagara)
+# Episode (frame @30fps, durasi, audio, subtitle):
+#   ep1  MolassesVerticalEasy  0-2985    99,53 dtk  audio-molasses/ep1.wav + ep1-720.ass
+#   ep2  MolassesVerticalEasy  2986-5865 96,00 dtk  audio-molasses/ep2.wav + ep2-720.ass
+#   ep3  MolassesVerticalEasy  5866-8733 95,60 dtk  audio-molasses/ep3.wav + ep3-720.ass
+# Perkiraan: tiap chunk ~150 frame (~4-5 menit di runner 4 vCPU), 60 chunk total;
+# dengan 20 job bersamaan, ke-3 episode selesai dalam ~30-40 menit wall-clock.
+
+name: Render Molasses 3 Episode Easy Paralel 720p
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    name: Render ${{ matrix.episode }} chunk ${{ matrix.chunk }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        episode: [ep1, ep2, ep3]
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+      fail-fast: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Hitung frame chunk
+        id: frames
+        run: |
+          EP="${{ matrix.episode }}"
+          case "$EP" in
+            ep1) EP_START=0; EP_END=2985;;
+            ep2) EP_START=2986; EP_END=5865;;
+            ep3) EP_START=5866; EP_END=8733;;
+          esac
+          CHUNK=${{ matrix.chunk }}
+          START=$((EP_START + CHUNK * 150))
+          END=$((START + 149))
+          if [ "$END" -gt "$EP_END" ]; then END=$EP_END; fi
+          echo "start=$START" >> "$GITHUB_OUTPUT"
+          echo "end=$END" >> "$GITHUB_OUTPUT"
+          if [ "$START" -gt "$EP_END" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "Chunk $CHUNK: kosong (START $START > EP_END $EP_END), skip"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            echo "Chunk $CHUNK: frame $START-$END ($EP)"
+          fi
+
+      - name: Render chunk
+        if: steps.frames.outputs.skip != 'true'
+        run: |
+          npx remotion render src/index.ts MolassesVerticalEasy out/${{ matrix.episode }}-chunk-${{ matrix.chunk }}.mp4 \
+            --codec=h264 --crf 16 --concurrency=2 \
+            --frames=${{ steps.frames.outputs.start }}-${{ steps.frames.outputs.end }} \
+            --chromium-flags='{"enable-unsafe-swiftshader": true}' \
+            --timeout=180000
+
+      - name: Upload chunk
+        if: steps.frames.outputs.skip != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.episode }}-chunk-${{ matrix.chunk }}
+          path: out/${{ matrix.episode }}-chunk-${{ matrix.chunk }}.mp4
+          retention-days: 1
+
+  stitch:
+    name: Jahit ${{ matrix.episode }} 720p + subtitle
+    needs: render
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        episode: [ep1, ep2, ep3]
+      fail-fast: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          ffmpeg -version | head -1
+
+      - name: Download chunk episode ini
+        uses: actions/download-artifact@v4
+        with:
+          pattern: ${{ matrix.episode }}-chunk-*
+          path: chunks
+
+      - name: Jahit video + mux audio + bakar subtitle
+        run: |
+          EP="${{ matrix.episode }}"
+          case "$EP" in
+            ep1) OUT="Molasses-Ep1-720p.mp4";;
+            ep2) OUT="Molasses-Ep2-720p.mp4";;
+            ep3) OUT="Molasses-Ep3-720p.mp4";;
+          esac
+          # daftar concat (urut chunk 0-19, hanya yang ada; tiap artifact
+          # terunduh ke subdirektori sendiri: chunks/<ep>-chunk-N/<ep>-chunk-N.mp4)
+          : > concat.txt
+          for i in $(seq 0 19); do
+            f="chunks/${EP}-chunk-$i/${EP}-chunk-$i.mp4"
+            [ -f "$f" ] && echo "file '$f'" >> concat.txt
+          done
+          echo "Chunk yang dijahit:"; cat concat.txt
+          # jahit video (sudah 720x1280 dari render easy)
+          ffmpeg -y -v error -f concat -safe 0 -i concat.txt -c copy "${EP}-video.mp4"
+          # mux potongan audio mix episode ini
+          ffmpeg -y -v error -i "${EP}-video.mp4" -i "audio-molasses/${EP}.wav" \
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -shortest "${EP}.mp4"
+          # bakar subtitle kata-per-kata episode ini (font Montserrat Black dari fonts/)
+          ffmpeg -y -v error -i "${EP}.mp4" \
+            -vf "subtitles=audio-molasses/${EP}-720.ass:fontsdir=fonts" \
+            -c:v libx264 -preset veryfast -crf 16 -pix_fmt yuv420p -c:a copy "$OUT"
+          ffprobe -v error -show_entries stream=codec_name,width,height -show_entries format=duration -of default=noprint_wrappers=1 "$OUT"
+          ls -lh "$OUT"
+
+      - name: Upload video jadi
+        uses: actions/upload-artifact@v4
+        with:
+          name: molasses-${{ matrix.episode }}-720p
+          path: Molasses-*-720p.mp4
+          retention-days: 7

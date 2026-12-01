@@ -6,6 +6,8 @@ import { MolassesShort } from "./videos/molasses/Molasses";
 import { FPS as MFPS, TOTAL as MTOTAL } from "./videos/molasses/story";
 import { MolassesVertical } from "./videos/molasses-vertical/Molasses";
 import { FPS as VFPS, TOTAL as VTOTAL } from "./videos/molasses-vertical/story";
+import { MolassesVerticalEasy } from "./videos/molasses-easy/MolassesEasy";
+import { FPS as VEFPS, TOTAL as VETOTAL } from "./videos/molasses-easy/story";
 import { GertieShort } from "./videos/gertie/Gertie";
 import { FPS as GFPS, TOTAL as GTOTAL } from "./videos/gertie/story";
 import { StHelensShort } from "./videos/st-helens/StHelens";
@@ -252,6 +254,18 @@ export const RemotionRoot: React.FC = () => {
         fps={VFPS}
         width={1080}
         height={1920}
+      />
+      {/* MolassesVerticalEasy: EASY-RENDER version (720x1280, 30 fps, same 8734 frames).
+          No DOF/bloom/grain, MSAA 0, shadow map 1024, Kenney kit kept (lanterns/stalls/cart/trees).
+          Rendered via GitHub Actions as 3 episodes: Ep1 f 0-2985, Ep2 f 2986-5865, Ep3 f 5866-8733,
+          each with its word-by-word subtitle .ass burned in at assembly. */}
+      <Composition
+        id="MolassesVerticalEasy"
+        component={MolassesVerticalEasy}
+        durationInFrames={VETOTAL}
+        fps={VEFPS}
+        width={720}
+        height={1280}
       />
       {/* NOTE: 1920x1080 native (no --scale): Remotion 4.0.547 passes the unrounded product
           (1080*1.3333 = 1439.964) to stitchFramesToVideo, which rejects non-integers — so a 2K
