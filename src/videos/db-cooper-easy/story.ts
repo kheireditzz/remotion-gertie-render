@@ -307,8 +307,20 @@ const dolly = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot =>
 // impossible thing, in the first second). S1b (hard cut at f=90): medium from the
 // side of the tail — Cooper whole on the airstair, Florence + crew on the tarmac below
 // looking up at him. No swoop, no establishing wide.
+// V17 FIX ROUND 2 (1 Des 2026): the old S1b was a dolly from (-25.5, 3.0, 5) toward
+// the look point (-24.3, 2.6, -8) — in the v2 render its path crossed the OPEN rear
+// door panel / tail cone, and frames f=90-255 came out as a dark-red void (55% of the
+// frame at f=90, 98% at f=240, only the f=270 framing was good). The endpoint-only
+// projection check missed it because it never sampled the middle of the glide.
+// The fix: NO glide at all in S1b. The camera is STATIC at the verified-good f=270
+// framing (the @9s shot: Cooper whole on the airstair + 2 shocked onlookers), hard
+// cut at f=90, with only a 0.43 m PULL-OUT over the whole 205 f (k 1 -> 1.041).
+// The pull-out widens the frame a touch, so the two onlookers at the left edge drift
+// INTO frame (a push-in would push them out) and the camera-panel distance grows.
+// With no camera travel there is no panel/cone crossing by construction; verified by
+// /tmp/check_s1b_fix.py (projection + ray-occlusion at 15 sample frames f=90-295).
 const S1a = (f: number) => dolly([-28.8, 1.8, -4.2], [-24.2, 3.3, -8], pushK(f, 0, 0.0008), { fov: 44 });
-const S1b = (f: number) => dolly([-25.5, 3.0, 5], [-24.3, 2.6, -8], pushK(f, 90, 0.001, 0.003, 30), { fov: 48 });
+const S1b = (f: number) => dolly([-25.259, 2.92, 2.391], [-24.3, 2.6, -8], 1 + 0.0002 * (f - 90), { fov: 48 });
 // S2 setting: wide of the Portland terminal + the 727 on the tarmac, then Cooper walking
 // forward along the terminal front to the gate, then seated in the cabin like any passenger
 const S2a = (f: number) => dolly([-24, 9, 26], [0, 4, -12], pushK(f, 295, 0.0012), { fov: 52 });
