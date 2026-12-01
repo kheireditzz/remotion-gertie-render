@@ -135,12 +135,12 @@ const S2b = (f: number) => zoom([4, 20, 48], [0, 5, -30], 46, pushK(f, 420, 0.00
 // (pulled back + slow push: the 16:9 push-in closes to 45% distance, which in vertical cuts the group)
 const S3a = (f: number) => dolly([6.5, 2.8, -14], [1, 2.2, -30], pushK(f, 761, 0.001), { fov: 48 });
 const S3b = (f: number) => dolly([3.5, 1.9, -24], [0, 1.8, -31.5], pushK(f, 1150, 0.0025), { fov: 42, roll: 0.03 });
-const S3c = (f: number) => dolly([2.2, 1.6, -27.5], [-1.5, 2.0, -31.8], pushK(f, 1280, 0.002), { fov: 38 }); // QA fix 1 Des 2026: rate 0.001 -> 0.002 (0.2 %/f, dalam 0.15-0.35 %/f skill) — hold 56.57-57.60 dtk Ep1 nyaris beku karena dinding baja tanpa fitur + push terlalu pelan
+const S3c = (f: number) => dolly([2.2, 1.6, -27.5], [-1.5, 2.0, -31.8], pushK(f, 1280, 0.003), { fov: 38 }); // QA fix ronde 2b (1 Des 2026): rate 0.001 -> 0.003 — hold 56.57-57.60 dtk Ep1 YDIF 0.15 (lama) / 0.23 (rate 0.002, ronde 1), masih < 0,3. JANGAN tambah drift lateral: percobaan drift +0.003 m/f membuat frame 1700 BLANK (lensa 1,2 m dari dinding, frame jatuh di petak baja tanpa fitur). Rate 0.003 saja: framing terbukti aman oleh still 1697/1728 ronde 1 (tiang tetap di frame, hanya membesar).
 // shot 4 (the leak): low at the tank base, kids with buckets catching drips (pulled back + slow push: 4 kids span 6.6 m)
 const S4a = (f: number) => dolly([6.5, 1.6, -15], [0, 0.8, -30.5], pushK(f, 1729, 0.0012), { fov: 50 });
 const S4b = (f: number) => dolly([1.5, 0.8, -27.5], [-1.5, 0.6, -31.5], pushK(f, 1930, 0.002, 0.005, 30), { fov: 40, roll: -0.03 });
 // shot 5 (the rush): workers rolling barrels, hose into the tank (pulled back + slow push: the line spans 7.2 m)
-const S5a = (f: number) => dolly([9, 2.4, -10], [0, 1.4, -28], pushK(f, 2283, 0.001), { fov: 50 });
+const S5a = (f: number) => dolly([5, 2.4, -10], [0, 1.4, -28], pushK(f, 2283, 0.001), { fov: 50 }); // QA fix ronde 2 (1 Des 2026): pos x 9 -> 5 — kamera lama (x 9) berjalan DI DALAM deret rumah kanan (fasad x 7,5): dinding bata pink memenuhi frame 2283-~2465 dan kamera menembus dinding samping rumah di f~2434 (pop 81,13 dtk Ep1, YDIF 13,28). Dari x 5 kamera 2,5 m bebas dari fasad.
 const S5b = (f: number) => dolly([8, 2.4, -14], [0, 1.4, -29], pushK(f, 2620, 0.0008), { fov: 50 });
 // shot 6 (the ferment): dough bowl on a barrel (analogy insert), then the tank with gas puffs
 const S6a = (f: number) => dolly([1.6, 1.5, -22.5], [0, 1.0, -25.5], pushK(f, 2986, 0.0025), { fov: 40 });
@@ -191,7 +191,7 @@ const CAMS: Record<number, Key[]> = {
   ],
   4: [
     { f: 1729, s: S4a },
-    { f: 1930, dur: 40, s: S4b }, // centred on 1942 ("like free candy") — QA fix 1 Des 2026: dur 24 -> 40 (glide 64.60-65.10 dtk Ep1 terlalu cepat)
+    { f: 1930, cut: true, s: S4b }, // centred on 1942 ("like free candy") — QA fix ronde 2 (1 Des 2026): glide 40 f MASIH puncak YDIF 16.47 selama 15 f (dolly 13 m terlalu jauh untuk glide); ganti hard cut bersih, sesuai skill "hard cuts on big jumps"
   ],
   5: [
     { f: 2283, s: S5a },
