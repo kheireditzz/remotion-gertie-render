@@ -121,9 +121,9 @@ const zoom = (pos: V3, look: V3, fov: number, k: number, rest: Partial<Cam> = {}
 // ---- framings (vertical 9:16: subjects centred, cameras close, wides centred on the ship) ----
 // shot 1 (hook): the ship against the Moon, then closer as the tank bursts
 const S1a = (f: number) => dolly([10, 6, 26], [0, 2, 0], pushK(f, 0, 0.002), { fov: 50 });
-const S1b = (f: number) => dolly([6, 4, 18], [0, 2, -2], pushK(f, 120, 0.003, 0.006, 35), { fov: 46, roll: -0.03 }); // QA fix 1 Des 2026: rate 0.002->0.003 — hold datar 9,73-10,73 dtk butuh creeping lebih cepat
+const S1b = (f: number) => dolly([6, 4, 18], [0, 2, -2], pushK(f, 120, 0.002, 0.006, 35), { fov: 46, roll: -0.03 });
 // shot 2 (setting): Earth + ship wide, then inside the cabin as Swigert reaches for the switch
-const S2a = (f: number) => dolly([16, 10, 34], [-8, 6, -20], pushK(f, 250, 0.0012), { fov: 50 });
+const S2a = (f: number) => dolly([16, 10, 34], [-8, 6, -20], pushK(f, 250, 0.003), { fov: 50 }); // QA fix 1 Des 2026 (koreksi): hold datar 9,73-10,73 dtk (f292-322) ada di shot 2/S2a, bukan S1b — rate 0.0012->0.003
 const S2b = (f: number) => dolly([0, 2.2, 45.5], [0, 1.6, 41], pushK(f, 420, 0.0018, 0.005, 30), { fov: 54 }); // Swigert flips the switch (509)
 // shot 3 (escalation): cabin CU on the bang, then exterior — the ship venting into space
 const S3a = (f: number) => dolly([0, 2.0, 45.5], [0, 1.6, 41], pushK(f, 530, 0.0018), { fov: 54, roll: 0.03 }); // bang (639)
@@ -151,7 +151,7 @@ const CAMS: Record<number, Key[]> = {
   ],
   2: [
     { f: 250, s: S2a },
-    { f: 420, dur: 24, s: S2b },
+    { f: 420, cut: true, s: S2b }, // QA fix 1 Des 2026 (ronde 3): glide 24 f dari wide luar angkasa ke CU kabin MENEMBUS dinding kabin — frame 14,50 dtk sempat dinding kosong + lonjakan YDIF 92 (sudah ada di asli); lompatan besar jadi hard cut bersih sesuai skill
   ],
   3: [
     { f: 530, s: S3a },

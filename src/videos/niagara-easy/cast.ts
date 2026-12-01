@@ -1,5 +1,6 @@
-// Our cast as lit flat sprites in the 3D world — EASY-RENDER version: ONLY Annie (no crowd, no friends,
-// no manager, no cat). Each frame every character asks for a drawing (a key + a draw call);
+// Our cast as lit flat sprites in the 3D world — EASY-RENDER version: Annie + townsfolk crowds on the
+// promenade / Goat Island (v3: the v2 "Annie only" left every shot empty — crowds are billboards, cheap).
+// Each frame every character asks for a drawing (a key + a draw call);
 // the pool keeps one canvas per distinct drawing. Characters are yaw-only billboards shaded by
 // cardShade() (scene tint, bright floor, side gradient toward the sun, painted crescent in the drawing);
 // standing ones get a soft multiply contact blob. Effects are unlit cards.
@@ -216,6 +217,8 @@ const blob = (out: Stage, x: number, y: number, z: number, sc = 1, k = 1) => {
 // ---------------- 1901 outfits ----------------
 // Annie Edson Taylor, 63: grey hair, bonnet, long dark dress, stout build
 const ANNIE: Outfit = { jacket: "#4a3a5a", pants: "#3b3f52", boots: "#2a1f1a", hat: "bonnet", hair: "#9a9a9a", dress: "#5a4a6a", build: "stout" };
+/** v3: townsfolk outfits for the promenade crowds (6 variants, same poses share canvases) */
+const FOLK = [0, 1, 2, 3, 4, 5].map((v) => townsfolk(v));
 
 /** cat card geometry (kept for world.ts CATGEO import; the EASY version has no cat on screen) */
 export const CATGEO = (() => { const g = new THREE.PlaneGeometry(600 * SU, 400 * SU); g.translate(0, (375 - 200) * SU, 0); return g; })();
@@ -229,6 +232,12 @@ const annieIntro = (cam: CamInfo, t: number, out: Stage) => {
   out.places.push(person(cam, { i: 500, o: ANNIE, okey: "annie" }, 18, D0, -22, { side: false, mirror: false },
     { mode: "stand", expr, blink: lidAt(t, 500) }, {}));
   blob(out, 18, D0, -22, 1.05);
+  // v3: onlookers on the promenade (all inside the flipped camera's view wedge)
+  for (const [i, x, z] of [[501, 15, -20], [502, 20, -20.5], [503, 16.5, -25], [504, 19, -25], [505, 14.5, -24]] as const) {
+    out.places.push(person(cam, { i, o: FOLK[i % 6], okey: `f${i % 6}` }, x, D0, z, { side: false, mirror: false },
+      { mode: "stand", expr: "neutral", blink: lidAt(t, i) }, {}));
+    blob(out, x, D0, z);
+  }
 };
 
 /** the escalation (shot 3): Annie in the rowboat at Goat Island, climbing into the barrel */
@@ -236,6 +245,12 @@ const annieBoat = (cam: CamInfo, t: number, out: Stage) => {
   const climbing = t < 23.8 - LEAD; // "she climbed in" (23.8)
   out.places.push(person(cam, { i: 530, o: ANNIE, okey: "annie" }, -11.5, 0.3, -45, { side: false, mirror: false },
     { mode: climbing ? "march" : "stand", phase: q(((t * 0.5) % 1), 120), expr: climbing ? "nervous" : "grin", blink: lidAt(t, 530, [23.8]) }, {}));
+  // v3: two friends on the Goat Island shore watching her climb in
+  for (const [i, x, z] of [[531, -9, -43], [532, -8, -40]] as const) {
+    out.places.push(person(cam, { i, o: FOLK[i % 6], okey: `f${i % 6}` }, x, 0.3, z, { side: false, mirror: false },
+      { mode: "stand", expr: "neutral", blink: lidAt(t, i) }, {}));
+    blob(out, x, 0.3, z);
+  }
 };
 
 /** the deadpan (shot 5): Annie seated on the shore — dazed, relieved on "Luckily", pained on "Unluckily" */
@@ -244,14 +259,20 @@ const deadpan = (cam: CamInfo, t: number, out: Stage) => {
   out.places.push(person(cam, { i: 560, o: ANNIE, okey: "annie" }, 18, D0, -16, { side: false, mirror: false },
     { mode: "sit", expr, blink: lidAt(t, 560, [LUCKILY, UNLUCKILY]) }, {}));
   blob(out, 18, D0, -16, 1.05);
+  // v3: onlookers gathering around her on the promenade
+  for (const [i, x, z] of [[561, 15.5, -14], [562, 19, -14.5], [563, 16, -20]] as const) {
+    out.places.push(person(cam, { i, o: FOLK[i % 6], okey: `f${i % 6}` }, x, D0, z, { side: false, mirror: false },
+      { mode: "stand", expr: "neutral", blink: lidAt(t, i) }, {}));
+    blob(out, x, D0, z);
+  }
 };
 
-/** the explanation (shot 6): Annie beside the egg in its padded box, then the barrel + anvil */
+/** the explanation (shot 6): Annie beside the egg in its padded box, then the barrel + anvil — on Goat Island (v3g: moved west so no bush/rock blocks her from the S6 cameras) */
 const explanation = (cam: CamInfo, t: number, out: Stage) => {
   const expr: Expr = t < ANVIL_WORD - LEAD ? "neutral" : "grin";
-  out.places.push(person(cam, { i: 570, o: ANNIE, okey: "annie" }, -1.5, D0, -24, { side: false, mirror: false },
+  out.places.push(person(cam, { i: 570, o: ANNIE, okey: "annie" }, -8, D0, -30, { side: false, mirror: false },
     { mode: "stand", expr, blink: lidAt(t, 570, [ANVIL_WORD]) }, {}));
-  blob(out, -1.5, D0, -24, 1.05);
+  blob(out, -8, D0, -30, 1.05);
 };
 
 /** the consequence + callback (shot 7): Annie selling postcards at her stall, golden, waving at the end */
@@ -260,6 +281,12 @@ const postcards = (cam: CamInfo, t: number, out: Stage) => {
   out.places.push(person(cam, { i: 580, o: ANNIE, okey: "annie" }, 19, D0, -24, { side: false, mirror: false },
     { mode: "stand", expr: waving ? "grin" : "smile", wave: waving ? 1 : 0, blink: lidAt(t, 580) }, {}));
   blob(out, 19, D0, -24, 1.05);
+  // v3: two customers at the stall
+  for (const [i, x, z] of [[581, 20, -23], [582, 17.2, -23.2]] as const) {
+    out.places.push(person(cam, { i, o: FOLK[i % 6], okey: `f${i % 6}` }, x, D0, z, { side: false, mirror: false },
+      { mode: "stand", expr: "smile", blink: lidAt(t, i) }, {}));
+    blob(out, x, D0, z);
+  }
 };
 
 // ---------------- one-off effects ----------------
@@ -271,7 +298,7 @@ const sprayFx = (tau: number, out: Stage) => {
     out.fx.push({ key: `spray${q(u, 30)}`, cw: 800, ch: 800, draw: (p) => fxSplash(p, q(u, 30)), x, y: FALLS_Y + 3 * s, z: 8, w: 12 * s, h: 12 * s });
 };
 
-/** everything with a face in shot `id` at time t — EASY: Annie only, max 1 character on screen */
+/** everything with a face in shot `id` at time t — EASY: Annie + townsfolk crowds (v3) */
 export const stage = (id: number, t: number, m: NiagaraState, cam: CamInfo): Stage => {
   const out: Stage = { places: [], fx: [] };
   const s = SHOTS[id - 1];

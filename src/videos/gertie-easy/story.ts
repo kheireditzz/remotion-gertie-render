@@ -177,7 +177,7 @@ const CAMS: Record<number, Key[]> = {
   ],
   3: [
     { f: 623, s: S3a },
-    { f: 800, dur: 24, s: S3b },
+    { f: 800, cut: true, s: S3b }, // CUT (was 24 f glide): 98 m deck->shore jump is a whip-pan; hard cut per skill "big jumps are cuts"
   ],
   4: [
     { f: 963, s: S4a },
@@ -187,7 +187,7 @@ const CAMS: Record<number, Key[]> = {
   ],
   5: [
     { f: 1426, s: S5a },
-    { f: 1560, dur: 24, s: S5b },
+    { f: 1560, cut: true, s: S5b }, // CUT (was 40 f glide, still a fast 37 deg pan, YDIF 15.5 peak): big reframe -> hard cut per skill "big jumps are cuts"
   ],
   6: [
     { f: 1660, s: S6a },

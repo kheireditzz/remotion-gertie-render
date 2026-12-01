@@ -48,7 +48,7 @@ export const flightU = (tau: number) => clamp01((tau - LIFTOFF) / (FLIGHT_END - 
 /** Flyer position along the rail / flight path. Before the roll it sits at the rail start. */
 export const flyerZ = (tau: number) => {
   if (tau < ROLL_START) return RAIL_Z0 + 4;
-  if (tau < LIFTOFF) return RAIL_Z0 + 4 + (LIFTOFF_Z - (RAIL_Z0 + 4)) * easeOut((tau - ROLL_START) / (LIFTOFF - ROLL_START));
+  if (tau < LIFTOFF) return RAIL_Z0 + 4 + (LIFTOFF_Z - (RAIL_Z0 + 4)) * smooth((tau - ROLL_START) / (LIFTOFF - ROLL_START)); // smooth (was easeOut): easeOut starts at max speed, so the Flyer jumped off the mark at 34.5 s (QA whip 34.60-34.77 s, 1 Des 2026)
   if (tau < FLIGHT_END) return LIFTOFF_Z + FLIGHT_DIST * flightU(tau);
   return LIFTOFF_Z + FLIGHT_DIST;
 };
@@ -205,16 +205,16 @@ const CAMS: Record<number, Key[]> = {
   ],
   2: [
     { f: 158, s: S2a },
-    { f: 360, dur: 24, s: S2b },
+    { f: 360, dur: 40, s: S2b }, // slowed 24 -> 40 f (QA whip 12.17-12.33 s, 1 Des 2026)
   ],
   3: [
     { f: 529, s: S3a },
-    { f: 700, dur: 24, s: S3b },
+    { f: 700, cut: true, s: S3b }, // CUT (was 40 f glide, still YDIF 18.6: 44 m dolly is a big jump) per skill "big jumps are cuts"; lands 16 f before the coin toss (716)
     { f: 760, cut: true, s: S3c }, // cut to the crash + repairs (751)
   ],
   4: [
     { f: 926, s: S4a },
-    { f: 1060, dur: 24, s: S4b },
+    { f: 1060, cut: true, s: S4b }, // CUT (was 40 f glide + fast Flyer roll past the lens, YDIF 26.9): 30 m camera + 20 m look jump -> hard cut per skill; liftoff kick at 1082 rides on the static wide
     { f: 1180, dur: 24, s: S4c },
   ],
   5: [{ f: 1366, s: S5a }],

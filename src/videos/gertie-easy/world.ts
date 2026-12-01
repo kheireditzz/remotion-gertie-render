@@ -163,7 +163,7 @@ export class World {
     b.add(quadUp(-300, 300, -300, -115, 60, 18, -0.4), M.grass); // far shore
     b.add(quadUp(-5, 5, 115, 200, 1, 8, -0.35), M.road); // approach roads
     b.add(quadUp(-5, 5, -200, -115, 1, 8, -0.35), M.road);
-    b.add(quadUp(-300, 300, -115, 115, 60, 23, -0.5), M.dark); // dark ground under the water edges (never seen, keeps the horizon full)
+    b.add(quadUp(-300, 300, -115, 115, 60, 23, -1.5), M.dark); // dark ground under the water edges (never seen, keeps the horizon full) — at y -1.5, below the deck's lowest bounce (-0.9 at midspan): at -0.5 the sinking deck flashed green through the road (QA pop candidates 24.0/24.8/26.5 s, 1 Des 2026)
     // shore town: brick houses on the near shore (kept clear of the S3b/S6a lenses at x -6..5, z 128..132)
     const heights = [7, 8.4, 9.8];
     for (const [hx, hz, hh2, si] of [[-22, 132, 0, 1], [-9, 142, 1, 4], [14, 140, 2, 2], [24, 134, 0, 5]] as const)
