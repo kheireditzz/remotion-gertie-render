@@ -50,6 +50,8 @@ import { AlaskaEasy } from "./videos/alaska-quake-easy/AlaskaEasy";
 import { FPS as AKEFPS, TOTAL as AKETOTAL } from "./videos/alaska-quake-easy/story";
 import { ChicagoEasy } from "./videos/chicago-fire-easy/ChicagoEasy";
 import { FPS as CEFPS, TOTAL as CETOTAL } from "./videos/chicago-fire-easy/story";
+import { TreeRoadEasy } from "./videos/tree-road-easy/TreeRoadEasy";
+import { FPS as TREFFPS, TOTAL as TRETOTAL } from "./videos/tree-road-easy/story";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -264,6 +266,16 @@ export const RemotionRoot: React.FC = () => {
         component={MolassesVerticalEasy}
         durationInFrames={VETOTAL}
         fps={VEFPS}
+        width={720}
+        height={1280}
+      />
+      {/* TreeRoadEasy: "Why Do Cars Hit the Only Tree on the Road" (720x1280, 30 fps, 1954 frames = 65.13 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. One long road, one big tree. */}
+      <Composition
+        id="TreeRoadEasy"
+        component={TreeRoadEasy}
+        durationInFrames={TRETOTAL}
+        fps={TREFFPS}
         width={720}
         height={1280}
       />
