@@ -58,6 +58,8 @@ import { WinchesterEasy } from "./videos/winchester-easy/WinchesterEasy";
 import { FPS as WNEFPS, TOTAL as WNETOTAL } from "./videos/winchester-easy/story";
 import { DBCooperEasy } from "./videos/db-cooper-easy/DBCooperEasy";
 import { FPS as DBEFPS, TOTAL as DBETOTAL } from "./videos/db-cooper-easy/story";
+import { IceCreamEasy } from "./videos/ice-cream-easy/IceCreamEasy";
+import { FPS as ICEFPS, TOTAL as ICETOTAL } from "./videos/ice-cream-easy/story";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -312,6 +314,16 @@ export const RemotionRoot: React.FC = () => {
         component={DBCooperEasy}
         durationInFrames={DBETOTAL}
         fps={DBEFPS}
+        width={720}
+        height={1280}
+      />
+      {/* IceCreamEasy: "She Invented Ice Cream With a Bucket, a Crank, and a Handful of Salt" (Video 18, True Toon Tales; 720x1280, 30 fps, 2490 frames = 82.99 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Nancy Johnson 1843 — the bucket, the crank, the salt, the cutaway bucket, Fussell's factory. Kualitas Referensi: Video Es Puter. */}
+      <Composition
+        id="IceCreamEasy"
+        component={IceCreamEasy}
+        durationInFrames={ICETOTAL}
+        fps={ICEFPS}
         width={720}
         height={1280}
       />
