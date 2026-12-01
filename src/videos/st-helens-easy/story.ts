@@ -196,7 +196,7 @@ const CAMS: Record<number, Key[]> = {
   ],
   7: [
     { f: 2169, s: S7a },
-    { f: 2250, dur: 24, s: S7b },
+    { f: 2250, cut: true, s: S7b }, // CUT (was 24 f glide): look jumps ~475 m observatory->crater, a whip-pan in 75.07-75.40 s (QA 1 Des 2026); hard cut per skill "big jumps are cuts"
   ],
   8: [
     { f: 2315, s: S8a },

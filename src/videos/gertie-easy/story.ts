@@ -177,7 +177,7 @@ const CAMS: Record<number, Key[]> = {
   ],
   3: [
     { f: 623, s: S3a },
-    { f: 800, dur: 24, s: S3b },
+    { f: 800, cut: true, s: S3b }, // CUT (was 24 f glide): 98 m deck->shore jump is a whip-pan; hard cut per skill "big jumps are cuts"
   ],
   4: [
     { f: 963, s: S4a },
@@ -187,7 +187,7 @@ const CAMS: Record<number, Key[]> = {
   ],
   5: [
     { f: 1426, s: S5a },
-    { f: 1560, dur: 24, s: S5b },
+    { f: 1560, dur: 40, s: S5b }, // slowed 24 -> 40 f: glide peak sat in the 52.3-52.7 s whip-pan defect (QA 1 Des 2026)
   ],
   6: [
     { f: 1660, s: S6a },
