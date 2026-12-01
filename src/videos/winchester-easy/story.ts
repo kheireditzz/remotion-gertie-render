@@ -17,7 +17,8 @@
 // the museum sign by the front gate (2,0,30).
 //
 // RIG CHECK (every script action: BISA, or "Stage it as" — skill 3d-video-studio):
-// - "door opens onto a drop" -> the drop-door mesh swings open ON SCREEN at "opens" (237f) — BISA.
+// - "door opens onto a drop" -> the door is OPEN from frame 0 (the money shot: the open
+//   doorway with the garden far below visible THROUGH it); Sarah looks up shocked in S1b — BISA.
 // - "stairs climb into the ceiling" -> static set piece; a ghost climbs it in the callback — BISA.
 // - "carpenters hammer / nail" -> prop ["hammer", k] strike cycle, on the nail board — BISA.
 // - "carpenters put down tools and walked away" -> they walk FORWARD (+x, side view, position
@@ -32,7 +33,7 @@
 // - "the house made no sense" -> Sarah nervous + the stairs-to-ceiling behind her — BISA.
 //
 // TABEL KONTINUITAS (every change happens ON SCREEN in the named setup):
-// - drop door: closed -> open (S1, swings at "opens" 237f) -> stays open for the rest of the short.
+// - drop door: OPEN from frame 0 (swings fully open by f=5, the hook money shot) -> stays open.
 // - wall door: closed -> open onto brick (S4b, swings at "doors" 1363f+7) -> stays open.
 // - tower top: upright (S1-S6a) -> toppling (S6a, "knocked" 1958f) -> lying behind the house (S6b on).
 // - hammer (story object): in the lead carpenter's hand (S3, S7a) -> on the ground at (9.1,0,4)
@@ -73,7 +74,7 @@ export const ROOMS_END = 118;    // "rooms," 3.94 s
 export const STAIRS_W = 135;     // "stairs" 4.5 s
 export const CEILING_END = 182;  // "ceiling," 6.06 s
 export const DOOR_W = 200;       // "door" 6.66 s
-export const OPENS = 237;        // "opens" 7.9 s — the drop door swings open
+export const OPENS = 237;        // "opens" 7.9 s — the word lands while the door is already open (v2: open from frame 0)
 export const DROP_W = 269;       // "drop" 8.98 s
 export const BELOW_END = 300;    // "below." 10.0 s — end of the hook
 export const SARAH1 = 338;       // "Sarah" 11.28 s
@@ -161,8 +162,10 @@ export const STAIRS_END = 2831;  // "stairs." 94.36 s
 // Deadpan 1681-1837 | Explanation 1837-2213 | Consequence 2213-2569 | Callback 2569-2853
 
 // ---------------- animated world state (0..1, no pop-in anywhere) ----------------
-/** the second-floor drop door: closed until "opens" (237f), then swings open over 25 f */
-export const dropDoorU = (f: number) => smooth((f - (OPENS - 2)) / 25);
+/** the second-floor drop door: OPEN from frame 0 — 73% open at f=0, fully open by f=5
+ *  (v1 fix: the hook must show the open door + the drop in the first second, never a closed
+ *  door on a plain wall). Stays open for the rest of the short. */
+export const dropDoorU = (f: number) => smooth((f + 8) / 13);
 /** the wall door: closed until "doors" (1363f), then swings open over 25 f */
 export const wallDoorU = (f: number) => smooth((f - (DOORS + 7)) / 25);
 /** the tower top: upright until "knocked" (1958f), then topples backward over 55 f */
@@ -249,18 +252,27 @@ const dolly = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot =>
   ({ pos: [look[0] + (pos[0] - look[0]) * k, look[1] + (pos[1] - look[1]) * k, look[2] + (pos[2] - look[2]) * k], look, ...rest });
 
 // ---- framings (vertical 9:16: subjects centred, cameras close, the mansion always readable) ----
-// S1 hook — STOP SCROLL: a tight close-up on the second-floor door as it swings open onto
-// nothing but the drop to the garden below, Sarah's shocked face looking up at it below.
-// The camera then creeps back to show Sarah + the door + the garden drop together.
-const S1a = (f: number) => dolly([11, 4.4, 0.5], [11, 4.5, -6], pushK(f, 0, 0.0008), { fov: 44 });
-const S1b = (f: number) => dolly([8.5, 3.2, 5], [10.8, 3.4, -6], pushK(f, 110, 0.002, 0.005, 30), { fov: 48 });
+// S1 hook — STOP SCROLL (v2 fix: v1 showed a CLOSED door on a plain grey wall for 8 s, and
+// the open door showed roof/wall instead of the drop). The door is OPEN from frame 0.
+// S1a: a steep high close-up looking DOWN through the open doorway — the garden far below is
+// visible THROUGH the doorway (the impossible thing, in the first second). The swung-open
+// door panel sticks toward the camera on the left, the piers frame the doorway.
+// S1b (hard cut at f=90): the medium — Sarah below, shocked, looking up at the open door,
+// the garden drop between her and the door. Slow creep only; the dolly never passes her.
+const S1a = (f: number) => dolly([11, 7.5, -1], [11, 4.2, -6], pushK(f, 0, 0.0008), { fov: 44 });
+const S1b = (f: number) => dolly([7.5, 2.6, 7], [10.8, 2.8, -6], pushK(f, 90, 0.001, 0.003, 30), { fov: 48 });
 // S2 setting: high wide of the rambling mansion, then a push-in on Sarah by the porch (rifle on its stand)
 const S2a = (f: number) => dolly([-20, 10, 34], [0, 5, -18], pushK(f, 300, 0.0012), { fov: 52 });
 const S2b = (f: number) => dolly([-6, 3.2, 8], [0, 2.2, -11], pushK(f, 420, 0.0018, 0.004, 30), { fov: 46 });
 // S3 action: the medium tells Sarah (ghost behind her), then the hammering close-up at the
 // nail board, then a wide of the yard full of carpenters building day and night
 const S3a = (f: number) => dolly([-4, 2.6, 12], [-3, 2, 0], pushK(f, 630, 0.0015), { fov: 48 });
-const S3b = (f: number) => dolly([6, 2.2, -2], [10.5, 1.6, -8.5], pushK(f, 900, 0.0018, 0.004, 30), { fov: 44 });
+// S3b (v2 fix: v1's camera sat 4.7 m from the drop-door wall, which filled 60% of the frame
+// with flat grey and hid the hammerers behind the nail board). Now shot from the WEST side:
+// the two hammerers stand clear of the board's sightline (visible, hammering), the board to
+// their right, the scaffold carpenter above it, the lumber crew at the left edge — and the
+// background is open yard (grass, east fence, trees), the wall seen edge-on as a thin strip.
+const S3b = (f: number) => dolly([-1, 2.2, -3], [9.5, 1.2, -6.5], pushK(f, 900, 0.0018, 0.004, 30), { fov: 46 });
 const S3c = (f: number) => dolly([-14, 6, 22], [2, 4, -14], pushK(f, 1080, 0.0012), { fov: 52 });
 // S4 snap — the oddity tour, one glide per oddity (no whip-pan): stairs-to-ceiling, door-to-wall,
 // window-in-the-floor + doubling corridor, balcony + the thirteen
@@ -291,7 +303,7 @@ const S8b = (f: number) => dolly([-10, 5, 20], [4, 3, -10], pushK(f, 2720, 0.001
 const CAMS: Record<number, Key[]> = {
   1: [
     { f: 0, s: S1a },
-    { f: 110, dur: 30, s: S1b },
+    { f: 90, cut: true, s: S1b }, // hard cut at 3 s: door close-up -> Sarah + door medium (no swoop)
   ],
   2: [
     { f: 300, s: S2a },

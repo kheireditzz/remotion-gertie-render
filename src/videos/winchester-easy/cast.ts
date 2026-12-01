@@ -293,12 +293,13 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
   void smooth;
   switch (s.crowd) {
     case "hook":
-      // the money shot: Sarah below the drop door, shocked, looking up as it swings open;
-      // two onlookers behind her stop and stare up too (real reaction, nobody strolls on)
+      // the money shot: Sarah below the drop door, shocked, looking up at the OPEN door and
+      // the drop (v2: the door is open from frame 0); two onlookers beside her stop and stare
+      // up too (real reaction, nobody strolls on)
       out.places.push(person(cam, { i: 900, o: SARAH, okey: "sarah" }, 10.5, D0, 0.5, { side: false, mirror: false },
         { mode: "stand", expr: "shock", blink: lidAt(t, 900, [DOORS / FPS]), headTilt: -0.12 }, {}));
       blob(out, 10.5, D0, 0.5);
-      lookUpCrowd(cam, t, out, [[7, 2.5, 901], [14, 3.5, 902]], "shock");
+      lookUpCrowd(cam, t, out, [[8.8, 1.2, 901], [12.0, 1.2, 902]], "shock"); // close to Sarah, inside S1b's narrow 9:16 frame
       break;
     case "setting":
       // Sarah by the porch, the rifle on its stand beside her; her face falls at "died" (488f)
