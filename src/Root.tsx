@@ -54,6 +54,8 @@ import { TreeRoadEasy } from "./videos/tree-road-easy/TreeRoadEasy";
 import { FPS as TREFFPS, TOTAL as TRETOTAL } from "./videos/tree-road-easy/story";
 import { MeatShowerEasy } from "./videos/meat-shower-easy/MeatShowerEasy";
 import { FPS as MSEFPS, TOTAL as MSETOTAL } from "./videos/meat-shower-easy/story";
+import { WinchesterEasy } from "./videos/winchester-easy/WinchesterEasy";
+import { FPS as WNEFPS, TOTAL as WNETOTAL } from "./videos/winchester-easy/story";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -288,6 +290,16 @@ export const RemotionRoot: React.FC = () => {
         component={MeatShowerEasy}
         durationInFrames={MSETOTAL}
         fps={MSEFPS}
+        width={720}
+        height={1280}
+      />
+      {/* WinchesterEasy: "The House With Stairs to Nowhere" (Video 16, True Toon Tales; 720x1280, 30 fps, 2853 frames = 95.088 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. The Winchester Mystery House — stairs to nowhere, a door onto a drop, 13 everywhere, the 1906 quake. */}
+      <Composition
+        id="WinchesterEasy"
+        component={WinchesterEasy}
+        durationInFrames={WNETOTAL}
+        fps={WNEFPS}
         width={720}
         height={1280}
       />
