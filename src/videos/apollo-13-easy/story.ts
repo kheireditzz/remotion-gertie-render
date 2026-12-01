@@ -151,7 +151,7 @@ const CAMS: Record<number, Key[]> = {
   ],
   2: [
     { f: 250, s: S2a },
-    { f: 420, dur: 24, s: S2b },
+    { f: 420, cut: true, s: S2b }, // QA fix 1 Des 2026 (ronde 3): glide 24 f dari wide luar angkasa ke CU kabin MENEMBUS dinding kabin — frame 14,50 dtk sempat dinding kosong + lonjakan YDIF 92 (sudah ada di asli); lompatan besar jadi hard cut bersih sesuai skill
   ],
   3: [
     { f: 530, s: S3a },
