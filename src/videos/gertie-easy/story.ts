@@ -187,7 +187,7 @@ const CAMS: Record<number, Key[]> = {
   ],
   5: [
     { f: 1426, s: S5a },
-    { f: 1560, dur: 40, s: S5b }, // slowed 24 -> 40 f: glide peak sat in the 52.3-52.7 s whip-pan defect (QA 1 Des 2026)
+    { f: 1560, cut: true, s: S5b }, // CUT (was 40 f glide, still a fast 37 deg pan, YDIF 15.5 peak): big reframe -> hard cut per skill "big jumps are cuts"
   ],
   6: [
     { f: 1660, s: S6a },
