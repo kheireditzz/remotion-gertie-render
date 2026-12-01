@@ -52,6 +52,8 @@ import { ChicagoEasy } from "./videos/chicago-fire-easy/ChicagoEasy";
 import { FPS as CEFPS, TOTAL as CETOTAL } from "./videos/chicago-fire-easy/story";
 import { TreeRoadEasy } from "./videos/tree-road-easy/TreeRoadEasy";
 import { FPS as TREFFPS, TOTAL as TRETOTAL } from "./videos/tree-road-easy/story";
+import { MeatShowerEasy } from "./videos/meat-shower-easy/MeatShowerEasy";
+import { FPS as MSEFPS, TOTAL as MSETOTAL } from "./videos/meat-shower-easy/story";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -276,6 +278,16 @@ export const RemotionRoot: React.FC = () => {
         component={TreeRoadEasy}
         durationInFrames={TRETOTAL}
         fps={TREFFPS}
+        width={720}
+        height={1280}
+      />
+      {/* MeatShowerEasy: "It Rained Meat in Kentucky" (Video 15, True Toon Tales; 720x1280, 30 fps, 2707 frames = 90.216 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. A Kentucky farm in 1876, meat falls from the sky. */}
+      <Composition
+        id="MeatShowerEasy"
+        component={MeatShowerEasy}
+        durationInFrames={MSETOTAL}
+        fps={MSEFPS}
         width={720}
         height={1280}
       />
