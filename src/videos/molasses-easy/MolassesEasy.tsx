@@ -37,7 +37,12 @@ const Inner: React.FC<{ id: number; kit: Kit }> = ({ id, kit }) => {
     tone: new ToneMappingEffect({ mode: ToneMappingMode.NEUTRAL }),
     grade: new GradeEffect(GRADES.day, GRADE_STRENGTH.day),
   }), [camera, scene]);
-  useEffect(() => () => fx.ink.dispose(), [fx]);
+  // NOTE: no useEffect dispose() cleanup here on purpose. The original Molasses.tsx
+  // disposes fx.ink on unmount, but on GitHub (concurrency 2, crossfade layer
+  // unmounts) that cleanup races and throws "fx.ink.dispose is not a function",
+  // killing the chunk (run 46543918191, ep2 chunk 0, frame 2991). The page is
+  // discarded after each chunk anyway, so the cleanup buys nothing. NiagaraEasy
+  // (189/189 jobs OK) has no dispose cleanup either.
   const post = useMemo(() => (
     <EffectComposer multisampling={0}>
       <primitive object={fx.ink} dispose={null} />
