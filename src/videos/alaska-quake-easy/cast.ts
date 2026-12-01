@@ -9,7 +9,7 @@ import {
   Outfit, Expr, FrontOpts, SideOpts,
 } from "./toon";
 import {
-  FPS, D0, SHOTS, LUCKILY, UNLUCKILY, STAMP, shakeAmp, smooth, clamp01, AlaskaState,
+  FPS, D0, SHOTS, LIQUEFY, LUCKILY, UNLUCKILY, STAMP, shakeAmp, smooth, clamp01, AlaskaState,
 } from "./story";
 import { NOINK } from "./ink";
 import { cardShade, blobMaterial, CARD_K } from "./cardshade";
@@ -275,7 +275,7 @@ const panicRun = (cam: CamInfo, t: number, m: AlaskaState, out: Stage) => {
 };
 
 /** the deadpan pair (shot 5): two residents standing on the cracked street.
- *  "Luckily" (45.43) / "Unluckily" (48.75) — expressions swap 2 f before each word. */
+ *  "Luckily" (45.43) / "Unluckily" (48.08) — expressions swap 2 f before each word. */
 const deadpanPair = (cam: CamInfo, t: number, out: Stage) => {
   const spots: [number, number][] = [[-0.8, 4], [0.9, 4.6]];
   spots.forEach(([x, z], i) => {
@@ -289,7 +289,7 @@ const deadpanPair = (cam: CamInfo, t: number, out: Stage) => {
 };
 
 /** the wet-sand analogy (shot 6): a kid stamps on wet sand in a wooden box while an adult watches.
- *  The stamp lands on STAMP (73.67); after it, the sand grains float apart (rings on the sand). */
+ *  The stamp lands on STAMP (70.60); after it, the sand grains float apart (rings on the sand). */
 const sandScene = (cam: CamInfo, t: number, m: AlaskaState, out: Stage) => {
   // the kid, side view, stamping: stomp 0 = foot down on the sand
   const stomp = m.stamp;
@@ -343,7 +343,7 @@ const creakFx = (t: number, pts: [number, number, number][], out: Stage, size = 
 
 /** ground-crack ticks + dust puffs as the street splits (shot 3, from LIQUEFY on) */
 const crackFx = (tau: number, out: Stage) => {
-  if (tau < 26.71) return;
+  if (tau < LIQUEFY) return;
   creakFx(tau, [[-2, 0.6, 4], [2, 0.6, -2], [0, 0.6, 12]], out, 0.9);
   for (const [x, z, ph] of [[-3, 6, 0], [2, -4, 0.5], [0, 14, 0.25]] as const) {
     const u = ((tau * 0.4 + ph) % 1.8) / 1.8;

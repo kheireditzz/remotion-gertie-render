@@ -1,12 +1,12 @@
 // Timeline of the Alaska short — "The Earthquake That Turned Ground Into Liquid" (Anchorage 1964).
-// Vertical 9:16, 720x1280, 30 fps, 2633 frames (87.74 s voice). Shots timed to the voice words
+// Vertical 9:16, 720x1280, 30 fps, 2595 frames (86.50 s voice). Shots timed to the voice words
 // (~/cartoon-shorts-10/alaska-quake/voice/words.json); camera grammar from the bridge short: continuous
 // slow push-ins, symmetric ease-in-out glides ~23 f, big reframes are cuts, impacts are 7-frame kicks
 // that flip sign every frame, no hand-held float. Every visual reaction lands 0-3 f before its word.
 // Street axis = Z (Fourth Avenue, Anchorage; ocean / Cook Inlet at the far -z end, z ~ -60..-95).
 // Street level y = 0. Turnagain landslide slope on the west side (x < -12, z 25..60).
 export const FPS = 30;
-export const TOTAL = 2633;
+export const TOTAL = 2595;
 export const D0 = 0; // street level (m)
 export const OCEAN_Z = -60; // shoreline (ocean plane beyond it)
 export const PENNEY: V3 = [13, 0, -8]; // J.C. Penney building (5 storeys, tilts + sinks in the quake)
@@ -27,16 +27,16 @@ const lin = (pts: [number, number][], x: number) => {
 // ---------------- story physics (tau = story time in seconds) ----------------
 export const SHAKE_START = 12.55; // "Below the city, two plates had pushed..." — first tremor
 export const SHAKE_FULL = 22.59;  // "The shaking lasted four minutes, thirty-eight seconds"
-export const LIQUEFY = 26.71;     // "In Anchorage, the soil beneath whole neighborhoods turned to jelly"
-export const DROP = 29.5;          // Fourth Avenue drops ~3 m
+export const LIQUEFY = 27.16;     // "In Anchorage, the soil beneath whole neighborhoods turned to jelly"
+export const DROP = 29.83;         // Fourth Avenue drops ~3 m
 export const SLIDE = 30.35;        // "A landslide swallowed seventy-five homes at Turnagain Heights"
 export const WAVE = 33.65;         // "The quake had shoved the ocean floor upward, and the sea came back"
 export const VALDEZ = 37.59;       // "At Valdez, an underwater landslide and a wave killed thirty-two"
 export const BIGWAVE = 42.45;      // "The biggest wave — two hundred and twenty feet — struck Shoup Bay"
 export const LUCKILY = 45.43;
-export const UNLUCKILY = 48.75;
-export const STAMP = 73.67;        // "when you stamp on wet sand"
-export const PLATES = 77.49;       // "It proved plate tectonics"
+export const UNLUCKILY = 48.08;
+export const STAMP = 70.60;        // "when you stamp on wet sand"
+export const PLATES = 74.22;       // "It proved plate tectonics"
 
 /** ground shake 0..1: tremor from SHAKE_START, full from SHAKE_FULL, dies out after the wave passes (~48 s) */
 export const shakeAmp = (tau: number) => smooth((tau - SHAKE_START) / 10) * (1 - smooth((tau - 44) / 4));
@@ -44,7 +44,7 @@ export const shakeAmp = (tau: number) => smooth((tau - SHAKE_START) / 10) * (1 -
 export const shakeX = (tau: number) => shakeAmp(tau) * 0.12 * Math.sin(tau * 31);
 export const shakeY = (tau: number) => shakeAmp(tau) * 0.06 * Math.sin(tau * 47 + 1.3);
 /** liquefaction 0..1: ground turns to jelly from LIQUEFY, stays liquid through the deadpan, firms up in the consequence */
-export const liqU = (tau: number) => smooth((tau - LIQUEFY) / 3) * (1 - smooth((tau - 75.33) / 3));
+export const liqU = (tau: number) => smooth((tau - LIQUEFY) / 3) * (1 - smooth((tau - 72.18) / 3));
 /** Fourth Avenue drop (m, 0..3) + Turnagain landslide slide (0..1) */
 export const dropU = (tau: number) => 3 * smooth((tau - DROP) / 2.5);
 export const slideU = (tau: number) => smooth((tau - SLIDE) / 4);
@@ -82,10 +82,10 @@ export const SHOTS: ShotDef[] = [
   { id: 2, a: 219, b: 678, light: "day", crowd: "street", tau: (t) => t, towns: true },
   { id: 3, a: 678, b: 1010, light: "day", crowd: "stumble", tau: (t) => t },
   { id: 4, a: 1010, b: 1363, light: "day", crowd: "panic", tau: (t) => t },
-  { id: 5, a: 1363, b: 1730, light: "day", crowd: "deadpan", tau: (t) => t },
-  { id: 6, a: 1730, b: 2260, light: "day", crowd: "explain", tau: (t) => t },
-  { id: 7, a: 2260, b: 2528, light: "day", crowd: "rebuild", tau: (t) => t, towns: true },
-  { id: 8, a: 2528, b: TOTAL, light: "golden", crowd: "callback", tau: (t) => t, towns: true },
+  { id: 5, a: 1363, b: 1670, light: "day", crowd: "deadpan", tau: (t) => t },
+  { id: 6, a: 1670, b: 2165, light: "day", crowd: "explain", tau: (t) => t },
+  { id: 7, a: 2165, b: 2432, light: "day", crowd: "rebuild", tau: (t) => t, towns: true },
+  { id: 8, a: 2432, b: TOTAL, light: "golden", crowd: "callback", tau: (t) => t, towns: true },
 ];
 /** crossfades (frames) at place/time changes; a white 4-frame flash after the hook */
 export const XFADE: Record<number, number> = { 2: 8, 4: 6, 6: 8, 7: 8, 8: 8 };
@@ -148,22 +148,22 @@ const S2a = (f: number) => zoom([6, 26, 62], [0, 6, -25], 50, pushK(f, 219, 0.00
 const S2b = (f: number) => zoom([4, 20, 48], [0, 5, -30], 46, pushK(f, 420, 0.0015, 0.005, 35));
 // shot 3 (escalation): low on the shaking street, people staggering; then a CU of the cracked, sinking ground
 const S3a = (f: number) => dolly([6.5, 2.2, 12], [0, 1.5, -15], pushK(f, 678, 0.0012), { fov: 50, roll: 0.03 });
-const S3b = (f: number) => dolly([3, 1.6, 20], [0, 0.8, 4], pushK(f, 850, 0.002, 0.005, 30), { fov: 42, roll: -0.03 });
+const S3b = (f: number) => dolly([3, 1.6, 20], [0, 0.8, 4], pushK(f, 862, 0.002, 0.005, 30), { fov: 42, roll: -0.03 });
 // shot 4 (snap): wave aerial from the ocean, then low as the wall of water bears down, then Valdez fleeing
 const S4a = (f: number) => dolly([0, 16, 10], [0, 3, -40], pushK(f, 1010, 0.002), { fov: 50 });
-const S4b = (f: number) => dolly([0, 12, 58], [0, 3, 0], pushK(f, 1200, 0.0012), { fov: 48, roll: 0.04 }); // camera ahead of the front, looking back as the wall bears down — raised to 12 m and pulled back so the 9 m wave no longer swallows the lens: the old low lens (y 1.8, z 48, pushing in) went solid blue once the front reached z 28
+const S4b = (f: number) => dolly([0, 12, 58], [0, 3, 0], pushK(f, 1192, 0.0012), { fov: 48, roll: 0.04 }); // camera ahead of the front, looking back as the wall bears down — raised to 12 m and pulled back so the 9 m wave no longer swallows the lens: the old low lens (y 1.8, z 48, pushing in) went solid blue once the front reached z 28
 const S4c = (f: number) => dolly([-4, 2.0, 20], [0, 1.5, -5], pushK(f, 1128, 0.0015), { fov: 44 }); // cut on "At Valdez" (1128)
 // shot 5 (deadpan): two residents standing on the cracked street, "Luckily... Unluckily..."
 const S5a = (f: number) => dolly([1.8, 2.0, 10], [0, 1.0, 4], pushK(f, 1363, 0.0018), { fov: 44, roll: -0.03 });
 // shot 6 (explanation): wet-sand box CU (the stamp), then a wide of the tilted street
-const S6a = (f: number) => dolly([2.5, 1.8, 24], [0, 1.0, 17], pushK(f, 1730, 0.0025), { fov: 42 });
-const S6b = (f: number) => dolly([0, 8, 40], [0, 2, -5], pushK(f, 1960, 0.0012), { fov: 50 }); // cut on "When the shaking hit" (1960)
+const S6a = (f: number) => dolly([2.5, 1.8, 24], [0, 1.0, 17], pushK(f, 1670, 0.0025), { fov: 42 });
+const S6b = (f: number) => dolly([0, 8, 40], [0, 2, -5], pushK(f, 1882, 0.0012), { fov: 50 }); // cut on "When the shaking hit" (1882)
 // shot 7 (consequence): the rebuilt street + the new tsunami warning tower
-const S7a = (f: number) => dolly([4, 3, 42], [-1, 4, 18], pushK(f, 2260, 0.001), { fov: 48 }); // pulled back to 24 m + aimed off the tower axis: the old lens (15 m out, look [0.5, 2.2, 19]) stared straight into the tsunami tower's hut from 6 m — hut + pole filled the frame and hid the rescuers
-const S7b = (f: number) => dolly([4, 3, 30], [-2, 3, 17], pushK(f, 2400, 0.002), { fov: 44, roll: -0.03 }); // on the street axis (|x| < 7.5: the houses' inner faces are at x +/-7.5 — an x 10 lens sat INSIDE the house row, so the hut + a house wall filled the frame)
+const S7a = (f: number) => dolly([4, 3, 42], [-1, 4, 18], pushK(f, 2165, 0.001), { fov: 48 }); // pulled back to 24 m + aimed off the tower axis: the old lens (15 m out, look [0.5, 2.2, 19]) stared straight into the tsunami tower's hut from 6 m — hut + pole filled the frame and hid the rescuers
+const S7b = (f: number) => dolly([4, 3, 30], [-2, 3, 17], pushK(f, 2304, 0.002), { fov: 44, roll: -0.03 }); // on the street axis (|x| < 7.5: the houses' inner faces are at x +/-7.5 — an x 10 lens sat INSIDE the house row, so the hut + a house wall filled the frame)
 // shot 8 (callback): golden street wide, people watching the horizon
-const S8a = (f: number) => zoom([0, 12, 62], [0, 3, -5], 48, pushK(f, 2528, 0.0015));
-const S8b = (f: number) => dolly([6, 3.5, 34], [0, 2, -2], pushK(f, 2590, 0.0015), { fov: 46 });
+const S8a = (f: number) => zoom([0, 12, 62], [0, 3, -5], 48, pushK(f, 2432, 0.0015));
+const S8b = (f: number) => dolly([6, 3.5, 34], [0, 2, -2], pushK(f, 2550, 0.0015), { fov: 46 });
 
 const CAMS: Record<number, Key[]> = {
   1: [
@@ -176,25 +176,25 @@ const CAMS: Record<number, Key[]> = {
   ],
   3: [
     { f: 678, s: S3a },
-    { f: 850, dur: 24, s: S3b }, // centred on 860 ("turned to jelly" ~863)
+    { f: 862, dur: 24, s: S3b }, // centred on 862 ("turned to jelly" ~873)
   ],
   4: [
     { f: 1010, s: S4a },
     { f: 1128, cut: true, s: S4c }, // cut to Valdez fleeing on "At Valdez" (1128)
-    { f: 1200, cut: true, s: S4b }, // cut back low as the big wave bears down ("The biggest wave" 1245)
+    { f: 1192, cut: true, s: S4b }, // cut back low as the big wave bears down ("The biggest wave" 1237)
   ],
   5: [{ f: 1363, s: S5a }],
   6: [
-    { f: 1730, s: S6a }, // sand box CU
-    { f: 1960, cut: true, s: S6b }, // wide on "When the shaking hit" (1960)
+    { f: 1670, s: S6a }, // sand box CU
+    { f: 1882, cut: true, s: S6b }, // wide on "When the shaking hit" (1882)
   ],
   7: [
-    { f: 2260, s: S7a },
-    { f: 2400, dur: 24, s: S7b },
+    { f: 2165, s: S7a },
+    { f: 2304, dur: 24, s: S7b },
   ],
   8: [
-    { f: 2528, s: S8a },
-    { f: 2590, dur: 24, s: S8b }, // centred on 2600 ("Only when" ~2600)
+    { f: 2432, s: S8a },
+    { f: 2550, dur: 24, s: S8b }, // centred on 2560 ("Only when" ~2560)
   ],
 };
 

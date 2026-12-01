@@ -1,4 +1,4 @@
-// "The Earthquake That Turned Ground Into Liquid" — EASY-RENDER version (AlaskaEasy, 720x1280, 30 fps, 2633 frames).
+// "The Earthquake That Turned Ground Into Liquid" — EASY-RENDER version (AlaskaEasy, 720x1280, 30 fps, 2595 frames).
 // Simplified from AlaskaShort: NO lens blur / DOF, NO bloom, MSAA 0, shadow map 1024, no Kenney kit loading.
 // Post chain: InkPass (world ink lines, own pass) -> [NEUTRAL tone mapping + colour grade], MSAA 0.
 // One three.js world (world.ts) posed per frame from the story timeline (story.ts).

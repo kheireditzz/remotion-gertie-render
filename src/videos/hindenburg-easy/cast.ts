@@ -9,7 +9,7 @@ import {
 } from "./toon";
 import {
   FPS, D0, SHOTS, smooth, clamp01, HindenburgState, LUCKILY, UNLUCKILY, SPARK, ROPE_TOUCH, FIRE_START,
-  FALL_WORD, GROUND_WORD, MORRISON, HUMANITY, fireZ, fireY, shipY, shipPitch, isWreck, hullR,
+  FALL_WORD, GROUND_WORD, CALLBACK, HUMANITY, fireZ, fireY, shipY, shipPitch, isWreck, hullR,
 } from "./story";
 import { NOINK } from "./ink";
 import { cardShade, blobMaterial, CARD_K } from "./cardshade";
@@ -290,10 +290,10 @@ const explainScene = (cam: CamInfo, t: number, tau: number, out: Stage) => {
 
 /** callback: Herbert Morrison at the microphone, golden, the wreck smoking behind him */
 const callbackScene = (cam: CamInfo, t: number, tau: number, out: Stage) => {
-  // Morrison's face breaks on "Oh, the humanity!" (83.74)
+  // Morrison's face breaks on "Oh, the humanity!" (83.56)
   const expr: Expr = t < HUMANITY - LEAD ? "stern" : "shock";
   out.places.push(person(cam, { i: 660, o: MORRISON_OUTFIT, okey: "morrison" }, 0, D0, 104, { side: false, mirror: false },
-    { mode: "stand", expr, blink: lidAt(t, 660, [HUMANITY, MORRISON]) }, {}));
+    { mode: "stand", expr, blink: lidAt(t, 660, [HUMANITY, CALLBACK]) }, {}));
   blob(out, 0, D0, 104);
   // the newsreel cameraman at his tripod
   out.places.push(person(cam, { i: 661, o: CAMERAMAN, okey: "cameraman" }, -6, D0, 96.5, { side: false, mirror: false },

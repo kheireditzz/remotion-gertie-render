@@ -1,4 +1,4 @@
-// "The Balloon That Burned in 34 Seconds" — EASY-RENDER version (HindenburgEasy, 720x1280, 30 fps, 2561 frames).
+// "The Balloon That Burned in 34 Seconds" — EASY-RENDER version (HindenburgEasy, 720x1280, 30 fps, 2573 frames).
 // Simplified from HindenburgShort: NO lens blur / DOF, NO bloom, MSAA 0, shadow map 1024, no Kenney kit loading.
 // Post chain: InkPass (world ink lines, own pass) -> [NEUTRAL tone mapping + colour grade], MSAA 0.
 // One three.js world (world.ts) posed per frame from the story timeline (story.ts).

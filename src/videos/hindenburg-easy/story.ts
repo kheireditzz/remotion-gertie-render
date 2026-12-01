@@ -1,11 +1,11 @@
 // Timeline of the Hindenburg short — "The Balloon That Burned in 34 Seconds" (Lakehurst NJ 1937).
-// Vertical 9:16, 720x1280, 30 fps, 2561 frames (85.34 s voice). Shots timed to the voice words
+// Vertical 9:16, 720x1280, 30 fps, 2573 frames (85.78 s voice). Shots timed to the voice words
 // (~/cartoon-shorts-10/hindenburg/voice/words.json); camera grammar from the bridge short: continuous slow
 // push-ins, symmetric ease-in-out glides ~23 f, big reframes are cuts, impacts are 7-frame kicks that flip
 // sign every frame, no hand-held float. Every visual reaction lands 0-3 f before its word.
 // Airship axis = Z (nose at z = +122, tail at z = -122). Field level y = 0, mooring mast at z = +140.
 export const FPS = 30;
-export const TOTAL = 2561;
+export const TOTAL = 2573;
 export const D0 = 0; // field level (m)
 export const SHIP_LEN = 244;
 export const SHIP_R = 20;
@@ -37,8 +37,8 @@ export const LUCKILY = 53.04;
 export const UNLUCKILY = 58.08;
 export const SPARK = 74.02;      // "a spark jumped" (74.02)
 export const ROPE_TOUCH = 72.38; // "When the wet ropes touched the ground" (72.38)
-export const MORRISON = 80.42;   // "Herbert Morrison's voice" (80.42)
-export const HUMANITY = 83.74;   // "Oh, the humanity!" (83.74)
+export const CALLBACK = 80.32;   // "Three days of luxury across the Atlantic" (80.32) — first word of the new callback
+export const HUMANITY = 83.56;   // "Oh, the humanity!" (83.56)
 
 /** hull centre height: cruising at 70, landing approach 70 -> 28 over the arrival (34.88-39.9),
  *  holds 28 while the fire starts, then the tail-first fall: the tail tip never goes below y = 2 —
@@ -82,8 +82,8 @@ export type ShotDef = { id: number; a: number; b: number; light: Light; crowd: C
 // chapter boundaries from words.json (first word of each chapter, frames at 30 fps)
 export const SHOTS: ShotDef[] = [
   { id: 1, a: 0, b: 296, light: "golden", crowd: "panic", tau: (t) => 40 + t * 0.55 }, // hook: flash-forward, the ship already burning and falling
-  { id: 2, a: 296, b: 632, light: "day", crowd: "street", tau: (t) => t },
-  { id: 3, a: 632, b: 1046, light: "day", crowd: "crew", tau: (t) => t },
+  { id: 2, a: 296, b: 644, light: "day", crowd: "street", tau: (t) => t },
+  { id: 3, a: 644, b: 1046, light: "day", crowd: "crew", tau: (t) => t },
   { id: 4, a: 1046, b: 1591, light: "golden", crowd: "panic", tau: (t) => t },
   { id: 5, a: 1591, b: 1872, light: "golden", crowd: "deadpan", tau: (t) => t },
   { id: 6, a: 1872, b: 2308, light: "day", crowd: "explain", tau: (t) => 36 + (t - 62.4) * 0.28 }, // rewind: the landing approach, ropes coming down
@@ -149,7 +149,7 @@ const S1b = (f: number) => { const L = fireAt(40 + (f / FPS) * 0.55); return dol
 const S2a = (f: number) => zoom([70, 110, 330], [0, 50, -10], 44, pushK(f, 296, 0.0012));
 const S2b = (f: number) => dolly([62, 42, 118], [0, 55, 0], pushK(f, 460, 0.0015, 0.005, 35), { fov: 44 });
 // shot 3 (escalation): low looking up at the ship passing overhead, then the mast + ground crew
-const S3a = (f: number) => dolly([0, 3, 40], [0, 66, -10], pushK(f, 632, 0.0015), { fov: 50, roll: 0.03 });
+const S3a = (f: number) => dolly([0, 3, 40], [0, 66, -10], pushK(f, 644, 0.0015), { fov: 50, roll: 0.03 });
 const S3b = (f: number) => dolly([26, 4, 172], [0, 14, 140], pushK(f, 840, 0.0015), { fov: 44 });
 // shot 4 (snap): tail close-up as the flame appears, wide of the fall, wreck close-up
 const S4a = (f: number) => { const L = fireAt(f / FPS); return dolly([95, L[1] + 28, L[2] - 115], L, pushK(f, 1046, 0.0008), { fov: 44, roll: 0.04 }); }; // chase the fire front (tail -> nose): a fixed lens on the tail showed only a charred tail + black band once the flame had raced to midship
@@ -181,7 +181,7 @@ const CAMS: Record<number, Key[]> = {
     { f: 460, dur: 24, s: S2b },
   ],
   3: [
-    { f: 632, s: S3a },
+    { f: 644, s: S3a },
     { f: 840, dur: 24, s: S3b },
   ],
   4: [
