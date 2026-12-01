@@ -177,7 +177,7 @@ const CAMS: Record<number, Key[]> = {
   4: [
     { f: 1070, s: S4a },
     { f: 1240, cut: true, s: S4b },
-    { f: 1380, dur: 40, s: S4c }, // QA fix 1 Des 2026: dur 24->40 — transisi cepat 46,20-46,57 dtk (jatuh cepat close-up modul -> permukaan)
+    { f: 1380, cut: true, s: S4c }, // QA fix 1 Des 2026 (koreksi): glide 24 f TERLALU CEPAT, glide 40 f masih puncak YDIF 16 — lompatan besar (close-up modul -> permukaan) jadi hard cut bersih sesuai skill
   ],
   5: [{ f: 1470, s: S5a }],
   6: [
@@ -186,7 +186,7 @@ const CAMS: Record<number, Key[]> = {
   ],
   7: [
     { f: 1957, s: S7a },
-    { f: 2100, dur: 40, s: S7b }, // QA fix 1 Des 2026: dur 24->40 — transisi cepat 70,53-70,73 dtk
+    { f: 2100, cut: true, s: S7b }, // QA fix 1 Des 2026 (koreksi): glide 40 f tidak turunkan puncak YDIF (14,0) — lompatan besar jadi hard cut bersih sesuai skill
   ],
   8: [
     { f: 2225, s: S8a },
