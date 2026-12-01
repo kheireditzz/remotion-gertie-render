@@ -6,7 +6,7 @@
 // Every crowd is 4-6 people, never one lonely figure (Kondo 1 Des 2026).
 import * as THREE from "three";
 import {
-  Pen, bodyFront, bodySide, swingKid, townsfolk, KID, fxBurst, fxPuff, fxStars, fxShadow, fxContact,
+  Pen, P2, bodyFront, bodySide, swingKid, townsfolk, KID, fxBurst, fxPuff, fxStars, fxShadow, fxContact,
   Outfit, Expr, FrontOpts, SideOpts,
 } from "./toon";
 import {
@@ -206,9 +206,11 @@ const HUNTER: Outfit = { jacket: "#5d6a3a", pants: "#3b3f52", boots: "#4a3426", 
 const WALKER = (v: number) => townsfolk(v);
 
 // ---------------- Mrs. Crouch + Allen on the porch ----------------
-/** the two of them by the soap kettle on the porch deck (deck top y = 0.18) */
-const crouchOnPorch = (cam: CamInfo, t: number, f: number, out: Stage, lookUp = false) => {
-  const shocked = f >= THEN - 2;
+/** the two of them by the soap kettle on the porch deck (deck top y = 0.18).
+ *  forceShock: the hook close-up — meat is already raining on them, so they are shocked from f=0,
+ *  not calmly making soap while meat falls past the lens (real behaviour). */
+const crouchOnPorch = (cam: CamInfo, t: number, f: number, out: Stage, lookUp = false, forceShock = false) => {
+  const shocked = forceShock || f >= THEN - 2;
   const mExpr: Expr = f >= UNLUCKILY - 2 ? "nervous" : shocked ? "shock" : lookUp ? "grin" : "neutral";
   const aExpr: Expr = f >= UNLUCKILY - 2 ? "nervous" : shocked ? "shock" : lookUp ? "grin" : "neutral";
   out.places.push(person(cam, { i: 800, o: MRS_CROUCH, okey: "mrs" }, -1.2, 0.18, PORCH[2] - 0.4, { side: false, mirror: false },
@@ -219,12 +221,30 @@ const crouchOnPorch = (cam: CamInfo, t: number, f: number, out: Stage, lookUp = 
   blob(out, 1.1, 0.18, PORCH[2] - 0.2);
 };
 
-/** farm folk strolling the yard (dressing for wide shots) */
-const yardWalkers = (cam: CamInfo, t: number, out: Stage, spots: [number, number, number][]) => {
+/** farm folk STROLLING the yard — they really walk: each one moves forward along a straight path
+ *  from (x0, z0) to (x1, z1) across the shot, feet stepping while the body travels (no treadmill),
+ *  then stands still once arrived. The side profile faces the walking direction. */
+const yardWalkers = (cam: CamInfo, t: number, f: number, out: Stage, s: { a: number; b: number }, paths: [number, number, number, number, number][]) => {
+  paths.forEach(([x0, z0, x1, z1, i], k) => {
+    const u = smooth((f - s.a) / Math.max(1, s.b - s.a)); // 0 at the shot start, 1 at the shot end
+    const x = x0 + (x1 - x0) * u, z = z0 + (z1 - z0) * u;
+    const moving = u < 0.98;
+    const dx = x1 - x0, dz = z1 - z0;
+    // profile faces the walking direction: mirror when moving toward camera-left
+    const mirror = dx * cam.right.x + dz * cam.right.z < 0;
+    out.places.push(person(cam, { i, o: WALKER(k + 2), okey: `walk${k}` }, x, D0, z, { side: moving, mirror },
+      { mode: "stand", expr: "neutral", blink: lidAt(t, i) },
+      { mode: "march", phase: (t * 0.55 + k * 0.37) % 1, expr: "neutral", blink: lidAt(t, i) }));
+    blob(out, x, D0, z);
+  });
+};
+
+/** onlookers who STOP and look up at the falling meat — the real reaction to meat raining from the
+ *  sky (shock in the hook/action, grin in the light-hearted callback). The first one points up. */
+const lookUpCrowd = (cam: CamInfo, t: number, out: Stage, spots: [number, number, number][], expr: Expr) => {
   spots.forEach(([x, z, i], k) => {
-    const ph = (t * 0.9 + k * 0.37) % 1;
-    out.places.push(person(cam, { i, o: WALKER(k + 2), okey: `walk${k}` }, x, D0, z, { side: true, mirror: false },
-      {}, { mode: "march", phase: ph, expr: "neutral", blink: lidAt(t, i) }));
+    out.places.push(person(cam, { i, o: WALKER(k + 2), okey: `look${k}` }, x, D0, z, { side: false, mirror: false },
+      { mode: "stand", expr, blink: lidAt(t, i), headTilt: -0.12, wave: k === 0 ? 1 : undefined }, {}));
     blob(out, x, D0, z);
   });
 };
@@ -246,18 +266,63 @@ const neighborsRush = (cam: CamInfo, t: number, f: number, out: Stage) => {
   });
 };
 
-/** the two brave men who taste the meat (S4 tail) */
+/** a small piece of raw meat held in the hand / at the mouth: irregular pink blob, white fat veins
+ *  (design units on the 600x1000 body canvas; s = scale, 0 hides it) */
+const drawMeatPiece = (p: Pen, mx: number, my: number, s: number) => {
+  if (s <= 0.01) return;
+  const g = p.g;
+  g.save();
+  g.translate(mx, my); g.scale(s, s);
+  const pts: P2[] = [[-26, -8], [-14, -22], [6, -24], [24, -12], [28, 6], [14, 20], [-8, 22], [-24, 10]];
+  p.poly(pts, "#c65a4e", 5);
+  g.fillStyle = "#d4695e";
+  g.beginPath(); g.ellipse(-6, -8, 12, 8, -0.3, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = "#f5e8d6"; g.lineWidth = 4; g.lineCap = "round";
+  g.beginPath(); g.moveTo(-20, -2); g.quadraticCurveTo(0, -10, 20, 2); g.stroke();
+  g.beginPath(); g.moveTo(-14, 12); g.quadraticCurveTo(2, 6, 16, 12); g.stroke();
+  g.restore();
+};
+
+/** a front-facing taster with a custom draw (bodyFront + an optional meat piece), tiered like person() */
+const tasterPlace = (cam: CamInfo, i: number, o: Outfit, okey: string, x: number, z: number,
+  fo: FrontOpts, keyExtra: string, meat?: (p: Pen) => void): Place => {
+  const d = cam.pos.distanceTo(tmp.set(x, D0 + 1.2, z));
+  const [w, h, k] = tier(d);
+  const light = light2D(cam, false), seed = seedOf(i);
+  const f2: FrontOpts = { ...fo, light, seed };
+  return {
+    key: `F|${okey}|${fkey(f2)}|${keyExtra}`,
+    x, y: D0, z, size: [w, h, k],
+    draw: (p) => { bodyFront(p, o, f2); if (meat) meat(p); },
+  };
+};
+
+/** the two brave men who taste the meat (S4 close-up) — the action is SHOWN, not just narrated:
+ *  the hunter chops a lump on the stump with a knife (steady chopping strokes), then both men
+ *  put a piece in their mouth and chew it. Cutter at the stump, eater beside him. */
 const tasters = (cam: CamInfo, t: number, f: number, out: Stage) => {
-  const e1: Expr = f >= MUTTON - 2 ? "grin" : f >= TASTED - 2 ? "nervous" : "shock";
-  const e2: Expr = f >= MUTTON - 2 ? "nervous" : f >= TASTED - 2 ? "shock" : "neutral";
-  out.places.push(person(cam, { i: 820, o: HUNTER, okey: "taste1" }, 3.2, D0, 10.2, { side: false, mirror: false },
-    { mode: "stand", expr: e1, blink: lidAt(t, 820, [TASTED / FPS, MUTTON / FPS]) }, {}));
-  blob(out, 3.2, D0, 10.2);
-  out.places.push(person(cam, { i: 821, o: WALKER(3), okey: "taste2" }, 4.8, D0, 11.4, { side: false, mirror: false },
-    { mode: "stand", expr: e2, blink: lidAt(t, 821, [TASTED / FPS, MUTTON / FPS]) }, {}));
-  blob(out, 4.8, D0, 11.4);
-  // a fresh red lump on the ground between them — the piece they just tasted
-  out.fx.push({ key: "meatlump", cw: 300, ch: 300, draw: (p) => drawMeat(p), x: 4.0, y: 0.35, z: 10.8, w: 0.7, h: 0.55 });
+  // --- cutter (hunter): chopping strokes 1133-1230, then knife rests down at his side ---
+  const chop = f < 1133 ? 1 : f < 1230 ? Math.abs(2 * (((f - 1133) / 19.4) % 1) - 1) : 1;
+  const cutK = q(chop, 6);
+  const cutExpr: Expr = f >= 1272 ? "grin" : f >= 1230 ? "lick" : "stern";
+  const cutBob = f >= 1230 && f < 1272 ? q(0.05 * Math.sin((f - 1230) * 0.5), 40) : 0;
+  const cutMeatS = f < 1230 ? 0 : f < 1236 ? (f - 1230) / 6 : f < 1272 ? 1 : f < 1278 ? 1 - (f - 1272) / 6 : 0;
+  out.places.push(tasterPlace(cam, 820, HUNTER, "taste1", 3.0, 11.5,
+    { mode: "stand", expr: cutExpr, blink: lidAt(t, 820, [TASTED / FPS, MUTTON / FPS]), prop: ["knife", cutK], headTilt: cutBob },
+    `cut|${cutK}|${cutExpr}|${cutBob}|${q(cutMeatS, 20)}`,
+    (p) => drawMeatPiece(p, 315, 350, cutMeatS)));
+  blob(out, 3.0, D0, 11.5);
+  // --- eater: holds a piece up, brings it to his mouth to taste, chews, swallows ---
+  const eu = f < 1190 ? 0 : f < 1210 ? smooth((f - 1190) / 20) : 1;
+  const eatMx = 471 + (315 - 471) * eu, eatMy = 318 + (350 - 318) * eu;
+  const eatS = f < 1252 ? 1 : f < 1260 ? 1 - (f - 1252) / 8 : 0;
+  const eatExpr: Expr = f >= 1255 ? "grin" : f >= 1190 ? "lick" : "nervous";
+  const eatBob = f >= 1210 && f < 1252 ? q(0.05 * Math.sin((f - 1210) * 0.5), 40) : 0;
+  out.places.push(tasterPlace(cam, 821, WALKER(3), "taste2", 4.8, 11.8,
+    { mode: "stand", expr: eatExpr, blink: lidAt(t, 821, [TASTED / FPS, MUTTON / FPS]), wave: 1, headTilt: eatBob },
+    `eat|${q(eatMx)}|${q(eatMy)}|${q(eatS, 20)}|${eatExpr}|${eatBob}`,
+    (p) => drawMeatPiece(p, eatMx, eatMy, eatS)));
+  blob(out, 4.8, D0, 11.8);
 };
 
 /** the scientist examining a sample in the field (S6a), with two onlookers */
@@ -284,10 +349,11 @@ const swingScene = (cam: CamInfo, t: number, out: Stage) => {
     draw: (p) => swingKid(p, KID, kick, expr, light, lid), size: [490, 1610, 0.7] });
 };
 
-/** onlookers at the museum (S7) */
+/** onlookers at the museum (S7) — standing at the SIDES of the headline board, never in front of
+ *  it: the board (x 22.65-25.35) stays fully readable, the crowd frames it */
 const museumCrowd = (cam: CamInfo, t: number, out: Stage) => {
   const spots: [number, number, Expr][] = [
-    [21.5, 44.5, "neutral"], [26.5, 44.8, "grin"], [22.5, 46.2, "neutral"], [25.5, 46.5, "nervous"],
+    [20.5, 45.5, "neutral"], [27.5, 45.5, "grin"], [21.0, 47.0, "neutral"], [27.0, 47.0, "nervous"],
   ];
   spots.forEach(([x, z, expr], k) => {
     const i = 840 + k;
@@ -298,21 +364,20 @@ const museumCrowd = (cam: CamInfo, t: number, out: Stage) => {
 };
 
 // ---------------- one-off effects ----------------
-/** a fresh red meat lump, drawn flat on the ground (tasters, deadpan) */
+/** a fresh red meat lump, drawn flat on the ground (deadpan) — an irregular fleshy blob with fat
+ *  veins, never a perfect ellipse (that read as a red cushion, not meat) */
 const drawMeat = (p: Pen) => {
   const g = p.g;
   g.save();
-  g.fillStyle = "#b03028";
-  g.beginPath(); g.ellipse(150, 170, 120, 80, 0.2, 0, Math.PI * 2); g.fill();
-  g.fillStyle = "#8a2018";
-  g.beginPath(); g.ellipse(150, 200, 100, 55, 0.2, 0, Math.PI * 2); g.fill();
-  g.fillStyle = "#c8453a";
-  g.beginPath(); g.ellipse(130, 140, 70, 40, -0.3, 0, Math.PI * 2); g.fill();
-  g.strokeStyle = "#f0d8c8"; g.lineWidth = 10; g.lineCap = "round";
-  g.beginPath(); g.moveTo(90, 150); g.lineTo(180, 130); g.stroke();
-  g.beginPath(); g.moveTo(120, 210); g.lineTo(200, 190); g.stroke();
-  g.strokeStyle = "#5a140c"; g.lineWidth = 7;
-  g.beginPath(); g.ellipse(150, 170, 120, 80, 0.2, 0, Math.PI * 2); g.stroke();
+  const pts: P2[] = [[40, 150], [70, 90], [150, 70], [230, 95], [265, 160], [230, 225], [140, 240], [60, 215]];
+  p.poly(pts, "#c65a4e", 7);
+  g.fillStyle = "#d4695e";
+  g.beginPath(); g.ellipse(130, 130, 55, 32, -0.3, 0, Math.PI * 2); g.fill();
+  g.fillStyle = "#a83a30";
+  g.beginPath(); g.ellipse(190, 200, 45, 26, 0.2, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = "#f5e8d6"; g.lineWidth = 9; g.lineCap = "round";
+  g.beginPath(); g.moveTo(70, 140); g.quadraticCurveTo(140, 115, 220, 140); g.stroke();
+  g.beginPath(); g.moveTo(100, 205); g.quadraticCurveTo(160, 185, 215, 200); g.stroke();
   g.restore();
 };
 
@@ -371,16 +436,18 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
   void smooth;
   switch (s.crowd) {
     case "hook":
-      crouchOnPorch(cam, t, f, out);
-      yardWalkers(cam, t, out, [[-8, 22, 850], [9, 30, 851], [-14, 12, 852]]);
+      // the money shot: Mrs. Crouch + Allen shocked, looking up as meat tumbles past the lens;
+      // the yard folk behind them stop and stare up too (real reaction, nobody strolls on)
+      crouchOnPorch(cam, t, f, out, true, true);
+      lookUpCrowd(cam, t, out, [[-8, 22, 850], [9, 30, 851], [-14, 12, 852]], "shock");
       break;
     case "setting":
       crouchOnPorch(cam, t, f, out);
-      yardWalkers(cam, t, out, [[-6, 18, 853], [8, 26, 854]]);
+      yardWalkers(cam, t, f, out, s, [[-6, 18, -1, 16, 853], [8, 26, 12, 22, 854]]);
       break;
     case "action":
       crouchOnPorch(cam, t, f, out);
-      yardWalkers(cam, t, out, [[-8, 20, 855], [10, 24, 856]]);
+      lookUpCrowd(cam, t, out, [[-8, 20, 855], [10, 24, 856]], "shock");
       meatHitFx(f, out);
       break;
     case "snap":
@@ -390,7 +457,7 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       break;
     case "deadpan":
       crouchOnPorch(cam, t, f, out);
-      out.fx.push({ key: "meatlump2", cw: 300, ch: 300, draw: (p) => drawMeat(p), x: -2.6, y: 0.45, z: -10.4, w: 0.9, h: 0.7 });
+      out.fx.push({ key: "meatlump2", cw: 300, ch: 300, draw: (p) => drawMeat(p), x: -0.3, y: 0.45, z: -10.6, w: 0.9, h: 0.7 });
       break;
     case "explain":
       if (f < VULTURES) scientistScene(cam, t, f, out);
@@ -402,7 +469,7 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       break;
     case "callback":
       crouchOnPorch(cam, t, f, out, true);
-      yardWalkers(cam, t, out, [[-6, 16, 857], [7, 20, 858], [-10, 26, 859]]);
+      lookUpCrowd(cam, t, out, [[-6, 16, 857], [7, 20, 858], [-10, 26, 859]], "grin");
       break;
     default: break;
   }

@@ -19,7 +19,7 @@ export type Outfit = {
   sash?: string; sword?: boolean; moustache?: string; skin?: string; head?: number; cap?: string; hair?: string; dress?: string;
   build?: Build;
 };
-type P2 = [number, number];
+export type P2 = [number, number];
 
 const rad = (d: number) => (d * Math.PI) / 180;
 const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
@@ -423,8 +423,8 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
 
 // ---------------- bodies ----------------
 export type Arms = [P2[], P2[]];
-/** held prop; for the hammer the number is the strike 0 (raised) .. 1 (struck) */
-export type Prop = null | "icecream" | "shako" | ["hammer", number];
+/** held prop; for the hammer the number is the strike 0 (raised) .. 1 (struck); same for the knife (chopping) */
+export type Prop = null | "icecream" | "shako" | ["hammer", number] | ["knife", number];
 
 const BUILD: Record<Build, { a: number; torso: number; legs: number; tw: number }> = {
   adult: { a: 118, torso: 1.1, legs: 1.4, tw: 0.8 },
@@ -580,9 +580,16 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     } else if (Array.isArray(prop)) {
       const ang = rad(-70 + 105 * clamp(prop[1], 0, 1));
       const Rh = (pts: P2[]) => rotPts(pts, ang, hx, hy);
-      p.band(Rh([[hx, hy + 12 * u], [hx, hy - 44 * u]]), "#8a5a34", 5 * u, 1.5 * u, "round");
-      p.poly(Rh([[hx - 12 * u, hy - 58 * u], [hx + 20 * u, hy - 58 * u], [hx + 20 * u, hy - 42 * u], [hx - 12 * u, hy - 42 * u]]), "#7d848c", 2.2 * u);
-      p.dot(hx, hy, 5.5 * u);
+      if (prop[0] === "knife") {
+        // a kitchen knife: short wooden handle + a tapered steel blade (for cutting meat, not a hammer)
+        p.band(Rh([[hx, hy + 12 * u], [hx, hy - 16 * u]]), "#5a3a22", 5 * u, 1.5 * u, "round");
+        p.poly(Rh([[hx - 7 * u, hy - 16 * u], [hx + 7 * u, hy - 16 * u], [hx + 3 * u, hy - 52 * u], [hx - 1 * u, hy - 58 * u]]), "#c9ccd2", 2 * u);
+        p.dot(hx, hy, 5.5 * u);
+      } else {
+        p.band(Rh([[hx, hy + 12 * u], [hx, hy - 44 * u]]), "#8a5a34", 5 * u, 1.5 * u, "round");
+        p.poly(Rh([[hx - 12 * u, hy - 58 * u], [hx + 20 * u, hy - 58 * u], [hx + 20 * u, hy - 42 * u], [hx - 12 * u, hy - 42 * u]]), "#7d848c", 2.2 * u);
+        p.dot(hx, hy, 5.5 * u);
+      }
     }
   }
   if (prop === "shako") { // carried by the left hand

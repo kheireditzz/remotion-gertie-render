@@ -15,7 +15,7 @@ import { TONE, CHAR, twoTone, untone } from "./shade";
 import { NOINK } from "./ink";
 import { Pool, Actor, Fx, stage, SU_SWING } from "./cast";
 import { FPS, D0, SHOTS, HOUSE, PORCH, BARN, SWING_POS, MUSEUM, camAt, V3, smooth, clamp01, ShotDef,
-  MEAT_N, meatAt, blanketU, VULT_N, vultureAt } from "./story";
+  MEAT_N, meatAt, blanketU, VULT_N, vultureAt, HOOK_N, hookMeatAt } from "./story";
 
 const discTex = () => ctex("sunDisc", 128, 128, (g) => {
   const gr = g.createRadialGradient(64, 64, 58, 64, 64, 64); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(1, "rgba(255,255,255,0)");
@@ -83,6 +83,58 @@ const swingGeo = (() => { const g = new THREE.PlaneGeometry(700 * SU_SWING, 2300
 /** deterministic hash in [0, 1) */
 const hh = (i: number, k: number) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };
 
+/** REAL MEAT, not a crystal: an irregular fleshy lump — a sphere whose vertices are displaced by
+ *  direction-based pseudo-noise (deterministic per seed, so coincident pole vertices stay welded).
+ *  No flat facets, no geometric regularity: it reads as a chunk of raw meat in 1 second. */
+const meatLumpGeo = (seed: number): THREE.BufferGeometry => {
+  const g = new THREE.SphereGeometry(1, 16, 12);
+  const pos = g.attributes.position as THREE.BufferAttribute;
+  const v = new THREE.Vector3();
+  for (let i = 0; i < pos.count; i++) {
+    v.fromBufferAttribute(pos, i);
+    const n = v.clone().normalize();
+    const d = 1
+      + 0.18 * Math.sin(n.x * 3.1 + seed * 1.7) * Math.sin(n.y * 2.7 + seed * 2.3)
+      + 0.12 * Math.sin(n.z * 4.3 + seed * 0.9) * Math.sin(n.x * 2.1 + seed * 3.1)
+      + 0.08 * Math.sin((n.x + n.y + n.z) * 5.0 + seed);
+    v.copy(n).multiplyScalar(d);
+    pos.setXYZ(i, v.x, v.y, v.z);
+  }
+  g.computeVertexNormals();
+  return g;
+};
+
+/** raw-meat skin: pinkish-red flesh, darker maroon patches, white fat veins and marbling.
+ *  Painted once on a canvas; the instance colours only tint it lightly so the texture stays readable. */
+const meatTex = () => ctex("meatTex", 256, 256, (g, r) => {
+  g.fillStyle = "#c65a4e"; g.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 16; i++) { // darker maroon patches
+    const x = r() * 256, y = r() * 256, rad = 18 + r() * 34;
+    const gr = g.createRadialGradient(x, y, 0, x, y, rad);
+    gr.addColorStop(0, "rgba(140, 52, 40, 0.55)"); gr.addColorStop(1, "rgba(140, 52, 40, 0)");
+    g.fillStyle = gr; g.beginPath(); g.arc(x, y, rad, 0, Math.PI * 2); g.fill();
+  }
+  for (let i = 0; i < 10; i++) { // lighter pink areas
+    const x = r() * 256, y = r() * 256, rad = 14 + r() * 26;
+    const gr = g.createRadialGradient(x, y, 0, x, y, rad);
+    gr.addColorStop(0, "rgba(224, 122, 102, 0.5)"); gr.addColorStop(1, "rgba(224, 122, 102, 0)");
+    g.fillStyle = gr; g.beginPath(); g.arc(x, y, rad, 0, Math.PI * 2); g.fill();
+  }
+  g.lineCap = "round";
+  for (let i = 0; i < 9; i++) { // white fat veins, wavy across the lump
+    const y0 = 20 + r() * 216;
+    g.strokeStyle = `rgba(245, 232, 214, ${0.55 + r() * 0.35})`;
+    g.lineWidth = 3 + r() * 5;
+    g.beginPath(); g.moveTo(-10, y0);
+    g.bezierCurveTo(70, y0 + (r() - 0.5) * 60, 170, y0 + (r() - 0.5) * 60, 266, y0 + (r() - 0.5) * 40);
+    g.stroke();
+  }
+  for (let i = 0; i < 12; i++) { // small white fat flecks
+    g.fillStyle = "rgba(245, 232, 214, 0.8)";
+    g.beginPath(); g.ellipse(r() * 256, r() * 256, 3 + r() * 6, 2 + r() * 4, r() * 3, 0, Math.PI * 2); g.fill();
+  }
+});
+
 export class World {
   root = new THREE.Group();
   private pool = new Pool();
@@ -96,6 +148,7 @@ export class World {
   private sunCache = new Map<number, THREE.Vector3>();
   private clouds: THREE.Mesh[] = [];
   private meat: THREE.InstancedMesh;
+  private hookMeat: THREE.InstancedMesh;
   private blanketMat: THREE.MeshLambertMaterial;
   private vultures: { g: THREE.Group; wl: THREE.Mesh; wr: THREE.Mesh }[] = [];
   private birds: { g: THREE.Group; wl: THREE.Mesh; wr: THREE.Mesh; r: number; y: number; a0: number }[] = [];
@@ -246,31 +299,44 @@ export class World {
       lam("museumSign", () => ({ map: signTex })));
     b.build(R);
 
-    // ---- grass tufts: MANY, two greens, bases raised 0.06 above ground (anti z-fight) ----
+    // ---- grass: REAL GRASS — thin blades standing from the ground, never cones/pyramids ----
+    // Each tuft is a cluster of 5-9 tapered blades (one thin triangle each, DoubleSide), heights
+    // 0.35-0.85 m, leaning in random directions, greens from dark to yellow-green with a darker
+    // base and a lighter tip per blade. Dense tufts cover the ground. Bases at y 0.06 (anti z-fight).
     {
-      const tuftA: THREE.BufferGeometry[] = [], tuftB: THREE.BufferGeometry[] = [];
+      const pos: number[] = [], col: number[] = [];
       let seed = 7;
       const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
       const inBuilding = (x: number, z: number) =>
         (x > -6 && x < 6 && z > -21 && z < -10) || (x > -33 && x < -19 && z > -27 && z < -17) ||
         (x > 19 && x < 29 && z > 36 && z < 44) || (Math.abs(x) < 2 && z > -12 && z < 32);
+      const greens = ["#2f6b28", "#3f8f3c", "#4a9a3a", "#55a243", "#6fb84e", "#8fb84a"].map((c) => new THREE.Color(c));
+      const blade = (x: number, z: number) => {
+        const h = 0.35 + rnd() * 0.5, w = 0.035 + rnd() * 0.03;
+        const a = rnd() * Math.PI * 2, lean = 0.1 + rnd() * 0.22;
+        const lx = Math.cos(a) * lean, lz = Math.sin(a) * lean;
+        const px = -Math.sin(a), pz = Math.cos(a); // base runs perpendicular to the lean
+        const c = greens[Math.floor(rnd() * greens.length)];
+        const base = new THREE.Color(c).multiplyScalar(0.72), tip = new THREE.Color(c).multiplyScalar(1.18);
+        const v = (vx: number, vy: number, vz: number, cc: THREE.Color) => { pos.push(vx, vy, vz); col.push(cc.r, cc.g, cc.b); };
+        v(x - px * w / 2, 0.06, z - pz * w / 2, base);
+        v(x + px * w / 2, 0.06, z + pz * w / 2, base);
+        v(x + lx, 0.06 + h, z + lz, tip);
+      };
       for (let i = 0; i < 260; i++) {
         const x = -60 + rnd() * 120, z = -50 + rnd() * 135;
         if (inBuilding(x, z)) continue;
-        const h = 0.5 + rnd() * 0.5, w = 0.35 + rnd() * 0.25;
-        const cone = new THREE.ConeGeometry(w, h, 6);
-        cone.applyMatrix4(new THREE.Matrix4().makeTranslation(x, 0.06 + h / 2, z));
-        (rnd() < 0.5 ? tuftA : tuftB).push(cone);
-        const cone2 = new THREE.ConeGeometry(w * 0.8, h * 0.8, 6);
-        cone2.applyMatrix4(new THREE.Matrix4().makeTranslation(x + 0.22, 0.06 + h * 0.4, z + 0.15));
-        (rnd() < 0.5 ? tuftA : tuftB).push(cone2);
+        const n = 5 + Math.floor(rnd() * 5);
+        for (let k = 0; k < n; k++) blade(x + (rnd() - 0.5) * 0.5, z + (rnd() - 0.5) * 0.5);
       }
-      const matA = twoTone(new THREE.MeshLambertMaterial({ color: "#3f8f3c" }), 0.15);
-      const matB = twoTone(new THREE.MeshLambertMaterial({ color: "#55a243" }), 0.15);
-      const mA = new THREE.Mesh(mergeGeometries(tuftA)!, matA);
-      const mB = new THREE.Mesh(mergeGeometries(tuftB)!, matB);
-      mA.receiveShadow = mB.receiveShadow = true;
-      R.add(mA, mB);
+      const gg = new THREE.BufferGeometry();
+      gg.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+      gg.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+      gg.computeVertexNormals();
+      const grassMat = twoTone(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), 0.15);
+      const grass = new THREE.Mesh(gg, grassMat);
+      grass.receiveShadow = true;
+      R.add(grass);
     }
 
     // ---- trees: MANY around the farm + one BIG oak by the house + a far tree line ----
@@ -348,13 +414,15 @@ export class World {
       });
     }
 
-    // ---- falling meat: one instanced mesh, 57 chunks, posed per frame from story.ts ----
+    // ---- falling meat: REAL MEAT — irregular fleshy lumps with a marbled meat skin ----
+    // (v1 used a faceted icosahedron = a red crystal; that is gone). One instanced mesh, 57 chunks,
+    // posed per frame from story.ts; light tints only, so the pink meat texture stays readable.
     {
-      const geo = new THREE.IcosahedronGeometry(1, 0);
-      const mat = twoTone(new THREE.MeshLambertMaterial({ color: "#b03028" }), 0.15);
+      const geo = meatLumpGeo(3);
+      const mat = twoTone(new THREE.MeshLambertMaterial({ color: "#ffffff", map: meatTex() }), 0.15);
       this.meat = new THREE.InstancedMesh(geo, mat, MEAT_N);
       this.meat.castShadow = true; this.meat.receiveShadow = true; this.meat.frustumCulled = false;
-      const cols = ["#b03028", "#a02820", "#c03830", "#96241c"].map((c) => new THREE.Color(c));
+      const cols = ["#ffffff", "#f2d8d0", "#e8c8c0", "#ffd9cc"].map((c) => new THREE.Color(c));
       for (let i = 0; i < MEAT_N; i++) this.meat.setColorAt(i, cols[i % 4]);
       this.meat.instanceColor!.needsUpdate = true;
       this.dummy.position.set(0, -100, 0); this.dummy.scale.setScalar(0.001); this.dummy.updateMatrix();
@@ -362,20 +430,35 @@ export class World {
       R.add(this.meat);
     }
 
-    // ---- the meat blanket: the yard covered in fresh flesh (fades in once the shower stops),
-    // plus the wagonload pile in the wagon bed (same material, same fade) ----
+    // ---- hook hero meat: 4 big lumps for the S1 stop-scroll close-up (same meat look) ----
     {
-      this.blanketMat = twoTone(new THREE.MeshLambertMaterial({ color: "#a82820", transparent: true, opacity: 0 }), 0.15);
+      const geo = meatLumpGeo(11);
+      const mat = twoTone(new THREE.MeshLambertMaterial({ color: "#ffffff", map: meatTex() }), 0.15);
+      this.hookMeat = new THREE.InstancedMesh(geo, mat, HOOK_N);
+      this.hookMeat.castShadow = true; this.hookMeat.receiveShadow = true; this.hookMeat.frustumCulled = false;
+      const cols = ["#ffffff", "#f2d8d0", "#ffd9cc", "#e8c8c0"].map((c) => new THREE.Color(c));
+      for (let i = 0; i < HOOK_N; i++) this.hookMeat.setColorAt(i, cols[i % 4]);
+      this.hookMeat.instanceColor!.needsUpdate = true;
+      this.dummy.position.set(0, -100, 0); this.dummy.scale.setScalar(0.001); this.dummy.updateMatrix();
+      for (let i = 0; i < HOOK_N; i++) this.hookMeat.setMatrixAt(i, this.dummy.matrix);
+      R.add(this.hookMeat);
+    }
+
+    // ---- the meat blanket: the yard covered in fresh flesh (fades in once the shower stops),
+    // plus the wagonload pile in the wagon bed (same material, same fade). Real meat lumps now:
+    // irregular displaced blobs with the marbled meat skin, not smooth red spheres. ----
+    {
+      this.blanketMat = twoTone(new THREE.MeshLambertMaterial({ color: "#ffffff", map: meatTex(), transparent: true, opacity: 0 }), 0.15);
       const parts: THREE.BufferGeometry[] = [];
       for (let i = 0; i < 140; i++) {
         const x = -14 + 28 * hh(i, 1), z = 2 + 32 * hh(i, 2), s = 0.12 + 0.2 * hh(i, 3);
-        const lump = new THREE.SphereGeometry(1, 8, 6);
+        const lump = meatLumpGeo(i + 21);
         lump.applyMatrix4(new THREE.Matrix4().compose(new THREE.Vector3(x, 0.1, z),
           new THREE.Quaternion().setFromEuler(new THREE.Euler(0, hh(i, 4) * 6.28, 0)), new THREE.Vector3(s * 1.4, s * 0.6, s)));
         parts.push(lump);
       }
       for (let i = 0; i < 5; i++) { // half a wagonload, piled in the wagon bed
-        const lump = new THREE.SphereGeometry(1, 8, 6);
+        const lump = meatLumpGeo(200 + i);
         lump.applyMatrix4(new THREE.Matrix4().compose(new THREE.Vector3(-16.7 + i * 0.35, 1.15 + (i % 2) * 0.12, -14 + (i % 3 - 1) * 0.3),
           new THREE.Quaternion(), new THREE.Vector3(0.32, 0.2, 0.3)));
         parts.push(lump);
@@ -383,6 +466,23 @@ export class World {
       const blanket = new THREE.Mesh(mergeGeometries(parts)!, this.blanketMat);
       blanket.receiveShadow = true; blanket.frustumCulled = false;
       R.add(blanket);
+    }
+
+    // ---- chopping stump for the tasters (S4): a wooden stump with a real meat lump on top ----
+    // The cutter chops this lump; it sits at the cutter's right hand, fully in the S4b close-up.
+    {
+      const stumpMat = twoTone(new THREE.MeshLambertMaterial({ color: "#7a5a38" }), 0.15);
+      const stump = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.5, 0.8, 12), stumpMat);
+      stump.position.set(3.7, 0.4, 10.9);
+      stump.castShadow = stump.receiveShadow = true;
+      R.add(stump);
+      const lumpMat = twoTone(new THREE.MeshLambertMaterial({ color: "#ffffff", map: meatTex() }), 0.15);
+      const lump = new THREE.Mesh(meatLumpGeo(77), lumpMat);
+      lump.position.set(3.7, 0.92, 10.9);
+      lump.scale.set(0.42, 0.26, 0.36);
+      lump.rotation.y = 0.7;
+      lump.castShadow = lump.receiveShadow = true;
+      R.add(lump);
     }
 
     // ---- vultures: 6 big dark birds with wide wings, circling high (posed per frame, S6 only) ----
@@ -512,13 +612,28 @@ export class World {
       else {
         this.dummy.position.set(p.x, p.y, p.z);
         this.dummy.rotation.set(p.rx, p.ry, 0);
-        this.dummy.scale.set(p.s * 1.3, p.s * 0.85, p.s * 1.1);
+        // each chunk its own lumpy proportions (no two chunks read as the same shape)
+        this.dummy.scale.set(p.s * (1.1 + 0.5 * hh(i, 11)), p.s * (0.7 + 0.4 * hh(i, 12)), p.s * (0.9 + 0.5 * hh(i, 13)));
       }
       this.dummy.updateMatrix();
       this.meat.setMatrixAt(i, this.dummy.matrix);
     }
     this.dummy.rotation.set(0, 0, 0);
     this.meat.instanceMatrix.needsUpdate = true;
+    // ---- hook hero meat: big lumps tumbling past the lens during the S1 close-up only ----
+    for (let i = 0; i < HOOK_N; i++) {
+      const p = hookMeatAt(f, i);
+      if (p.s <= 0.001) { this.dummy.position.set(0, -100, 0); this.dummy.scale.setScalar(0.001); }
+      else {
+        this.dummy.position.set(p.x, p.y, p.z);
+        this.dummy.rotation.set(p.rx, p.ry, 0);
+        this.dummy.scale.set(p.s * 1.25, p.s * 0.85, p.s * 1.05);
+      }
+      this.dummy.updateMatrix();
+      this.hookMeat.setMatrixAt(i, this.dummy.matrix);
+    }
+    this.dummy.rotation.set(0, 0, 0);
+    this.hookMeat.instanceMatrix.needsUpdate = true;
     // ---- the meat blanket fades in once the shower stops ----
     this.blanketMat.opacity = blanketU(f);
     // ---- vultures circle high over the farm during the explanation shot only ----

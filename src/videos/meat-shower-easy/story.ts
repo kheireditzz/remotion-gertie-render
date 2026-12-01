@@ -67,8 +67,8 @@ const hh = (i: number, k: number) => { const v = Math.sin(i * 127.1 + k * 311.7)
 export const MEAT_N = 57; // 56 shower chunks + 1 slow callback chunk ("the sky served dinner")
 export type MeatChunk = { x: number; z: number; y0: number; yLand: number; t0: number; dur: number; s: number; rot: number; spin: number };
 export const meatChunk = (i: number): MeatChunk => {
-  if (i === 56) { // S8 callback: one last chunk drifts down as the narrator says "served dinner"
-    return { x: 2, z: 4, y0: 22, yLand: 0.18, t0: SERVED - 75, dur: 150, s: 0.3, rot: 0.7, spin: 0.02 };
+  if (i === 56) { // S8 callback: one last chunk drifts down in front of the porch as the narrator says "served dinner"
+    return { x: 0.5, z: -6, y0: 6, yLand: 0.18, t0: SERVED - 75, dur: 150, s: 0.3, rot: 0.7, spin: 0.02 };
   }
   if (i >= 52) { // S6: the startled vultures throw it all up mid-flight ("threw it all up")
     return {
@@ -102,14 +102,38 @@ export const meatAt = (f: number, i: number): { x: number; y: number; z: number;
 /** the yard gets covered: blanket chunks fade in smoothly once the shower stops (no pop-in) */
 export const blanketU = (f: number) => smooth((f - 900) / 170);
 
+// ---------------- hook hero meat (S1 close-up: the stop-scroll money shot) ----------------
+// Four BIG meat lumps tumble down right in front of the camera, one after another, while Mrs.
+// Crouch looks up in shock — the first thing the viewer sees. They are already in frame at f=0
+// (close to the lens, on the view axis between camera and porch), fall out the bottom of frame,
+// and are gone after f=215 (the cut to the calm setting) so they never appear in the wide shots.
+export const HOOK_N = 4;
+export type HookChunk = { x: number; z: number; y0: number; yLand: number; t0: number; dur: number; s: number; rot: number; spin: number };
+export const hookChunk = (i: number): HookChunk => ([
+  { x: 0.3, z: -5.5, y0: 3.0, yLand: 0.4, t0: 0, dur: 55, s: 1.1, rot: 0.4, spin: 0.25 },
+  { x: -1.8, z: -4.5, y0: 3.4, yLand: 0.4, t0: 40, dur: 60, s: 0.85, rot: 1.9, spin: -0.3 },
+  { x: 2.2, z: -6.5, y0: 2.8, yLand: 0.4, t0: 80, dur: 60, s: 0.9, rot: 3.1, spin: 0.2 },
+  { x: -0.5, z: -7.5, y0: 3.2, yLand: 0.4, t0: 120, dur: 70, s: 0.75, rot: 5.0, spin: -0.25 },
+] as HookChunk[])[i];
+/** pose of hook chunk i at frame f: invisible before its start and after the hook ends (f >= 215) */
+export const hookMeatAt = (f: number, i: number): { x: number; y: number; z: number; rx: number; ry: number; s: number } => {
+  const c = hookChunk(i);
+  if (f < c.t0 || f >= 215) return { x: c.x, y: c.y0, z: c.z, rx: c.rot, ry: c.rot, s: 0 };
+  const u = clamp01((f - c.t0) / c.dur);
+  const y = c.y0 - (c.y0 - c.yLand) * u * u; // accelerating fall (gravity)
+  const sc = Math.min(1, (f - c.t0) / 6); // fade in over 6 f (no pop-in)
+  return { x: c.x, y, z: c.z, rx: c.rot + c.spin * (f - c.t0), ry: c.rot * 1.3 + c.spin * (f - c.t0) * 0.7, s: c.s * sc };
+};
+
 // ---------------- vultures ----------------
-// A flock circling high over the farm during the explanation shot (S6). Centre (0, 36, 8).
+// A flock circling high over the farm during the explanation shot (S6). Centre (0, 32, 8).
+// The circle is small enough (r 5-10) that every vulture stays fully inside the S6b frame.
 export const VULT_N = 6;
 export const vultureAt = (f: number, i: number): { x: number; y: number; z: number; yaw: number; flap: number } => {
   const a0 = (i / VULT_N) * Math.PI * 2 + 0.4;
   const a = a0 + (f - SCIENTISTS) * 0.0035;
-  const r = 16 + i * 2.5;
-  const x = Math.cos(a) * r, z = 8 + Math.sin(a) * r, y = 32 + i * 2.2;
+  const r = 5 + i * 1.0;
+  const x = Math.cos(a) * r, z = 8 + Math.sin(a) * r, y = 30 + i * 1.2;
   const yaw = Math.atan2(-Math.sin(a), Math.cos(a)); // tangent to the circle
   const flap = Math.sin((f - SCIENTISTS) * 0.12 + i * 1.3) * 0.45;
   return { x, y, z, yaw, flap };
@@ -178,9 +202,12 @@ const dolly = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot =>
   ({ pos: [look[0] + (pos[0] - look[0]) * k, look[1] + (pos[1] - look[1]) * k, look[2] + (pos[2] - look[2]) * k], look, ...rest });
 
 // ---- framings (vertical 9:16: subjects centred, cameras close, the farmhouse always readable) ----
-// S1 hook: wide over the farm — house + porch centre, Mrs. Crouch making soap, clear blue sky
-const S1a = (f: number) => dolly([0, 5.5, 58], [0, 3, -14], pushK(f, 0, 0.0008), { fov: 52 });
-const S1b = (f: number) => dolly([0, 4.5, 44], [0, 2.8, -12], pushK(f, 110, 0.002, 0.005, 30), { fov: 48 });
+// S1 hook — STOP SCROLL: a tight close-up on Mrs. Crouch's shocked face looking up, with BIG meat
+// lumps tumbling down right in front of the lens (the money shot, not a calm establishing shot).
+// The camera then creeps back to a medium shot of the porch: both characters fully in frame with
+// headroom, hero chunks still falling in the sky above the porch.
+const S1a = (f: number) => dolly([1.2, 2.4, -3.5], [-0.05, 2.4, -11.3], pushK(f, 0, 0.0008), { fov: 46 });
+const S1b = (f: number) => dolly([0, 3.2, 2.0], [0, 2.0, -11.3], pushK(f, 110, 0.002, 0.005, 30), { fov: 48 });
 // S2 setting: high wide — calm morning, field, fences, trees, porch in the distance
 const S2a = (f: number) => dolly([-16, 9, 50], [2, 1, -8], pushK(f, 215, 0.0012), { fov: 52 });
 const S2b = (f: number) => dolly([-9, 5, 30], [0, 2, -11], pushK(f, 320, 0.0018, 0.004, 30), { fov: 48 });
@@ -188,16 +215,18 @@ const S2b = (f: number) => dolly([-9, 5, 30], [0, 2, -11], pushK(f, 320, 0.0018,
 // chunks read against the sky and the fence; second key pushes in on the field
 const S3a = (f: number) => dolly([12, 5, 40], [0, 6, 12], pushK(f, 442, 0.001), { fov: 52 });
 const S3b = (f: number) => dolly([7, 3.5, 28], [0, 4, 10], pushK(f, 700, 0.0012, 0.004, 30), { fov: 46 });
-// S4 snap: neighbors in the field around the fallen meat, two tasters close
+// S4 snap: neighbors in the field around the fallen meat, then a CLOSE-UP on the two tasters:
+// the cutter chopping a lump on the stump, the eater tasting a piece — both men fully in frame.
 const S4a = (f: number) => dolly([-10, 3.5, 32], [3, 1.5, 12], pushK(f, 1066, 0.0015), { fov: 50 });
-const S4b = (f: number) => dolly([-5, 2.5, 22], [4, 1.2, 10], pushK(f, 1200, 0.0018, 0.004, 30), { fov: 46 });
-// S5 deadpan: close on Mrs. Crouch on the porch, meat on the porch rail beside her
+const S4b = (f: number) => dolly([-0.5, 1.9, 18.5], [3.9, 1.2, 11.3], pushK(f, 1180, 0.0018, 0.004, 30), { fov: 44 });
+// S5 deadpan: close on Mrs. Crouch on the porch, meat on the porch rail beside her — both her and
+// Allen fully in frame (look x = 0 centres the pair, not just her)
 const S5a = (f: number) => dolly([3, 2.8, -1], [0, 1.8, -11], pushK(f, 1340, 0.0015), { fov: 46 });
-const S5b = (f: number) => dolly([1.5, 2.3, -4.5], [-0.5, 1.7, -11.5], pushK(f, 1420, 0.002, 0.005, 30), { fov: 42 });
+const S5b = (f: number) => dolly([1.8, 2.4, -4.2], [0, 1.7, -11.3], pushK(f, 1420, 0.002, 0.005, 30), { fov: 46 });
 // S6 explanation: scientist in the field, then the camera tilts up to the circling vultures,
 // then the swing kid (the analogy) — three keys, each a smooth glide, no whip-pan
 const S6a = (f: number) => dolly([5, 2.8, 22], [0, 1.5, 8], pushK(f, 1513, 0.0015), { fov: 48 });
-const S6b = (f: number) => dolly([0, 2.5, 34], [0, 34, 6], pushK(f, 1760, 0.0012), { fov: 50 });
+const S6b = (f: number) => dolly([0, 3, 50], [0, 32, 8], pushK(f, 1760, 0.0012), { fov: 52 });
 const S6c = (f: number) => dolly([-12, 2.5, 24], [-12, 1.8, 14], pushK(f, 1960, 0.0018, 0.004, 30), { fov: 46 });
 // S7 consequence: the museum + the newspaper headline board in front of it
 const S7a = (f: number) => dolly([24, 3.5, 54], [24, 2.5, 43], pushK(f, 2185, 0.0015), { fov: 48 });
@@ -222,7 +251,7 @@ const CAMS: Record<number, Key[]> = {
   ],
   4: [
     { f: 1066, s: S4a },
-    { f: 1200, dur: 28, s: S4b },
+    { f: 1180, dur: 28, s: S4b },
   ],
   5: [
     { f: 1340, s: S5a },
