@@ -437,6 +437,9 @@ export type FrontOpts = {
   prop?: Prop; tilt?: number; headTilt?: number; wave?: number;
   /** canvas angle the key light comes FROM (painted crescent + thick outline side) */
   light?: number; facing?: -1 | 0 | 1; seed?: number;
+  /** parachute harness: two tan shoulder straps + a chest strap (D.B. Cooper wears his
+   *  parachute from the handover on — the hook is a flash-forward of the jump) */
+  pack?: boolean;
 };
 
 const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
@@ -446,7 +449,7 @@ const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
 
 export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const { phase = 0, expr = "neutral", mode = "march", look = 0, blink = false, lift = 60, prop = null, tilt = 0, headTilt = 0, wave,
-    light = DEF_LIGHT, facing = 0, seed = 1 } = opts;
+    light = DEF_LIGHT, facing = 0, seed = 1, pack = false } = opts;
   const Bd = BUILD[o.build ?? "adult"], skin = o.skin ?? SKIN, two = Math.PI * 2, lid = lidOf(blink);
   const H = headBlob(seed, Bd.a, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
   const tall = (1 + Bd.torso + Bd.legs) * HH, sole = 975;
@@ -564,6 +567,14 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
         const y = chin + 0.12 * HH + i * 0.2 * HH;
         if (o.sash && Math.abs(y - (torsoBot - 0.32 * HH)) < 0.08 * HH) continue;
         p.dot(tcx + 2 * u * facing, y, 2.2 * u + 0.8 * u, INK); p.dot(tcx + 2 * u * facing, y, 2.2 * u, o.buttons ?? shade(o.jacket, 0.7));
+      }
+      if (pack) {
+        // parachute harness: two tan shoulder straps over the chest + a chest strap
+        // (same tan as the world parachute packs, #a8906a)
+        for (const s of [-1, 1]) {
+          p.band([[tcx + s * 0.42 * T.a, chin + 0.02 * HH], [tcx + s * 0.42 * T.a, torsoBot - 0.12 * HH]], "#a8906a", 6 * u, 1.6 * u);
+        }
+        p.band([[tcx - 0.45 * T.a, chin + 0.55 * HH], [tcx + 0.45 * T.a, chin + 0.55 * HH]], "#a8906a", 5 * u, 1.6 * u);
       }
     });
     if (o.sash) { const s = facing || 1; p.poly([[tcx + s * 0.55 * T.a, torsoBot - 0.3 * HH], [tcx + s * 0.75 * T.a, torsoBot + 0.05 * HH], [tcx + s * 0.45 * T.a, torsoBot + 0.02 * HH]], o.sash, 1.6 * u); }

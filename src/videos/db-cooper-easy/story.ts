@@ -20,8 +20,13 @@
 //
 // RIG CHECK (every script action: BISA, or "Stage it as" — skill 3d-video-studio):
 // - "jumped out of a plane with $200,000" -> the hook: Cooper in a dark suit WITH a
-//   parachute pack steps out of the ALREADY-OPEN rear door into night rain from frame 0;
-//   green bills fly around him — BISA (door open from frame 0, v16 lesson).
+//   parachute pack (tan harness straps on his chest) steps out of the ALREADY-OPEN rear
+//   door into night rain from frame 0; green bills fly around him — BISA (door open
+//   from frame 0, v16 lesson). V17 FIX: he must stand ON THE AIRSTAIR just behind the
+//   tail-cone apex (x -24.4, on step 2) — in v1 he stood at x -22.6, INSIDE the tail
+//   cone's cross-section, and the cone surface hid his whole body from the S1 cameras
+//   (only his head peeked out). The S1 cameras now look at him from behind-below the
+//   tail (S1a) and from the side (S1b), with the cone behind him, never in front.
 // - "handed the flight attendant a note" -> Cooper holds out a white note card (fxNote)
 //   to Florence, who takes it — BISA (note is a world fx card at his hand).
 // - "bomb in his briefcase / red sticks and wires" -> briefcase on the seat, lid opens
@@ -290,13 +295,20 @@ const dolly = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot =>
   ({ pos: [look[0] + (pos[0] - look[0]) * k, look[1] + (pos[1] - look[1]) * k, look[2] + (pos[2] - look[2]) * k], look, ...rest });
 
 // ---- framings (vertical 9:16: subjects centred, cameras close, the 727 always readable) ----
-// S1 hook — STOP SCROLL. The rear door is OPEN from frame 0; Cooper in his dark suit with
-// the parachute pack stands IN the doorway, rain behind him, money flying.
-// S1a: close-up on Cooper in the doorway (the impossible thing, in the first second).
-// S1b (hard cut at f=90): medium from the tarmac — Cooper steps onto the airstair top,
-// the tail + rain + the night forest far below behind him. No swoop, no establishing wide.
-const S1a = (f: number) => dolly([-26, 4.6, -2.5], [-22.4, 3.8, -8], pushK(f, 0, 0.0008), { fov: 44 });
-const S1b = (f: number) => dolly([-27, 3.4, 2], [-22.8, 2.6, -8], pushK(f, 90, 0.001, 0.003, 30), { fov: 48 });
+// S1 hook — STOP SCROLL. The rear door is OPEN from frame 0; Cooper in his dark suit
+// with the parachute pack stands WHOLE on the airstair at the open door, rain behind
+// him, money flying. V17 FIX: he stands at (-24.4, 2.26, -8) — on step 2 of the
+// airstair, 0.15 m BEHIND the tail-cone apex (-24.25), so no cone surface can ever sit
+// between him and the camera (v1: he stood at x -22.6 inside the cone and only his
+// head showed). Verified by projection math (see /tmp/check_s1_framing.py): S1a shows
+// him head-to-toe at 43-45% of frame height, door panel + money in frame, rays clear
+// of the cone; S1b shows him whole at 19-22% with Florence + crew looking up below.
+// S1a: close-up from behind-below the tail, looking UP at Cooper in the doorway (the
+// impossible thing, in the first second). S1b (hard cut at f=90): medium from the
+// side of the tail — Cooper whole on the airstair, Florence + crew on the tarmac below
+// looking up at him. No swoop, no establishing wide.
+const S1a = (f: number) => dolly([-28.8, 1.8, -4.2], [-24.2, 3.3, -8], pushK(f, 0, 0.0008), { fov: 44 });
+const S1b = (f: number) => dolly([-25.5, 3.0, 5], [-24.3, 2.6, -8], pushK(f, 90, 0.001, 0.003, 30), { fov: 48 });
 // S2 setting: wide of the Portland terminal + the 727 on the tarmac, then Cooper walking
 // forward along the terminal front to the gate, then seated in the cabin like any passenger
 const S2a = (f: number) => dolly([-24, 9, 26], [0, 4, -12], pushK(f, 295, 0.0012), { fov: 52 });

@@ -215,10 +215,13 @@ const WALKER = (v: number) => townsfolk(v);
 
 /** Cooper standing in the open rear doorway (hook + callback + jump).
  *  y = the airstair-top / sill height his feet stand on. No contact blob: he is
- *  3 m up in a doorway, not on the ground (a blob there would float in mid-air). */
-const cooperAtDoor = (cam: CamInfo, t: number, out: Stage, x: number, y: number, z: number, expr: Expr) => {
+ *  3 m up in a doorway, not on the ground (a blob there would float in mid-air).
+ *  pack: draw the tan parachute-harness straps on his chest (he wears the pack from
+ *  the handover on; the hook is a flash-forward of the jump). Default false so the
+ *  callback stays pixel-identical to verified v1. */
+const cooperAtDoor = (cam: CamInfo, t: number, out: Stage, x: number, y: number, z: number, expr: Expr, pack = false) => {
   out.places.push(person(cam, { i: 1000, o: COOPER, okey: "cooper" }, x, y, z, { side: false, mirror: false },
-    { mode: "stand", expr, blink: lidAt(t, 1000, [JUMPED / FPS, JUMPED2 / FPS, JUMPED4 / FPS]) }, {}));
+    { mode: "stand", expr, pack, blink: lidAt(t, 1000, [JUMPED / FPS, JUMPED2 / FPS, JUMPED4 / FPS]) }, {}));
 };
 
 /** passengers deplaning: they really walk FORWARD (+z) off the plane and across the tarmac */
@@ -286,16 +289,20 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
   void smooth;
   switch (s.crowd) {
     case "hook":
-      // the money shot: Cooper IN the open rear doorway from frame 0, calm as anything,
-      // parachute pack on his back, rain behind him, money flying. Florence watches from
-      // the tarmac below, shocked, looking up (real reaction, scale + stakes).
-      cooperAtDoor(cam, t, out, -22.6, 3.0, -8, "neutral");
+      // the money shot: Cooper WHOLE on the airstair at the open rear door from frame 0,
+      // calm as anything, parachute pack on his back (harness straps on his chest), rain
+      // behind him, money flying. V17 FIX: he stands at (-24.4, 2.26, -8) — on step 2 of
+      // the airstair, BEHIND the tail-cone apex (-24.25). In v1 he stood at (-22.6, 3.0,
+      // -8), INSIDE the tail cone, and the cone hid his whole body (only his head showed).
+      // Florence + 2 crew watch from the tarmac below, shocked, looking up (real reaction,
+      // scale + stakes) — moved closer to the tail so the S1b side camera sees them too.
+      cooperAtDoor(cam, t, out, -24.4, 2.26, -8, "neutral", true);
       moneyBurstFx(f, out, -22.4, 4.2, -8);
       if (f >= 90) {
-        out.places.push(person(cam, { i: 1001, o: FLORENCE, okey: "florence" }, -24, D0, -2, { side: false, mirror: false },
+        out.places.push(person(cam, { i: 1001, o: FLORENCE, okey: "florence" }, -24.5, D0, -3.5, { side: false, mirror: false },
           { mode: "stand", expr: "shock", blink: lidAt(t, 1001, [JUMPED / FPS]), headTilt: -0.12 }, {}));
-        blob(out, -24, D0, -2);
-        lookUpCrew(cam, t, out, [[-21, -1, 1002], [-26.5, -1, 1003]], "shock");
+        blob(out, -24.5, D0, -3.5);
+        lookUpCrew(cam, t, out, [[-26, -3, 1002], [-26.3, -4.2, 1003]], "shock");
       }
       break;
     case "setting":
