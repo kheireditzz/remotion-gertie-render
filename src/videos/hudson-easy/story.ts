@@ -50,9 +50,11 @@ export const planePos = (tau: number): V3 => {
     return [0, 45 * Math.pow(1 - u, 1.25) + 0.6 * u, -70 + 70 * u];
   }
   if (tau < UNLUCKILY) return [0, 0.6, (tau - TOUCHDOWN) * 0.45]; // floats, drifts slowly south
-  if (tau < FERRIES) { // sinking: y 0.6 -> -0.9, drifts to z ~ 10
+  if (tau < FERRIES) { // sinking: y 0.6 -> -0.9, drifts to z = 10
+    // QA fix (pop di 45,80 dtk): cabang tenggelam dulu mulai di z 5,6 padahal cabang
+    // mengapung berakhir di z 5,211 — pesawat meloncat 0,39 m dalam 1 frame. Samakan ujungnya.
     const u = smooth((tau - UNLUCKILY) / (FERRIES - UNLUCKILY));
-    return [0, 0.6 - 0.9 * u, 5.6 + 4.4 * u];
+    return [0, 0.6 - 0.9 * u, 5.211 + 4.789 * u];
   }
   return [0, -0.3, 10];
 };
@@ -60,6 +62,9 @@ export const planePos = (tau: number): V3 => {
 export const planePitch = (tau: number) => {
   if (tau < TAKEOFF) return 0.02;
   if (tau < GEESE) return 0.21 * smooth((tau - TAKEOFF) / 2); // climb attitude
+  // QA fix (pop 1 frame di 19,57 dtk): pitch dulu meloncat 0,21 -> -0,10 dalam 1 frame
+  // saat GEESE; turunkan hidung secara halus selama 1,5 dtk setelah strike.
+  if (tau < GEESE + 1.5) return lin([[GEESE, 0.21], [GEESE + 1.5, -0.10]], tau);
   if (tau < TOUCHDOWN - 1.2) return -0.10; // glide, nose slightly down
   if (tau < TOUCHDOWN) return lin([[TOUCHDOWN - 1.2, -0.10], [TOUCHDOWN, 0.14]], tau); // flare: nose up, tail first
   return 0.14 - 0.10 * smooth((tau - TOUCHDOWN) / 6); // settles onto the water
@@ -152,7 +157,7 @@ const S2c = (f: number) => dolly([9, 2.2, -128], [5, 1.6, -136], pushK(f, 400, 0
 // shot 3 (escalation): the jet climbing, geese crossing its path, then the smoking engines CU
 const S3a = (f: number) => dolly([16, 46, -28], [0, 44, -68], pushK(f, 533, 0.0015), { fov: 50 });
 const S3b = (f: number) => dolly([10, 40, -48], [0, 42, -70], pushK(f, 620, 0.002, 0.006, 30), { fov: 42, roll: -0.035 }); // centred on the strike (586)
-const S3c = (f: number) => dolly([6, 42, -58], [0, 43, -70], pushK(f, 700, 0.0015), { fov: 38 }); // engine smoke CU on "both die" (676)
+const S3c = (f: number) => { const P = planePos(T(f)); return dolly([P[0] + 30, P[1] + 10, P[2] + 34], P, pushK(f, 700, 0.0015), { fov: 48 }); }; // QA fix (shot beku/langit kosong 24,1-27,1 dtk): lensa lama menatap [0,43,-70] padahal jet sudah turun ke y ~19-31 dan pindah ke z ~-52..-34 — keluar frame. Lensa baru MENGIKUTI pesawat dari 46 m (depan-samping, fov 48): pesawat 41 m + sayap 34 m terbaca utuh diagonal, bukan memenuhi frame. Kunci tetap CUT (reframe besar = cut bersih, bukan glide tanggung yang terbaca pop). "both die" (676)
 // shot 4 (snap): the glide wide, the touchdown low over the water, passengers stepping onto the wings
 const S4a = (f: number) => dolly([22, 16, 44], [0, 10, -20], pushK(f, 884, 0.0015), { fov: 50 });
 const S4b = (f: number) => dolly([9, 2.0, 24], [0, 1.0, 0], pushK(f, 1000, 0.002, 0.006, 35), { fov: 48, roll: 0.04 }); // centred on touchdown (1027)
@@ -177,17 +182,17 @@ const CAMS: Record<number, Key[]> = {
   2: [
     { f: 130, s: S2a },
     { f: 300, dur: 24, s: S2b }, // takeoff roll on "lifts off" (247)
-    { f: 400, cut: true, s: S2c }, // cut to Sully + Skiles on "At the controls" (379)
+    { f: 400, dur: 36, s: S2c }, // QA fix (jump cut 13,33 dtk): dulu cut langsung wide -> CU pilot; sekarang glide smootherstep 36 f
   ],
   3: [
     { f: 533, s: S3a },
     { f: 620, dur: 24, s: S3b },
-    { f: 700, cut: true, s: S3c },
+    { f: 700, cut: true, s: S3c }, // QA fix (pop 23,33 dtk): cut lama mendarat di frame langit kosong dengan framing hampir sama (loncatan kecil = pop); cut baru mendarat di lensa tracking yang framingnya jauh berbeda = cut bersih yang disengaja
   ],
   4: [
     { f: 884, s: S4a },
     { f: 1000, cut: true, s: S4b },
-    { f: 1150, dur: 24, s: S4c },
+    { f: 1150, dur: 36, s: S4c }, // QA fix (kandidat pop 38,50 dtk): glide diperpanjang 24 -> 36 f
   ],
   5: [{ f: 1267, s: S5a }],
   6: [
@@ -200,7 +205,7 @@ const CAMS: Record<number, Key[]> = {
   ],
   8: [
     { f: 2056, s: S8a },
-    { f: 2200, dur: 24, s: S8b },
+    { f: 2200, dur: 40, s: S8b }, // QA fix (transisi cepat 73,63-74,03 dtk): glide diperpanjang 24 -> 40 f
   ],
 };
 

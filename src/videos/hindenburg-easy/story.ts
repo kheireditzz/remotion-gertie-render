@@ -161,12 +161,15 @@ const S4d = (f: number) => dolly([62, 16, 5], [0, 7, -50], pushK(f, 1560, 0.002)
 // close on the wreck rings: the pulled-back S4c leaves the skeleton small in a loose frame (f1570 QA)
 // shot 5 (deadpan): survivors walking away from the wreck, then the wreck wide
 const S5a = (f: number) => dolly([14, 3, -38], [0, 4, -70], pushK(f, 1591, 0.0018), { fov: 42, roll: -0.03 });
-const S5b = (f: number) => dolly([32, 7, -8], [0, 4, -62], pushK(f, 1720, 0.0015), { fov: 46 });
+const S5b = (f: number) => dolly([30, 30, 20], [0, 4, -60], pushK(f, 1720, 0.0015), { fov: 46 }); // QA fix v2 (kamera tertutup balok 62,0-62,67 dtk): lensa [38,14,4] ternyata masih duduk 3 m dari bidang cincin wreck z=-5 — cincin tetap memenuhi frame. Lensa baru dari ATAS-DEPAN (y 30, z 20): cincin terbaca sebagai rangka runtuh di lapangan, tidak ada yang melintas di depan lensa
 // shot 6 (explanation): the wet rope touching the ground + the spark, then the ship in the storm
-const S6a = (f: number) => dolly([12, 3, 128], [0, 12, 140], pushK(f, 1872, 0.0018), { fov: 42 });
+const S6a = (f: number) => dolly([26, 4, 112], [0, 8, 138], pushK(f, 1872, 0.0018), { fov: 42 }); // QA fix (balok menutupi frame di 62,67 dtk): lensa lama [12,3,128] berdiri 12 m dari tiang tambat dan menatap ke atas — kaki/balok tiang memenuhi frame; lensa baru 38 m dari tiang, tiang + tali + kru terbaca utuh
 const S6b = (f: number) => dolly([62, 32, 185], [0, 42, 70], pushK(f, 2100, 0.0012), { fov: 48 }); // cut on "Flying through stormy air" (2034)
 // shot 7 (consequence): the airplane crossing the sky where the airship used to be
-const S7a = (f: number) => dolly([-30, 48, 55], [0, 55, -20], pushK(f, 2308, 0.0015), { fov: 46 });
+// QA fix (shot beku/kosong 77,4-80,3 dtk): lensa lama menatap titik tetap [0,55,-20] sementara
+// pesawat melintas 260 m dalam 3,5 dtk — pesawat hanya sebentar di tengah frame, selebihnya
+// langit + tanah kosong tanpa gerakan. Sekarang lensa mengikuti pesawat (tracking) + creeping.
+const S7a = (f: number) => { const P = planeAt(T(f)); return dolly([P[0] - 18, P[1] + 6, P[2] + 48], P, pushK(f, 2308, 0.0015), { fov: 46 }); };
 // shot 8 (callback): Morrison at the microphone, golden, the wreck smoking behind him
 const S8a = (f: number) => dolly([5, 2.6, 96], [0, 2.2, 104], pushK(f, 2413, 0.0018), { fov: 40 });
 const S8b = (f: number) => dolly([28, 9, 62], [0, 6, 100], pushK(f, 2480, 0.0012), { fov: 48 });
@@ -192,7 +195,7 @@ const CAMS: Record<number, Key[]> = {
   ],
   5: [
     { f: 1591, s: S5a },
-    { f: 1720, dur: 24, s: S5b },
+    { f: 1720, dur: 40, s: S5b }, // QA fix: glide diperpanjang 24 -> 40 f (lensa baru bergerak lebih jauh: naik ke y 30 + mundur ke z 20)
   ],
   6: [
     { f: 1872, s: S6a },
