@@ -56,6 +56,8 @@ import { MeatShowerEasy } from "./videos/meat-shower-easy/MeatShowerEasy";
 import { FPS as MSEFPS, TOTAL as MSETOTAL } from "./videos/meat-shower-easy/story";
 import { WinchesterEasy } from "./videos/winchester-easy/WinchesterEasy";
 import { FPS as WNEFPS, TOTAL as WNETOTAL } from "./videos/winchester-easy/story";
+import { DBCooperEasy } from "./videos/db-cooper-easy/DBCooperEasy";
+import { FPS as DBEFPS, TOTAL as DBETOTAL } from "./videos/db-cooper-easy/story";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -300,6 +302,16 @@ export const RemotionRoot: React.FC = () => {
         component={WinchesterEasy}
         durationInFrames={WNETOTAL}
         fps={WNEFPS}
+        width={720}
+        height={1280}
+      />
+      {/* DBCooperEasy: "The Man Who Jumped Out of a Plane With $200,000" (Video 17, True Toon Tales; 720x1280, 30 fps, 2600 frames = 86.64 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. D.B. Cooper — the 1971 hijacking, the jump into the night rain, the dummy parachute, the $5,800 on the Columbia River. */}
+      <Composition
+        id="DBCooperEasy"
+        component={DBCooperEasy}
+        durationInFrames={DBETOTAL}
+        fps={DBEFPS}
         width={720}
         height={1280}
       />
