@@ -176,7 +176,7 @@ const CAMS: Record<number, Key[]> = {
   ],
   3: [
     { f: 678, s: S3a },
-    { f: 862, dur: 24, s: S3b }, // centred on 862 ("turned to jelly" ~873)
+    { f: 862, dur: 40, s: S3b }, // QA fix (transisi cepat 29,10-29,37 dtk): glide diperpanjang 24 -> 40 f. Centred on 862 ("turned to jelly" ~873)
   ],
   4: [
     { f: 1010, s: S4a },
@@ -190,7 +190,7 @@ const CAMS: Record<number, Key[]> = {
   ],
   7: [
     { f: 2165, s: S7a },
-    { f: 2304, dur: 24, s: S7b },
+    { f: 2304, dur: 40, s: S7b }, // QA fix (transisi cepat 77,17-77,50 dtk): glide diperpanjang 24 -> 40 f
   ],
   8: [
     { f: 2432, s: S8a },

@@ -340,7 +340,10 @@ const wreckFx = (t: number, tau: number, out: Stage) => {
     out.fx.push({ key: `wsmoke${i}${su}`, cw: 300, ch: 300, draw: (p) => fxPuff(p, su), x: -8 + i * 9, y: 8 + su * 12, z: -40 - (i % 2) * 25, w: 11, h: 11, soft: true });
   }
   if (tau < UNLUCKILY) {
-    const u = q(((t * 1.2) % 1), 30);
+    // QA fix (api berkedip 53,33-56,67 dtk): u dulu sawtooth (t*1.2)%1 — burst membesar
+    // lalu reset tiap 25 frame, cakram oranye <-> sinar bintang bergantian. Sekarang loop
+    // kosinus mulus (periode 1,67 dtk, tanpa reset mendadak): api bernapas halus.
+    const u = q(0.5 - 0.5 * Math.cos(2 * Math.PI * t * 0.6), 30);
     out.fx.push({ key: `wfire${u}`, cw: 400, ch: 400, draw: (p) => fxBurst(p, u, "#ff7a1a", 10, 30, 180), x: 0, y: 5, z: -60, w: 20, h: 20 });
   }
 };
