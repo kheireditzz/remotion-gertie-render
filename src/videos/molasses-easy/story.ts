@@ -16,6 +16,10 @@ export type V3 = [number, number, number];
 export const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 export const smooth = (x: number) => { const u = clamp01(x); return u * u * (3 - 2 * u); };
 export const easeOut = (u: number) => 1 - (1 - clamp01(u)) ** 4;
+/** wave-front easing: quadratic ease-out (initial slope 2, not 4). The quartic easeOut made the
+ *  burst dome/flood front sweep toward the lens at ~53 m/s in the first frames (QA Ep2 33.83-34.13 dtk,
+ *  YDIF 21.66) — halving the initial speed keeps the burst dramatic but readable, same arrival time. */
+const waveEase = (u: number) => 1 - (1 - clamp01(u)) ** 2;
 const lin = (pts: [number, number][], x: number) => {
   if (x <= pts[0][0]) return pts[0][1];
   for (let i = 1; i < pts.length; i++) if (x <= pts[i][0]) {
@@ -32,7 +36,7 @@ export const WAVE_Z0 = -31; // tank near face
 export const WAVE_Z1 = 75; // how far down Commercial Street the flood reaches
 export const FLOOD_MAX = 0.9; // flood depth on the street (m)
 /** wave front position along the street: bursts out of the tank at SNAP, reaches the far end ~8 s later */
-export const waveZ = (tau: number) => tau < SNAP + 0.7 ? WAVE_Z0 : WAVE_Z0 + (WAVE_Z1 - WAVE_Z0) * easeOut((tau - (SNAP + 0.7)) / 8);
+export const waveZ = (tau: number) => tau < SNAP + 0.7 ? WAVE_Z0 : WAVE_Z0 + (WAVE_Z1 - WAVE_Z0) * waveEase((tau - (SNAP + 0.7)) / 8);
 /** flood depth on the street: rises to knee/waist depth over ~12 s after the burst */
 export const floodY = (tau: number) => tau < SNAP ? 0 : FLOOD_MAX * smooth((tau - SNAP) / 12) * (1 - smooth((tau - 230) / 10));
 export const broken = (tau: number) => tau >= SNAP;
@@ -131,7 +135,7 @@ const S2b = (f: number) => zoom([4, 20, 48], [0, 5, -30], 46, pushK(f, 420, 0.00
 // (pulled back + slow push: the 16:9 push-in closes to 45% distance, which in vertical cuts the group)
 const S3a = (f: number) => dolly([6.5, 2.8, -14], [1, 2.2, -30], pushK(f, 761, 0.001), { fov: 48 });
 const S3b = (f: number) => dolly([3.5, 1.9, -24], [0, 1.8, -31.5], pushK(f, 1150, 0.0025), { fov: 42, roll: 0.03 });
-const S3c = (f: number) => dolly([2.2, 1.6, -27.5], [-1.5, 2.0, -31.8], pushK(f, 1280, 0.001), { fov: 38 }); // slow push: at 0.003 the lens ends 1.2 m from the wall and one rivet fills the frame
+const S3c = (f: number) => dolly([2.2, 1.6, -27.5], [-1.5, 2.0, -31.8], pushK(f, 1280, 0.002), { fov: 38 }); // QA fix 1 Des 2026: rate 0.001 -> 0.002 (0.2 %/f, dalam 0.15-0.35 %/f skill) — hold 56.57-57.60 dtk Ep1 nyaris beku karena dinding baja tanpa fitur + push terlalu pelan
 // shot 4 (the leak): low at the tank base, kids with buckets catching drips (pulled back + slow push: 4 kids span 6.6 m)
 const S4a = (f: number) => dolly([6.5, 1.6, -15], [0, 0.8, -30.5], pushK(f, 1729, 0.0012), { fov: 50 });
 const S4b = (f: number) => dolly([1.5, 0.8, -27.5], [-1.5, 0.6, -31.5], pushK(f, 1930, 0.002, 0.005, 30), { fov: 40, roll: -0.03 });
@@ -146,7 +150,7 @@ const S7a = (f: number) => dolly([0, 3.2, 42], [0, 2, -20], pushK(f, 3285, 0.001
 const S7b = (f: number) => dolly([-3, 1.8, -26], [-2, 2.2, -31.8], pushK(f, 3624, 0.0025, 0.006, 30), { fov: 38, roll: -0.035 });
 // shot 8 (snap): seam insert from above the wave, wave aerial, low wave shot down the street, flood + streetcar
 // S8a pulled back + up: at the 16:9 position the burst dome fills the narrow frame as a featureless brown blob
-const S8a = (f: number) => dolly([-5, 14, -6], [-1, 2, -32], pushK(f, 3976, 0.0025, 0.006, 35), { fov: 60 });
+const S8a = (f: number) => dolly([-5, 14, -6], [-1, 2, -32], pushK(f, 3976, 0.0025), { fov: 60 }); // QA fix 1 Des 2026: punch 0.006 dihapus — kamera ikut melesat ke arah gelombang tepat saat burst (Ep2 33.83 dtk), memperbesar lonjakan YDIF; kick impact tetap ada
 const S8b = (f: number) => dolly([0, 18, 30], [0, 2, -5], pushK(f, 4020, 0.002), { fov: 48 });
 const S8c = (f: number) => dolly([0, 1.5, 20], [0, 2, 55], pushK(f, 4300, 0.002, 0.005, 35), { fov: 48, roll: 0.04 });
 const S8d = (f: number) => dolly([-4, 2.0, 18], [0, 1.5, -2], pushK(f, 4600, 0.002), { fov: 44, roll: -0.03 });
@@ -182,12 +186,12 @@ const CAMS: Record<number, Key[]> = {
   ],
   3: [
     { f: 761, s: S3a },
-    { f: 1150, dur: 24, s: S3b },
+    { f: 1150, dur: 40, s: S3b }, // QA fix 1 Des 2026: dur 24 -> 40 (glide 38.70-38.97 dtk Ep1 terlalu cepat)
     { f: 1280, cut: true, s: S3c }, // cut to the steel wall CU on "never had the steel inspected" (1283)
   ],
   4: [
     { f: 1729, s: S4a },
-    { f: 1930, dur: 24, s: S4b }, // centred on 1942 ("like free candy")
+    { f: 1930, dur: 40, s: S4b }, // centred on 1942 ("like free candy") — QA fix 1 Des 2026: dur 24 -> 40 (glide 64.60-65.10 dtk Ep1 terlalu cepat)
   ],
   5: [
     { f: 2283, s: S5a },
@@ -205,7 +209,7 @@ const CAMS: Record<number, Key[]> = {
     { f: 3976, s: S8a }, // cut to the seam on "burst open" (3979)
     { f: 4020, cut: true, s: S8b }, // cut to the aerial as the wave comes out
     { f: 4300, cut: true, s: S8c }, // low wave shot
-    { f: 4600, dur: 24, s: S8d },
+    { f: 4600, cut: true, s: S8d }, // QA fix 1 Des 2026: glide 24 f -> hard cut — look berbalik ~180° (dari +z ke -z) dalam 0,8 dtk, whip-pan; konsisten dengan cut S8b/S8c di shot yang sama; pop 54.10 dtk Ep2 ada di puncak glide ini
   ],
   9: [
     { f: 4914, s: S9a },
@@ -215,15 +219,15 @@ const CAMS: Record<number, Key[]> = {
   11: [
     { f: 5988, s: S11a }, // honey ladle CU
     { f: 6180, cut: true, s: S11b }, // wide on "gravity alone" (6183)
-    { f: 6900, dur: 24, s: S11c },
+    { f: 6900, dur: 40, s: S11c }, // QA fix 1 Des 2026: dur 24 -> 40 (glide 34.83-35.00 dtk Ep3 terlalu cepat; drop 32 m dari wide tinggi)
   ],
   12: [
     { f: 7153, s: S12a },
-    { f: 7450, dur: 24, s: S12b },
+    { f: 7450, dur: 40, s: S12b }, // QA fix 1 Des 2026: dur 24 -> 40 (glide 53.07-53.53 dtk Ep3 terlalu cepat)
   ],
   13: [
     { f: 7768, s: S13a },
-    { f: 8304, dur: 24, s: S13b }, // centred on 8316 ("engineer's stamp")
+    { f: 8304, dur: 40, s: S13b }, // centred on 8316 ("engineer's stamp") — QA fix 1 Des 2026: dur 24 -> 40 (glide 81.63-81.83 dtk Ep3 bertabrakan dengan kick stamp)
   ],
   14: [
     { f: 8409, s: S14a },
