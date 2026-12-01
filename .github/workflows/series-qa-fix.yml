@@ -1,0 +1,121 @@
+# Render ulang 3 cerita yang cacat QA-nya diperbaiki — versi EASY — GitHub Actions
+# Apollo 13, Apollo 11, Chicago Fire: kunci kamera diperbaiki (creeping hold,
+# glide diperpanjang, hard cut, XFADE diperpanjang). Naskah/voice/durasi TIDAK
+# berubah. Hanya 3 cerita ini; 7 lainnya tidak disentuh. Pola sama seperti
+# series-callback-fix.yml: 20 chunk ~135 frame paralel per cerita, lalu stitch
+# + mux mix.wav. TANPA subtitle (subtitle dibakar lokal setelah unduh).
+# Prasyarat di repo: package.json, src/ (Root.tsx mendaftarkan komposisi EASY),
+# public/, audio-<slug>/mix.wav untuk ketiga cerita.
+name: Render QA Fix 3 Cerita 720p
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    name: Render ${{ matrix.story }} chunk ${{ matrix.chunk }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        story: [apollo-13, apollo-11, chicago-fire]
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+      fail-fast: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Hitung frame chunk
+        id: frames
+        run: |
+          STORY="${{ matrix.story }}"
+          case "$STORY" in
+            apollo-13) COMP=Apollo13Easy; TOTAL=2436;;
+            apollo-11) COMP=Apollo11Easy; TOTAL=2550;;
+            chicago-fire) COMP=ChicagoEasy; TOTAL=2469;;
+          esac
+          CHUNK=${{ matrix.chunk }}
+          START=$((CHUNK * 135))
+          END=$((START + 134))
+          if [ "$END" -ge "$TOTAL" ]; then END=$((TOTAL - 1)); fi
+          echo "comp=$COMP" >> "$GITHUB_OUTPUT"
+          echo "total=$TOTAL" >> "$GITHUB_OUTPUT"
+          echo "start=$START" >> "$GITHUB_OUTPUT"
+          echo "end=$END" >> "$GITHUB_OUTPUT"
+          if [ "$START" -ge "$TOTAL" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "Chunk $CHUNK: kosong (START $START >= TOTAL $TOTAL), skip"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            echo "Chunk $CHUNK: frame $START-$END ($COMP)"
+          fi
+
+      - name: Render chunk
+        if: steps.frames.outputs.skip != 'true'
+        run: |
+          npx remotion render src/index.ts ${{ steps.frames.outputs.comp }} out/chunk-${{ matrix.chunk }}.mp4 \
+            --codec=h264 --crf 16 --concurrency=2 \
+            --frames=${{ steps.frames.outputs.start }}-${{ steps.frames.outputs.end }} \
+            --chromium-flags='{"enable-unsafe-swiftshader": true}' \
+            --timeout=180000
+
+      - name: Upload chunk
+        if: steps.frames.outputs.skip != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.story }}-chunk-${{ matrix.chunk }}
+          path: out/chunk-${{ matrix.chunk }}.mp4
+          retention-days: 1
+
+  stitch:
+    name: Jahit ${{ matrix.story }} 720p
+    needs: render
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        story: [apollo-13, apollo-11, chicago-fire]
+      fail-fast: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          ffmpeg -version | head -1
+
+      - name: Download chunk cerita ini
+        uses: actions/download-artifact@v4
+        with:
+          pattern: ${{ matrix.story }}-chunk-*
+          path: chunks
+
+      - name: Jahit video + mux audio
+        run: |
+          STORY="${{ matrix.story }}"
+          : > concat.txt
+          for i in $(seq 0 19); do
+            f="chunks/${STORY}-chunk-$i/chunk-$i.mp4"
+            [ -f "$f" ] && echo "file '$f'" >> concat.txt
+          done
+          echo "Chunk yang dijahit:"; cat concat.txt
+          ffmpeg -y -v error -f concat -safe 0 -i concat.txt -c copy "${STORY}-video.mp4"
+          ffmpeg -y -v error -i "${STORY}-video.mp4" -i "audio-${STORY}/mix.wav" \
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac "${STORY}-720p.mp4"
+          ffprobe -v error -show_entries stream=codec_name,width,height -show_entries format=duration -of default=noprint_wrappers=1 "${STORY}-720p.mp4"
+          ls -lh "${STORY}-720p.mp4"
+
+      - name: Upload video jadi
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.story }}-720p
+          path: ${{ matrix.story }}-720p.mp4
+          retention-days: 7

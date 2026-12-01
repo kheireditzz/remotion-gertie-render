@@ -75,7 +75,7 @@ export const SHOTS: ShotDef[] = [
   { id: 8, a: 2245, b: TOTAL, light: "golden", crowd: "splash", tau: (t) => t },
 ];
 /** crossfades (frames) at place/time changes; a white 4-frame flash after the hook */
-export const XFADE: Record<number, number> = { 2: 8, 3: 8, 4: 8, 5: 8, 6: 8, 7: 8, 8: 8 };
+export const XFADE: Record<number, number> = { 2: 8, 3: 8, 4: 8, 5: 8, 6: 8, 7: 8, 8: 18 }; // QA fix 1 Des 2026: XFADE shot 8 8->18 f — transisi cepat 74,70-75,00 dtk (look melompat 6 m) diperhalus
 export const FLASH_AT = 250;
 
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
@@ -121,7 +121,7 @@ const zoom = (pos: V3, look: V3, fov: number, k: number, rest: Partial<Cam> = {}
 // ---- framings (vertical 9:16: subjects centred, cameras close, wides centred on the ship) ----
 // shot 1 (hook): the ship against the Moon, then closer as the tank bursts
 const S1a = (f: number) => dolly([10, 6, 26], [0, 2, 0], pushK(f, 0, 0.002), { fov: 50 });
-const S1b = (f: number) => dolly([6, 4, 18], [0, 2, -2], pushK(f, 120, 0.002, 0.006, 35), { fov: 46, roll: -0.03 });
+const S1b = (f: number) => dolly([6, 4, 18], [0, 2, -2], pushK(f, 120, 0.003, 0.006, 35), { fov: 46, roll: -0.03 }); // QA fix 1 Des 2026: rate 0.002->0.003 — hold datar 9,73-10,73 dtk butuh creeping lebih cepat
 // shot 2 (setting): Earth + ship wide, then inside the cabin as Swigert reaches for the switch
 const S2a = (f: number) => dolly([16, 10, 34], [-8, 6, -20], pushK(f, 250, 0.0012), { fov: 50 });
 const S2b = (f: number) => dolly([0, 2.2, 45.5], [0, 1.6, 41], pushK(f, 420, 0.0018, 0.005, 30), { fov: 54 }); // Swigert flips the switch (509)

@@ -78,7 +78,7 @@ export const SHOTS: ShotDef[] = [
   { id: 8, a: 2225, b: TOTAL, light: "golden", crowd: "callback", tau: (t) => t }, // callback: golden lunar wide, astronauts by the Eagle
 ];
 /** crossfades (frames) at place/time changes; a white 4-frame flash after the hook */
-export const XFADE: Record<number, number> = { 2: 8, 3: 8, 5: 8, 6: 8, 7: 8, 8: 8 };
+export const XFADE: Record<number, number> = { 2: 8, 3: 8, 5: 20, 6: 8, 7: 8, 8: 18 }; // QA fix 1 Des 2026: XFADE shot 5 8->20 f (transisi cepat 48,87-49,17 dtk, lompat Bulan->Houston), shot 8 8->18 f (kandidat pop 74,03/74,17 dtk)
 export const FLASH_AT = 137;
 
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
@@ -138,7 +138,7 @@ const S1a = (f: number) => dolly([-2, 1.6, -2], [0, eY(38 + (f / FPS) * 0.3), -1
 const S1b = (f: number) => dolly([-1, 1.2, -6], [0.5, eY(38 + (f / FPS) * 0.3), -18], pushK(f, 70, 0.002, 0.006, 35), { fov: 46, roll: -0.03 });
 // shot 2 (setting): high wide — Eagle descending against the black sky, Earth above, grey plain below.
 // The Eagle is still 13-16 m up during this shot, so the look point tracks its altitude.
-const S2a = (f: number) => zoom([5, 10, 8], [0, eagleAlt(f / FPS) + 1, -18], 50, pushK(f, 137, 0.0015));
+const S2a = (f: number) => zoom([5, 10, 8], [0, eagleAlt(f / FPS) + 1, -18], 50, pushK(f, 137, 0.0028)); // QA fix 1 Des 2026: rate 0.0015->0.0028 — hold datar 6,23-7,33 dtk butuh creeping lebih cepat
 const S2b = (f: number) => zoom([3, 9, 2], [0, eagleAlt(f / FPS) + 1, -18], 46, pushK(f, 300, 0.0015, 0.005, 35));
 // shot 3 (escalation): Eagle CU as the alarm flashes, cut to Garman in Houston, cut back to the Eagle
 const S3a = (f: number) => dolly([2.5, 10, -6], [0, eY(f / FPS), -18], pushK(f, 480, 0.0015), { fov: 44 });
@@ -177,7 +177,7 @@ const CAMS: Record<number, Key[]> = {
   4: [
     { f: 1070, s: S4a },
     { f: 1240, cut: true, s: S4b },
-    { f: 1380, dur: 24, s: S4c },
+    { f: 1380, dur: 40, s: S4c }, // QA fix 1 Des 2026: dur 24->40 — transisi cepat 46,20-46,57 dtk (jatuh cepat close-up modul -> permukaan)
   ],
   5: [{ f: 1470, s: S5a }],
   6: [
@@ -186,7 +186,7 @@ const CAMS: Record<number, Key[]> = {
   ],
   7: [
     { f: 1957, s: S7a },
-    { f: 2100, dur: 24, s: S7b },
+    { f: 2100, dur: 40, s: S7b }, // QA fix 1 Des 2026: dur 24->40 — transisi cepat 70,53-70,73 dtk
   ],
   8: [
     { f: 2225, s: S8a },

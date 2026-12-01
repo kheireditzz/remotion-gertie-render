@@ -93,7 +93,7 @@ export const SHOTS: ShotDef[] = [
   { id: 8, a: 2279, b: TOTAL, light: "golden", crowd: "callback", tau: (t) => t }, // callback: dry city, wind, one spark
 ];
 /** crossfades (frames) at place/time changes; a white 4-frame flash after the hook */
-export const XFADE: Record<number, number> = { 2: 8, 5: 8, 6: 8, 7: 8, 8: 8 };
+export const XFADE: Record<number, number> = { 2: 8, 5: 8, 6: 8, 7: 8, 8: 20 }; // QA fix 1 Des 2026: XFADE shot 8 8->20 f — transisi cepat 75,83-76,13 dtk diperhalus
 export const FLASH_AT = 223;
 
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
@@ -169,7 +169,7 @@ const CAMS: Record<number, Key[]> = {
   ],
   2: [
     { f: 223, s: S2a },
-    { f: 430, dur: 24, s: S2b },
+    { f: 430, cut: true, s: S2b }, // QA fix 1 Des 2026: dulu glide dur 24 — transisi cepat 14,67-15,03 dtk (aerial 26 m -> jalan dalam 0,37 dtk); lompatan besar jadi hard cut bersih sesuai skill
   ],
   3: [
     { f: 616, s: S3a },
