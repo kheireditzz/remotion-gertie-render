@@ -73,11 +73,19 @@ import { LakeNyosEasy } from "./videos/lake-nyos-easy/LakeNyosEasy";
 import { VesnaVulovicEasy } from "./videos/vesna-vulovic-easy/VesnaVulovicEasy";
 import { PhilippePetitEasy } from "./videos/philippe-petit-easy/PhilippePetitEasy";
 import { WojtekBearEasy } from "./videos/wojtek-bear-easy/WojtekBearEasy";
+import { VioletJessopEasy } from "./videos/violet-jessop-easy/VioletJessopEasy";
+import { BaumgartnerEasy } from "./videos/baumgartner-easy/BaumgartnerEasy";
+import { CliffYoungEasy } from "./videos/cliff-young-easy/CliffYoungEasy";
+import { CherAmiEasy } from "./videos/cher-ami-easy/CherAmiEasy";
 import { FPS as ROSFPS, TOTAL as ROSTOTAL } from "./videos/roswell-easy/story";
 import { FPS as NYOSFPS, TOTAL as NYOSTOTAL } from "./videos/lake-nyos-easy/story";
 import { FPS as VESFPS, TOTAL as VESTOTAL } from "./videos/vesna-vulovic-easy/story";
 import { FPS as PETITFPS, TOTAL as PETITTOTAL } from "./videos/philippe-petit-easy/story";
 import { FPS as WOJTEKFPS, TOTAL as WOJTEKTOTAL } from "./videos/wojtek-bear-easy/story";
+import { FPS as VIOLETTEFPS, TOTAL as VIOLETTE_TOTAL } from "./videos/violet-jessop-easy/story";
+import { FPS as BAUMFPS, TOTAL as BAUMTOTAL } from "./videos/baumgartner-easy/story";
+import { FPS as CLIFFFPS, TOTAL as CLIFFTOTAL } from "./videos/cliff-young-easy/story";
+import { FPS as CHERAMIFPS, TOTAL as CHERAMITOTAL } from "./videos/cher-ami-easy/story";
 import { DancingPlagueEasy } from "./videos/dancing-plague-easy/DancingPlagueEasy";
 import { FPS as DPFPS, TOTAL as DPTOTAL } from "./videos/dancing-plague-easy/story";
 import { HalifaxEasy } from "./videos/halifax-easy/HalifaxEasy";
@@ -464,6 +472,46 @@ export const RemotionRoot: React.FC = () => {
         component={WojtekBearEasy}
         durationInFrames={WOJTEKTOTAL}
         fps={WOJTEKFPS}
+        width={720}
+        height={1280}
+      />
+      {/* VioletJessopEasy: "She Survived Three Shipwrecks — Including the Titanic." (Video 34, True Toon Tales; 720x1280, 30 fps, 2564 frames = 85.47 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Violet Jessop 1911-1916 — Olympic + Hawke, Titanic + lifeboat 16 + the baby, Britannic + the mine + the keel. Kualitas Referensi: Video Es Puter. */}
+      <Composition
+        id="VioletJessopEasy"
+        component={VioletJessopEasy}
+        durationInFrames={VIOLETTE_TOTAL}
+        fps={VIOLETTEFPS}
+        width={720}
+        height={1280}
+      />
+      {/* BaumgartnerEasy: "He Jumped From the Edge of Space — Faster Than Sound." (Video 36, True Toon Tales; 720x1280, 30 fps, 2637 frames = 87.91 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Felix Baumgartner 2012 — the balloon + capsule, the step above the Earth curve, the freefall at 843 mph / Mach 1.25, the flat spin, the fogged visor, the two-jars cutaway, the parachute landing, golden callback. Kualitas Referensi: Video Es Puter. */}
+      <Composition
+        id="BaumgartnerEasy"
+        component={BaumgartnerEasy}
+        durationInFrames={BAUMTOTAL}
+        fps={BAUMFPS}
+        width={720}
+        height={1280}
+      />
+      {/* CliffYoungEasy: "A 61-Year-Old Farmer in Overalls Won a 544-Mile Race." (Video 37, True Toon Tales; 720x1280, 30 fps, 2526 frames = 84.17 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Cliff Young 1983 — the outback road, the start line, the night camp, the 2 a.m. overtake, the feet cutaway + sliding box, the finish line, the farm callback with sheep. Kualitas Referensi: Video Es Puter. */}
+      <Composition
+        id="CliffYoungEasy"
+        component={CliffYoungEasy}
+        durationInFrames={CLIFFTOTAL}
+        fps={CLIFFFPS}
+        width={720}
+        height={1280}
+      />
+      {/* CherAmiEasy: "A Pigeon Flew Through Bullets to Save 194 Soldiers." (Video 38, True Toon Tales; 720x1280, 30 fps, 2641 frames = 88.02 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Cher Ami 1918 — the bullet-storm hook, the Lost Battalion in the ravine, own artillery firing, pigeons shot down, the note on his leg, the hit, the capsule cutaway, the loft landing, 194 men marching out, golden callback. Kualitas Referensi: Video Es Puter. */}
+      <Composition
+        id="CherAmiEasy"
+        component={CherAmiEasy}
+        durationInFrames={CHERAMITOTAL}
+        fps={CHERAMIFPS}
         width={720}
         height={1280}
       />
