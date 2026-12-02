@@ -69,9 +69,25 @@ import { FPS as BFFPS, TOTAL as BFTOTAL } from "./videos/beer-flood-easy/story";
 import { EmuWarEasy } from "./videos/emu-war-easy/EmuWarEasy";
 import { FPS as EMUFPS, TOTAL as EMUTOTAL } from "./videos/emu-war-easy/story";
 import { RoswellEasy } from "./videos/roswell-easy/RoswellEasy";
+import { LakeNyosEasy } from "./videos/lake-nyos-easy/LakeNyosEasy";
 import { FPS as ROSFPS, TOTAL as ROSTOTAL } from "./videos/roswell-easy/story";
+import { FPS as NYOSFPS, TOTAL as NYOSTOTAL } from "./videos/lake-nyos-easy/story";
+import { DancingPlagueEasy } from "./videos/dancing-plague-easy/DancingPlagueEasy";
+import { FPS as DPFPS, TOTAL as DPTOTAL } from "./videos/dancing-plague-easy/story";
+import { HalifaxEasy } from "./videos/halifax-easy/HalifaxEasy";
+import { FPS as HALFPS, TOTAL as HALTOTAL } from "./videos/halifax-easy/story";
+import { PisaEasy } from "./videos/pisa-easy/PisaEasy";
+import { FPS as PISAFPS, TOTAL as PISATOTAL } from "./videos/pisa-easy/story";
+import { TamboraEasy } from "./videos/tambora-easy/TamboraEasy";
+import { FPS as TBFPS, TOTAL as TBTOTAL } from "./videos/tambora-easy/story";
+import { YamaguchiEasy } from "./videos/yamaguchi-easy/YamaguchiEasy";
+import { FPS as YAMFPS, TOTAL as YAMTOTAL } from "./videos/yamaguchi-easy/story";
 import { LustigLong } from "./videos/lustig-long/LustigLong";
 import { FPS as LUSTIGFPS, TOTAL as LUSTIGTOTAL } from "./videos/lustig-long/story";
+import { GreatStinkLong } from "./videos/great-stink-long/GreatStinkLong";
+import { FPS as GREATSTINKFPS, TOTAL as GREATSTINKTOTAL } from "./videos/great-stink-long/story";
+import { KrakatoaEasy } from "./videos/krakatoa-easy/KrakatoaEasy";
+import { FPS as KRAKATOAFPS, TOTAL as KRAKATOATOTAL } from "./videos/krakatoa-easy/story";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -389,6 +405,66 @@ export const RemotionRoot: React.FC = () => {
         width={720}
         height={1280}
       />
+      {/* LakeNyosEasy: "The Lake That Killed 1,746 People in Their Sleep." (Video 30, True Toon Tales; 720x1280, 30 fps, 2472 frames = 82.37 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Lake Nyos 1986 — the bubbling lake, the fountain eruption, the CO2 mist rolling downhill, the fallen villagers, the scientists, the giant soda-bottle cutaway, the degassing raft. Kualitas Referensi: Video Es Puter. */}
+      <Composition
+        id="LakeNyosEasy"
+        component={LakeNyosEasy}
+        durationInFrames={NYOSTOTAL}
+        fps={NYOSFPS}
+        width={720}
+        height={1280}
+      />
+      {/* DancingPlagueEasy: "She Started Dancing. Then the Whole City Couldn't Stop." (Video 29, True Toon Tales; 720x1280, 30 fps, 2304 frames = 76.8 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Dancing Plague 1518 — Frau Troffea, the spreading dance, the fallen dancers, the council's musicians, the stage cutaway, the chapel on the hill. Kualitas Referensi: Video Es Puter. */}
+      <Composition
+        id="DancingPlagueEasy"
+        component={DancingPlagueEasy}
+        durationInFrames={DPTOTAL}
+        fps={DPFPS}
+        width={720}
+        height={1280}
+      />
+      {/* HalifaxEasy: "Two Ships Bumped — and One of Them Was a Floating Bomb" (Video 26, True Toon Tales; 720x1280, 30 fps, 2201 frames = 73.37 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Halifax Explosion 1917 — the two freighters, the hold cutaway, the blast, the fireworks warehouse, the relief train in the blizzard, the Boston Christmas tree. Kualitas Referensi: Video Es Puter. */}
+      <Composition
+        id="HalifaxEasy"
+        component={HalifaxEasy}
+        durationInFrames={HALTOTAL}
+        fps={HALFPS}
+        width={720}
+        height={1280}
+      />
+      {/* PisaEasy: "The Tower That Started Falling Before They Finished Building It" (Video 28, True Toon Tales; 720x1280, 30 fps, 2448 frames = 81.60 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Leaning Tower of Pisa 1173-2001 — the tower leans before the third floor, floors grow 3->8 and curve like a banana, 5.5 deg in 1990, the foundation cutaway (soil sucked, tower settles back), Galileo's two balls drop together, tourists today at 3.97 deg. Kualitas Referensi: Video Es Puter. */}
+      <Composition
+        id="PisaEasy"
+        component={PisaEasy}
+        durationInFrames={PISATOTAL}
+        fps={PISAFPS}
+        width={720}
+        height={1280}
+      />
+      {/* TamboraEasy: "A Volcano in Indonesia Stole Summer From the Whole World" (Video 27, True Toon Tales; 720x1280, 30 fps, 2442 frames = 81.38 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Tambora 1815 — the VEI-7 eruption, the ash column, the peak blown off, the shockwave, the ash curtain across the sun (cutaway), snow in June in New England, Mary Shelley writes Frankenstein in Geneva. Kualitas Referensi: Video Es Puter. */}
+      <Composition
+        id="TamboraEasy"
+        component={TamboraEasy}
+        durationInFrames={TBTOTAL}
+        fps={TBFPS}
+        width={720}
+        height={1280}
+      />
+      {/* YamaguchiEasy: "He Survived the First Atomic Bomb — Then Walked Into the Second" (Video 25, True Toon Tales; 720x1280, 30 fps, 2302 frames = 76.73 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Tsutomu Yamaguchi 1945 — the Hiroshima street, the flash, the shelter, the train home, the boss who did not believe, the stone-in-pond cutaway, the second flash, the mushroom cloud far away, the golden garden. Respectful tone, tasteful light + smoke, never gore. Kualitas Referensi: Video Es Puter. */}
+      <Composition
+        id="YamaguchiEasy"
+        component={YamaguchiEasy}
+        durationInFrames={YAMTOTAL}
+        fps={YAMFPS}
+        width={720}
+        height={1280}
+      />
       {/* LustigLong: "The Man Who Sold the Eiffel Tower. Twice." (Long 1, True Toon Tales; 1920x1080, 30 fps, 6774 frames = 225.8 s, voice 225.79 s).
           EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Victor Lustig, Paris 1925 — the Crillon meeting, the limousine + tower inspection, the bribe, the train to Vienna, the Rumanian Box, Al Capone, the prison escape. Kualitas Referensi: Video Es Puter. */}
       <Composition
@@ -398,6 +474,26 @@ export const RemotionRoot: React.FC = () => {
         fps={LUSTIGFPS}
         width={1920}
         height={1080}
+      />
+      {/* GreatStinkLong: "The Smell That Stopped Parliament." (Long 2, True Toon Tales; 1920x1080, 30 fps, 7565 frames = 252.17 s, voice 252.168 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. London 1858 — the Thames full of sewage, Parliament nearly fled, John Snow's Broad Street pump, Bazalgette's brick intercepting sewers. Kualitas Referensi: Video Es Puter. */}
+      <Composition
+        id="GreatStinkLong"
+        component={GreatStinkLong}
+        durationInFrames={GREATSTINKTOTAL}
+        fps={GREATSTINKFPS}
+        width={1920}
+        height={1080}
+      />
+      {/* KrakatoaEasy: "The Loudest Sound in History Came From a Volcano." (Video 24, True Toon Tales; 720x1280, 30 fps, 2583 frames = 86.09 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Krakatoa 1883 — the eruption, the steamship captain, the tsunami, the pressure-cooker cutaway, the globe + pressure wave, the blood-red sunset. Kualitas Referensi: Video Es Puter. */}
+      <Composition
+        id="KrakatoaEasy"
+        component={KrakatoaEasy}
+        durationInFrames={KRAKATOATOTAL}
+        fps={KRAKATOAFPS}
+        width={720}
+        height={1280}
       />
       {/* NOTE: 1920x1080 native (no --scale): Remotion 4.0.547 passes the unrounded product
           (1080*1.3333 = 1439.964) to stitchFramesToVideo, which rejects non-integers — so a 2K
