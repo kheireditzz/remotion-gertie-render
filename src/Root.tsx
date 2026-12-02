@@ -72,10 +72,12 @@ import { RoswellEasy } from "./videos/roswell-easy/RoswellEasy";
 import { LakeNyosEasy } from "./videos/lake-nyos-easy/LakeNyosEasy";
 import { VesnaVulovicEasy } from "./videos/vesna-vulovic-easy/VesnaVulovicEasy";
 import { PhilippePetitEasy } from "./videos/philippe-petit-easy/PhilippePetitEasy";
+import { WojtekBearEasy } from "./videos/wojtek-bear-easy/WojtekBearEasy";
 import { FPS as ROSFPS, TOTAL as ROSTOTAL } from "./videos/roswell-easy/story";
 import { FPS as NYOSFPS, TOTAL as NYOSTOTAL } from "./videos/lake-nyos-easy/story";
 import { FPS as VESFPS, TOTAL as VESTOTAL } from "./videos/vesna-vulovic-easy/story";
 import { FPS as PETITFPS, TOTAL as PETITTOTAL } from "./videos/philippe-petit-easy/story";
+import { FPS as WOJTEKFPS, TOTAL as WOJTEKTOTAL } from "./videos/wojtek-bear-easy/story";
 import { DancingPlagueEasy } from "./videos/dancing-plague-easy/DancingPlagueEasy";
 import { FPS as DPFPS, TOTAL as DPTOTAL } from "./videos/dancing-plague-easy/story";
 import { HalifaxEasy } from "./videos/halifax-easy/HalifaxEasy";
@@ -452,6 +454,16 @@ export const RemotionRoot: React.FC = () => {
         component={PhilippePetitEasy}
         durationInFrames={PETITTOTAL}
         fps={PETITFPS}
+        width={720}
+        height={1280}
+      />
+      {/* WojtekBearEasy: "A Bear Joined the Army — and Carried Artillery Shells." (Video 35, True Toon Tales; 720x1280, 30 fps, 2546 frames = 84.87 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Wojtek the Bear 1942-1963 — the shell-carrying hook, the Iran pass, the enlistment, Monte Cassino, the promotion, the crate cutaway, Edinburgh Zoo, the bronze statue. Kualitas Referensi: Video Es Puter. */}
+      <Composition
+        id="WojtekBearEasy"
+        component={WojtekBearEasy}
+        durationInFrames={WOJTEKTOTAL}
+        fps={WOJTEKFPS}
         width={720}
         height={1280}
       />
