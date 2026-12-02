@@ -263,7 +263,7 @@ const danceCrew = (cam: CamInfo, t: number, f: number, out: Stage, n: number, st
  *  the roll tilts the whole card to the cobbles over 20 f, so the fall is an animation,
  *  not a pop; the mode flips to "fall" halfway through the tilt */
 const fallCrew = (cam: CamInfo, t: number, f: number, out: Stage) => {
-  const spots: [number, number][] = [[-2.5, -1.5], [2.5, -2.5], [0.5, 1.5]];
+  const spots: [number, number][] = [[-2, -1.5], [1.5, -2.5], [0, 0.5]]; // kept tight together so all three fit the narrow 9:16 horizontal FOV from the pulled-back S4a camera
   spots.forEach(([x, z], k) => {
     const fu = fallU(f, k), i = 3030 + k;
     const falling = fu > 0 && fu < 1;
@@ -381,9 +381,11 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
         // dancers collapse on the cobbles ON SCREEN at "collapsed" (923f), staggered
         // — two keep dancing, dazed, behind them; Troffea dances on at the edge
         fallCrew(cam, t, f, out);
-        dancerAt(cam, t, f, out, 5, { i: 3015, o: WALKER(5), okey: "dancer5" }, danceAt(f, 5).x, danceAt(f, 5).z);
-        dancerAt(cam, t, f, out, 6, { i: 3016, o: WALKER(6), okey: "dancer6" }, danceAt(f, 6).x, danceAt(f, 6).z);
-        dancerAt(cam, t, f, out, 0, { i: 3000, o: TROFFEA_O, okey: "troffea" }, -4.5, 3.5);
+        // two keep dancing, dazed, behind the fallen — placed explicitly in front of
+        // the S4a camera axis (danceAt centres 5/6 sit ~30 deg off-axis, out of frame)
+        dancerAt(cam, t, f, out, 5, { i: 3015, o: WALKER(5), okey: "dancer5" }, -2, -3.5);
+        dancerAt(cam, t, f, out, 6, { i: 3016, o: WALKER(6), okey: "dancer6" }, 2.5, -3);
+        dancerAt(cam, t, f, out, 0, { i: 3000, o: TROFFEA_O, okey: "troffea" }, -2.5, 2.5);
       } else {
         // the close-up: a dancer clutches his heart (shock, hand at chest) and falls
         // at "hearts" (1037f) — Troffea behind him, still dancing, dazed
@@ -406,8 +408,8 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
             { mode: "stand", expr: f >= LUCKILY - 2 ? "smile" : "stern", blink: lidAt(t, 3070 + k, [LUCKILY / FPS]), wave: k === 1 && f >= LUCKILY - 2 ? 1 : undefined }, {}));
           blob(out, -1.5 + k * 1.5, D0, -6.5);
         }
-        dancerAt(cam, t, f, out, 0, { i: 3000, o: TROFFEA_O, okey: "troffea" }, danceAt(f, 0).x, danceAt(f, 0).z);
-        dancerAt(cam, t, f, out, 1, { i: 3011, o: WALKER(1), okey: "dancer1" }, danceAt(f, 1).x, danceAt(f, 1).z);
+        dancerAt(cam, t, f, out, 0, { i: 3000, o: TROFFEA_O, okey: "troffea" }, -2.5, -6.8);
+        dancerAt(cam, t, f, out, 1, { i: 3011, o: WALKER(1), okey: "dancer1" }, 3, -6.8);
       } else {
         // "Unluckily, the plan was to hire more musicians" — the close-up: the middle
         // councilman stares, deadpan, the musicians behind him on the stage
@@ -420,18 +422,22 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
     case "explain":
       if (f < STAGE_W) {
         // THE CUTAWAY (S6a): the wooden stage, the three musicians playing, the
-        // dancers moving in front of it — clean, like the es puter bucket cutaway
+        // dancers moving in front of it — clean, like the es puter bucket cutaway.
+        // Dancers stand EXPLICITLY in front of the stage (danceAt centres sit behind
+        // the S6a camera or ~30 deg off-axis, so they never appeared in the frame)
         musicianRow(cam, t, f, out);
-        dancerAt(cam, t, f, out, 0, { i: 3000, o: TROFFEA_O, okey: "troffea" }, danceAt(f, 0).x, danceAt(f, 0).z);
-        danceCrew(cam, t, f, out, 3, 1243, true);
+        dancerAt(cam, t, f, out, 0, { i: 3000, o: TROFFEA_O, okey: "troffea" }, -3, -5.5);
+        dancerAt(cam, t, f, out, 1, { i: 3011, o: WALKER(1), okey: "dancer1" }, -1, -6);
+        dancerAt(cam, t, f, out, 2, { i: 3012, o: WALKER(2), okey: "dancer2" }, 1, -5.5);
+        dancerAt(cam, t, f, out, 3, { i: 3013, o: WALKER(3), okey: "dancer3" }, 3, -6);
       } else {
         // the doctor points at a dancer, stern — "the real cause was mass hysteria"
-        // — the wide behind him: the whole square still dancing, dazed
+        // — Troffea is the dancer he points at, one more dancer beside her
         out.places.push(person(cam, { i: 3080, o: DOCTOR_O, okey: "doctor" }, 1, D0, -5, { side: false, mirror: false },
           { mode: "stand", expr: f >= HYSTERIA - 2 ? "stern" : "neutral", blink: lidAt(t, 3080, [HYSTERIA / FPS]), wave: f >= HYSTERIA - 2 ? 1 : undefined }, {}));
         blob(out, 1, D0, -5);
-        dancerAt(cam, t, f, out, 0, { i: 3000, o: TROFFEA_O, okey: "troffea" }, danceAt(f, 0).x, danceAt(f, 0).z);
-        danceCrew(cam, t, f, out, 3, 1243, true);
+        dancerAt(cam, t, f, out, 0, { i: 3000, o: TROFFEA_O, okey: "troffea" }, -1, -6.5);
+        dancerAt(cam, t, f, out, 1, { i: 3011, o: WALKER(1), okey: "dancer1" }, 0.5, -7);
       }
       break;
     case "consequence":
@@ -444,16 +450,18 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
         blob(out, -2, D0, -2);
       } else {
         // the chapel on the hill: two survivors standing, heads bowed, praying — the
-        // priest beside them; golden light, the dance is over
-        out.places.push(person(cam, { i: 3040, o: WALKER(8), okey: "surv1" }, 40.5, D0, -56.5, { side: false, mirror: false },
+        // priest beside them; golden light, the dance is over. They stand IN FRONT of
+        // the chapel door (z=-53.5, on the mound slope, y ~3.15-3.23) — the chapel nave
+        // spans z -60.5..-55.5, so at z=-56.5 they were INSIDE the building and invisible
+        out.places.push(person(cam, { i: 3040, o: WALKER(8), okey: "surv1" }, 40.3, 3.15, -53.5, { side: false, mirror: false },
           { mode: "stand", expr: "relief", blink: lidAt(t, 3040, [CHAPEL_W / FPS]), headTilt: 0.25 }, {}));
-        blob(out, 40.5, D0, -56.5);
-        out.places.push(person(cam, { i: 3041, o: WALKER(9), okey: "surv2" }, 43.5, D0, -56.5, { side: false, mirror: false },
+        blob(out, 40.3, 3.15, -53.5);
+        out.places.push(person(cam, { i: 3041, o: WALKER(9), okey: "surv2" }, 43.7, 3.15, -53.5, { side: false, mirror: false },
           { mode: "stand", expr: "relief", blink: lidAt(t, 3041), headTilt: 0.25 }, {}));
-        blob(out, 43.5, D0, -56.5);
-        out.places.push(person(cam, { i: 3050, o: PRIEST_O, okey: "priest" }, 42, D0, -59.5, { side: false, mirror: false },
+        blob(out, 43.7, 3.15, -53.5);
+        out.places.push(person(cam, { i: 3050, o: PRIEST_O, okey: "priest" }, 42, 3.23, -53.8, { side: false, mirror: false },
           { mode: "stand", expr: "stern", blink: lidAt(t, 3050) }, {}));
-        blob(out, 42, D0, -59.5);
+        blob(out, 42, 3.23, -53.8);
       }
       break;
     case "callback":

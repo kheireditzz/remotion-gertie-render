@@ -282,11 +282,11 @@ const S2a = (f: number) => dolly([-6, 5, 10], [0, 1, -6], pushK(f, 285, 0.0012),
 const S2b = (f: number) => { const w = troffeaWalk(f); return dolly([w.x - 2.2, 2.0, w.z + 4.2], [w.x, 1.1, w.z], pushK(f, 373, 0.0015), { fov: 46 }); }; // TRACKS Troffea as she dances forward (FIX: the static camera lost her off-frame)
 // S3 action: the dance spreads — the crowd circles the square, the count climbs
 // (30 -> 50 -> 400), then the high angle: the whole square spinning
-const S3a = (f: number) => dolly([-10, 6.5, 12], [0, 1, -2], pushK(f, 572, 0.0015), { fov: 60 }); // the crowd circling — pulled far back + wide FOV: vertical 9:16 has only ~28 deg horizontal FOV at fov 48, so a 10 m camera saw a 5 m strip; at 18 m + fov 60 the 12 m crowd fits
-const S3b = (f: number) => dolly([0, 15, 12], [0, 0.5, -2], pushK(f, 758, 0.0012), { fov: 58 }); // high angle: the whole square spinning — raised to 15 m so the 12 m crowd fits the narrow horizontal FOV
+const S3a = (f: number) => dolly([-8, 6.5, 11], [0, 1, -2], pushK(f, 572, 0.0015), { fov: 60 }); // the crowd circling — pulled far back + wide FOV: vertical 9:16 has only ~28 deg horizontal FOV at fov 48, so a 10 m camera saw a 5 m strip; at 18 m + fov 60 the 12 m crowd fits
+const S3b = (f: number) => dolly([0, 16, 17], [0, 0.5, -2], pushK(f, 758, 0.0012), { fov: 58 }); // high angle: the whole square spinning — pulled back over the south rooftops (camera y=16, above the ~9 m roofs) so the 12 m-wide crowd fits the narrow horizontal FOV; the old 12 m camera left the two leftmost dancers half-cut at the frame edge
 // S4 snap: dancers collapse on the cobbles — then the close-up: a dancer clutches his
 // heart and falls at "hearts" (1037f)
-const S4a = (f: number) => dolly([-4, 3, 9], [0, 0.8, -2], pushK(f, 891, 0.0015), { fov: 50 }); // the fallen dancers — pulled back so all three fallen + the two still dancing fit the narrow horizontal FOV
+const S4a = (f: number) => dolly([-4, 4, 9], [0, 0.6, -2], pushK(f, 891, 0.0015), { fov: 50 }); // the fallen dancers — pulled back so all three fallen + the two still dancing fit the narrow horizontal FOV; raised to y=4 so the fully-fallen bodies (lying flat) still read from above
 const S4b = (f: number) => dolly([-1.2, 1.5, 1.5], [0, 1.2, -2], pushK(f, 1037, 0.0018, 0.004, 30), { fov: 42 }); // the clutched heart close-up
 // S5 deadpan: the councilmen at the stage — "Luckily" one gestures grandly, then the
 // close-up — "Unluckily" he stares, deadpan, the musicians behind him
@@ -300,7 +300,7 @@ const S6b = (f: number) => dolly([2, 1.8, -2], [0, 1.2, -6], pushK(f, 1536, 0.00
 // S7 consequence: the golden procession walks toward the church, then the chapel on
 // the hill — the survivors standing, heads bowed
 const S7a = (f: number) => dolly([-2, 4, 6], [-10, 2, -14], pushK(f, 1771, 0.0012), { fov: 50 }); // the procession to the church
-const S7b = (f: number) => dolly([30, 4, -40], [42, 3, -58], pushK(f, 1918, 0.0012), { fov: 46 }); // the chapel on the hill
+const S7b = (f: number) => dolly([28, 6, -41], [42, 4.5, -58], pushK(f, 1918, 0.0012), { fov: 52 }); // the chapel on the hill — ~22 m back + wider FOV so the whole chapel + spire + all three survivors in front of the door fit; the 19 m / fov 48 camera left the rightmost survivor 0.5 deg outside the right edge
 // S8 callback — echo of the hook in golden light: Troffea ALONE in the empty square,
 // standing still at last, medium, then the close-up — END CARD over it
 const S8a = (f: number) => dolly([-1.8, 1.7, 3.2], [0, 1.1, 0], pushK(f, 2059, 0.0012), { fov: 46 }); // callback medium (golden)
