@@ -198,6 +198,7 @@ export class World {
     b.add(quadUp(38, 90, -90, 110, 40, 60), M.ground);
     b.add(quadUp(30, 38, -90, -34, 4, 20), M.ground);
     b.add(quadUp(30, 38, -26, 110, 4, 20), M.ground);
+    b.add(quadUp(30, 38, -27, -21, 4, 3, 0.05), M.dirt); // dirt apron in front of the cellar house (FIX 2 Des, f1200-1330): the S4b camera's bottom ray landed on the green grass strip between camera and pit, flashing a green band at the frame bottom; brown dirt here reads as the house's front yard and kills the strip without moving the camera
     b.add(quadUp(-13, 13, -19, 3, 6, 5, 0.05), M.dirt); // brewery yard dirt, raised 0.05
     b.add(quadUp(-26, 26, 4, 22, 12, 4, 0.05), M.cobble); // St Giles cobbles, raised 0.05
     // ---- brewery brick walls: back (z=-18) + sides (x=+/-12), the front wall (z=+2)
