@@ -60,6 +60,16 @@ import { DBCooperEasy } from "./videos/db-cooper-easy/DBCooperEasy";
 import { FPS as DBEFPS, TOTAL as DBETOTAL } from "./videos/db-cooper-easy/story";
 import { IceCreamEasy } from "./videos/ice-cream-easy/IceCreamEasy";
 import { FPS as ICEFPS, TOTAL as ICETOTAL } from "./videos/ice-cream-easy/story";
+import { VasaEasy } from "./videos/vasa-easy/VasaEasy";
+import { FPS as VASAFPS, TOTAL as VASATOTAL } from "./videos/vasa-easy/story";
+import { TunguskaEasy } from "./videos/tunguska-easy/TunguskaEasy";
+import { FPS as TUNGUSKAFPS, TOTAL as TUNGUSKATOTAL } from "./videos/tunguska-easy/story";
+import { BeerFloodEasy } from "./videos/beer-flood-easy/BeerFloodEasy";
+import { FPS as BFFPS, TOTAL as BFTOTAL } from "./videos/beer-flood-easy/story";
+import { EmuWarEasy } from "./videos/emu-war-easy/EmuWarEasy";
+import { FPS as EMUFPS, TOTAL as EMUTOTAL } from "./videos/emu-war-easy/story";
+import { RoswellEasy } from "./videos/roswell-easy/RoswellEasy";
+import { FPS as ROSFPS, TOTAL as ROSTOTAL } from "./videos/roswell-easy/story";
 import { LustigLong } from "./videos/lustig-long/LustigLong";
 import { FPS as LUSTIGFPS, TOTAL as LUSTIGTOTAL } from "./videos/lustig-long/story";
 
@@ -326,6 +336,56 @@ export const RemotionRoot: React.FC = () => {
         component={IceCreamEasy}
         durationInFrames={ICETOTAL}
         fps={ICEFPS}
+        width={720}
+        height={1280}
+      />
+      {/* VasaEasy: "Sweden Built the Mightiest Warship on Earth. It Sank in Twenty Minutes." (Video 22, True Toon Tales; 720x1280, 30 fps, 2347 frames = 78.216 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. The Vasa 1628 — Stockholm harbour, 30 sailors run the stability test, two gusts, she rolls over and sinks, the masts above water, the hull cutaway + the tipping block tower, raised 1961, the Vasa Museum. Kualitas Referensi: Video Es Puter. */}
+      <Composition
+        id="VasaEasy"
+        component={VasaEasy}
+        durationInFrames={VASATOTAL}
+        fps={VASAFPS}
+        width={720}
+        height={1280}
+      />
+      {/* TunguskaEasy: "A Rock From Space Slammed Into the Sky — and Eighty Million Trees Fell Down" (Video 21, True Toon Tales; 720x1280, 30 fps, 2441 frames = 81.38 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Tunguska 1908 — the fireball, the airburst, 80M trees flattened radially, Kulik 1927, Europe's bright nights. Kualitas Referensi: Video Es Puter. */}
+      <Composition
+        id="TunguskaEasy"
+        component={TunguskaEasy}
+        durationInFrames={TUNGUSKATOTAL}
+        fps={TUNGUSKAFPS}
+        width={720}
+        height={1280}
+      />
+      {/* BeerFloodEasy: "The Brewery Clerk Watched a Giant Vat Split Open and Flood His Street With Beer" (Video 20, True Toon Tales; 720x1280, 30 fps, 2547 frames = 84.89 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. London Beer Flood 1814 — the giant vat, the slipped hoop, the burst wave, the cellar cutaway, the soda bottle + balloon physics, the coroner, the buckets in the gutters. Kualitas Referensi: Video Es Puter. */}
+      <Composition
+        id="BeerFloodEasy"
+        component={BeerFloodEasy}
+        durationInFrames={BFTOTAL}
+        fps={BFFPS}
+        width={720}
+        height={1280}
+      />
+      {/* EmuWarEasy: "Australia Declared War on 20,000 Birds — and Lost." (Video 23, True Toon Tales; 720x1280, 30 fps, 2496 frames = 83.18 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Great Emu War 1932 — the charging flock, the jammed Lewis gun, the sprint-past, the stadium diagram, the rebuilt fence. Kualitas Referensi: Video Es Puter. */}
+      <Composition
+        id="EmuWarEasy"
+        component={EmuWarEasy}
+        durationInFrames={EMUTOTAL}
+        fps={EMUFPS}
+        width={720}
+        height={1280}
+      />
+      {/* RoswellEasy: "The Army Caught a Flying Saucer. Then It Took It Back." (Video 19, True Toon Tales; 720x1280, 30 fps, 2285 frames = 76.15 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Roswell 1947 — the foil wreckage, Mac Brazel, the sheriff handover, the soldiers, the headline, the Mogul spy-balloon train cutaway, the UFO town. Kualitas Referensi: Video Es Puter. */}
+      <Composition
+        id="RoswellEasy"
+        component={RoswellEasy}
+        durationInFrames={ROSTOTAL}
+        fps={ROSFPS}
         width={720}
         height={1280}
       />
