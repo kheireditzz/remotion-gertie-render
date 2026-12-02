@@ -266,7 +266,7 @@ const S2b = (f: number) => dolly([-8, 2, 2], [-1, 1.2, -4], pushK(f, 300, 0.0015
 // 3 -> 8 floors), then the banana-curve close-up — the tower's upper floors visibly
 // bending back toward straight
 const S3a = (f: number) => dolly([-10, 5, 30], [0, 12, -8], pushK(f, 415, 0.0015), { fov: 46 }); // stacking wide: tiny builders at the bottom for scale, the tower growing floor by floor (the S3a close-up saw only a blank wall: QA still 2 Des 2026)
-const S3b = (f: number) => dolly([6, 8, 6], [2, 22, -8], pushK(f, 600, 0.0018, 0.004, 30), { fov: 44 }); // banana-curve close-up
+const S3b = (f: number) => dolly([-12, 8, 32], [0, 22, -8], pushK(f, 600, 0.0018, 0.004, 30), { fov: 44 }); // banana-curve close-up — FIX 2 Des 2026: was (6,8,6) looking at (2,22,-8) only ~20 m — the tower wall filled the frame, the curve was invisible (QA t=20 s). Pulled back to ~44 m (same clear south-west area as S3a), look at the upper tower — the whole tower + the bending upper floors + sky read
 // S4 snap: the wide — 8 floors, the top hanging metres out past the base; then the
 // builders' shock faces, medium
 const S4a = (f: number) => dolly([-22, 10, 46], [0, 19, -12], pushK(f, 807, 0.0012), { fov: 50 }); // the overhang wide
@@ -274,7 +274,7 @@ const S4b = (f: number) => dolly([-5, 2, 2], [0, 1.5, -4], pushK(f, 950, 0.0015)
 // S5 deadpan: the tower + the admiring medieval crowd, then the lean time-lapse
 // close-up — the lean visibly grows 3.5 -> 4.5 deg inside the shot
 const S5a = (f: number) => dolly([-18, 9, 42], [0, 17, -12], pushK(f, 1049, 0.0012), { fov: 48 }); // admired tower + crowd
-const S5b = (f: number) => dolly([8, 3, 4], [2, 14, -8], pushK(f, 1140, 0.0015), { fov: 46 }); // lean time-lapse close-up
+const S5b = (f: number) => dolly([-14, 9, 30], [0, 16, -8], pushK(f, 1140, 0.0015), { fov: 46 }); // lean time-lapse close-up — FIX 2 Des 2026: was (8,3,4) looking at (2,14,-8) only ~17 m — the tower wall filled the frame, the lean change was invisible (QA t=40 s). Pulled back to ~41 m (same clear south-west area as S3a), look at mid-tower — the whole tower + ground + sky read, the lean growing 3.5 -> 4.5 deg is visible
 // S6 explanation — THE CUTAWAY (like the es puter bucket): the foundation in
 // cross-section — wet clay layers, the south side sunk, the mini tower tipping.
 // S6b: the mattress analogy — a block tower on a soft mattress, one side squashed.

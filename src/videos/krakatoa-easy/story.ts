@@ -324,12 +324,12 @@ const S2a = (f: number) => dolly([30, 13, 32], [0, 6, -45], pushK(f, 223, 0.0012
 const S2b = (f: number) => dolly([10, 3.2, 28], [-6, 1.5, 12], pushK(f, 380, 0.0015), { fov: 46 });
 // S3 action: the volcano medium — four explosions, ash column growing with each blast;
 // S3b closes in for the biggest blast at 10:02 ("loudest" 821)
-const S3a = (f: number) => dolly([13, 9, -22], [0, 13, -45], pushK(f, 561, 0.0012), { fov: 46 });
-const S3b = (f: number) => dolly([6, 7, -29], [0, 16, -45], pushK(f, 760, 0.0018, 0.004, 30), { fov: 42 });
+const S3a = (f: number) => dolly([20, 14, -6], [0, 20, -45], pushK(f, 561, 0.0012), { fov: 50 }); // FIX 2 Des 2026: was (13,9,-22) looking at mid-cone (0,13,-45) ~27 m — the cone filled the frame, all brown slope, no crater/sky/sea (QA t=20 s). Pulled back to ~44 m, look at the crater (y=20), fov 50 — sea at the bottom, whole cone, crater + ash column + sky read
+const S3b = (f: number) => dolly([14, 12, -14], [0, 20, -45], pushK(f, 760, 0.0018, 0.004, 30), { fov: 46 }); // FIX 2 Des 2026: was (6,7,-29) looking at (0,16,-45) only ~19 m — all brown slope. Pulled back to ~35 m, look at the crater — the biggest blast reads (crater + ash + lava) with sky around
 // S4 snap: the captain on deck pointing at the horizon (the "cannons" he hears), then
 // the island collapsing — the cone shrinking into the sea, water bursting white
 const S4a = (f: number) => dolly([-6.5, 3.2, -12.5], [-14, 2.2, -22], pushK(f, 899, 0.0015), { fov: 46 }); // captain pointing
-const S4b = (f: number) => dolly([14, 8, -20], [0, 8, -45], pushK(f, 1100, 0.0012), { fov: 46 }); // collapse wide
+const S4b = (f: number) => dolly([24, 14, -2], [0, 12, -45], pushK(f, 1100, 0.0012), { fov: 50 }); // collapse wide — FIX 2 Des 2026: was (14,8,-20) looking at mid-cone (0,8,-45) ~29 m — all brown slope (QA t=40 s). Pulled back to ~49 m, look at mid-upper cone (y=12), fov 50 — sea + whole cone + water burst + ash column read, the collapse is visible
 // S5 deadpan: the tsunami wall approaching + villagers RUNNING UPHILL (camera tracks
 // from the side so the forward motion reads), then the scientist at the barograph
 const S5a = (f: number) => dolly([-20, 4, 24], [2, 2, 12], pushK(f, 1256, 0.0012), { fov: 48 }); // wave + runners, side tracking
