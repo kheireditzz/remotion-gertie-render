@@ -570,7 +570,7 @@ export class World {
         leg.rotation.set(lz * 0.4, 0, -lx * 0.4);
         tripod.add(leg);
       }
-      tripod.position.set(41.5, 0, -48.8);
+      tripod.position.set(42.4, 0, -45.4); // v2: on the veranda beside Herzog (v1 z -48.8 was inside the house, invisible)
       this.labGroup.add(tripod);
       // bats hanging under the eaves: dark flattened bodies + folded wings
       const batMat = twoTone(new THREE.MeshLambertMaterial({ color: "#2a2a30" }), 0.15);
@@ -585,7 +585,8 @@ export class World {
           wing.rotation.z = s * 0.5;
           bat.add(wing);
         }
-        bat.position.set(38 + i * 1.2, 2.3, -45.9);
+        bat.position.set(37 + i * 1.0, 2.3, -45.9); // v2: row shifted right + tightened (was 38 + i*1.2) — the door hood (x 40.4-42.1, sticks out to z -45.66) hid the right-hand bats, and the leftmost bat sat on the frame edge
+        bat.scale.setScalar(1.3); // v2: bigger so the bats still read at the pulled-back camera (~6.5 m)
         this.bats.push(bat);
         this.labGroup.add(bat);
       }

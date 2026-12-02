@@ -433,22 +433,23 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
     case "callback":
       if (f < HERZOG) {
         // adult Juliane the biologist at her lab table, bats hanging under the eaves
-        // (world props), a lab assistant beside her
-        out.places.push(person(cam, { i: 6020, o: ADULT_JULIANE_O, okey: "adult" }, 40, D0, -50, { side: false, mirror: false },
+        // (world props), a lab assistant beside her — v2: subjects stand ON the
+        // veranda (z -45), not inside the house (v1 z -50 hid them behind the wall)
+        out.places.push(person(cam, { i: 6020, o: ADULT_JULIANE_O, okey: "adult" }, 38.8, D0, -45, { side: false, mirror: false },
           { mode: "stand", expr: "smile", blink: lidAt(t, 6020, [BATS / FPS]) }, {}));
-        blob(out, 40, D0, -50);
-        out.places.push(person(cam, { i: 6021, o: WALKER(3), okey: "assistant" }, 42, D0, -50, { side: false, mirror: false },
+        blob(out, 38.8, D0, -45);
+        out.places.push(person(cam, { i: 6021, o: WALKER(3), okey: "assistant" }, 43.8, D0, -45.2, { side: false, mirror: false },
           { mode: "stand", expr: "neutral", blink: lidAt(t, 6021) }, {}));
-        blob(out, 42, D0, -50);
+        blob(out, 43.8, D0, -45.2); // v2: clear of Herzog's tripod (42.4, -45.4) — v2 stills had her standing inside it
       } else if (f < FELL) {
         // Werner Herzog took her back: Herzog with his film camera on a tripod
-        // (world prop), adult Juliane beside him
-        out.places.push(person(cam, { i: 6022, o: HERZOG_O, okey: "herzog" }, 41, D0, -50, { side: false, mirror: false },
+        // (world prop), adult Juliane beside him — v2: both on the veranda (z -45)
+        out.places.push(person(cam, { i: 6022, o: HERZOG_O, okey: "herzog" }, 41.2, D0, -45, { side: false, mirror: false },
           { mode: "stand", expr: "neutral", blink: lidAt(t, 6022, [HERZOG / FPS]) }, {}));
-        blob(out, 41, D0, -50);
-        out.places.push(person(cam, { i: 6020, o: ADULT_JULIANE_O, okey: "adult" }, 39, D0, -50, { side: false, mirror: false },
+        blob(out, 41.2, D0, -45);
+        out.places.push(person(cam, { i: 6020, o: ADULT_JULIANE_O, okey: "adult" }, 39, D0, -45, { side: false, mirror: false },
           { mode: "stand", expr: "smile", blink: lidAt(t, 6020, [HERZOG / FPS]) }, {}));
-        blob(out, 39, D0, -50);
+        blob(out, 39, D0, -45);
       } else {
         // the echo: 17-year-old Juliane WALKS FORWARD out of the jungle toward the
         // camera, golden light — the hook image answered

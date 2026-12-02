@@ -314,8 +314,8 @@ const S7c = (f: number) => dolly([-56, 2.2, -54], [-60, 1.2, -60], pushK(f, SURV
 // S8 callback (golden): adult Juliane the biologist with her bats at Panguana; Werner
 // Herzog with his film camera; then the echo — 17-year-old Juliane WALKS OUT of the
 // jungle toward the camera
-const S8a = (f: number) => dolly([36, 2.5, -44], [40, 1.5, -50], pushK(f, CALLBACK, 0.0012), { fov: 46 }); // adult Juliane + bats at the lab
-const S8b = (f: number) => dolly([38, 2.2, -44], [41, 1.5, -50], pushK(f, HERZOG, 0.0012), { fov: 44 }); // Herzog with his film camera
+const S8a = (f: number) => dolly([34, 2.4, -40.5], [39.5, 1.4, -45], pushK(f, CALLBACK, 0.0012), { fov: 46 }); // adult Juliane + bats at the lab — v2: camera pulled back off the veranda (v1 sat ~1.2 m from the bats, Juliane hidden inside the house)
+const S8b = (f: number) => dolly([36, 2.2, -40.5], [40.5, 1.4, -45.2], pushK(f, HERZOG, 0.0012), { fov: 44 }); // Herzog with his film camera — v2: same pull-back, bats now read behind the subjects
 const S8c = (f: number) => dolly([0, 2.2, 34], [0, 1.4, 24], pushK(f, FELL, 0.0012), { fov: 46 }); // she walks out of the jungle (golden)
 
 const CAMS: Record<number, Key[]> = {
