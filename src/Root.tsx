@@ -72,32 +72,38 @@ import { RoswellEasy } from "./videos/roswell-easy/RoswellEasy";
 import { LakeNyosEasy } from "./videos/lake-nyos-easy/LakeNyosEasy";
 import { VesnaVulovicEasy } from "./videos/vesna-vulovic-easy/VesnaVulovicEasy";
 import { PhilippePetitEasy } from "./videos/philippe-petit-easy/PhilippePetitEasy";
-import { WojtekBearEasy } from "./videos/wojtek-bear-easy/WojtekBearEasy";
-import { VioletJessopEasy } from "./videos/violet-jessop-easy/VioletJessopEasy";
-import { BaumgartnerEasy } from "./videos/baumgartner-easy/BaumgartnerEasy";
-import { CliffYoungEasy } from "./videos/cliff-young-easy/CliffYoungEasy";
+import { HarrisonOkeneEasy } from "./videos/harrison-okene-easy/HarrisonOkeneEasy";
 import { CherAmiEasy } from "./videos/cher-ami-easy/CherAmiEasy";
+import { CliffYoungEasy } from "./videos/cliff-young-easy/CliffYoungEasy";
+import { WojtekBearEasy } from "./videos/wojtek-bear-easy/WojtekBearEasy";
 import { FPS as ROSFPS, TOTAL as ROSTOTAL } from "./videos/roswell-easy/story";
 import { FPS as NYOSFPS, TOTAL as NYOSTOTAL } from "./videos/lake-nyos-easy/story";
 import { FPS as VESFPS, TOTAL as VESTOTAL } from "./videos/vesna-vulovic-easy/story";
 import { FPS as PETITFPS, TOTAL as PETITTOTAL } from "./videos/philippe-petit-easy/story";
-import { FPS as WOJTEKFPS, TOTAL as WOJTEKTOTAL } from "./videos/wojtek-bear-easy/story";
-import { FPS as VIOLETTEFPS, TOTAL as VIOLETTE_TOTAL } from "./videos/violet-jessop-easy/story";
-import { FPS as BAUMFPS, TOTAL as BAUMTOTAL } from "./videos/baumgartner-easy/story";
-import { FPS as CLIFFFPS, TOTAL as CLIFFTOTAL } from "./videos/cliff-young-easy/story";
+import { FPS as HARRISONFPS, TOTAL as HARRISONTOTAL } from "./videos/harrison-okene-easy/story";
 import { FPS as CHERAMIFPS, TOTAL as CHERAMITOTAL } from "./videos/cher-ami-easy/story";
+import { FPS as CLIFFFPS, TOTAL as CLIFFTOTAL } from "./videos/cliff-young-easy/story";
+import { FPS as WOJTEKFPS, TOTAL as WOJTEKTOTAL } from "./videos/wojtek-bear-easy/story";
 import { DancingPlagueEasy } from "./videos/dancing-plague-easy/DancingPlagueEasy";
 import { FPS as DPFPS, TOTAL as DPTOTAL } from "./videos/dancing-plague-easy/story";
 import { HalifaxEasy } from "./videos/halifax-easy/HalifaxEasy";
 import { FPS as HALFPS, TOTAL as HALTOTAL } from "./videos/halifax-easy/story";
 import { RoySullivanEasy } from "./videos/roy-sullivan-easy/RoySullivanEasy";
 import { FPS as RSFPS, TOTAL as RSTOTAL } from "./videos/roy-sullivan-easy/story";
+import { FraneSelakEasy } from "./videos/frane-selak-easy/FraneSelakEasy";
+import { FPS as FSFPS, TOTAL as FSTOTAL } from "./videos/frane-selak-easy/story";
+import { AlexHonnoldEasy } from "./videos/alex-honnold-easy/AlexHonnoldEasy";
+import { FPS as AHFPS, TOTAL as AHTOTAL } from "./videos/alex-honnold-easy/story";
+import { TerryFoxEasy } from "./videos/terry-fox-easy/TerryFoxEasy";
+import { FPS as TFFPS, TOTAL as TFTOTAL } from "./videos/terry-fox-easy/story";
 import { PisaEasy } from "./videos/pisa-easy/PisaEasy";
 import { FPS as PISAFPS, TOTAL as PISATOTAL } from "./videos/pisa-easy/story";
 import { TamboraEasy } from "./videos/tambora-easy/TamboraEasy";
 import { FPS as TBFPS, TOTAL as TBTOTAL } from "./videos/tambora-easy/story";
 import { YamaguchiEasy } from "./videos/yamaguchi-easy/YamaguchiEasy";
 import { FPS as YAMFPS, TOTAL as YAMTOTAL } from "./videos/yamaguchi-easy/story";
+import { BaumgartnerEasy } from "./videos/baumgartner-easy/BaumgartnerEasy";
+import { FPS as BAUMFPS, TOTAL as BAUMTOTAL } from "./videos/baumgartner-easy/story";
 import { LustigLong } from "./videos/lustig-long/LustigLong";
 import { FPS as LUSTIGFPS, TOTAL as LUSTIGTOTAL } from "./videos/lustig-long/story";
 import { GreatStinkLong } from "./videos/great-stink-long/GreatStinkLong";
@@ -106,8 +112,14 @@ import { JulianeKoepckeLong } from "./videos/juliane-koepcke-long/JulianeKoepcke
 import { FPS as JULIANEFPS, TOTAL as JULIANETOTAL } from "./videos/juliane-koepcke-long/story";
 import { NasseriAirportLong } from "./videos/nasseri-airport-long/NasseriAirportLong";
 import { FPS as NASSERIFPS, TOTAL as NASSERITOTAL } from "./videos/nasseri-airport-long/story";
+import { MonaLisaTheftLong } from "./videos/mona-lisa-theft-long/MonaLisaTheftLong";
+import { FPS as MONALISAFPS, TOTAL as MONALISATOTAL } from "./videos/mona-lisa-theft-long/story";
 import { KrakatoaEasy } from "./videos/krakatoa-easy/KrakatoaEasy";
+import { VioletJessopEasy } from "./videos/violet-jessop-easy/VioletJessopEasy";
+import { FPS as VIOLETTEFPS, TOTAL as VIOLETTE_TOTAL } from "./videos/violet-jessop-easy/story";
 import { FPS as KRAKATOAFPS, TOTAL as KRAKATOATOTAL } from "./videos/krakatoa-easy/story";
+import { AronRalstonEasy } from "./videos/aron-ralston-easy/AronRalstonEasy";
+import { FPS as ARFPS, TOTAL as ARTOTAL } from "./videos/aron-ralston-easy/story";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -435,6 +447,36 @@ export const RemotionRoot: React.FC = () => {
         width={720}
         height={1280}
       />
+      {/* FraneSelakEasy: "He Fell Out of a Plane and Walked Away Smiling." (Video 42, True Toon Tales; 720x1280, 30 fps, 2501 frames = 83.35 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Frane Selak 1962-2003 — the Croatian music teacher who survived seven claimed disasters (the train into the icy river, the plane door and the haystack, the 1966 bus, two car fires, the 1995 bus knock, the 1996 cliff jump), the coin-flip explanation, the 2003 lottery win, the golden garden callback. Kualitas Referensi: Video Es Puter. */}
+      <Composition
+        id="FraneSelakEasy"
+        component={FraneSelakEasy}
+        durationInFrames={FSTOTAL}
+        fps={FSFPS}
+        width={720}
+        height={1280}
+      />
+      {/* AlexHonnoldEasy: "He Climbed a Wall Taller Than the Empire State Building — With No Rope at All." (Video 43, True Toon Tales; 720x1280, 30 fps, 2385 frames = 79.5 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Alex Honnold 2017 — the free solo of El Capitan (Freerider, 3 h 56 min), the Boulder Problem karate kick, the coin-wide crack, the pianist-from-memory cutaway, the Oscar for Free Solo, golden summit callback. Kualitas Referensi: Video Es Puter. */}
+      <Composition
+        id="AlexHonnoldEasy"
+        component={AlexHonnoldEasy}
+        durationInFrames={AHTOTAL}
+        fps={AHFPS}
+        width={720}
+        height={1280}
+      />
+      {/* TerryFoxEasy: "He Ran a Marathon a Day on One Leg. Then Canada Ran With Him." (Video 41, True Toon Tales; 720x1280, 30 fps, 2618 frames = 87.26 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Terry Fox 1980 — the Atlantic dip, a marathon a day on one leg, the van, the cheering towns, the stop at Thunder Bay, the big prosthetic leg + staircase cutaway, $24 million, the September run, golden callback. Kualitas Referensi: Video Es Puter. */}
+      <Composition
+        id="TerryFoxEasy"
+        component={TerryFoxEasy}
+        durationInFrames={TFTOTAL}
+        fps={TFFPS}
+        width={720}
+        height={1280}
+      />
       {/* LakeNyosEasy: "The Lake That Killed 1,746 People in Their Sleep." (Video 30, True Toon Tales; 720x1280, 30 fps, 2472 frames = 82.37 s).
           EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Lake Nyos 1986 — the bubbling lake, the fountain eruption, the CO2 mist rolling downhill, the fallen villagers, the scientists, the giant soda-bottle cutaway, the degassing raft. Kualitas Referensi: Video Es Puter. */}
       <Composition
@@ -457,14 +499,6 @@ export const RemotionRoot: React.FC = () => {
       />
       {/* PhilippePetitEasy: "He Danced on a Wire Between the Twin Towers." (Video 33, True Toon Tales; 720x1280, 30 fps, 2435 frames = 81.14 s).
           EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Philippe Petit 1974 — the wire between the Twin Towers at 411 m, the night rigging (line + cable), the crossings (kneeling, lying down), the arrest, the wire-sag cutaway, Central Park, golden callback. Kualitas Referensi: Video Es Puter. */}
-      <Composition
-        id="PhilippePetitEasy"
-        component={PhilippePetitEasy}
-        durationInFrames={PETITTOTAL}
-        fps={PETITFPS}
-        width={720}
-        height={1280}
-      />
       {/* WojtekBearEasy: "A Bear Joined the Army — and Carried Artillery Shells." (Video 35, True Toon Tales; 720x1280, 30 fps, 2546 frames = 84.87 s).
           EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Wojtek the Bear 1942-1963 — the shell-carrying hook, the Iran pass, the enlistment, Monte Cassino, the promotion, the crate cutaway, Edinburgh Zoo, the bronze statue. Kualitas Referensi: Video Es Puter. */}
       <Composition
@@ -475,33 +509,21 @@ export const RemotionRoot: React.FC = () => {
         width={720}
         height={1280}
       />
-      {/* VioletJessopEasy: "She Survived Three Shipwrecks — Including the Titanic." (Video 34, True Toon Tales; 720x1280, 30 fps, 2564 frames = 85.47 s).
-          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Violet Jessop 1911-1916 — Olympic + Hawke, Titanic + lifeboat 16 + the baby, Britannic + the mine + the keel. Kualitas Referensi: Video Es Puter. */}
       <Composition
-        id="VioletJessopEasy"
-        component={VioletJessopEasy}
-        durationInFrames={VIOLETTE_TOTAL}
-        fps={VIOLETTEFPS}
+        id="PhilippePetitEasy"
+        component={PhilippePetitEasy}
+        durationInFrames={PETITTOTAL}
+        fps={PETITFPS}
         width={720}
         height={1280}
       />
-      {/* BaumgartnerEasy: "He Jumped From the Edge of Space — Faster Than Sound." (Video 36, True Toon Tales; 720x1280, 30 fps, 2637 frames = 87.91 s).
-          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Felix Baumgartner 2012 — the balloon + capsule, the step above the Earth curve, the freefall at 843 mph / Mach 1.25, the flat spin, the fogged visor, the two-jars cutaway, the parachute landing, golden callback. Kualitas Referensi: Video Es Puter. */}
+      {/* HarrisonOkeneEasy: "He Survived 60 Hours at the Bottom of the Ocean." (Video 39, True Toon Tales; 720x1280, 30 fps, 2476 frames = 82.51 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Harrison Okene 2013 — the tugboat Jascon-4 flipped by a wave off Nigeria, the 30 m sinking, the officer's cabin air-pocket cutaway (raft, Coke bottle, rope), the diver's torch in the dark, the ghost recoil, the sponge + pressure explanation, the helmet + diving bell + decompression chamber, the diploma in golden light. Kualitas Referensi: Video Es Puter. */}
       <Composition
-        id="BaumgartnerEasy"
-        component={BaumgartnerEasy}
-        durationInFrames={BAUMTOTAL}
-        fps={BAUMFPS}
-        width={720}
-        height={1280}
-      />
-      {/* CliffYoungEasy: "A 61-Year-Old Farmer in Overalls Won a 544-Mile Race." (Video 37, True Toon Tales; 720x1280, 30 fps, 2526 frames = 84.17 s).
-          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Cliff Young 1983 — the outback road, the start line, the night camp, the 2 a.m. overtake, the feet cutaway + sliding box, the finish line, the farm callback with sheep. Kualitas Referensi: Video Es Puter. */}
-      <Composition
-        id="CliffYoungEasy"
-        component={CliffYoungEasy}
-        durationInFrames={CLIFFTOTAL}
-        fps={CLIFFFPS}
+        id="HarrisonOkeneEasy"
+        component={HarrisonOkeneEasy}
+        durationInFrames={HARRISONTOTAL}
+        fps={HARRISONFPS}
         width={720}
         height={1280}
       />
@@ -512,6 +534,16 @@ export const RemotionRoot: React.FC = () => {
         component={CherAmiEasy}
         durationInFrames={CHERAMITOTAL}
         fps={CHERAMIFPS}
+        width={720}
+        height={1280}
+      />
+      {/* CliffYoungEasy: "A 61-Year-Old Farmer in Overalls Won a 544-Mile Race." (Video 37, True Toon Tales; 720x1280, 30 fps, 2526 frames = 84.17 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Cliff Young 1983 — the outback road, the start line, the night camp, the 2 a.m. overtake, the feet cutaway + sliding box, the finish line, the farm callback with sheep. Kualitas Referensi: Video Es Puter. */}
+      <Composition
+        id="CliffYoungEasy"
+        component={CliffYoungEasy}
+        durationInFrames={CLIFFTOTAL}
+        fps={CLIFFFPS}
         width={720}
         height={1280}
       />
@@ -565,6 +597,16 @@ export const RemotionRoot: React.FC = () => {
         width={720}
         height={1280}
       />
+      {/* BaumgartnerEasy: "He Jumped From the Edge of Space — Faster Than Sound." (Video 36, True Toon Tales; 720x1280, 30 fps, 2637 frames = 87.91 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Felix Baumgartner 2012 — the balloon + capsule, the step above the Earth curve, the freefall at 843 mph / Mach 1.25, the flat spin, the fogged visor, the two-jars cutaway, the parachute landing, golden callback. Kualitas Referensi: Video Es Puter. */}
+      <Composition
+        id="BaumgartnerEasy"
+        component={BaumgartnerEasy}
+        durationInFrames={BAUMTOTAL}
+        fps={BAUMFPS}
+        width={720}
+        height={1280}
+      />
       {/* LustigLong: "The Man Who Sold the Eiffel Tower. Twice." (Long 1, True Toon Tales; 1920x1080, 30 fps, 6774 frames = 225.8 s, voice 225.79 s).
           EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Victor Lustig, Paris 1925 — the Crillon meeting, the limousine + tower inspection, the bribe, the train to Vienna, the Rumanian Box, Al Capone, the prison escape. Kualitas Referensi: Video Es Puter. */}
       <Composition
@@ -605,6 +647,16 @@ export const RemotionRoot: React.FC = () => {
         width={1920}
         height={1080}
       />
+      {/* MonaLisaTheftLong: "A Handyman Walked Out of the Louvre With the Mona Lisa." (Long 5, True Toon Tales; 1920x1080, 30 fps, 8076 frames = 269.18 s, voice 269.184 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Vincenzo Peruggia, Paris 1911-1913 — the storeroom, the four hooks, the service stairwell, the trunk with a false bottom, Florence, the trial, the modern queue. Kualitas Referensi: Video Es Puter. */}
+      <Composition
+        id="MonaLisaTheftLong"
+        component={MonaLisaTheftLong}
+        durationInFrames={MONALISATOTAL}
+        fps={MONALISAFPS}
+        width={1920}
+        height={1080}
+      />
       {/* KrakatoaEasy: "The Loudest Sound in History Came From a Volcano." (Video 24, True Toon Tales; 720x1280, 30 fps, 2583 frames = 86.09 s).
           EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Krakatoa 1883 — the eruption, the steamship captain, the tsunami, the pressure-cooker cutaway, the globe + pressure wave, the blood-red sunset. Kualitas Referensi: Video Es Puter. */}
       <Composition
@@ -612,6 +664,26 @@ export const RemotionRoot: React.FC = () => {
         component={KrakatoaEasy}
         durationInFrames={KRAKATOATOTAL}
         fps={KRAKATOAFPS}
+        width={720}
+        height={1280}
+      />
+      {/* VioletJessopEasy: "She Survived Three Shipwrecks — Including the Titanic." (Video 34, True Toon Tales; 720x1280, 30 fps, 2564 frames = 85.47 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Violet Jessop 1911-1916 — Olympic + Hawke, Titanic + lifeboat 16 + the baby, Britannic + the mine + the keel. Kualitas Referensi: Video Es Puter. */}
+      <Composition
+        id="VioletJessopEasy"
+        component={VioletJessopEasy}
+        durationInFrames={VIOLETTE_TOTAL}
+        fps={VIOLETTEFPS}
+        width={720}
+        height={1280}
+      />
+      {/* AronRalstonEasy: "He Cut Off His Own Arm to Live. Then He Walked Out." (Video 40, True Toon Tales; 720x1280, 30 fps, 2501 frames = 83.35 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Aron Ralston 2003 — the 800-pound boulder in Bluejohn Canyon, 127 hours, the dawn snap, the rappel, the desert hike, the slot-canyon cutaway, the helicopter, the climb. Kualitas Referensi: Video Es Puter. */}
+      <Composition
+        id="AronRalstonEasy"
+        component={AronRalstonEasy}
+        durationInFrames={ARTOTAL}
+        fps={ARFPS}
         width={720}
         height={1280}
       />
