@@ -384,6 +384,13 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
         if (f >= MORNING) cliffOnRoad(cam, t, f, out, "shock");
       } else if (f < SLEPT) {
         // S4a2: Cliff shuffles past the sleepers on the road (camera tracks him)
+        // FIX (koordinator batch malam, 3 Des 2026): sleepers HARUS tetap ada
+        // selama glide kamera 30 frame ini — sebelumnya mereka hilang pop di
+        // f1255 karena cabang ini tidak memanggil campSleepers, padahal kamera
+        // masih membingkai perkemahan di awal glide (terlihat di render v1:
+        // f1250 ada sleepers, f1260 matras kosong). Mereka keluar frame secara
+        // alami saat kamera bergeser ke jalan, bukan menghilang tiba-tiba.
+        campSleepers(cam, t, f, out, false);
         cliffOnRoad(cam, t, f, out, "grin");
       } else if (f < 1461) {
         // S4b: day — Cliff leading the road, crowds cheering
