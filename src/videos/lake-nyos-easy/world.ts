@@ -249,9 +249,9 @@ export class World {
     // ---- the crater rim: a ring of green hills around the lake ----
     for (let i = 0; i < 10; i++) {
       const a = (i / 10) * Math.PI * 2 + 0.2;
-      const rx = LAKE[0] + Math.cos(a) * 19, rz = LAKE[2] + Math.sin(a) * 19;
+      const rx = LAKE[0] + Math.cos(a) * 21, rz = LAKE[2] + Math.sin(a) * 21;
       const m = new THREE.SphereGeometry(1, 20, 12);
-      m.applyMatrix4(new THREE.Matrix4().compose(new THREE.Vector3(rx, -0.5, rz), new THREE.Quaternion(), new THREE.Vector3(7, 3.2, 7)));
+      m.applyMatrix4(new THREE.Matrix4().compose(new THREE.Vector3(rx, -0.5, rz), new THREE.Quaternion(), new THREE.Vector3(5, 2.5, 5)));
       b.add(m, M.rim);
     }
     // ---- green hills on the horizon (flattened spheres) ----
@@ -290,7 +290,7 @@ export class World {
     {
       const walls = ["#d8c8a8", "#c8b088", "#e0d0b0", "#c8a888"];
       const huts: [number, number, number][] = [
-        [23, 4, 1.0], [30, 4, 1.1], [33, 8, 0.95], [24, 12, 1.05], [31, 12, 1.0],
+        [23, 4, 1.0], [37, 6, 1.1], [33, 8, 0.95], [20, 6, 1.05], [31, 12, 1.0],
         [27, 2, 0.9], [35, 11, 1.0], [22, 8, 1.1], [34, 5, 0.9],
       ];
       huts.forEach(([x, z, s], i) => {
@@ -326,7 +326,7 @@ export class World {
       // white fizz foam that bursts out when the cap pops
       const fizzMat = twoTone(new THREE.MeshLambertMaterial({ color: "#f4f8ff" }), 0.15);
       for (let i = 0; i < 8; i++) {
-        const fz = new THREE.Mesh(new THREE.SphereGeometry(0.28 + hh(i, 41) * 0.2, 10, 8), fizzMat);
+        const fz = new THREE.Mesh(new THREE.SphereGeometry(0.2 + hh(i, 41) * 0.12, 10, 8), fizzMat);
         fz.castShadow = true;
         this.fizzBalls.push(fz);
         R.add(fz);
@@ -363,13 +363,13 @@ export class World {
     // ---- the fountain: a jet of water that erupts at "exploded" (800f) ----
     {
       this.fountain = new THREE.Group();
-      const jetMat = twoTone(new THREE.MeshLambertMaterial({ color: "#cfe4f4", transparent: true, opacity: 0.72 }), 0.15);
-      this.fountainJet = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 2.2, 1, 16, 1, true), jetMat);
+      const jetMat = twoTone(new THREE.MeshLambertMaterial({ color: "#dceefb", transparent: true, opacity: 0.55 }), 0.15);
+      this.fountainJet = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 2.2, 1, 16, 1, true), jetMat);
       this.fountainJet.position.y = 0.5;
       this.fountain.add(this.fountainJet);
-      const sprayMat = twoTone(new THREE.MeshLambertMaterial({ color: "#eef6ff" }), 0.15);
+      const sprayMat = twoTone(new THREE.MeshLambertMaterial({ color: "#ffffff" }), 0.15);
       for (let i = 0; i < 10; i++) {
-        const sp = new THREE.Mesh(new THREE.SphereGeometry(0.35 + hh(i, 61) * 0.3, 10, 8), sprayMat);
+        const sp = new THREE.Mesh(new THREE.SphereGeometry(0.15 + hh(i, 61) * 0.1, 10, 8), sprayMat);
         this.fountainSpray.push(sp);
         this.fountain.add(sp);
       }
@@ -398,9 +398,12 @@ export class World {
     {
       const bubMat = twoTone(new THREE.MeshLambertMaterial({ color: "#eef6ff" }), 0.15);
       for (let i = 0; i < 16; i++) {
-        const bb = new THREE.Mesh(new THREE.SphereGeometry(0.18 + hh(i, 81) * 0.16, 8, 6), bubMat);
+        const bb = new THREE.Mesh(new THREE.SphereGeometry(0.16 + hh(i, 81) * 0.14, 8, 6), bubMat);
         const a = (i / 16) * Math.PI * 2;
-        bb.position.set(LAKE[0] + Math.cos(a) * (2 + hh(i, 82) * 10), 0.12, LAKE[2] + Math.sin(a) * (2 + hh(i, 83) * 9));
+        // FIX: bubbles never in the south wedge (z > -4.7) — one sat 1 m from the
+        // S1a camera and read as a giant white egg
+        const sn = Math.min(Math.sin(a), 0.3);
+        bb.position.set(LAKE[0] + Math.cos(a) * (4 + hh(i, 82) * 7), 0.12, LAKE[2] + sn * (4 + hh(i, 83) * 7));
         this.bubbles.push(bb);
         R.add(bb);
       }
@@ -606,14 +609,14 @@ export class World {
     const fu = fountainU(f);
     this.fountain.visible = fu > 0.001;
     if (this.fountain.visible) {
-      const h = 2 + 20 * fu;
+      const h = 2 + 12 * fu; // FIX: was 22 m max — the jet top was cut by the frame top; 14 m fits with headroom
       this.fountainJet.scale.set(1 + fu * 0.6, h, 1 + fu * 0.6);
       this.fountainJet.position.y = h / 2;
       this.fountainSpray.forEach((sp, i) => {
         const a = (i / 10) * Math.PI * 2 + f * 0.01;
-        const r = 1.5 + fu * 3 + hh(i, 61) * 2;
-        sp.position.set(Math.cos(a) * r, h * (0.7 + hh(i, 62) * 0.35), Math.sin(a) * r);
-        sp.scale.setScalar(0.6 + fu * 0.8);
+        const r = 0.6 + fu * 0.8 + hh(i, 61) * 0.6; // FIX: spray hugs the jet top (bursting crown), not scattered grey planets
+        sp.position.set(Math.cos(a) * r, h * (0.7 + hh(i, 62) * 0.3), Math.sin(a) * r);
+        sp.scale.setScalar(0.35 + fu * 0.3);
       });
     }
     // ---- the gas cloud: creeping in the S1c night wide, bursting out at "burst"
@@ -637,7 +640,7 @@ export class World {
     this.sodaCap.visible = id === 6;
     if (id === 6) {
       const cu = capU(f);
-      this.sodaCap.position.set(SODA_HILL[0] + cu * 2.5, 5.95 + cu * 6, SODA_HILL[2] + cu * 1.5);
+      this.sodaCap.position.set(SODA_HILL[0] + cu * 1.5, 5.95 + cu * 3.5, SODA_HILL[2] + cu * 0.8);
       this.sodaCap.rotation.z = cu * 1.2;
       const fz = fizzU(f);
       this.fizzBalls.forEach((fb, i) => {
@@ -645,10 +648,10 @@ export class World {
         fb.visible = fz > 0.001;
         if (!fb.visible) return;
         fb.position.set(
-          SODA_HILL[0] + Math.cos(a) * (0.4 + fz * 1.8),
-          5.8 + fz * (2 + hh(i, 42) * 2.5),
-          SODA_HILL[2] + Math.sin(a) * (0.4 + fz * 1.8));
-        fb.scale.setScalar(0.5 + fz * 1.2);
+          SODA_HILL[0] + Math.cos(a) * (0.3 + fz * 1.2),
+          5.8 + fz * (1.5 + hh(i, 42) * 1.8),
+          SODA_HILL[2] + Math.sin(a) * (0.3 + fz * 1.2));
+        fb.scale.setScalar(0.5 + fz * 0.7);
       });
     } else {
       this.fizzBalls.forEach((fb) => { fb.visible = false; });

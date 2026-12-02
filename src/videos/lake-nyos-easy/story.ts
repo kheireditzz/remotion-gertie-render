@@ -295,7 +295,7 @@ const S2b = (f: number) => { const w = villagerWalk(f); return dolly([w.x - 2.4,
 // S3 action: the village at night — villagers waking, confused — then the lake
 // EXPLODES upward ON SCREEN at "exploded" (800f): the fountain, hundreds of metres
 const S3a = (f: number) => dolly([24, 2.2, 13], [28, 1.1, 7], pushK(f, 614, 0.0015), { fov: 46 }); // village night medium
-const S3b = (f: number) => dolly([-20, 6, 18], [0, 8, -8], pushK(f, 790, 0.0012), { fov: 55 }); // the fountain erupts (FIX: was 21 m back — the 28 m jet filled the whole frame; now pulled back so the jet + lake + hills all fit)
+const S3b = (f: number) => dolly([-24, 7, 22], [0, 7, -8], pushK(f, 790, 0.0012), { fov: 55 }); // the fountain erupts (FIX2: jet shortened to 14 m + camera pulled back to (-24,7,22) so the whole jet + spray crown fits with headroom)
 // S4 snap: the gas rolls downhill — high angle over the valley, the pale mist
 // flowing down — then the village street, the mist at ankle height, villagers lying
 // where they fell
