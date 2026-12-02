@@ -69,6 +69,8 @@ import { FPS as BFFPS, TOTAL as BFTOTAL } from "./videos/beer-flood-easy/story";
 import { EmuWarEasy } from "./videos/emu-war-easy/EmuWarEasy";
 import { FPS as EMUFPS, TOTAL as EMUTOTAL } from "./videos/emu-war-easy/story";
 import { RoswellEasy } from "./videos/roswell-easy/RoswellEasy";
+import { PetrovEasy } from "./videos/petrov-easy/PetrovEasy";
+import { FPS as PVFPS, TOTAL as PVTOTAL } from "./videos/petrov-easy/story";
 import { LakeNyosEasy } from "./videos/lake-nyos-easy/LakeNyosEasy";
 import { VesnaVulovicEasy } from "./videos/vesna-vulovic-easy/VesnaVulovicEasy";
 import { PhilippePetitEasy } from "./videos/philippe-petit-easy/PhilippePetitEasy";
@@ -444,6 +446,16 @@ export const RemotionRoot: React.FC = () => {
         component={RoswellEasy}
         durationInFrames={ROSTOTAL}
         fps={ROSFPS}
+        width={720}
+        height={1280}
+      />
+      {/* PetrovEasy: "One Man Refused to Push the Button — and Saved the World." (Video 46, True Toon Tales; 720x1280, 30 fps, 2308 frames = 76.92 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Stanislav Petrov 1983 — the Serpukhov-15 bunker, the LAUNCH screen, five missile blips one by one, the red phone, the toast cutaway, the Oko satellite over Earth, the empty ground-radar scope, dawn over the bunker, golden callback. Kualitas Referensi: Video Es Puter. HARUS BENER-BENER MIRIP ASLI. */}
+      <Composition
+        id="PetrovEasy"
+        component={PetrovEasy}
+        durationInFrames={PVTOTAL}
+        fps={PVFPS}
         width={720}
         height={1280}
       />
