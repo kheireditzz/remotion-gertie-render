@@ -93,9 +93,17 @@ import { FPS as RSFPS, TOTAL as RSTOTAL } from "./videos/roy-sullivan-easy/story
 import { FraneSelakEasy } from "./videos/frane-selak-easy/FraneSelakEasy";
 import { FPS as FSFPS, TOTAL as FSTOTAL } from "./videos/frane-selak-easy/story";
 import { AlexHonnoldEasy } from "./videos/alex-honnold-easy/AlexHonnoldEasy";
+import { ParradoEasy } from "./videos/parrado-easy/ParradoEasy";
+import { FPS as PRFPS, TOTAL as PRTOTAL } from "./videos/parrado-easy/story";
+import { DianaNyadEasy } from "./videos/diana-nyad-easy/DianaNyadEasy";
+import { Everest1953Easy } from "./videos/everest-1953-easy/Everest1953Easy";
+import { FPS as EVFPS, TOTAL as EVTOTAL } from "./videos/everest-1953-easy/story";
 import { TitanicEasy } from "./videos/titanic-easy/TitanicEasy";
 import { FPS as TIFPS, TOTAL as TITOTAL } from "./videos/titanic-easy/story";
 import { FPS as AHFPS, TOTAL as AHTOTAL } from "./videos/alex-honnold-easy/story";
+import { FPS as DNFPS, TOTAL as DNTOTAL } from "./videos/diana-nyad-easy/story";
+import { ShackletonEasy } from "./videos/shackleton-easy/ShackletonEasy";
+import { FPS as SHFPS, TOTAL as SHTOTAL } from "./videos/shackleton-easy/story";
 import { TerryFoxEasy } from "./videos/terry-fox-easy/TerryFoxEasy";
 import { FPS as TFFPS, TOTAL as TFTOTAL } from "./videos/terry-fox-easy/story";
 import { PisaEasy } from "./videos/pisa-easy/PisaEasy";
@@ -466,6 +474,46 @@ export const RemotionRoot: React.FC = () => {
         component={AlexHonnoldEasy}
         durationInFrames={AHTOTAL}
         fps={AHFPS}
+        width={720}
+        height={1280}
+      />
+      {/* ParradoEasy: "They Crashed in the Andes. He Walked Out to Save Them." (Video 45, True Toon Tales; 720x1280, 30 fps, 2498 frames = 83.3 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Nando Parrado 1972 — Uruguayan Air Force Flight 571 in the Andes, 45 aboard, 16 survivors, 72 days in the snow, the 10-day walk out with Roberto Canessa, Sergio Catalán, the orange rescue helicopter, golden lift-off callback. Kualitas Referensi: Video Es Puter. HARUS BENER-BENER MIRIP ASLI. */}
+      <Composition
+        id="ParradoEasy"
+        component={ParradoEasy}
+        durationInFrames={PRTOTAL}
+        fps={PRFPS}
+        width={720}
+        height={1280}
+      />
+      {/* DianaNyadEasy: "At 64, She Swam From Cuba to Florida. No Shark Cage." (Video 48, True Toon Tales; 720x1280, 30 fps, 2385 frames = 79.5 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Diana Nyad 2013 — 110 miles Cuba to Florida in ~53 hours, no shark cage, fifth attempt at 64, box jellyfish, the yellow-brick-road hallucination, "never, ever give up", golden beach callback. Kualitas Referensi: Video Es Puter. HARUS BENER-BENER MIRIP ASLI. */}
+      <Composition
+        id="DianaNyadEasy"
+        component={DianaNyadEasy}
+        durationInFrames={DNTOTAL}
+        fps={DNFPS}
+        width={720}
+        height={1280}
+      />
+      {/* ShackletonEasy: "His Ship Was Crushed by Ice. He Brought Every Man Home Alive." (Video 44, True Toon Tales; 720x1280, 30 fps, 2471 frames = 82.4 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Shackleton 1914-1917 — Endurance trapped in Weddell pack ice Jan 1915, crushed 27 Oct 1915, sank 21 Nov 1915, 28 men camped on the ice, three lifeboats to Elephant Island Apr 1916, James Caird 800 miles to South Georgia, mountain crossing, ALL 28 rescued Aug 1916. Kualitas Referensi: Video Es Puter. HARUS BENER-BENER MIRIP ASLI. */}
+      <Composition
+        id="ShackletonEasy"
+        component={ShackletonEasy}
+        durationInFrames={SHTOTAL}
+        fps={SHFPS}
+        width={720}
+        height={1280}
+      />
+      {/* Everest1953Easy: "Two Men Stood on Top of the World for the First Time." (Video 47, True Toon Tales; 720x1280, 30 fps, 2528 frames = 84.27 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Everest 1953 — Hillary + Tenzing, first summit 29 May 1953, John Hunt's expedition, the frozen boots, the Hillary Step, 15 minutes on top, four flags, golden summit callback. Kualitas Referensi: Video Es Puter. HARUS BENER-BENER MIRIP ASLI. */}
+      <Composition
+        id="Everest1953Easy"
+        component={Everest1953Easy}
+        durationInFrames={EVTOTAL}
+        fps={EVFPS}
         width={720}
         height={1280}
       />
