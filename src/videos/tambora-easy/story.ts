@@ -233,8 +233,8 @@ const S2a = (f: number) => dolly([-24, 8, 12], [0, 14, -60], pushK(f, 194, 0.001
 const S2b = (f: number) => dolly([6.5, 2.2, 5], [-1, 1.2, -6], pushK(f, 340, 0.0015), { fov: 46 });
 // S3 action: explosions on the volcano slope, ash falling like black snow over the
 // village; then the peak blows off — camera close on the crater
-const S3a = (f: number) => dolly([-14, 6, -18], [0, 26, -90], pushK(f, 478, 0.0012), { fov: 48 }); // volcano medium: explosions + ash
-const S3b = (f: number) => dolly([2, 22, -48], [0, 44, -90], pushK(f, 620, 0.0015, 0.004, 30), { fov: 44 }); // crater close-up: the peak blows off
+const S3a = (f: number) => dolly([-26, 14, 14], [0, 20, -55], pushK(f, 478, 0.0012), { fov: 50 }); // volcano medium: explosions + ash — pulled back + higher so the cone top, ash column, village AND sky read (FIX: was (-14,6,-18) looking at (0,26,-90) — only ~20 m from the cone surface, the near slope filled the whole frame brown for ~11 s, f540-840)
+const S3b = (f: number) => dolly([16, 30, -22], [0, 52, -90], pushK(f, 620, 0.0015, 0.004, 30), { fov: 44 }); // crater close-up: the peak blows off — pulled back so the crater top, lava glow, ash column + sky read (FIX: was (2,22,-48) — only ~6 m from the cone surface, frame was all brown slope)
 // S4 snap: high angle over the wide crater, then the shockwave racing across the ground
 const S4a = (f: number) => dolly([24, 50, -28], [0, 42, -90], pushK(f, 774, 0.001), { fov: 50 }); // crater 3/4 angle: the blown-off flat top + dark crater floor + rim + lava glow + ash column, seen from the side-above (a straight top-down view is impossible — the ash cap sits directly over the crater and hides it)
 const S4b = (f: number) => dolly([-30, 4, 12], [0, 10, -60], pushK(f, 920, 0.0012), { fov: 48 }); // shockwave wide

@@ -70,12 +70,18 @@ import { EmuWarEasy } from "./videos/emu-war-easy/EmuWarEasy";
 import { FPS as EMUFPS, TOTAL as EMUTOTAL } from "./videos/emu-war-easy/story";
 import { RoswellEasy } from "./videos/roswell-easy/RoswellEasy";
 import { LakeNyosEasy } from "./videos/lake-nyos-easy/LakeNyosEasy";
+import { VesnaVulovicEasy } from "./videos/vesna-vulovic-easy/VesnaVulovicEasy";
+import { PhilippePetitEasy } from "./videos/philippe-petit-easy/PhilippePetitEasy";
 import { FPS as ROSFPS, TOTAL as ROSTOTAL } from "./videos/roswell-easy/story";
 import { FPS as NYOSFPS, TOTAL as NYOSTOTAL } from "./videos/lake-nyos-easy/story";
+import { FPS as VESFPS, TOTAL as VESTOTAL } from "./videos/vesna-vulovic-easy/story";
+import { FPS as PETITFPS, TOTAL as PETITTOTAL } from "./videos/philippe-petit-easy/story";
 import { DancingPlagueEasy } from "./videos/dancing-plague-easy/DancingPlagueEasy";
 import { FPS as DPFPS, TOTAL as DPTOTAL } from "./videos/dancing-plague-easy/story";
 import { HalifaxEasy } from "./videos/halifax-easy/HalifaxEasy";
 import { FPS as HALFPS, TOTAL as HALTOTAL } from "./videos/halifax-easy/story";
+import { RoySullivanEasy } from "./videos/roy-sullivan-easy/RoySullivanEasy";
+import { FPS as RSFPS, TOTAL as RSTOTAL } from "./videos/roy-sullivan-easy/story";
 import { PisaEasy } from "./videos/pisa-easy/PisaEasy";
 import { FPS as PISAFPS, TOTAL as PISATOTAL } from "./videos/pisa-easy/story";
 import { TamboraEasy } from "./videos/tambora-easy/TamboraEasy";
@@ -86,6 +92,10 @@ import { LustigLong } from "./videos/lustig-long/LustigLong";
 import { FPS as LUSTIGFPS, TOTAL as LUSTIGTOTAL } from "./videos/lustig-long/story";
 import { GreatStinkLong } from "./videos/great-stink-long/GreatStinkLong";
 import { FPS as GREATSTINKFPS, TOTAL as GREATSTINKTOTAL } from "./videos/great-stink-long/story";
+import { JulianeKoepckeLong } from "./videos/juliane-koepcke-long/JulianeKoepckeLong";
+import { FPS as JULIANEFPS, TOTAL as JULIANETOTAL } from "./videos/juliane-koepcke-long/story";
+import { NasseriAirportLong } from "./videos/nasseri-airport-long/NasseriAirportLong";
+import { FPS as NASSERIFPS, TOTAL as NASSERITOTAL } from "./videos/nasseri-airport-long/story";
 import { KrakatoaEasy } from "./videos/krakatoa-easy/KrakatoaEasy";
 import { FPS as KRAKATOAFPS, TOTAL as KRAKATOATOTAL } from "./videos/krakatoa-easy/story";
 
@@ -405,6 +415,16 @@ export const RemotionRoot: React.FC = () => {
         width={720}
         height={1280}
       />
+      {/* RoySullivanEasy: "Lightning Struck Him Seven Times. He Walked Away Every Time." (Video 32, True Toon Tales; 720x1280, 30 fps, 2730 frames = 90.98 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Roy Sullivan 1942-1977 — the Shenandoah ranger struck by lightning 7 times, the lookout tower, the truck, the hair on fire, the Guinness record, the diorama of the tallest thing. Kualitas Referensi: Video Es Puter. */}
+      <Composition
+        id="RoySullivanEasy"
+        component={RoySullivanEasy}
+        durationInFrames={RSTOTAL}
+        fps={RSFPS}
+        width={720}
+        height={1280}
+      />
       {/* LakeNyosEasy: "The Lake That Killed 1,746 People in Their Sleep." (Video 30, True Toon Tales; 720x1280, 30 fps, 2472 frames = 82.37 s).
           EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Lake Nyos 1986 — the bubbling lake, the fountain eruption, the CO2 mist rolling downhill, the fallen villagers, the scientists, the giant soda-bottle cutaway, the degassing raft. Kualitas Referensi: Video Es Puter. */}
       <Composition
@@ -412,6 +432,26 @@ export const RemotionRoot: React.FC = () => {
         component={LakeNyosEasy}
         durationInFrames={NYOSTOTAL}
         fps={NYOSFPS}
+        width={720}
+        height={1280}
+      />
+      {/* VesnaVulovicEasy: "She Fell Six Miles Out of the Sky — With No Parachute — and Lived." (Video 31, True Toon Tales; 720x1280, 30 fps, 2396 frames = 79.85 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Vesna Vulović 1972 — the DC-9 breaking into three pieces, the tail falling and crashing into the snow, Bruno Honke, the giant snow-mattress cutaway + rag doll, the medal ceremony. Kualitas Referensi: Video Es Puter. */}
+      <Composition
+        id="VesnaVulovicEasy"
+        component={VesnaVulovicEasy}
+        durationInFrames={VESTOTAL}
+        fps={VESFPS}
+        width={720}
+        height={1280}
+      />
+      {/* PhilippePetitEasy: "He Danced on a Wire Between the Twin Towers." (Video 33, True Toon Tales; 720x1280, 30 fps, 2435 frames = 81.14 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Philippe Petit 1974 — the wire between the Twin Towers at 411 m, the night rigging (line + cable), the crossings (kneeling, lying down), the arrest, the wire-sag cutaway, Central Park, golden callback. Kualitas Referensi: Video Es Puter. */}
+      <Composition
+        id="PhilippePetitEasy"
+        component={PhilippePetitEasy}
+        durationInFrames={PETITTOTAL}
+        fps={PETITFPS}
         width={720}
         height={1280}
       />
@@ -482,6 +522,26 @@ export const RemotionRoot: React.FC = () => {
         component={GreatStinkLong}
         durationInFrames={GREATSTINKTOTAL}
         fps={GREATSTINKFPS}
+        width={1920}
+        height={1080}
+      />
+      {/* JulianeKoepckeLong: "She Fell Two Miles Out of the Sky — and Walked Out of the Jungle." (Long 3, True Toon Tales; 1920x1080, 30 fps, 7048 frames = 234.94 s, voice 234.936 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Peru 1971 — LANSA Flight 508, the lightning strike, the fall strapped to her seat, 11 days through the jungle, the loggers' hut, the canoe journey, Panguana. Kualitas Referensi: Video Es Puter. */}
+      <Composition
+        id="JulianeKoepckeLong"
+        component={JulianeKoepckeLong}
+        durationInFrames={JULIANETOTAL}
+        fps={JULIANEFPS}
+        width={1920}
+        height={1080}
+      />
+      {/* NasseriAirportLong: "He Lived in an Airport for 18 Years. He Never Left." (Long 4, True Toon Tales; 1920x1080, 30 fps, 7052 frames = 235.08 s, voice 235.08 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Charles de Gaulle Airport 1988-2006 — Mehran Karimi Nasseri, the red bench, the stolen briefcase, the refused papers, the $250,000 cheque, the return in 2022. Kualitas Referensi: Video Es Puter. */}
+      <Composition
+        id="NasseriAirportLong"
+        component={NasseriAirportLong}
+        durationInFrames={NASSERITOTAL}
+        fps={NASSERIFPS}
         width={1920}
         height={1080}
       />

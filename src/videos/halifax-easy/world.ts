@@ -267,23 +267,30 @@ function buildChristmasTree() {
   const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.35, 1.2, 10), trunkM);
   trunk.position.y = 0.6; trunk.castShadow = true;
   g.add(trunk);
-  const tiers: [number, number, number][] = [[3.2, 2.2, 1.0], [2.6, 4.0, 1.0], [1.9, 5.6, 1.0], [1.2, 7.0, 1.0], [0.6, 8.2, 1.0]];
+  const tiers: [number, number, number][] = [[3.2, 2.2, 1.0], [2.6, 3.9, 1.0], [1.9, 5.4, 1.0], [1.2, 6.7, 1.0], [0.6, 7.7, 1.0]];
   tiers.forEach(([r, y, s], i) => {
     const t = new THREE.Mesh(new THREE.SphereGeometry(r, 18, 12), i % 2 ? green2 : green);
-    t.scale.set(1, 0.55 * s, 1); t.position.y = y; t.castShadow = true;
+    t.scale.set(1, 0.62 * s, 1); t.position.y = y; t.castShadow = true;
     g.add(t);
   });
   const ornCols = ["#c8323a", "#d9a441", "#f4f0e6", "#2f6fb5"];
   for (let i = 0; i < 18; i++) {
-    const a = hh(i, 1) * Math.PI * 2, r = 0.8 + hh(i, 2) * 2.0, y = 1.8 + hh(i, 3) * 6.0;
+    // FIX (2 Des): ornaments sit ON a tier surface — the old formula placed them
+    // by height alone, so high ornaments floated in the air above the tiers.
+    const [tr, ty] = tiers[i % 5];
+    const th = tr * 0.62; // vertical half-axis of this tier
+    const oy = ty + (hh(i, 3) - 0.5) * th * 1.2;
+    const dy = (oy - ty) / th;
+    const rr = tr * Math.sqrt(Math.max(0.05, 1 - dy * dy));
+    const a = hh(i, 1) * Math.PI * 2;
     const o = new THREE.Mesh(new THREE.SphereGeometry(0.14, 10, 8),
       twoTone(new THREE.MeshLambertMaterial({ color: ornCols[i % 4] }), 0.15));
-    o.position.set(Math.cos(a) * r * (1 - y / 14), y, Math.sin(a) * r * (1 - y / 14));
+    o.position.set(Math.cos(a) * rr * 0.98, oy, Math.sin(a) * rr * 0.98);
     g.add(o);
   }
   const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.4),
     twoTone(new THREE.MeshLambertMaterial({ color: "#ffd94a" }), 0.15));
-  star.position.y = 8.8; // sits on the top tier (FIX: was 9.2 — it floated above the tree)
+  star.position.y = 8.35; // sits on the top tier (top tier top = 7.7 + 0.6*0.62 = 8.07; star bottom 7.95 overlaps)
   g.add(star);
   return g;
 }
@@ -583,10 +590,13 @@ export class World {
     R.add(this.fireball);
     this.smokeColumn = new THREE.Group();
     {
-      const smokeM = twoTone(new THREE.MeshLambertMaterial({ color: "#6a6a72" }), 0.15);
-      const smokeM2 = twoTone(new THREE.MeshLambertMaterial({ color: "#8a8a92" }), 0.15);
+      // FIX (2 Des): the column was OPAQUE dark-grey spheres — it read as a stack
+      // of solid bowling balls, not smoke. Now translucent, lighter, squashed puffs.
+      const smokeM = twoTone(new THREE.MeshLambertMaterial({ color: "#7d7d85", transparent: true, opacity: 0.62 }), 0.15);
+      const smokeM2 = twoTone(new THREE.MeshLambertMaterial({ color: "#97979f", transparent: true, opacity: 0.62 }), 0.15);
       for (let i = 0; i < 10; i++) {
         const s = new THREE.Mesh(new THREE.SphereGeometry(1.6 + i * 0.35, 12, 10), i % 2 ? smokeM2 : smokeM);
+        s.scale.set(1, 0.85, 1);
         s.position.set((hh(i, 71) - 0.5) * 2, 3 + i * 3.2, -8 + (hh(i, 72) - 0.5) * 2);
         this.smokeColumn.add(s);
       }
