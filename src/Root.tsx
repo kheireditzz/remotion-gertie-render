@@ -93,6 +93,8 @@ import { FPS as RSFPS, TOTAL as RSTOTAL } from "./videos/roy-sullivan-easy/story
 import { FraneSelakEasy } from "./videos/frane-selak-easy/FraneSelakEasy";
 import { FPS as FSFPS, TOTAL as FSTOTAL } from "./videos/frane-selak-easy/story";
 import { AlexHonnoldEasy } from "./videos/alex-honnold-easy/AlexHonnoldEasy";
+import { TitanicEasy } from "./videos/titanic-easy/TitanicEasy";
+import { FPS as TIFPS, TOTAL as TITOTAL } from "./videos/titanic-easy/story";
 import { FPS as AHFPS, TOTAL as AHTOTAL } from "./videos/alex-honnold-easy/story";
 import { TerryFoxEasy } from "./videos/terry-fox-easy/TerryFoxEasy";
 import { FPS as TFFPS, TOTAL as TFTOTAL } from "./videos/terry-fox-easy/story";
@@ -464,6 +466,16 @@ export const RemotionRoot: React.FC = () => {
         component={AlexHonnoldEasy}
         durationInFrames={AHTOTAL}
         fps={AHFPS}
+        width={720}
+        height={1280}
+      />
+      {/* TitanicEasy: "The Biggest Ship Ever Built Split in Half and Sank in Two Hours." (Video 44, True Toon Tales; 720x1280, 30 fps, 2303 frames = 76.8 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. RMS Titanic 1912 — night sea + moon + neon waterline, four buff funnels, the 16-compartment cross-section flooding one by one, the ice-cube-tray cutaway, the band + lifeboats, the break in two, the wreck at -3,800 m. Kualitas Referensi: Video Es Puter. HARUS BENER-BENER MIRIP ASLI. */}
+      <Composition
+        id="TitanicEasy"
+        component={TitanicEasy}
+        durationInFrames={TITOTAL}
+        fps={TIFPS}
         width={720}
         height={1280}
       />
