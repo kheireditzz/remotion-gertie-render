@@ -126,6 +126,8 @@ import { NasseriAirportLong } from "./videos/nasseri-airport-long/NasseriAirport
 import { FPS as NASSERIFPS, TOTAL as NASSERITOTAL } from "./videos/nasseri-airport-long/story";
 import { MonaLisaTheftLong } from "./videos/mona-lisa-theft-long/MonaLisaTheftLong";
 import { FPS as MONALISAFPS, TOTAL as MONALISATOTAL } from "./videos/mona-lisa-theft-long/story";
+import { ZamperiniLong } from "./videos/zamperini-long/ZamperiniLong";
+import { FPS as ZAMPERINIFPS, TOTAL as ZAMPERINITOTAL } from "./videos/zamperini-long/story";
 import { KrakatoaEasy } from "./videos/krakatoa-easy/KrakatoaEasy";
 import { VioletJessopEasy } from "./videos/violet-jessop-easy/VioletJessopEasy";
 import { FPS as VIOLETTEFPS, TOTAL as VIOLETTE_TOTAL } from "./videos/violet-jessop-easy/story";
@@ -488,6 +490,16 @@ export const RemotionRoot: React.FC = () => {
         fps={AHFPS}
         width={720}
         height={1280}
+      />
+      {/* ZamperiniLong: "He Survived 47 Days at Sea, Then Two Years in a Prison Camp." (Long 6, True Toon Tales; 1920x1080, 30 fps, 8221 frames = 274.03 s, voice 274.032 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Louis Zamperini 1936-1945 — Berlin Olympics 5000 m (8th, 56 s final lap), B-24 Super Man over Nauru, the Green Hornet crash 27 May 1943, 47 days on the raft (Mac died day 33), Kwajalein, Ofuna, Omori, Naoetsu, the Bird, the 37-minute beam, homecoming, the torch. Kualitas Referensi: Video Es Puter. HARUS BENER-BENER MIRIP ASLI (B-24, rakit, laut, kamp). */}
+      <Composition
+        id="ZamperiniLong"
+        component={ZamperiniLong}
+        durationInFrames={ZAMPERINITOTAL}
+        fps={ZAMPERINIFPS}
+        width={1920}
+        height={1080}
       />
       {/* ParradoEasy: "They Crashed in the Andes. He Walked Out to Save Them." (Video 45, True Toon Tales; 720x1280, 30 fps, 2498 frames = 83.3 s).
           EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Nando Parrado 1972 — Uruguayan Air Force Flight 571 in the Andes, 45 aboard, 16 survivors, 72 days in the snow, the 10-day walk out with Roberto Canessa, Sergio Catalán, the orange rescue helicopter, golden lift-off callback. Kualitas Referensi: Video Es Puter. HARUS BENER-BENER MIRIP ASLI. */}
