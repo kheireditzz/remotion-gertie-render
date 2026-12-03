@@ -175,9 +175,14 @@ export const dianaPose = (f: number): "swim" | "stand" | "march" => {
   return "swim";
 };
 /** the escort boat + kayak follow Diana along the lane (boat slightly behind
- *  her, kayak slightly ahead on the other side). */
-export const boatAt = (f: number): V3 => [dianaAt(f).x - 3, 0, BOAT_Z];
-export const kayakAt = (f: number): V3 => [dianaAt(f).x + 2, 0, KAYAK_Z];
+ *  her, kayak slightly ahead on the other side). Both stay IN THE WATER:
+ *  clamped to x -39..37 — never on the Havana promenade (seawall face x=-40,
+ *  walkway 1.3 m above the water) and never beached on the Key West sand
+ *  (x>=38). The boat anchors offshore while Diana walks ashore; the kayak
+ *  waits beside it. (QA still f420 caught the boat sitting on the promenade.) */
+const clampBoat = (x: number) => Math.max(-39, Math.min(37, x));
+export const boatAt = (f: number): V3 => [clampBoat(dianaAt(f).x - 3), 0, BOAT_Z];
+export const kayakAt = (f: number): V3 => [clampBoat(dianaAt(f).x + 2), 0, KAYAK_Z];
 /** splash bursts: the dive at JUMPED (408f) and the sick splash at VOMITED
  *  (1408f). Each window fades in over 4 f and out over 25 f — never a pop. */
 const SPLASH_WINS: [number, number][] = [[JUMPED, 470], [VOMITED, 1470]];
@@ -265,18 +270,18 @@ const S2b = (f: number) => dolly([-33, 2.6, 6], [-38, 1.2, 0], pushK(f, 408, 0.0
 // forward. S3b (hard cut at JELLYFISH 728f): closer on the glowing jellyfish
 // drifting around her.
 const S3a = (f: number) => { const d = dianaAt(f); return dolly([d.x + 2.5, 1.6, 6.5], [d.x, 0.3, 0], pushK(f, 605, 0.0012), { fov: 44 }); };
-const S3b = (f: number) => { const d = dianaAt(f); return dolly([d.x + 1.5, 1.0, 4.5], [d.x - 1, 0.25, 1.2], pushK(f, 728, 0.0015), { fov: 44 }); };
+const S3b = (f: number) => { const d = dianaAt(f); return dolly([d.x + 1.5, 1.5, 3.8], [d.x - 1, 0.25, 1.2], pushK(f, 728, 0.0015), { fov: 44 }); }; // cam lifted off the kayak lane (was 0.33 m from the kayak, now ~1.0 m)
 // S4 snap — the jellyfish + the hallucination. S4a: close-up on a big glowing
 // box jellyfish, Diana pained behind it. S4b (hard cut at ROAD 977f): high
 // angle DOWN at the yellow brick road under the translucent water, tiny figures
 // marching, Diana swimming over it.
-const S4a = (f: number) => dolly([-10, 1.0, 7], [-8, 0.3, 3], pushK(f, 868, 0.0018, 0.004, 30), { fov: 40 });
-const S4b = (f: number) => dolly([2, 14, 12], [0, 0, 0], pushK(f, 977, 0.001), { fov: 50 });
+const S4a = (f: number) => { const d = dianaAt(f); const mx = (d.x + 1) * 0.65 - 2.8; return dolly([mx, 3.5, 13], [mx, 0.3, 1.5], pushK(f, 868, 0.0018, 0.004, 30), { fov: 50 }); }; // two-shot weighted to Diana (body centre d.x+1) + the big jellyfish at (-8,3): both fully in frame; camera raised to y=3.5 to clear the lane buoy at (-10,7) (was fixed on the jellyfish: Diana hidden behind the bell at f900, half-cut at the right edge at f950 — QA still 3 Des 2026)
+const S4b = (f: number) => { const d = dianaAt(f); return dolly([d.x + 8, 14, 12], [d.x, 0, 0], pushK(f, 977, 0.001), { fov: 50 }); }; // camera TRACKS Diana's x so she stays centred (was fixed [2,14,12]->[0,0,0]: at f1000 Diana x=-5.5 sat half-cut at the left frame edge — QA still 3 Des 2026)
 // S5 deadpan: S5a — the feeding: the boat crew leans over the rail, Diana
 // stopped at the boat side, taking the banana. S5b (hard cut at UNLUCKILY
 // 1300f): Diana front-on, pained, the mask — the sick splash.
 const S5a = (f: number) => { const d = dianaAt(f); return dolly([d.x + 1, 2.0, 2.5], [d.x - 1, 0.6, -3], pushK(f, 1143, 0.0012), { fov: 44 }); };
-const S5b = (f: number) => { const d = dianaAt(f); return dolly([d.x + 0.5, 1.0, 4], [d.x, 0.5, 0], pushK(f, 1300, 0.0015), { fov: 40 }); };
+const S5b = (f: number) => { const d = dianaAt(f); return dolly([d.x + 0.5, 1.5, 3.3], [d.x, 0.5, 0], pushK(f, 1300, 0.0015), { fov: 40 }); }; // cam lifted off the kayak lane (was 0.49 m from the kayak, now ~1.3 m)
 // S6 explanation: S6a (hard cut at SO 1460f) — THE CUTAWAY: the beach path, a
 // walker strolling at the same slow pace Diana swims. S6b (hard cut at WALK
 // 1594f): Diana swimming steadily, calm, camera tracking.

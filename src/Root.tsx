@@ -92,6 +92,10 @@ import { HalifaxEasy } from "./videos/halifax-easy/HalifaxEasy";
 import { FPS as HALFPS, TOTAL as HALTOTAL } from "./videos/halifax-easy/story";
 import { RoySullivanEasy } from "./videos/roy-sullivan-easy/RoySullivanEasy";
 import { FPS as RSFPS, TOTAL as RSTOTAL } from "./videos/roy-sullivan-easy/story";
+import { WesleyAutreyEasy } from "./videos/wesley-autrey-easy/WesleyAutreyEasy";
+import { FPS as WAFPS, TOTAL as WATOTAL } from "./videos/wesley-autrey-easy/story";
+import { BeckWeathersEasy } from "./videos/beck-weathers-easy/BeckWeathersEasy";
+import { FPS as BWFPS, TOTAL as BWTOTAL } from "./videos/beck-weathers-easy/story";
 import { FraneSelakEasy } from "./videos/frane-selak-easy/FraneSelakEasy";
 import { FPS as FSFPS, TOTAL as FSTOTAL } from "./videos/frane-selak-easy/story";
 import { AlexHonnoldEasy } from "./videos/alex-honnold-easy/AlexHonnoldEasy";
@@ -102,6 +106,8 @@ import { Everest1953Easy } from "./videos/everest-1953-easy/Everest1953Easy";
 import { FPS as EVFPS, TOTAL as EVTOTAL } from "./videos/everest-1953-easy/story";
 import { TitanicEasy } from "./videos/titanic-easy/TitanicEasy";
 import { FPS as TIFPS, TOTAL as TITOTAL } from "./videos/titanic-easy/story";
+import { HughGlassEasy } from "./videos/hugh-glass-easy/HughGlassEasy";
+import { FPS as HGFPS, TOTAL as HGTOTAL } from "./videos/hugh-glass-easy/story";
 import { FPS as AHFPS, TOTAL as AHTOTAL } from "./videos/alex-honnold-easy/story";
 import { FPS as DNFPS, TOTAL as DNTOTAL } from "./videos/diana-nyad-easy/story";
 import { ShackletonEasy } from "./videos/shackleton-easy/ShackletonEasy";
@@ -134,6 +140,8 @@ import { FPS as VIOLETTEFPS, TOTAL as VIOLETTE_TOTAL } from "./videos/violet-jes
 import { FPS as KRAKATOAFPS, TOTAL as KRAKATOATOTAL } from "./videos/krakatoa-easy/story";
 import { AronRalstonEasy } from "./videos/aron-ralston-easy/AronRalstonEasy";
 import { FPS as ARFPS, TOTAL as ARTOTAL } from "./videos/aron-ralston-easy/story";
+import { JoeSimpsonEasy } from "./videos/joe-simpson-easy/JoeSimpsonEasy";
+import { FPS as JSFPS, TOTAL as JSTOTAL } from "./videos/joe-simpson-easy/story";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -471,6 +479,26 @@ export const RemotionRoot: React.FC = () => {
         width={720}
         height={1280}
       />
+      {/* WesleyAutreyEasy: "A Construction Worker Jumped in Front of a Subway Train to Save a Stranger." (Video 46, True Toon Tales; 720x1280, 30 fps, 2237 frames = 74.544 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Wesley Autrey 2007 — the New York construction worker who jumped onto the tracks at 137th Street, pushed Cameron Hollopeter into the drainage trough and lay on top of him as the train passed over them both; the bridge-on-stilts cutaway, the Bronze Medallion, the State of the Union. Kualitas Referensi: Video Es Puter. */}
+      <Composition
+        id="WesleyAutreyEasy"
+        component={WesleyAutreyEasy}
+        durationInFrames={WATOTAL}
+        fps={WAFPS}
+        width={720}
+        height={1280}
+      />
+      {/* BeckWeathersEasy: "They Left Him for Dead on Everest. Then He Walked Back." (Video 47, True Toon Tales; 720x1280, 30 fps, 2311 frames = 77.02 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Beck Weathers 1996 — the Texas doctor who went blind at the Balcony, was left for dead in the storm, woke up in the snow and walked into Camp IV; the frozen-body / phone-battery cutaway, the 8 memorial stones, the book "Left for Dead". Kualitas Referensi: Video Es Puter. */}
+      <Composition
+        id="BeckWeathersEasy"
+        component={BeckWeathersEasy}
+        durationInFrames={BWTOTAL}
+        fps={BWFPS}
+        width={720}
+        height={1280}
+      />
       {/* FraneSelakEasy: "He Fell Out of a Plane and Walked Away Smiling." (Video 42, True Toon Tales; 720x1280, 30 fps, 2501 frames = 83.35 s).
           EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Frane Selak 1962-2003 — the Croatian music teacher who survived seven claimed disasters (the train into the icy river, the plane door and the haystack, the 1966 bus, two car fires, the 1995 bus knock, the 1996 cliff jump), the coin-flip explanation, the 2003 lottery win, the golden garden callback. Kualitas Referensi: Video Es Puter. */}
       <Composition
@@ -548,6 +576,26 @@ export const RemotionRoot: React.FC = () => {
         component={TitanicEasy}
         durationInFrames={TITOTAL}
         fps={TIFPS}
+        width={720}
+        height={1280}
+      />
+      {/* JoeSimpsonEasy: "He Crawled Five Miles on a Broken Leg — His Partner Cut the Rope." (Video 45, True Toon Tales; 720x1280, 30 fps, 2402 frames = 80.04 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Joe Simpson + Simon Yates 1985 — first ascent of Siula Grande west face (6,344 m, Peru), Yates falls through a cornice, Simpson breaks his right leg, Yates lowers him 3,000 ft, the rope is cut over a hidden cliff, Simpson falls into a crevasse, crawls out and crawls five miles to base camp in three days, golden reunion callback. Kualitas Referensi: Video Es Puter. HARUS BENER-BENER MIRIP ASLI. */}
+      <Composition
+        id="JoeSimpsonEasy"
+        component={JoeSimpsonEasy}
+        durationInFrames={JSTOTAL}
+        fps={JSFPS}
+        width={720}
+        height={1280}
+      />
+      {/* HughGlassEasy: "A Grizzly Bear Mauled Him — Then He Crawled 200 Miles to Safety." (Video 49, True Toon Tales; 720x1280, 30 fps, 2308 frames = 76.94 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Hugh Glass 1823 — the grizzly rearing over him, the charge and mauling, the bear dead, the shallow grave, Fitzgerald + Bridger walk away, the crawl in the bear hide, the driftwood raft down the Cheyenne, Fort Kiowa, he forgives Bridger, golden callback. Kualitas Referensi: Video Es Puter. HARUS BENER-BENER MIRIP ASLI. */}
+      <Composition
+        id="HughGlassEasy"
+        component={HughGlassEasy}
+        durationInFrames={HGTOTAL}
+        fps={HGFPS}
         width={720}
         height={1280}
       />

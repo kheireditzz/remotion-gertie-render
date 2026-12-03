@@ -135,7 +135,7 @@ const camClear = (x: number, z: number, h: number) => {
 /** jellyfish positions along the swim lane (x, z, scale) — the big one at
  *  (-8, 3) is the S4a close-up box jellyfish. */
 export const JELLYFISH_POS: [number, number, number][] = [
-  [-26, 2.5, 1.0], [-18, -3, 0.9], [-8, 3, 1.3], [2, -2.5, 1.0],
+  [-26, 2.5, 1.0], [-20, -2, 1.0], [-8, 3, 1.3], [2, -2.5, 1.0],
   [10, 2, 0.9], [18, -3.5, 1.1], [26, 2.5, 1.0],
 ];
 /** palm positions (x, z, height, base y): Havana promenade, Key West beach,
@@ -451,8 +451,12 @@ export class World {
       this.guideLine.rotation.y = -Math.atan2(d.z - az, d.x - ax);
     }
     // ---- the shark circles mid-lane, dorsal fin breaking the surface ----
+    // During the hook (S1, f<330) the circle is centred 4 m behind Diana so the
+    // fin is in frame right past her — the money shot. At the f330 hard cut the
+    // shark jumps back to mid-lane (0,-9); the cut hides the jump, like Diana's
+    // own hook->setting reset.
     {
-      const a = f * 0.0035 + 1.2, cx = 0, cz = -9, r = 7;
+      const a = f * 0.0035 + 1.2, cx = f < 330 ? dianaAt(f).x - 4 : 0, cz = -9, r = 7;
       const sx = cx + Math.cos(a) * r, sz = cz + Math.sin(a) * r;
       this.shark.position.set(sx, -0.35 + Math.sin(f * 0.05) * 0.05, sz);
       this.shark.rotation.y = -a - Math.PI / 2; // tangent to the circle
