@@ -63,8 +63,10 @@ export const MartinStrelEasy: React.FC = () => {
   // ---- end card CTA (skill "End Card CTA — Semua Video, Long dan Short"): last 5 s,
   // VISUAL ONLY, no new voice, existing music keeps playing. Red Subscribe button +
   // Like (thumbs-up) + Share (arrow) + one short text line. NO bell (Long only).
-  // Vertical adaptation of LustigLong's end card: the panel sits in the upper 2/3
-  // so the burned-in word-by-word subtitle (bottom-centre) stays clear.
+  // Vertical adaptation of LustigLong's end card: the panel sits HIGH (top 60)
+  // so it clears Martin's face in the S8b callback close-up (marginTop 200 put
+  // the panel over his face — s8bclose f2400) and the burned-in word-by-word
+  // subtitle (bottom-centre) stays clear.
   const endU = f >= ENDCARD_START
     ? interpolate(f, [ENDCARD_START, ENDCARD_START + 12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })
     : 0;
@@ -75,7 +77,7 @@ export const MartinStrelEasy: React.FC = () => {
       {endU > 0 && (
         <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", pointerEvents: "none" }}>
           <div style={{
-            marginTop: 200, width: 560, padding: "26px 28px 24px", borderRadius: 24,
+            marginTop: 60, width: 560, padding: "26px 28px 24px", borderRadius: 24,
             background: "rgba(18,14,10,0.78)", border: "4px solid #fff8e7",
             display: "flex", flexDirection: "column", alignItems: "center", gap: 22,
             opacity: endU, transform: `translateY(${(1 - endU) * 24}px)`,

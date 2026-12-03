@@ -467,15 +467,15 @@ export class World {
       this.canoe.rotation.set(0, 0, Math.sin(f * 0.08) * 0.05);
     }
     // ---- the caiman drifts mid-river, half-submerged like a floating log ----
-    // v2: the old spots NEVER showed it — S1 [d.x-2.5, +1.5] was ~35° off-axis
-    // (out of the narrow 9:16 frame, hook2 f30) and S3 [d.x-8, -8] sat behind
-    // the boat lane. Now it rides just behind Martin on the FAR side (z -2.5),
-    // 1.1 m ahead of him in x, drifting gently — in frame whenever Martin is,
-    // reading as "the caiman behind" without occluding him.
+    // v2: one spot [d.x+1.1, -2.5] works in S1 (hook3/hookwide3: dark log right
+    // of Martin) but NOT in S3b — the tight S3b camera leaves it out of frame
+    // (caiman3 f850: no caiman at its own beat). So S3+ rides nearer the lane
+    // ([d.x+0.3, -1.8], gentler drift) where the S3b camera can see it; S1 keeps
+    // the proven spot. The jump at the f294 hard cut is hidden by the cut.
     {
       const d = strelAt(f);
-      const cx = d.x + 1.1 + Math.sin(f * 0.004) * 1.5;
-      const cz = -2.5 + Math.sin(f * 0.006) * 0.8;
+      const cx = f < 294 ? d.x + 1.1 + Math.sin(f * 0.004) * 1.5 : d.x + 0.3 + Math.sin(f * 0.004) * 0.6;
+      const cz = f < 294 ? -2.5 + Math.sin(f * 0.006) * 0.8 : -1.8 + Math.sin(f * 0.006) * 0.4;
       this.caiman.position.set(cx, -0.08 + Math.sin(f * 0.05) * 0.02, cz);
       this.caiman.rotation.y = Math.PI + Math.sin(f * 0.003) * 0.3; // nose toward +x (downstream)
       this.caiman.rotation.z = Math.sin(f * 0.04) * 0.03;

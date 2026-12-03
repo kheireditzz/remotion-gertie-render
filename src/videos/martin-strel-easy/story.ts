@@ -283,12 +283,12 @@ const S1c = (f: number) => { const d = lagAt(f, 150), a = aheadAt(f, 294); retur
 // S2 setting: Atalaya wide — the riverbank, stilt houses, palms, jungle, crowd
 // (S2a), then Martin on the bank, slipping in at SLIPPED (S2b glides in at 397f)
 const S2a = (f: number) => dolly([-18, 6, 26], [-44, 2, -2], pushK(f, 294, 0.0012), { fov: 52 });
-const S2b = (f: number) => dolly([-35, 2.2, 4.5], [-38, 1.4, 0], pushK(f, 397, 0.0015), { fov: 40 }); // closer on Martin: he must read as the subject, not blend into the crowd
+const S2b = (f: number) => dolly([-34, 3.8, 7.5], [-38, 0.4, 0], pushK(f, 397, 0.0015), { fov: 40 }); // raised + pulled out (was [-35,2.2,4.5]→[-38,1.4,0]): the dock occluded Martin in the water — s2b2 f450 showed only his arm; the higher sightline clears the dock so the slip-in + swim-away read
 // S3 action — the swim, tracking. S3a: the camera TRACKS Martin as he swims
 // forward. S3b (hard cut at PIRANHA 755f): closer on the piranhas snapping
 // around his feet.
 const S3a = (f: number) => { const d = lagAt(f, 625), a = aheadAt(f, 755); return dolly([d.x + 2.5, 1.6, 6.5], [a.x, 0.3, 0], pushK(f, 625, 0.0012), { fov: 44 }); };
-const S3b = (f: number) => { const d = lagAt(f, 755), a = aheadAt(f, 968); return dolly([d.x + 2, 1.6, 4.5], [a.x + 0.5, 0.25, 0], pushK(f, 755, 0.0015), { fov: 44 }); }; // look +0.5 (was -0.5): Martin sat on the RIGHT edge in v2 stills f755/f900 — the frame centre must move toward +x (screen-right, his swim direction)
+const S3b = (f: number) => { const d = lagAt(f, 755), a = aheadAt(f, 968); return dolly([d.x + 2, 1.6, 4.5], [a.x + 0.25, 0.25, 0], pushK(f, 755, 0.0015), { fov: 44 }); }; // look +0.25: -0.5 put Martin on the RIGHT edge (v2 f755/f900); +0.5 centred him at f755 but pushed his head off the LEFT edge by f900 as the camera dollied in — +0.25 splits the difference (f755 +3°, f900 -6°, both in frame)
 // S4 snap — the piranha frenzy + the blood buckets. S4a: close-up on the
 // frenzy — piranhas churning the brown water around Martin. S4b (hard cut at
 // THREW 1055f): the crew tipping buckets over the rail, the water boiling red.
@@ -303,7 +303,7 @@ const S5b = (f: number) => { const d = lagAt(f, 1339), a = aheadAt(f, 1458); ret
 // river — the brown water converges to a vanishing point, Martin tiny,
 // swimming on (Sun Kink std 3: every wide has a vanishing point + layers).
 // S6b (hard cut at THINK 1546f): Martin swimming steadily, calm, camera tracking.
-const S6a = (f: number) => { const d = strelAt(f); return dolly([d.x - 14, 12, 14], [d.x + 30, 0, 0], pushK(f, 1458, 0.001), { fov: 52 }); };
+const S6a = (f: number) => { const d = strelAt(f); return dolly([d.x - 14, 12, 14], [d.x + 6, 0, 0], pushK(f, 1458, 0.001), { fov: 52 }); }; // look +6 (was +30): the high camera looking 30 m ahead put Martin ~27° off-axis — OUT of frame (s6a2 f1500: empty river, no swimmer); +6 keeps him ~10° off-axis, tiny, in frame, with the river converging ahead
 const S6b = (f: number) => { const d = lagAt(f, 1546), a = aheadAt(f, 1762); return dolly([d.x + 4, 2.8, 10.5], [a.x, 0.3, -1], pushK(f, 1546, 0.0012), { fov: 46 }); }; // pulled back: the canoe is hidden in S6b, Martin owns the frame
 // S7 consequence — ashore at Belém: Martin staggers out of the water onto the
 // dock, the crowd cheering (S7a, LOW tracking shot from behind/side — Sun Kink
@@ -315,7 +315,7 @@ const S7b = (f: number) => { const d = lagAt(f, 1800), a = aheadAt(f, 2095); ret
 // S8 callback — golden-hour dock wide echoing the hook (S8a), then Martin's
 // smiling close-up at YANGTZE 2297f (S8b glides in).
 const S8a = (f: number) => dolly([30, 6, 26], [44, 1.5, 0], pushK(f, 2095, 0.001), { fov: 52 });
-const S8b = (f: number) => dolly([43.5, 1.9, 5.0], [42, 1.3, 0], pushK(f, 2297, 0.0018, 0.004, 30), { fov: 40 });
+const S8b = (f: number) => dolly([43.5, 1.9, 5.0], [44, 1.2, 0], pushK(f, 2297, 0.0018, 0.004, 30), { fov: 40 }); // look ON Martin (was [42,1.3,0]): the old look was 2 m left + 1.24 m above him — he was 22-28° off-axis, OUT of frame (s8bclose f2400: empty ground + end card, no Martin); now his smiling face is centred for the callback
 
 const CAMS: Record<number, Key[]> = {
   1: [
