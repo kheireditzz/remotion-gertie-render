@@ -419,10 +419,23 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
         // S7a: the rescue — the team digs at the prison rubble, dust flying;
         // Ludger sits half-buried in the cell doorway, soot-faced, waving when
         // they find him ("Mereka menemukannya."), stars above his head at "Hidup,"
+        // FIX S7a (4 Des 2026, run 4 Des): Ludger WAS at (32, 0.3, -9.8) — INSIDE
+        // the solid prison box (x 28..36, z -15..-9), 0.8 m behind the south wall,
+        // with the door SHUT (doorAt=0 since f958) — the outside S7a camera could
+        // never see him (depth occlusion; sit mode itself is fine — S1/S6b prove
+        // it). He now sits at (32, 0, -8.6): 0.4 m IN FRONT of the wall, on the
+        // ground at the doorway threshold, door open (doorAt, f>=1758). digFx +
+        // starFx moved out with him — they were behind the wall too.
+        // FIX S7a percobaan 2 (4 Des 2026): Ludger 32 -> 31.8 (geser 0,2 m ke barat,
+        // masih dalam rentang pintu 31.4..32.6) supaya utuh di frame setelah look
+        // S7a digeser ke ambang pintu; debu + bintang ikut.
+        // PILIHAN A (4 Des 2026, run 4 Des): 31.8 -> 32 lagi — sinar ke pusat Ludger
+        // di x=31.8 memotong panel pintu (s=0,886), di x=32 lolos tipis (s=1,097);
+        // look S7a tetap (32, 1, -9.8), posisi ~63% lebar frame, utuh.
         rescueTeam(cam, t, f, out, "stern", f >= MENEMUKAN ? 1 : 0);
-        digFx(f, out, 32, 0.6, -9.5);
-        ludger(cam, t, f, out, f >= HIDUP2 ? "relief" : "dazed", 32, 0.3, -9.8, 0, f >= MENEMUKAN ? 1 : 0, true, false, true);
-        starFx(f, out, 32, 2.6, -9.8);
+        digFx(f, out, 32, 0.6, -8.6);
+        ludger(cam, t, f, out, f >= HIDUP2 ? "relief" : "dazed", 32, 0, -8.6, 0, f >= MENEMUKAN ? 1 : 0, true, false, true);
+        starFx(f, out, 32, 2.6, -8.6);
       } else if (f < AMERIKA) {
         // S7b: the circus wide — Ludger on the stage, the ringmaster beside him,
         // the crowd cheering around the stage

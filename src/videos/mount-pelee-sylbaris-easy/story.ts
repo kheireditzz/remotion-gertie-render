@@ -217,6 +217,17 @@ export const cellGlowAt = (f: number): number => {
 export const doorAt = (f: number): number => {
   if (f < 950) return 1.75; // wide open
   if (f < 958) return 1.75 * (1 - smooth((f - 950) / 8)); // SLAM
+  // FIX S7a (4 Des 2026): in S7a (f>=1758) the rescue team has opened the door to
+  // dig Ludger out — open again (the hard cut at 1758 hides the state change;
+  // S6b never shows the door). Before this the door stayed shut and hid Ludger.
+  // PILIHAN B (4 Des 2026, run 4 Des): Pilihan A GAGAL — pintu terbuka ke LUAR
+  // (1.75) tetap menutupi ~setengah wajah+badan Ludger di x=32 (stills 21:33/
+  // 21:37 UTC: panel di ~61-64% lebar frame, Ludger ~66-78%, gelombang tak
+  // kelihatan). Pintu kini mengayun KE DALAM sel (-1.75; world.ts: rotation.y =
+  // -doorAt): panel berakhir di ~(31.2, -10.2) di dalam sel, tersembunyi di balik
+  // dinding selatan dari kamera luar — ambang pintu bersih, Ludger utuh.
+  // Hanya berlaku f>=1758 (S7a; S7b/S7c sirkus, penjara tak terlihat).
+  if (f >= 1758) return -1.75;
   return 0;
 };
 /** Ludger's walk from the bar to the prison (S3b, f 665-950): from the bar door
@@ -356,7 +367,7 @@ const S6b = (f: number) => dolly([31.6, 1.6, -12.6], [32.4, 1.4, -10.6], pushK(f
 // the prison rubble, Ludger's hand reaching up. S7b (cut at 1980f): the circus
 // wide — the big top, the crowd, golden light. S7c (cut at AMERIKA 2154f): medium
 // on Ludger on the stage, the readable banner behind him.
-const S7a = (f: number) => dolly([24, 4, 0], [32, 1, -11], pushK(f, 1758, 0.0015), { fov: 44 });
+const S7a = (f: number) => dolly([24, 4, 0], [32, 1, -9.8], pushK(f, 1758, 0.0015), { fov: 44 }); // FIX S7a percobaan 2 (4 Des 2026): look tadinya [32, 1, -11] (interior sel) — Ludger di (32, 0, -8.6) jatuh ~87% lebar frame, terpotong tepi kanan (stills mini 20:38 UTC); look kini menatap ambang pintu/Ludger (~61% lebar frame, utuh)
 const S7b = (f: number) => dolly([78, 10 + (f - 1980) * 0.015, 6], [98, 4, -25], pushK(f, 1980, 0.001), { fov: 52 }); // boom RISE: +2.6 m across the circus wide
 const S7c = (f: number) => dolly([91, 3, -11], [98, 2.5, -25], pushK(f, 2154, 0.0015), { fov: 42 });
 
