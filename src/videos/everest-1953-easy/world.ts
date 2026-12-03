@@ -23,7 +23,7 @@ import { TONE, CHAR, twoTone, untone } from "./shade";
 import { NOINK } from "./ink";
 import { Pool, Actor, Fx, stage } from "./cast";
 import { FPS, SHOTS, camAt, V3, smooth, clamp01, ShotDef,
-  sprayAt, hillaryAt, tenzingAt, SUMMIT, THIRD, HIGH_TENT, PHOTOS, DAWN, WALL } from "./story";
+  sprayAt, hillaryAt, tenzingAt, SUMMIT, THIRD, HIGH_TENT, PHOTOS, DAWN, WALL, LUCKILY } from "./story";
 
 const discTex = () => ctex("sunDisc", 128, 128, (g) => {
   const gr = g.createRadialGradient(64, 64, 58, 64, 64, 64); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(1, "rgba(255,255,255,0)");
@@ -209,7 +209,10 @@ export class World {
     {
       const sprayMat = new THREE.MeshLambertMaterial({ color: "#f4f8ff", transparent: true, opacity: 0 });
       for (let i = 0; i < 3; i++) {
-        const puff = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 6), sprayMat.clone());
+        // QA FIX 5 (3 Des 2026): was SphereGeometry(0.12) — the puffs read as
+        // solid GREY BALLS in step.jpg. Now half the radius, so the spray is a
+        // faint mist at the boots, not balls.
+        const puff = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 6), sprayMat.clone());
         puff.layers.set(NOINK);
         this.sprayPuffs.push(puff);
         R.add(puff);
@@ -264,6 +267,56 @@ export class World {
         this.stoveSmoke.push(puff);
         R.add(puff);
       }
+    }
+
+    // ---- Tenzing's ice axe (S7b photograph pose) + the frozen boot (S4a stove) ----
+    // Both were declared + posed in update() but never built — this creates them.
+    // Ice axe, like the real 1953 axe: wooden shaft, steel pick + adze head, bottom spike.
+    {
+      const woodMat = twoTone(new THREE.MeshLambertMaterial({ color: "#7a5230" }), 0.15);
+      const steelMat = twoTone(new THREE.MeshLambertMaterial({ color: "#b9bec6" }), 0.15);
+      const g = new THREE.Group();
+      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.03, 0.85, 8), woodMat);
+      shaft.castShadow = true;
+      g.add(shaft);
+      const head = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.05, 0.045), steelMat);
+      head.position.set(-0.06, 0.44, 0);
+      head.castShadow = true;
+      g.add(head);
+      const pick = new THREE.Mesh(new THREE.ConeGeometry(0.035, 0.16, 4), steelMat);
+      pick.position.set(-0.28, 0.42, 0);
+      pick.rotation.z = Math.PI / 2 + 0.5; // point curving down-left, like a real pick
+      g.add(pick);
+      const adze = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.13, 0.02), steelMat);
+      adze.position.set(0.12, 0.44, 0);
+      g.add(adze);
+      const spike = new THREE.Mesh(new THREE.ConeGeometry(0.03, 0.1, 6), steelMat);
+      spike.position.set(0, -0.47, 0);
+      spike.rotation.x = Math.PI; // point down
+      g.add(spike);
+      g.traverse((o) => o.layers.set(NOINK));
+      g.frustumCulled = false;
+      g.visible = false;
+      this.iceAxe = g;
+      R.add(g);
+    }
+    // Frozen boot: one merged mesh (foot + ankle shaft + sole), dark leather.
+    {
+      const foot = new THREE.BoxGeometry(0.16, 0.09, 0.34);
+      foot.applyMatrix4(new THREE.Matrix4().makeTranslation(0, 0, 0.06));
+      const ankle = new THREE.BoxGeometry(0.15, 0.22, 0.16);
+      ankle.applyMatrix4(new THREE.Matrix4().makeTranslation(0, 0.13, -0.06));
+      const sole = new THREE.BoxGeometry(0.17, 0.035, 0.36);
+      sole.applyMatrix4(new THREE.Matrix4().makeTranslation(0, -0.06, 0.06));
+      const bootGeo = mergeGeometries([foot, ankle, sole])!;
+      const bootMat = twoTone(new THREE.MeshLambertMaterial({ color: "#4a3220" }), 0.15);
+      const boot = new THREE.Mesh(bootGeo, bootMat);
+      boot.castShadow = true;
+      boot.layers.set(NOINK);
+      boot.frustumCulled = false;
+      boot.visible = false;
+      this.boot = boot;
+      R.add(boot);
     }
 
     // ---- snowdrifts: MANY soft white mounds across the snowfield (never cones) ----
@@ -432,8 +485,11 @@ export class World {
         if (!puff.visible) return;
         const u = ((f * 0.01 + i * 0.33) % 1);
         puff.position.set(ch.pos[0] + Math.sin(i * 2.1) * 0.15, ch.pos[1] - u * 0.9, ch.pos[2] + Math.cos(i * 1.7) * 0.12);
-        puff.scale.setScalar(0.7 + u * 0.9);
-        (puff.material as THREE.MeshLambertMaterial).opacity = ch.alpha * 0.55 * (1 - u * 0.6);
+        puff.scale.setScalar(0.5 + u * 0.5);
+        // QA FIX 3: was 0.55 — the puffs read as solid grey balls; fainter now.
+        // QA FIX 5 (3 Des 2026): 0.28 -> 0.18 + smaller puffs — step.jpg still
+        // showed grey balls; now the spray is a faint mist, not balls.
+        (puff.material as THREE.MeshLambertMaterial).opacity = ch.alpha * 0.18 * (1 - u * 0.6);
       });
     }
     // ---- oxygen tanks ride on the climbers' backs, on the far side from the camera ----
@@ -445,7 +501,14 @@ export class World {
         const dx = cam.position.x - h.x, dz = cam.position.z - h.z, dl = Math.hypot(dx, dz) || 1;
         const tx = dx / dl, tz = dz / dl; // toward the camera (horizontal)
         const tank = this.oxyTanks[k];
-        tank.position.set(h.x - tx * 0.22, h.y + 1.15, h.z - tz * 0.22);
+        // FIX 6 (4 Des 2026): 0.22 m offset left the tank visibly DETACHED from
+        // the side-on climber (step.jpg v5: a white pill floating beside him).
+        // 0.12 m tucks it against the torso so it reads as a pack tank.
+        // FIX 7 (4 Des 2026): in the S4b kick pose the cast lowers Tenzing by
+        // 1.6 m (z2.y - 1.6) but the tank used tenzingAt(f).y — so it floated
+        // 1.6 m above him in step.jpg v6. Mirror the kick drop here.
+        const ty = k === 1 && f >= WALL && f < LUCKILY ? h.y - 1.6 : h.y;
+        tank.position.set(h.x - tx * 0.12, ty + 1.15, h.z - tz * 0.12);
         tank.rotation.y = Math.atan2(dx, dz);
         tank.visible = true;
       });

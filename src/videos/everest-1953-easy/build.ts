@@ -655,12 +655,12 @@ const snowTex = () => ctex("snowHD", 1024, 1024, (g, r) => {
 });
 
 /** one A-frame tent: two slanted canvas quads + two end triangles + ground sheet */
-const tent = (b: Batch, x: number, z: number, yaw: number, col: string, col2: string, y = 0) => {
+const tent = (b: Batch, x: number, z: number, yaw: number, col: string, col2: string, y = 0, s = 1) => {
   const m = new THREE.Matrix4().makeRotationY(yaw).setPosition(x, y, z);
   const canvas = lam("tent" + col, () => ({ color: col, side: THREE.DoubleSide }));
   const canvas2 = lam("tent" + col2, () => ({ color: col2, side: THREE.DoubleSide }));
   const sheet = lam("tentSheet", () => ({ color: "#8a7a5a" }));
-  const L = 2.4, W = 1.8, H = 1.4, hx = L / 2, hz = W / 2;
+  const L = 2.4 * s, W = 1.8 * s, H = 1.4 * s, hx = L / 2, hz = W / 2;
   // ground sheet, raised 0.06 (anti-flicker)
   b.add(quad(V(-hx, 0.06, -hz), V(hx, 0.06, -hz), V(hx, 0.06, hz), V(-hx, 0.06, hz)), sheet, m);
   // two slanted roof planes meeting at the ridge (local y = H, z = 0)
@@ -766,8 +766,8 @@ export const buildEverest = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): 
   const pick = <T,>(a: T[]) => a[Math.floor(r() * a.length) % a.length];
   void pick;
   const snow = lam("everestSnow", () => ({ map: snowTex() }));
-  const iceBlue = lam("everestIceBlue", () => ({ color: "#7fb2d9" }));
-  const iceDeep = lam("everestIceDeep", () => ({ color: "#4a86b8" }));
+  const iceBlue = lam("everestIceBlue", () => ({ color: "#93bedd" }));
+  const iceDeep = lam("everestIceDeep", () => ({ color: "#6a9cc4" }));
   const crevasseM = lam("everestCrevasse", () => ({ color: "#2f5f8a" }));
   const granite = lam("graniteWall", () => ({ map: graniteTex() }));
   const graniteDark = lam("graniteDark", () => ({ color: "#5a5148" }));
@@ -778,19 +778,53 @@ export const buildEverest = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): 
   // ---- Everest: the steep ice face (70 m wide, 55 m tall, 4 m deep) ----
   b.add(boxGeo(V(-35, 0, -32), V(35, 55, -28), 8), snow);
   // ---- the summit ridge cap: a snow pyramid above the face (apex y=62) ----
+  // QA FIX 4 (3 Des 2026): centre z -30 -> -42. The old cap sat ON the summit
+  // plateau (base front edge z=-17.6, apex over the pair): from any camera in
+  // front of it (S1a wide, S8a golden wide) the pair + team + flags at z=-29
+  // were buried INSIDE the pyramid — golden.jpg / wide.jpg showed no people.
+  // QA FIX 5 (3 Des 2026): centre z -42 -> -48. At -42 the front edge was
+  // z=-29.6, only 0.6 m behind the pair (z=-29) — from the low S7b camera the
+  // slope still swallowed the climbers' bodies (axe-photo.jpg: heads only).
+  // Now the front edge is z=-35.6, ~6.6 m behind the pair, so the pair + team
+  // stand clearly IN FRONT of the pyramid in every summit shot.
   {
     const cap = new THREE.ConeGeometry(32, 7, 4, 1);
-    cap.applyMatrix4(new THREE.Matrix4().compose(V(0, 58.5, -30),
+    cap.applyMatrix4(new THREE.Matrix4().compose(V(0, 58.5, -48),
       new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), Math.PI / 4), V(1, 1, 0.55)));
     b.add(cap, snow);
   }
   // ---- blue ice bands across the face (slightly proud, so they read as ice) ----
-  const bands: [number, number, number][] = [
-    // y, height, width
-    [8, 0.9, 60], [18, 0.7, 56], [26, 1.1, 62], [36, 0.8, 58], [46, 0.9, 54], [52, 0.7, 50],
+  // QA FIX 5 (3 Des 2026): the old bands were 6 full-width, evenly spaced,
+  // perfectly horizontal stripes — in wide.jpg / golden.jpg the face read as a
+  // BUILDING with floors. Now each band is broken into 2 staggered segments
+  // with a gap, irregular widths and heights, so no straight line crosses the
+  // whole face. Plus 3 diagonal snowdrift ridges to break the horizontality.
+  // FIX 6 (4 Des 2026, stills v5): the v5 wide STILL read as a building — the
+  // segments were 24-30 m long at the SAME y per row, so the eye joined them
+  // into horizontal stripes. Now each row's two segments are SHORTER (10-16 m)
+  // and STEPPED IN Y (right segment +1.2 m, a diagonal rhythm), the gaps wander,
+  // and the blues are paler so they read as ice shadow, not paint.
+  const bands: [number, number, number, number][] = [
+    // y, height, x0, x1
+    [8, 0.9, -30, -14], [9.2, 0.8, -6, 10],
+    [18, 0.7, -26, -12], [19.2, 0.7, -4, 12],
+    [26, 1.0, -31, -16], [27.2, 1.0, -8, 8],
+    [36, 0.8, -28, -14], [37.2, 0.8, -6, 10],
+    [46, 0.9, -24, -10], [47.2, 0.9, -2, 14],
+    [52, 0.7, -20, -8], [53.2, 0.7, 0, 16],
   ];
-  for (const [by, bh, bw] of bands) {
-    b.add(boxGeo(V(-bw / 2, by, -28), V(bw / 2, by + bh, -27.93)), by % 2 ? iceBlue : iceDeep);
+  bands.forEach(([by, bh, bx0, bx1], i) => {
+    b.add(boxGeo(V(bx0, by, -28), V(bx1, by + bh, -27.93)), i % 2 ? iceBlue : iceDeep);
+  });
+  // diagonal snowdrift ridges on the face (thin, tilted, proud of the surface)
+  // FIX 6 (4 Des 2026): longer + taller + slightly bluer, so they read as snow
+  // gullies cutting diagonally across the face (the old ones were invisible).
+  const driftM = lam("everestDrift", () => ({ color: "#d8e6f5" }));
+  for (const [dx, dy, len, tilt] of [[-18, 13, 18, 0.5], [14, 31, 16, -0.45], [-8, 41, 19, 0.4]] as const) {
+    const g = boxGeo(V(-len / 2, -0.55, 0), V(len / 2, 0.55, 0.12));
+    g.applyMatrix4(new THREE.Matrix4().compose(V(dx, dy, -27.9),
+      new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, tilt)), V(1, 1, 1)));
+    b.add(g, driftM);
   }
   // ---- crevasse grooves: dark blue vertical slots, slightly proud of the face ----
   const crevasses: [number, number, number, number][] = [
@@ -811,16 +845,45 @@ export const buildEverest = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): 
     s.applyMatrix4(new THREE.Matrix4().compose(V(ox, oy, -28 + orr * 0.3), new THREE.Quaternion(), V(1, 0.8, 0.7)));
     b.add(s, graniteLight);
   }
-  // ---- the Hillary Step: a dark rock slab y 40..48 on the climb line, protruding ----
-  b.add(boxGeo(V(-2.2, 40, -28), V(2.2, 48, -26.7)), graniteDark);
-  // the crack itself: a dark vertical slot in the Step the climbers squeeze up
-  b.add(boxGeo(V(-0.25, 40, -26.7), V(0.25, 48, -26.62)), lam("stepCrack", () => ({ color: "#241f1c" })));
+  // ---- the Hillary Step: a dark rock band y 40..48 on the climb line, protruding ----
+  // QA FIX 5 (3 Des 2026): the old Step was one clean 4.4 x 8 m box with a
+  // full-height centred dark slot and a straight ledge on top — in wide.jpg /
+  // golden.jpg it read as a BROWN DOOR with a lintel. Now it is tapered (wide
+  // at the bottom, narrower at the top, slightly offset), the crack is shorter,
+  // off-centre and no longer spans the full height, the top ledge is shorter,
+  // and rock knobs break the rectangular silhouette. The climb line (x ~0,
+  // z -26.55, crack x -0.1..0.25) is unchanged, so the S4b squeeze still works.
+  // FIX 6 (4 Des 2026, step.jpg v5): the v5 Step was STILL a flat brown door
+  // in the S4b close-up — 3.8 m wide with 6.8 m ledges, it filled the 4.8 m
+  // visible width. Now the Step is NARROWER (2.5 m lower / 2.2 m upper box,
+  // 3.2 m ledges) so S4b shows the Step + both climbers + snow at the edges;
+  // the crack JOGS (two offset segments, like a real crack); the knobs tuck to
+  // the new flanks; and a small rock foothold sits under Tenzing's soles
+  // (y 42.4, x +0.7) so he reads as standing on the rock, not floating.
+  // Hillary stands on the lower box top (y 44) already.
+  b.add(boxGeo(V(-1.3, 40, -28), V(1.2, 44, -26.7)), graniteDark);
+  b.add(boxGeo(V(-0.9, 44, -28), V(1.3, 48, -26.75)), graniteDark);
+  // the crack itself: a dark slot in the Step the climbers squeeze up —
+  // jogged (two offset segments), shorter, off-centre — never a door seam
+  b.add(boxGeo(V(-0.1, 41.5, -26.7), V(0.25, 44.5, -26.62)), lam("stepCrack", () => ({ color: "#241f1c" })));
+  b.add(boxGeo(V(0.0, 44.5, -26.7), V(0.3, 47, -26.67)), lam("stepCrack", () => ({ color: "#241f1c" })));
+  // rock knobs on the Step's flanks break the rectangle
+  for (const [kx, ky, kr] of [[-1.5, 42, 0.6], [1.5, 45.5, 0.55], [-1.1, 47, 0.45]] as const) {
+    const s = new THREE.SphereGeometry(kr, 10, 8);
+    s.applyMatrix4(new THREE.Matrix4().compose(V(kx, ky, -27.0), new THREE.Quaternion(), V(1, 0.9, 0.6)));
+    b.add(s, graniteLight);
+  }
   // rock ledges above/below the Step so it reads as a rock band, not a slab
-  b.add(boxGeo(V(-3.4, 39.4, -28), V(3.4, 40, -27.2)), granite);
-  b.add(boxGeo(V(-3.0, 48, -28), V(3.0, 48.6, -27.2)), granite);
+  b.add(boxGeo(V(-1.6, 39.4, -28), V(1.6, 40, -27.2)), granite);
+  b.add(boxGeo(V(-1.0, 48, -28), V(1.1, 48.6, -27.2)), granite);
+  // foothold for Tenzing in the S4b kick pose (his soles are at y 42.4, x +0.7)
+  b.add(boxGeo(V(0.2, 42.1, -27.1), V(1.2, 42.4, -26.4)), graniteLight);
   // ---- the high camp ledge at y=30 (a snow shelf cut into the face) + the small tent ----
   b.add(boxGeo(V(-2.4, 29.5, -28), V(2.4, 30.05, -26.4)), snowRockM);
-  tent(b, 0, -27.0, 0.5, "#d86a2c", "#c85a24", 30.05);
+  // QA FIX 3 (3 Des 2026): high tent shrunk to 0.7 (1.7 x 1.3 m), yaw 0 — the
+  // full-size tent (2.4 m) covered the whole 1.6 m-deep ledge and hid Hillary
+  // behind it; now Hillary stands left of it, the stove right of it.
+  tent(b, 0, -27.2, 0, "#d86a2c", "#c85a24", 30.05, 0.7);
   // ---- summit boulders on the plateau (y = 55) ----
   for (const [bx, bz, br] of [[-12, -30, 1.0], [-20, -29, 0.8], [12, -30.5, 0.9], [20, -29, 0.7], [-6, -30.8, 0.6]] as const) {
     const s = new THREE.SphereGeometry(br, 12, 9);
@@ -879,15 +942,19 @@ export const buildEverest = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): 
       new THREE.Quaternion().setFromEuler(new THREE.Euler(tilt, syaw, tilt * 0.6)), V(1, 1, 1)));
     b.add(geo, (sx + sz) % 2 === 0 ? seracM : seracM2);
   }
-  // ---- the four summit flags on one pole (UN / UK / India / Nepal — simplified colours) ----
+  // ---- the four summit flags on four separate poles (UN / UK / India / Nepal — simplified colours) ----
+  // REF FIX (3 Des 2026, "CARI REFERENSI DULU"): the old build stacked all four
+  // flags on ONE pole — in flags.jpg it read as a signpost/totem. The 1953 summit
+  // photo plants the four flags separately, so each flag now has its own pole.
   {
     const poleM = lam("summitPole", () => ({ color: "#4a3426" }));
-    b.add(new THREE.CylinderGeometry(0.04, 0.05, 2.4, 8), poleM, new THREE.Matrix4().makeTranslation(2.5, 56.2, -29.5));
     const cols = ["#5b92e5", "#c8352c", "#e8862c", "#a02040"];
+    const xs = [0.55, 0.85, 1.15, 1.45];
     cols.forEach((c, i) => {
+      const px = xs[i];
+      b.add(new THREE.CylinderGeometry(0.04, 0.05, 2.9, 8), poleM, new THREE.Matrix4().makeTranslation(px, 56.45, -29.5));
       const fm = lam("summitFlag" + c, () => ({ color: c, side: THREE.DoubleSide }));
-      const fy = 57.9 - i * 0.42;
-      b.add(quad(V(2.54, fy, -29.5), V(3.14, fy, -29.5), V(3.14, fy - 0.34, -29.5), V(2.54, fy - 0.34, -29.5)), fm);
+      b.add(quad(V(px + 0.04, 57.9, -29.5), V(px + 0.32, 57.9, -29.5), V(px + 0.32, 57.62, -29.5), V(px + 0.04, 57.62, -29.5)), fm);
     });
   }
   // ---- the oxygen cutaway: a silver cylinder + mask in the snow (own group, hidden outside S6a) ----

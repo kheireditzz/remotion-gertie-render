@@ -210,19 +210,23 @@ const blob = (out: Stage, x: number, y: number, z: number, sc = 1, k = 1) => {
 };
 
 // ---------------- outfits ----------------
-/** Edmund Hillary: red down jacket, dark climbing trousers, dark boots, red cap,
- *  fair skin — his silver oxygen tank rides on his back (a 3D cylinder in world.ts). */
-const HILLARY_O: Outfit = { jacket: "#c8352c", pants: "#3a3f4a", boots: "#2a2a30", hat: "cap", cap: "#c8352c", hair: "#4a3020", skin: "#f5c9a0" };
-/** Tenzing Norgay: blue down jacket, dark climbing trousers, dark boots, blue cap,
- *  warmer skin tone — his ice axe is a 3D prop in world.ts for the photo pose. */
-const TENZING_O: Outfit = { jacket: "#2f6fb5", pants: "#3a3f4a", boots: "#2a2a30", hat: "cap", cap: "#2f6fb5", hair: "#1a1a1a", skin: "#d9a06a" };
+/** Edmund Hillary: DARK NAVY-BLUE down jacket, dark climbing trousers, dark boots,
+ *  navy cap, fair skin — his silver oxygen tank rides on his back (a 3D cylinder in
+ *  world.ts). REF FIX (3 Des 2026, "CARI REFERENSI DULU"): the 1953 summit photo
+ *  shows Hillary in a dark blue parka — the old red jacket was "kira-kira". */
+const HILLARY_O: Outfit = { jacket: "#1e3a6e", pants: "#3a3f4a", boots: "#2a2a30", hat: "cap", cap: "#1e3a6e", hair: "#4a3020", skin: "#f5c9a0" };
+/** Tenzing Norgay: MUSTARD-TAN down jacket, dark climbing trousers, dark boots,
+ *  tan cap, warmer skin tone — his ice axe is a 3D prop in world.ts for the photo
+ *  pose. REF FIX (3 Des 2026): the 1953 summit photo shows Tenzing in a tan/yellow
+ *  puffy jacket — the old blue jacket was "kira-kira". */
+const TENZING_O: Outfit = { jacket: "#d9a441", pants: "#3a3f4a", boots: "#2a2a30", hat: "cap", cap: "#d9a441", hair: "#1a1a1a", skin: "#d9a06a" };
 /** the base camp crowd: porters and Sherpas in varied outfits */
 const WALKER = (v: number) => townsfolk(v);
 
 /** the base camp crowd: 9 porters + Sherpas spread across the snowfield, looking up at the face */
 const CAMP_CROWD: [number, number][] = [[-8, 2], [-4, 6], [3, 4], [8, 8], [0, 10], [12, 2], [-12, 10], [16, 14], [-16, 16]];
 /** the summit team: 3 fellow climbers cheering beside the pair on the plateau (y = 55) */
-const SUMMIT_TEAM: [number, number][] = [[-2.5, -29], [-3.5, -30.5], [4.5, -29.2]]; // kept within ±4.5 m of the pair: the S7a/S8a cameras are too tight to show anyone farther out
+const SUMMIT_TEAM: [number, number][] = [[-2.5, -29], [-3.5, -29.4], [4.5, -29]]; // kept within ±4.5 m of the pair: the S7a/S8a cameras are too tight to show anyone farther out (QA FIX 5: cap moved to z=-48, front edge now z=-35.6 — the team stands well in front of the pyramid, not under its slope)
 
 /** one base camp porter/Sherpa, front-facing, head tilted up at the face */
 const camper = (cam: CamInfo, t: number, f: number, out: Stage, k: number, x: number, z: number, expr: Expr) => {
@@ -310,15 +314,18 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
     case "snap":
       if (f < WALL) {
         // S4a: dawn at the high tent — Hillary thawing a boot over the tiny stove
-        // (the stove flame + boot are 3D props in world.ts), Tenzing beside the tent
+        // (the stove flame + boot are 3D props in world.ts), Tenzing beside the tent.
+        // QA FIX 3 (3 Des 2026): Hillary stands LEFT of the tent at the stove
+        // (h.x-0.6, h.z+0.6) — on the climb line he was directly behind the tent
+        // and only his hat showed over the ridge.
         const h = hillaryAt(f), z2 = tenzingAt(f);
         const mirror = cam.right.x < 0;
-        out.places.push(person(cam, { i: 2400, o: HILLARY_O, okey: "hillary" }, h.x, h.y, h.z, { side: true, mirror },
+        out.places.push(person(cam, { i: 2400, o: HILLARY_O, okey: "hillary" }, h.x - 0.6, h.y, h.z + 0.6, { side: true, mirror },
           { mode: "stand", expr: f >= BOOTS - 2 ? "nervous" : "neutral", blink: lidAt(t, 2400), headTilt: 0.1 },
           { mode: "push", pose: 1, hand: [520, 700], expr: f >= BOOTS - 2 ? "nervous" : "neutral", blink: lidAt(t, 2400) }));
         out.places.push(person(cam, { i: 2410, o: TENZING_O, okey: "tenzing" }, z2.x + 1.2, z2.y, z2.z + 0.6, { side: false, mirror: false },
           { mode: "stand", expr: "neutral", blink: lidAt(t, 2410) }, {}));
-        blob(out, h.x, h.y, h.z);
+        blob(out, h.x - 0.6, h.y, h.z + 0.6);
         blob(out, z2.x + 1.2, z2.y, z2.z + 0.6);
       } else {
         // S4b: the Hillary Step — the squeeze up the crack, side-on, braced wide
@@ -363,14 +370,9 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
         });
       } else {
         // S7b: the photograph — Tenzing posing with his ice axe (3D prop in
-        // world.ts), Hillary smiling beside him
+        // world.ts), Hillary smiling beside him. Pair only: the team stood
+        // half-cut at the frame edges here (QA FIX 3).
         climbers(cam, t, f, out, "smile", -0.08, 1);
-        SUMMIT_TEAM.forEach(([x, z], k) => {
-          const i = 2420 + k;
-          out.places.push(person(cam, { i, o: WALKER(6 + k), okey: `team${k}` }, x, D0 + 55, z, { side: false, mirror: false },
-            { mode: "stand", expr: "grin", blink: lidAt(t, i), wave: 1 }, {}));
-          blob(out, x, D0 + 55, z);
-        });
       }
       break;
     case "callback":
