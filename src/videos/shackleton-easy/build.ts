@@ -848,7 +848,7 @@ export const buildEndurance = (root: THREE.Object3D): EnduranceRefs => {
     // lifeboats on davits: 2 per side, on the boat deck
     for (const bx of [6, -6]) {
       for (const bz of [2.0, -2.0]) {
-        const boat = lifeboat(mats, 3.0);
+        const boat = lifeboat({ white: mats.white, dark: mats.black }, 3.0);
         boat.position.set(bx, 4.6, bz);
         boat.userData.home = { x: bx, y: 4.6, z: bz };
         ship.add(boat);
@@ -922,7 +922,7 @@ export const buildEndurance = (root: THREE.Object3D): EnduranceRefs => {
   const bergs: THREE.Group[] = [];
   for (const [bx, , bz] of BERGS) {
     const berg = new THREE.Group();
-    const peaks: [number, number, number, number][] = [
+    const peaks: [number, number, number, number, number][] = [
       [0, 0, 0, 4.5, 9], [-3.5, 0, 1, 3.2, 6], [3.2, 0, -1, 3.6, 7], [1.5, 0, 1.8, 2.6, 5],
     ];
     peaks.forEach(([px, , pz, pr, ph], i) => {
@@ -967,7 +967,7 @@ export const buildEndurance = (root: THREE.Object3D): EnduranceRefs => {
     root.add(camp);
     // 3 lifeboats on the ice at the camp, full of men later (cast places them)
     for (const [bx, bz] of [[CAMP_X - 8, 3], [CAMP_X + 2, 7], [CAMP_X + 8, -3]] as const) {
-      const boat = lifeboat(mats, 3.4);
+      const boat = lifeboat({ white: mats.white, dark: mats.black }, 3.4);
       boat.position.set(bx, 0.75, bz); boat.rotation.y = (bx % 3) * 0.7;
       campBoats.push(boat); root.add(boat);
     }
@@ -985,7 +985,7 @@ export const buildEndurance = (root: THREE.Object3D): EnduranceRefs => {
     roofL.castShadow = true; shedCaird.add(roofL);
     shedCaird.add(box(-5.6, -4.4, 0.5, 2.4, 2.0, 2.12, mats.black));
     // the James Caird beside it, same scale: small open boat + canvas deck + mast
-    const caird = lifeboat(mats, 3.4);
+    const caird = lifeboat({ white: mats.white, dark: mats.black }, 3.4);
     caird.position.set(2.5, 0.75, 0); caird.rotation.y = 0.2;
     shedCaird.add(caird);
     const cmast = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.09, 4.5, 8), mats.wood);
@@ -997,7 +997,7 @@ export const buildEndurance = (root: THREE.Object3D): EnduranceRefs => {
   // ================= the James Caird at sea (driven by cairdAt in world.ts) =================
   const caird = new THREE.Group();
   {
-    const boat = lifeboat(mats, 3.4);
+    const boat = lifeboat({ white: mats.white, dark: mats.black }, 3.4);
     caird.add(boat);
     // canvas deck cover + one mast + a small sail
     const deck = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.16, 0.7), mats.sail);

@@ -215,42 +215,50 @@ const dolly = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot =>
 // ---- framings (vertical 9:16; the ship is 30 m long, so full-length side views
 // sit ~60 m out at fov 52. Close-ups sit 8-15 m out at fov 38-44, characters 60-70% high.)
 // S1 hook — STOP SCROLL. S1a: the ship listed hard in the crushing ice, floes
-// piled against the hull. S1b (hard cut at f=60): close on the crack — ice
-// ridges pressing the hull, timbers splitting.
+// piled against the hull. S1b (hard cut at f=60): bow-quarter medium — the whole
+// listed ship + the ice ridges pressing her hull, crack glow mid-hull (QA 3 Des:
+// the old 20 m close-up filled the frame with one black hull wall).
 const S1a = (f: number) => dolly([0, 10, 62], [0, 2, 0], pushK(f, 0, 0.0008), { fov: 52 });
-const S1b = (f: number) => dolly([8, 5, 20], [2, 1.5, 0], pushK(f, 60, 0.0015), { fov: 40 });
+const S1b = (f: number) => dolly([18, 7, 34], [0, 2, 0], pushK(f, 60, 0.0015), { fov: 46 });
 // S2 setting: the proud ship. S2a wide side view, full length + ice field + bergs.
 // S2b (glide at ENDURANCE 312f): closer on the three masts + deck + lifeboats.
-const S2a = (f: number) => dolly([0, 9, 60], [0, 2, 0], pushK(f, 138, 0.001), { fov: 52 });
-const S2b = (f: number) => dolly([2, 8, 32], [0, 4, 0], pushK(f, 312, 0.0012), { fov: 44 });
+const S2a = (f: number) => dolly([0, 8, 58], [0, 1.5, 0], pushK(f, 138, 0.001), { fov: 50 });
+const S2b = (f: number) => dolly([2, 7, 30], [0, 3, 0], pushK(f, 312, 0.0012), { fov: 44 });
 // S3 action: S3a Bimo on deck pointing at the closing ice (475-700).
 // S3b (hard cut at 700f): the ice closing in — floes sliding toward the hull.
 // S3c (hard cut at 900f): the men walking off the ship onto the floe.
 const S3a = (f: number) => dolly([12, 6, 12], [10, 5, 0], pushK(f, 475, 0.0015), { fov: 40 });
-const S3b = (f: number) => dolly([-6, 3, 26], [0, 0.5, 0], pushK(f, 700, 0.0012), { fov: 44 });
-const S3c = (f: number) => dolly([20, 4, 16], [16, 1.5, 0], pushK(f, 900, 0.0015), { fov: 40 });
+const S3b = (f: number) => dolly([-10, 5, 38], [0, 1, 0], pushK(f, 700, 0.0012), { fov: 48 });
+const S3c = (f: number) => dolly([26, 6, 26], [14, 1.5, 0], pushK(f, 900, 0.0015), { fov: 46 });
 // S4 snap — the sinking. S4a wide: the stern going under the ice, men on the
 // floe watching. S4b (hard cut at 1120f): close on the stern sliding under.
 const S4a = (f: number) => dolly([0, 8, 55], [0, 0, 0], pushK(f, 1049, 0.001), { fov: 52 });
-const S4b = (f: number) => dolly([-8, 3, 20], [-10, -1, 0], pushK(f, 1120, 0.0015), { fov: 40 });
+const S4b = (f: number) => dolly([-16, 5, 30], [-10, 0, 0], pushK(f, 1120, 0.0015), { fov: 46 });
 // S5 deadpan — the camp on the ice. S5a wide: tents, crates, crowd, 3 lifeboats.
 // S5b (hard cut at 1340f): close on Bimo pointing out across the sea.
 const S5a = (f: number) => dolly([55, 7, 34], [55, 1, 0], pushK(f, 1213, 0.001), { fov: 52 });
 const S5b = (f: number) => dolly([58, 2.5, 10], [55, 1.8, 0], pushK(f, 1340, 0.0015), { fov: 40 });
 // S6 explanation: S6a (hard cut at SO 1452f) — THE SHED CUTAWAY: the garden shed
-// beside the little James Caird, scale plain to see. S6b (hard cut at 1620f):
-// the James Caird alone on the open sea, sailing west.
-const S6a = (f: number) => dolly([78, 3.5, 16], [78, 1.5, 0], pushK(f, 1452, 0.0015), { fov: 40 });
-const S6b = (f: number) => dolly([-52, 4, 18], [-58, 1, 0], pushK(f, 1620, 0.0012), { fov: 44 });
+// beside the little James Caird, scale plain to see (QA 3 Des: the old 16 m shot
+// cut both props off at the frame edges — pulled back to 30 m, fov 48).
+// S6b (hard cut at 1620f): the James Caird alone on the open sea, sailing west —
+// the camera TRACKS the boat (cairdAt), the old static look left it out of frame.
+const S6a = (f: number) => dolly([78, 5, 30], [78, 1.5, 0], pushK(f, 1452, 0.0015), { fov: 48 });
+const S6b = (f: number) => { const bx = cairdAt(f).x; return dolly([bx + 10, 4.5, 20], [bx, 1, 0], pushK(f, 1620, 0.0012), { fov: 44 }); };
 // S7 consequence: S7a the giant waves — the little boat lifted and dropped
-// (1817-1960). S7b (hard cut at 1960f): the mountain climb — three men on the
-// snowy ridge, the whaling station far below.
-const S7a = (f: number) => dolly([-58, 5, 22], [-62, 1, 0], pushK(f, 1817, 0.001), { fov: 44 });
-const S7b = (f: number) => dolly([-102, 20, 22], [-108, 22, -8], pushK(f, 1960, 0.0012), { fov: 44 });
-// S8 callback — the rescue: the steamer at the shore, the men waving.
+// (1817-1960), camera tracks the boat from a HIGH vantage (QA 3 Des: the old
+// low 22 m shot hid the boat behind the wave — only heads showed). S7b (hard cut at 1960f): the mountain climb — three men on the
+// snowy ridge, the whaling station far below (QA 3 Des: the old camera sat INSIDE
+// a peak cone — pulled out to [-78,14,14] looking at the ridge midpoint).
+const S7a = (f: number) => { const bx = cairdAt(f).x; return dolly([bx + 8, 9, 30], [bx, 1.5, 0], pushK(f, 1817, 0.001), { fov: 46 }); };
+const S7b = (f: number) => dolly([-62, 18, 30], [-96, 10, -8], pushK(f, 1960, 0.0012), { fov: 50 }); // QA 3 Des r3: old [-78,14,14] was 17 m from the ridge — the 26 m slab filled the frame and the men were tiny at the edge; pulled 51 m back so ridge + peaks + station + climbers all read
+// S8 callback — the rescue: the steamer at the shore, the men waving (QA 3 Des:
+// the old +z cameras put the black steamer hull between lens and crowd, and S8b
+// sat 4 m from the hull — both cameras now shoot from the -z side, camp first,
+// steamer behind the waving crowd).
 // S8b (glide at ALIVE2 2243f): closer on the waving crowd.
-const S8a = (f: number) => dolly([52, 7, 36], [50, 1, 2], pushK(f, 2111, 0.0008), { fov: 52 });
-const S8b = (f: number) => dolly([54, 3.5, 14], [55, 1.5, 0], pushK(f, 2243, 0.0015), { fov: 40 });
+const S8a = (f: number) => dolly([50, 8, -40], [49, 1, 2], pushK(f, 2111, 0.0008), { fov: 52 });
+const S8b = (f: number) => dolly([62, 7, -26], [48, 1.5, 8], pushK(f, 2243, 0.0015), { fov: 50 }); // QA 3 Des r3: old [55,3.5,-6] sat 13 m from the hull looking along it — black hull filled the endcard background and hid the crowd; pulled 30 m back/side so crowd stands in front of the ship
 
 const CAMS: Record<number, Key[]> = {
   1: [

@@ -19,7 +19,7 @@ import {
   CRUSHED, ALIVE, ENDURANCE, ANTARCTICA, FIST, GROANED, CRACKED, ABANDONED,
   SANK, TWENTYEIGHT, LIFEBOATS, LUCKILY, UNLUCKILY, MILES800, SO, SHED, CAIRD,
   SAILED, WAVES, HOUSES, CROSSED, WHALING, AUGUST, ELEPHANT, ALIVE2, BROUGHT,
-  HOME, WORD, walkOffAt, climbAt,
+  HOME, WORD, walkOffAt, climbAt, cairdAt,
   CROWS_NEST, CAMP_X, SHED_X, SHIP_DECK, SHIP_LEN, MOUNTAIN_X, STATION_X,
 } from "./story";
 import { NOINK } from "./ink";
@@ -300,9 +300,9 @@ const climbers = (cam: CamInfo, t: number, f: number, out: Stage) => {
 const rescueCrowd = (cam: CamInfo, t: number, f: number, out: Stage) => {
   for (let k = 0; k < 8; k++) {
     const i = 2700 + k;
-    const x = CAMP_X - 4 + (k % 4) * 2.6, z = 6 + Math.floor(k / 4) * 2.4;
+    const x = CAMP_X - 4 + (k % 4) * 2.6, z = 2 + Math.floor(k / 4) * 2; // QA 3 Des: z=6/8.4 put the men INSIDE the steamer's footprint (ship z 7.7-12.3) — now in front of the hull, facing the -z cameras
     out.places.push(person(cam, { i, o: WALKER(k), okey: `rescue${k}` }, x, 0.75, z, { side: false, mirror: false },
-      { mode: "stand", expr: "joy", blink: lidAt(t, i, [ALIVE2 / FPS]), wave: 1 }, {}));
+      { mode: "stand", expr: "laugh", blink: lidAt(t, i, [ALIVE2 / FPS]), wave: 1 }, {}));
     blob(out, x, 0.75, z);
   }
 };
@@ -364,13 +364,17 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
         bimoAtShed(cam, t, f, out, "neutral");
       } else {
         // S6b: the James Caird at sea — Bimo + crew seated in the little boat
-        cairdCrew(cam, t, f, out, -58, 0.6, "stern");
+        // (QA 3 Des: the crew sat at a FIXED x=-58 while the boat sails -45 -> -72,
+        // so the men floated on the water metres from the empty boat — they now
+        // ride the boat: cx + cy follow cairdAt(f), bob included)
+        cairdCrew(cam, t, f, out, cairdAt(f).x, cairdAt(f).y + 0.35, "stern");
       }
       break;
     case "consequence":
       if (f < 1960) {
         // S7a: giant waves over the little boat — the crew holds on
-        cairdCrew(cam, t, f, out, -62, 0.6, "shock");
+        // (crew rides the boat — see S6b note)
+        cairdCrew(cam, t, f, out, cairdAt(f).x, cairdAt(f).y + 0.35, "shock");
       } else {
         // S7b: the mountain climb — three men advancing up the ridge
         climbers(cam, t, f, out);

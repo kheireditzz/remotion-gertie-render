@@ -103,6 +103,8 @@ import { ParradoEasy } from "./videos/parrado-easy/ParradoEasy";
 import { FPS as PRFPS, TOTAL as PRTOTAL } from "./videos/parrado-easy/story";
 import { DianaNyadEasy } from "./videos/diana-nyad-easy/DianaNyadEasy";
 import { RailroadSunKinkEasy } from "./videos/railroad-sun-kink-easy/RailroadSunKinkEasy";
+import { MountPeleeSylbarisEasy } from "./videos/mount-pelee-sylbaris-easy/MountPeleeSylbarisEasy";
+import { LindberghAtlanticEasy } from "./videos/lindbergh-atlantic-easy/LindberghAtlanticEasy";
 import { MichelLotitoEasy } from "./videos/michel-lotito-easy/MichelLotitoEasy";
 import { JessicaWatsonEasy } from "./videos/jessica-watson-easy/JessicaWatsonEasy";
 import { DesmondDossEasy } from "./videos/desmond-doss-easy/DesmondDossEasy";
@@ -117,6 +119,8 @@ import { FPS as HGFPS, TOTAL as HGTOTAL } from "./videos/hugh-glass-easy/story";
 import { FPS as AHFPS, TOTAL as AHTOTAL } from "./videos/alex-honnold-easy/story";
 import { FPS as DNFPS, TOTAL as DNTOTAL } from "./videos/diana-nyad-easy/story";
 import { FPS as RSKFPS, TOTAL as RSKTOTAL } from "./videos/railroad-sun-kink-easy/story";
+import { FPS as MPFPS, TOTAL as MPTOTAL } from "./videos/mount-pelee-sylbaris-easy/story";
+import { FPS as LBFPS, TOTAL as LBTOTAL } from "./videos/lindbergh-atlantic-easy/story";
 import { FPS as MLFPS, TOTAL as MLTOTAL } from "./videos/michel-lotito-easy/story";
 import { FPS as JWFPS, TOTAL as JWTOTAL } from "./videos/jessica-watson-easy/story";
 import { FPS as DDFPS, TOTAL as DDTOTAL } from "./videos/desmond-doss-easy/story";
@@ -565,6 +569,26 @@ export const RemotionRoot: React.FC = () => {
       />
       {/* RailroadSunKinkEasy: "He Built a Railroad With No Gaps. Then Summer Came." (Video 59, True Toon Tales; 720x1280, 30 fps, 2076 frames = 69.2 s).
           EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Red Canyon 1880 (dramatisasi) — gapless rail, summer heat, track buckles like a snake, train derails + explodes, rebuilt with gaps. Standar Visual Video Referensi Rel Kereta: tekstur per benda, gradien panas, rivet, koran terbaca. PRIORITAS render sebelum batch 54-58. */}
+      {/* LindberghAtlanticEasy: "Dia Terbang Sendirian Melintasi Samudra — Tak Ada yang Yakin Dia Akan Sampai." (Video 61, versi Indo, True Toon Tales; 720x1280, 30 fps, 2369 frames = 78.96 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Lindbergh 1927 — solo nonstop New York-Paris, Spirit of St. Louis, fog + storm + periscope + ghost, dawn, Le Bourget crowd. Subtitle Inggris kata-per-kata. */}
+      <Composition
+        id="LindberghAtlanticEasy"
+        component={LindberghAtlanticEasy}
+        durationInFrames={LBTOTAL}
+        fps={LBFPS}
+        width={720}
+        height={1280}
+      />
+      {/* MountPeleeSylbarisEasy: "Dia Selamat dari Gunung Berapi yang Menewaskan 30.000 Orang — Karena Dipenjara." (Video 60, versi Indo, True Toon Tales; 720x1280, 30 fps, 2326 frames = 77.5 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Mount Pelée 1902 — Ludger Sylbaris survives in his stone prison cell, one of only THREE survivors in Saint-Pierre; the pyroclastic cloud, the town becomes ruins, the cell survives, Barnum & Bailey circus. Narasi Indonesia (Conor), subtitle Inggris kata-per-kata. */}
+      <Composition
+        id="MountPeleeSylbarisEasy"
+        component={MountPeleeSylbarisEasy}
+        durationInFrames={MPTOTAL}
+        fps={MPFPS}
+        width={720}
+        height={1280}
+      />
       <Composition
         id="RailroadSunKinkEasy"
         component={RailroadSunKinkEasy}
