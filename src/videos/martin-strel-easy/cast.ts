@@ -376,10 +376,11 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       break;
     case "action":
       if (f < PIRANHA) {
-        // S3a: the open river — Martin swims forward, camera tracking; the
-        // canoe paddler beside him
+        // S3a: the open river — Martin swims forward, camera tracking. NO paddler:
+        // the canoe would loom at the lens and occlude Martin (s3a still v2:
+        // paddler filled half the frame, Martin hidden behind him) — same fix as
+        // S6b (canoe hidden in world.ts); the hard cut at 755 hides the switch.
         martin(cam, t, f, out, "stern", -0.1);
-        canoePaddler(cam, t, f, out, "neutral");
       } else {
         // S3b: the piranhas snap around his feet, the caiman drifts past —
         // he is nervous now

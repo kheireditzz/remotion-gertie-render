@@ -24,7 +24,7 @@ import { TONE, CHAR, twoTone, untone } from "./shade";
 import { NOINK } from "./ink";
 import { Pool, Actor, Fx, stage } from "./cast";
 import { FPS, SHOTS, camAt, V3, smooth, clamp01, ShotDef,
-  sprayAt, yachtAt, jessicaPose, yachtRoll, mastAngle, CARGO_POS, CARGO, UNLUCKILY, SO, CHEERED, REMEMBER } from "./story";
+  sprayAt, yachtAt, jessicaPose, yachtRoll, mastAngle, CARGO_POS, CARGO, ATLANTIC, LUCKILY, VOYAGE, UNLUCKILY, SO, CHEERED, REMEMBER } from "./story";
 
 const discTex = () => ctex("sunDisc", 128, 128, (g) => {
   const gr = g.createRadialGradient(64, 64, 58, 64, 64, 64); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(1, "rgba(255,255,255,0)");
@@ -408,7 +408,7 @@ export class World {
     // ---- the giant waves show in the big-sea shots only (S1 hook, S3 action,
     // S4 storm): hidden in the calm shots (S2 harbour, S5 deadpan calm, S6
     // school cutaway, S7/S8 harbour return), so they can never leak into the
-    // calm-sea shots. The cuts at 284 / 1027 / 1287 hide the switches (the
+    // calm-sea shots. The cuts at 295 / 1030 / 1259 hide the switches (the
     // same hard cuts that hide the camera moves). QA 3 Des: the hook (S1) and
     // the action (S3, "waves ten metres high") PROMISED giant waves in the
     // story comments but the world hid them — S1 showed a calm sea under a
@@ -416,10 +416,10 @@ export class World {
     // dim sun) is still what makes S4 read as a storm; S1/S3 keep the blue
     // day sky with big seas.
     if (this.waves) this.waves.visible = id === 1 || id === 3 || id === 4;
-    // ---- the giant grey cargo ship is S2b-only (f 512-654): the collision
+    // ---- the giant grey cargo ship is S2b-only (f 511-652): the collision
     // that snapped her mast. Hidden everywhere else.
     {
-      const showCargo = id === 2 && f >= CARGO && f < 654;
+      const showCargo = id === 2 && f >= CARGO && f < VOYAGE;
       this.cargo.visible = showCargo;
       if (showCargo) {
         this.cargo.position.set(CARGO_POS[0], Math.sin(f * 0.03) * 0.08, CARGO_POS[2]);
@@ -449,7 +449,7 @@ export class World {
       // GERAKAN SEKUNDER (skill 3 Des): the mast + sails sway on their own,
       // LAGGING the hull roll by ~0.9 rad — never glued rigid to the yacht.
       // Bigger in the storm, gentle on the swell.
-      this.yachtMast.rotation.z = (f >= 1027 && f < 1287 ? 0.09 : 0.05) * Math.sin(f * 0.06 - 0.9);
+      this.yachtMast.rotation.z = (f >= ATLANTIC && f < LUCKILY ? 0.09 : 0.05) * Math.sin(f * 0.06 - 0.9);
       this.yachtGear.visible = id === 5 && f >= UNLUCKILY;
     }
     // ---- S4 rain falls around the yacht; calm shots get expanding ripple rings ----

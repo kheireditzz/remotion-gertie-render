@@ -172,12 +172,13 @@ export const containerTex = (col: string) => ctex("cont" + col, 256, 256, (g, r)
   g.fillText("JWLU 482 117-3", 128, 140); // stencil code, readable at close range
 });
 
-/** sailcloth: off-white with horizontal panel seams + subtle panel shading +
- *  a pink band at the foot (Ella's Pink Lady colours). V = height on the sail. */
+/** sailcloth: WHITE with horizontal panel seams + subtle panel shading +
+ *  a pink band at the foot (Ella's Pink Lady colours). V = height on the sail.
+ *  QA 4 Des: the old off-white + brown panels read beige/tan in sunlight. */
 export const sailTex = () => ctex("sailTex", 512, 512, (g, r) => {
-  g.fillStyle = "#f8f4ea"; g.fillRect(0, 0, 512, 512);
-  for (let p = 0; p < 4; p++) { // panel shading: alternate panels a touch darker
-    g.fillStyle = p % 2 ? "rgba(120,100,70,.06)" : "rgba(255,255,255,.05)";
+  g.fillStyle = "#ffffff"; g.fillRect(0, 0, 512, 512);
+  for (let p = 0; p < 4; p++) { // panel shading: alternate panels a touch darker (neutral grey, not brown — QA 4 Des: the brown panels read beige/tan in sunlight)
+    g.fillStyle = p % 2 ? "rgba(120,120,120,.05)" : "rgba(255,255,255,.05)";
     g.fillRect(0, p * 128, 512, 128);
   }
   for (const y of [128, 256, 384]) { // horizontal seams

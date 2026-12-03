@@ -427,15 +427,17 @@ export class World {
       }
     }
     // ---- the stingray is S5b-only (f 1339-1458): flat on the surface between
-    // the boat and Martin, so S5b can SEE it (was 0.22 m UNDER the opaque
-    // river — invisible) ----
+    // the boat and Martin. v2: y 0.02 was STILL invisible (stingray2 f1339) —
+    // a flat diamond seen edge-on from the low S5b camera, camouflaged on the
+    // brown water. Now raised to y 0.12 + tilted +0.25 rad so the patterned
+    // top faces the camera. (v1: was 0.22 m UNDER the opaque river.) ----
     {
       const showRay = id === 5 && f >= UNLUCKILY;
       this.stingray.visible = showRay;
       if (showRay) {
         const b = boatAt(f);
-        this.stingray.position.set(b[0] + 2, 0.02, b[2] + 4);
-        this.stingray.rotation.y = Math.sin(f * 0.02) * 0.2;
+        this.stingray.position.set(b[0] + 2, 0.12, b[2] + 4);
+        this.stingray.rotation.set(0.25, Math.sin(f * 0.02) * 0.2, 0);
       }
     }
     // ---- splash bursts at Martin's slip-in + the blood buckets (fade in/out, drift down — gravity) ----
@@ -453,33 +455,39 @@ export class World {
     // ---- the support boat follows Martin (gentle bob + roll on the swell);
     // the canoe paddles beside him on the other side. S6b hides the canoe:
     // the cutaway is Martin + the endless river, and the canoe would loom
-    // at the lens (f1546 still) — the hard cut at 1546 hides the switch. ----
+    // at the lens (f1546 still) — the hard cut at 1546 hides the switch.
+    // S3a hides it too (f625-755): the paddler loomed at the lens and occluded
+    // Martin (s3a still v2) — the hard cut at 755 hides the switch. ----
     {
       const b = boatAt(f), k = canoeAt(f);
       this.boat.position.set(b[0], Math.sin(f * 0.05) * 0.05, b[2]);
       this.boat.rotation.set(Math.sin(f * 0.04) * 0.02, 0, Math.sin(f * 0.06) * 0.03);
-      this.canoe.visible = !(id === 6 && f >= 1546);
+      this.canoe.visible = !((id === 6 && f >= 1546) || (id === 3 && f < 755));
       this.canoe.position.set(k[0], Math.sin(f * 0.07 + 1) * 0.04, k[2]);
       this.canoe.rotation.set(0, 0, Math.sin(f * 0.08) * 0.05);
     }
     // ---- the caiman drifts mid-river, half-submerged like a floating log ----
-    // During the hook (S1, f<294) it drifts 2.5 m behind Martin on the NEAR
-    // side (z +1.5) so it is in frame right past him — the money shot. (z -8
-    // put it behind the support boat, hidden; x -4 put it out of frame left.)
-    // At the f294 hard cut it moves to mid-lane; the cut hides the jump, like
-    // Martin's own hook->setting reset.
+    // v2: the old spots NEVER showed it — S1 [d.x-2.5, +1.5] was ~35° off-axis
+    // (out of the narrow 9:16 frame, hook2 f30) and S3 [d.x-8, -8] sat behind
+    // the boat lane. Now it rides just behind Martin on the FAR side (z -2.5),
+    // 1.1 m ahead of him in x, drifting gently — in frame whenever Martin is,
+    // reading as "the caiman behind" without occluding him.
     {
       const d = strelAt(f);
-      const cx = f < 294 ? d.x - 2.5 : d.x - 8 + Math.sin(f * 0.004) * 3;
-      const cz = f < 294 ? 1.5 : -8 + Math.sin(f * 0.006) * 1.5;
+      const cx = d.x + 1.1 + Math.sin(f * 0.004) * 1.5;
+      const cz = -2.5 + Math.sin(f * 0.006) * 0.8;
       this.caiman.position.set(cx, -0.08 + Math.sin(f * 0.05) * 0.02, cz);
       this.caiman.rotation.y = Math.PI + Math.sin(f * 0.003) * 0.3; // nose toward +x (downstream)
       this.caiman.rotation.z = Math.sin(f * 0.04) * 0.03;
     }
     // ---- the anaconda lies coiled on its floating log near the lane ----
+    // v2: was [d.x-7, -8.5] — 7 m behind Martin on the far side, NEVER in frame
+    // (anaconda2 f900: no anaconda at its own beat). Now 1 m behind Martin,
+    // just beyond the lane, so it reads at the anaconda beat (and as a log in
+    // the hook background).
     {
       const d = strelAt(f);
-      this.anaconda.position.set(d.x - 7, 0.05, -8.5);
+      this.anaconda.position.set(d.x - 1, 0.05, -3);
       this.anaconda.rotation.y = 0.3 + Math.sin(f * 0.01) * 0.05;
       this.anaconda.rotation.z = Math.sin(f * 0.03) * 0.02;
     }

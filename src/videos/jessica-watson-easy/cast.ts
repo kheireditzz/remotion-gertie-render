@@ -264,16 +264,20 @@ const schoolKids = (cam: CamInfo, t: number, f: number, out: Stage) => {
   SCHOOL_KIDS.forEach(([x, z], k) => schoolKid(cam, t, f, out, k, x, z));
 };
 
-/** Jessica, wherever she is. She stands on the yacht's deck (feet at DECK_Y
- *  above the waterline, near the mast so the tracking cameras keep her centred);
- *  during the capsizes she CLINGS and rolls WITH the yacht (roll = yachtRoll);
+/** Jessica, wherever she is. She stands at the HELM (feet at DECK_Y above the
+ *  waterline, x = yacht.x - 3.0 — just forward of the wheel at -3.85, clear of
+ *  the cabin and the dodger, so the stern-quarter cameras see her WHOLE).
+ *  QA 4 Des: she used to stand at x +0.5 — AT the mast base, INSIDE the cabin
+ *  footprint — so only her head showed above the cabin roof and the close-up
+ *  cameras looked straight at the mast. Never again.
+ *  During the capsizes she CLINGS and rolls WITH the yacht (roll = yachtRoll);
  *  at the harbour return she waves. No ground blob while she is ON the yacht
  *  (a flat blob would float on the sea); on the quay she would get one — she
  *  never stands on the quay in this video. */
 const jessica = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, headTilt = 0, wave?: number) => {
   const d = yachtAt(f), pose = jessicaPose(f);
   const swaps = [FLIPPED / FPS, CARGO / FPS, SNAPPED / FPS, ROLLED / FPS, LUCKILY / FPS, UNLUCKILY / FPS, CHEERED / FPS, REMEMBER / FPS];
-  const y = d.y + DECK_Y, x = d.x + 0.5;
+  const y = d.y + DECK_Y, x = d.x - 3.0;
   if (pose === "cling") {
     // holding on tight as the yacht rolls over — she rolls WITH the boat
     const p = person(cam, { i: 2500, o: JESSICA_O, okey: "jessica" }, x, y, d.z, { side: false, mirror: false },

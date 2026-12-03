@@ -1,7 +1,7 @@
 // Timeline of the Martin Strel short — "He Swam the Entire Amazon River —
 // 3,273 Miles in 66 Days." (Video 55, True Toon Tales).
-// Vertical 9:16, 720x1280, 30 fps, 2397 frames (79.87 s voice, words.json:
-// ~/cartoon-shorts-10/martin-strel/voice/words.json, 276 words, Casper EN speed 150).
+// Vertical 9:16, 720x1280, 30 fps, 2481 frames (82.68 s voice, words.json:
+// ~/cartoon-shorts-10/martin-strel/voice/words.json, 287 words, Casper EN speed 150).
 // Shots timed to the voice words; camera grammar from the bridge short: continuous
 // slow push-ins (creeping holds), smootherstep glides 24-32 f, big reframes are cuts,
 // impacts are 7-frame kicks that flip sign every frame, no hand-held float, no
@@ -76,7 +76,7 @@
 // - the stingray: visible ONLY in the deadpan shot (S5b, f 1339-1458).
 // - sky: day blue (S1-S7) -> golden hour (S8).
 export const FPS = 30;
-export const TOTAL = 2397;
+export const TOTAL = 2481;
 export const D0 = 0; // river level (m)
 export const BANK_X = -40; // Atalaya riverbank face
 export const BANK_TOP = 1.32; // riverbank height
@@ -288,7 +288,7 @@ const S2b = (f: number) => dolly([-35, 2.2, 4.5], [-38, 1.4, 0], pushK(f, 397, 0
 // forward. S3b (hard cut at PIRANHA 755f): closer on the piranhas snapping
 // around his feet.
 const S3a = (f: number) => { const d = lagAt(f, 625), a = aheadAt(f, 755); return dolly([d.x + 2.5, 1.6, 6.5], [a.x, 0.3, 0], pushK(f, 625, 0.0012), { fov: 44 }); };
-const S3b = (f: number) => { const d = lagAt(f, 755), a = aheadAt(f, 968); return dolly([d.x + 2, 1.6, 4.5], [a.x - 0.5, 0.25, 0], pushK(f, 755, 0.0015), { fov: 44 }); }; // target ON Martin (was z 1.2: he fell out of frame right)
+const S3b = (f: number) => { const d = lagAt(f, 755), a = aheadAt(f, 968); return dolly([d.x + 2, 1.6, 4.5], [a.x + 0.5, 0.25, 0], pushK(f, 755, 0.0015), { fov: 44 }); }; // look +0.5 (was -0.5): Martin sat on the RIGHT edge in v2 stills f755/f900 — the frame centre must move toward +x (screen-right, his swim direction)
 // S4 snap — the piranha frenzy + the blood buckets. S4a: close-up on the
 // frenzy — piranhas churning the brown water around Martin. S4b (hard cut at
 // THREW 1055f): the crew tipping buckets over the rail, the water boiling red.
@@ -297,7 +297,7 @@ const S4b = (f: number) => { const d = lagAt(f, 1055), a = aheadAt(f, 1222); ret
 // S5 deadpan: S5a — the blood trick worked: Martin stopped at the boat side,
 // the crew smiling, the piranhas chasing the meat. S5b (hard cut at UNLUCKILY
 // 1339f): Martin's son on the boat deck clutching his leg, the stingray below.
-const S5a = (f: number) => { const d = lagAt(f, 1222), a = aheadAt(f, 1339); return dolly([d.x + 1, 2.0, 2.5], [a.x - 1, 0.6, -3], pushK(f, 1222, 0.0012), { fov: 44 }); };
+const S5a = (f: number) => { const d = lagAt(f, 1222), a = aheadAt(f, 1339); return dolly([d.x + 1, 2.0, 4.2], [a.x - 1, 0.6, -3], pushK(f, 1222, 0.0012), { fov: 44 }); }; // pulled back (z 4.2, like S5b): s5a still v2 showed only Martin's cap on the bottom edge
 const S5b = (f: number) => { const d = lagAt(f, 1339), a = aheadAt(f, 1458); return dolly([d.x + 0.5, 2.0, 4.2], [a.x - 1, 0.7, -2.5], pushK(f, 1339, 0.0015), { fov: 42 }); }; // pulled back so Martin's head is not on the bottom edge
 // S6 explanation: S6a (hard cut at SO 1458f) — THE CUTAWAY: looking DOWN the
 // river — the brown water converges to a vanishing point, Martin tiny,
@@ -310,7 +310,7 @@ const S6b = (f: number) => { const d = lagAt(f, 1546), a = aheadAt(f, 1762); ret
 // std 4: low angle for the climax), then his exhausted close-up, doctors with
 // the stretcher (S7b, hard cut at STAGGERED 1800f). Both cameras TRACK Martin
 // (fixed [43.5/42] left him 8 m out of frame — the f1800 still was an empty beach).
-const S7a = (f: number) => { const d = lagAt(f, 1762), a = aheadAt(f, 1800); return dolly([d.x - 2, 1.6, 6], [a.x + 8, 1.2, 0], pushK(f, 1762, 0.0012), { fov: 50 }); };
+const S7a = (f: number) => { const d = lagAt(f, 1762), a = aheadAt(f, 1800); return dolly([d.x - 4, 1.8, 7], [a.x, 1.2, 0], pushK(f, 1762, 0.0012), { fov: 50 }); }; // look-ahead was a.x+8: Martin 39° off-axis, OUT of frame (s7a still v2: empty bank); aheadAt's 12f lead already gives lead room — camera pulled back so Martin stays in frame with the dock ahead
 const S7b = (f: number) => { const d = lagAt(f, 1800), a = aheadAt(f, 2095); return dolly([d.x + 1.5, 1.8, 5.5], [a.x, 1.2, 0], pushK(f, 1800, 0.0015), { fov: 40 }); };
 // S8 callback — golden-hour dock wide echoing the hook (S8a), then Martin's
 // smiling close-up at YANGTZE 2297f (S8b glides in).

@@ -1006,6 +1006,88 @@ export const buildRail = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): {
         new THREE.Matrix4().compose(V(x + s * 0.45, h * 0.55, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, s * 0.5)), V(1, 1, 1)));
     }
   }
+  // ---- S2a foreground band (Video 59 FIX, 4 Des 2026): at t≈10 dtk (f~300) the
+  //  bottom half of the S2a wide was bare sand — one rock in ~55% of the frame.
+  //  Root cause: the S2a lens sits at (-72, 8..11, 32) looking NE, so its lower
+  //  half is the desert strip x -67..-45, z 8..28 — and the random scatter
+  //  (22 rocks + 16 bushes + 7 cacti over the whole 240 m map) leaves that
+  //  wedge nearly empty; the two tents sit at the frame's right edge. Fix:
+  //  hand-place a dense-but-neat foreground IN the wedge — dry grass tufts,
+  //  varied rocks, sage bushes, one saguaro, a wagon track with wheel ruts,
+  //  spilled ballast stones, a camp prop cluster by the tents. All LOW (tops
+  //  ≤1.2 m; the cactus is 3 m at the left frame edge, ≥5 m off every sight
+  //  line and ≥6 m from every static camera; the S2a->S2b glide passes ≥5 m
+  //  above the tallest piece) so nothing blocks a lens or a subject. Uses its
+  //  own rng(59) — the main rng(11) stream (scatter, ballast, boulders) is untouched.
+  {
+    const r59 = rng(59);
+    const fgRockM = ["#9a9a94", "#7a6a58", "#a8764e", "#c9bda6"].map((c, i) => lam("rkFgRock" + i, () => ({ color: c })));
+    const fgBushM = [lam("rkFgBush", () => ({ color: "#5a7a3a" })), lam("rkFgSage", () => ({ color: "#6a7a4a" }))];
+    const fgGrassM = [lam("rkFgGrass", () => ({ color: "#c8a85a" })), lam("rkFgGrassB", () => ({ color: "#b89a4e" }))];
+    const rockGeo = new THREE.SphereGeometry(1, 9, 7);
+    const bushGeo = new THREE.SphereGeometry(1, 8, 6);
+    const tuft = (x: number, z: number, s: number) => { // dry grass tuft: 5 leaning blades
+      for (let k = 0; k < 5; k++) {
+        const a = r59() * Math.PI * 2, rr = r59() * 0.22, h = (0.35 + r59() * 0.35) * s;
+        const g = new THREE.ConeGeometry(0.06 * s, h, 5).translate(0, h / 2, 0);
+        b.add(g, fgGrassM[k % 2], new THREE.Matrix4().compose(
+          V(x + Math.cos(a) * rr, 0, z + Math.sin(a) * rr),
+          new THREE.Quaternion().setFromEuler(new THREE.Euler((r59() - 0.5) * 0.5, r59() * 3, (r59() - 0.5) * 0.5)),
+          V(1, 1, 1)));
+      }
+    };
+    // dry grass tufts across the wedge (bottom half of the S2a frame)
+    for (const [gx, gz, gs] of [[-65, 26, 1], [-63, 24, 1.1], [-61, 25, 0.9], [-64, 22, 1], [-60, 22, 1.2], [-58, 24, 0.9], [-62, 19, 1.1], [-59, 20, 1], [-56, 22, 0.9], [-61, 16, 1.2], [-57, 18, 1], [-53, 20, 0.9], [-65, 19, 1], [-55, 26, 1]] as const) tuft(gx, gz, gs);
+    // rocks, varied size + colour (not one flat tint)
+    for (const [rx, rz, rs] of [[-63, 23, 0.9], [-59, 26, 1.2], [-66, 21, 0.7], [-57, 19, 1], [-61, 27, 0.6], [-54, 24, 0.8], [-65, 17, 1.3], [-58, 14, 1.1]] as const) {
+      b.add(rockGeo, fgRockM[Math.floor(r59() * 4)], new THREE.Matrix4().compose(V(rx, rs * 0.25, rz),
+        new THREE.Quaternion().setFromEuler(new THREE.Euler(r59() * 3, r59() * 3, 0)), V(rs, rs * 0.6, rs)));
+    }
+    // sage bushes (squashed spheres, two grey-greens)
+    for (const [bx, bz, bs] of [[-66, 24, 1], [-60, 27, 1.2], [-56, 16, 1.1], [-62, 18, 0.9], [-54, 23, 1], [-64, 24, 1]] as const) {
+      b.add(bushGeo, fgBushM[Math.floor(r59() * 2)], new THREE.Matrix4().compose(V(bx, bs * 0.4, bz),
+        new THREE.Quaternion().setFromEuler(new THREE.Euler(0, r59() * 3, 0)), V(bs, bs * 0.5, bs)));
+    }
+    // one saguaro at the left frame edge (bottom of S2a), clear of the glide path + sight line
+    {
+      const cx = -64, cz = 19, ch = 3.0;
+      b.add(new THREE.CylinderGeometry(0.22, 0.28, ch, 8), cactusM, new THREE.Matrix4().makeTranslation(cx, ch / 2, cz));
+      for (const s of [-1, 1] as const) {
+        b.add(new THREE.CylinderGeometry(0.13, 0.13, 0.9, 6), cactusM,
+          new THREE.Matrix4().compose(V(cx + s * 0.45, ch * 0.55, cz), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, s * 0.5)), V(1, 1, 1)));
+      }
+    }
+    // wagon track: two gravel ruts from the camp westward out of frame (leading line through the foreground)
+    {
+      const rutM = lam("rkRut", () => ({ map: sandTex(), color: "#b98d54" }));
+      const yaw = 0.307; // road runs (-68,28.5) -> (-50,22.8)
+      for (const [sx, sz] of [[-68, 28.5], [-62, 26.8], [-56, 24.8], [-50, 22.8]] as const) {
+        for (const off of [-0.7, 0.7] as const) {
+          const g = boxGeo(V(-3.6, 0.05, -0.22), V(3.6, 0.09, 0.22));
+          b.add(g, rutM, new THREE.Matrix4().makeRotationY(yaw).setPosition(sx + Math.sin(yaw) * off, 0, sz + Math.cos(yaw) * off));
+        }
+      }
+    }
+    // spilled ballast stones along the wagon track + between the two lines (reuse the 5 stone colours)
+    for (let i = 0; i < 20; i++) {
+      const onTrack = i < 12;
+      const sx = onTrack ? -68 + r59() * 20 : -66 + r59() * 18;
+      const sz = onTrack ? 28.5 - (sx + 68) * 0.32 + (r59() - 0.5) * 2.2 : 2 + r59() * 3;
+      const ss = 0.05 + r59() * 0.07, sc = Math.floor(r59() * 5);
+      b.add(new THREE.SphereGeometry(1, 7, 5), lam("rkStone" + sc, () => ({ color: STONE_COLS[sc] })),
+        new THREE.Matrix4().compose(V(sx, 0.1 + ss * 0.4, sz),
+          new THREE.Quaternion().setFromEuler(new THREE.Euler(r59() * 3, r59() * 3, 0)), V(ss, ss * 0.55, ss)));
+    }
+    // camp prop cluster by the tents (right edge of S2a): crates + barrel + firewood
+    b.add(boxGeo(V(-53.9, 0, 20.3), V(-53.1, 0.8, 21.1)), lam("rkCrate", () => ({ color: "#a8824e" })));
+    b.add(boxGeo(V(-52.7, 0, 20.6), V(-52.1, 0.65, 21.2)), lam("rkCrate", () => ({ color: "#a8824e" })));
+    b.add(new THREE.CylinderGeometry(0.35, 0.35, 0.9, 10), lam("rkBarrel", () => ({ color: "#6a4a2e" })), new THREE.Matrix4().makeTranslation(-52.6, 0.45, 21.9));
+    for (let i = 0; i < 5; i++) { // firewood: 3 logs + 2 on top
+      const row = i < 3 ? 0 : 1, k = i < 3 ? i : i - 3;
+      b.add(new THREE.CylinderGeometry(0.09, 0.09, 0.8, 6).rotateZ(Math.PI / 2), woodM,
+        new THREE.Matrix4().makeTranslation(-54.1 + k * 0.22, 0.09 + row * 0.17, 21.8 + (row ? 0.11 : 0)));
+    }
+  }
   // ---- telegraph poles along the line (z=-6), skipping the bridge span ----
   for (let x = -88; x <= 88; x += 18) {
     if (x > BRIDGE_X0 - 4 && x < BRIDGE_X1 + 4) continue;

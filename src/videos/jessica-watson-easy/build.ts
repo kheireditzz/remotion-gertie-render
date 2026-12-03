@@ -731,15 +731,17 @@ export const yachtGroup = (): THREE.Group => {
   mb.build(mastG);
   g.add(mastG);
   (g as THREE.Group & { userData: { mast: THREE.Group } }).userData.mast = mastG;
-  // ---- scattered gear (S5b only): tipped boxes + a barrel on deck, hidden
-  // everywhere else by world.ts ----
+  // ---- scattered gear (S5b only): tipped boxes + a barrel on the OPEN deck
+  // by the helm, where Jessica bends to pick them up — hidden everywhere else
+  // by world.ts. QA 4 Des: the old gear sat INSIDE the cabin footprint (the
+  // barrel at (0.6, 0.7) was fully inside the cabin box) and was invisible. ----
   const gear = new THREE.Group();
   const gb = new Batch();
   const boxM = lam("jwGearBox", () => ({ color: "#c9a24e" }));
   const barrelM = lam("jwGearBarrel", () => ({ color: "#3f6fb5" }));
-  gb.add(boxGeo(V(-0.4, 0, -0.35), V(0.4, 0.5, 0.35)), boxM, new THREE.Matrix4().makeTranslation(-2.2, 0.85, 0.5));
-  gb.add(boxGeo(V(-0.35, 0, -0.3), V(0.35, 0.45, 0.3)), boxM, new THREE.Matrix4().makeTranslation(2.0, 0.85, -0.6));
-  gb.add(new THREE.CylinderGeometry(0.32, 0.32, 0.8, 12), barrelM, new THREE.Matrix4().makeTranslation(0.6, 0.85, 0.7));
+  gb.add(boxGeo(V(-0.25, 0, -0.25), V(0.25, 0.5, 0.25)), boxM, new THREE.Matrix4().makeTranslation(-3.15, 0.85, 0.55));
+  gb.add(boxGeo(V(-0.22, 0, -0.22), V(0.22, 0.45, 0.22)), boxM, new THREE.Matrix4().makeTranslation(-3.1, 0.85, -0.6));
+  gb.add(new THREE.CylinderGeometry(0.28, 0.28, 0.7, 12), barrelM, new THREE.Matrix4().makeTranslation(-2.85, 0.85, 0.05));
   gb.build(gear);
   gear.visible = false;
   g.add(gear);
@@ -854,7 +856,9 @@ const buoyProp = (b: Batch, x: number, z: number) => {
 };
 
 /** giant storm waves (S1, S3, S4): big blue humps with white foam crests, built
- *  into their OWN group so the world can hide them outside the big-sea shots. */
+ *  into their OWN group so the world can hide them outside the big-sea shots.
+ *  Humps are 5-7 m tall — "a wave taller than a house" (QA 4 Des: the old
+ *  2.8-4.2 m humps read as pale hills on the horizon, not giant waves). */
 export const waveGroup = (): THREE.Group => {
   const g = new THREE.Group();
   const b = new Batch();
@@ -867,7 +871,7 @@ export const waveGroup = (): THREE.Group => {
   // z -4), so the cameras look over clear water at the yacht with giant
   // waves behind it — the "wave taller than a house" image.
   const spots: [number, number, number, number][] = [
-    [-24, -9, 7, 3.2], [-14, -8, 8, 3.8], [-4, -10, 9, 4.2], [6, -9, 8, 3.6], [16, -8, 7, 3.2], [26, -10, 6, 2.8],
+    [-24, -9, 8, 5.5], [-14, -8, 9, 6.5], [-4, -10, 10, 7.0], [6, -9, 8, 6.0], [16, -8, 8, 5.5], [26, -10, 7, 5.0],
   ];
   for (const [x, z, sx, sy] of spots) {
     const hump = new THREE.SphereGeometry(1, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2);
