@@ -102,6 +102,12 @@ import { AlexHonnoldEasy } from "./videos/alex-honnold-easy/AlexHonnoldEasy";
 import { ParradoEasy } from "./videos/parrado-easy/ParradoEasy";
 import { FPS as PRFPS, TOTAL as PRTOTAL } from "./videos/parrado-easy/story";
 import { DianaNyadEasy } from "./videos/diana-nyad-easy/DianaNyadEasy";
+import { RailroadSunKinkEasy } from "./videos/railroad-sun-kink-easy/RailroadSunKinkEasy";
+import { MichelLotitoEasy } from "./videos/michel-lotito-easy/MichelLotitoEasy";
+import { JessicaWatsonEasy } from "./videos/jessica-watson-easy/JessicaWatsonEasy";
+import { DesmondDossEasy } from "./videos/desmond-doss-easy/DesmondDossEasy";
+import { MartinStrelEasy } from "./videos/martin-strel-easy/MartinStrelEasy";
+import { JoanGintherEasy } from "./videos/joan-ginther-easy/JoanGintherEasy";
 import { Everest1953Easy } from "./videos/everest-1953-easy/Everest1953Easy";
 import { FPS as EVFPS, TOTAL as EVTOTAL } from "./videos/everest-1953-easy/story";
 import { TitanicEasy } from "./videos/titanic-easy/TitanicEasy";
@@ -110,6 +116,12 @@ import { HughGlassEasy } from "./videos/hugh-glass-easy/HughGlassEasy";
 import { FPS as HGFPS, TOTAL as HGTOTAL } from "./videos/hugh-glass-easy/story";
 import { FPS as AHFPS, TOTAL as AHTOTAL } from "./videos/alex-honnold-easy/story";
 import { FPS as DNFPS, TOTAL as DNTOTAL } from "./videos/diana-nyad-easy/story";
+import { FPS as RSKFPS, TOTAL as RSKTOTAL } from "./videos/railroad-sun-kink-easy/story";
+import { FPS as MLFPS, TOTAL as MLTOTAL } from "./videos/michel-lotito-easy/story";
+import { FPS as JWFPS, TOTAL as JWTOTAL } from "./videos/jessica-watson-easy/story";
+import { FPS as DDFPS, TOTAL as DDTOTAL } from "./videos/desmond-doss-easy/story";
+import { FPS as MSFPS, TOTAL as MSTOTAL } from "./videos/martin-strel-easy/story";
+import { FPS as JGFPS, TOTAL as JGTOTAL } from "./videos/joan-ginther-easy/story";
 import { ShackletonEasy } from "./videos/shackleton-easy/ShackletonEasy";
 import { FPS as SHFPS, TOTAL as SHTOTAL } from "./videos/shackleton-easy/story";
 import { TerryFoxEasy } from "./videos/terry-fox-easy/TerryFoxEasy";
@@ -132,6 +144,8 @@ import { NasseriAirportLong } from "./videos/nasseri-airport-long/NasseriAirport
 import { FPS as NASSERIFPS, TOTAL as NASSERITOTAL } from "./videos/nasseri-airport-long/story";
 import { MonaLisaTheftLong } from "./videos/mona-lisa-theft-long/MonaLisaTheftLong";
 import { FPS as MONALISAFPS, TOTAL as MONALISATOTAL } from "./videos/mona-lisa-theft-long/story";
+import { VirginiaHallLong } from "./videos/virginia-hall-long/VirginiaHallLong";
+import { FPS as VIRGINIAFPS, TOTAL as VIRGINIATOTAL } from "./videos/virginia-hall-long/story";
 import { ZamperiniLong } from "./videos/zamperini-long/ZamperiniLong";
 import { FPS as ZAMPERINIFPS, TOTAL as ZAMPERINITOTAL } from "./videos/zamperini-long/story";
 import { KrakatoaEasy } from "./videos/krakatoa-easy/KrakatoaEasy";
@@ -549,7 +563,67 @@ export const RemotionRoot: React.FC = () => {
         width={720}
         height={1280}
       />
-      {/* ShackletonEasy: "His Ship Was Crushed by Ice. He Brought Every Man Home Alive." (Video 44, True Toon Tales; 720x1280, 30 fps, 2471 frames = 82.4 s).
+      {/* RailroadSunKinkEasy: "He Built a Railroad With No Gaps. Then Summer Came." (Video 59, True Toon Tales; 720x1280, 30 fps, 2076 frames = 69.2 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Red Canyon 1880 (dramatisasi) — gapless rail, summer heat, track buckles like a snake, train derails + explodes, rebuilt with gaps. Standar Visual Video Referensi Rel Kereta: tekstur per benda, gradien panas, rivet, koran terbaca. PRIORITAS render sebelum batch 54-58. */}
+      <Composition
+        id="RailroadSunKinkEasy"
+        component={RailroadSunKinkEasy}
+        durationInFrames={RSKTOTAL}
+        fps={RSKFPS}
+        width={720}
+        height={1280}
+      />
+      {/* MichelLotitoEasy: "He Ate an Entire Airplane — One Kilogram at a Time." (Video 56, True Toon Tales; 720x1280, 30 fps, 2440 frames = 81.3 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Michel Lotito 1978-1980 — "Monsieur Mangetout" of Grenoble, ate a Cessna 150 (the story goes) plus 18 bicycles, 15 trolleys, 7 TVs; Guinness strangest diet (he ate the plaque too); banana + boiled egg made him sick. Kualitas Referensi: Video Es Puter. HARUS BENER-BENER MIRIP ASLI. */}
+      <Composition
+        id="MichelLotitoEasy"
+        component={MichelLotitoEasy}
+        durationInFrames={MLTOTAL}
+        fps={MLFPS}
+        width={720}
+        height={1280}
+      />
+      {/* JessicaWatsonEasy: "At 16, She Sailed Around the World — Alone." (Video 57, True Toon Tales; 720x1280, 30 fps, 2396 frames = 79.85 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Jessica Watson 2009-2010 — 16 years old, solo non-stop around the world in Ella's Pink Lady (34 ft), 210 days, ~23,000 nautical miles, via Cape Horn and the Cape of Good Hope, capsized 4 times in an Atlantic storm (10 m waves, 70 kt winds), mast snapped by a cargo ship before departure, welcomed home in Sydney Harbour, Young Australian of the Year 2011. Kualitas Referensi: Video Es Puter. HARUS BENER-BENER MIRIP ASLI. */}
+      <Composition
+        id="JessicaWatsonEasy"
+        component={JessicaWatsonEasy}
+        durationInFrames={JWTOTAL}
+        fps={JWFPS}
+        width={720}
+        height={1280}
+      />
+      {/* DesmondDossEasy: "He Saved 75 Men Without Firing a Single Shot." (Video 54, True Toon Tales; 720x1280, 30 fps, 2265 frames = 75.5 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Desmond Doss 1945 — Hacksaw Ridge, Okinawa: 75 men lowered down the cliff on a rope in ~12 hours, unarmed medic, "Lord, please help me get one more", grenade + sniper wounds, Medal of Honor from Truman, golden cliff-top callback. Kualitas Referensi: Video Es Puter. HARUS BENER-BENER MIRIP ASLI. */}
+      <Composition
+        id="DesmondDossEasy"
+        component={DesmondDossEasy}
+        durationInFrames={DDTOTAL}
+        fps={DDFPS}
+        width={720}
+        height={1280}
+      />
+      {/* MartinStrelEasy: "He Swam the Entire Amazon River — 3,273 Miles in 66 Days." (Video 55, True Toon Tales; 720x1280, 30 fps, 2397 frames = 79.9 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Martin Strel 2007 — 5,268 km down the Amazon in 66 days at 52, piranhas, caiman, anaconda, the blood buckets, the stingray that stung his son, the New York-to-London analogy, the critical-condition finish at Belém, golden dock callback. Kualitas Referensi: Video Es Puter. HARUS BENER-BENER MIRIP ASLI. */}
+      <Composition
+        id="MartinStrelEasy"
+        component={MartinStrelEasy}
+        durationInFrames={MSTOTAL}
+        fps={MSFPS}
+        width={720}
+        height={1280}
+      />
+      {/* JoanGintherEasy: "She Won the Lottery Four Times — $20 Million." (Video 58, True Toon Tales; 720x1280, 30 fps, 2181 frames = 72.7 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Joan Ginther, Bishop, Texas 1993-2010 — 4 lottery wins totalling $20.4M, two winning tickets from the same little store (Times Market), lightning-four-times analogy, the 80,000-ticket explanation, golden street callback. Kualitas Referensi: Video Es Puter. HARUS BENER-BENER MIRIP ASLI. */}
+      <Composition
+        id="JoanGintherEasy"
+        component={JoanGintherEasy}
+        durationInFrames={JGTOTAL}
+        fps={JGFPS}
+        width={720}
+        height={1280}
+      />
+      {/* ShackletonEasy: "His Ship Was Crushed by Ice. He Brought Every Man Home Alive." (Video 48, True Toon Tales; 720x1280, 30 fps, 2471 frames = 82.4 s).
           EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Shackleton 1914-1917 — Endurance trapped in Weddell pack ice Jan 1915, crushed 27 Oct 1915, sank 21 Nov 1915, 28 men camped on the ice, three lifeboats to Elephant Island Apr 1916, James Caird 800 miles to South Georgia, mountain crossing, ALL 28 rescued Aug 1916. Kualitas Referensi: Video Es Puter. HARUS BENER-BENER MIRIP ASLI. */}
       <Composition
         id="ShackletonEasy"
@@ -786,6 +860,16 @@ export const RemotionRoot: React.FC = () => {
         component={MonaLisaTheftLong}
         durationInFrames={MONALISATOTAL}
         fps={MONALISAFPS}
+        width={1920}
+        height={1080}
+      />
+      {/* VirginiaHallLong: "The Spy With the Wooden Leg the Nazis Could Never Catch." (Long 6, True Toon Tales; 1920x1080, 30 fps, 6641 frames = 221.35 s, voice 221.352 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Virginia Hall, France 1941-1944 — the Heckler network in Lyon, Barbie's wanted posters, the Mauzac escape, the snowy Pyrenees climb on her wooden leg Cuthbert, the old-peasant-woman disguise, the derailed train + blown bridges, the Distinguished Service Cross, the CIA centre. Kualitas Referensi: Video Es Puter. */}
+      <Composition
+        id="VirginiaHallLong"
+        component={VirginiaHallLong}
+        durationInFrames={VIRGINIATOTAL}
+        fps={VIRGINIAFPS}
         width={1920}
         height={1080}
       />
