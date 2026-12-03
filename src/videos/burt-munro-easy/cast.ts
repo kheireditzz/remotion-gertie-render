@@ -227,19 +227,28 @@ const PITS_CROWD: [number, number][] = [
   [66, -12], [70, -16], [74, -11], [78, -15], [84, -12], [88, -16], [92, -11],
   [68, 14], [72, 18], [76, 13], [80, 17], [86, 14], [90, 18], [94, 13],
 ];
-/** the finish-line crowd: 16 people cheering by the record board */
+/** the finish-line crowd: 16 people cheering by the record board — TIGHT cluster
+ *  (x 442..449, z -4.5..-2.5) right behind the bike, so all 16 fit one 9:16
+ *  finish/end-card frame from a +z camera (QA stills 3 Dec: the old spread
+ *  x 432..454, z +/-8..19 left the crowd off-frame in every direction). */
 const FINISH_CROWD: [number, number][] = [
-  [432, -12], [436, -15], [440, -11], [444, -14], [448, -11], [452, -14],
-  [434, 8], [438, 12], [442, 8], [446, 12], [450, 8], [454, 12],
-  [436, 18], [444, 19], [440, -18], [448, -19],
+  [442, -2.5], [444, -2.5], [446, -2.5], [448, -2.5],
+  [443, -3.5], [445, -3.5], [447, -3.5], [449, -3.5],
+  [442.5, -4.5], [444.5, -4.5], [446.5, -4.5], [448.5, -4.5],
+  [443, -2.5], [445, -2.5], [447, -2.5], [449, -2.5],
 ];
-/** the timing officials: 4 behind the officials table at the finish */
-const OFFICIALS_POS: [number, number][] = [[424, -10], [426, -10.5], [428, -10], [425.5, -11]];
+/** the timing officials: 4 behind the officials table at the finish (table now
+ *  at x 434..438, z -9..-7, beside the record board — QA stills 3 Dec) */
+const OFFICIALS_POS: [number, number][] = [[436, -10], [438, -10.5], [440, -10], [437, -11]];
 
-/** Burt, wherever he is. Riding: he SITS in the open cockpit (feet at the
- *  cockpit rim, head + shoulders above the shell — like Lindbergh in the
- *  cockpit), leaning forward hard (headTilt 0.35) so he reads as lying flat
- *  on the torpedo. Standing: feet on the ground, whole and readable. */
+/** Burt, wherever he is. Riding: he SITS in the open cockpit (seat y +0.55,
+ *  z 0 — centred IN the torpedo, whose shell hides the legs + torso) with the
+ *  torso leaning toward the nose (tilt 12) and the head tilted forward
+ *  (headTilt 0.5), so his full head + a shoulder sliver show above the shell.
+ *  The seat height is load-bearing: the sitting Burt is only 1.10 m tall
+ *  (crown = seat+1.10), the shell top is y 1.12 — seat +0.15 left only 13 cm
+ *  of cap above the shell and Burt was invisible (QA stills rounds 2-3).
+ *  Standing: feet on the ground, whole and readable. */
 const burt = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, headTilt = 0, wave = 0, hammer = false) => {
   const swaps = [HOOK_END / FPS, BADHEART / FPS, SCOUT1920 / FPS, PISTONS / FPS, TORPEDO / FPS, THROTTLE / FPS, LUCKILY / FPS, UNLUCKILY / FPS, WOBBLE / FPS, HELD / FPS, TIMED / FPS, RECORD184 / FPS, STANDS / FPS, SUBSCRIBE / FPS];
   const at = burtAt(f);
@@ -247,7 +256,7 @@ const burt = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, headTi
   const okey = "burt";
   if (at.riding) {
     out.places.push(person(cam, { i: 2600, o, okey }, at.x, at.y, at.z, { side: false, mirror: false },
-      { mode: "sit", expr, blink: lidAt(t, 2600, swaps), headTilt }, {}));
+      { mode: "sit", expr, blink: lidAt(t, 2600, swaps), headTilt: 0.5, tilt: 12 }, {}));
   } else {
     out.places.push(person(cam, { i: 2600, o, okey }, at.x, at.y, at.z, { side: false, mirror: false },
       { mode: "stand", expr, blink: lidAt(t, 2600, swaps), headTilt, wave, prop: hammer ? ["hammer", 0] : null }, {}));

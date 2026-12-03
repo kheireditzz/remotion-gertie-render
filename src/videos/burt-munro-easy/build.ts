@@ -627,9 +627,12 @@ const sandTex = () => ctex("sandHD", 512, 512, (g, r) => {
     g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(170, y + (r() - 0.5) * 30, 340, y + (r() - 0.5) * 30, 512, y); g.stroke();
   }
 });
-/** canyon strata: horizontal layered bands, wavy edges, speckle — red/orange/brown */
+/** canyon strata: horizontal layered bands, wavy edges, speckle — MUTED pale
+ *  dusty browns/greys, low contrast: the Bonneville ranges are a hazy horizon
+ *  band, never a saturated striped wall (Video 64 QA stills 3 Dec: the old
+ *  red/orange bands filled the finish + golden frames like a billboard). */
 const strataTex = (key: string) => ctex(key, 512, 512, (g, r) => {
-  const bands = ["#a83c22", "#c65a2a", "#d87a3a", "#8a3a26", "#e09858", "#7a3020", "#c05a30"];
+  const bands = ["#9a7a62", "#8a6a55", "#a88a70", "#7a5a48", "#96806a", "#86705c", "#8f7a66"];
   let y = 0, i = 0;
   while (y < 512) {
     const h = 34 + r() * 52;
@@ -637,12 +640,28 @@ const strataTex = (key: string) => ctex(key, 512, 512, (g, r) => {
     g.beginPath(); g.moveTo(0, y);
     for (let x = 0; x <= 512; x += 32) g.lineTo(x, y + Math.sin(x * 0.02 + i) * 4 + (r() - 0.5) * 5);
     g.lineTo(512, y + h); g.lineTo(0, y + h); g.closePath(); g.fill();
-    g.fillStyle = "rgba(0,0,0,0.14)"; g.fillRect(0, y + h - 4, 512, 4); // shadow line under each band
+    g.fillStyle = "rgba(0,0,0,0.08)"; g.fillRect(0, y + h - 4, 512, 4); // shadow line under each band
     for (let k = 0; k < 90; k++) { // speckle per band
-      g.fillStyle = r() < 0.5 ? "rgba(255,220,180,0.10)" : "rgba(60,20,10,0.12)";
+      g.fillStyle = r() < 0.5 ? "rgba(255,220,180,0.06)" : "rgba(60,20,10,0.08)";
       g.fillRect(r() * 512, y + r() * h, 2 + r() * 4, 1 + r() * 2);
     }
     y += h; i++;
+  }
+});
+/** shed planks: vertical weatherboard planks, warm brown, grain + seams + nails —
+ *  the shed interior must never read as a flat painted wall (Video 64 QA stills). */
+const shedPlankTex = () => ctex("shedPlank", 256, 256, (g, r) => {
+  g.fillStyle = "#9a7a52"; g.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 4; i++) {
+    const x0 = i * 64;
+    g.fillStyle = i % 2 ? "#a08254" : "#947449"; g.fillRect(x0, 0, 64, 256);
+    g.fillStyle = "rgba(60,40,20,0.55)"; g.fillRect(x0, 0, 3, 256); // seam
+    for (let k = 0; k < 14; k++) { // grain streaks
+      g.fillStyle = r() < 0.5 ? "rgba(120,90,50,0.25)" : "rgba(190,160,110,0.20)";
+      g.fillRect(x0 + 6 + r() * 50, r() * 256, 2, 20 + r() * 60);
+    }
+    g.fillStyle = "rgba(50,35,18,0.6)"; // nail dots
+    g.fillRect(x0 + 30, 30, 4, 4); g.fillRect(x0 + 30, 220, 4, 4);
   }
 });
 /** rail steel: dark steel with a lengthwise highlight */
@@ -1037,7 +1056,8 @@ export const buildBurtMunro = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [])
   const coneM = lam("bmCone", () => ({ color: "#e8641e" }));
   const woodM = lam("bmWood", () => ({ color: "#8a6a44" }));
   const woodDark = lam("bmWoodDark", () => ({ color: "#5a4632" }));
-  const shedWall = lam("bmShedWall", () => ({ color: "#9a7a52" }));
+  const shedWall = lam("bmShedWall", () => ({ map: shedPlankTex() })); // plank texture (tile 2 m)
+  const shedWallFlat = lam("bmShedWallFlat", () => ({ color: "#9a7a52" })); // gables (tri UVs would fan the planks)
   const shedRoof = lam("bmShedRoof", () => ({ color: "#6a6a72" }));
   const steelM = lam("bmSteel", () => ({ color: "#4a4a52" }));
   const tentM = lam("bmTent", () => ({ color: "#d8cfae" }));
@@ -1051,13 +1071,13 @@ export const buildBurtMunro = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [])
   //      + lathe inside stay visible; corrugated roof, plank walls ----
   {
     const sx = -28, sz = -12, w = 8, d = 5.5, h = 3.0, rh = 1.6;
-    // back + side walls (front open)
-    b.add(boxGeo(V(sx - w / 2, 0, sz - d / 2), V(sx + w / 2, h, sz - d / 2 + 0.15)), shedWall);
-    b.add(boxGeo(V(sx - w / 2, 0, sz - d / 2), V(sx - w / 2 + 0.15, h, sz + d / 2)), shedWall);
-    b.add(boxGeo(V(sx + w / 2 - 0.15, 0, sz - d / 2), V(sx + w / 2, h, sz + d / 2)), shedWall);
-    // gable triangles (back + front)
-    b.add(tri(V(sx - w / 2, h, sz - d / 2), V(sx + w / 2, h, sz - d / 2), V(sx, h + rh, sz - d / 2)), shedWall);
-    b.add(tri(V(sx + w / 2, h, sz + d / 2), V(sx - w / 2, h, sz + d / 2), V(sx, h + rh, sz + d / 2)), shedWall);
+    // back + side walls (front open) — plank texture, tiled every 2 m
+    b.add(boxGeo(V(sx - w / 2, 0, sz - d / 2), V(sx + w / 2, h, sz - d / 2 + 0.15), 2), shedWall);
+    b.add(boxGeo(V(sx - w / 2, 0, sz - d / 2), V(sx - w / 2 + 0.15, h, sz + d / 2), 2), shedWall);
+    b.add(boxGeo(V(sx + w / 2 - 0.15, 0, sz - d / 2), V(sx + w / 2, h, sz + d / 2), 2), shedWall);
+    // gable triangles (back + front) — flat, the tri UVs would fan the planks
+    b.add(tri(V(sx - w / 2, h, sz - d / 2), V(sx + w / 2, h, sz - d / 2), V(sx, h + rh, sz - d / 2)), shedWallFlat);
+    b.add(tri(V(sx + w / 2, h, sz + d / 2), V(sx - w / 2, h, sz + d / 2), V(sx, h + rh, sz + d / 2)), shedWallFlat);
     // roof: two slanted slabs + ridge cap
     b.add(quad(V(sx - w / 2 - 0.3, h - 0.1, sz + d / 2 + 0.3), V(sx + w / 2 + 0.3, h - 0.1, sz + d / 2 + 0.3), V(sx + w / 2 + 0.3, h + rh, sz), V(sx - w / 2 - 0.3, h + rh, sz)), shedRoof);
     b.add(quad(V(sx + w / 2 + 0.3, h - 0.1, sz - d / 2 - 0.3), V(sx - w / 2 - 0.3, h - 0.1, sz - d / 2 - 0.3), V(sx - w / 2 - 0.3, h + rh, sz), V(sx + w / 2 + 0.3, h + rh, sz)), shedRoof);
@@ -1071,6 +1091,27 @@ export const buildBurtMunro = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [])
     for (let i = 0; i < 5; i++) {
       b.add(boxGeo(V(sx - w / 2 + 0.4 + i * 0.45, 1.7, sz - d / 2 + 0.3), V(sx - w / 2 + 0.7 + i * 0.45, 2.1, sz - d / 2 + 0.55)), steelM);
     }
+    // HARUS BANYAK — the shed must read as a 40-year workshop, never an empty
+    // room (Video 64 QA stills 3 Dec: one bench + one flat wall). Second shelf
+    // with jars/cans, hanging tools, tyre stack + leaning gas pipes in the corner.
+    b.add(boxGeo(V(sx + 1.2, 1.6, sz - d / 2 + 0.2), V(sx + w / 2 - 0.3, 1.68, sz - d / 2 + 0.6)), woodM);
+    for (let i = 0; i < 4; i++) {
+      b.add(boxGeo(V(sx + 1.4 + i * 0.55, 1.7, sz - d / 2 + 0.3), V(sx + 1.65 + i * 0.55, 2.0 + (i % 2) * 0.15, sz - d / 2 + 0.55)), i % 2 ? steelM : woodDark);
+    }
+    for (let i = 0; i < 5; i++) { // hanging wrenches/saws on the back wall
+      b.add(boxGeo(V(sx - 3.4 + i * 0.7, 1.1 + (i % 2) * 0.3, sz - d / 2 + 0.18), V(sx - 3.2 + i * 0.7, 1.9 + (i % 2) * 0.3, sz - d / 2 + 0.28)), steelM);
+    }
+    const tyreM = lam("bmTyre", () => ({ color: "#2a2a2e" }));
+    for (let i = 0; i < 3; i++) { // tyre stack in the west corner
+      b.add(new THREE.CylinderGeometry(0.32, 0.32, 0.18, 12), tyreM,
+        new THREE.Matrix4().makeTranslation(sx - w / 2 + 0.7, 0.1 + i * 0.18, sz + d / 2 - 0.8));
+    }
+    for (let i = 0; i < 4; i++) { // gas pipes leaning in the east corner
+      b.add(new THREE.CylinderGeometry(0.05, 0.05, 1.4, 8), steelM,
+        new THREE.Matrix4().compose(V(sx + w / 2 - 0.6, 0.7, sz + d / 2 - 0.9 + i * 0.16),
+          new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, 0.3)), V(1, 1, 1)));
+    }
+    b.add(boxGeo(V(sx - 1.2, 0, sz + d / 2 - 1.1), V(sx - 0.4, 0.45, sz + d / 2 - 0.3)), woodM); // crate/stool by the bench
   }
   // ---- Invercargill houses (weatherboard, 1960s) behind the shed + along the road ----
   house(b, -52, -42, 0.15, 8, 7, 7, 0);
@@ -1087,9 +1128,10 @@ export const buildBurtMunro = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [])
   b.add(boxGeo(V(-42, 0.35, 15.95), V(8, 0.45, 16.05)), woodM);
   // ---- Bonneville Salt Flats: the big white plain (x 35..620) ----
   b.add(boxGeo(V(35, -0.4, -300), V(620, 0.05, 300), 12), saltM);
-  // course: two dark marker lines + orange cones along the run (z = +/-3.5)
+  // course: two thin marker lines + orange cones along the run (z = +/-3.5) —
+  // narrow (0.14 m) so they read as track markings, never as black cables
   for (const s of [-3.5, 3.5] as const) {
-    b.add(boxGeo(V(40, 0.06, s - 0.12), V(450, 0.09, s + 0.12)), saltLine);
+    b.add(boxGeo(V(40, 0.06, s - 0.07), V(450, 0.09, s + 0.07)), saltLine);
   }
   for (let x = 50; x <= 440; x += 50) {
     for (const s of [-3.5, 3.5] as const) {
@@ -1114,18 +1156,22 @@ export const buildBurtMunro = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [])
     board.position.set(bx, 2.9, 0);
     root.add(board);
   }
-  // ---- distant mountains: layered brown/grey ridges with strata, far + hazed ----
+  // ---- distant mountains: LOW (6-10 m) pale BOXES only, FAR (x 640-720) + hazed —
+  //  a thin horizon band, never a wall. NO ridge triangles: the old 200-340 m
+  //  wide vertical triangles faced the finish cameras as giant striped walls
+  //  (QA stills round 2: the golden frame's whole background was one orange
+  //  striped wall; a triangle edge also drew the faint grey rectangle in the
+  //  wobble sky). The boxes' 18 m faces read as low hazy mesas. ----
   const ridgeM = lam("bmRidge", () => ({ map: strataTex("bmStrata") }));
   const ridgeM2 = lam("bmRidge2", () => ({ map: strataTex("bmStrata2") }));
   const ridge = (x: number, z: number, w: number, h: number, m: THREE.Material) => {
     b.add(boxGeo(V(x - w / 2, -0.5, z - 9), V(x + w / 2, h, z + 9), 8), m);
-    b.add(tri(V(x - w / 2, h * 0.4, z), V(x + w / 2, h * 0.4, z), V(x, h * 1.5, z)), m);
   };
-  ridge(520, -230, 260, 26, ridgeM);
-  ridge(540, 210, 300, 32, ridgeM2);
-  ridge(590, -60, 180, 20, ridgeM);
-  ridge(470, 260, 220, 22, ridgeM);
-  ridge(500, -40, 140, 16, ridgeM2);
+  ridge(660, -260, 300, 8, ridgeM);
+  ridge(680, 220, 340, 10, ridgeM2);
+  ridge(650, -60, 200, 7, ridgeM);
+  ridge(660, 280, 260, 8, ridgeM);
+  ridge(700, 40, 220, 6, ridgeM2);
   // ---- Bonneville pits: 3 tents + a 1960s pickup + fuel drums ----
   const tent = (x: number, z: number, m: THREE.Material, w = 5, h = 2.6) => {
     b.add(boxGeo(V(x - w / 2, 0.05, z - 2), V(x + w / 2, h * 0.55, z + 2)), m);
@@ -1151,9 +1197,10 @@ export const buildBurtMunro = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [])
     b.add(new THREE.CylinderGeometry(0.4, 0.4, 1.0, 10), lam("bmDrum", () => ({ color: "#7a3a2a" })),
       new THREE.Matrix4().makeTranslation(68 + (i % 3) * 1.1, 0.55, -10 + Math.floor(i / 3) * 1.1));
   }
-  // officials table at the finish (timing crew)
-  b.add(boxGeo(V(424, 0.05, -8.5), V(428, 0.8, -6.5)), woodM);
-  b.add(boxGeo(V(424.2, 0.8, -8.3), V(427.8, 0.9, -6.7)), woodDark);
+  // officials table at the finish (timing crew) — beside the record board so the
+  // officials + table + board + crowd all fit one 9:16 finish frame (QA stills)
+  b.add(boxGeo(V(434, 0.05, -9), V(438, 0.8, -7)), woodM);
+  b.add(boxGeo(V(434.2, 0.8, -8.8), V(437.8, 0.9, -7.2)), woodDark);
   // ---- trees + bushes + rocks (HARUS BANYAK — Invercargill green, salt edge dry) ----
   for (let i = 0; i < 16; i++) { // round trees around the shed + houses
     const x = -68 + r() * 90, z = (r() < 0.5 ? -1 : 1) * (30 + r() * 24);
@@ -1175,11 +1222,8 @@ export const buildBurtMunro = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [])
     b.add(new THREE.SphereGeometry(1, 9, 7), rockM,
       new THREE.Matrix4().compose(V(x, s * 0.25, z), new THREE.Quaternion(), V(s, s * 0.6, s)));
   }
-  for (let i = 0; i < 12; i++) { // salt rocks at the course edge
-    const x = 45 + r() * 380, z = (r() < 0.5 ? -1 : 1) * (30 + r() * 60), s = 0.3 + r() * 0.8;
-    b.add(new THREE.SphereGeometry(1, 9, 7), rockM,
-      new THREE.Matrix4().compose(V(x, 0.05 + s * 0.25, z), new THREE.Quaternion(), V(s, s * 0.55, s)));
-  }
+  // Bonneville salt is EMPTY — no rocks on the course: the old salt-edge rocks
+  // read as floating dark blobs on the horizon in the tracking shots (QA stills).
   b.build(root);
   // ---- the two bikes + the record board + the workbench (posed per frame in world.ts) ----
   const scout = scoutGroups();

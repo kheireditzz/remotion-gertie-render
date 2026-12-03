@@ -14,8 +14,10 @@
 //   weatherboard houses behind (z -46..-40) + across the road (z 34..36).
 // - Bonneville Salt Flats: x 35..620, white salt, course centreline z=0, marker
 //   lines z=+/-3.5, START banner x=55, FINISH banner x=430, tents + pickup at
-//   x 68..92, officials table (424..428, z -8.5..-6.5), record board (438,-7).
-//   Distant mountains: ridges x 470..590, z +/-40..260.
+//   x 68..92, officials table (434..438, z -9..-7) + record board (438,-7),
+//   finish crowd clustered tight x 442..449, z -4.5..-2.5 behind the bike.
+//   Distant mountains: LOW pale ridges x 560..590, h 8-12 m — a hazy horizon
+//   band, never a wall (QA stills 3 Dec).
 // - The Scout (stock 1920): parked in the yard at (-18, 0, 6), S2-S3.
 // - The Munro Special: S1 hook at x 180..250 (flash-forward at speed); S3 in the
 //   shed at (-24, 0, -7) as the finished shell; S4 start line x=55, launches at
@@ -33,9 +35,16 @@
 //
 // RIG CHECK (every script action: BISA, or "Stage it as" — skill 3d-video-studio):
 // - "lay flat on a motorcycle" -> the rig has NO prone mode; staged as Burt
-//   SITTING in the open cockpit with a strong forward lean (headTilt 0.35), head
-//   + shoulders above the shell, low tracking camera — reads as lying flat on
-//   the torpedo at speed (like Lindbergh in the cockpit). BISA (sit + lean).
+//   SITTING in the open cockpit (seat y +0.55, z 0 — centred IN the torpedo,
+//   whose 1.0 m shell hides the legs + torso) with the torso leaning toward
+//   the nose (tilt 12 in cast.ts) and the head tilted forward (headTilt 0.5) —
+//   the FULL head + a shoulder sliver above the shell, low tracking camera.
+//   The numbers matter: the sitting Burt is only 1.10 m tall (crown = seat +
+//   1.10); the shell top is y 1.12. Seat +0.15 (rounds 2-3) left only 13 cm of
+//   cap above the shell — Burt was invisible in hook/wobble/launch. Seat
+//   +0.55 (round 1) showed him big and clear; z 0 (not +0.55) keeps the body
+//   hidden. tilt 30 was never the problem (the head's radius from the hips is
+//   only 328 design units — tilt 30 keeps it on the 600 px canvas).
 // - "cast pistons from gas pipes" -> Burt at the lathe/workbench, piston prop in
 //   hand, lathe spinning — BISA (stand + prop + lean).
 // - "carved connecting rods" -> Burt files a rod at the bench — BISA (stand + prop).
@@ -159,25 +168,34 @@ const lerpKeys = (keys: [number, number][], f: number): number => {
 };
 // bike centre x keys (hard cuts at shot boundaries hide the repositioning,
 // like the Lindbergh plane: S1 hook flash-forward -> S3 shell in the shed ->
-// S4 start line -> the run -> the finish)
+// S4 start line -> the run -> the finish). The [979,-24] hold key is ESSENTIAL:
+// without it lerpKeys drifts the bike from -24 to 55 DURING S3 (QA stills
+// round 2: at f850 the shell was at x 40, off-frame in S3c).
 const BIKE_X: [number, number][] = [
-  [0, 180], [119, 250], [231, 250], [232, -24], [508, -24], [980, 55], [1093, 62],
+  [0, 180], [119, 250], [231, 250], [232, -24], [508, -24], [979, -24], [980, 55], [1093, 62],
   [1134, 90], [1250, 200], [1302, 240], [1450, 310], [1630, 380], [1750, 432],
   [1880, 445], [2107, 445],
+];
+// bike centre z keys: on the course centreline (z 0) everywhere EXCEPT the shed
+// segment (f 232..980), where the finished shell stands in the shed yard at
+// z -7 (SCRIPT.md: "shell in the shed at (-24, 0, -7)") — QA stills round 2
+// showed the shell off-frame right in S3c because bikeAt always returned z 0.
+const BIKE_Z: [number, number][] = [
+  [0, 0], [231, 0], [232, -7], [979, -7], [980, 0], [2107, 0],
 ];
 const BIKE_Y: [number, number][] = [
   [0, 0], [2107, 0],
 ];
 export type BikeState = { x: number; y: number; z: number; roll: number; pitch: number; visible: boolean };
 export const bikeAt = (f: number): BikeState => {
-  const x = lerpKeys(BIKE_X, f), y = lerpKeys(BIKE_Y, f);
+  const x = lerpKeys(BIKE_X, f), y = lerpKeys(BIKE_Y, f), z = lerpKeys(BIKE_Z, f);
   // pitch: nose-up on the launch (1093-1134), nose-down braking at the finish (1750-1880)
   let pitch = 0;
   if (f >= 1093 && f < 1134) pitch = 0.03 * smooth((f - 1093) / 20) * (1 - smooth((f - 1114) / 20));
   if (f >= 1750 && f < 1880) pitch = -0.02 * smooth((f - 1750) / 40);
   // the Special is hidden in S2 (the stock Scout is the bike there)
   const visible = !(f >= 231 && f < 508);
-  return { x, y, z: 0, roll: wobbleAt(f), pitch, visible };
+  return { x, y, z, roll: wobbleAt(f), pitch, visible };
 };
 /** Burt's position: in the cockpit (sit) while riding, standing in the yard /
  *  at the workbench / at the finish. The cockpit seat is ~0.55 m above the bike
@@ -190,8 +208,8 @@ export const burtAt = (f: number): { x: number; y: number; z: number; riding: bo
   if (f >= 660 && f < 800) return { x: -27.2, y: 0, z: -8.2, riding: false, lifted: false }; // at the bench, piston in hand
   if (f >= 800 && f < 980) return { x: -22, y: 0, z: -4, riding: false, lifted: false }; // stepping back from the finished shell
   if (f >= 980 && f < 1093) return { x: 52, y: 0, z: 2.2, riding: false, lifted: false }; // beside the Special at the start
-  if (f >= 1750) return { x: 441, y: 0, z: 3, riding: false, lifted: false }; // standing proud at the finish
-  return { x: bk.x - 0.25, y: bk.y + 0.55, z: 0.55, riding: true, lifted: false }; // in the cockpit (S1/S4-launch/S5/S6/S7-run) — z 0.55 puts the card just outside the shell (half-width 0.45) so it is never clipped by it
+  if (f >= 1750) return { x: 441, y: 0, z: -1.5, riding: false, lifted: false }; // standing proud at the finish, in front of the crowd
+  return { x: bk.x - 0.25, y: bk.y + 0.55, z: 0, riding: true, lifted: false }; // in the cockpit (S1/S4-launch/S5/S6/S7-run) — seat +0.55, z 0 (centred IN the shell): the sitting Burt is only 1.10 m tall (crown = seat+1.10), the shell top is y 1.12, so seat +0.55 puts his FULL head (crown 1.65, chin 1.17) + a shoulder sliver above the torpedo while the shell hides the torso + legs. Seat +0.15 (round 2/3) left only 13 cm of cap peeking out — Burt was invisible in hook/wobble/launch. z 0 (not +0.55) is what hides the body: round 1's seat +0.55 with z +0.55 put the card IN FRONT of the shell, so the whole torso showed — like sitting on a horse.
 };
 
 // ---------------- shots ----------------
@@ -262,9 +280,13 @@ const S2b = (f: number) => dolly([-25, 2.4, 12], [-17, 1.2, 6], pushK(f, 380, 0.
 // S3 shed action: medium on the workbench — Burt hammering, lathe, pistons (S3a);
 // close-up of the piston in his hand (S3b glides in at 660f); then the finished
 // torpedo shell in the yard, Burt stepping back proudly (S3c, cut at 800f).
-const S3a = (f: number) => dolly([-28, 2.4, -2.5], [-28, 1.1, -9.5], pushK(f, 508, 0.0015), { fov: 44 });
-const S3b = (f: number) => dolly([-29.5, 1.9, -6.2], [-27.8, 1.0, -9.2], pushK(f, 660, 0.0018), { fov: 40 });
-const S3c = (f: number) => dolly([-33, 2.6, 3], [-24, 0.8, -7], pushK(f, 800, 0.0012), { fov: 46 });
+// S3a/S3b are 3/4 views from the front-left AIMED AT BURT (QA stills round 2:
+// the old S3a look put Burt at +12.7 deg off-axis — at the frame edge, invisible;
+// the old S3b look put him at +11 deg). S3c looks between the shell (-24,-7)
+// and Burt (-22,-4) so both are in frame.
+const S3a = (f: number) => dolly([-32, 2.4, -2], [-27.8, 1.0, -9.0], pushK(f, 508, 0.0015), { fov: 44 });
+const S3b = (f: number) => dolly([-30.5, 1.8, -5.5], [-27.4, 1.0, -8.4], pushK(f, 660, 0.0018), { fov: 40 });
+const S3c = (f: number) => dolly([-33, 2.6, 3], [-23, 0.8, -6], pushK(f, 800, 0.0012), { fov: 46 });
 // S4 start — Bonneville. S4a: the start line wide (torpedo, tents, crowd, START
 // banner). S4b (cut at THROTTLE 1093f): low angle as the torpedo launches.
 const S4a = (f: number) => dolly([40, 6, 24], [58, 1, 0], pushK(f, 980, 0.0012), { fov: 52 });
@@ -280,11 +302,16 @@ const S5b = (f: number) => { const bk = bikeAt(f); return dolly([bk.x - 3.2, 2.0
 const S6a = (f: number) => { const bk = bikeAt(f); return dolly([bk.x - 13, 3.2, 13], [bk.x + 3, 1, 0], pushK(f, 1302, 0.0012), { fov: 50 }); };
 const S6b = (f: number) => { const bk = bikeAt(f); return dolly([bk.x - 4.2, 1.7, 5.2], [bk.x, 0.8, 0], pushK(f, 1450, 0.0015), { fov: 42 }); };
 // S7 finish: low tracking to the line (S7a); then the officials + the record
-// board + Burt standing proud (S7b, cut at 1750f).
+// board + Burt standing proud (S7b, cut at 1750f). S7b sits 10 m before the
+// FINISH banner and looks through the gate at the bike + Burt + board + the
+// tight finish crowd (QA stills 3 Dec: the old S7b put the pole centre-frame,
+// Burt + the crowd off-frame right, and a striped mountain wall behind).
 const S7a = (f: number) => { const bk = bikeAt(f); return dolly([bk.x - 11, 2.4, 11], [bk.x + 4, 1, 0], pushK(f, 1630, 0.0012), { fov: 44 }); };
-const S7b = (f: number) => dolly([424, 3.2, 10], [440, 1.5, -3], pushK(f, 1750, 0.0012), { fov: 44 }); // pulled back from the FINISH poles (7.8 m) so the gate reads as a gate, not a lens obstruction
-// S8 callback: golden hour wide — Burt + the torpedo + the cheering crowd.
-const S8a = (f: number) => dolly([429, 4.2, 17], [445, 1.5, 0], pushK(f, 1880, 0.0012), { fov: 46 });
+const S7b = (f: number) => dolly([420, 2.0, 10], [439, 1.2, -2], pushK(f, 1750, 0.0012), { fov: 50 }); // LOW (y 2.0) so the sight line to the board's "184.087" passes UNDER the FINISH banner (QA stills round 2: the old y 3.4 camera hid the number behind the banner); look centred on Burt + crowd so they are not at the frame edge
+// S8 callback: golden hour — Burt + the torpedo + the cheering crowd, close
+// enough that Burt reads BIG (QA stills 3 Dec: the old wide S8a left Burt +
+// the bike tiny against a striped wall).
+const S8a = (f: number) => dolly([432, 2.8, 9], [444, 1.3, -1], pushK(f, 1880, 0.0012), { fov: 46 });
 
 const CAMS: Record<number, Key[]> = {
   1: [
