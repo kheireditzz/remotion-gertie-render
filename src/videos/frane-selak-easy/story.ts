@@ -354,10 +354,17 @@ export const franeRunAt = (f: number, k: number): { x: number; z: number; moving
   const u = smooth((f - Y1973) / 55);
   return { x: 13 + 8 * u, z: 10, moving: u < 0.995 };
 };
-/** the 1995 Zagreb bus drives toward Frane (1183-1220f) and stops just short of him. */
+/** the 1995 Zagreb bus drives toward Frane (1183-1220f) and stops with its
+ *  nose just short of him (centre z=9.5, front bumper z≈13.3, Frane at z=14).
+ *  FIX 3 Des 2026 (Video 42 re-render): the bus used to drive to z=13, so its
+ *  7.5 m body ran THROUGH Frane's spot and up to ~1 m from the S4c lens —
+ *  frames t=41-42 s were nothing but a flat blue panel. Stopping at z=9.5
+ *  keeps Frane between the camera and the bus for the whole shot, so he
+ *  stays visible while the bus still reads as knocking him down (flash +
+ *  kick + sit-dazed pose fire at KNOCKED, f=1220). */
 export const busCityAt = (f: number): { z: number } => {
   const u = smooth((f - 1183) / 37);
-  return { z: 2 + 11 * u };
+  return { z: 2 + 7.5 * u };
 };
 /** the UN truck approaches on the mountain road (1261-1321f) and stops. */
 export const truckAt = (f: number): { x: number } => {
@@ -499,7 +506,11 @@ const S3c2 = (f: number) => dolly([24, 2.2, -22], [28, 0.5, -30], pushK(f, 910, 
 // mountain cliff — the truck, the jump, the plunge, Frane clinging to the tree.
 const S4a = (f: number) => { const p = franeRunAt(f, 0); return dolly([p.x + 7, 2.4, 14.5], [p.x - 2, 1.4, 10], pushK(f, 1021, 0.0012), { fov: 46 }); };
 const S4b = (f: number) => { const p = franeRunAt(f, 1); return dolly([p.x + 7, 2.4, 14.5], [p.x - 2, 1.4, 10], pushK(f, 1100, 0.0012), { fov: 46 }); };
-const S4c = (f: number) => dolly([49, 2.2, 18], [55, 1.2, 12], pushK(f, 1183, 0.0015), { fov: 46 });
+// S4c: the Zagreb street — the bus approaches and knocks Frane down.
+// FIX 3 Des 2026: camera pulled back 1 m and out 1.5 m (was [49,2.2,18]) so
+// the stopped bus (nose z≈13.3) stays a full bus-length from the lens and
+// can never fill the frame; Frane (z=14) stays between camera and bus.
+const S4c = (f: number) => dolly([48, 2.4, 19.5], [55, 1.2, 12], pushK(f, 1183, 0.0015), { fov: 46 });
 const S4d1 = (f: number) => dolly([-44, 3, -44], [-54, 1.5, -55], pushK(f, 1261, 0.0012), { fov: 48 });
 const S4d2 = (f: number) => dolly([-41, 4.5, -49], [-48.5, -4, -60], pushK(f, 1336, 0.0012), { fov: 52 });
 // S4d3: straight down into the gorge — the car falls 300 feet, nose-down,
