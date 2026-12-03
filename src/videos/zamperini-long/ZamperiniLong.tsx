@@ -8,7 +8,7 @@
 // Post chain: InkPass (world ink lines, own pass) -> [NEUTRAL tone mapping + colour grade], MSAA 0.
 // One three.js world (world.ts) posed per frame from the story timeline (story.ts).
 // Place changes crossfade by stacking a second canvas for the fade frames; the hook ends on a 4-frame white flash.
-// 16:9 LANDSCAPE: ThreeCanvas 1920x1080, cameras framed wide (Salon Carré, Paris street, Florence, the modern Louvre).
+// 16:9 LANDSCAPE: ThreeCanvas 1920x1080, cameras framed wide (Berlin stadium, Funafuti airfield, the Pacific raft, Kwajalein beach, the POW camps, the homecoming street, the torch track).
 import React, { useMemo } from "react";
 import type { PerspectiveCamera } from "three";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";

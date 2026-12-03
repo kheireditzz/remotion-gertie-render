@@ -1,13 +1,12 @@
 // Timeline of the Zamperini long — "He Survived 47 Days at Sea, Then Two Years in a Prison Camp."
-// (Long 6, True Toon Tales). Louis Zamperini, 1936-1945: the Olympic runner who became
+// (Long 7, True Toon Tales). Louis Zamperini, 1936-1945: the Olympic runner who became
 // a B-24 bombardier, survived 47 days adrift on a raft in the Pacific, then two years
 // as a POW (Kwajalein, Ofuna, Omori, Naoetsu) under the guard the prisoners called
 // the Bird — and came home unbroken.
 // LONG 16:9, 1920x1080, 30 fps. Voice Casper speed 150, 274.032 s, 964 words.
-// FRAME CONSTANTS BELOW ARE ESTIMATES (uniform rate inside each voice part) —
-// run ~/workspace/cartoon-shorts-10/zamperini-long/align-story.py after words.json
-// exists; it rewrites every word-frame constant + TOTAL from the real alignment.
-// NEVER derive timings from word index / 3.1 — only from words.json.
+// FRAME CONSTANTS BELOW ARE ALIGNED to voice/words.json by align-words.py
+// (~/workspace/cartoon-shorts-10/zamperini-long/align-words.py) — re-run it if
+// the voice is ever re-generated; NEVER derive timings from word index / 3.1.
 // Shots timed to the voice words; camera grammar from the skill: continuous slow
 // push-ins (creeping holds), smootherstep glides 24-32 f, big reframes are cuts,
 // impacts are 7-frame kicks that flip sign every frame, no hand-held float, no
@@ -108,13 +107,13 @@ export const FPS = 30;
 export const TOTAL = 8221; // 274.032 s voice x 30 fps (ESTIMATE — align-story.py rewrites)
 export const ENDCARD_START = 8071; // end card CTA: last 5 s (150 frames), visual only, no new voice
 // beat boundaries (shot starts) — use these, never hardcode frame numbers.
-export const SETTING = 157;    // shot 2 starts (5.23 s) — "The men were Louis Zamperini..."
-export const ACTION = 1521;    // shot 3 starts (50.71 s) — "So on the twenty-seventh of May..."
+export const SETTING = 158;    // shot 2 starts (5.23 s) — "The men were Louis Zamperini..."
+export const ACTION = 1528;    // shot 3 starts (50.71 s) — "So on the twenty-seventh of May..."
 export const SNAP = 3237;      // shot 4 starts (107.90 s) — "The Japanese took them to Kwajalein..."
 export const DEADPAN = 4850;   // shot 5 starts = "Luckily" (161.66 s)
-export const EXPLAIN = 4980;   // shot 6 starts (166.00 s) — "And here is what Louie learned..."
+export const EXPLAIN = 5010;   // shot 6 starts (166.00 s) — "And here is what Louie learned..."
 export const CONSEQ = 6132;    // shot 7 starts (204.38 s) — "In August 1945, Japan surrendered..."
-export const CALLBACK = 7653;  // shot 8 starts (255.10 s) — "Louie Zamperini died..."
+export const CALLBACK = 7659;  // shot 8 starts (255.10 s) — "Louie Zamperini died..."
 export const D0 = 0; // ground (m)
 export const STADIUM: V3 = [0, 0, 0]; // Berlin Olympic stadium (Zone A)
 export const AIRFIELD: V3 = [85, 0, 0]; // Funafuti airfield (Zone B)
@@ -133,39 +132,39 @@ export const smooth = (x: number) => { const u = clamp01(x); return u * u * (3 -
 export const easeOut = (u: number) => 1 - (1 - clamp01(u)) ** 4;
 
 // word-frame constants (ESTIMATES — align-story.py rewrites from words.json).
-export const BOTH = 148;       // "both." 4.93 s — hook punch word (Betty strafes + kick)
-export const BERLIN = 704;     // "Berlin" 23.47 s — the Olympics (race visual already running)
-export const RACE0 = SETTING;  // race starts with shot 2 (Louie runs the whole setting)
-export const RACE1 = 904;      // race ends at the handshake ("Hitler")
-export const HITLER = 904;     // "Hitler" 30.13 s — the handshake
-export const RACE_END = 885;   // "race." 29.50 s — Louie crosses the finish line
-export const BOMBARDIER = 1182; // "bombardier" 39.40 s — Louie joins the Air Forces
-export const NAURU = 1339;     // "Nauru," 44.63 s — Super Man over Nauru, Zero attacks
+export const BOTH = 133;       // "both." 4.93 s — hook punch word (Betty strafes + kick)
+export const BERLIN = 652;     // "Berlin" 23.47 s — the Olympics (race visual already running)
+export const RACE0 = 158;     // race starts with shot 2 (Louie runs the whole setting) — same frame as SETTING; kept numeric so align-words.py can patch it
+export const RACE1 = 886;      // race ends at the handshake ("Hitler")
+export const HITLER = 886;     // "Hitler" 30.13 s — the handshake
+export const RACE_END = 853;   // "race." 29.50 s — Louie crosses the finish line
+export const BOMBARDIER = 1121; // "bombardier" 39.40 s — Louie joins the Air Forces
+export const NAURU = 1325;     // "Nauru," 44.63 s — Super Man over Nauru, Zero attacks
 export const LEMON = 1715;     // "lemon" 57.16 s — the Green Hornet, a lemon
-export const CRASH = 1924;     // "fell" 64.13 s — the Hornet falls out of the sky (kick)
-export const RAFT = 2206;      // "rafts," 73.53 s — two small rubber rafts
-export const SHARKS = 2552;    // "Sharks" 85.07 s — sharks circle the raft
-export const STORM = 2673;     // "storm" 89.10 s — the storm nearly flips the raft
-export const STRAFE = 2770;    // "strafed" 92.33 s — Betty strafes the rafts again
-export const DAY33 = 2858;     // "thirty-third" 95.27 s — Mac dies
-export const DAY47 = 2995;     // "forty-seventh" 99.83 s — landfall, cut to the beach
-export const KWAJALEIN = 3280; // "Kwajalein" 109.33 s — the capture
-export const OFUNA_W = 3766;   // "Ofuna," 125.53 s — cut to Ofuna roll call
-export const OMORI_W = 3870;   // "Omori." 129.00 s — (told inside the Ofuna roll call)
-export const NAOETSU_W = 3887; // "Naoetsu," 129.57 s — (told inside the Ofuna roll call)
-export const BIRD = 4052;      // "Bird." 135.07 s — the guard the prisoners called the Bird
-export const BEAM = 4442;      // "beam" 148.07 s — lift the heavy wooden beam
-export const THIRTYSEVEN = 4659; // "Thirty-seven" 155.30 s — 37 minutes holding the beam (kick)
+export const CRASH = 1910;     // "fell" 64.13 s — the Hornet falls out of the sky (kick)
+export const RAFT = 2216;      // "rafts," 73.53 s — two small rubber rafts
+export const SHARKS = 2556;    // "Sharks" 85.07 s — sharks circle the raft
+export const STORM = 2653;     // "storm" 89.10 s — the storm nearly flips the raft
+export const STRAFE = 2743;    // "strafed" 92.33 s — Betty strafes the rafts again
+export const DAY33 = 2839;     // "thirty-third" 95.27 s — Mac dies
+export const DAY47 = 2986;     // "forty-seventh" 99.83 s — landfall, cut to the beach
+export const KWAJALEIN = 3272; // "Kwajalein" 109.33 s — the capture
+export const OFUNA_W = 3714;   // "Ofuna," 125.53 s — cut to Ofuna roll call
+export const OMORI_W = 3831;   // "Omori." 129.00 s — (told inside the Ofuna roll call)
+export const NAOETSU_W = 3865; // "Naoetsu," 129.57 s — (told inside the Ofuna roll call)
+export const BIRD = 4037;      // "Bird." 135.07 s — the guard the prisoners called the Bird
+export const BEAM = 4434;      // "beam" 148.07 s — lift the heavy wooden beam
+export const THIRTYSEVEN = 4660; // "Thirty-seven" 155.30 s — 37 minutes holding the beam (kick)
 export const LUCKILY = 4850;   // "Luckily" 161.66 s — start of the deadpan
-export const UNLUCKILY = 4915; // "Unluckily" 163.83 s — record scratch, music stops
-export const RAFT2 = 5402;     // "raft," 180.07 s — "On the raft, there was no finish line"
-export const CAMP = 5783;      // "camp," 192.77 s — "And in the camp, it was the same"
-export const SUNRISE = 5629;   // "sunrise." 187.63 s — "One more sunrise" (raft -> camp cut)
-export const SURRENDER = 6167; // "surrendered," 205.57 s — Japan surrendered
-export const NIGHT = 6474;     // "night" 215.80 s — "At night he dreamed of the Bird"
-export const GRAHAM = 6861;    // "Graham" 228.70 s — the tent meeting
-export const TORCH = 7537;     // "torch" 251.23 s — old Louie carries the Olympic torch
-export const UNBROKEN = 8212;  // "unbroken." 273.73 s — final word (kick)
+export const UNLUCKILY = 4934; // "Unluckily" 163.83 s — record scratch, music stops
+export const RAFT2 = 2461;     // "raft," 180.07 s — "On the raft, there was no finish line"
+export const CAMP = 5786;      // "camp," 192.77 s — "And in the camp, it was the same"
+export const SUNRISE = 5569;   // "sunrise." 187.63 s — "One more sunrise" (raft -> camp cut)
+export const SURRENDER = 6196; // "surrendered," 205.57 s — Japan surrendered
+export const NIGHT = 6538;     // "night" 215.80 s — "At night he dreamed of the Bird"
+export const GRAHAM = 6897;    // "Graham" 228.70 s — the tent meeting
+export const TORCH = 7540;     // "torch" 251.23 s — old Louie carries the Olympic torch
+export const UNBROKEN = 8190;  // "unbroken." 273.73 s — final word (kick)
 
 // ---- animation helpers (0..1 progress curves, driven by the word frames) ----
 // crashU: 0 ten seconds before the crash -> 1 AT the crash (the Hornet dives
@@ -286,7 +285,7 @@ const S3a = (f: number) => { // TRACKING the dive: camera holds a fixed offset f
   const px = -30 + 48 * u, py = 26 - 25 * u, pz = 70 + 36 * u;
   return dolly([px - 10, 6, pz + 22], [px, py, pz], 1, { fov: 50 });
 };
-const S3b = (f: number) => dolly([9, 5, 120], [9, 0.5, 103], pushK(f, CRASH, 0.0006), { fov: 56 });
+const S3b = (f: number) => dolly([9, 12, 135], [9, 0, 100], pushK(f, CRASH, 0.0006), { fov: 50 }); // HIGH wide: the 20 m plane at 17 m filled the frame from y=5 — from y=12 the plane + splash + rafts all fit, and the far-shore clutter drops toward the top edge
 const S3c = (f: number) => dolly([5, 2.2, 107], [0, 1.0, 100], pushK(f, CRASH + 60, 0.0006), { fov: 44 });
 const S3d = (f: number) => dolly([-73, 2.2, 47], [-79, 1.2, 41], pushK(f, DAY47, 0.0008), { fov: 46 });
 // S4 snap: Kwajalein solitary (Ofuna yard), Ofuna roll call, Naoetsu roll call
@@ -295,7 +294,7 @@ const S3d = (f: number) => dolly([-73, 2.2, 47], [-79, 1.2, 41], pushK(f, DAY47,
 const S4a = (f: number) => dolly([-62, 2.2, -50], [-61, 1.1, -56], pushK(f, SNAP, 0.001), { fov: 44 });
 const S4b = (f: number) => dolly([-60, 3, -52], [-60, 1.2, -60], pushK(f, OFUNA_W, 0.0008), { fov: 48 });
 const S4c = (f: number) => dolly([0, 3, -113.5], [0, 1.2, -120], pushK(f, BIRD, 0.0008), { fov: 48 });
-const S4d = (f: number) => dolly([0.5, 2.0, -114], [0, 1.5, -119], pushK(f, BEAM, 0.001), { fov: 42 });
+const S4d = (f: number) => dolly([0.5, 2.0, -114], [0, 1.5, -119], pushK(f, BEAM, 0.001), { fov: 46 }); // fov 46 (was 42): the Bird + POWs must fit beside Louie
 // S5 deadpan: Naoetsu yard from the SOUTH (camera at z=-121 — the (0,-110)
 // barrack is 11 m behind the subjects, never between camera and Louie)
 const S5a = (f: number) => dolly([0, 2.0, -121], [0, 1.3, -116], pushK(f, LUCKILY, 0.0015), { fov: 44 });

@@ -277,7 +277,7 @@ function buildBetty(M: Mats): THREE.Group {
   const fus = new THREE.CylinderGeometry(0.7, 0.5, 8, 12);
   fus.rotateZ(Math.PI / 2); add(fus, M.bettyGreen);
   const nose = new THREE.SphereGeometry(0.68, 12, 8);
-  nose.scale.set(1.4, 1, 1); nose.translate(4, 0, 0); add(nose, M.bettyGlass);
+  nose.scale(1.4, 1, 1); nose.translate(4, 0, 0); add(nose, M.bettyGlass);
   add(boxAt(2.0, 0.2, 12, 0, 0.6, 0), M.bettyGreen); // wing
   add(boxAt(1.2, 1.8, 0.18, -4.2, 1.0, 0), M.bettyGreen); // single tail fin
   add(boxAt(1.2, 0.16, 3.4, -4.4, 0.3, 0), M.bettyGreen); // stabiliser
@@ -300,7 +300,7 @@ function buildZero(M: Mats): THREE.Group {
   const fus = new THREE.CylinderGeometry(0.45, 0.3, 5, 10);
   fus.rotateZ(Math.PI / 2); add(fus, M.zeroGrey);
   const nose = new THREE.SphereGeometry(0.45, 10, 8);
-  nose.scale.set(1.3, 1, 1); nose.translate(2.5, 0, 0); add(nose, M.zeroGrey);
+  nose.scale(1.3, 1, 1); nose.translate(2.5, 0, 0); add(nose, M.zeroGrey);
   add(boxAt(1.4, 0.14, 7, 0, -0.1, 0), M.zeroGrey); // low wing
   add(boxAt(0.9, 1.1, 0.14, -2.6, 0.6, 0), M.zeroGrey); // tail fin
   const disc = new THREE.CylinderGeometry(0.7, 0.7, 0.05, 14);
@@ -578,8 +578,8 @@ export class World {
     addTower(b, M, 52, -66); addTower(b, M, 68, -66);
     // ---- Zone G: Naoetsu camp — barracks + fence + towers + snowy mountains ----
     b.add(quadUp(-16, 16, -136, -104, 6, 6, 0.05), M.cobble);
-    addBarrack(b, M, -8, -120);
-    addBarrack(b, M, 8, -120);
+    addBarrack(b, M, -13, -120);
+    addBarrack(b, M, 13, -120);
     addBarrack(b, M, 0, -110);
     addFence(b, M, -16, -136, 16, -136);
     addFence(b, M, -16, -104, 16, -104);
@@ -589,13 +589,13 @@ export class World {
     // the coal pile Louie worked at (dark mound)
     {
       const coal = new THREE.SphereGeometry(2.2, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2);
-      coal.scale.set(1, 0.7, 1); coal.translate(12, 0.05, -112);
+      coal.scale(1, 0.7, 1); coal.translate(12, 0.05, -112);
       b.add(coal, M.coalBlack);
     }
     // snowy mountains behind the camp (big round peaks, never cones)
     for (const [mx, mz, ms] of [[-30, -150, 14], [0, -158, 18], [30, -150, 14], [-55, -145, 11], [55, -145, 11]] as const) {
       const peak = new THREE.SphereGeometry(ms, 20, 14);
-      peak.scale.set(1, 0.75, 1); peak.translate(mx, 0, mz);
+      peak.scale(1, 0.75, 1); peak.translate(mx, 0, mz);
       b.add(peak, M.mountainGrey);
       const cap = new THREE.SphereGeometry(ms * 0.45, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2);
       cap.translate(mx, ms * 0.62, mz);
@@ -686,7 +686,7 @@ export class World {
       const floor = new THREE.CylinderGeometry(0.8, 0.8, 0.08, 16);
       floor.translate(0, 0.1, 0);
       rg2.add(t1, new THREE.Mesh(floor, M.raftOrange));
-      rg2.position.set(RAFT_POS[0] + 2.1, 0.05, RAFT_POS[2] + 0.6);
+      rg2.position.set(RAFT_POS[0] - 2.1, 0.05, RAFT_POS[2] + 0.6);
       this.raft2 = rg2;
       R.add(rg2);
     }
@@ -885,7 +885,10 @@ export class World {
     // plane's last seen position IS where the splash erupts — no teleport.
     {
       const gh = this.b24Hornet;
-      if (id === 3 && f < CRASH) {
+      if (id === 3 && f < CRASH + 14) {
+        // visible 14 f PAST the crash so the impact reads: nose-down at the splash
+        // point while the foam erupts, then it sinks (was: hidden exactly at CRASH,
+        // when the splash was still scale 0 — the crash frame showed empty ocean)
         const u = crashU(f);
         gh.visible = true;
         gh.position.set(-30 + 48 * u, 26 - 25 * u, RAFT_POS[2] - 30 + 36 * u);
@@ -978,8 +981,9 @@ export class World {
       const u = beamU(f);
       this.beam.visible = id === 4 && u > 0;
       if (this.beam.visible) {
-        // above Louie's head at (0,-120): Louie stands at (0,0,-120), hands up
-        this.beam.position.set(0, 2.05 + 0.35 * u, -120);
+        // just above Louie's upturned hands (his head top is ~1.6 m; was 2.05+0.35u,
+        // which floated visibly above him) — the beam rests ON his hands, not in the air
+        this.beam.position.set(0, 1.78 + 0.18 * u, -120);
         this.beam.rotation.y = Math.PI / 2;
         this.beam.rotation.z = 0.03 * Math.sin(f * 0.05); // a slow strain tremble, never a flicker
       }

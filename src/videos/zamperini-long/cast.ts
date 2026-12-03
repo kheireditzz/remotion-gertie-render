@@ -281,6 +281,8 @@ const airfieldCrew = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr
 
 /** POW roll call: 6 prisoners in rags in a line + 2 guards */
 const rollCall = (cam: CamInfo, t: number, f: number, out: Stage, cx: number, cz: number, withBird: boolean) => {
+  // line spacing 2.0 (10 m wide): the Naoetsu side barracks moved out to ±13 m,
+  // so the full line clears them (was: outer prisoners staged INSIDE the ±8 m huts)
   for (let k = 0; k < 6; k++) {
     const x = cx - 5 + k * 2, i = 5130 + k;
     const isLouie = k === 2;
@@ -288,10 +290,12 @@ const rollCall = (cam: CamInfo, t: number, f: number, out: Stage, cx: number, cz
       { mode: "stand", expr: isLouie ? "pained" : "neutral", blink: lidAt(t, i, [BIRD / FPS, BEAM / FPS]), headTilt: isLouie ? 0.05 : 0 }, {}));
     blob(out, x, D0, cz);
   }
-  for (const [gx, i] of [[cx - 7, 5140], [cx + 7, 5141]] as const) {
-    out.places.push(person(cam, { i, o: JPSOLDIER_O, okey: `guard${i}` }, gx, D0, cz, { side: false, mirror: false },
+  // guards stand 2 m IN FRONT of the line ends (cz+2): at cz they shared x=±5
+  // with the end prisoners and hid them completely (seen in the rollcall still)
+  for (const [gx, i] of [[cx - 5, 5140], [cx + 5, 5141]] as const) {
+    out.places.push(person(cam, { i, o: JPSOLDIER_O, okey: `guard${i}` }, gx, D0, cz + 2, { side: false, mirror: false },
       { mode: "stand", expr: "stern", blink: lidAt(t, i, [BIRD / FPS]) }, {}));
-    blob(out, gx, D0, cz);
+    blob(out, gx, D0, cz + 2);
   }
   if (withBird) {
     out.places.push(person(cam, { i: 5142, o: BIRD_O, okey: "bird" }, cx, D0, cz + 3, { side: false, mirror: false },
@@ -439,14 +443,15 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
         // Naoetsu: the Bird arrives — roll call with the Bird in front
         rollCall(cam, t, f, out, NAOETSU[0], NAOETSU[2], true);
       } else {
-        // the beam: Louie holds it overhead, arms up, the Bird screaming at him
+        // the beam: Louie holds it overhead, BOTH arms up on the beam (prop "beam"),
+        // the Bird right in his face, two POWs watching — all inside the S4d frame
         out.places.push(person(cam, { i: 5100, o: LOUIE_POW_O, okey: "louie" }, 0, D0, -120, { side: false, mirror: false },
-          { mode: "stand", expr: f < THIRTYSEVEN ? "pained" : "relief", blink: lidAt(t, 5100, [BEAM / FPS, THIRTYSEVEN / FPS]), wave: 1 }, {}));
+          { mode: "stand", expr: f < THIRTYSEVEN ? "pained" : "relief", blink: lidAt(t, 5100, [BEAM / FPS, THIRTYSEVEN / FPS]), prop: "beam" }, {}));
         blob(out, 0, D0, -120);
-        out.places.push(person(cam, { i: 5142, o: BIRD_O, okey: "bird" }, 3, D0, -118, { side: false, mirror: false },
+        out.places.push(person(cam, { i: 5142, o: BIRD_O, okey: "bird" }, 1.6, D0, -118.5, { side: false, mirror: false },
           { mode: "stand", expr: "stern", blink: lidAt(t, 5142, [BEAM / FPS, THIRTYSEVEN / FPS]), wave: 1 }, {}));
-        blob(out, 3, D0, -118);
-        for (const [x, i] of [[-4, 5130], [-6, 5131], [6, 5132]] as const) {
+        blob(out, 1.6, D0, -118.5);
+        for (const [x, i] of [[2.8, 5130], [-2.2, 5131], [-3.0, 5132]] as const) {
           out.places.push(person(cam, { i, o: POW_O, okey: `pow${i}` }, x, D0, -118, { side: false, mirror: false },
             { mode: "stand", expr: "shock", blink: lidAt(t, i, [BEAM / FPS]) }, {}));
           blob(out, x, D0, -118);

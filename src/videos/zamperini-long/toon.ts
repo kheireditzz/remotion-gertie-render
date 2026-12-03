@@ -426,7 +426,7 @@ export type Arms = [P2[], P2[]];
 /** held prop; for the hammer the number is the strike 0 (raised) .. 1 (struck); same for the knife (chopping);
  *  for the crank the number is the turn phase 0..1 (one full revolution) — the hand circles
  *  around a pivot in front of the shoulder, matching the 3D crank arm (Video 18, Nancy Johnson). */
-export type Prop = null | "icecream" | "shako" | ["hammer", number] | ["knife", number] | ["crank", number];
+export type Prop = null | "icecream" | "shako" | "beam" | ["hammer", number] | ["knife", number] | ["crank", number];
 
 const BUILD: Record<Build, { a: number; torso: number; legs: number; tw: number }> = {
   adult: { a: 118, torso: 1.1, legs: 1.4, tw: 0.8 },
@@ -517,7 +517,14 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const arms: Arm[] = [];
   if (mode === "sit") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.1 * T.a + 6 * u), sh(side)[1] + 0.4 * HH], [tcx + side * (1.2 * T.a + 10 * u), torsoBot + 0.04 * HH]], front: false });
   else if (mode === "fall") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.15 * T.a + 12 * u), sh(side)[1] - 0.25 * HH], [tcx + side * (1.3 * T.a + 24 * u), sh(side)[1] - 0.68 * HH]], front: false });
-  else {
+  else if (prop === "beam") {
+    // both hands up overhead, gripping the beam (Louie at Naoetsu) — hands close
+    // together above the head, elbows slightly out; NOT the one-arm wave
+    for (const side of [-1, 1] as const) {
+      const S = sh(side);
+      arms.push({ pts: [S, [tcx + side * (1.0 * T.a + 4 * u), S[1] - 0.7 * HH], [tcx + side * (0.85 * T.a + 4 * u), S[1] - 1.45 * HH]], front: false });
+    }
+  } else {
     arms.push({ pts: prop === "shako" ? hang(-1, 0) : hang(-1, -sw), front: false });
     if (rifle) {
       const G = lerp2(R0, R1, 0.1);

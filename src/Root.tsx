@@ -537,7 +537,7 @@ export const RemotionRoot: React.FC = () => {
         width={720}
         height={1280}
       />
-      {/* ZamperiniLong: "He Survived 47 Days at Sea, Then Two Years in a Prison Camp." (Long 6, True Toon Tales; 1920x1080, 30 fps, 8221 frames = 274.03 s, voice 274.032 s).
+      {/* ZamperiniLong: "He Survived 47 Days at Sea, Then Two Years in a Prison Camp." (Long 7, True Toon Tales; 1920x1080, 30 fps, 8221 frames = 274.03 s, voice 274.032 s).
           EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Louis Zamperini 1936-1945 — Berlin Olympics 5000 m (8th, 56 s final lap), B-24 Super Man over Nauru, the Green Hornet crash 27 May 1943, 47 days on the raft (Mac died day 33), Kwajalein, Ofuna, Omori, Naoetsu, the Bird, the 37-minute beam, homecoming, the torch. Kualitas Referensi: Video Es Puter. HARUS BENER-BENER MIRIP ASLI (B-24, rakit, laut, kamp). */}
       <Composition
         id="ZamperiniLong"
@@ -887,7 +887,7 @@ export const RemotionRoot: React.FC = () => {
         width={1920}
         height={1080}
       />
-      {/* VirginiaHallLong: "The Spy With the Wooden Leg the Nazis Could Never Catch." (Long 6, True Toon Tales; 1920x1080, 30 fps, 6641 frames = 221.35 s, voice 221.352 s).
+      {/* VirginiaHallLong: "The Spy With the Wooden Leg the Nazis Could Never Catch." (Long 6, True Toon Tales; 1920x1080, 30 fps, 6781 frames = 226.04 s, voice 226.035 s).
           EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Virginia Hall, France 1941-1944 — the Heckler network in Lyon, Barbie's wanted posters, the Mauzac escape, the snowy Pyrenees climb on her wooden leg Cuthbert, the old-peasant-woman disguise, the derailed train + blown bridges, the Distinguished Service Cross, the CIA centre. Kualitas Referensi: Video Es Puter. */}
       <Composition
         id="VirginiaHallLong"
