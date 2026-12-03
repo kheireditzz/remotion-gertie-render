@@ -248,12 +248,17 @@ const honnold = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, hea
   if (pose === "kick") {
     // the Boulder Problem karate kick: side-on, braced wide lunge (push mode:
     // legs split wide, both feet planted, torso leaning into the wall) with
-    // BOTH arms reaching up-forward to a hold. The march pose read as standing
-    // (feet dangling, arms hanging invisible against the dark torso).
+    // BOTH arms reaching forward-up to a hold at face height. The march pose
+    // read as standing (feet dangling, arms hanging invisible against the dark
+    // torso). The hand target is forward, not straight up: in this flat rig
+    // the head sits directly above-forward of the shoulder, so a steeper
+    // target would put the hand ON the face (the head is drawn after the
+    // arms and would swallow it); (580,420) is the steepest reach whose arm
+    // stays fully visible against the wall, clear of the chin.
     const mirror = cam.right.x < 0;
     out.places.push(person(cam, { i: 2300, o: HONNOLD_O, okey: "honnold" }, h.x, h.y, h.z, { side: true, mirror },
       { mode: "stand", expr, blink: lidAt(t, 2300, swaps), headTilt },
-      { mode: "push", pose: 1, hand: [440, 330], expr, blink: lidAt(t, 2300, swaps) }));
+      { mode: "push", pose: 1, hand: [580, 420], expr, blink: lidAt(t, 2300, swaps) }));
     return;
   }
   const mode: FrontOpts["mode"] = pose === "march" ? "march" : "stand";
