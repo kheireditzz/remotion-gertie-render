@@ -353,7 +353,20 @@ const S5b = (f: number) => { const p = parradoAt(f); return dolly([p.x + 3.5, p.
 // S6 explanation: S6a — the climb: camera TRACKS the two men up the snow ridge.
 // S6b (hard cut at SEWED 1604f): the descent toward the green valley, wide;
 // then the goodbye at VIZINTIN 1729f (hard cut): Vizintín turns back.
-const S6a = (f: number) => { const p = parradoAt(f); return dolly([p.x + 3.0, p.y + 1.8, p.z + 6.0], [p.x, p.y + 1.2, p.z], pushK(f, 1404, 0.0012), { fov: 44 }); };
+const S6a = (f: number) => { const p = parradoAt(f); return dolly([p.x + 3.6, p.y - 1.6, p.z + 3.2], [p.x, p.y + 1.2, p.z], pushK(f, 1404, 0.0012), { fov: 44 }); };
+const S6a2 = (f: number) => dolly([4, 12, 4], [-23, 17, -37], pushK(f, 1503, 0.001), { fov: 50 }); // the upper climb, wide: the ridge + the pass
+// QA FIX 3 (4 Des 2026, video render run 47187776710): the climb path
+// (-8,2,-24)->(-28,22,-42) runs straight into the ridge peak's lobe field
+// (PASS_Y 22). The first camera [p.x+3, p.y+1.8, p.z+6] sat SOUTH of the path,
+// inside a lobe: climbers visible f1404-1503, then blank white/grey snow for
+// ~3.3 s (f1503-1603; luma >0.93 at f1522-1529 + f1585-1586). Two on-path
+// tries ((5,0,4.5) and (3.6,-1.6,3.2)) fixed f1525 but NOT f1585 — near the
+// top the pass narrows to the path itself and any close camera sits inside a
+// lobe (f1585 still blank in stills). So S6a now runs only f1404-1503 (where
+// the tracking is proven good) and HARD-CUTS at f1503 to S6a2, a wide of the
+// upper climb + the pass: the climbers read as small coloured figures + the
+// red roll on the white ridge, and the shot shows the SCALE of the climb.
+// S6b (f1603) continues the same wide language for the descent.
 const S6b = (f: number) => dolly([24, 12, 14], [-12, 8, -32], pushK(f, 1603, 0.001), { fov: 52 }); // the ridge + the green valley far below
 const S6c = (f: number) => { const p = parradoAt(f); return dolly([p.x + 2.6, p.y + 1.9, p.z + 5.0], [p.x, p.y + 1.2, p.z], pushK(f, 1730, 0.0015), { fov: 44 }); }; // Vizintín turns back
 // S7 consequence: S7a — the green valley: the two men walk along the river.
@@ -407,6 +420,7 @@ const CAMS: Record<number, Key[]> = {
   ],
   6: [
     { f: 1404, s: S6a },
+    { f: 1503, cut: true, s: S6a2 }, // QA FIX 3 (4 Des 2026): hard cut — the tracking camera goes blank inside a lobe past f1503; the wide takes over for the upper climb
     { f: 1603, cut: true, s: S6b },
     { f: 1730, cut: true, s: S6c },
   ],
