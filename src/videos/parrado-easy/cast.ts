@@ -256,11 +256,11 @@ const parrado = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, hea
   if (!onRidge) blob(out, p.x, p.y, p.z);
 };
 /** Canessa, walking beside Parrado */
-const canessa = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, headTilt = 0) => {
+const canessa = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, headTilt = 0, wave?: number) => {
   const p = canessaAt(f);
   const onRidge = p.y > 3;
   out.places.push(person(cam, { i: 2410, o: CANESSA_O, okey: "canessa" }, p.x, p.y, p.z, { side: false, mirror: false },
-    { mode: p.moving ? "march" : "stand", phase: (t * 1.6 + 0.5) % 1, expr, blink: lidAt(t, 2410), headTilt }, {}));
+    { mode: p.moving ? "march" : "stand", phase: (t * 1.6 + 0.5) % 1, expr, blink: lidAt(t, 2410), headTilt, wave }, {}));
   if (!onRidge) blob(out, p.x, p.y, p.z);
 };
 /** Vizintín, on Parrado's other side — only until he turns back (1810f) */

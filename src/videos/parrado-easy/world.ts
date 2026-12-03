@@ -333,7 +333,7 @@ export class World {
     // ---- the sleeping-bag roll rides at Parrado's hip (S5b-S6) ----
     {
       const SB = this.parts.sleepBag;
-      SB.visible = f >= 1255 && f < 1883;
+      SB.visible = f >= 1182 && f < 1802;
       if (SB.visible) {
         const p = parradoAt(f);
         SB.position.set(p.x - 0.35, p.y + 0.85, p.z + 0.3);

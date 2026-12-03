@@ -795,6 +795,20 @@ const snowPeak = (b: Batch, x: number, z: number, h: number, w: number, seed: nu
     s.applyMatrix4(new THREE.Matrix4().compose(V(x + lx, ly, z + lz), new THREE.Quaternion(), V(1, 0.72, 0.9)));
     b.add(s, snow);
   }
+  // rock outcrops breaking through the snow on the upper lobes (REF FIX 3 Des 2026,
+  // "CARI REFERENSI DULU" — the Aconcagua photo shows dark craggy rock BETWEEN the
+  // snow patches at every height, not just at the base; all-white lobes read as
+  // smooth mounds). Half-embedded dark ellipsoids on the camera-facing flanks.
+  const outcrops: [number, number, number, number][] = [
+    [-w * 0.18, h * 0.52, w * 0.08 + w * 0.30, w * 0.16],
+    [w * 0.16, h * 0.55, -w * 0.06 + w * 0.28, w * 0.14],
+    [0, h * 0.72, w * 0.18, w * 0.11],
+  ];
+  for (const [ox, oy, oz, orr] of outcrops) {
+    const s = new THREE.SphereGeometry(orr, 12, 9);
+    s.applyMatrix4(new THREE.Matrix4().compose(V(x + ox, oy, z + oz), new THREE.Quaternion(), V(1, 0.75, 0.7)));
+    b.add(s, rock);
+  }
   // blue glacier tongue spilling from the foot toward the valley
   const gl = new THREE.SphereGeometry(1, 16, 10);
   gl.applyMatrix4(new THREE.Matrix4().compose(V(x + w * 0.3, h * 0.02, z + w * 0.45), new THREE.Quaternion(), V(w * 0.5, h * 0.05, w * 0.7)));
