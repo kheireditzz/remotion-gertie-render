@@ -257,7 +257,7 @@ const dolly = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot =>
 // S1 hook — STOP SCROLL. S1a: Lindbergh's tired face BIG in the dark cockpit,
 // rain on the window, black ocean below (push-in 6-10%/s). S1b (cut f=60): the
 // plane small over the black ocean in the rain — the scale of the night.
-const S1a = (f: number) => dolly([196.2, 15.6, 4.2], [199, 15.0, 0.9], pushK(f, 0, 0.0022), { fov: 40 });
+const S1a = (f: number) => dolly([197.8, 16.4, 2.6], [199, 16.3, 0.9], pushK(f, 0, 0.0022), { fov: 40 }); // serializer fix 3 Des 2026: look was [199, 15.0, 0.9] (Lindbergh's feet) — his face (y~16.5) sat ~23 deg above centre, cut off at the top (hook.jpg f30), camera 4.4 m away (medium). Now 2.1 m, aimed at his face, head+shoulders ~60% of frame.
 const S1b = (f: number) => dolly([182, 19, 26], [204, 13, 0], pushK(f, 60, 0.0012), { fov: 50 });
 // S2 setting: the field wide (S2a, boom RISE), then medium on the $25,000 prize
 // board + the crowd's grave faces (S2b glides in at 300f).
@@ -271,14 +271,14 @@ const S3b = (f: number) => dolly([-14.5, 3.2, 6.5], [-10, 1.8, 0], pushK(f, 540,
 // as it accelerates (5-frame trailing lag + look-ahead 4 m, like the railroad
 // tracking shots). S4b (cut at WIRES 859f): low angle at the runway end — the
 // plane passes UNDER the telephone wires, the crowd gasping.
-const S4a = (f: number) => { const lag = planeAt(f - 5), ah = planeAt(f + 8); return dolly([lag.x - 10, 2.4, 10], [ah.x + 4, 1.2, 0], pushK(f, 646, 0.0012), { fov: 44 }); };
+const S4a = (f: number) => { const lag = planeAt(f - 5), p = planeAt(f); return dolly([lag.x - 8, 2.4, 5], [p.x, 1.2, 0], pushK(f, 646, 0.0012), { fov: 44 }); }; // serializer fix 3 Des 2026: look-ahead +4 m + side offset z=10 pushed the plane 17.6 deg off-axis (outside the 9:16 half-FOV ~12.8 deg) by f818 — the plane left the frame before the S4b cut (cut818-822.jpg empty runway); now the look sits on the plane, camera trails 8 m at z=5 (~3-7 deg off-axis across S4a).
 const S4b = (f: number) => dolly([74, 1.8, 9], [90, 3.5, 0], pushK(f, 859, 0.0015), { fov: 46 });
 // S5 ocean — fog + storm. S5a: the plane swallowed by fog, tracking wide.
 // S5b (cut at RADIO 1168f): the dark cockpit close-up — Lindbergh + periscope.
 // S5c (cut at WINDOW 1380f): the side window — rain slapping his face.
 const S5a = (f: number) => { const p = planeAt(f); return dolly([p.x - 13, p.y + 4, 15], [p.x + 2, p.y, 0], pushK(f, 968, 0.001), { fov: 48 }); };
-const S5b = (f: number) => { const p = planeAt(f); return dolly([p.x - 3.4, p.y + 2.2, 4.6], [p.x - 1, p.y + 1, 0.9], pushK(f, 1168, 0.0018), { fov: 40 }); };
-const S5c = (f: number) => { const p = planeAt(f); return dolly([p.x - 1.5, p.y + 2.0, 5.2], [p.x - 1, p.y + 1, 0.9], pushK(f, 1380, 0.0018), { fov: 40 }); };
+const S5b = (f: number) => { const p = planeAt(f); return dolly([p.x - 3.4, p.y + 3.5, 4.6], [p.x - 1, p.y + 2.3, 0.9], pushK(f, 1168, 0.0018), { fov: 40 }); }; // serializer fix 4 Des 2026: same root cause as S1a (look was at feet y=p.y+1, face ~1.5 above centre, head cut at top) — aim at face, camera up the same +1.3, distance/fov unchanged so the periscope stays in frame.
+const S5c = (f: number) => { const p = planeAt(f); return dolly([p.x - 1.5, p.y + 3.3, 5.2], [p.x - 1, p.y + 2.3, 0.9], pushK(f, 1380, 0.0018), { fov: 40 }); }; // serializer fix 4 Des 2026: same as S5b — look was at feet, aim at face.
 // S6 dawn: wide above the cloud sea, the silver wing shining in the first light.
 const S6a = (f: number) => { const p = planeAt(f); return dolly([p.x - 15, p.y + 4, 18], [p.x + 2, p.y, 0], pushK(f, 1609, 0.0012), { fov: 50 }); };
 // S7 Paris: the coastline + city lights wide (S7a), then the Le Bourget crowd,
