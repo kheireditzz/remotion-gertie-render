@@ -738,6 +738,8 @@ export type TitanicRefs = {
   trayWaters: THREE.Mesh[];
   boats: THREE.Group[];
   crackGlow: THREE.Mesh;
+  /** everything that lives at the surface and must vanish in the deep wreck shot */
+  surfaceProps: THREE.Object3D[];
 };
 
 /** hull side profile as a THREE.Shape (x = along ship, bow +X; y = up). */
@@ -828,7 +830,7 @@ const buildHalf = (
   }
   // masts: fore (bow) / aft (stern), with a crow's nest on the fore mast
   const mx = bowHalf ? MAST_FORE_X : MAST_AFT_X;
-  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.12, 9.5, 8), mats.black);
+  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.09, 9.5, 8), mats.black);
   mast.position.set(mx, SHIP_DECK + 4.75, 0); mast.castShadow = true; g.add(mast);
   if (bowHalf) {
     const nest = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.42, 0.55, 12), mats.deck);
@@ -864,6 +866,7 @@ const addWindows = (g: THREE.Group, spots: [number, number, number, number][]): 
   });
   inst.instanceMatrix.needsUpdate = true;
   inst.frustumCulled = false;
+  inst.userData.wreckHide = true; // a wreck has no power: windows go dark
   g.add(inst);
 };
 
@@ -912,11 +915,14 @@ export const buildTitanic = (root: THREE.Object3D): TitanicRefs => {
   // ---- neon waterline: cyan glow strips where the hull meets the sea ----
   const neonMat = new THREE.MeshBasicMaterial({ color: "#37e0ff" });
   const neonMatSoft = new THREE.MeshBasicMaterial({ color: "#1a7a9e", transparent: true, opacity: 0.5 });
+  const neonMeshes: THREE.Object3D[] = [];
   for (const z of [SHIP_BEAM / 2 + 0.62, -SHIP_BEAM / 2 - 0.62]) {
     const strip = new THREE.Mesh(new THREE.BoxGeometry(SHIP_LEN + 1, 0.3, 0.12), neonMat);
     strip.position.set(0, 0.18, z);
     const glow = new THREE.Mesh(new THREE.BoxGeometry(SHIP_LEN + 1, 0.5, 0.6), neonMatSoft);
     glow.position.set(0, 0.1, z);
+    strip.userData.wreckHide = true; glow.userData.wreckHide = true;
+    neonMeshes.push(strip, glow);
     root.add(strip, glow);
   }
   // ---- crack glow at the break point (visible only in the hook + at the break) ----
@@ -952,7 +958,7 @@ export const buildTitanic = (root: THREE.Object3D): TitanicRefs => {
   const boatMat = twoTone(new THREE.MeshLambertMaterial({ color: "#f2ede2" }), 0.15);
   const boatDark = twoTone(new THREE.MeshLambertMaterial({ color: "#3a3a40" }), 0.15);
   for (const bx of [12, 4, -4, -12]) {
-    for (const bz of [2.7, -2.7]) {
+    for (const bz of [1.9, -1.9]) {
       const boat = new THREE.Group();
       const hullB = new THREE.Mesh(new THREE.CapsuleGeometry(0.42, 2.4, 4, 10), boatMat);
       hullB.rotation.z = Math.PI / 2;
@@ -960,8 +966,8 @@ export const buildTitanic = (root: THREE.Object3D): TitanicRefs => {
       const cover = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.22, 0.6), boatDark);
       cover.position.y = 0.32;
       boat.add(hullB, cover);
-      boat.position.set(bx, 5.9, bz);
-      boat.userData.home = { x: bx, y: 5.9, z: bz };
+      boat.position.set(bx, 5.55, bz);
+      boat.userData.home = { x: bx, y: 5.55, z: bz };
       boats.push(boat);
       root.add(boat);
     }
@@ -1014,9 +1020,9 @@ export const buildTitanic = (root: THREE.Object3D): TitanicRefs => {
 
   // ---- ICE-CUBE-TRAY demo on the pier table (beside the cutaway) ----
   const trayWaters: THREE.Mesh[] = [];
+  const table = new THREE.Group();
   {
     const tableMat = twoTone(new THREE.MeshLambertMaterial({ color: "#6e4b33" }), 0.15);
-    const table = new THREE.Group();
     table.add(box(-2.2, 2.2, 1.0, 1.2, -1.3, 1.3, tableMat));
     for (const [lx, lz] of [[-1.9, -1.0], [1.9, -1.0], [-1.9, 1.0], [1.9, 1.0]] as const) {
       table.add(box(lx - 0.12, lx + 0.12, 0, 1.0, lz - 0.12, lz + 0.12, tableMat));
@@ -1042,5 +1048,8 @@ export const buildTitanic = (root: THREE.Object3D): TitanicRefs => {
     root.add(table);
   }
 
-  return { bow: bow.group, stern: stern.group, berg, cutWaters, cutGroup, trayWaters, boats, crackGlow };
+  // surface props: berg, cutaway pier, tray table, neon strips, lifeboats — all
+  // invisible from the seabed in the wreck shot (3,800 m of black water above).
+  const surfaceProps: THREE.Object3D[] = [berg, cutGroup, table, ...neonMeshes, ...boats];
+  return { bow: bow.group, stern: stern.group, berg, cutWaters, cutGroup, trayWaters, boats, crackGlow, surfaceProps };
 };

@@ -152,7 +152,7 @@ export const shipPose = (f: number): ShipPose => {
   if (f < SETTING) {
     // HOOK flash-forward: mid-break — bow low and sliding under, stern reared up
     const u = smooth((f - 60) / 120);
-    return { broken: true, bowY: -1.5 - u * 1.5, bowPitch: -0.28 - u * 0.12, bowX: 1.5 + u, sternY: 0.8 + u * 0.6, sternPitch: 0.38 + u * 0.12, sternX: -1.5 - u };
+    return { broken: true, bowY: -1.5 - u * 1.5, bowPitch: -0.28 - u * 0.12, bowX: 1.5 + u, sternY: 0.8 + u * 0.6, sternPitch: -(0.38 + u * 0.12), sternX: -1.5 - u };
   }
   if (f < BROKE) {
     const pitch = -0.10 * smooth((f - FIVE) / (BROKE - FIVE));
@@ -161,10 +161,15 @@ export const shipPose = (f: number): ShipPose => {
   }
   const u = smooth((f - BROKE) / 170); // 1844 -> 2014: the split + plunge
   const v = smooth((f - 1960) / 82); // 1960 -> 2042: settling onto the seabed
+  // the stern REARS UP first (up 0->1 by 1894), then plunges vertically
+  // (down 0->1 by 2010) — the classic image: stern high out of the water,
+  // then sliding under. A single smooth() made it level out too early.
+  const up = smooth((f - BROKE) / 50);
+  const down = smooth((f - 1910) / 100);
   const bowY = -1.2 - u * 12 - v * 2.2;
-  const sternY = -1.2 + (1 - u) * 2.2 - u * 11 - v * 2.4;
+  const sternY = -1.2 + 2.2 * up * (1 - down) - 11 * down - v * 2.4;
   const bowPitch = -0.10 - u * 0.42;
-  const sternPitch = -0.10 + (1 - u) * 0.55 - u * 1.15;
+  const sternPitch = -0.10 - 0.5 * up * (1 - down) - 1.25 * down; // negative = stern end up (Rz: local -x rises when sin<0)
   const bowX = u * 8 + v * 2;
   const sternX = -u * 10 - v * 3;
   if (f >= WRECK) return { broken: true, bowY: SEABED_Y + 0.4, bowPitch: -0.08, bowX: 10, sternY: SEABED_Y + 0.4, sternPitch: -0.12, sternX: -13 };
@@ -247,7 +252,7 @@ const dolly = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot =>
 // behind, neon waterline. S1b (hard cut at f=60): close on the crack — the two
 // halves separating, sparks of light at the break.
 const S1a = (f: number) => dolly([0, 18, 88], [0, 1, 0], pushK(f, 0, 0.0008), { fov: 52 });
-const S1b = (f: number) => dolly([10, 10, 36], [0, 3, 0], pushK(f, 60, 0.0015), { fov: 44 });
+const S1b = (f: number) => dolly([14, 12, 46], [0, 3, 0], pushK(f, 60, 0.0015), { fov: 44 });
 // S2 setting: the proud ship. S2a wide side view, full length + moon + sea.
 // S2b (glide at SIXTEEN 421f): closer on the four funnels + lit windows.
 const S2a = (f: number) => dolly([0, 16, 86], [0, 1, 0], pushK(f, 292, 0.001), { fov: 52 });
@@ -268,7 +273,7 @@ const S5b = (f: number) => dolly([8, 2.5, 14], [6, 0.5, 2], pushK(f, 1300, 0.001
 // S6 explanation: S6a (hard cut at SO 1420f) — THE TRAY CUTAWAY on the pier
 // table: water sloshing cube to cube. S6b (hard cut at 1560f): back to the
 // cross-section — water spilling over the bulkhead tops.
-const S6a = (f: number) => dolly([88, 3.5, 12], [88, 1.2, 0], pushK(f, 1420, 0.0015), { fov: 40 });
+const S6a = (f: number) => dolly([88, 9, 18], [88, 1.0, 0], pushK(f, 1420, 0.0015), { fov: 40 });
 const S6b = (f: number) => dolly([66, 3, 34], [64, 0.5, 0], pushK(f, 1560, 0.0012), { fov: 40 });
 // S7 consequence: S7a the break — stern rearing up, bow sliding under
 // (1794-1930). S7b (hard cut at 1930f): the plunge — the stern goes vertical
@@ -277,8 +282,8 @@ const S7a = (f: number) => dolly([0, 16, 80], [0, 1, 0], pushK(f, 1794, 0.001), 
 const S7b = (f: number) => dolly([-4, 4, 48], [-6, 0, 0], pushK(f, 1930, 0.0012), { fov: 44 });
 // S8 callback — the wreck on the seabed: camera BELOW the surface (y -10),
 // the two pieces on the dark sand, faint light from above, marine snow.
-const S8a = (f: number) => dolly([0, -9, 42], [0, -15.5, 0], pushK(f, 2042, 0.0008), { fov: 52 });
-const S8b = (f: number) => dolly([8, -12, 26], [10, -15.8, 0], pushK(f, 2220, 0.0015), { fov: 40 });
+const S8a = (f: number) => dolly([16, -9, 50], [21, -15.5, 0], pushK(f, 2042, 0.0008), { fov: 48 });
+const S8b = (f: number) => dolly([26, -12, 18], [24, -15.5, 0], pushK(f, 2220, 0.0015), { fov: 40 });
 
 const CAMS: Record<number, Key[]> = {
   1: [

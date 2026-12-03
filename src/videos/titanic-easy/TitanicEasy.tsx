@@ -72,7 +72,7 @@ export const TitanicEasy: React.FC = () => {
     <AbsoluteFill style={{ background: "#0a1226" }}>
       {layersAt(f).map((l, i) => <ShotView key={i ? "over" : "base"} id={l.id} alpha={l.alpha} />)}
       {flash > 0 && <AbsoluteFill style={{ background: "#ffffff", opacity: flash }} />}
-      {depthShown(f) && (
+      {depthShown(f) && f < ENDCARD_START && (
         <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "flex-end", pointerEvents: "none" }}>
           <div style={{
             marginTop: 120, marginRight: 28, padding: "12px 18px", borderRadius: 14,

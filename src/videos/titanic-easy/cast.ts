@@ -229,7 +229,7 @@ const passenger = (cam: CamInfo, t: number, f: number, out: Stage, k: number, x:
 const bimoLookout = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr) => {
   const mirror = cam.right.x < 0;
   const swaps = [ICEBERG / FPS, FIVE_C / FPS];
-  out.places.push(person(cam, { i: 2300, o: BIMO_O, okey: "bimo" }, CROWS_NEST[0], CROWS_NEST[1] + 0.25, CROWS_NEST[2], { side: true, mirror },
+  out.places.push(person(cam, { i: 2300, o: BIMO_O, okey: "bimo" }, CROWS_NEST[0], CROWS_NEST[1] + 0.25, CROWS_NEST[2] + 0.55, { side: true, mirror },
     { mode: "stand", expr, blink: lidAt(t, 2300, swaps) },
     { mode: "push", pose: 1, hand: [580, 380], expr, blink: lidAt(t, 2300, swaps) }));
 };

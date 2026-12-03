@@ -56,7 +56,7 @@ export class World {
   private hemi: THREE.HemisphereLight; private sun: THREE.DirectionalLight; private fill: THREE.DirectionalLight;
   private sky: THREE.Mesh; private skyMat: THREE.ShaderMaterial;
   private fog = new THREE.Fog("#232f4d", 40, 700);
-  private moonDisc: THREE.Sprite; private moonHalo: THREE.Sprite;
+  private moonDisc: THREE.Sprite; private moonHalo: THREE.Sprite; private deepApplied = false; private reflPlane!: THREE.Mesh;
   private sunCache = new Map<number, THREE.Vector3>();
   private clouds: THREE.Mesh[] = [];
   private stars: THREE.Points;
@@ -121,10 +121,10 @@ export class World {
     b.build(R);
     // moonlight streak on the water: a long pale additive strip under the moon
     {
-      const streak = new THREE.Mesh(new THREE.PlaneGeometry(3, 32),
-        new THREE.MeshBasicMaterial({ color: "#8fa8d8", transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false }));
+      const streak = new THREE.Mesh(new THREE.PlaneGeometry(2, 24),
+        new THREE.MeshBasicMaterial({ color: "#8fa8d8", transparent: true, opacity: 0.08, blending: THREE.AdditiveBlending, depthWrite: false }));
       streak.rotation.x = -Math.PI / 2;
-      streak.position.set(-12, 0.05, 22);
+      streak.position.set(-10, 0.05, 16);
       streak.layers.set(NOINK);
       R.add(streak);
       for (let i = 0; i < 10; i++) {
@@ -151,8 +151,6 @@ export class World {
       sil(20, 0, 472, 26);
       // superstructure + funnels reflection
       sil(60, 26, 390, 30); sil(90, 56, 330, 22);
-      g.fillStyle = "rgba(190,110,55,0.85)";
-      for (const fx of [150, 210, 270, 330]) g.fillRect(fx, 78, 26, 64);
       // glowing windows in the reflection
       g.fillStyle = "rgba(255,217,138,0.95)";
       for (let x = 30; x < 490; x += 14) { g.fillRect(x, 8, 8, 5); g.fillRect(x, 32, 8, 5); }
@@ -163,11 +161,12 @@ export class World {
       g.fillStyle = grad; g.fillRect(0, 0, 512, 256);
       g.globalCompositeOperation = "source-over";
       const rt = new THREE.CanvasTexture(cv); rt.colorSpace = THREE.SRGBColorSpace;
-      const refl = new THREE.Mesh(new THREE.PlaneGeometry(SHIP_LEN + 2, 13),
-        new THREE.MeshBasicMaterial({ map: rt, transparent: true, opacity: 0.55, depthWrite: false }));
+      const refl = new THREE.Mesh(new THREE.PlaneGeometry(SHIP_LEN + 2, 8),
+        new THREE.MeshBasicMaterial({ map: rt, transparent: true, opacity: 0.4, depthWrite: false }));
       refl.rotation.x = -Math.PI / 2;
-      refl.position.set(0, 0.06, SHIP_BEAM / 2 + 0.6 + 6.5);
+      refl.position.set(0, 0.06, SHIP_BEAM / 2 + 0.6 + 4.0);
       refl.layers.set(NOINK);
+      this.reflPlane = refl;
       R.add(refl);
     }
     // marine snow for the wreck shot (S8): tiny white dots drifting down
@@ -230,6 +229,20 @@ export class World {
     const K = LOOK[s.light], sunDir = this.shotSun(id, s, L);
     this.hemi.color.set(L.sky); this.hemi.groundColor.set(L.ground); this.hemi.intensity = L.hemiI;
     this.sun.color.set(L.sunCol); this.sun.intensity = L.sunI;
+    // the wreck (shot 8) lies 3,800 m down: the real deep is pitch black, but the
+    // viewer must still READ the two pieces — a faint submersible-like lift.
+    // No sky, moon or stars down there: the background is black water.
+    const deep = id === 8;
+    if (deep) { this.sun.intensity = 1.3; this.hemi.intensity = 1.0; }
+    this.sky.visible = !deep; this.moonDisc.visible = !deep; this.moonHalo.visible = !deep; this.stars.visible = !deep;
+    // a wreck has no power: windows and the neon waterline go dark. Apply once per change.
+    if (deep !== this.deepApplied) {
+      this.deepApplied = deep;
+      for (const g of [this.ship.bow, this.ship.stern]) g.traverse((o: THREE.Object3D) => { if ((o as THREE.Mesh).userData.wreckHide) o.visible = !deep; });
+      for (const o of this.ship.surfaceProps) o.visible = !deep;
+      this.reflPlane.visible = !deep;
+    }
+    scene.background = deep ? new THREE.Color("#010208") : null; // normally the sky dome is the background
     const Rr = THREE.MathUtils.clamp(dist * 1.15 + 7, 12, 95);
     this.sun.position.copy(focus).addScaledVector(sunDir, 220); this.sun.target.position.copy(focus);
     const sc = this.sun.shadow.camera;
@@ -250,7 +263,7 @@ export class World {
     this.fog.near = L.fogNear; this.fog.far = L.fogFar;
     scene.fog = this.fog; scene.background = null;
     // moon high in the sky, up-left of the ship from the side cameras
-    const moonDir = new THREE.Vector3(-0.22, 0.27, -0.94).normalize();
+    const moonDir = new THREE.Vector3(-0.12, 0.27, -0.96).normalize();
     this.moonDisc.position.copy(cam.position).addScaledVector(moonDir, 900);
     this.moonDisc.scale.setScalar(2 * 900 * Math.tan(THREE.MathUtils.degToRad(1.8)));
     this.moonHalo.position.copy(this.moonDisc.position); this.moonHalo.scale.setScalar(2 * 900 * Math.tan(THREE.MathUtils.degToRad(9)));
@@ -287,7 +300,7 @@ export class World {
       const glow = (f < 292 ? 0.55 + 0.25 * Math.sin(f * 0.15) : 0)
         + 0.8 * smooth((f - (BROKE - 24)) / 24) * (1 - smooth((f - (BROKE + 60)) / 40));
       (this.ship.crackGlow.material as THREE.MeshBasicMaterial).opacity = Math.min(0.9, glow);
-      this.ship.crackGlow.position.set((p.bowX + p.sternX) / 2, (p.bowY + p.sternY) / 2, 0);
+      this.ship.crackGlow.position.set((p.bowX + p.sternX) / 2, 1.0, 0); // above the waterline: below it the sea hides it
     }
     // ---- the iceberg drifts toward the ship during S3 ----
     {
@@ -305,17 +318,27 @@ export class World {
     {
       this.ship.trayWaters.forEach((w, i) => {
         const u = smooth((f - (1425 + i * 16)) / 22);
-        w.scale.y = Math.max(0.01, u * 0.42);
+        w.scale.y = Math.max(0.01, u * 1.1);
       });
     }
-    // ---- lifeboats lower to the water during S5a, then float ----
+    // ---- lifeboats: on the davits they follow the half they sit on (tilt +
+    // pitch + sink with the deck); once lowered they FLOAT on the surface
+    // while the ship sinks away beneath them.
     {
       const u = boatLowerAt(f);
       for (const boat of this.ship.boats) {
         const home = boat.userData.home as { x: number; y: number; z: number };
-        boat.position.set(home.x, home.y - u * 5.4, home.z + Math.sign(home.z) * u * 1.8);
-        // gentle bob once on the water
-        if (u > 0.9) boat.position.y += Math.sin(f * 0.08 + home.x) * 0.06;
+        if (u >= 1) {
+          boat.position.set(home.x, 0.15 + Math.sin(f * 0.08 + home.x) * 0.06, home.z + Math.sign(home.z) * 1.8);
+          boat.rotation.z = 0;
+        } else {
+          const half = home.x >= 0 ? this.ship.bow : this.ship.stern;
+          half.updateMatrixWorld(true);
+          const v = this.v.set(home.x, home.y, home.z).applyMatrix4(half.matrixWorld);
+          v.y -= u * 5.4; v.z += Math.sign(home.z) * u * 1.8;
+          boat.position.copy(v);
+          boat.rotation.z = half.rotation.z * (1 - u);
+        }
       }
     }
     // ---- cast + effects ----
