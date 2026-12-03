@@ -1,6 +1,6 @@
 // Timeline of the Desmond Doss short — "He Saved 75 Men Without Firing a Single Shot."
 // (Video 54, True Toon Tales).
-// Vertical 9:16, 720x1280, 30 fps, 2078 frames (69.3 s voice, words.json:
+// Vertical 9:16, 720x1280, 30 fps, 2078 frames (69.0 s voice, words.json:
 // ~/cartoon-shorts-10/desmond-doss/voice/words.json, 248 words, Twenty EN speed 140).
 // Shots timed to the voice words; camera grammar from the bridge short: continuous
 // slow push-ins (creeping holds), smootherstep glides 24-32 f, big reframes are cuts,
@@ -93,59 +93,59 @@ export const smooth = (x: number) => { const u = clamp01(x); return u * u * (3 -
 export const easeOut = (u: number) => 1 - (1 - clamp01(u)) ** 4;
 
 // ---------------- story beats (frames at 30 fps, from words.json) ----------------
-export const DRAGGED = 17;        // "dragged" 0.56 s — hook punch word
-export const FIRE = 113;         // "fire," 3.78 s — end of the hook line
-export const GUN = 161;          // "gun." 5.38 s — he never carried a gun
-export const HIS = 185;          // "His" 6.16 s — start of the setting
-export const DOSS = 208;         // "Doss," 6.94 s
-export const FIFTH = 282;        // "5," 9.40 s — May fifth
-export const RIDGE = 386;        // "Ridge." 12.88 s — Hacksaw Ridge
-export const THE = 410;          // "The" 13.66 s — start of the action
-export const TOP = 464;          // "top." 15.46 s — drove his unit off the top
-export const EVERYONE = 485;     // "Everyone" 16.16 s — retreat begins
-export const EXCEPT = 544;       // "except" 18.12 s — everyone except Doss
-export const STAYED = 586;       // "stayed" 19.54 s
-export const ALONE = 624;        // "alone," 20.80 s
-export const FIRE2 = 647;        // "fire." 21.58 s — alone, under fire
-export const ONE = 672;          // "One" 22.40 s — start of the snap
-export const EDGE = 726;         // "edge," 24.20 s — dragged each man to the edge
-export const ROPE = 748;         // "rope" 24.94 s — tied a rope around him
-export const LOWERED = 775;      // "lowered" 25.84 s — the lowering begins
-export const BUCKET = 826;       // "bucket" 27.54 s — like lowering a bucket
-export const WELL = 843;         // "well," 28.10 s — into a well
-export const BELOW = 880;        // "below." 29.34 s — to the medics waiting below
-export const LUCKILY = 908;     // "Luckily," 30.28 s — start of the deadpan
-export const SMOKE = 967;       // "smoke" 32.22 s — the smoke hid him
-export const ENEMY = 990;       // "enemy." 33.00 s
-export const UNLUCKILY = 1016;   // "Unluckily," 33.86 s — the grenade
-export const GRENADE = 1036;     // "grenade" 34.54 s
-export const LEG = 1058;         // "leg" 35.28 s — shattered his leg
-export const SNIPER = 1128;      // "sniper's" 37.60 s
-export const ARM = 1156;         // "arm." 38.54 s — broke his arm
-export const SO = 1175;          // "So" 39.18 s — start of the explanation
-export const SEVENTYFIVE = 1219; // "75?" 40.62 s — save seventy-five?
-export const BUCKET2 = 1263;     // "bucket" 42.10 s — think of a bucket on a rope
-export const SYSTEM = 1340;      // "system." 44.66 s — he needed a system
-export const DRAG = 1361;        // "Drag," 45.36 s
-export const REPEAT = 1407;      // "repeat." 46.90 s
-export const LORD = 1484;        // "Lord," 49.46 s — the prayer
-export const MORE = 1516;        // "more." 50.54 s — get one more
-export const WHEN = 1538;        // "When" 51.26 s — start of the consequence
-export const COUNT = 1545;       // "count" 51.50 s
-export const ALIVE = 1595;       // "alive" 53.16 s — seventy-five men were alive
-export const ON = 1619;          // "On" 53.98 s — October twelfth
-export const TRUMAN = 1672;      // "Truman" 55.74 s
-export const NECK = 1719;        // "neck." 57.30 s — hung the Medal around his neck
-export const GUN2 = 1799;        // "gun." 59.98 s — refused to carry a gun
-export const SO2 = 1819;         // "So" 60.62 s — start of the callback
-export const REMEMBER = 1903;    // "remember" 63.42 s — remember Desmond Doss
-export const ARMED = 1997;       // "armed." 66.58 s — because he was armed
-export const LEAVE = 2060;       // "leave." 68.66 s — the last word
+export const DRAGGED = 3;        // "dragged" 0.10 s — hook punch word
+export const FIRE = 98;         // "fire," 3.28 s — end of the hook line
+export const GUN = 144;          // "gun." 4.80 s — he never carried a gun
+export const HIS = 169;          // "His" 5.62 s — start of the setting
+export const DOSS = 193;         // "Doss," 6.44 s
+export const FIFTH = 269;        // "5," 8.96 s — May fifth
+export const RIDGE = 368;        // "Ridge." 12.28 s — Hacksaw Ridge
+export const THE = 395;          // "The" 13.18 s — start of the action
+export const TOP = 448;          // "top." 14.92 s — drove his unit off the top
+export const EVERYONE = 470;     // "Everyone" 15.66 s — retreat begins
+export const EXCEPT = 528;       // "except" 17.60 s — everyone except Doss
+export const STAYED = 571;       // "stayed" 19.04 s
+export const ALONE = 608;        // "alone," 20.28 s
+export const FIRE2 = 631;        // "fire." 21.04 s — alone, under fire
+export const ONE = 659;          // "One" 21.98 s — start of the snap
+export const EDGE = 711;         // "edge," 23.70 s — dragged each man to the edge
+export const ROPE = 734;         // "rope" 24.48 s — tied a rope around him
+export const LOWERED = 758;      // "lowered" 25.28 s — the lowering begins
+export const BUCKET = 811;       // "bucket" 27.02 s — like lowering a bucket
+export const WELL = 828;         // "well," 27.60 s — into a well
+export const BELOW = 864;        // "below." 28.80 s — to the medics waiting below
+export const LUCKILY = 871;     // "Luckily," 29.04 s — start of the deadpan
+export const SMOKE = 929;       // "smoke" 30.98 s — the smoke hid him
+export const ENEMY = 950;       // "enemy." 31.68 s
+export const UNLUCKILY = 983;   // "Unluckily," 32.76 s — the grenade
+export const GRENADE = 999;     // "grenade" 33.30 s
+export const LEG = 1019;         // "leg" 33.96 s — shattered his leg
+export const SNIPER = 1087;      // "sniper's" 36.24 s
+export const ARM = 1112;         // "arm." 37.08 s — broke his arm
+export const SO = 1140;          // "So" 38.01 s — start of the explanation
+export const SEVENTYFIVE = 1178; // "75?" 39.27 s — save seventy-five?
+export const BUCKET2 = 1229;     // "bucket" 40.97 s — think of a bucket on a rope
+export const SYSTEM = 1306;      // "system." 43.55 s — he needed a system
+export const DRAG = 1330;        // "Drag," 44.33 s
+export const REPEAT = 1374;      // "repeat." 45.81 s
+export const LORD = 1455;        // "Lord," 48.51 s — the prayer
+export const MORE = 1483;        // "more." 49.43 s — get one more
+export const WHEN = 1508;        // "When" 50.27 s — start of the consequence
+export const COUNT = 1515;       // "count" 50.49 s
+export const ALIVE = 1563;       // "alive" 52.11 s — seventy-five men were alive
+export const ON = 1598;          // "On" 53.25 s — October twelfth
+export const TRUMAN = 1633;      // "Truman" 54.43 s
+export const NECK = 1675;        // "neck." 55.83 s — hung the Medal around his neck
+export const GUN2 = 1758;        // "gun." 58.59 s — refused to carry a gun
+export const SO2 = 1786;         // "Remember" 59.53 s — start of the callback
+export const REMEMBER = 1786;    // "remember" 59.53 s — remember Desmond Doss
+export const ARMED = 1884;       // "armed." 62.79 s — because he was armed
+export const LEAVE = 1949;       // "leave." 64.97 s — the last story word (CTA follows)
 
 // ---------------- beat boundaries (frames) ----------------
-// Hook 0-185 | Setting 185-410 | Action 410-672 | Snap 672-908 |
-// Deadpan 908-1175 | Explanation 1175-1538 | Consequence 1538-1819 |
-// Callback 1819-2078
+// Hook 0-169 | Setting 169-395 | Action 395-659 | Snap 659-871 |
+// Deadpan 871-1140 | Explanation 1140-1508 | Consequence 1508-1786 |
+// Callback 1786-2078
 
 // ---------------- animated world state (0..1, no pop-in anywhere) ----------------
 /** no white flash in this video: no lightning, no explosion flash — flashAt stays 0 */
@@ -159,9 +159,9 @@ export const flashAt = (_f: number): number => 0;
  *  S5: at the edge -3, then sitting wounded at -4. S6: at the edge -3, praying -5.
  *  S7: at the base camp (x 10..14, y 0). S8: back on the cliff top -3 (y 10). */
 const DOSS_KEYS: [number, number][] = [
-  [0, -8], [185, -3], [185, -28], [410, -18], [410, -10], [672, -8],
-  [672, -6], [775, -2], [908, -3], [1016, -4], [1175, -3], [1263, -3],
-  [1484, -5], [1538, 10], [1619, 14], [1819, -3], [TOTAL, -3],
+  [0, -8], [169, -3], [169, -28], [395, -18], [395, -10], [659, -8],
+  [659, -6], [758, -2], [871, -3], [983, -4], [1140, -3], [1229, -3],
+  [1455, -5], [1508, 10], [1598, 14], [1785, 14], [1786, -3], [TOTAL, -3],  // V6: hold at 14 until f1785 — v5 Doss drifted back during the ceremony (x≈-1.8 at f1750) so no S7b camera could show him; the 1-frame snap 1785->1786 lands on the S7b/S8a hard cut
 ];
 export const dossAt = (f: number): { x: number; y: number; z: number; moving: boolean } => {
   let x = DOSS_KEYS[0][1];
@@ -176,8 +176,8 @@ export const dossAt = (f: number): { x: number; y: number; z: number; moving: bo
     }
     x = x1;
   }
-  // y: cliff top (10) everywhere except the base camp (S7, f 1538-1819, y 0)
-  const y = f >= 1538 && f < 1819 ? 0.06 : TOP_Y;
+  // y: cliff top (10) everywhere except the base camp (S7, f 1508-1786, y 0)
+  const y = f >= 1508 && f < 1786 ? 0.06 : TOP_Y;
   return { x, y, z: 0, moving };
 };
 /** walk-cycle phase LOCKED TO DISTANCE (skill A: treadmill = BUG): one march
@@ -188,37 +188,37 @@ export const STRIDE_M = 370 * 0.00216; // 0.80 m per march cycle
 export const dossPhase = (f: number): number => {
   const d = dossAt(f);
   let start: number | null = null;
-  if (f >= 0 && f < 185) start = -8;
-  else if (f >= 185 && f < 410) start = -28;
-  else if (f >= 672 && f < 775) start = -6;
+  if (f >= 0 && f < 169) start = -8;
+  else if (f >= 169 && f < 395) start = -28;
+  else if (f >= 659 && f < 758) start = -6;
   if (start === null) return 0;
   return ((((d.x - start) / STRIDE_M) % 1) + 1) % 1;
 };
 /** Doss's pose: "march" while dragging/advancing, "stand" at the edge and
- *  praying, "sit" while wounded (S5b, f 1016-1175). */
+ *  praying, "sit" while wounded (S5b, f 983-1140). */
 export const dossPose = (f: number): "march" | "stand" | "sit" => {
-  if (f >= 1016 && f < 1175) return "sit";
-  if (f >= 0 && f < 185) return "march"; // dragging the stretcher
-  if (f >= 185 && f < 410) return "march"; // advancing with the platoon
-  if (f >= 672 && f < 775) return "march"; // dragging to the edge
+  if (f >= 983 && f < 1140) return "sit";
+  if (f >= 0 && f < 169) return "march"; // dragging the stretcher
+  if (f >= 169 && f < 395) return "march"; // advancing with the platoon
+  if (f >= 659 && f < 758) return "march"; // dragging to the edge
   return "stand";
 };
 /** the stretcher with the wounded man Doss is dragging: 2 m behind Doss,
  *  visible only while he drags (S1, S4a). */
 export const dragAt = (f: number): { visible: boolean; x: number; y: number; z: number } => {
-  const on = (f >= 0 && f < 185) || (f >= 672 && f < 775);
+  const on = (f >= 0 && f < 169) || (f >= 659 && f < 758);
   if (!on) return { visible: false, x: -6, y: TOP_Y, z: 0.5 };
   const d = dossAt(f);
   return { visible: true, x: d.x - 2, y: TOP_Y, z: 0.5 };
 };
 /** the man being lowered down the cliff face in the rope sling: S4a
- *  (LOWERED 775 -> BELOW 880) and S6b (1300 -> 1418). y falls 9.5 -> 0.6.
+ *  (LOWERED 758 -> BELOW 864) and S6b (1268 -> 1386). y falls 9.5 -> 0.6.
  *  HEAVY (skill A): a 75 kg man on a rope does NOT drop smoothly — Doss
  *  lowers in two stages with a re-grip pause mid-way (rope goes taut, he
  *  re-grips, then continues), slow start + slow landing. Follow-through: the
  *  man sways gently on the rope (6 s pendulum period) and the rope in world.ts
  *  leans with him. */
-const LOWER_WINS: [number, number][] = [[LOWERED, BELOW], [1300, 1418]];
+const LOWER_WINS: [number, number][] = [[LOWERED, BELOW], [1268, 1386]];
 export const loweredAt = (f: number): { visible: boolean; x: number; y: number; z: number } => {
   for (const [a, b] of LOWER_WINS) {
     if (f >= a && f <= b) {
@@ -234,9 +234,9 @@ export const loweredAt = (f: number): { visible: boolean; x: number; y: number; 
   }
   return { visible: false, x: ROPE_X, y: 9.5, z: ROPE_Z };
 };
-/** the well bucket (cutaways S4b 795-880 and S6a 1175-1263): descends slowly
+/** the well bucket (cutaways S4b 780-864 and S6a 1140-1229): descends slowly
  *  into the well, y 10.9 -> 9.6, at the well (WELL_X, WELL_Z). */
-const BUCKET_WINS: [number, number][] = [[795, 880], [1175, 1263]];
+const BUCKET_WINS: [number, number][] = [[780, 864], [1140, 1229]];
 export const bucketAt = (f: number): { visible: boolean; x: number; y: number; z: number } => {
   for (const [a, b] of BUCKET_WINS) {
     if (f >= a && f <= b) {
@@ -256,7 +256,7 @@ export const retreatAt = (f: number, i: number): { x: number; y: number; z: numb
 /** distant shell bursts on the plateau (orange flash + smoke puff): short
  *  windows that fade in over 3 f and out over 20 f — never a pop. */
 const BURST_WINS: [number, number, number, number][] = [
-  [60, 85, -20, -14], [150, 175, -14, 8], [515, 540, -24, 10], [590, 615, -18, -8], [979, 1004, -12, 6],
+  [60, 85, -20, -14], [150, 175, -14, 8], [500, 525, -24, 10], [575, 600, -18, -8], [941, 966, -12, 6],
 ];
 export const burstAt = (f: number): { pos: V3; alpha: number } => {
   for (const [a, b, x, z] of BURST_WINS) {
@@ -273,14 +273,14 @@ export type Light = "day" | "golden" | "night" | "silver";
 export type Crowd = "hook" | "setting" | "action" | "snap" | "deadpan" | "explain" | "consequence" | "callback";
 export type ShotDef = { id: number; a: number; b: number; light: Light; crowd: Crowd; tau: (t: number) => number };
 export const SHOTS: ShotDef[] = [
-  { id: 1, a: 0, b: 185, light: "day", crowd: "hook", tau: (t) => t },        // hook: STOP SCROLL — Doss dragging a wounded man at the cliff edge, smoke + bursts
-  { id: 2, a: 185, b: 410, light: "day", crowd: "setting", tau: (t) => t },   // setting: the platoon advances across the plateau toward the ridge
-  { id: 3, a: 410, b: 672, light: "day", crowd: "action", tau: (t) => t },    // action: the counterattack — the platoon retreats down the gully, Doss stays
-  { id: 4, a: 672, b: 908, light: "day", crowd: "snap", tau: (t) => t },     // snap: drag to the edge, tie the rope, lower him down; the well cutaway
-  { id: 5, a: 908, b: 1175, light: "day", crowd: "deadpan", tau: (t) => t }, // deadpan: the rope holds — unluckily, the grenade + the sniper
-  { id: 6, a: 1175, b: 1538, light: "day", crowd: "explain", tau: (t) => t }, // explanation: the bucket cutaway + drag, tie, lower, repeat + the prayer
-  { id: 7, a: 1538, b: 1819, light: "day", crowd: "consequence", tau: (t) => t }, // consequence: the base camp + the Medal of Honor ceremony
-  { id: 8, a: 1819, b: TOTAL, light: "golden", crowd: "callback", tau: (t) => t }, // callback: golden cliff top + smiling close-up
+  { id: 1, a: 0, b: 169, light: "day", crowd: "hook", tau: (t) => t },        // hook: STOP SCROLL — Doss dragging a wounded man at the cliff edge, smoke + bursts
+  { id: 2, a: 169, b: 395, light: "day", crowd: "setting", tau: (t) => t },   // setting: the platoon advances across the plateau toward the ridge
+  { id: 3, a: 395, b: 659, light: "day", crowd: "action", tau: (t) => t },    // action: the counterattack — the platoon retreats down the gully, Doss stays
+  { id: 4, a: 659, b: 871, light: "day", crowd: "snap", tau: (t) => t },     // snap: drag to the edge, tie the rope, lower him down; the well cutaway
+  { id: 5, a: 871, b: 1140, light: "day", crowd: "deadpan", tau: (t) => t }, // deadpan: the rope holds — unluckily, the grenade + the sniper
+  { id: 6, a: 1140, b: 1508, light: "day", crowd: "explain", tau: (t) => t }, // explanation: the bucket cutaway + drag, tie, lower, repeat + the prayer
+  { id: 7, a: 1508, b: 1786, light: "day", crowd: "consequence", tau: (t) => t }, // consequence: the base camp + the Medal of Honor ceremony
+  { id: 8, a: 1786, b: TOTAL, light: "golden", crowd: "callback", tau: (t) => t }, // callback: golden cliff top + smiling close-up
 ];
 /** crossfades (frames) at place/time changes; longer (18 f) at the callback echo */
 export const XFADE: Record<number, number> = { 2: 8, 3: 8, 4: 8, 5: 8, 6: 8, 7: 8, 8: 18 };
@@ -349,46 +349,46 @@ const dolly = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot =>
 // his determined face, BIG (~62% frame height). S1c (whip pan at f=150, 5 f):
 // pulled back — Doss, the stretcher, the cliff edge and the smoke in frame.
 // No establishing shot.
-const S1a = (f: number) => { const d = dossAt(f), dl = da(f, 0); return dolly([dl.x + 3.2, TOP_Y + 1.4, 5.5], [d.x + 1, TOP_Y + 0.3, 0], pushK(f, 0, 0.0022), { fov: 44 }); };
+const S1a = (f: number) => { const d = dossAt(f), dl = da(f, 0); return dolly([dl.x + 3.2, TOP_Y + 1.4, 6.5], [d.x - 1, TOP_Y + 0.3, 0], pushK(f, 0, 0.0022), { fov: 46 }); };  // V5: look d.x-1 + pulled back — v4 stills showed the stretcher (2 m behind Doss) out of frame
 const S1b = (f: number) => { const d = dossAt(f), dl = da(f, 60); return dolly([dl.x + 1.2, TOP_Y + 1.5, 4.0], [d.x, TOP_Y + 0.9, 0], pushK(f, 60, 0.0028), { fov: 40 }); };  // SUN KINK: extreme close-up — Doss's face 60-70% of frame height (was 4.6 m, ~55%)
-const S1c = (f: number) => { const d = dossAt(f), dl = da(f, 150); return dolly([dl.x + 5, TOP_Y + 2.2, 9], [d.x + 1, TOP_Y + 0.2, -2], pushK(f, 150, 0.0012), { fov: 50 }); };
+const S1c = (f: number) => { const d = dossAt(f), dl = da(f, 150); return dolly([dl.x + 5, TOP_Y + 2.2, 11], [d.x - 0.5, TOP_Y + 0.2, -2], pushK(f, 150, 0.0012), { fov: 52 }); };  // V5: look d.x-0.5 + pulled back — v4 s1c160 showed the stretcher half out of frame
 // S2 setting: the plateau wide — the platoon advancing, huts, ruined trees,
 // the cliff edge ahead (S2a BOOM-UP: the camera rises 13.5 -> 17.5 m, revealing
 // the ridge + base camp), then Doss marching with the platoon (S2b glides in)
-const S2a = (f: number) => { const u = smooth((f - 185) / 150); return dolly([-32 + 2 * u, TOP_Y + 3.5 + 4 * u, 22 + 2 * u], [-10, TOP_Y - 0.5, -2], pushK(f, 185, 0.0012), { fov: 52 }); };  // SUN KINK: lower + aimed at the edge — the strata cliff face + base camp enter the frame (was a flat high shot with 40% empty sky)
+const S2a = (f: number) => { const u = smooth((f - 169) / 150); return dolly([-32 + 2 * u, TOP_Y + 2.5 + 3 * u, 22 + 2 * u], [-10, TOP_Y - 2, -2], pushK(f, 169, 0.0012), { fov: 52 }); };  // SUN KINK: lower + aimed at the edge — the strata cliff face + base camp enter the frame (was a flat high shot with 40% empty sky) // V5: lower start + look down 1.5 m — v4 ridge.jpg was fog wash with no readable ridge
 const S2b = (f: number) => { const d = dossAt(f), dl = da(f, 308); return dolly([dl.x + 3, TOP_Y + 1.6, 6.5], [d.x, TOP_Y + 0.5, 0], pushK(f, 308, 0.0018), { fov: 44 }); };
 // S3 action — the counterattack. S3a: TRUCK along the gully — the camera
 // slides sideways following the retreating platoon, low angle up the ramp.
-// S3b (hard cut at EXCEPT 544f): Doss alone, kneeling by a wounded man.
-const S3a = (f: number) => { const u = smooth((f - 410) / 150); return dolly([2 + 6 * u, 1.2, -6], [-2 + 4 * u, 8, -12], pushK(f, 410, 0.0012), { fov: 50 }); };  // SUN KINK: LOW ANGLE from the base, looking up the gully at the retreating platoon + cliff face (was a flat mid-height shot)
-const S3b = (f: number) => { const d = dossAt(f), dl = da(f, 544); return dolly([dl.x + 2.5, TOP_Y + 1.6, 5.5], [d.x, TOP_Y + 0.4, 0], pushK(f, 544, 0.002), { fov: 44 }); };
+// S3b (hard cut at EXCEPT 528f): Doss alone, kneeling by a wounded man.
+const S3a = (f: number) => { const r = retreatAt(f, 0); return dolly([r.x + 3.5, r.y - 1, -9], [r.x, r.y + 0.5, -12], pushK(f, 395, 0.0012), { fov: 50 }); };  // V7: along-the-gully tracking — camera ~1.2 m above the ramp, 3.5 m behind the lead soldier, looking slightly up at him (in the notch airspace, below the plateau, clear of the face plane); v6 gully6 (camera at x 0.45, 0.35 m from the face plane x 0.8) showed only rock stripes
+const S3b = (f: number) => { const d = dossAt(f), dl = da(f, 528); return dolly([dl.x + 2.5, TOP_Y + 1.6, 5.5], [d.x, TOP_Y + 0.4, 0], pushK(f, 528, 0.002), { fov: 44 }); };
 // S4 snap — drag to the edge, lower him down. S4a: Doss dragging the
 // stretcher to the edge, then the rope going taut. S4b (hard cut at BUCKET
-// 795f): THE CUTAWAY — the well, the bucket descending on its rope. S4c
-// (hard cut at BELOW 880f): the base — the wounded man reaches the medics.
-const S4a = (f: number) => { const d = dossAt(f), dl = da(f, 672); return dolly([dl.x + 3.5, TOP_Y + 1.8, 7], [d.x, TOP_Y + 0.3, 0.5], pushK(f, 672, 0.0018), { fov: 46 }); };
-const S4b = (f: number) => dolly([WELL_X + 1.8, TOP_Y + 1.6, WELL_Z + 3.5], [WELL_X, TOP_Y + 0.8, WELL_Z], pushK(f, 795, 0.0015), { fov: 44 });  // SUN KINK: macro on the bucket + rope over the rim (was 6.5 m, well only ~25% of frame)
-const S4c = (f: number) => dolly([8, 2.5, 10], [1.5, 2, 2], pushK(f, 880, 0.0012), { fov: 50 });
+// 780f): THE CUTAWAY — the well, the bucket descending on its rope. S4c
+// (hard cut at BELOW 864f): the base — the wounded man reaches the medics.
+const S4a = (f: number) => { const d = dossAt(f), dl = da(f, 659); return dolly([dl.x + 3.5, TOP_Y + 1.8, 7], [d.x - 1, TOP_Y + 0.3, 0.5], pushK(f, 659, 0.0018), { fov: 46 }); };  // V6: look d.x-1 so the stretcher (2 m behind Doss) stays in frame while dragging to the edge — same fix as S1a
+const S4b = (f: number) => dolly([WELL_X + 1.8, TOP_Y + 1.6, WELL_Z + 3.5], [WELL_X, TOP_Y + 0.8, WELL_Z], pushK(f, 780, 0.0015), { fov: 44 });  // SUN KINK: macro on the bucket + rope over the rim (was 6.5 m, well only ~25% of frame)
+const S4c = (f: number) => dolly([8, 2.5, 10], [1.5, 2, 2], pushK(f, 864, 0.0012), { fov: 50 });
 // S5 deadpan: S5a — the rope: Doss coiling it at the edge, smoke drifting.
-// S5b (hard cut at UNLUCKILY 1016f): Doss sitting wounded, a medic bandaging
+// S5b (hard cut at UNLUCKILY 983f): Doss sitting wounded, a medic bandaging
 // his leg, his arm in a rifle-stock splint. Crash zoom at the sniper hit.
-const S5a = (f: number) => { const d = dossAt(f), dl = da(f, 908); return dolly([dl.x + 2.5, TOP_Y + 1.6, 5], [d.x, TOP_Y + 0.5, 1], pushK(f, 908, 0.0012), { fov: 44 }); };
-const S5b = (f: number) => { const d = dossAt(f), dl = da(f, 1016); return dolly([dl.x + 2, TOP_Y + 1.4, 4.5], [d.x, TOP_Y + 0.5, 0], pushK(f, 1016, 0.0022) * crashK(f, SNIPER), { fov: 40 }); };
-// S6 explanation: S6a (hard cut at SO 1175f) — THE CUTAWAY again: the well,
+const S5a = (f: number) => { const d = dossAt(f), dl = da(f, 871); return dolly([dl.x + 2.5, TOP_Y + 1.6, 5], [d.x, TOP_Y + 0.5, 1], pushK(f, 871, 0.0012), { fov: 44 }); };
+const S5b = (f: number) => { const d = dossAt(f), dl = da(f, 983); return dolly([dl.x + 2, TOP_Y + 1.4, 4.5], [d.x, TOP_Y + 0.5, 0], pushK(f, 983, 0.0022) * crashK(f, SNIPER), { fov: 40 }); };
+// S6 explanation: S6a (hard cut at SO 1140f) — THE CUTAWAY again: the well,
 // the bucket descending slowly, same pace as the man. S6b (hard cut at
-// BUCKET2 1263f): Doss lowering a second man, then praying, head bowed.
-const S6a = (f: number) => dolly([WELL_X + 1.8, TOP_Y + 1.6, WELL_Z + 3.5], [WELL_X, TOP_Y + 0.8, WELL_Z], pushK(f, 1175, 0.0012), { fov: 46 });  // SUN KINK: macro on the bucket + rope over the rim (same as S4b)
-const S6b = (f: number) => { const d = dossAt(f), dl = da(f, 1263); return dolly([dl.x + 3, TOP_Y + 1.8, 6.5], [d.x, TOP_Y + 0.4, 1], pushK(f, 1263, 0.0018), { fov: 46 }); };
+// BUCKET2 1229f): Doss lowering a second man, then praying, head bowed.
+const S6a = (f: number) => dolly([WELL_X + 1.8, TOP_Y + 1.6, WELL_Z + 3.5], [WELL_X, TOP_Y + 0.8, WELL_Z], pushK(f, 1140, 0.0012), { fov: 46 });  // SUN KINK: macro on the bucket + rope over the rim (same as S4b)
+const S6b = (f: number) => dolly([9, 12, 8], [ROPE_X - 0.8, 5.5, ROPE_Z - 1], pushK(f, 1229, 0.0004), { fov: 54 });  // V7: camera ABOVE the plateau (y 12) looking down at the face, so Doss at the edge clears the cliff — gentle push (0.0004) keeps the camera above y 10.4 through f1508; v6 rope6 (camera y 6.5, below the plateau) showed the rope + man but Doss was occluded by the edge
 // S7 consequence — the base camp: the saved men + medics + tent + stretchers
 // (S7a PULL-OUT: the camera drifts back, revealing the whole camp), then the
 // medal ceremony: Doss at attention, Truman hanging the medal (S7b, hard cut
-// at ON 1619f).
-const S7a = (f: number) => dolly([22, 3.5, 12], [12, 1, -2], pullK(f, 1538, 0.001), { fov: 52 });
-const S7b = (f: number) => dolly([15.5, 1.8, 3.5], [14, 1.2, 0], pushK(f, 1619, 0.0028), { fov: 40 });
+// at ON 1598f).
+const S7a = (f: number) => dolly([22, 3.5, 12], [12, 1, -2], pullK(f, 1508, 0.001), { fov: 52 });
+const S7b = (f: number) => dolly([12, 2.0, -3.5], [13.5, 1.0, 0.6], pushK(f, 1598, 0.0015), { fov: 48 });  // V6: medium two-shot centred between Doss (14,0) + Truman (13,1.2), gentler push-in — v5 medal5 missed both (Truman just outside the right edge; Doss had already walked back: DOSS_KEYS now holds him at 14 until f1785); x 12 (not 11) keeps 1.36 m clear of the flag pole at (10,-4)
 // S8 callback — golden-hour cliff top wide echoing the hook (S8a), then Doss's
-// smiling close-up at ARMED 1997f (S8b glides in).
-const S8a = (f: number) => dolly([-12, TOP_Y + 6, 24], [-3, TOP_Y + 1, 0], pushK(f, 1819, 0.001), { fov: 52 });
-const S8b = (f: number) => dolly([-2.2, TOP_Y + 1.9, 5.0], [-3, TOP_Y + 1.3, 0], pushK(f, 1997, 0.0018, 0.004, 30), { fov: 40 });
+// smiling close-up at ARMED 1884f (S8b glides in).
+const S8a = (f: number) => dolly([-12, TOP_Y + 6, 24], [-3, TOP_Y + 1, 0], pushK(f, 1786, 0.001), { fov: 52 });
+const S8b = (f: number) => dolly([-2.2, TOP_Y + 1.9, 5.0], [-3, TOP_Y + 1.3, 0], pushK(f, 1884, 0.0018, 0.004, 30), { fov: 40 });
 
 const CAMS: Record<number, Key[]> = {
   1: [
@@ -397,33 +397,33 @@ const CAMS: Record<number, Key[]> = {
     { f: 150, dur: 5, s: S1c }, // WHIP PAN ~150 ms at 5 s: the cliff edge + smoke wide
   ],
   2: [
-    { f: 185, s: S2a },
+    { f: 169, s: S2a },
     { f: 308, dur: 30, s: S2b },
   ],
   3: [
-    { f: 410, s: S3a },
-    { f: 544, cut: true, s: S3b },
+    { f: 395, s: S3a },
+    { f: 528, cut: true, s: S3b },
   ],
   4: [
-    { f: 672, s: S4a },
-    { f: 795, cut: true, s: S4b },
-    { f: 880, cut: true, s: S4c },
+    { f: 659, s: S4a },
+    { f: 780, cut: true, s: S4b },
+    { f: 864, cut: true, s: S4c },
   ],
   5: [
-    { f: 908, s: S5a },
-    { f: 1016, cut: true, s: S5b },
+    { f: 871, s: S5a },
+    { f: 983, cut: true, s: S5b },
   ],
   6: [
-    { f: 1175, s: S6a },
-    { f: 1263, cut: true, s: S6b },
+    { f: 1140, s: S6a },
+    { f: 1229, cut: true, s: S6b },
   ],
   7: [
-    { f: 1538, s: S7a },
-    { f: 1619, cut: true, s: S7b },
+    { f: 1508, s: S7a },
+    { f: 1598, cut: true, s: S7b },
   ],
   8: [
-    { f: 1819, s: S8a },
-    { f: 1997, dur: 28, s: S8b },
+    { f: 1786, s: S8a },
+    { f: 1884, dur: 28, s: S8b },
   ],
 };
 

@@ -381,8 +381,8 @@ export class World {
       const base = SMOKE_POS[i % SMOKE_POS.length];
       const u = ((f * 0.002 + i * 0.13) % 1);
       puff.position.set(base[0] + Math.sin(f * 0.01 + i) * 0.8, TOP_Y + u * 6, base[1] + Math.cos(f * 0.008 + i * 0.7) * 0.6);
-      puff.scale.set(0.7 + u * 1.0, (0.7 + u * 1.0) * 1.5, 0.7 + u * 1.0);  // SUN KINK: columns, not balloons
-      (puff.material as THREE.MeshLambertMaterial).opacity = 0.55 * (1 - u * 0.5);
+      puff.scale.set(0.5 + u * 0.7, (0.5 + u * 0.7) * 1.3, 0.5 + u * 0.7);  // SUN KINK: columns, not balloons // V5: smaller puffs — v4 ridge.jpg showed one as a giant grey balloon ellipse
+      (puff.material as THREE.MeshLambertMaterial).opacity = 0.45 * (1 - u * 0.5);
     });
     // ---- dust haze drifts slowly sideways, breathing with the wind ----
     this.haze.forEach((veil, i) => {
