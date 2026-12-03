@@ -863,7 +863,12 @@ export const buildPelee = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): Pe
       [-20, -6, 6], [0, -6, 5], [16, -6, 6], [60, -6, 5], [-30, 10, 6], [64, 26, 5],
     ];
     for (const [x, z, h] of palmSpots) addVeg(tb, "tall", x, 0, z, h, Math.floor(r() * 1000));
-    for (const [x, z, h] of [[-24, 2, 4], [8, -10, 4], [36, -8, 5], [56, -4, 4], [-16, 30, 4]] as const)
+    for (const [x, z, h] of [[-24, 2, 4], [8, -10, 4], [41, -6, 5], [56, -4, 4], [-16, 30, 4]] as const)
+      // NOTE (serializer fix 3 Des 2026): the fat tree was at (36, -8) — its canopy
+      // (r ~2-3 m at y ~3-5 m) overhung the prison's SE corner and poked through the
+      // roof/ceiling into the cell, showing as a big teal disc in the S1b frames
+      // (qa-s1b). Moved to (41, -6): canopy now clears the prison (east face x=36)
+      // by ~2.5 m while staying in the same NE street-side area.
       addVeg(tb, "fat", x, 0, z, h, Math.floor(r() * 1000));
     // grass tufts + bushes along the street edges (thin blades, never green cones)
     for (let i = 0; i < 40; i++) {

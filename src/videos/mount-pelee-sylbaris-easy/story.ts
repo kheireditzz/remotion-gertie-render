@@ -291,7 +291,14 @@ const dolly = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot =>
 // behind the camera-left. S1b (cut f=70): a touch wider — Ludger + the door with
 // its glowing slit in frame.
 const S1a = (f: number) => dolly([31.1, 1.5, -12.9], [33.1, 1.35, -12.2], pushK(f, 0, 0.0022), { fov: 38 });
-const S1b = (f: number) => dolly([31.0, 1.7, -13.1], [32.4, 1.2, -11.2], pushK(f, 70, 0.0018), { fov: 42 });
+// NOTE (serializer fix 3 Des 2026): S1b's look was [32.4, 1.2, -11.2], the midpoint
+// between Ludger (33.2, -12.2) and the door slit (32.0, -9.06) — but at ~2.4 m range
+// with the narrow 9:16 horizontal FOV that put BOTH ~30 deg off-axis, so the whole
+// 2.5 s shot showed an empty cell (qa-s1b frames). Ludger and the slit are 47 deg
+// apart from this camera and cannot share a frame, so the look now points AT Ludger
+// as he turns toward the door ("penjara." f118); the orange slit spill on the floor
+// still reads at the frame's bottom-right.
+const S1b = (f: number) => dolly([31.0, 1.7, -13.1], [33.2, 1.3, -12.2], pushK(f, 70, 0.0018), { fov: 46 });
 // S2 setting: the town + the volcano. S2a: wide from the harbour looking north —
 // the street in the foreground, the town midground, Pelée looming behind (boom
 // RISE). S2b (cut at 300f): medium down the main street — pastel houses,
@@ -309,12 +316,15 @@ const S2c = (f: number) => dolly([10, 2.6, 18], [20, 1.5, 12], pushK(f, 432, 0.0
 const S3a = (f: number) => dolly([-12.5, 2.2, 28.5], [-16.5, 1.4, 23], pushK(f, 556, 0.0015), { fov: 44 });
 const S3b = (f: number) => {
   const lag = ludgerWalkAt(f - 5), ah = ludgerWalkAt(f + 8);
-  // the camera trails 9 m behind-LEFT (south-west) of Ludger: trailing
-  // behind-right put the camera SOUTH of the south-row houses, so those houses
-  // + 2 palms + a lamp pole blocked the sightline (clearance check, 3 Des 2026).
-  // Behind-left the only graze is the bar's west wall (0.19 m, behind-left of
-  // the lens, out of frame — accepted, verify in stills)
-  return dolly([lag.x - 9, 2.8, lag.z + 7], [ah.x + 2, 1.5, ah.z], pushK(f, 665, 0.0012), { fov: 44 });
+  // TRACKING the walk to prison — the camera trails 9 m behind-LEFT (south-west)
+  // of Ludger at HEIGHT 5.5 (a high trailing wide): the low (y=2.8) version put
+  // the camera path through the bar itself (f665-753: sightline blocked by the
+  // west/east walls, blank brown wall for ~3 s, s3b.jpg f750), and trailing NORTH
+  // (-9/-12) ran the sight-ray through the street palms/lamps/crates (clearance
+  // FAIL: lamp-8 0.67-0.92 m, crate-24 0.28-0.62 m, 1-3 palm hits). At y=5.5 the
+  // camera flies OVER the bar's 3.2 m walls (sight-ray >=1 m above the wall tops)
+  // and the walk reads as a high wide tracking shot through the town.
+  return dolly([lag.x - 9, 5.5, lag.z + 7], [ah.x + 2, 1.5, ah.z], pushK(f, 665, 0.0012), { fov: 44 });
 };
 const S3c = (f: number) => dolly([27, 2.4, -3.5], [32, 1.6, -11], pushK(f, 841, 0.0015), { fov: 42 });
 // S4 snap — the morning + the explosion. S4a: peaceful morning wide — the town,
@@ -341,7 +351,7 @@ const S5b = (f: number) => dolly([5, 8, 42], [-12, 15, -30], pushK(f, 1234, 0.00
 // inside S6b), so the look now points AT him; FOV 42->46 and a gentler push keep
 // him whole (60-85% of frame height) through the shot.
 const S6a = (f: number) => dolly([31.0, 1.5, -13.0], [32.4, 1.25, -10.6], pushK(f, 1381, 0.0012), { fov: 46 });
-const S6b = (f: number) => dolly([31.6, 1.6, -12.6], [33.0, 1.4, -12.2], pushK(f, 1567, 0.0018), { fov: 38 });
+const S6b = (f: number) => dolly([31.6, 1.6, -12.6], [32.4, 1.4, -10.6], pushK(f, 1567, 0.0018), { fov: 38 }); // serializer fix 3 Des 2026: look was [33.0, 1.4, -12.2] (Ludger's spot only after MENUNGGU f1733) — for f1567-1733 he stands at (32.4, -10.6), 52 deg off-axis, so the close-up showed an empty wall (s6b.jpg f1650); now points at (32.4, -10.6)
 // S7 callback — golden hour. S7a: the rescue at the ruins — the team digging at
 // the prison rubble, Ludger's hand reaching up. S7b (cut at 1980f): the circus
 // wide — the big top, the crowd, golden light. S7c (cut at AMERIKA 2154f): medium
