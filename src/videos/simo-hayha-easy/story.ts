@@ -186,7 +186,8 @@ export const burstAt = (f: number, i: number): { pos: V3; alpha: number; scale: 
   const a = 953 + i * 22, b = a + 46;
   if (f < a || f >= b) return { pos: [x, 0, z], alpha: 0, scale: 0.5 };
   const u = (f - a) / (b - a);
-  return { pos: [x, 0, z], alpha: Math.sin(u * Math.PI) * 0.9, scale: 0.5 + u * 2.2 };
+  // bigger columns: render 1's bursts (scale 0.5-2.7) read as faint grey blobs, not artillery
+  return { pos: [x, 0, z], alpha: Math.sin(u * Math.PI) * 0.9, scale: 1.0 + u * 3.0 };
 };
 
 // ---------------- shots ----------------
@@ -251,7 +252,7 @@ const dolly = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot =>
 // soldier lying fallen in the snow, close-up. Cause -> effect across two cuts.
 // No establishing shot.
 const S1a = (f: number) => dolly([1.4, 1.5, -1.2], [0, 0.9, -6], pushK(f, 0, 0.0012), { fov: 44 });
-const S1b = (f: number) => dolly([2.6, 2.2, 0.5], [2, 1.0, -6], pushK(f, 60, 0.0015), { fov: 46 });
+const S1b = (f: number) => dolly([2.6, 2.2, 0.5], [0, 1.0, -6], pushK(f, 60, 0.0015), { fov: 46 }); // look AT Simo (0,1,-6): render 1 aimed at (2,1,-6) and Simo + the flash fell out of frame
 const S1c = (f: number) => dolly([11.6, 2.0, 2.0], [10, 1.0, -2], pushK(f, 120, 0.0015), { fov: 44 });
 // S2 setting: the winter forest wide (snow + pines + farmhouse + river, S2a),
 // then the farmhouse — Simo grabs his rifle, comrades beside him (S2b glides in at f=330).

@@ -192,11 +192,12 @@ export class World {
   constructor() {
     const R = this.root, M: Mats = {};
     // ---- sight rays for house/prop culling (build.ts inTheWay) ----
-    setSight(CAM_SAMPLES.map((c) => {
-      const d = new THREE.Vector3(c.look[0] - c.pos[0], c.look[1] - c.pos[1], c.look[2] - c.pos[2]);
-      const len = d.length() + 5;
-      return { o: new THREE.Vector3(...c.pos), d: d.normalize(), len, core: true };
-    }));
+    // Simo passes NO sight rays (setSight([])): the three cabins are hand-placed
+    // and the S2a/S2b cameras look AT / THROUGH the hero cabin, so inTheWay would
+    // cull it — render 1 proved it (the cabin vanished; only its separately added
+    // roof snow caps rendered, floating in mid-air as the grey slab in S2a and the
+    // black diagonal line in S2b). Trees use camClear (separate, below), not this.
+    setSight([]);
     // ---- sky + light ----
     this.skyMat = new THREE.ShaderMaterial({
       uniforms: { c0: { value: new THREE.Color() }, c1: { value: new THREE.Color() }, c2: { value: new THREE.Color() },
@@ -317,6 +318,7 @@ export class World {
         Math.hypot(x + 14, z + 20) < 6 || // the deer clearing
         Math.hypot(x + 20, z + 16) < 6 || // the hospital tent
         (x > -4 && x < 14 && z > -20 && z < 4) || // Simo's snowbank + the Soviet line of fire
+        (x > -18 && x < -11 && z > -32 && z < -23) || // S6a's right edge: a north tree at (-17.5,-30.8) filled the corner (render 1)
         Math.hypot(x - 6, z - 8) < 6; // the golden-trail clearing (S8)
       const tryTree = (x: number, z: number, h: number, i: number) => {
         if (keepOut(x, z)) return false;
@@ -461,7 +463,9 @@ export class World {
       roof.rotation.set(Math.PI / 2 - 0.5, 0, 0); roof.position.set(0, 2.6, 0);
       const roof2 = roof.clone(); roof2.rotation.set(Math.PI / 2 + 0.5, 0, 0); roof2.position.set(0, 2.6, 0);
       const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.5, 6), poleM);
-      pole.position.set(0, 1.25, 0);
+      // in the tent's back corner, NOT the centre: render 1 had the centre pole
+      // running vertically through Simo's face in S5a
+      pole.position.set(-2.0, 1.25, -2.0);
       // a red cross on the roof, readable in 1 second
       const crossM = new THREE.MeshBasicMaterial({ color: "#c8323a", fog: false });
       const ch1 = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.02, 0.2), crossM); ch1.position.set(0, 3.05, 0);
@@ -529,8 +533,9 @@ export class World {
       }
       deer.add(body, neck, head);
       // the deer stands LEFT of the hunter, side-on to the S6a camera — never
-      // directly behind him (first QA still: the deer hid behind the hunter)
-      deer.position.set(-19.5, 0, -23);
+      // directly behind him (round-1 still) and never half out of frame (render 1:
+      // at (-19.5,-23) it was cut off at the left edge; (-17.5,-22.5) keeps it whole)
+      deer.position.set(-17.5, 0, -22.5);
       deer.rotation.y = -2.36;
       deer.traverse((o) => o.layers.set(NOINK));
       this.deer = deer; this.deerHead = head; R.add(deer);
