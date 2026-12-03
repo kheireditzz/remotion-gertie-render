@@ -237,7 +237,7 @@ const FORT_TROOPS: [number, number][] = [
   [-4, 12], [0, 12], [4, 12], [8, 12], [12, 12], [16, 12],
 ];
 /** the cheering Dutch by the weapon crates (S1b): 6 soldiers */
-const CRATES_CROWD: [number, number][] = [[20, 7], [24, 6], [30, 6], [33, 8], [22, 14], [32, 14]];
+const CRATES_CROWD: [number, number][] = [[20, 7], [24, 6], [30, 6], [33, 8], [26, 12], [32, 14]]; // (22,14) stood 1.5 m from the S1a/S5a lens and filled the frame corner (QA stills v2)
 /** the Acehnese fighters at the outpost palisade: 8 people */
 const OUTPOST_FIGHTERS: [number, number][] = [
   [64, -6], [66, 4], [68, -2], [64, 8], [72, 6], [74, -4], [68, 10], [76, 2],
@@ -249,8 +249,8 @@ const COLUMN: [number, number][] = [
 ];
 /** the crowd by the street sign (S8): 12 villagers waving */
 const STREET_CROWD: [number, number][] = [
-  [-78, 2], [-74, 0], [-70, 2], [-66, 0], [-62, 2], [-58, 0],
-  [-76, 10], [-72, 12], [-68, 10], [-64, 12], [-60, 10], [-56, 12],
+  [-78, 2], [-74, 0], [-70, 2], [-66, 0], [-58, 4], [-58, 0],
+  [-66, 12], [-72, 12], [-68, 10], [-64, 12], [-60, 10], [-56, 12], // (-62,2) occluded Umar at (-63,2); (-76,10) stood 5.6 m from the S8a lens (QA stills v2)
 ];
 
 /** Teuku Umar, wherever he is. Front-facing; march mode while he walks out
@@ -406,7 +406,7 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
     case "consequence":
       if (f < VANHEUTSZ) {
         // S7a: the Governor slams the table in fury — Umar is gone with the guns
-        governor(cam, t, f, out, "shock", 12, -13);
+        governor(cam, t, f, out, "stern", 12, -13); // "shock" read as surprise; the beat is FURY (marah besar) — stern frown fits (QA stills v2)
         dutch(cam, t, f, out, 45, 6, -6, "nervous");
         dutch(cam, t, f, out, 46, 18, -6, "nervous");
       } else if (f < FALL1899) {
@@ -429,7 +429,7 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
     case "callback":
       if (f < SINCE) {
         // S8a: the street sign + the crowd waving; Nyak Dien stands proud
-        nyak(cam, t, f, out, "grin", -64, 10, 1);
+        nyak(cam, t, f, out, "grin", -67, 8, 1); // moved by the sign: was 25 deg off the S8a look axis, out of frame (QA stills v2)
         STREET_CROWD.forEach(([x, z], k) => villager(cam, t, f, out, 30 + k, x, z, "laugh", 1));
       } else {
         // S8b: Umar stands proud by the sign as the crowd cheers

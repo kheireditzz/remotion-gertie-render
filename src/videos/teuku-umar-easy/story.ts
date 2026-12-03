@@ -12,8 +12,8 @@
 // WORLD LAYOUT (metres, y=0 ground, action along +x):
 // - Meulaboh village: x -130..-40, stilt houses (rumah panggung), palms, jungle.
 // - Dutch fort (benteng): x -30..45, white stone walls, gate at x=-28, governor
-//   office at (12,-18), barracks (25,-25), arsenal + weapon crates at (28,14),
-//   flag pole at (0,0), cannons by the gate.
+//   office at (12,-18), barracks (25,-25), arsenal (24..34, 10..18) with the OPEN
+//   weapon crates OUTSIDE it at (26.5, 7), flag pole at (0,-16), cannons by the gate.
 // - Acehnese outpost + jungle: x 55..120, palisade at x=70, huts, dense trees.
 // - Modern street sign "JALAN TEUKU UMAR" at (-70,6) for the S8 callback.
 // Teuku Umar walks (march mode, never in place when the script says he moves);
@@ -142,14 +142,14 @@ const lerpKeys = (keys: [number, number][], f: number): number => {
 };
 // Umar's x keys (hard cuts at shot boundaries hide the repositioning)
 const UMAR_X: [number, number][] = [
-  [0, 26], [118, 26], [119, -80], [321, -80], [322, 10], [454, 10], [540, 4], [617, 4],
-  [618, 52], [799, 58], [900, 66], [1082, 66], [1305, 66], [1306, 26], [1471, 26],
+  [0, 22], [118, 22], [119, -80], [321, -80], [322, 10], [454, 10], [540, 4], [617, 4],
+  [618, 52], [799, 58], [900, 66], [1082, 66], [1305, 66], [1306, 22], [1471, 22],
   [1472, -24], [1560, -8], [1657, 8], [1725, 8], [1726, 85], [2065, 85], [2212, 85],
-  [2213, -66], [2661, -66],
+  [2213, -63], [2661, -63],
 ];
 const UMAR_Z: [number, number][] = [
   [0, 10], [118, 10], [119, 4], [321, 4], [322, -12], [617, -12], [618, 0], [1305, 0],
-  [1306, 10], [1471, 10], [1472, 2], [1725, 2], [1726, 0], [2212, 0], [2213, 4], [2661, 4],
+  [1306, 10], [1471, 10], [1472, 2], [1725, 2], [1726, 0], [2212, 0], [2213, 2], [2661, 2],
 ];
 export type UmarState = { x: number; y: number; z: number; fallen: boolean };
 export const umarAt = (f: number): UmarState => {
@@ -223,13 +223,15 @@ const dolly = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot =>
 // ---- framings (vertical 9:16: subjects centred, cameras close, characters 60-70% of frame height in medium/close-up) ----
 // S1 hook — STOP SCROLL. S1a: Umar's face BIG beside the open crates, Dutch
 // soldiers cheering behind him (push-in 6-10%/s). S1b (cut f=60): the crates +
-// the cheering column wide — the scale of the gift.
-const S1a = (f: number) => dolly([22.5, 3.0, 14.5], [26, 1.7, 10], pushK(f, 0, 0.0022), { fov: 40 });
-const S1b = (f: number) => dolly([14, 4, 26], [28, 1.5, 10], pushK(f, 60, 0.0012), { fov: 50 });
+// the cheering column wide — the scale of the gift. S1b looks from the south so
+// the crates (not the arsenal wall) fill the frame.
+const S1a = (f: number) => dolly([20, 4, -8], [24.5, 1.6, 8], pushK(f, 0, 0.0022), { fov: 52 }); // pulled back 8 m: at 10 m Umar and the crates sat at opposite frame edges (15 deg each, QA stills v4); at 18 m both sit ~8 deg off-axis
+const S1b = (f: number) => dolly([16, 4, -4], [25, 1.6, 9], pushK(f, 60, 0.0012), { fov: 50 }); // pulled back: Umar + crates both in frame (Umar was 29 deg off-axis, QA stills v2)
 // S2 setting: the village wide (S2a, boom RISE), then medium on the fort gate +
-// the marching Dutch column and cannons (S2b glides in at 254f).
-const S2a = (f: number) => dolly([-110, 9 + (f - 118) * 0.015, 42], [-60, 1.5, 0], pushK(f, 118, 0.0012), { fov: 52 });
-const S2b = (f: number) => dolly([-38, 3.0, 12], [-26, 1.8, 2], pushK(f, 254, 0.0015), { fov: 44 });
+// the marching Dutch column and cannons (S2b glides in at 254f). S2b looks
+// THROUGH the gate gap (z -2.2..2.2): the old camera at z=12 looked at the wall.
+const S2a = (f: number) => dolly([-110, 9 + (f - 118) * 0.015, 30], [-60, 1.5, 0], pushK(f, 118, 0.0012), { fov: 52 }); // z=30: the old z=42 ray passed through the stilt house at (-88,24)
+const S2b = (f: number) => dolly([-38, 3.0, 3], [-26, 1.8, 0], pushK(f, 254, 0.0015), { fov: 44 });
 // S3 action 1: medium on Umar bowing before the Governor at the office door
 // (S3a); then the reward — Governor pins the medal, the 250 troops stand at
 // attention (S3b glides in at 540f).
@@ -239,25 +241,27 @@ const S3b = (f: number) => dolly([-8, 3.0, 16], [2, 1.6, 6], pushK(f, 540, 0.001
 // (5-frame trailing lag + look on Umar). S4b (cut at FALL 864f): the outpost —
 // fighters fall on cue as Umar advances. S4c (cut at REWARD 1082f): the Governor
 // smiling as more soldiers march in.
-const S4a = (f: number) => { const u = umarAt(f); return dolly([u.x - 8, 2.4, 6], [u.x, 1.2, 0], pushK(f, 617, 0.0012), { fov: 44 }); };
+const S4a = (f: number) => { const u = umarAt(f); return dolly([u.x - 5, 2.4, 6], [u.x, 1.2, 0], pushK(f, 617, 0.0012), { fov: 44 }); }; // offset -5: the -8 camera started INSIDE the fort east wall (x 43.6..45)
 const S4b = (f: number) => dolly([58, 2.6, 12], [70, 1.6, 0], pushK(f, 864, 0.0015), { fov: 46 });
 const S4c = (f: number) => dolly([-6, 2.8, 12], [4, 1.6, 2], pushK(f, 1082, 0.0015), { fov: 44 });
 // S5 snap: Umar before the arsenal at dawn, mist, the smile gone — close-up.
-const S5a = (f: number) => dolly([22, 2.8, 15.5], [26, 1.7, 10], pushK(f, 1305, 0.0018), { fov: 40 });
+const S5a = (f: number) => dolly([16, 3, 16], [25, 1.6, 9], pushK(f, 1305, 0.0018), { fov: 42 }); // pulled west: Umar + crates + soldiers in frame (crates were 35 deg off-axis, QA stills v2)
 // S6 the turn: S6a tracks Umar marching out of the fort gate past the crates;
+// the camera runs on the road centreline (z=0) so it threads the gate gap, 12 m
+// behind Umar so the flag pole (moved to (0,-16)) never crosses the look axis.
 // S6b (cut at TURN_GUNS 1657f): Umar + fighters aim their rifles at the Dutch.
-const S6a = (f: number) => { const u = umarAt(f); return dolly([u.x - 9, 2.6, 7], [u.x + 2, 1.4, 0], pushK(f, 1471, 0.0012), { fov: 44 }); };
+const S6a = (f: number) => { const u = umarAt(f); return dolly([u.x - 9, 2.2, 0], [u.x + 2, 1.4, 2], pushK(f, 1471, 0.0012), { fov: 44 }); }; // camera on the road centreline (z=0: 2.2 m clear of both gate posts), look on Umar's walking line (z=2) so he stays centred; camera z=2 grazed the south post by 0.21 m (clearance FAIL 4 Des)
 const S6b = (f: number) => dolly([16, 2.4, 10], [8, 1.5, 2], pushK(f, 1657, 0.0018), { fov: 42 });
 // S7 consequence: S7a the Governor slamming the table in fury; S7b (cut at
 // VANHEUTSZ 1978f): Van Heutsz's big column marching in; S7c (cut at FALL1899
 // 2065f): the jungle ambush — Umar falls.
 const S7a = (f: number) => dolly([5, 2.8, -7], [12, 1.5, -14], pushK(f, 1725, 0.0015), { fov: 44 });
-const S7b = (f: number) => dolly([-34, 3.0, 12], [-18, 1.6, 2], pushK(f, 1978, 0.0012), { fov: 46 });
-const S7c = (f: number) => dolly([76, 2.6, 10], [85, 1.4, 0], pushK(f, 2065, 0.0015), { fov: 44 });
+const S7b = (f: number) => dolly([-38, 3.0, 1.5], [-18, 1.6, 0], pushK(f, 1978, 0.0012), { fov: 46 }); // through the gate gap, like S2b
+const S7c = (f: number) => dolly([80, 2.6, -2], [85, 1.4, 0], pushK(f, 2065, 0.0015), { fov: 44 }); // clear of outpost hut 2 (was (76,2.6,10), ray through the hut)
 // S8 callback: the street sign + the crowd waving (S8a); then Umar standing
 // proud by the sign as the crowd cheers (S8b, cut at SINCE 2501f).
-const S8a = (f: number) => dolly([-80, 3.2, 14], [-70, 2.0, 6], pushK(f, 2212, 0.0012), { fov: 46 });
-const S8b = (f: number) => dolly([-74, 2.8, 11], [-66, 1.6, 4], pushK(f, 2501, 0.0015), { fov: 44 });
+const S8a = (f: number) => dolly([-86, 3.5, 18], [-68, 1.8, 7], pushK(f, 2212, 0.0012), { fov: 50 }); // pulled back: sign + Nyak + 6 villagers in frame (Nyak was 25 deg off-axis, a villager filled the lens corner, QA stills v2)
+const S8b = (f: number) => dolly([-74, 2.8, 11], [-63, 1.6, 2], pushK(f, 2501, 0.0015), { fov: 44 });
 
 const CAMS: Record<number, Key[]> = {
   1: [

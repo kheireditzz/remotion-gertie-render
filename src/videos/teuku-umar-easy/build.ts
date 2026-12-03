@@ -1193,24 +1193,28 @@ export const buildTeukuUmar = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [])
   b.add(boxGeo(V(-30, -0.5, -70), V(50, 0, 70), 12), grassM);
   b.add(boxGeo(V(-28, 0, -20), V(45, 0.06, 30), 10), dirtM); // fort courtyard
   b.add(boxGeo(V(50, -0.5, -70), V(135, 0, 70), 12), jungleM); // jungle floor
-  b.add(boxGeo(V(-30, 0.06, -3), V(45, 0.09, 3), 10), dirtM); // main path through the fort
+  b.add(boxGeo(V(-30, 0.12, -3), V(45, 0.15, 3), 10), dirtM); // main path through the fort (raised: the 0.03 gap to the courtyard shimmered as a dotted line at glancing angles, QA stills 4 Des)
   // ---- Meulaboh village: MANY stilt houses in two rows ----
   const houses: [number, number, number, number, number, number][] = [
     [-118, -22, 0.15, 7, 5, 3.2], [-104, 18, -0.1, 6, 5, 3.0], [-96, -28, 0.3, 8, 5, 3.4],
-    [-88, 24, 0.05, 7, 5, 3.2], [-78, -18, -0.2, 6, 5, 3.0], [-66, 28, 0.1, 7, 5, 3.2],
+    [-92, 34, 0.05, 7, 5, 3.2], [-78, -18, -0.2, 6, 5, 3.0], [-66, 28, 0.1, 7, 5, 3.2], // (-88,24) sat cut-off at the S2a frame edge (QA stills v2)
     [-58, -26, 0.25, 8, 5, 3.4], [-48, 16, -0.05, 6, 5, 3.0], [-112, 34, 0.2, 7, 5, 3.2],
     [-70, -38, -0.15, 6, 5, 3.0], [-100, -40, 0.1, 7, 5, 3.2], [-84, 38, -0.2, 6, 5, 3.0],
   ];
   houses.forEach(([x, z, yaw, w, d, h], i) => rumahPanggung(b, x, z, yaw, w, d, h, i));
   // ---- the Dutch fort: whitewashed walls + gate + office + barracks ----
-  b.add(boxGeo(V(-30, 0, -22), V(-28.6, 4.5, 22)), wallM); // west wall
+  // west wall in TWO segments — the gate gap (z -2.2..2.2) is a REAL opening.
+  // (Was one solid box z -22..22: the "gate" was a lie, the S2b/S6a/S7b cameras
+  // looked at a solid wall and Umar's walk-out crossed solid stone. QA stills 4 Des.)
+  b.add(boxGeo(V(-30, 0, -22), V(-28.6, 4.5, -3)), wallM); // west wall, north of the gate
+  b.add(boxGeo(V(-30, 0, 3), V(-28.6, 4.5, 22)), wallM); // west wall, south of the gate
   b.add(boxGeo(V(-30, 0, -22), V(45, 4.5, -20.6)), wallM); // north wall
   b.add(boxGeo(V(-30, 0, 20.6), V(45, 4.5, 22)), wallM); // south wall
   b.add(boxGeo(V(43.6, 0, -22), V(45, 4.5, 22)), wallM); // east wall
   // gate (gap in the west wall at z -3..3) + gate posts + arch
-  b.add(boxGeo(V(-30, 0, -3), V(-28.6, 3.2, -2.2)), wallM);
-  b.add(boxGeo(V(-30, 0, 2.2), V(-28.6, 3.2, 3)), wallM);
-  b.add(boxGeo(V(-30.4, 3.2, -3.4), V(-28.2, 3.9, 3.4)), stoneM); // gate arch
+  b.add(boxGeo(V(-30, 0, -3), V(-28.6, 3.8, -2.2)), wallM);
+  b.add(boxGeo(V(-30, 0, 2.2), V(-28.6, 3.8, 3)), wallM);
+  b.add(boxGeo(V(-30.4, 3.8, -3.4), V(-28.2, 4.5, 3.4)), stoneM); // gate arch (raised: the S6a camera threads the gate 1.6 m below it)
   // governor office (12,-18): white building, red roof, columns
   b.add(boxGeo(V(7, 0, -22), V(17, 3.6, -14), 4), wallM);
   b.add(boxGeo(V(6.6, 3.6, -22.4), V(17.4, 4.1, -13.6)), roofM);
@@ -1230,7 +1234,7 @@ export const buildTeukuUmar = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [])
   root.add(cannonGroup(-24, 8, -0.3));
   root.add(cannonGroup(38, -14, 2.6));
   // the Dutch flag over the fort
-  root.add(dutchFlagGroup(0, 0));
+  root.add(dutchFlagGroup(0, -16)); // flag by the north wall — NOT at (0,0): the pole stood on the S6a camera path / look axis
   // ---- Acehnese outpost (x 55..120): palisade + huts ----
   for (let i = 0; i < 18; i++) {
     const z = -14 + i * 1.6;
@@ -1284,7 +1288,7 @@ export const buildTeukuUmar = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [])
   b.add(new THREE.CylinderGeometry(0.9, 1.0, 0.8, 12), stoneM, new THREE.Matrix4().makeTranslation(-14, 0.4, -12));
   b.build(root);
   // ---- the open weapon crates + the street sign (posed per frame in world.ts) ----
-  const crates = cratesGroup(ARSENAL_X - 1.5, 11);
+  const crates = cratesGroup(ARSENAL_X - 1.5, 7); // OUTSIDE the arsenal, south of its door (z 6.5..9.2) — NOT inside the building (was z=11, hidden inside the arsenal box)
   root.add(crates);
   const streetSign = streetSignGroup();
   root.add(streetSign);
