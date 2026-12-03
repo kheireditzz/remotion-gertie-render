@@ -99,12 +99,19 @@ import { FPS as BWFPS, TOTAL as BWTOTAL } from "./videos/beck-weathers-easy/stor
 import { FraneSelakEasy } from "./videos/frane-selak-easy/FraneSelakEasy";
 import { FPS as FSFPS, TOTAL as FSTOTAL } from "./videos/frane-selak-easy/story";
 import { AlexHonnoldEasy } from "./videos/alex-honnold-easy/AlexHonnoldEasy";
+import { SimoHayhaEasy } from "./videos/simo-hayha-easy/SimoHayhaEasy";
+import { FPS as SHFPS, TOTAL as SHTOTAL } from "./videos/simo-hayha-easy/story";
 import { ParradoEasy } from "./videos/parrado-easy/ParradoEasy";
 import { FPS as PRFPS, TOTAL as PRTOTAL } from "./videos/parrado-easy/story";
 import { DianaNyadEasy } from "./videos/diana-nyad-easy/DianaNyadEasy";
 import { RailroadSunKinkEasy } from "./videos/railroad-sun-kink-easy/RailroadSunKinkEasy";
 import { MountPeleeSylbarisEasy } from "./videos/mount-pelee-sylbaris-easy/MountPeleeSylbarisEasy";
 import { LindberghAtlanticEasy } from "./videos/lindbergh-atlantic-easy/LindberghAtlanticEasy";
+import { TeukuUmarEasy } from "./videos/teuku-umar-easy/TeukuUmarEasy";
+import { ManjhiEasy } from "./videos/manjhi-easy/ManjhiEasy";
+import { BurtMunroEasy } from "./videos/burt-munro-easy/BurtMunroEasy";
+import { FPS as BMFPS, TOTAL as BMTOTAL } from "./videos/burt-munro-easy/story";
+import { NgurahRaiEasy } from "./videos/ngurah-rai-easy/NgurahRaiEasy";
 import { MichelLotitoEasy } from "./videos/michel-lotito-easy/MichelLotitoEasy";
 import { JessicaWatsonEasy } from "./videos/jessica-watson-easy/JessicaWatsonEasy";
 import { DesmondDossEasy } from "./videos/desmond-doss-easy/DesmondDossEasy";
@@ -121,13 +128,16 @@ import { FPS as DNFPS, TOTAL as DNTOTAL } from "./videos/diana-nyad-easy/story";
 import { FPS as RSKFPS, TOTAL as RSKTOTAL } from "./videos/railroad-sun-kink-easy/story";
 import { FPS as MPFPS, TOTAL as MPTOTAL } from "./videos/mount-pelee-sylbaris-easy/story";
 import { FPS as LBFPS, TOTAL as LBTOTAL } from "./videos/lindbergh-atlantic-easy/story";
+import { FPS as TUFPS, TOTAL as TUTOTAL } from "./videos/teuku-umar-easy/story";
+import { FPS as MJFPS, TOTAL as MJTOTAL } from "./videos/manjhi-easy/story";
+import { FPS as NRFPS, TOTAL as NRTOTAL } from "./videos/ngurah-rai-easy/story";
 import { FPS as MLFPS, TOTAL as MLTOTAL } from "./videos/michel-lotito-easy/story";
 import { FPS as JWFPS, TOTAL as JWTOTAL } from "./videos/jessica-watson-easy/story";
 import { FPS as DDFPS, TOTAL as DDTOTAL } from "./videos/desmond-doss-easy/story";
 import { FPS as MSFPS, TOTAL as MSTOTAL } from "./videos/martin-strel-easy/story";
 import { FPS as JGFPS, TOTAL as JGTOTAL } from "./videos/joan-ginther-easy/story";
 import { ShackletonEasy } from "./videos/shackleton-easy/ShackletonEasy";
-import { FPS as SHFPS, TOTAL as SHTOTAL } from "./videos/shackleton-easy/story";
+import { FPS as SKFPS, TOTAL as SKTOTAL } from "./videos/shackleton-easy/story";
 import { TerryFoxEasy } from "./videos/terry-fox-easy/TerryFoxEasy";
 import { FPS as TFFPS, TOTAL as TFTOTAL } from "./videos/terry-fox-easy/story";
 import { PisaEasy } from "./videos/pisa-easy/PisaEasy";
@@ -537,6 +547,16 @@ export const RemotionRoot: React.FC = () => {
         width={720}
         height={1280}
       />
+      {/* SimoHayhaEasy: "The Farmer Who Became the Deadliest Sniper in History." (Video 63, Global, True Toon Tales; 720x1280, 30 fps, 1924 frames = 64.1 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Simo Häyhä 1939-40 — Finnish farmer, 505 confirmed kills in under 100 days, iron sights (no scope), snow in his mouth, shot in the face 6 Mar 1940, woke the day peace was declared, lived to 96. Voice Twenty 155. Subtitle Inggris kata-per-kata. */}
+      <Composition
+        id="SimoHayhaEasy"
+        component={SimoHayhaEasy}
+        durationInFrames={SHTOTAL}
+        fps={SHFPS}
+        width={720}
+        height={1280}
+      />
       {/* ZamperiniLong: "He Survived 47 Days at Sea, Then Two Years in a Prison Camp." (Long 7, True Toon Tales; 1920x1080, 30 fps, 8221 frames = 274.03 s, voice 274.032 s).
           EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Louis Zamperini 1936-1945 — Berlin Olympics 5000 m (8th, 56 s final lap), B-24 Super Man over Nauru, the Green Hornet crash 27 May 1943, 47 days on the raft (Mac died day 33), Kwajalein, Ofuna, Omori, Naoetsu, the Bird, the 37-minute beam, homecoming, the torch. Kualitas Referensi: Video Es Puter. HARUS BENER-BENER MIRIP ASLI (B-24, rakit, laut, kamp). */}
       <Composition
@@ -576,6 +596,46 @@ export const RemotionRoot: React.FC = () => {
         component={LindberghAtlanticEasy}
         durationInFrames={LBTOTAL}
         fps={LBFPS}
+        width={720}
+        height={1280}
+      />
+      {/* TeukuUmarEasy: "Dia Berpura-pura Berkhianat — Lalu Membalikkan 800 Senjata Belanda." (Video 65, versi Indo, True Toon Tales; 720x1280, 30 fps, 2661 frames = 88.69 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Teuku Umar 1893-1899 — the fake surrender, 800 guns, 25.000 bullets, the turn on the Dutch, Meulaboh. Subtitle Inggris kata-per-kata. */}
+      <Composition
+        id="TeukuUmarEasy"
+        component={TeukuUmarEasy}
+        durationInFrames={TUTOTAL}
+        fps={TUFPS}
+        width={720}
+        height={1280}
+      />
+      {/* ManjhiEasy: "He attacked a mountain with a hammer and a chisel — and he did not stop for twenty-two years." (Video 62, Global, True Toon Tales; 720x1280, 30 fps, 2182 frames = 72.73 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Dashrath Manjhi 1960-1982 — Gehlaur village, Bihar, India; wife Falguni died crossing the mountain; 22 years alone with hammer + chisel; road 360 ft long, 55 km -> 15 km, 60+ villages. Voice Twenty 140. Subtitle Inggris kata-per-kata. */}
+      <Composition
+        id="ManjhiEasy"
+        component={ManjhiEasy}
+        durationInFrames={MJTOTAL}
+        fps={MJFPS}
+        width={720}
+        height={1280}
+      />
+      {/* BurtMunroEasy: "He Lay Flat on a 47-Year-Old Motorcycle and Went 184 Miles an Hour." (Video 64, Global, True Toon Tales; 720x1280, 30 fps, 2107 frames = 70.2 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Burt Munro 1967 — 68-year-old from Invercargill NZ, 1920 Indian Scout rebuilt in his garden shed for 40 years (pistons from gas pipes, rods from a truck axle), Bonneville Salt Flats, 184.087 mph record that still stands. Voice Twenty 155->140. Subtitle Inggris kata-per-kata. */}
+      <Composition
+        id="BurtMunroEasy"
+        component={BurtMunroEasy}
+        durationInFrames={BMTOTAL}
+        fps={BMFPS}
+        width={720}
+        height={1280}
+      />
+      {/* NgurahRaiEasy: "96 Orang Melawan 2.000 Tentara — Mereka Memilih Mati Daripada Menyerah." (Video 66, versi Indo, True Toon Tales; 720x1280, 30 fps, 2419 frames = 80.63 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Puputan Margarana 1946 — I Gusti Ngurah Rai + 95 men vs 2.000 Dutch + B-25 bomber, cornfield battle, dusk flag, candle, monument, airliner. Narasi Indonesia (Conor), subtitle Inggris kata-per-kata. */}
+      <Composition
+        id="NgurahRaiEasy"
+        component={NgurahRaiEasy}
+        durationInFrames={NRTOTAL}
+        fps={NRFPS}
         width={720}
         height={1280}
       />
@@ -637,7 +697,7 @@ export const RemotionRoot: React.FC = () => {
         width={720}
         height={1280}
       />
-      {/* JoanGintherEasy: "She Won the Lottery Four Times — $20 Million." (Video 58, True Toon Tales; 720x1280, 30 fps, 2181 frames = 72.7 s).
+      {/* JoanGintherEasy: "She Won the Lottery Four Times — $20 Million." (Video 58, True Toon Tales; 720x1280, 30 fps, 2180 frames = 72.65 s).
           EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Joan Ginther, Bishop, Texas 1993-2010 — 4 lottery wins totalling $20.4M, two winning tickets from the same little store (Times Market), lightning-four-times analogy, the 80,000-ticket explanation, golden street callback. Kualitas Referensi: Video Es Puter. HARUS BENER-BENER MIRIP ASLI. */}
       <Composition
         id="JoanGintherEasy"
@@ -652,8 +712,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="ShackletonEasy"
         component={ShackletonEasy}
-        durationInFrames={SHTOTAL}
-        fps={SHFPS}
+        durationInFrames={SKTOTAL}
+        fps={SKFPS}
         width={720}
         height={1280}
       />

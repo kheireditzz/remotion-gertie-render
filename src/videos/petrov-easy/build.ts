@@ -992,7 +992,13 @@ export const buildBunker = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): B
   // ---- the LAUNCH flash plane + the 5 missile blip planes (separate meshes,
   //  driven per frame by world.ts from blipsAt / alarmAt) ----
   const launchMat = new THREE.MeshBasicMaterial({ map: launchTex(), transparent: true, opacity: 0, depthWrite: false });
-  const launch = new THREE.Mesh(new THREE.PlaneGeometry(9, 1.13), launchMat);
+  // QA FIX (3 Des 2026): was PlaneGeometry(9, 1.13) — at the S1b/S3b close-ups
+  // the camera sits ~7 m from the screen, so only ~3.3 m of width is visible
+  // and the 9 m plane was cropped to "AUNC". Now 2.7 m wide (same 8:1 aspect),
+  // so LAUNCH reads whole in S1b (7 m away) AND in the S2b wide. In S3b it
+  // reads whole only after the REF-RAIL FIX camera pull-back (z -5.6 -> -1.2,
+  // fov 44 -> 50, ~5.2 m visible) — before that S3b cropped it to "AUNC" too.
+  const launch = new THREE.Mesh(new THREE.PlaneGeometry(2.7, 0.34), launchMat);
   launch.position.set(SCREEN[0], SCREEN[1] + 0.9, -11.82);
   launch.layers.set(NOINK);
   root.add(launch);

@@ -1,6 +1,6 @@
 // Timeline of the Stanislav Petrov short — "One Man Refused to Push the Button —
 // and Saved the World." (Video 46, True Toon Tales).
-// Vertical 9:16, 720x1280, 30 fps, 2308 frames (76.92 s voice, words.json:
+// Vertical 9:16, 720x1280, 30 fps, 2415 frames (80.49 s voice, words.json:
 // ~/cartoon-shorts-10/petrov/voice/words.json, 271 words, Casper EN speed 150).
 // Shots timed to the voice words; camera grammar from the bridge short: continuous
 // slow push-ins (creeping holds), smootherstep glides 24-32 f, big reframes are cuts,
@@ -69,15 +69,16 @@
 //   (S3-S5) -> seated again, calm (S7b).
 // - sky: night dark blue (S1-S6) -> dawn morning blue (S7) -> golden hour (S8).
 export const FPS = 30;
-export const TOTAL = 2308;
+export const TOTAL = 2415; // CTA 4 Des 2026: voice 80.49 s (was 2308 / 76.92 s)
 export const D0 = 0; // ground floor (m)
 // ---- exterior set (around origin) ----
 export const MOUND: V3 = [0, 0, -14]; // the bunker mound
 export const DISH1: V3 = [-12, 0, -18]; // radar dish 1
 export const DISH2: V3 = [14, 0, -20]; // radar dish 2
 export const MAST: V3 = [8, 0, -24]; // antenna mast
-export const GUARD1: V3 = [-2.5, 0, -9]; // guards at the bunker entrance
-export const GUARD2: V3 = [2.5, 0, -9];
+export const GUARD1: V3 = [-2.0, 0, -3.2]; // guards at the bunker entrance — ON THE APRON in front of the door (door front z=-4.65); x=±2.0 (was ±2.5) so the right guard is fully inside the S7a wide frame instead of half-cut at the edge
+export const GUARD2: V3 = [2.0, 0, -3.2];
+export const PETROV_DOOR: V3 = [2, 0, -3.2]; // Petrov at the bunker entrance (S8a/S8b) — on the apron in front of the door
 // ---- interior set (x 56..84, z -12..8) ----
 export const ROOM_X0 = 56; export const ROOM_X1 = 84;
 export const ROOM_Z0 = -12; export const ROOM_Z1 = 8;
@@ -139,7 +140,7 @@ export const LAST = 2288;        // "to." 76.28 s — the last word
 // ---------------- beat boundaries (frames) ----------------
 // Hook 0-375 | Setting 375-643 | Action 643-978 | Snap 978-1245 |
 // Deadpan 1245-1441 | Explanation 1441-1796 | Consequence 1796-2106 |
-// Callback 2106-2308
+// Callback 2106-2415
 
 // ---------------- animated world state (0..1, no pop-in anywhere) ----------------
 /** no white flash in this video: no lightning, no explosion — flashAt stays 0 */
@@ -243,7 +244,7 @@ const S2b = (f: number) => dolly([70, 4.5, 6.5], [70, 2.2, -8], pushK(f, 505, 0.
 // behind him, blip 1 appearing at LAUNCH 739f. S3b (hard cut at SECOND 832f):
 // the screen close-up, blips 2-5 appearing one by one on their words.
 const S3a = (f: number) => dolly([67.6, 2.2, 1.6], [70, 2.0, -6], pushK(f, 643, 0.0012), { fov: 44 });
-const S3b = (f: number) => dolly([70, 3.9, -5.6], [70, 3.9, -11.9], pushK(f, 832, 0.0012), { fov: 44 });
+const S3b = (f: number) => dolly([70, 3.9, -1.2], [70, 3.9, -11.9], pushK(f, 832, 0.0006), { fov: 50 }); // REF-RAIL FIX (3 Des 2026, standar rel kereta #6 — prop kunci harus terbaca): was [70,3.9,-5.6] fov 44 — visible width only ~2.6 m, so the 2.7 m LAUNCH text cropped to "AUNC" and the 5 missile blips (span 4.5 m) were cut at both edges in five-missiles.jpg. Now 10.7 m back + fov 50 (~5.2 m visible): LAUNCH + all 5 blips fit with margin
 // S4 snap — the red phone. S4a: Petrov close-up leaning over the red telephone.
 // S4b (hard cut at 1175f "Petrov stared"): the wide room — everyone staring
 // at Petrov, tense silence.
@@ -268,7 +269,7 @@ const S7b = (f: number) => dolly([68.5, 2.0, 0.5], [70, 1.3, -2.5], pushK(f, 200
 // S8 callback — golden-hour bunker wide echoing the setting (S8a), then
 // Petrov's smiling close-up outside the bunker at REMEMBER 2161f (S8b glides in).
 const S8a = (f: number) => dolly([-16, 6, 26], [0, 4, -14], pushK(f, 2106, 0.001), { fov: 52 });
-const S8b = (f: number) => dolly([2.8, 1.9, -4.2], [2, 1.7, -8], pushK(f, 2161, 0.0018, 0.004, 30), { fov: 44 });
+const S8b = (f: number) => dolly([2, 2.6, 4.7], [2, 2.6, -3.2], pushK(f, 2161, 0.0012), { fov: 44 }); // ENDCARD FIX (4 Des 2026): Petrov + guards were at z=-8/-9 — INSIDE the mound hill (hill surface at y=0 is z=-5.1, hill top ~3.4 m above them), so endcard.jpg showed an empty road/void with no hero. Moved to the apron in front of the door (z=-3.2, door front -4.65) and pulled the camera back to z=4.7 so the distance stays ~7-8 m: head ~66% height (just below the card), body visible to ~95%, door as backdrop, lamp posts flanking. REF-RAIL S8b [2,2.6,0.6] look -8 is superseded — the "61% head" math was right, the hero was just buried.
 
 const CAMS: Record<number, Key[]> = {
   1: [

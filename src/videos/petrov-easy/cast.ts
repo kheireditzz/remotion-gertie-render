@@ -21,7 +21,7 @@ import {
   FIVE, PROTOCOL, PHONE_W, NOTHING, LUCKILY, UNLUCKILY, SO, TOAST, FIVE2,
   TESTED, RADAR, TWENTYFIVE, SUNLIGHT, FIRE, FILED, MALFUNCTION, SO2, REMEMBER,
   BUTTON2, REFUSING, LAST,
-  PETROV_DESK, PETROV_POS, PETROV_SCOPE, GUARD1, GUARD2,
+  PETROV_DESK, PETROV_POS, PETROV_SCOPE, GUARD1, GUARD2, PETROV_DOOR,
 } from "./story";
 import { NOINK } from "./ink";
 import { cardShade, blobMaterial, CARD_K } from "./cardshade";
@@ -376,7 +376,7 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
     case "callback":
       if (f < REMEMBER) {
         // S8a: golden hour outside — Petrov at the entrance with the two guards
-        petrov(cam, t, f, out, "relief", { x: 2, y: 0, z: -8 });
+        petrov(cam, t, f, out, "relief", { x: PETROV_DOOR[0], y: 0, z: PETROV_DOOR[2] });
         for (const [gx, gz] of [GUARD1, GUARD2]) {
           const i = 2420 + Math.round(gx);
           out.places.push(person(cam, { i, o: GUARD_O, okey: "guard" }, gx, D0, gz, { side: false, mirror: false },
@@ -385,7 +385,7 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
         }
       } else {
         // S8b: Petrov's smiling close-up outside the bunker, waving
-        petrov(cam, t, f, out, f >= BUTTON2 - 2 ? "smile" : "relief", { x: 2, y: 0, z: -8, wave: 1 });
+        petrov(cam, t, f, out, f >= BUTTON2 - 2 ? "smile" : "relief", { x: PETROV_DOOR[0], y: 0, z: PETROV_DOOR[2], wave: 1 });
       }
       break;
     default: break;
