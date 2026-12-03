@@ -16,8 +16,8 @@ import {
   FPS, D0, SHOTS, smooth, clamp01, V3,
   TORE, WHOLE, BECAUSE, ELSE, IN, GRENOBLE, SIXTEEN, EAT, STARTED, BICYCLE,
   TROLLEY, CUT, TINY, OILED, WATER, THEN, CESSNA, FOR, STAGE, PIECE, GONE,
-  LUCKILY, TWICE, CUT2, HIM, UNLUCKILY, BANANA, SICK, STAND, SO, DYING, THINK,
-  SHREDDER, DISSOLVED, THROUGH, GUINNESS, PLAQUE, ATE2, TOO, BY, EIGHTEEN,
+  LUCKILY, TWICE, CUT2, HIM, UNLUCKILY, BANANA, SICK, STAND, HOW, DYING, THINK,
+  SHREDDER, DISSOLVED, PAPER, GUINNESS, PLAQUE, ATE2, TOO, BY, EIGHTEEN,
   BICYCLES, FIFTEEN, TROLLEYS, SEVEN, TVS, AIRPLANE, SO2, REMEMBER, LOTITO,
   HUNGRY, NOT,
   STAGE_TOP, TABLE_POS, SHREDDER_POS, PLANE_POS, PILE_POS,
@@ -259,8 +259,8 @@ const lotito = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, head
     return;
   }
   // upright: at the table, centre stage, by the shredder, by the plane.
-  // The bow (S2b, f 440-560): a deep forward lean, headTilt 0.35.
-  const bow = f >= 440 && f < 560 ? 0.35 : 0;
+  // The bow (S2b, f 398-518): a deep forward lean, headTilt 0.35.
+  const bow = f >= 398 && f < 518 ? 0.35 : 0;
   out.places.push(person(cam, { i: 2400, o: LOTITO_O, okey: "lotito" }, d.x, d.y, d.z, { side: false, mirror: false },
     { mode: "stand", expr, blink: lidAt(t, 2400, swaps), headTilt: headTilt + bow, wave }, {}));
   blob(out, d.x, d.y, d.z);
@@ -291,7 +291,7 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       else { lotito(cam, t, f, out, "stern", -0.1); crowd(cam, t, f, out, "shock"); }
       break;
     case "setting":
-      if (f < 440) {
+      if (f < 398) {
         // the fairground wide: Lotito centre stage + the whole crowd watching
         lotito(cam, t, f, out, "neutral");
         crowd(cam, t, f, out, "neutral");
@@ -374,8 +374,8 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
   }
   void TORE; void WHOLE; void BECAUSE; void ELSE; void IN; void GRENOBLE; void SIXTEEN; void EAT; void STARTED; void BICYCLE;
   void TROLLEY; void TINY; void OILED; void WATER; void THEN; void FOR; void STAGE; void PIECE; void GONE;
-  void CUT2; void HIM; void BANANA; void STAND; void SO; void DYING; void THINK;
-  void DISSOLVED; void THROUGH; void GUINNESS; void PLAQUE; void BY; void EIGHTEEN;
+  void CUT2; void HIM; void BANANA; void STAND; void HOW; void DYING; void THINK;
+  void DISSOLVED; void PAPER; void GUINNESS; void PLAQUE; void BY; void EIGHTEEN;
   void BICYCLES; void FIFTEEN; void TROLLEYS; void SEVEN; void TVS; void AIRPLANE; void SO2; void REMEMBER; void HUNGRY; void NOT;
   void STAGE_TOP; void TABLE_POS; void SHREDDER_POS; void PLANE_POS; void PILE_POS;
   void planeState; void D0;

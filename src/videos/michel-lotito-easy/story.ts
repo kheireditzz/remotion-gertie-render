@@ -1,7 +1,7 @@
 // Timeline of the Michel Lotito short — "He Ate an Entire Airplane — One
 // Kilogram at a Time." (Video 56, True Toon Tales).
-// Vertical 9:16, 720x1280, 30 fps, 2440 frames (81.31 s voice, words.json:
-// ~/cartoon-shorts-10/michel-lotito/voice/words.json, 282 words, Casper EN speed 150).
+// Vertical 9:16, 720x1280, 30 fps, 2440 frames (80.66 s voice, words.json:
+// ~/cartoon-shorts-10/michel-lotito/voice/words.json, 281 words, Casper EN speed 145, CTA added 4 Des 2026).
 // Shots timed to the voice words; camera grammar from the bridge short: continuous
 // slow push-ins (creeping holds), smootherstep glides 24-32 f, big reframes are cuts,
 // impacts are 7-frame kicks that flip sign every frame, no hand-held float, no
@@ -43,7 +43,7 @@
 //   (S7-S8). Each change hides behind a hard cut.
 // - The pile of things already eaten (bicycles, a supermarket trolley, TVs)
 //   stands right of the stage at (18, 0, -5).
-// - Lotito walks FORWARD from the table to the plane in S4 (930-1250): table
+// - Lotito walks FORWARD from the table to the plane in S4 (851-1178): table
 //   (3, 1, 0.5) -> stage edge (-11, 1, -1) -> steps down (1090-1150) -> (-23.5, 0.06, -0.5).
 // Camera safety (Video 17 lesson): every tree trunk stands >= 5 m from every
 // camera path — enforced at build time in world.ts (camClear) and verified by
@@ -100,63 +100,63 @@ export const smooth = (x: number) => { const u = clamp01(x); return u * u * (3 -
 export const easeOut = (u: number) => 1 - (1 - clamp01(u)) ** 4;
 
 // ---------------- story beats (frames at 30 fps, from words.json) ----------------
-export const TORE = 9;           // "tore" 0.30 s — hook punch verb
-export const WHOLE = 97;         // "whole." 3.24 s — end of the hook line
-export const BECAUSE = 288;      // "because" 9.60 s — the motive lands before 10 s
-export const ELSE = 345;         // "else." 11.50 s — end of the hook
-export const IN = 371;           // "In" 12.36 s — start of the setting
-export const GRENOBLE = 376;     // "Grenoble" 12.52 s
-export const SIXTEEN = 554;      // "sixteen," 18.46 s
-export const EAT = 615;          // "eat." 20.50 s — end of the setting
-export const STARTED = 640;      // "started" 21.32 s — start of the action
-export const BICYCLE = 670;      // "bicycle," 22.34 s
-export const TROLLEY = 741;      // "trolley." 24.70 s
-export const CUT = 776;          // "cut" 25.86 s
-export const TINY = 797;         // "tiny" 26.58 s
-export const OILED = 829;        // "oiled" 27.62 s
-export const WATER = 908;        // "water." 30.28 s — end of the action
-export const THEN = 930;         // "Then" 31.00 s — start of the snap
-export const CESSNA = 1024;      // "Cessna" 34.14 s
-export const FOR = 1072;         // "For" 35.74 s — two years
-export const STAGE = 1106;       // "stage" 36.88 s
-export const PIECE = 1136;       // "piece" 37.88 s
-export const GONE = 1217;        // "gone." 40.58 s — end of the snap
-export const LUCKILY = 1250;     // "Luckily," 41.68 s — start of the deadpan
-export const TWICE = 1290;       // "twice" 43.00 s — stomach lining twice as thick
-export const CUT2 = 1349;        // "cut" 44.96 s — the metal never cut him
-export const HIM = 1354;         // "him." 45.14 s
-export const UNLUCKILY = 1378;   // "Unluckily," 45.92 s — the banana
-export const BANANA = 1403;      // "banana" 46.76 s
-export const SICK = 1444;        // "sick." 48.12 s
-export const STAND = 1505;       // "stand." 50.16 s — end of the deadpan
-export const SO = 1529;          // "So" 50.96 s — start of the explanation
-export const DYING = 1564;       // "dying?" 52.14 s
-export const THINK = 1594;       // "Think" 53.14 s
-export const SHREDDER = 1610;    // "shredder." 53.66 s — think of a paper shredder
-export const DISSOLVED = 1684;   // "dissolved" 56.12 s
-export const THROUGH = 1812;     // "through." 60.40 s — end of the explanation
-export const GUINNESS = 1847;    // "Guinness" 61.58 s — start of the consequence
-export const PLAQUE = 1864;      // "plaque" 62.12 s
-export const ATE2 = 1929;        // "ate" 64.30 s — and he ate that too
-export const TOO = 1938;         // "too." 64.60 s
-export const BY = 1964;          // "By" 65.46 s
-export const EIGHTEEN = 2017;    // "eighteen" 67.22 s
-export const BICYCLES = 2030;    // "bicycles," 67.66 s
-export const FIFTEEN = 2054;     // "fifteen" 68.46 s
-export const TROLLEYS = 2065;    // "trolleys," 68.82 s
-export const SEVEN = 2087;       // "seven" 69.58 s
-export const TVS = 2098;         // "televisions," 69.92 s
-export const AIRPLANE = 2144;    // "airplane." 71.46 s — end of the consequence
-export const SO2 = 2174;         // "So" 72.46 s — start of the callback
-export const REMEMBER = 2260;    // "remember" 75.32 s
-export const LOTITO = 2278;      // "Lotito." 75.92 s
-export const HUNGRY = 2348;      // "hungry." 78.28 s
-export const NOT = 2416;         // "not." 80.54 s — the last word
+export const TORE = 3;           // "tore" 0.10 s — hook punch verb
+export const WHOLE = 80;         // "whole." 2.66 s — end of the hook line
+export const BECAUSE = 259;      // "because" 8.62 s — the motive lands before 10 s
+export const ELSE = 314;         // "else." 10.48 s — end of the hook
+export const IN = 339;           // "In" 11.30 s — start of the setting
+export const GRENOBLE = 345;     // "Grenoble" 11.50 s
+export const SIXTEEN = 493;      // "sixteen," 16.42 s
+export const EAT = 558;          // "eat." 18.60 s — end of the setting
+export const STARTED = 588;      // "started" 19.60 s — start of the action
+export const BICYCLE = 620;      // "bicycle," 20.68 s
+export const TROLLEY = 688;      // "trolley." 22.94 s
+export const CUT = 721;          // "cut" 24.02 s
+export const TINY = 740;         // "tiny" 24.66 s
+export const OILED = 767;        // "oiled" 25.56 s
+export const WATER = 845;        // "water." 28.16 s — end of the action
+export const THEN = 851;         // "Then" 28.38 s — start of the snap
+export const CESSNA = 961;      // "Cessna" 32.02 s
+export const FOR = 1004;         // "For" 33.46 s — two years
+export const STAGE = 1041;       // "stage" 34.70 s
+export const PIECE = 1071;       // "piece" 35.70 s
+export const GONE = 1151;        // "gone." 38.38 s — end of the snap
+export const LUCKILY = 1178;     // "Luckily," 39.28 s — start of the deadpan
+export const TWICE = 1211;       // "twice" 40.36 s — stomach lining twice as thick
+export const CUT2 = 1267;        // "cut" 42.24 s — the metal never cut him
+export const HIM = 1273;         // "him." 42.44 s
+export const UNLUCKILY = 1297;   // "Unluckily," 43.24 s — the banana
+export const BANANA = 1317;      // "banana" 43.90 s
+export const SICK = 1361;        // "sick." 45.38 s
+export const STAND = 1421;       // "stand." 47.36 s — end of the deadpan
+export const HOW = 1449;         // "How" 48.30 s — start of the explanation
+export const DYING = 1480;       // "dying?" 49.32 s
+export const THINK = 1510;       // "Think" 50.32 s
+export const SHREDDER = 1525;    // "shredder." 50.84 s — think of a paper shredder
+export const DISSOLVED = 1601;   // "dissolved" 53.36 s
+export const PAPER = 1648;       // "paper." 54.94 s — end of the explanation
+export const GUINNESS = 1660;    // "Guinness" 55.32 s — start of the consequence
+export const PLAQUE = 1696;      // "plaque" 56.52 s
+export const ATE2 = 1766;        // "ate" 58.88 s — and he ate that too
+export const TOO = 1775;         // "too." 59.16 s
+export const BY = 1799;          // "By" 59.98 s
+export const EIGHTEEN = 1857;    // "eighteen" 61.90 s
+export const BICYCLES = 1873;    // "bicycles," 62.42 s
+export const FIFTEEN = 1900;     // "fifteen" 63.34 s
+export const TROLLEYS = 1912;    // "trolleys," 63.74 s
+export const SEVEN = 1940;       // "seven" 64.68 s
+export const TVS = 1951;         // "televisions," 65.04 s
+export const AIRPLANE = 2003;    // "airplane." 66.76 s — end of the consequence
+export const SO2 = 2039;         // "So" 67.96 s — start of the callback
+export const REMEMBER = 2135;    // "remember" 71.18 s
+export const LOTITO = 2153;      // "Lotito." 71.78 s
+export const HUNGRY = 2227;      // "hungry." 74.24 s
+export const NOT = 2302;         // "not." 76.74 s — end of the story (CTA "Subscribe, like, and share" follows)
 
 // ---------------- beat boundaries (frames) ----------------
-// Hook 0-371 | Setting 371-640 | Action 640-930 | Snap 930-1250 |
-// Deadpan 1250-1529 | Explanation 1529-1847 | Consequence 1847-2174 |
-// Callback 2174-2440
+// Hook 0-339 | Setting 339-588 | Action 588-851 | Snap 851-1178 |
+// Deadpan 1178-1449 | Explanation 1449-1660 | Consequence 1660-2039 |
+// Callback 2039-2440
 
 // ---------------- animated world state (0..1, no pop-in anywhere) ----------------
 /** no white flash in this video: no lightning, no explosion — flashAt stays 0 */
@@ -165,20 +165,21 @@ export const flashAt = (_f: number): number => 0;
 /** Lotito's path: [frame, x, y, z] keys, smooth-interpolated. He arrives at
  *  each shot's position BY its opening cut (a hard cut hides the repositioning);
  *  inside a tracking shot he moves forward smoothly — never walks in place.
- *  S4 (930-1250): he walks FORWARD from the table to the plane at a near-uniform
+ *  S4 (851-1178): he walks FORWARD from the table to the plane at a near-uniform
  *  ~2.5 m/s (keys respaced 3 Des 2026: the old keys ran 1.5-4.2 m/s, so the feet
- *  slid), stepping down off the stage at f ~1090-1150 (stage edge x=-12). */
+ *  slid; keys rescaled 4 Des 2026 to the CTA re-record timings), stepping down
+ *  off the stage at f ~1015-1076 (stage edge x=-12). */
 const LOTITO_KEYS: [number, number, number, number][] = [
-  [0, 3, 1.0, 0.5], [371, 3, 1.0, 0.5],
-  [371, 0, 1.0, 0], [640, 0, 1.0, 0],
-  [640, 3, 1.0, 0.5], [930, 3, 1.0, 0.5],
-  [1010, -3.6, 1.0, 0], [1090, -10.2, 1.0, -1], [1150, -14.5, 0.06, -1.6],
-  [1250, -23.5, 0.06, -0.5],
-  [1250, 3, 1.0, 0.5], [1529, 3, 1.0, 0.5],
-  [1529, -7, 1.0, 1], [1610, -7, 1.0, 1],
-  [1610, 3, 1.0, 0.5], [1847, 3, 1.0, 0.5],
-  [1847, 0, 1.0, 0], [2174, 0, 1.0, 0],
-  [2174, -20, 0.06, 0], [TOTAL, -20, 0.06, 0],
+  [0, 3, 1.0, 0.5], [339, 3, 1.0, 0.5],
+  [339, 0, 1.0, 0], [588, 0, 1.0, 0],
+  [588, 3, 1.0, 0.5], [851, 3, 1.0, 0.5],
+  [933, -3.6, 1.0, 0], [1015, -10.2, 1.0, -1], [1076, -14.5, 0.06, -1.6],
+  [1178, -23.5, 0.06, -0.5],
+  [1178, 3, 1.0, 0.5], [1449, 3, 1.0, 0.5],
+  [1449, -7, 1.0, 1], [1525, -7, 1.0, 1],
+  [1525, 3, 1.0, 0.5], [1660, 3, 1.0, 0.5],
+  [1660, 0, 1.0, 0], [2039, 0, 1.0, 0],
+  [2039, -20, 0.06, 0], [TOTAL, -20, 0.06, 0],
 ];
 export const lotitoAt = (f: number): { x: number; y: number; z: number; moving: boolean } => {
   let x = LOTITO_KEYS[0][1], y = LOTITO_KEYS[0][2], z = LOTITO_KEYS[0][3];
@@ -227,14 +228,14 @@ export type Light = "day" | "golden" | "night" | "silver";
 export type Crowd = "hook" | "setting" | "action" | "snap" | "deadpan" | "explain" | "consequence" | "callback";
 export type ShotDef = { id: number; a: number; b: number; light: Light; crowd: Crowd; tau: (t: number) => number };
 export const SHOTS: ShotDef[] = [
-  { id: 1, a: 0, b: 371, light: "day", crowd: "hook", tau: (t) => t },        // hook: STOP SCROLL — Lotito bites a metal strip at the table
-  { id: 2, a: 371, b: 640, light: "day", crowd: "setting", tau: (t) => t },   // setting: the Grenoble fairground wide, then the bow
-  { id: 3, a: 640, b: 930, light: "day", crowd: "action", tau: (t) => t },    // action: sawing + oiling + drinking at the table
-  { id: 4, a: 930, b: 1250, light: "day", crowd: "snap", tau: (t) => t },     // snap: the walk to the Cessna + the high-angle plane shot
-  { id: 5, a: 1250, b: 1529, light: "day", crowd: "deadpan", tau: (t) => t }, // deadpan: belly pat — unluckily, the banana and the egg
-  { id: 6, a: 1529, b: 1847, light: "day", crowd: "explain", tau: (t) => t }, // explanation: the shredder cutaway + steady eating
-  { id: 7, a: 1847, b: 2174, light: "day", crowd: "consequence", tau: (t) => t }, // consequence: the gold plaque — and he bites it
-  { id: 8, a: 2174, b: TOTAL, light: "golden", crowd: "callback", tau: (t) => t }, // callback: golden hour by the plane skeleton
+  { id: 1, a: 0, b: 339, light: "day", crowd: "hook", tau: (t) => t },        // hook: STOP SCROLL — Lotito bites a metal strip at the table
+  { id: 2, a: 339, b: 588, light: "day", crowd: "setting", tau: (t) => t },   // setting: the Grenoble fairground wide, then the bow
+  { id: 3, a: 588, b: 851, light: "day", crowd: "action", tau: (t) => t },    // action: sawing + oiling + drinking at the table
+  { id: 4, a: 851, b: 1178, light: "day", crowd: "snap", tau: (t) => t },     // snap: the walk to the Cessna + the high-angle plane shot
+  { id: 5, a: 1178, b: 1449, light: "day", crowd: "deadpan", tau: (t) => t }, // deadpan: belly pat — unluckily, the banana and the egg
+  { id: 6, a: 1449, b: 1660, light: "day", crowd: "explain", tau: (t) => t }, // explanation: the shredder cutaway + steady eating
+  { id: 7, a: 1660, b: 2039, light: "day", crowd: "consequence", tau: (t) => t }, // consequence: the gold plaque — and he bites it
+  { id: 8, a: 2039, b: TOTAL, light: "golden", crowd: "callback", tau: (t) => t }, // callback: golden hour by the plane skeleton
 ];
 /** crossfades (frames) at place/time changes; longer (18 f) at the callback echo */
 export const XFADE: Record<number, number> = { 2: 8, 3: 8, 4: 8, 5: 8, 6: 8, 7: 8, 8: 18 };
@@ -284,41 +285,41 @@ const dolly = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot =>
 // — Lotito at the table, the Cessna in the distance down the dirt path.
 const S1a = (f: number) => dolly([5.5, 2.7, 5.0], [3, 2.3, 0.5], pushK(f, 0, 0.0022), { fov: 44 }); // camera upgrade 3 Des: hook push-in ~6%/s (katalog 6-10%/s)
 const S1b = (f: number) => dolly([3.8, 2.8, 2.8], [3, 2.75, 0.5], pushK(f, 60, 0.0024), { fov: 40 });
-const S1c = (f: number) => dolly([16, 4, 6], [0, 1.8, 0], pushK(f, 150, 0.0012), { fov: 50 }); // QA 3 Des: reframed to look WEST along the stage — Lotito at the table centre, the Cessna in the distance, the dirt path leading the eye (9:16 cannot hold stage + plane from the south)
+const S1c = (f: number) => dolly([16, 4, 6], [0, 1.8, 0], pushK(f, 150, 0.0012), { fov: 50 }); // QA 4 Des: REVERTED to the 3 Des framing — the 4 Des raise/pull-back made the floor bigger (65%) and the plane smaller; this is the better of the two (known minor weakness: Lotito small, floor wide — the hook's first 5 s carry the stop-scroll)
 // S2 setting: the Grenoble fairground wide — stage, plane, houses, Alps, crowd
-// (S2a), then Lotito centre stage, bowing at "Monsieur Mangetout" (S2b glides in at 440f)
-const S2a = (f: number) => dolly([20, 7, 30], [-8, 2, -4], pushK(f, 371, 0.0012), { fov: 52 });
-const S2b = (f: number) => dolly([4, 2.8, 7], [0, 2.2, 0], pushK(f, 440, 0.0015), { fov: 44 });
+// (S2a), then Lotito centre stage, bowing at "Monsieur Mangetout" (S2b glides in at 398f)
+const S2a = (f: number) => dolly([20, 7, 30], [-8, 2, -4], pushK(f, 339, 0.0012), { fov: 52 });
+const S2b = (f: number) => dolly([4, 2.8, 7], [0, 2.2, 0], pushK(f, 398, 0.0015), { fov: 44 });
 // S3 action — at the table. S3a: Lotito sawing a metal strip, the pile of
-// bikes/trolley/TVs beside the stage. S3b (hard cut at CUT 776f): close-up on
+// bikes/trolley/TVs beside the stage. S3b (hard cut at CUT 721f): close-up on
 // the oil bottle + water jug as he oils the piece and drinks.
-const S3a = (f: number) => dolly([6.5, 2.6, 5.5], [3, 2.0, 0.5], pushK(f, 640, 0.0012), { fov: 44 });
-const S3b = (f: number) => dolly([4.6, 2.4, 3.2], [3, 1.9, 0.5], pushK(f, 776, 0.0015), { fov: 40 });
+const S3a = (f: number) => dolly([6.5, 2.6, 5.5], [3, 2.0, 0.5], pushK(f, 588, 0.0012), { fov: 44 });
+const S3b = (f: number) => dolly([4.6, 2.4, 3.2], [3, 1.9, 0.5], pushK(f, 721, 0.0015), { fov: 40 });
 // S4 snap — the walk to the plane. S4a: the camera TRACKS Lotito as he walks
-// forward off the stage toward the Cessna. S4b (hard cut at CESSNA 1024f): high
+// forward off the stage toward the Cessna. S4b (hard cut at CESSNA 961f): high
 // angle DOWN at the whole Cessna, Lotito arriving beside it, pointing at the wing.
-const S4a = (f: number) => { const d = lotitoAt(f - 6), a = lotitoAt(f + 9); return dolly([d.x + 2.0, d.y + 1.4, 4.5], [a.x, a.y + 1.0, -0.5], pushK(f, 930, 0.0012), { fov: 40 }); }; // QA 3 Des: tightened so the march reads bigger against the curtain; camera upgrade 3 Des: tracking with a 6 f lag + 9 f look-ahead (damped follow, gaze leads the walk)
-const S4b = (f: number) => { const d = lotitoAt(f); const y = 11 - 2 * smooth((f - 1024) / 226); return dolly([d.x + 12, y, 14], [d.x - 6, 0.5, -2.5], pushK(f, 1024, 0.001), { fov: 56 }); }; // QA 3 Des: pulled back + widened so the WHOLE Cessna fits with Lotito beside it (was half cut off at the left edge); camera upgrade 3 Des: boom-down 11 -> 9 m + the tracking arc around the Cessna
+const S4a = (f: number) => { const d = lotitoAt(f - 6), a = lotitoAt(f + 9); return dolly([d.x + 2.0, d.y + 1.4, 4.5], [a.x, a.y + 1.0, -0.5], pushK(f, 851, 0.0012), { fov: 40 }); }; // QA 3 Des: tightened so the march reads bigger against the curtain; camera upgrade 3 Des: tracking with a 6 f lag + 9 f look-ahead (damped follow, gaze leads the walk)
+const S4b = (f: number) => { const d = lotitoAt(f); const y = 12 - 2 * smooth((f - 961) / 217); return dolly([d.x + 13, y, 16], [d.x - 7, 0.5, -2.5], pushK(f, 961, 0.001), { fov: 58 }); }; // QA 4 Des: pulled back further + widened (fov 56->58) so the WHOLE Cessna fits from the cut (was still half cut at the left edge until ~f1100); boom-down 12 -> 10 m + the tracking arc around the Cessna
 // S5 deadpan: S5a — Lotito at the table, hand on his belly, grinning (the
-// stomach lining beat). S5b (hard cut at UNLUCKILY 1378f): the banana + boiled
+// stomach lining beat). S5b (hard cut at UNLUCKILY 1297f): the banana + boiled
 // egg on the table, Lotito pained, holding his stomach.
-const S5a = (f: number) => dolly([5.5, 2.6, 5], [3, 2.2, 0.5], pushK(f, 1250, 0.0012), { fov: 44 });
-const S5b = (f: number) => dolly([4.6, 2.4, 3.5], [3, 2.0, 0.5], pushK(f, 1378, 0.0015), { fov: 40 });
-// S6 explanation: S6a (hard cut at SO 1529f) — THE CUTAWAY: the paper shredder
-// on stage, swallowing paper strips. S6b (hard cut at SHREDDER 1610f): Lotito
+const S5a = (f: number) => dolly([5.5, 2.6, 5], [3, 2.2, 0.5], pushK(f, 1178, 0.0012), { fov: 44 });
+const S5b = (f: number) => dolly([5.4, 2.6, 4.4], [3, 1.9, 0.5], pushK(f, 1297, 0.0007), { fov: 40 }); // QA 4 Des: pulled back + push-in slowed (0.0015->0.0007) — the tophat was cut off and the banana/egg out of frame by f1400 (23% zoom over the 152 f shot)
+// S6 explanation: S6a (hard cut at HOW 1449f) — THE CUTAWAY: the paper shredder
+// on stage, swallowing paper strips. S6b (hard cut at SHREDDER 1525f): Lotito
 // at the table eating metal steadily, calm.
-const S6a = (f: number) => dolly([-5, 2.3, 4.5], [-7, 1.7, 1], pushK(f, 1529, 0.0015), { fov: 40 });
-const S6b = (f: number) => dolly([6, 2.6, 6], [3, 2.2, 0.5], pushK(f, 1610, 0.0012), { fov: 44 });
+const S6a = (f: number) => dolly([-5, 2.3, 4.5], [-7, 1.7, 1], pushK(f, 1449, 0.0015), { fov: 40 });
+const S6b = (f: number) => dolly([6, 2.6, 6], [3, 2.2, 0.5], pushK(f, 1525, 0.0012), { fov: 44 });
 // S7 consequence — the plaque: Lotito centre stage holding up the gold plaque,
 // the crowd cheering (S7a), then the close-up as he bites it (S7b, hard cut at
-// ATE2 1929f).
-const S7a = (f: number) => dolly([5, 1.9, 8], [0, 2.7, 0], pushK(f, 1847, 0.0012), { fov: 38 }); // Sun Kink: LOW ANGLE hero shot — the plaque held high against the curtain (QA 3 Des: fov 46->38 so Lotito + plaque read bigger)
-const S7b = (f: number) => dolly([1.5, 2.8, 3.5], [0, 2.6, 0], pushK(f, 1929, 0.0022), { fov: 40 }); // camera upgrade 3 Des: bite push-in ~6%/s
+// ATE2 1766f).
+const S7a = (f: number) => dolly([5, 1.9, 8], [0, 2.7, 0], pushK(f, 1660, 0.0012), { fov: 38 }); // Sun Kink: LOW ANGLE hero shot — the plaque held high against the curtain (QA 3 Des: fov 46->38 so Lotito + plaque read bigger)
+const S7b = (f: number) => dolly([2.0, 2.9, 4.2], [0, 2.5, 0], pushK(f, 1766, 0.001), { fov: 40 }); // QA 4 Des: pulled back + push-in slowed (0.0022->0.001) — 45% zoom over the 273 f shot left a giant plaque covering his face; the plaque now also drops to his chest after the bite (world.ts), so his grin reads
 // S8 callback — golden-hour wide echoing the hook (S8a): the plane skeleton,
 // Lotito waving beside it, the crowd; then his smiling close-up at LOTITO
-// 2278f (S8b glides in).
-const S8a = (f: number) => dolly([-8, 6, 20], [-20, 1.5, -1], pushK(f, 2174, 0.001), { fov: 52 });
-const S8b = (f: number) => dolly([-18, 2.2, 4.5], [-20, 1.8, 0], pushK(f, 2278, 0.0018, 0.004, 30), { fov: 40 });
+// 2153f (S8b glides in).
+const S8a = (f: number) => dolly([-8, 6, 20], [-20, 1.5, -1], pushK(f, 2039, 0.001), { fov: 52 });
+const S8b = (f: number) => dolly([-18, 2.2, 4.5], [-20, 1.8, 0], pushK(f, 2153, 0.0018, 0.004, 30), { fov: 40 });
 
 const CAMS: Record<number, Key[]> = {
   1: [
@@ -327,36 +328,36 @@ const CAMS: Record<number, Key[]> = {
     { f: 150, cut: true, s: S1c }, // hard cut at 5 s: the table + the Cessna wide
   ],
   2: [
-    { f: 371, s: S2a },
-    { f: 440, dur: 30, s: S2b },
+    { f: 339, s: S2a },
+    { f: 398, dur: 30, s: S2b },
   ],
   3: [
-    { f: 640, s: S3a },
-    { f: 776, cut: true, s: S3b },
+    { f: 588, s: S3a },
+    { f: 721, cut: true, s: S3b },
   ],
   4: [
-    { f: 930, s: S4a },
-    { f: 1024, cut: true, s: S4b },
+    { f: 851, s: S4a },
+    { f: 961, cut: true, s: S4b },
   ],
   5: [
-    { f: 1250, s: S5a },
-    { f: 1378, cut: true, s: S5b },
+    { f: 1178, s: S5a },
+    { f: 1297, cut: true, s: S5b },
   ],
   6: [
-    { f: 1529, s: S6a },
-    { f: 1610, cut: true, s: S6b },
+    { f: 1449, s: S6a },
+    { f: 1525, cut: true, s: S6b },
   ],
   7: [
-    { f: 1847, s: S7a },
-    { f: 1929, cut: true, s: S7b },
+    { f: 1660, s: S7a },
+    { f: 1766, cut: true, s: S7b },
   ],
   8: [
-    { f: 2174, s: S8a },
-    { f: 2278, dur: 28, s: S8b },
+    { f: 2039, s: S8a },
+    { f: 2153, dur: 28, s: S8b },
   ],
 };
 
-// impact kicks: the first bite at TORE (9f) and the plaque bite at ATE2 (1929f).
+// impact kicks: the first bite at TORE (3f) and the plaque bite at ATE2 (1766f).
 // Flip sign every frame, decay over 7 f.
 const KICKS: [number, number][] = [
   [TORE / FPS, 0.25],

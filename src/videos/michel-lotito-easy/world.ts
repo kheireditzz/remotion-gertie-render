@@ -24,7 +24,7 @@ import { TONE, CHAR, twoTone, untone } from "./shade";
 import { NOINK } from "./ink";
 import { Pool, Actor, Fx, stage } from "./cast";
 import { FPS, SHOTS, camAt, V3, smooth, clamp01, ShotDef,
-  lotitoAt, lotitoPose, planeState, SO, SHREDDER, ATE2, UNLUCKILY, CUT, OILED, STARTED } from "./story";
+  lotitoAt, lotitoPose, planeState, HOW, SHREDDER, ATE2, TOO, UNLUCKILY, CUT, OILED, STARTED } from "./story";
 
 const discTex = () => ctex("sunDisc", 128, 128, (g) => {
   const gr = g.createRadialGradient(64, 64, 58, 64, 64, 64); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(1, "rgba(255,255,255,0)");
@@ -324,7 +324,7 @@ export class World {
       // the propeller spins slowly while the plane is whole (S1-S3), then stops
       this.plane.prop.rotation.x = Math.min(f, 1024) * 0.12;
     }
-    // ---- the banana + boiled egg appear on the table in S5b only (f 1378-1529) ----
+    // ---- the banana + boiled egg appear on the table in S5b only (f 1297-1449) ----
     if (this.bananaEgg) this.bananaEgg.visible = id === 5 && f >= UNLUCKILY;
     // ---- the metal strip: at his mouth in S1 (hook) + S6b, but ON THE TABLE
     // in S3 while he saws it (the saw must have something to cut), back to
@@ -344,39 +344,42 @@ export class World {
         }
       }
     }
-    // ---- the saw slides back and forth while he saws (S3a, f 640-776):
+    // ---- the saw slides back and forth while he saws (S3a, f 588-721):
     // 2 Hz strokes, ramping up over the first 6 f (anticipation) ----
     if (this.saw) {
       const sawing = id === 3 && f < CUT;
       this.saw.position.x = sawing ? 0.18 * Math.sin((f - STARTED) * 0.419) * Math.min(1, (f - STARTED) / 6) : 0;
     }
-    // ---- the Guinness plaque: held high in S7a, at his mouth in S7b ----
+    // ---- the Guinness plaque: held high in S7a, at his mouth for the bite
+    // in S7b, then dropped to his chest so his grin reads (QA 4 Des: it
+    // covered his whole face for the full 9 s of S7b) ----
     if (this.plaque) {
       const showPlaque = id === 7;
       this.plaque.visible = showPlaque;
       if (showPlaque) {
         const d = lotitoAt(f);
         if (f < ATE2) { this.plaque.position.set(d.x + 0.4, d.y + 2.4, d.z + 0.3); this.plaque.rotation.set(0, 0, 0.1); }
-        else { this.plaque.position.set(d.x + 0.2, d.y + 1.8, d.z + 0.3); this.plaque.rotation.set(0.2, 0.3, 0.4); }
+        else if (f < TOO + 30) { this.plaque.position.set(d.x + 0.5, d.y + 1.8, d.z + 0.3); this.plaque.rotation.set(0.15, 0.25, 0.25); } // shifted sideways so his face reads beside the plaque while he bites its edge
+        else { this.plaque.position.set(d.x + 0.45, d.y + 1.0, d.z + 0.35); this.plaque.rotation.set(0.1, 0.2, 0.1); } // lowered to his chest, plaque top below his chin, so his grin reads
       }
     }
-    // ---- the shredder swallows paper strips in S6a (f 1529-1610): strips sink
+    // ---- the shredder swallows paper strips in S6a (f 1449-1525): strips sink
     // into the slot in a loop, never popping ----
     this.paperStrips.forEach((strip, i) => {
       const show = id === 6 && f < SHREDDER;
       strip.visible = show;
       if (!show) return;
-      const u = ((f - SO) * 0.02 + i * 0.33) % 1;
+      const u = ((f - HOW) * 0.02 + i * 0.33) % 1;
       strip.position.y = 0.95 - u * 0.45;
       strip.rotation.z = Math.sin(f * 0.05 + i) * 0.06;
     });
-    // ---- dust where he steps down off the stage (S4, f 1120-1200): three puffs
+    // ---- dust where he steps down off the stage (S4, f 1045-1125): three puffs
     // that swell and fade, never popping ----
     this.dust.forEach((d, i) => {
-      const on = id === 4 && f >= 1120 && f < 1200;
+      const on = id === 4 && f >= 1045 && f < 1125;
       d.m.visible = on;
       if (!on) return;
-      const u = (f - 1120) / 80;
+      const u = (f - 1045) / 80;
       d.m.position.set(-13.2 - i * 0.35, 0.3 + u * 0.5, -1.5 + (i - 1) * 0.45);
       d.m.scale.setScalar(0.25 + u * 1.1);
       d.mat.opacity = 0.4 * (1 - u);

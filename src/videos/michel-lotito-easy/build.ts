@@ -936,8 +936,8 @@ export const tableGroup = (): { group: THREE.Group; bananaEgg: THREE.Group; saw:
   banana.applyMatrix4(new THREE.Matrix4().compose(V(-0.4, 0.86, -0.1),
     new THREE.Quaternion().setFromEuler(new THREE.Euler(0.4, 0.3, -0.6)), V(1, 1, 1)));
   bb.add(banana, lam("mlBanana", () => ({ color: "#f2d13c" })));
-  const egg = new THREE.SphereGeometry(0.07, 10, 8);
-  egg.applyMatrix4(new THREE.Matrix4().compose(V(0.55, 0.88, -0.25), new THREE.Quaternion(), V(1, 1.25, 1))); // QA 3 Des: east of Lotito so the boiled egg is visible in S5b (was hidden behind him)
+  const egg = new THREE.SphereGeometry(0.09, 10, 8);
+  egg.applyMatrix4(new THREE.Matrix4().compose(V(-0.1, 0.88, 0.35), new THREE.Quaternion(), V(1, 1.25, 1))); // QA 4 Des: front-centre of the table, left of Lotito — was hidden behind the water jug at (0.55, -0.25); bigger (0.09) so it reads in S5b
   bb.add(egg, lam("mlEgg", () => ({ color: "#f7f3e8" })));
   bb.build(bananaEgg);
   group.add(bananaEgg);
