@@ -1,4 +1,4 @@
-// Virginia Hall — EASY-RENDER version (VirginiaHallLong, 1920x1080, 30 fps, 6641 frames).
+// Virginia Hall — EASY-RENDER version (VirginiaHallLong, 1920x1080, 30 fps, 6781 frames).
 // Baltimore 1906-1933 (college, "No women", the Turkey accident, Cuthbert the wooden
 // leg), Lyon 1941-1942 (the café, the Heckler network, Barbie's wanted posters, the
 // Mauzac prison gate), the Pyrenees climb in snow (the hook + the snap), the Spanish
@@ -980,6 +980,16 @@ export class World {
         leg.position.set(LEG_TABLE[0], 0.72, LEG_TABLE[2]);
         leg.rotation.set(-1.2 * (1 - u), 0.4, 0);
         leg.scale.setScalar(0.6 + 0.4 * u);
+        if (f >= 1200) {
+          // QA batch 5 (surgery-world9): in the S2e close-up the leg read as
+          // a wooden column — the shoe pointed straight at the camera and hid
+          // behind the shaft, half-hidden by the table edge. Turn the leg to
+          // full profile (shoe toward screen-right, rotation.y 0.88 = the
+          // S2e camera's right vector) and slide it to the near edge of the
+          // table so socket + shin + shoe + cream strap all read.
+          leg.rotation.y = 0.88;
+          leg.position.z = LEG_TABLE[2] + 0.2;
+        }
       } else if (id === 1) {
         // leaning on a snow rock beside Virginia in the hook close-up
         leg.visible = true;

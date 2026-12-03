@@ -11,7 +11,7 @@
 // led thousands of Resistance fighters before D-Day: derailed a freight train, blew up
 // 4 bridges, killed 150 Nazi soldiers, captured 500. Distinguished Service Cross 1945.
 // Died 1982; the CIA named its training centre the Virginia Hall Expeditionary Center.
-// LONG 16:9, 1920x1080, 30 fps, 6641 frames (221.352 s voice x 30 fps, from words.json).
+// LONG 16:9, 1920x1080, 30 fps, 6781 frames (226.035 s voice x 30 fps, from words.json).
 // All word-frame constants below were derived from words.json by aligning
 // narration.txt with difflib — NEVER from word index / 3.1. Shots timed to the voice
 // words; camera grammar (skill 3 Des 2026: Animasi & Gaya Kamera): push-in per beat
@@ -126,16 +126,16 @@
 // - the crowd: students -> café visitors -> German column -> 12 escaping agents
 //   -> Resistance fighters -> surrendering soldiers -> ceremony guests -> CIA visitors.
 export const FPS = 30;
-export const TOTAL = 6641; // 221.352 s voice x 30 fps (from words.json)
-export const ENDCARD_START = 6491; // end card CTA: last 5 s (150 frames), visual only, no new voice
+export const TOTAL = 6781; // 226.035 s voice x 30 fps (from words.json, incl. CTA voice)
+export const ENDCARD_START = 6631; // end card CTA: last 5 s (150 frames); CTA voice (subscribe/like/share) plays over it
 // beat boundaries (shot starts) — use these, never hardcode frame numbers.
-export const SETTING = 138;    // shot 2 starts (4.60 s)
-export const ACTION = 1287;    // shot 3 starts (42.91 s)
-export const SNAP = 2700;      // shot 4 starts (90.01 s)
+export const SETTING = 139;    // shot 2 starts (4.62 s)
+export const ACTION = 1288;    // shot 3 starts (42.95 s)
+export const SNAP = 2703;      // shot 4 starts (90.09 s)
 export const DEADPAN = 3816;   // shot 5 starts = "Luckily" (127.21 s)
 export const EXPLAIN = 3958;   // shot 6 starts (131.95 s)
-export const CONSEQ = 5151;    // shot 7 starts (171.69 s)
-export const CALLBACK = 5915;  // shot 8 starts (197.17 s)
+export const CONSEQ = 5147;    // shot 7 starts (171.57 s)
+export const CALLBACK = 5921;  // shot 8 starts (197.37 s)
 export const D0 = 0; // ground (m)
 export const COLLEGE: V3 = [0, 0, -15.5]; // the college building on the square's back wall
 export const OFFICE: V3 = [-60, 0, 0]; // the office (Foreign Service / Gestapo)
@@ -186,7 +186,7 @@ export const ELIMINATED = 3382; // "eliminated." 112.75 s — "have him eliminat
 export const SPANISH = 3552;   // "Spanish" 118.41 s — the Spanish police arrest her
 export const TWENTY = 3778;    // "days." 125.95 s — locked up for twenty days
 export const LUCKILY = 3816;   // "Luckily" 127.21 s — start of the deadpan
-export const UNLUCKILY = 3892; // "Unluckily" 129.73 s — record scratch, music stops
+export const UNLUCKILY = 3891; // "Unluckily" 129.71 s — record scratch, music stops
 export const MAGICIAN = 4253;  // "magician's" 141.77 s — a spy is like a magician's trick
 export const SIXTY = 4586;     // "sixty-year-old" 152.87 s — the peasant-woman disguise
 export const GRANDMOTHER = 4732; // "grandmother." 157.75 s — like any old grandmother
@@ -203,7 +203,7 @@ export const WOOD = 6616;      // "wood." 220.55 s — final word (kick)
 
 // ---------------- beat boundaries (frames) ----------------
 // Hook 0-138 | Setting 138-1287 | Action 1287-2700 | Snap 2700-3816 |
-// Deadpan 3816-3958 | Explanation 3958-5151 | Consequence 5151-5915 | Callback 5915-6641
+// Deadpan 3816-3958 | Explanation 3958-5147 | Consequence 5147-5921 | Callback 5921-6781
 
 // ---------------- animated world state (0..1, no pop-in anywhere) ----------------
 /** the shotgun falls in the Turkey field at "shot" (SHOTf), over 12 f */
@@ -242,7 +242,7 @@ export const courierAt = (f: number, k: number, f0: number): { x: number; z: num
   const u = smooth((f - (f0 + k * 30)) / 380);
   return { x: -22 + k * 5 + 26 * u, z: 6 + (k % 2) * 1.4, moving: u < 0.98 };
 };
-/** old Virginia HOBBLES FORWARD +x past the German checkpoint (S6b), 4586f -> 5151f */
+/** old Virginia HOBBLES FORWARD +x past the German checkpoint (S6b), 4586f -> 5147f */
 export const oldWomanAt = (f: number): { x: number; z: number; moving: boolean } => {
   const u = smooth((f - SIXTY) / 565);
   return { x: -12 + 20 * u, z: 40, moving: u < 0.995 };
@@ -268,9 +268,9 @@ export const SHOTS: ShotDef[] = [
   { id: 3, a: 1287, b: 2700, light: "day", crowd: "action", tau: (t) => t },  // action: Lyon, Heckler, Barbie, the poster, Mauzac
   { id: 4, a: 2700, b: 3816, light: "day", crowd: "snap", tau: (t) => t },    // snap: the German march, the Pyrenees climb, the Spanish arrest
   { id: 5, a: 3816, b: 3958, light: "day", crowd: "deadpan", tau: (t) => t }, // deadpan: Luckily / Unluckily (record scratch)
-  { id: 6, a: 3958, b: 5151, light: "day", crowd: "explain", tau: (t) => t }, // explanation: the magician's trick, the old woman, the checkpoint
-  { id: 7, a: 5151, b: 5915, light: "golden", crowd: "consequence", tau: (t) => t }, // consequence: HQ, the train, the bridges, the medal
-  { id: 8, a: 5915, b: TOTAL, light: "golden", crowd: "callback", tau: (t) => t }, // callback: the CIA centre, the plaque, she was never caught
+  { id: 6, a: 3958, b: 5147, light: "day", crowd: "explain", tau: (t) => t }, // explanation: the magician's trick, the old woman, the checkpoint
+  { id: 7, a: 5147, b: 5921, light: "golden", crowd: "consequence", tau: (t) => t }, // consequence: HQ, the train, the bridges, the medal
+  { id: 8, a: 5921, b: TOTAL, light: "golden", crowd: "callback", tau: (t) => t }, // callback: the CIA centre, the plaque, she was never caught
 ];
 /** crossfades (frames) at place/time changes; longer (18 f) at the callback echo */
 export const XFADE: Record<number, number> = { 2: 8, 3: 8, 4: 8, 5: 8, 6: 8, 7: 8, 8: 18 };
@@ -329,7 +329,7 @@ const S2a = (f: number) => { // PULL-OUT REVEAL (skill: establish = boom/pull-ou
 const S2b = (f: number) => dolly([-57, 3.2, 2.0], [-60, 0.9, -2.5], pushK(f, DIPLOMAT, 0.0012), { fov: 46 }); // PUSH-IN on the rejection (was 0.0004)
 const S2c = (f: number) => dolly([0, 3.5, 34], [0, 1.0, 40], pushK(f, TURKEY, 0.0012), { fov: 50 });
 const S2d = (f: number) => dolly([54.5, 2.2, -35.5], [57.5, 1.1, -39], pushK(f, CUTHBERT, 0.0015), { fov: 44 });
-const S2e = (f: number) => dolly([54.5, 1.9, -36.0], [57, 1.2, -39], pushK(f, 1200, 0.0015), { fov: 40 }); // CUTAWAY (skill: rhythm wide->medium->close-up->CUTAWAY): Cuthbert on the bedside table, ~36% of frame height, for "She called it Cuthbert." (QA batch 4: the 2.9 m pull-back was NOT enough — the leg still filled ~70% and read as a column. Pulled back to ~4 m so leg + table + room context fit)
+const S2e = (f: number) => dolly([54.5, 1.9, -36.0], [57, 1.2, -39], pushK(f, 1200, 0.0015), { fov: 40 }); // CUTAWAY (skill: rhythm wide->medium->close-up->CUTAWAY): Cuthbert on the bedside table, ~36% of frame height, for "She called it Cuthbert." (QA batch 4: the 2.9 m pull-back was NOT enough — the leg still filled ~70% and read as a column. Pulled back to ~4 m so leg + table + room context fit. QA batch 5 / surgery-world9: the leg itself now turns to full profile in S2e + slides to the table's near edge — the camera stays at ~4 m.)
 // S3 action: the Lyon café, the Heckler couriers, Barbie's office, the poster on the
 // square wall, the Mauzac prison gate
 const S3a = (f: number) => dolly([4, 2.6, -4], [0, 1.3, -10], pushK(f, ACTION, 0.0012), { fov: 46 });
@@ -353,10 +353,14 @@ const S5b = (f: number) => dolly([58.5, 2, -37.5], [60, 1.4, -40], pushK(f, UNLU
 // S6 explanation: the disguise in the farmhouse, then the checkpoint — old Virginia
 // hobbles past the German soldiers
 const S6a = (f: number) => dolly([57, 2.2, -36.5], [60, 1.4, -40], pushK(f, EXPLAIN, 0.0012), { fov: 44 });
-const S6b = (f: number) => { // TRACKING with LAG + LOOK-AHEAD: the camera trails old Virginia by 12 f
-  const u = smooth((f - SIXTY) / 565); // and looks AHEAD at her current position
-  const ul = smooth((f - SIXTY - 12) / 565);
-  return dolly([-12 + 20 * ul, 2.2, 42], [-12 + 20 * u, 1.2, 40], 1, { fov: 46 }); // QA batch 4: the path (z 44.5) ran alongside the train (z 44) — a car's roof filled the frame. Moved south to z 42 (road edge), the train falls behind the camera
+const S6b = (f: number) => { // TRACKING with a fixed offset behind her: the camera stays
+  // 3.5 m behind old Virginia and looks NEARLY LEVEL at her (y 2.6 -> 1.3),
+  // so she is whole (~45% of frame) and the checkpoint hut + soldiers +
+  // road read BEHIND her. The camera stays SOUTH of the road (z 42) so the
+  // train (z 44) stays behind it.
+  const u = smooth((f - SIXTY) / 565);
+  const hx = -12 + 20 * u; // her x: she hobbles FORWARD +x past the checkpoint
+  return dolly([hx - 3.5, 2.6, 42], [hx, 1.3, 40], 1, { fov: 46 }); // QA batch 6 (surgery-world10): the surgery-world9 fix (camera y 4.0, look y 1.0) looked 56 deg DOWN — she was top-down ~25% of frame, the checkpoint invisible (13 m behind her, outside a downward frustum); at f4800 the hut was a flat wall and a soldier was decapitated by the frame edge. A high camera CANNOT show the checkpoint — only a level look from behind her can. (QA batch 4: the path (z 44.5) ran alongside the train (z 44) — a car's roof filled the frame. Moved south to z 42 (road edge), the train falls behind the camera)
 };
 // S7 consequence (golden): the HQ map table, the derailed train + the blown bridge,
 // the surrendering soldiers, the medal ceremony
@@ -377,40 +381,40 @@ const CAMS: Record<number, Key[]> = {
     { f: 0, s: S1a },
   ],
   2: [
-    { f: 138, s: S2a },
+    { f: 139, s: S2a },
     { f: 444, cut: true, s: S2b }, // hard cut: college -> the Foreign Service office
     { f: 771, cut: true, s: S2c }, // hard cut: office -> the Turkey hunting field
     { f: 1159, cut: true, s: S2d }, // hard cut: field -> the hospital bed + Cuthbert
     { f: 1200, cut: true, s: S2e }, // hard cut: hospital wide -> Cuthbert CLOSE-UP (the cutaway)
   ],
   3: [
-    { f: 1287, s: S3a },
+    { f: 1288, s: S3a },
     { f: 1680, cut: true, s: S3b }, // hard cut: the café -> the Heckler couriers
     { f: 2098, cut: true, s: S3c }, // hard cut: Lyon -> Barbie's Gestapo office
     { f: 2373, cut: true, s: S3d }, // hard cut: office -> the poster on the square wall
     { f: 2521, cut: true, s: S3e }, // hard cut: square -> the Mauzac prison gate
   ],
   4: [
-    { f: 2700, s: S4a },
+    { f: 2703, s: S4a },
     { f: 2990, cut: true, s: S4b }, // hard cut: the marching column -> the Pyrenees climb
     { f: 3552, cut: true, s: S4c }, // hard cut: the climb -> the Spanish arrest
   ],
   5: [
     { f: 3816, s: S5a },
-    { f: 3892, cut: true, s: S5b }, // hard cut: smile -> face falls (record scratch)
+    { f: 3891, cut: true, s: S5b }, // hard cut: smile -> face falls (record scratch)
   ],
   6: [
     { f: 3958, s: S6a },
     { f: 4586, cut: true, s: S6b }, // hard cut: the disguise -> the checkpoint
   ],
   7: [
-    { f: 5151, s: S7a },
+    { f: 5147, s: S7a },
     { f: 5492, cut: true, s: S7b }, // hard cut: HQ -> the derailed train + blown bridge
     { f: 5608, cut: true, s: S7c }, // hard cut: the explosion -> the surrendering soldiers
     { f: 5739, cut: true, s: S7d }, // hard cut: the field -> the medal ceremony
   ],
   8: [
-    { f: 5915, s: S8a },
+    { f: 5921, s: S8a },
     { f: 6269, dur: 28, s: S8b }, // lateral glide past the visitors
   ],
 };
