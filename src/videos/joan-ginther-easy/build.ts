@@ -1016,7 +1016,12 @@ export const scratchTicketGroup = (): { group: THREE.Group; cover: THREE.Mesh; c
  *  it reads against the sky. World.ts moves it between the 4 strike points. */
 export const boltGroup = (): THREE.Group => {
   const g = new THREE.Group();
-  const mat = new THREE.MeshBasicMaterial({ color: "#ffffff" });
+  // toneMapped: false — the composition's postprocessing NEUTRAL tone mapping
+  // greys pure white down to ~150 (QA stills f935-938, 4 Des 2026: the bolt
+  // read as a dark-grey wire, darker than the sky). A lightning bolt must
+  // stay white-hot; toneMapped:false keeps it at full white through the
+  // tone-mapping pass (the white flash overlay still washes over it).
+  const mat = new THREE.MeshBasicMaterial({ color: "#ffffff", toneMapped: false });
   const segs: [number, number, number, number][] = [ // x0,y0 -> x1,y1 (bolt in the x-y plane)
     [0, 14, -0.9, 12], [-0.9, 12, 0.3, 10.2], [0.3, 10.2, -0.7, 8.4], [-0.7, 8.4, 0.4, 6.6], [0.4, 6.6, -0.3, 5], [-0.3, 5, 0.1, 4.2], [0.1, 4.2, 0, 3.5],
   ];
@@ -1038,7 +1043,7 @@ export const boltGroup = (): THREE.Group => {
     g.add(m);
   }
   const glow = new THREE.Mesh(new THREE.SphereGeometry(0.7, 10, 8),
-    new THREE.MeshBasicMaterial({ color: "#fff8c8", transparent: true, opacity: 0.85 }));
+    new THREE.MeshBasicMaterial({ color: "#fff8c8", transparent: true, opacity: 0.85, toneMapped: false }));
   glow.position.set(0, 3.5, 0);
   g.add(glow);
   return g;
@@ -1127,11 +1132,14 @@ export const buildTown = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): { b
   b.build(root);
   root.add(sign);
   // ---- "MAIN ST" street sign (REFERENCES.md: green sign on a pole, as on a Texas Main Street) ----
+  // x=37 (was 34): check-clearance.py 4 Des 2026 — at x=34 the pole stood 0.5 m from the
+  // S8b close-up camera path and ON its sight line (a bar across Joan's face); at x=37
+  // the S8b camera clears it by ~2.5 m and the sign still reads in the S7/S8 wides.
   const poleM = lam("jgPole", () => ({ color: "#3a3a40" }));
   const pole = new THREE.Mesh(new THREE.BoxGeometry(0.1, 2.6, 0.1), poleM);
-  pole.position.set(34, 1.3, 4.5); root.add(pole);
+  pole.position.set(37, 1.3, 4.5); root.add(pole);
   const streetSign = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.3), new THREE.MeshBasicMaterial({ map: streetSignTex() }));
-  streetSign.position.set(34, 2.75, 4.56); streetSign.rotation.y = 0; // faces +z (south, toward the tracking cameras)
+  streetSign.position.set(37, 2.75, 4.56); streetSign.rotation.y = 0; // faces +z (south, toward the tracking cameras)
   root.add(streetSign);
   // ---- parked cars along Main Street (static, always there) ----
   const cars: [number, number, number, string][] = [

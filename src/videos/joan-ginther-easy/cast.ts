@@ -17,7 +17,7 @@ import {
 import {
   FPS, D0, SHOTS, smooth, clamp01, V3,
   WON, TEN, FOURTH, HER, STANFORD, IN1993, WIN1993, IN2006, IN2008, IN2010,
-  SCRATCH_CUT, SCRATCH_END,
+  SCRATCH_CUT, SCRATCH_END, SCRATCH_WORD,
   TWO, MARKET, EACH, MATH, LIGHTNING, TIMES_SNAP, LUCKILY, UNLUCKILY, TRICK,
   SO, THINK, ONE, EIGHTY, BEAT, BOUGHT, END, NEVER, DIED, MYSTERY, SO2,
   REMEMBER, TINY, STRUCK, TIMES_END,
@@ -320,7 +320,7 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       }
       break;
     case "setting":
-      if (f < 300) {
+      if (f < HER + 100) {
         // the Bishop wide: Joan walking east along Main Street, watchers on
         // the north sidewalk, houses + cars behind
         joan(cam, t, f, out, "neutral");
@@ -335,10 +335,10 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       if (f >= SCRATCH_CUT && f < SCRATCH_END) {
         // S3s: the scratch close-up — Joan stops and scratches the $2M ticket
         // with a coin (the 3D ticket + coin in world.ts); she watches it,
-        // smiling, grinning as the prize appears at "million" (f540). The
+        // smiling, grinning as the prize appears at "million" (SCRATCH_WORD+20). The
         // paper prop in her hands sits behind the 3D ticket, so her arm reads
         // as holding it.
-        joan(cam, t, f, out, f >= 540 ? "grin" : "smile", -0.08, 0, true);
+        joan(cam, t, f, out, f >= SCRATCH_WORD + 20 ? "grin" : "smile", -0.08, 0, true);
         crowdAt(cam, t, f, out, WATCHERS, "neutral", 0, 2600);
         sparkFx(f, out, d.x, d.y + 2.4, d.z);
       } else if (f < IN2008) {

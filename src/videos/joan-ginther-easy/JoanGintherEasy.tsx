@@ -1,5 +1,5 @@
 // "He Climbed a Wall Taller Than the Empire State Building — With No Rope at All." —
-// EASY-RENDER version (JoanGintherEasy, 720x1280, 30 fps, 2181 frames).
+// EASY-RENDER version (JoanGintherEasy, 720x1280, 30 fps, 2180 frames).
 // Simplified from Apollo13Short: NO lens blur / DOF, NO bloom, MSAA 0, shadow map 1024, no Kenney kit loading.
 // Post chain: InkPass (world ink lines, own pass) -> [NEUTRAL tone mapping + colour grade], MSAA 0.
 // One three.js world (world.ts) posed per frame from the story timeline (story.ts).

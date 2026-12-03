@@ -1,4 +1,4 @@
-// Joan Ginther — EASY-RENDER version (JoanGintherEasy, 720x1280, 30 fps, 2181 frames).
+// Joan Ginther — EASY-RENDER version (JoanGintherEasy, 720x1280, 30 fps, 2180 frames).
 // Bishop, Texas: grass ground + Main Street asphalt + sidewalks, the Times Market
 // store with its big sign and chalkboard, rows of colourful houses, round trees,
 // parked cars, the giant ticket pile, the Stanford campus cutaway, 4 lightning
@@ -20,7 +20,7 @@ import { TONE, CHAR, twoTone, untone } from "./shade";
 import { NOINK } from "./ink";
 import { Pool, Actor, Fx, stage } from "./cast";
 import { FPS, SHOTS, camAt, V3, smooth, clamp01, ShotDef,
-  burstAt, joanAt, joanPose, boltAt, scratchU, SCRATCH_CUT, SCRATCH_END, SCRATCH_WORD, SO, EIGHTY, UNLUCKILY, NEVER, REMEMBER } from "./story";
+  burstAt, joanAt, joanPose, boltAt, scratchU, SCRATCH_CUT, SCRATCH_END, SCRATCH_WORD, SO, EIGHTY, UNLUCKILY, NEVER, REMEMBER, FLASHES } from "./story";
 
 const discTex = () => ctex("sunDisc", 128, 128, (g) => {
   const gr = g.createRadialGradient(64, 64, 58, 64, 64, 64); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(1, "rgba(255,255,255,0)");
@@ -269,18 +269,18 @@ export class World {
       m2.visible = true;
       (m2.material as THREE.MeshBasicMaterial).color.set(golden ? "#ffd2a8" : "#fbf8f1");
     }
-    // ---- the lightning bolt is S4-only (f 1000-1121): it jumps between the
+    // ---- the lightning bolt is S4-only (f 935-1055): it jumps between the
     // 4 strike points over the store; hidden everywhere else so it can never
-    // leak into the town wides. The cuts at 991 / 1121 hide the switches.
+    // leak into the town wides. The cuts at 926 / 1055 hide the switches.
     if (this.bolt) {
       const bl = boltAt(f);
       this.bolt.visible = bl.visible;
       if (bl.visible) this.bolt.position.set(bl.x, 0, bl.z);
     }
-    // ---- scorch marks appear one per lightning strike (f 1000/1030/1060/
-    // 1090) and stay for the rest of the video — real deformation, point 7
+    // ---- scorch marks appear one per lightning strike (f 935/965/995/
+    // 1025) and stay for the rest of the video — real deformation, point 7
     if (this.scorch) {
-      this.scorch.children.forEach((d, i) => { d.visible = f >= 1000 + i * 30; });
+      this.scorch.children.forEach((d, i) => { d.visible = f >= FLASHES[0] + i * 30; });
     }
     // ---- the giant $10M ticket is S1-only (the hook): Joan holds it up at
     // the store porch. It faces the camera and bobs gently — never a pop.
