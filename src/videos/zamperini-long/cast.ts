@@ -428,9 +428,14 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
     case "snap":
       if (f < OFUNA_W) {
         // Kwajalein solitary: Louie sits alone against the barrack wall, thin
-        out.places.push(person(cam, { i: 5100, o: LOUIE_POW_O, okey: "louie" }, OFUNA[0] - 2, D0, OFUNA[2] + 4, { side: false, mirror: false },
+        // FIX 4 Des 2026: he sat AT the wall face (z=-56, coplanar with the
+        // barrack's north face) — his billboard sliced through the wall plane
+        // so the west half of his body vanished inside it (still s4a-fix2).
+        // Moved 0.6 m out from the wall (z=-56.6) so the whole sprite is in
+        // front of the face; he still reads as sitting against the wall.
+        out.places.push(person(cam, { i: 5100, o: LOUIE_POW_O, okey: "louie" }, OFUNA[0] - 2, D0, OFUNA[2] + 3.4, { side: false, mirror: false },
           { mode: "sit", expr: "pained", blink: lidAt(t, 5100, [KWAJALEIN / FPS, OFUNA_W / FPS]), headTilt: 0.08 }, {}));
-        blob(out, OFUNA[0] - 2, D0, OFUNA[2] + 4);
+        blob(out, OFUNA[0] - 2, D0, OFUNA[2] + 3.4);
         for (const [x, i] of [[OFUNA[0] + 2, 5193], [OFUNA[0] + 5, 5194]] as const) {
           out.places.push(person(cam, { i, o: JPSOLDIER_O, okey: `guard${i}` }, x, D0, OFUNA[2] + 4, { side: false, mirror: false },
             { mode: "stand", expr: "stern", blink: lidAt(t, i, [OFUNA_W / FPS]) }, {}));

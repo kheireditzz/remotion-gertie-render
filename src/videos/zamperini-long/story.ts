@@ -291,7 +291,7 @@ const S3d = (f: number) => dolly([-73, 2.2, 47], [-79, 1.2, 41], pushK(f, DAY47,
 // S4 snap: Kwajalein solitary (Ofuna yard), Ofuna roll call, Naoetsu roll call
 // (camera 1.5 m behind the (0,-110) barrack, looking away from it), the beam
 // close-up (camera from the south — the barrack is behind the camera)
-const S4a = (f: number) => dolly([-62, 2.2, -50], [-61, 1.1, -56], pushK(f, SNAP, 0.001), { fov: 44 });
+const S4a = (f: number) => dolly([-62, 2.0, -61.5], [-61, 1.0, -56], pushK(f, SNAP, 0.001), { fov: 44 }); // FIX 4 Des 2026 (render run 47162386213): camera was SOUTH of the Ofuna barrack (-66,-54; z -56..-52) looking north straight through it — the barrack wall filled the frame for the whole solitary shot (f3237-3714, t 107.9-123.8 s, brown wall). Moved NORTH of the barrack so Louie (sitting against its north face at (-62,-56)) + the nearest guard are visible; dolly pushes in 5.6 m -> ~3.5 m. V2: first fix put the look at x=-60.5, which pushed Louie (x=-62, west = screen-right when facing south) half out of the right frame edge — look moved to x=-61 so Louie sits right-of-centre, whole, with the guard (x=-58) at frame left.
 const S4b = (f: number) => dolly([-60, 3, -52], [-60, 1.2, -60], pushK(f, OFUNA_W, 0.0008), { fov: 48 });
 const S4c = (f: number) => dolly([0, 3, -113.5], [0, 1.2, -120], pushK(f, BIRD, 0.0008), { fov: 48 });
 const S4d = (f: number) => dolly([0.5, 2.0, -114], [0, 1.5, -119], pushK(f, BEAM, 0.001), { fov: 46 }); // fov 46 (was 42): the Bird + POWs must fit beside Louie
