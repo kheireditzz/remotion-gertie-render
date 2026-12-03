@@ -135,7 +135,7 @@ const SIMO_KEYS: [number, number, number, number][] = [
   // Position is CONSTANT inside every shot; jumps happen only at a hard cut or a
   // shot-boundary dissolve (S2b cut f330, S6b cut f1493, dissolves at 1184/1379/1774).
   [0, 0, 0, -6], [229, 0, 0, -6], [230, 0, 0, -6], [329, 0, 0, -6],
-  [330, -16, 0, 14], [446, -16, 0, 14],
+  [330, -16, 0, 19], [446, -16, 0, 19],
   [548, 0, 0, -6], [1183, 0, 0, -6],
   [1184, -20, 0, -16], [1378, -20, 0, -16],
   [1379, -14, 0, -20], [1492, -14, 0, -20],
@@ -157,12 +157,12 @@ export const simoAt = (f: number): SimoPos => {
   }
   return { x, y: 0, z, moving };
 };
-/** Simo walks the trail S3a (f 446-548): from the farmhouse (-16,14) to the
+/** Simo walks the trail S3a (f 446-548): from the farmhouse front (-16,19) to the
  *  snowbank (0,-6), advancing ~0.22 m/frame — the walk cycle moves him. */
 export const simoWalk = (f: number): SimoPos => {
   if (f < 446 || f > 548) return simoAt(f);
   const u = smooth((f - 446) / 102);
-  return { x: -16 + 16 * u, y: 0, z: 14 - 20 * u, moving: u > 0.02 && u < 0.98 };
+  return { x: -16 + 16 * u, y: 0, z: 19 - 25 * u, moving: u > 0.02 && u < 0.98 };
 };
 /** muzzle flash windows [start, end]: the hook shot (f 60-78) and the first
  *  aimed shot (f 766-784). Each fades in over 2 f and out over 10 f. */
@@ -186,8 +186,9 @@ export const burstAt = (f: number, i: number): { pos: V3; alpha: number; scale: 
   const a = 953 + i * 22, b = a + 46;
   if (f < a || f >= b) return { pos: [x, 0, z], alpha: 0, scale: 0.5 };
   const u = (f - a) / (b - a);
-  // bigger columns: render 1's bursts (scale 0.5-2.7) read as faint grey blobs, not artillery
-  return { pos: [x, 0, z], alpha: Math.sin(u * Math.PI) * 0.9, scale: 1.0 + u * 3.0 };
+  // low wide cloud (with the Basic-white flat puff in world.ts): render 2's
+  // tall Lambert eggs (scale 1.0-4.0) read as grey balloons, not snow
+  return { pos: [x, 0, z], alpha: Math.sin(u * Math.PI) * 0.9, scale: 0.8 + u * 1.6 };
 };
 
 // ---------------- shots ----------------
@@ -257,7 +258,7 @@ const S1c = (f: number) => dolly([11.6, 2.0, 2.0], [10, 1.0, -2], pushK(f, 120, 
 // S2 setting: the winter forest wide (snow + pines + farmhouse + river, S2a),
 // then the farmhouse — Simo grabs his rifle, comrades beside him (S2b glides in at f=330).
 const S2a = (f: number) => dolly([-24, 8, 34], [-6, 2, -6], pushK(f, 230, 0.001), { fov: 52 });
-const S2b = (f: number) => dolly([-12.5, 2.6, 19.5], [-16, 1.4, 14], pushK(f, 330, 0.0015), { fov: 44 });
+const S2b = (f: number) => dolly([-11.5, 2.8, 24.5], [-15.7, 1.4, 19.2], pushK(f, 330, 0.0015), { fov: 44 }); // Simo + mates IN FRONT of the cabin (z 19+): render 2 had them INSIDE it (Simo at (-16,14) = the cabin's centre) and the camera pressed against the wall
 // S3 action — S3a: TRACKING Simo walking the ski trail from the farmhouse to
 // the snowbank (he ADVANCES, never in place). S3b (hard cut at BURIED 548f):
 // Simo packing the snowbank, snow in his mouth. S3c (hard cut at WAITED 697f):

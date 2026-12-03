@@ -257,11 +257,11 @@ export class World {
     b.add(quadUp(RIVER_X0, RIVER_X1, -26, 40, 2, 8, 0.07), M.ice); // frozen Kollaa river, raised 0.07
     b.add(quadUp(RIVER_X0 - 2, RIVER_X0, -26, 40, 1, 8, 0.04), M.snowbank); // west river bank, raised 0.04
     b.add(quadUp(RIVER_X1, RIVER_X1 + 2, -26, 40, 1, 8, 0.04), M.snowbank); // east river bank, raised 0.04
-    // the ski track: farmhouse -> snowbank, a rotated plane with ski lines, raised 0.04
+    // the ski track: farmhouse front -> snowbank, a rotated plane with ski lines, raised 0.04
     {
-      const track = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 26), M.track);
-      track.rotation.set(-Math.PI / 2, 0, Math.atan2(16, -20));
-      track.position.set(-8, 0.04, 4);
+      const track = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 30), M.track);
+      track.rotation.set(-Math.PI / 2, 0, Math.atan2(16, -25));
+      track.position.set(-8, 0.04, 6.5);
       track.receiveShadow = true;
       R.add(track);
     }
@@ -534,9 +534,11 @@ export class World {
       deer.add(body, neck, head);
       // the deer stands LEFT of the hunter, side-on to the S6a camera — never
       // directly behind him (round-1 still) and never half out of frame (render 1:
-      // at (-19.5,-23) it was cut off at the left edge; (-17.5,-22.5) keeps it whole)
+      // at (-19.5,-23) it was cut off at the left edge; (-17.5,-22.5) keeps it whole).
+      // Yaw 0.57 = profile facing EAST, toward the hunter: render 2's -2.36 faced
+      // it WEST, so the head fell out of frame to the left and only the rear showed.
       deer.position.set(-17.5, 0, -22.5);
-      deer.rotation.y = -2.36;
+      deer.rotation.y = 0.57;
       deer.traverse((o) => o.layers.set(NOINK));
       this.deer = deer; this.deerHead = head; R.add(deer);
     }
@@ -549,9 +551,11 @@ export class World {
       this.flashMesh.visible = false;
       R.add(this.flashMesh);
     }
-    // ---- artillery snow bursts: white puffs erupting around the snowbank ----
+    // ---- artillery snow bursts: low white clouds hugging the ground ----
+    // MeshBasicMaterial (unlit) white: render 2's Lambert spheres shaded into
+    // solid grey-blue EGGS floating in the air. Flat (y 0.7x), low, soft opacity.
     {
-      const burstMat = new THREE.MeshLambertMaterial({ color: "#f4f7fc", transparent: true, opacity: 0 });
+      const burstMat = new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0, depthWrite: false });
       for (let i = 0; i < 3; i++) {
         const puff = new THREE.Mesh(new THREE.SphereGeometry(0.5, 10, 8), burstMat.clone());
         puff.layers.set(NOINK);
@@ -653,15 +657,15 @@ export class World {
         (this.flashMesh.material as THREE.MeshBasicMaterial).opacity = mz.alpha * 0.95;
       }
     }
-    // ---- artillery snow bursts (S4b): white columns rising + settling ----
+    // ---- artillery snow bursts (S4b): low white clouds hugging the ground ----
     for (let i = 0; i < 3; i++) {
       const b = burstAt(f, i);
       const puff = this.burstMeshes[i];
       puff.visible = b.alpha > 0.01;
       if (puff.visible) {
-        puff.position.set(b.pos[0], 0.3 + b.scale * 0.6, b.pos[2]);
-        puff.scale.set(b.scale, b.scale * 1.4, b.scale);
-        (puff.material as THREE.MeshLambertMaterial).opacity = b.alpha * 0.85;
+        puff.position.set(b.pos[0], 0.2 + b.scale * 0.35, b.pos[2]);
+        puff.scale.set(b.scale, b.scale * 0.7, b.scale);
+        (puff.material as THREE.MeshBasicMaterial).opacity = b.alpha * 0.6;
       }
     }
     // ---- small birds circle in the day sky ----

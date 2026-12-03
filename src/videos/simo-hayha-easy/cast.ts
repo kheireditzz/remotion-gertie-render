@@ -235,7 +235,7 @@ const COLUMN: [number, number][] = [[10, 28], [9, 25], [11, 22], [10, 19], [9, 1
  *  visible small behind him in the same frame. */
 const FALLEN: [number, number, number][] = [[10, -2, 60], [9, -3, 766], [3.3, -10, 830], [3.6, -14, 860], [4.0, -18, 881]];
 /** the farmhouse comrades (S2b) */
-const FARM_MATES: [number, number][] = [[-14, 11], [-18.5, 16.5], [-13, 17]];
+const FARM_MATES: [number, number][] = [[-14, 19], [-18.5, 19], [-13, 19.5]]; // in front of the cabin's front wall (z ~17.6), never inside it (render 2)
 /** the hospital comrades (S5) */
 const HOSP_MATES: [number, number][] = [[-22.5, -13.5], [-17.5, -18.5]];
 /** the summit comrades cheering beside Simo (S7) */
