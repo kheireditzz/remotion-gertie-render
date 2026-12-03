@@ -333,7 +333,14 @@ const S5b = (f: number) => dolly([5, 8, 42], [-12, 15, -30], pushK(f, 1234, 0.00
 // S6 explanation — inside the cell. S6a: medium — Ludger stuffing the shirt into
 // the slit, the orange glow cooling. S6b (cut at 1567f): close-up of Ludger's
 // face, holding his breath, soot on his cheeks.
-const S6a = (f: number) => dolly([31.0, 1.5, -13.0], [32.8, 1.0, -11.2], pushK(f, 1381, 0.0015), { fov: 42 });
+// NOTE (serializer fix 3 Des 2026): S6a's look was [32.8, 1.0, -11.2], the midpoint
+// between Ludger's two S6 positions — but at ~2.3 m range with the narrow 9:16
+// horizontal FOV (~12 deg half) that put Ludger 17-20 deg off-axis, i.e. OUT of
+// frame for the whole 6.2 s shot (s6check f1500 showed an empty cell corner).
+// Ludger stands at (32.4, -10.6) for ALL of S6a (he only moves at MENUNGGU f1733,
+// inside S6b), so the look now points AT him; FOV 42->46 and a gentler push keep
+// him whole (60-85% of frame height) through the shot.
+const S6a = (f: number) => dolly([31.0, 1.5, -13.0], [32.4, 1.25, -10.6], pushK(f, 1381, 0.0012), { fov: 46 });
 const S6b = (f: number) => dolly([31.6, 1.6, -12.6], [33.0, 1.4, -12.2], pushK(f, 1567, 0.0018), { fov: 38 });
 // S7 callback — golden hour. S7a: the rescue at the ruins — the team digging at
 // the prison rubble, Ludger's hand reaching up. S7b (cut at 1980f): the circus

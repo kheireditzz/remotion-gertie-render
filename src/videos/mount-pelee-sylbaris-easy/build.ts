@@ -911,11 +911,16 @@ export const buildPelee = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): Pe
   // ================= the prison + the cell (always visible; the cell SURVIVED) =================
   {
     const b = new Batch();
-    const stoneM = lam("prisonStone", () => ({ map: prisonTex() }));
+    const stoneM = lam("prisonStone", () => ({ map: prisonTex(), side: THREE.DoubleSide }));
     const floorM = lam("cellFloor", () => ({ map: stoneHD("copeHD") }));
     const woodM = lam("cellWood", () => ({ color: "#5a4632" }));
     const strawM = lam("straw", () => ({ color: "#d8b85a" }));
-    // the prison building: stone box x 28..36, z -15..-9, height 4, flat roof + parapet
+    // the prison building: stone box x 28..36, z -15..-9, height 4, flat roof + parapet.
+    // NOTE (serializer fix 3 Des 2026): the S1/S6 cameras sit INSIDE this box, so the
+    // stone must render from the inside too — FrontSide made the cell walls invisible
+    // from within (hook still showed sky/trees instead of a dark stone cell).
+    // DoubleSide flips normals for backfaces (three normal_fragment_begin), so the
+    // twoTone shader still lights the interior correctly (dark stone, as intended).
     b.add(boxGeo(V(PRISON_X - 4, 0, PRISON_Z - 3), V(PRISON_X + 4, 4, PRISON_Z + 3), 4), stoneM);
     b.add(boxGeo(V(PRISON_X - 4.2, 4, PRISON_Z - 3.2), V(PRISON_X + 4.2, 4.4, PRISON_Z + 3.2), 4), lam("prisonRoof", () => ({ color: "#5a5348" })));
     // the CELL room (x 30.2..33.8, z -13.5..-9, h 2.6): floor + straw bed + bucket
