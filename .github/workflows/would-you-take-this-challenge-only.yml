@@ -28,10 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        # SLEEP-FIX v3 (5 Des 2026): HANYA chunk 5 (f 490-587) + 6 (f 588-685) —
-        # S6a tidur rebahan f 580-672 ada di kedua chunk ini. Chunk lain pakai
-        # hasil v2 (run 47403553775). Matrix penuh dikembalikan setelah run ini.
-        chunk: [5, 6]
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
       fail-fast: false
     steps:
       - name: Checkout
