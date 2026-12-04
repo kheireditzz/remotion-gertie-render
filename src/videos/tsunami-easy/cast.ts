@@ -1,4 +1,4 @@
-// Cast & 2D effects for TsunamiEasy v2 (30s, hill height y=8m, centered golden-hour cast).
+// Cast & 2D effects for 90s TsunamiEasy (8 shots, hill height y=8m).
 import * as THREE from "three";
 import {
   Pen, bodyFront, bodySide, townsfolk, KID, fxSplash, fxRing, fxContact,
@@ -176,10 +176,33 @@ export const stage = (id: number, _f: number, st: TsunamiState, cam: CamInfo): S
   const t = st.t;
 
   switch (s.crowd) {
+    case "hook": {
+      const spots: [number, number, boolean][] = [[-3.2, -5.5, false], [-0.8, -6.5, false], [1.6, -6.0, true], [3.6, -4.8, false]];
+      spots.forEach(([x, z, isKid], idx) => {
+        const sc = isKid ? 0.72 : 1;
+        out.places.push(person(cam, 5 + idx, isKid ? KID : FOLK[idx % 6], isKid ? "kid" : `f${idx % 6}`, x, D0, z,
+          { side: false, mirror: false }, { mode: "stand", expr: "shock", blink: lidAt(t, 5 + idx) }, {}, sc));
+        blob(out, x, D0, z, sc);
+      });
+      break;
+    }
+    case "setting": {
+      const walkers: [number, number, number, boolean][] = [
+        [-4.0, 0.5, 1.5, false], [-1.0, 1.0, 0.5, false], [2.0, 0.2, 1.2, true], [4.5, 0.8, 0.0, false],
+      ];
+      walkers.forEach(([x0, z, dir, isKid], idx) => {
+        const x = x0 + Math.sin(t * 0.4 + idx) * 2.0;
+        const sc = isKid ? 0.72 : 1;
+        out.places.push(person(cam, 8 + idx, isKid ? KID : FOLK[idx % 6], isKid ? "kid" : `f${idx % 6}`, x, D0, z,
+          { side: false, mirror: dir < 0 }, { mode: "stand", expr: "smile", blink: lidAt(t, 8 + idx) }, {}, sc));
+        blob(out, x, D0, z, sc);
+      });
+      break;
+    }
     case "recede": {
       const spots: [number, number, boolean][] = [[-2.5, -6, false], [0.2, -7.2, false], [2.4, -6.2, true], [4.2, -5.0, false]];
       spots.forEach(([x, z, isKid], idx) => {
-        const expr: Expr = t < 1.5 ? "neutral" : "shock";
+        const expr: Expr = t < 23.0 ? "neutral" : "shock";
         const sc = isKid ? 0.72 : 1;
         out.places.push(person(cam, 10 + idx, isKid ? KID : FOLK[idx % 6], isKid ? "kid" : `f${idx % 6}`, x, D0, z,
           { side: false, mirror: false }, { mode: "stand", expr, blink: lidAt(t, 10 + idx) }, {}, sc));
@@ -188,8 +211,8 @@ export const stage = (id: number, _f: number, st: TsunamiState, cam: CamInfo): S
       break;
     }
     case "cutaway": {
-      if (t >= 6.6 && t < 10.5) {
-        const u = clamp01((t - 6.6) / 2.2);
+      if (t >= 36.5 && t < 41.5) {
+        const u = clamp01((t - 36.5) / 2.6);
         out.fx.push({
           key: `ring${q(u, 30)}`, cw: 600, ch: 600,
           draw: (p) => fxRing(p, q(u, 30)),
@@ -242,6 +265,21 @@ export const stage = (id: number, _f: number, st: TsunamiState, cam: CamInfo): S
       });
       const u = (t * 1.1) % 1;
       out.fx.push({ key: `flsp${q(u, 24)}`, cw: 800, ch: 800, draw: (p) => fxSplash(p, q(u, 24)), x: 0, y: st.floodY + 2.0, z: 4, w: 8, h: 8 });
+      break;
+    }
+    case "explain": {
+      const spots: [number, number, boolean][] = [
+        [2.2, 27.5, false], [4.0, 28.0, true], [5.8, 27.2, false],
+      ];
+      spots.forEach(([x, z, isKid], idx) => {
+        const y = hillYAt(z);
+        const outfit = isKid ? KID : FOLK[(idx + 2) % 6];
+        const okey = isKid ? "kid" : `f${(idx + 2) % 6}`;
+        const sc = isKid ? 0.72 : 1;
+        out.places.push(person(cam, 50 + idx, outfit, okey, x, y, z,
+          { side: false, mirror: false }, { mode: "stand", expr: "stern", blink: lidAt(t, 50 + idx), wave: idx === 0 ? 1 : 0 }, {}, sc));
+        blob(out, x, y, z, sc);
+      });
       break;
     }
     case "callback": {
