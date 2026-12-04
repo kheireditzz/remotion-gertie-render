@@ -625,7 +625,12 @@ export class World {
     //  edge (1.5, -1.5) — then at (1.2, -1.2), which projects to NDC x=+1.9 at
     //  f800 (S3d cam), i.e. OFF-FRAME right: phone3.jpg shows no phone at all.
     //  Now at (0.35, -1.2): NDC (0.14, -0.32) at f800 — in frame, right of the
-    //  kid, clear of his face. Lens dot on its back so it reads as a phone. ----
+    //  kid, clear of his face. Lens dot on its back so it reads as a phone.
+    //  V2 (4 Des 2026, finisher, setelah render 1): (0.35,-1.2) TERNYATA
+    //  menutupi SEPARUH KANAN wajah kid di frame render f800 — proyeksi NDC
+    //  benar tapi kid lebih rendah dari perkiraan (kepala di NDC y~-0.20).
+    //  Dipindah ke (0.6, -1.2) -> NDC (0.61, -0.35): tepi kiri telepon
+    //  (~0.43) jelas di kanan tepi wajah (~0.22), masih dalam frame. ----
     {
       const phone = new THREE.Group();
       const bodyM = new THREE.MeshBasicMaterial({ color: "#2a3550" });
@@ -642,7 +647,7 @@ export class World {
         twoTone(new THREE.MeshLambertMaterial({ color: "#2a2f3e" }), 0.15));
       stick.position.y = 0.5;
       phone.add(body, screen, lens, stick);
-      phone.position.set(0.35, 0, -1.2);
+      phone.position.set(0.6, 0, -1.2);
       phone.traverse((o) => o.layers.set(NOINK));
       this.phone = phone;
       R.add(phone);
@@ -659,10 +664,14 @@ export class World {
       flap.position.y = 1.05;
       // shoulder strap: rises from the bag top toward the postman's right
       // shoulder (the bag hangs at his camera side) — the bag is CARRIED, not
-      // a loose box on the ground (Cara Memegang, 4 Des 2026)
-      const strap = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.55, 0.02),
+      // a loose box on the ground (Cara Memegang, 4 Des 2026).
+      // V2 (finisher, setelah render 1): strap lama (0.55 panjang, y 1.28)
+      // menyilang WAJAH tukang pos di frame render f1400 — garis hitam
+      // diagonal menutupi mata. Sekarang lebih pendek + rendah (y 0.85-1.23,
+      // di bawah dagu ~1.35) supaya tetap di torso, tidak sampai ke wajah.
+      const strap = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.38, 0.02),
         twoTone(new THREE.MeshLambertMaterial({ color: "#5a4028" }), 0.15));
-      strap.position.set(0.12, 1.28, 0.02); strap.rotation.z = -0.5;
+      strap.position.set(0.12, 1.04, 0.0); strap.rotation.z = -0.35;
       bag.add(body, flap, strap);
       bag.traverse((o) => o.layers.set(NOINK));
       this.mailbag = bag;
