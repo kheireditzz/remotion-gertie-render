@@ -1595,7 +1595,7 @@ export const buildAnatoly = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): 
       m.position.set(x, y, z); comp.add(m);
     };
     mkBanner("KYIV CUP", "#2f6fb5", "#ffffff", 0, 4.4, -9.6);
-    mkBanner("290 KG", "#c8352c", "#ffffff", -8, 4.4, -9.6);
+    mkBanner("290 KG", "#c8352c", "#ffffff", -8, 4.4, -9.5); // v2.1: z -9.5 (dulu -9.6 = sebidang dengan muka cermin -9.6 -> "2" terpotong tepi cermin, f38.5); kini 0,1 m di depan cermin, terbaca penuh
     // medals table + 3 medals (gold discs on ribbons)
     const table = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.08, 0.7), platformMat());
     table.position.set(5, 0.75, -4); table.castShadow = true; comp.add(table);

@@ -647,10 +647,18 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       // pel melayang di tangan orang lain, g58.5). Gagang pel di tangan yang
       // terangkat: x 0.35, z 0.5 (di bidang badannya, menghadap kamera);
       // grip lukis di y = my-0.23 -> 0,92..1,42 m mengikuti tangan naik.
+      // v2.1: sudut DIAM vertikal (rot 0) + digeser ke kanan (x 0.45) — v2
+      // rot 0.5 memiringkan kepala pel ke kiri menutupi mata kanan + topi
+      // (f52). Kepala pel kini tegak di sisi badan, jauh dari wajah; gagang
+      // tetap di tangan kanan (tangan raise=0 di x 0.39, offset 0.06 sama
+      // seperti ujung raise di g59.5). Saat raise, x kembali ke 0.35 dan
+      // my naik — ujung raise (mr=1) IDENTIK dengan v2.
       const mr = mopRaiseAt(f);
       anatoly(cam, t, f, out, "grin", { headTilt: 0.1, raise: mr });
-      const my = 1.15 + mr * 0.5;      out.fx.push({ key: `mopTrophy${Math.round(mr * 12)}`, cw: 240, ch: 640, draw: drawMopTrophy,
-        x: 0.35, y: my, z: 0.5, w: 0.42, h: 1.12, rot: (1 - mr) * 0.5 });
+      const my = 1.15 + mr * 0.5;
+      const mx = 0.45 - mr * 0.1;
+      out.fx.push({ key: `mopTrophy${Math.round(mr * 12)}`, cw: 240, ch: 640, draw: drawMopTrophy,
+        x: mx, y: my, z: 0.5, w: 0.42, h: 1.12, rot: 0 });
       if (mr > 0.8) {
         out.fx.push({ key: "trophyBurst", cw: 240, ch: 240, draw: (p) => fxBurst(p, mr, "#ffd24a", 10, 14, 70),
           x: 0.35, y: my + 1.0, z: 0.5, w: 0.6, h: 0.6 });
