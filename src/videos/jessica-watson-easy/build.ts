@@ -491,9 +491,12 @@ const STYLES: Style[] = [
 const roofMat = (col: string) => lam("roof" + col, () => ({ map: roofHD(col, col === "#8f97a8"), side: THREE.DoubleSide }));
 
 /** gabled house: front facade (local +z) at width w, depth d, wall height h, ridge along local x (left out if it blocks a shot) */
-export const house = (b: Batch, x: number, z: number, yaw: number, w: number, d: number, h: number, si: number, y = D0) => {
+export const house = (b: Batch, x: number, z: number, yaw: number, w: number, d: number, h: number, si: number, y = D0, force = false) => {
   const across = Math.abs(Math.sin(yaw)) > 0.5, hx = (across ? d : w) / 2 + 0.6, hz = (across ? w : d) / 2 + 0.6;
-  if (inTheWay(x - hx, x + hx, y, y + h + d * 0.42 + 1.2, z - hz, z + hz)) return;
+  // force=true: the house IS a shot's subject, so its own sight line passing
+  // through it is intentional (QA 4 Des: the school was never built because
+  // the S6a sight line crosses its box and inTheWay skipped it).
+  if (!force && inTheWay(x - hx, x + hx, y, y + h + d * 0.42 + 1.2, z - hz, z + hz)) return;
   const st = STYLES[si % STYLES.length];
   const m = new THREE.Matrix4().makeRotationY(yaw).setPosition(x, y, z);
   const front = lam(`hf${si}_${w}_${h}`, () => ({ map: facadeHD(`hf${si}_${w}_${h}`, w, h, { ...st, door: true }) }));
@@ -857,8 +860,8 @@ const buoyProp = (b: Batch, x: number, z: number) => {
 
 /** giant storm waves (S1, S3, S4): big blue humps with white foam crests, built
  *  into their OWN group so the world can hide them outside the big-sea shots.
- *  Humps are 5-7 m tall — "a wave taller than a house" (QA 4 Des: the old
- *  2.8-4.2 m humps read as pale hills on the horizon, not giant waves). */
+ *  Humps are 8-10 m tall — "waves ten metres high" (the script's own words;
+ *  QA 4 Des: the 5-7 m humps still read as pale hills on the horizon). */
 export const waveGroup = (): THREE.Group => {
   const g = new THREE.Group();
   const b = new Batch();
@@ -871,7 +874,7 @@ export const waveGroup = (): THREE.Group => {
   // z -4), so the cameras look over clear water at the yacht with giant
   // waves behind it — the "wave taller than a house" image.
   const spots: [number, number, number, number][] = [
-    [-24, -9, 8, 5.5], [-14, -8, 9, 6.5], [-4, -10, 10, 7.0], [6, -9, 8, 6.0], [16, -8, 8, 5.5], [26, -10, 7, 5.0],
+    [-24, -9, 9, 8.5], [-14, -8, 10, 9.5], [-4, -10, 11, 10.0], [6, -9, 9, 9.0], [16, -8, 9, 8.5], [26, -10, 8, 8.0],
   ];
   for (const [x, z, sx, sy] of spots) {
     const hump = new THREE.SphereGeometry(1, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2);
@@ -880,21 +883,16 @@ export const waveGroup = (): THREE.Group => {
     const cap = new THREE.SphereGeometry(1, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2);
     cap.applyMatrix4(new THREE.Matrix4().compose(V(x, sy - 0.9, z), new THREE.Quaternion(), V(sx * 0.55, 0.8, 2.2)));
     b.add(cap, foam);
-    // foam ring at the waterline: white surf lapping the hump base
+    // foam ring at the waterline: white surf lapping the hump base. ELLIPTICAL
+    // (z scaled by 4/sx, matching the hump's sx-by-4 footprint) — QA 4 Des: the
+    // old CIRCULAR ring (radius ~0.9*sx) stuck 6 m past the hump's base toward
+    // the yacht and swallowed it in a white plain (peak still).
     const ring = new THREE.CylinderGeometry(sx * 0.85, sx * 0.95, 0.1, 20);
-    ring.applyMatrix4(new THREE.Matrix4().makeTranslation(x, 0.02, z));
+    ring.applyMatrix4(new THREE.Matrix4().compose(V(x, 0.02, z), new THREE.Quaternion(), V(1, 1, 4 / sx)));
     b.add(ring, foam);
-    // CREST LIP (giant-wave.jpg): the real breaking wave has a curling white lip
-    // leaning over its steep face + spray blowing off the crest — not just a
-    // round foam cap. A tilted white slab at the crest front + 2 spray jets.
-    const lip = boxGeo(V(-sx * 0.45, -0.25, -0.7), V(sx * 0.45, 0.25, 0.7));
-    lip.applyMatrix4(new THREE.Matrix4().makeRotationX(-0.45).setPosition(x, sy - 0.1, z + 2.6));
-    b.add(lip, foam);
-    for (const ox of [-sx * 0.25, sx * 0.25]) {
-      const jet = boxGeo(V(-0.08, 0, -0.08), V(0.08, 2.4, 0.08));
-      jet.applyMatrix4(new THREE.Matrix4().makeRotationX(-0.5).setPosition(x + ox, sy + 0.8, z + 2.2));
-      b.add(jet, foam);
-    }
+    // QA 4 Des: the crest LIP (tilted white slab) + spray jets were DELETED —
+    // in the stills they read as a floating white bar + black bars in the sky,
+    // not a wave crest. The foam cap + ring carry the crest now.
   }
   b.build(g);
   return g;
@@ -949,10 +947,13 @@ export const buildJessica = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): 
   const sand = lam("jwSand", () => ({ color: "#e8d5a8" }));
 
   // ---- Sydney Harbour WEST (departure): raised quay + stone face ----
-  b.add(quad(V(-64, 1.32, -24), V(-39.5, 1.32, -24), V(-39.5, 1.32, 24), V(-64, 1.32, 24)), concrete);
+  // QA 4 Des: these ground quads wound clockwise seen from above, so their
+  // normal was (0,-1,0) — facing DOWN, invisible from above (kids/crowd stood
+  // on water). Flipped to face UP.
+  b.add(quad(V(-64, 1.32, 24), V(-39.5, 1.32, 24), V(-39.5, 1.32, -24), V(-64, 1.32, -24)), concrete);
   b.add(boxGeo(V(-40.5, 0, -24), V(-39.5, 1.32, 24), 4), stone); // quay face
   // ---- Sydney Harbour EAST (return): raised quay + stone face ----
-  b.add(quad(V(39.5, 1.32, -24), V(70, 1.32, -24), V(70, 1.32, 24), V(39.5, 1.32, 24)), concrete);
+  b.add(quad(V(39.5, 1.32, 24), V(70, 1.32, 24), V(70, 1.32, -24), V(39.5, 1.32, -24)), concrete);
   b.add(boxGeo(V(39.5, 0, -24), V(40.5, 1.32, 24), 4), stone); // quay face
   // ---- Opera House + Harbour Bridge, both harbours ----
   operaHouse(b, -56, -10, 0, 1);
@@ -967,7 +968,9 @@ export const buildJessica = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): 
   house(b, 58, 2, -Math.PI / 2, 7, 6, 9.8, 6, 1.32);
   house(b, 58, 20, -Math.PI / 2, 7, 6, 8.4, 7, 1.32);
   // ---- the school (S6a cutaway): big brick building + flagpole + yard ----
-  house(b, 16, 25, 0, 14, 10, 7, 2, 0.06);
+  // force=true: the school IS the S6a subject (see house() — without it the
+  // S6a sight line makes inTheWay skip the building and only the sign shows).
+  house(b, 16, 25, 0, 14, 10, 7, 2, 0.06, true);
   // STANDAR VISUAL p6: the SCHOOL sign must read in 1 s (front face z=30, faces +z)
   const signM = lam("jwSchoolSign", () => ({ map: labelTex("school", "SCHOOL", "#1e3a8a", "#f8f0dc", 512, 128) }));
   b.add(quad(V(13, 5.3, 30.15), V(19, 5.3, 30.15), V(19, 6.4, 30.15), V(13, 6.4, 30.15)), signM);
@@ -980,11 +983,14 @@ export const buildJessica = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): 
   b.add(boxGeo(V(-60, 1.32, 18), V(-59.2, 2.1, 18.8)), crateM);
   b.add(boxGeo(V(-59.9, 2.1, 18.1), V(-59.3, 2.7, 18.7)), crateM);
   b.add(boxGeo(V(60, 1.32, 18), V(60.8, 2.1, 18.8)), crateM);
-  b.add(quad(V(4, 0.06, 22), V(28, 0.06, 22), V(28, 0.06, 28), V(4, 0.06, 28)), sand); // schoolyard
+  // QA 4 Des: the yard was on the NORTH side (z 22..28) — BEHIND the building
+  // from the (southern) S6a camera, so the building hid the yard and the kids.
+  // Moved SOUTH (z 30..38), in front of the school's front door.
+  b.add(quad(V(4, 0.06, 38), V(28, 0.06, 38), V(28, 0.06, 30), V(4, 0.06, 30)), sand); // schoolyard (flipped: was facing down)
   const poleM = lam("jwFlagPole", () => ({ color: "#8a8a90" }));
   const flagM = lam("jwFlag", () => ({ color: "#1e3a8a", side: THREE.DoubleSide }));
-  b.add(new THREE.CylinderGeometry(0.06, 0.08, 7, 8), poleM, new THREE.Matrix4().makeTranslation(8, 3.5, 23));
-  b.add(quad(V(8, 5.6, 23), V(10.2, 5.6, 23), V(10.2, 6.6, 23), V(8, 6.6, 23)), flagM);
+  b.add(new THREE.CylinderGeometry(0.06, 0.08, 7, 8), poleM, new THREE.Matrix4().makeTranslation(8, 3.5, 33));
+  b.add(quad(V(8, 5.6, 33), V(10.2, 5.6, 33), V(10.2, 6.6, 33), V(8, 6.6, 33)), flagM);
   // ---- Cape Horn cliffs (mid-lane) ----
   hornCliffs(b);
   // ---- lane buoys along her sailing path ----

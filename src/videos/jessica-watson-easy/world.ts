@@ -139,7 +139,7 @@ const camClear = (x: number, z: number, h: number) => {
 export const PALM_POS: [number, number, number, number][] = [
   [-52, -14, 6, 1.32], [-54, 2, 7, 1.32], [-50, 12, 6, 1.32], [-56, -6, 7, 1.32],
   [56, -14, 6, 1.32], [60, 6, 7, 1.32], [64, -8, 6, 1.32], [58, 14, 6, 1.32], [66, 10, 7, 1.32],
-  [24, 27, 6, 0.06],
+  [24, 35, 6, 0.06],  // schoolyard palm — moved south with the yard (was z=27, behind the school)
 ];
 
 export class World {

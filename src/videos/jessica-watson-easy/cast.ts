@@ -222,8 +222,10 @@ const DECK_Y = 0.85;
 const WEST_CROWD: [number, number][] = [[-46, -12], [-47, -6], [-45, 0], [-47, 5], [-46, 10], [-48, -2], [-45, 8], [-47, -10]];
 /** the Sydney east-quay crowd: 12 people on the quay welcoming her home */
 const EAST_CROWD: [number, number][] = [[46, -8], [48, -3], [50, 2], [47, 6], [52, -6], [54, 0], [49, 9], [56, -2], [44, 4], [58, 8], [52, 10], [60, -6]];
-/** the school kids: 9 kids in the yard, walking into school (S6a cutaway) */
-const SCHOOL_KIDS: [number, number][] = [[6, 23], [8, 26], [10, 24], [12, 27], [14, 23], [16, 26], [18, 24], [20, 27], [22, 25]];
+/** the school kids: 9 kids in the yard, walking into school (S6a cutaway).
+ *  QA 4 Des: the yard moved SOUTH (z 30..38, in front of the school) — the
+ *  kids move with it (were z 23..27, behind the building, invisible). */
+const SCHOOL_KIDS: [number, number][] = [[6, 31], [8, 34], [10, 32], [12, 35], [14, 31], [16, 34], [18, 32], [20, 35], [22, 33]];
 
 /** one west-quay well-wisher, front-facing, waving her off */
 const westWatcher = (cam: CamInfo, t: number, f: number, out: Stage, k: number, x: number, z: number, expr: Expr, wave = 0) => {
@@ -279,10 +281,16 @@ const jessica = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, hea
   const swaps = [FLIPPED / FPS, CARGO / FPS, SNAPPED / FPS, ROLLED / FPS, LUCKILY / FPS, UNLUCKILY / FPS, CHEERED / FPS, REMEMBER / FPS];
   const y = d.y + DECK_Y, x = d.x - 3.0;
   if (pose === "cling") {
-    // holding on tight as the yacht rolls over — she rolls WITH the boat
-    const p = person(cam, { i: 2500, o: JESSICA_O, okey: "jessica" }, x, y, d.z, { side: false, mirror: false },
+    // holding on tight as the yacht rolls over — she rolls WITH the boat.
+    // The deck point (x -3.0, DECK_Y) rotates about the yacht's X axis with
+    // the hull, so her position rotates too (y = DECK_Y*cos, z = DECK_Y*sin)
+    // — otherwise she would float at the unrotated deck spot while the boat
+    // rolled away under her. At roll PI she is underwater (correct: "she
+    // waited underwater until it righted itself").
+    const r = yachtRoll(f);
+    const p = person(cam, { i: 2500, o: JESSICA_O, okey: "jessica" }, x, d.y + DECK_Y * Math.cos(r), d.z + DECK_Y * Math.sin(r), { side: false, mirror: false },
       { mode: "stand", expr, blink: lidAt(t, 2500, swaps), headTilt: -0.15 }, {});
-    out.places.push({ ...p, roll: yachtRoll(f) });
+    out.places.push({ ...p, roll: r });
     return;
   }
   if (pose === "pickup") {

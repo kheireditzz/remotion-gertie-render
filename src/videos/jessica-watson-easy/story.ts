@@ -198,7 +198,7 @@ export const mastAngle = (f: number): number => {
  *  "wave" (one hand raised, smiling) at the harbour return; "pickup" (bending
  *  to pick up scattered gear) in the deadpan Unluckily beat. */
 export const jessicaPose = (f: number): "helm" | "cling" | "wave" | "pickup" => {
-  if (f >= 1106 && f < 1252) return "cling"; // the four capsizes
+  if (f >= ROLLED && f < RIGHTED) return "cling"; // the four capsizes
   if (f >= UNLUCKILY && f < SO) return "pickup"; // picking up the pieces
   if (f >= CHEERED) return "wave"; // welcomed home
   return "helm";
@@ -308,9 +308,9 @@ const stormEnv = (f: number) => smooth((f - ATLANTIC) / 30) * (1 - smooth((f - (
 // close-up moved to the STERN quarter (camera -x of the yacht, looking at the
 // helm) — the sail now sits BEHIND her in frame, she is whole and centred.
 // Push-in rates 0.0018-0.0025/f = 5.4-7.5%/s (skill C: 6-10%/s for tension).
-const S1a = (f: number) => { const d = yachtAt(f); return dolly([d.x - 11, 4.5, 15], [d.x - 2, 2.5, -2], pushK(f, 0, 0.0025), { fov: 55 }); };
+const S1a = (f: number) => { const d = yachtAt(f); return dolly([d.x - 13, 5, 19], [d.x - 2, 3.0, -2], pushK(f, 0, 0.0025), { fov: 55 }); };
 const S1b = (f: number) => { const d = yachtAt(f); return dolly([d.x - 6.0, 2.3, 2.6], [d.x - 3.0, 1.9, 0], pushK(f, 60, 0.0022), { fov: 38 }); };
-const S1c = (f: number) => { const d = yachtAt(f); return dolly([d.x - 11, 5, 17], [d.x - 2, 2.5, -3], pushK(f, 150, 0.0018), { fov: 55 }); };
+const S1c = (f: number) => { const d = yachtAt(f); return dolly([d.x - 9, 4.5, 15], [d.x - 2, 3.0, -3], pushK(f, 150, 0.0018), { fov: 55 }); };
 // S2 setting: Sydney Harbour wide — Opera House, Harbour Bridge, city, crowd on
 // the quay, the pink yacht departing (S2a), then the collision: the giant grey
 // cargo ship looming over the tiny pink yacht, mast snapped (S2b glides in at
@@ -328,8 +328,13 @@ const S3b = (f: number) => { const d = yachtAt(f); return dolly([d.x - 8, 4, 13]
 // over — upside down, then righting itself, Jessica clinging to the helm.
 // Crash zoom ~200 ms at the capsize (6-frame punch) + slight dutch (roll <= 0.04)
 // eased in/out with the storm — imbalance, never more (skill C).
+// QA 4 Des: the old S4b was a SIDE view (z+13) — the roll is about the X axis,
+// so from the side the mast points AT the camera (foreshortened to nothing)
+// and the capsize did not read. S4b now looks ALONG the yacht's axis from the
+// stern, so the mast's sweep reads in the image plane (and the (-4) hump
+// looms at the right of frame).
 const S4a = (f: number) => { const d = yachtAt(f); return dolly([d.x - 10, 5, 14], [d.x - 3, 2, -2], pushK(f, ATLANTIC, 0.0012), { fov: 55, roll: 0.04 * stormEnv(f) }); };
-const S4b = (f: number) => { const d = yachtAt(f); return dolly([d.x - 6, 1.8, 13], [d.x - 3, 2.8, -3], pushK(f, ROLLED, 0.0015, 0.02, 6), { fov: 56, roll: 0.04 * stormEnv(f) }); };
+const S4b = (f: number) => { const d = yachtAt(f); return dolly([d.x - 13, 3.2, 4], [d.x - 2, 2.0, 0], pushK(f, ROLLED, 0.0015, 0.02, 6), { fov: 56, roll: 0.04 * stormEnv(f) }); };
 // S5 deadpan: S5a — the calm after the storm: the yacht upright, Jessica smiling
 // at the helm, blue sky again. S5b (hard cut at UNLUCKILY 1374f): Jessica on deck
 // at dusk, picking up scattered gear, pained.
@@ -339,12 +344,24 @@ const S5b = (f: number) => { const d = yachtAt(f); return dolly([d.x - 6.0, 2.3,
 // school building + MANY kids walking into school — a whole school year. Slow
 // PAN following the marching kids (look sweeps +4 m across the yard, skill C).
 // S6b (hard cut at BOAT 1789f): Jessica alone on the calm sea, yacht steady.
-const S6a = (f: number) => dolly([6, 2.5, 32], [12 + 4 * smooth((f - SO) / 200), 1.5, 25], pushK(f, SO, 0.0015), { fov: 46 });
+// QA 4 Des: the old S6a (low, close, at (6,2.5,32)) put the 14 m school
+// building almost entirely OUT of the narrow 9:16 frame (24-31 deg off-axis
+// vs a 13.4 deg half-fov) and the kids stood on blue water (the sand yard is
+// invisible at a grazing angle). S6a is now HIGHER + FARTHER (16,8,44),
+// looking DOWN at the yard so the sand, the SCHOOL sign and the kids read.
+const S6a = (f: number) => dolly([16, 8, 44], [15 + 4 * smooth((f - SO) / 200), 1.5, 32], pushK(f, SO, 0.0015), { fov: 46 });
 const S6b = (f: number) => { const d = yachtAt(f); return dolly([d.x - 9, 3.5, 12], [d.x - 3, 2, 0], pushK(f, BOAT, 0.0012), { fov: 52 }); };
 // S7 consequence — back in Sydney Harbour: the yacht sailing in, the huge crowd
 // cheering on the quay (S7a), then Jessica waving, smiling close-up (S7b, hard
 // cut at CHEERED 1958f).
-const S7a = (f: number) => dolly([52, 3.2, 12], [44, 1.8, 0], pushK(f, MAY, 0.0012), { fov: 50 });
+// QA 4 Des: the old S7a camera (52,3.2,12) sat INSIDE the east-quay crowd
+// (x 44..60, z -8..10) — two crowd members filled the frame and hid the yacht
+// and the harbour. S7a is now a proper elevated wide from the south-east.
+// QA 4 Des: the old S7a look (44,2,0) put the yacht (x~35.7 at f1900) 19 deg
+// off-axis, outside the 9:16 horizontal half-fov (~14.7 deg) — the yacht was
+// cut off at the left edge. Camera pulled back + up and the look shifted left
+// so the yacht + the near crowd + the Opera House all fit (~22 m frame).
+const S7a = (f: number) => dolly([30, 9, 38], [42, 2, 0], pushK(f, MAY, 0.0012), { fov: 50 });
 const S7b = (f: number) => { const d = yachtAt(f); return dolly([d.x - 6.0, 2.3, 2.6], [d.x - 3.0, 1.9, 0], pushK(f, CHEERED, 0.0015), { fov: 38 }); };
 // S8 callback — golden-hour harbour wide echoing the hook (S8a), then Jessica's
 // smiling close-up at REMEMBER 2150f (S8b glides in). S8a is a BOOM/CRANE RISE
