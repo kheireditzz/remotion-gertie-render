@@ -27,6 +27,7 @@ import {
   MOP_LINE, MOP_WORD, SO, LET_CLEAN, SUBSCRIBE, DAY,
   liftAt, barbellY, bendAt, deadliftPose, judgeAt, mopAt, waveAt, mopRaiseAt,
   coinAt, crowdPartAt, shockAt, anatolyAt, teenAt, GIANT, CROWD, COMP_CROWD, JUDGES,
+  type V3,
 } from "./story";
 import { NOINK } from "./ink";
 import { cardShade, blobMaterial, CARD_K } from "./cardshade";
@@ -288,15 +289,15 @@ const anatoly = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, opt
 };
 /** the giant bodybuilder: front view, stout, dumbbell in his left hand;
  *  waves "don't touch" with his right (wave param raises the arm). */
-const giant = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, wave = 0) => {
+const giant = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, wave = 0, at: V3 = GIANT) => {
   const swaps = [TOLD / FPS, SMILED / FPS, LIFTED / FPS, ONE_HAND / FPS];
-  out.places.push(person(cam, { i: 6810, o: GIANT_O, okey: "giant" }, GIANT[0], 0, GIANT[2], { side: false, mirror: false },
+  out.places.push(person(cam, { i: 6810, o: GIANT_O, okey: "giant" }, at[0], 0, at[2], { side: false, mirror: false },
     { mode: "stand", expr, blink: lidAt(t, 6810, swaps), wave, prop: null, phase: 0 },
     { mode: "stand", phase: 0, stride: 1 }));
-  blob(out, GIANT[0], 0, GIANT[2]);
+  blob(out, at[0], 0, at[2]);
   // dumbbell in his LEFT hand (stays there even while the right hand waves)
   out.fx.push({ key: "giantBell", cw: 240, ch: 160, draw: drawDumbbell,
-    x: GIANT[0] - 0.45, y: 0.85, z: GIANT[2] + 0.25, w: 0.5, h: 0.33 });
+    x: at[0] - 0.45, y: 0.85, z: at[2] + 0.25, w: 0.5, h: 0.33 });
 };
 /** one bodybuilder, front-facing, stout */
 const bodybuilder = (cam: CamInfo, t: number, f: number, out: Stage, k: number, x: number, z: number, expr: Expr, wave = 0, headTilt = 0) => {
@@ -472,8 +473,10 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       // the bucket in his OTHER hand (gagang digenggam — kontak kelihatan).
       out.fx.push({ key: "bucketHook", cw: 240, ch: 320, draw: drawBucket,
         x: at.x - 0.55, y: 0.75, z: at.z + 0.35, w: 0.4, h: 0.55 });
-      // 6 bodybuilders laughing behind (frame S1 ~x -3..3 di z=-2..-6)
-      [[-2.5, -3], [-0.5, -5], [2.5, -3], [-4, -6], [4, -6], [0.5, -7]].forEach(([x, z], k) =>
+      // 6 bodybuilders laughing FLANKING the door path (stills QA: the old spots
+      // z=-2..-7 were BEHIND the S1 camera, which looks south at the door — the
+      // hook showed an empty gym. These sit on the sightline, x -1.2..2.2, z 5.6..7.8).
+      [[-0.8, 7.0], [1.5, 7.2], [-0.2, 5.6], [2.2, 6.2], [-1.2, 6.0], [0.8, 7.8]].forEach(([x, z], k) =>
         bodybuilder(cam, t, f, out, k, x, z, "laugh"));
       break;
     }
@@ -501,10 +504,15 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       // laughs around him. Barbell back on the floor (liftAt = 0 here).
       anatoly(cam, t, f, out, "smile", { headTilt: 0.1 });
       // standing with the mop planted: head ON the floor (y=0.675, h=1.35 ->
-      // strings end at y~0.07), handle up, hands on the grip.
+      // strings end at y~0.07), handle up, hands on the grip. (stills QA: the
+      // mop stood 0.5 m away from him, alone — now at his hand, leaning in.)
       out.fx.push({ key: "mopName", cw: 240, ch: 640, draw: drawMop,
-        x: 0.5, y: 0.675, z: -0.1, w: 0.42, h: 1.35 });
-      CROWD.slice(0, 8).forEach(([x, z], k) => bodybuilder(cam, t, f, out, k, x, z, "laugh"));
+        x: 0.32, y: 0.675, z: -0.1, w: 0.42, h: 1.35, rot: 0.12 });
+      // crowd ON the S3 camera axis (stills QA: the wide CROWD spots fell
+      // outside the narrow 9:16 horizontal fov — only 1 far bodybuilder showed.
+      // These 5 stand behind the platform, on the sightline, laughing.)
+      [[-1.5, -0.9], [-2.5, -2.4], [-0.8, -2.8], [-3.5, -3.2], [-2.0, -4.0]].forEach(([x, z], k) =>
+        bodybuilder(cam, t, f, out, k, x, z, "laugh"));
       break;
     }
     case "flashback": {
@@ -516,12 +524,14 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
         out.fx.push({ key: "hammer", cw: 200, ch: 200, draw: drawHammer,
           x: -43.4, y: 1.0, z: 30.4, w: 0.35, h: 0.35 });
       } else {
-        teen(cam, t, f, out, "grin", 0.15);
+        // belt held out at CHEST height, both hands on it (stills QA: y=1.25 put
+        // the strap across his face, hiding the grin).
+        teen(cam, t, f, out, "grin", 0.5);
         out.fx.push({ key: "belt", cw: 400, ch: 200, draw: drawBelt,
-          x: -43.5, y: 1.25, z: 30.4, w: 0.8, h: 0.4 });
+          x: -43.5, y: 1.0, z: 30.4, w: 0.7, h: 0.3 });
       }
       // 2 village kids watch, laughing
-      [[-42, 32], [-46, 33]].forEach(([x, z], k) => {
+      [[-43.3, 31.8], [-46, 33]].forEach(([x, z], k) => {
         out.places.push(person(cam, { i: 6860 + k, o: KID_O(k), okey: `kid${k}` }, x, 0, z, { side: false, mirror: false },
           { mode: "stand", expr: "laugh", blink: lidAt(t, 6860 + k, []) }, {}));
         blob(out, x, 0, z);
@@ -540,8 +550,9 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       // tali pel berakhir di y~0,07 (menyentuh lantai), tangan di 0,93/0,68 m.
       out.fx.push({ key: `mopYears${Math.round(sw * 12)}`, cw: 240, ch: 640, draw: drawMop,
         x: at.x + 0.3 + sw * 0.28, y: 0.675, z: at.z - 0.35, w: 0.42, h: 1.35, rot: (sw - 0.5) * 0.18 });
-      // 6 bodybuilders training around him (one with dumbbells)
-      [[-6, -4], [-3, -6], [5, -5], [7, -2], [3, 6], [-8, 2]].forEach(([x, z], k) => {
+      // 6 bodybuilders training around him (one with dumbbells) — on the S5
+      // camera axis (stills QA: the old wide spots were out of frame, only 1 showed)
+      [[-5, 2], [-4, 0], [-5.5, 1], [-3.5, -1], [7, -2], [5, -5]].forEach(([x, z], k) => {
         bodybuilder(cam, t, f, out, k, x, z, "neutral");
         if (k === 2) out.fx.push({ key: `bbBell${k}`, cw: 240, ch: 160, draw: drawDumbbell,
           x: x - 0.45, y: 0.85, z: z + 0.25, w: 0.5, h: 0.33 });
@@ -557,7 +568,11 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       // CONTACT FIX (4 Des): sama seperti S5 — kepala pel di lantai (y=0.675).
       out.fx.push({ key: `mopS6_${Math.round(sw * 12)}`, cw: 240, ch: 640, draw: drawMop,
         x: at.x + 0.3 + sw * 0.28, y: 0.675, z: at.z - 0.35, w: 0.42, h: 1.35, rot: (sw - 0.5) * 0.18 });
-      giant(cam, t, f, out, f >= TOLD ? "stern" : "neutral", waveAt(f));
+      // S6 two-shot: the giant stands NEXT to the mopping spot (stills QA: at
+      // GIANT (1.8,2.8) he was a tiny background figure; the first fix (-1.2,3.2)
+      // put him 0.42 m from Anatoly (-1.5,3.5) — hidden behind him. At (0.5,2.8)
+      // he is 2.1 m away, 1.2 m lateral to the camera axis: a real two-shot.)
+      giant(cam, t, f, out, f >= TOLD ? "stern" : "neutral", waveAt(f), [0.5, 0, 2.8]);
       [[-6, -4], [5, -5], [-8, 2], [7, -2]].forEach(([x, z], k) =>
         bodybuilder(cam, t, f, out, 10 + k, x, z, f >= TOLD ? "shock" : "laugh"));
       break;

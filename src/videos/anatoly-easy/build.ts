@@ -1244,6 +1244,7 @@ const platformWoodTex = () => ctex("anPlatWood", 512, 512, (g, r) => {
 });
 const platformMat = () => lam("anPlatWood", () => ({ map: platformWoodTex() }));
 const gymWallMat = () => lam("anGymWall", () => ({ map: plasterTex("anWall", "#8f8a80") }));
+const ceilMat = () => lam("anCeil", () => ({ map: plasterTex("anCeil", "#4a4a52") })); // dark ceiling (no sky strip over the walls)
 const gymWallDarkMat = () => lam("anGymWallDark", () => ({ map: plasterTex("anWallDark", "#5a5a60") }));
 const redStripeMat = () => lam("anRedStripe", () => ({ map: plasterTex("anStripe", "#c8352c") }));
 const mirrorMat = () => lam("anMirror", () => ({ map: mirrorTex() }));
@@ -1296,6 +1297,7 @@ const brickRedMat = () => lam("anBrickRed", () => ({ map: rep(brick(), 1, 1) }))
 const dirtMat = () => lam("anDirt", () => ({ map: sandTex() }));
 const fenceMat = () => lam("anFence", () => ({ map: plankTex("anFence", "#6a4a2a") }));
 const goldMat = () => lam("anGold", () => ({ map: steelTex(), color: "#e8c05a" })); // brushed gold
+const coinMat = () => lam("anCoin", () => ({ color: "#f2c230" })); // pure bright gold (stills QA: goldMat's grey steel map dulled the coins to grey through the jar glass)
 const glassMat = () => lam("anGlass", () => ({ color: "#bcd8e8", transparent: true, opacity: 0.4 }));
 const posterTex = (key: string, text: string, bg: string, fg: string) => ctex(key, 512, 256, (g) => {
   g.fillStyle = bg; g.fillRect(0, 0, 512, 256);
@@ -1481,6 +1483,8 @@ export const buildAnatoly = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): 
   b.add(boxGeo(V(-14, 0, -10), V(14, 5.5, -9.7)), gymWallMat()); // north
   b.add(boxGeo(V(-14, 0, 9.7), V(-1.2, 5.5, 10)), gymWallMat()); // south west of door
   b.add(boxGeo(V(1.2, 0, 9.7), V(14, 5.5, 10)), gymWallMat()); // south east of door
+  b.add(boxGeo(V(-1.2, 3.4, 9.7), V(1.2, 5.5, 10)), gymWallMat()); // LINTEL above the door (stills QA: was a sky hole)
+  b.add(boxGeo(V(-14, 5.5, -10), V(14, 5.55, 10), 0, true), ceilMat()); // ceiling (stills QA: boxGeo builds only 5 faces — the BOTTOM face needs bottom=true, else the ceiling is invisible from inside and the sky shows through)
   b.add(boxGeo(V(-14, 0, -10), V(-13.7, 5.5, 10)), gymWallMat()); // west
   b.add(boxGeo(V(13.7, 0, -10), V(14, 5.5, 10)), gymWallMat()); // east
   b.add(boxGeo(V(-14, 3.6, -9.68), V(14, 3.9, -9.66)), redStripeMat());
@@ -1640,7 +1644,7 @@ export const buildAnatoly = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): 
   root.add(jar);
   const coins: THREE.Mesh[] = [];
   for (let i = 0; i < 6; i++) {
-    const c = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.025, 16), goldMat());
+    const c = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.025, 16), coinMat());
     c.position.set(3 + (i % 3 - 1) * 0.12, 0.99 + Math.floor(i / 3) * 0.05, -4.5 + (i % 2 ? 0.08 : -0.08));
     c.scale.setScalar(0.001);
     c.visible = false;
@@ -1653,7 +1657,7 @@ export const buildAnatoly = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): 
   bucketDoor.position.set(1.6, 0, 8.2);
   root.add(bucketDoor);
   const bucketMop = bucketGroup();
-  bucketMop.position.set(-3.6, 0, 4.4);
+  bucketMop.position.set(-2.6, 0, 5.0); // beside the mopping spot (stills QA: at (-3.6,4.4) Anatoly stood exactly on it and hid it)
   root.add(bucketMop);
 
   sight = [];

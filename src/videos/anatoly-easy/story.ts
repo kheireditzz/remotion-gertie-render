@@ -371,12 +371,12 @@ const dolly = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot =>
 // kamera rendah (y=0,55) di dalam gym menatap pintu selatan; Anatoly masuk
 // dari pintu (midground), binaragawan tertawa di background, lantai karet
 // foreground. Push-in pelan.
-const S1a = (f: number) => dolly([0.4, 0.55, 3.6], [0, 1.5, 8.2], pushK(f, 0, 0.0022), { fov: 53 });
+const S1a = (f: number) => dolly([0.4, 0.9, 2.2], [0, 1.4, 8.0], pushK(f, 0, 0.0022), { fov: 53 }); // pulled back (stills QA: the tight low angle hid the laughing crowd — now 4-6 bodybuilders flank the door path in frame)
 // S2 — CAM11 STATIC side (50mm, gaya Ricks Clips): kamera DIAM di sisi barat
 // (x=-4,6) + slow push-in pelan; Anatoly yang BERGERAK (berjalan selatan ->
 // utara, z 6,5 -> 0,45, ke barbel), bukan kamera yang mengejar. Rak dumbbell
 // + cermin di background, bench foreground. Geser sudut ~90° dari S1.
-const S2a = (f: number) => dolly([-4.6, 2.1, 2.5], [0, 1.2, 1.5], pushK(f, 120, 0.0012), { fov: 38 });
+const S2a = (f: number) => dolly([-4.6, 2.1, 2.5], [0, 1.2, 0.45], pushK(f, 120, 0.0012), { fov: 38 }); // look ON Anatoly at z=0.45 (stills QA: look z=1.5 put him 11 deg off-axis = cut off at the left edge)
 // S3 — CAM06 STATIC three-quarter (35mm, gaya Ricks Clips): kamera DIAM di
 // tenggara + slow push-in pelan; Anatoly smug di platform, barbel foreground,
 // kerumunan + rak di background. Satu subjek jelas di tengah.
@@ -399,7 +399,7 @@ const S6a = (f: number) => dolly([-3.5, 2.0, 6.8], [-0.5, 1.1, 2.8], pushK(f, 76
 // tangan Anatoly menggenggam bar (mekanisme HARUS kelihatan), piringan bumper
 // foreground, lantai platform background. S7b cut f=960: CAM38 push to
 // close-up (85mm -> fov 24): wajah raksasa kaget, mata melotot, mulut terbuka.
-const S7a = (f: number) => dolly([2.2, 2.6, 3.2], [0, 0.3, 0], pushK(f, 930, 0.0025), { fov: 40 });
+const S7a = (f: number) => dolly([2.8, 3.2, 4.0], [0, 0.35, 0], pushK(f, 930, 0.0025), { fov: 40 }); // pulled back (stills QA: at 4.3 m Anatoly filled 58% of the frame and his head was cut at the top edge; at 5.6 m he is whole, the bar + plates + grip all read)
 const S7b = (f: number) => dolly([3.6, 1.9, 5.2], [1.8, 1.7, 2.8], pushK(f, 960, 0.002), { fov: 24 });
 // S8 — CAM11 SIDE TRACKING deadlift (24mm, y=0,7, mendongak ~20°): SATU
 // signature move video ini (SCRIPT.md: side tracking S5 BOLEH tetap —
@@ -415,7 +415,7 @@ const S8a = (f: number) => {
 // tapi lesu, bahu turun; Anatoly di samping tersenyum. S9b cut f=1440: OBJ13
 // macro slider (100mm -> fov 20) top-down 3/4 pada toples kaca — koin jatuh
 // satu per satu, terbaca dalam 1 detik.
-const S9a = (f: number) => dolly([-3.2, 1.9, 5.5], [1.5, 1.3, 0.5], pushK(f, 1300, 0.0018), { fov: 27 });
+const S9a = (f: number) => dolly([-3.8, 2.0, 6.2], [0, 1.3, 0], pushK(f, 1300, 0.0018), { fov: 40 }); // widened (stills QA: fov 27 showed only 1 of 4 people — Anatoly + 2 bodybuilders were outside the 7.7 deg half-fov; now the deadpan group reads)
 const S9b = (f: number) => dolly([4.6, 2.2, -1.8], [3, 1.0, -4.5], pushK(f, 1440, 0.0015), { fov: 20 });
 // S10 — CAM25 STATIC medium (28mm, gaya Ricks Clips): kamera DIAM di
 // tenggara + slow push-in pelan; Anatoly mengangkat pel seperti trofi (dia
@@ -427,7 +427,7 @@ const S10a = (f: number) => dolly([3.5, 2.0, 5.0], [0, 1.4, 0.45], pushK(f, 1546
 /// kerumunan minggir memberi jalan (dia yang bergerak, kamera diam). S11b cut
 // f=1880: CAM03 slow push-in CU wajah tersenyum (50mm, fov 27) + end card.
 const S11a = (f: number) => dolly([2.5, 1.9, 9.0], [0, 1.5, 4.0], pushK(f, 1800, 0.0012), { fov: 40 }); // z=9.0: 0,7 m dari dinding selatan (aturan fisik clearance >=0,5 m)
-const S11b = (f: number) => dolly([0.5, 1.75, 4.6], [0, 1.6, 2.5], pushK(f, 1880, 0.002), { fov: 27 });
+const S11b = (f: number) => dolly([0.5, 1.75, 4.6], [0, 1.5, 2.5], pushK(f, 1880, 0.002), { fov: 27 }); // look 1.5 (stills QA: chin touched the end-card bar top — face sits a touch higher now)
 
 const CAMS: Record<number, Key[]> = {
   1: [{ f: 0, s: S1a }],
