@@ -1515,14 +1515,17 @@ export const yarnBenchGroup = (): THREE.Group => {
 };
 /** a forested hill: green layered mass + a tree line on its ridge (depth + haze) */
 const hill = (b: Batch, x: number, z: number, w: number, h: number, d: number) => {
+  // a rounded dome, NOT a box (the box hills read as flat green WALLS in the
+  // wide shots — S2/S12 stills, 4 Des 2026). Unit sphere scaled to (w/2, h, d/2),
+  // centre at ground level so the top half forms the hill; the bottom half is
+  // buried under the ground plane. Cone trees sit ON the dome surface.
   const green = lam("hillGreen" + h, () => ({ color: "#4a7a3a" }));
-  const dark = lam("hillDark" + h, () => ({ color: "#3a5a2e" }));
-  b.add(boxGeo(V(x - w / 2, 0, z - d / 2), V(x + w / 2, h, z + d / 2), 12), green);
-  b.add(boxGeo(V(x - w / 2 - 0.6, h * 0.55, z - d / 2 - 0.6), V(x + w / 2 + 0.6, h * 0.55 + 0.9, z + d / 2 + 0.6)), dark);
-  b.add(boxGeo(V(x - w / 2 + 1, h, z - d / 2 + 1), V(x + w / 2 - 1, h + 1.2, z + d / 2 - 1)), dark);
+  b.add(lobeGeo(0), green, new THREE.Matrix4().compose(V(x, 0, z), new THREE.Quaternion(), V(w / 2, h, d / 2)));
   for (let i = 0; i < 7; i++) {
-    const tx = x - w / 2 + 4 + (i * (w - 8)) / 6;
-    addVeg(b, "cone", tx, h - 0.4, z + (i % 2 ? -d / 4 : d / 4), 4 + (i % 3), 500 + i, 2);
+    const tx = x - w / 2 + 4 + (i * (w - 8)) / 6, tz = z + (i % 2 ? -d / 4 : d / 4);
+    const dx = (tx - x) / (w / 2), dz = (tz - z) / (d / 2);
+    const sy = h * Math.sqrt(Math.max(0, 1 - dx * dx - dz * dz));
+    addVeg(b, "cone", tx, sy - 0.4, tz, 4 + (i % 3), 500 + i, 2);
   }
 };
 
@@ -1551,18 +1554,28 @@ export const buildChainsaw = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []):
   hill(b, 90, -220, 60, 20, 26);
   hill(b, 0, 215, 55, 16, 24);
   // ---- the forest ring: MANY trees (round / fat / tall / cone), radius 12-70 ----
+  // NOTE (S2 still, 4 Des 2026): prop()'s sight-line test uses the tree's FULL
+  // crown radius (up to 5 m), so it culled almost every big tree and the forest
+  // read EMPTY. Trees are planted with addVeg directly + a TRUNK-ONLY sight
+  // test (0.8 m half-box): a tree is skipped only if its TRUNK blocks a camera
+  // ray — a crown overlapping the frame edge is what a real forest looks like.
   const KINDS: VegKind[] = ["round", "fat", "tall", "cone", "round", "tall"];
+  const plantTree = (kind: VegKind, x: number, z: number, h: number, yaw: number) => {
+    if (inTheWay(x - 0.8, x + 0.8, 0, h, z - 0.8, z + 0.8, true)) return;
+    const d = Math.hypot(x, z);
+    addVeg(b, kind, x, 0, z, h, x * 92.7 + z * 31.3 + yaw * 1000, d > 200 ? 2 : Math.abs(z) > 45 && d > 60 ? 1 : 0);
+  };
   for (let i = 0; i < 64; i++) {
     const a = (i / 64) * Math.PI * 2 + r() * 0.1;
     const rad = 12 + r() * 58;
     const x = Math.cos(a) * rad, z = Math.sin(a) * rad;
-    prop(b, kit, KINDS[i % KINDS.length], x, 0, z, 5 + r() * 7, r() * 6.28);
+    plantTree(KINDS[i % KINDS.length], x, z, 5 + r() * 7, r() * 6.28);
   }
-  // ---- inner scatter: a few framing trees at radius 9-12 (sight-line tested) ----
+  // ---- inner scatter: a few framing trees at radius 9-12 (trunk-tested) ----
   for (let i = 0; i < 8; i++) {
     const a = (i / 8) * Math.PI * 2 + 0.4;
     const rad = 9.5 + r() * 2.5;
-    prop(b, kit, i % 2 ? "tall" : "round", Math.cos(a) * rad, 0, Math.sin(a) * rad, 5.5 + r() * 2, r() * 6.28);
+    plantTree(i % 2 ? "tall" : "round", Math.cos(a) * rad, Math.sin(a) * rad, 5.5 + r() * 2, r() * 6.28);
   }
   // ---- bushes (40) + rocks (20) + stumps (8) — HARUS BANYAK, di tepi clearing ----
   for (let i = 0; i < 40; i++) {

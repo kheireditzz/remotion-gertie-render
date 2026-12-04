@@ -448,7 +448,9 @@ const drawYarnWheel = (phase: number, yarn: number) => (p: Pen) => {
       p.stroke([[cx + Math.cos(a) * 30, cy + Math.sin(a) * 30], [cx + Math.cos(a + 0.4) * 120, cy + Math.sin(a + 0.4) * 120]], 5, "#c8352c");
     }
   }
-  // throwing hand, palm up, bottom-left
+  // throwing hand, palm up, bottom-left — with a wrist going off-frame
+  // bottom-left, so it reads as a thrower's arm, not a floating hand
+  p.stroke([[95, 495], [30, 520]], 26, "#ffe2c2");
   p.ell(95, 470, 46, 30, "#ffe2c2", 5);
   for (let i = 0; i < 4; i++) {
     const x = 62 + i * 24;
@@ -557,9 +559,12 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
     case "yarn":
       // S8: cutaway — the yarn ball flies into the spinning bicycle wheel and
       // jams it. The wheel is drawn in the card (spokes rotate by wheelPhase).
+      // Card kept SMALL (1.2 m) so the wheel + throwing hand + flying ball all
+      // stay inside the frame (at 1.7 m the card was wider than the frame and
+      // the hand + ball were cut by the frame edge — S8 still, 4 Des 2026).
       out.fx.push({ key: `yarn${Math.round(wheelPhase(f) * 12)}_${Math.round(yarnAt(f) * 10)}`, cw: 640, ch: 520,
         draw: drawYarnWheel(wheelPhase(f), yarnAt(f)),
-        x: 8, y: 1.25, z: -6.9, w: 1.7, h: 1.4 });
+        x: 8, y: 1.25, z: -6.9, w: 1.2, h: 0.98 });
       break;
     case "board":
       // S9: the class board (3D group, build.ts) + the logger beside it.
