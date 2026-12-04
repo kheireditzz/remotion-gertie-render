@@ -1,5 +1,4 @@
-// V2 Tsunami 3D Stickmen short (30.0 s = 900 frames at 30 fps, 720x1280).
-// Tightly paced 5-shot arc synced to per-shot voiceover & word-by-word subtitles.
+// V2 Tsunami 3D Stickmen short (30.0 s = 900 frames at 30 fps, 720x1280) — Indonesian voice & subtitles.
 export const FPS = 30;
 export const TOTAL = 900;
 export const D0 = 0;
@@ -28,14 +27,14 @@ export type CrowdMode = "recede" | "cutaway" | "run" | "flood" | "callback";
 export type ShotDef = { id: number; a: number; b: number; light: LightName; crowd: CrowdMode };
 
 export const SHOTS: ShotDef[] = [
-  { id: 1, a: 0, b: 165, light: "day", crowd: "recede" },      // 0.0 - 5.5s
-  { id: 2, a: 165, b: 345, light: "day", crowd: "cutaway" },   // 5.5 - 11.5s
-  { id: 3, a: 345, b: 540, light: "day", crowd: "run" },       // 11.5 - 18.0s
-  { id: 4, a: 540, b: 720, light: "day", crowd: "flood" },     // 18.0 - 24.0s
-  { id: 5, a: 720, b: 900, light: "golden", crowd: "callback" }, // 24.0 - 30.0s
+  { id: 1, a: 0, b: 165, light: "day", crowd: "recede" },
+  { id: 2, a: 165, b: 345, light: "day", crowd: "cutaway" },
+  { id: 3, a: 345, b: 540, light: "day", crowd: "run" },
+  { id: 4, a: 540, b: 720, light: "day", crowd: "flood" },
+  { id: 5, a: 720, b: 900, light: "golden", crowd: "callback" },
 ];
 
-export const FLASHES: number[] = [198]; // tectonic snap flash at 6.6s
+export const FLASHES: number[] = [198];
 export const flashAt = (f: number): number => {
   for (const ff of FLASHES) {
     const d = f - ff;
@@ -97,7 +96,6 @@ export const camAt = (id: number, f: number): Cam => {
   const st = tsunamiState(f);
   switch (id) {
     case 1:
-      // 3/4 diagonal shoreline: stickmen big in front, tilted stranded boats + houses + trees behind
       return {
         pos: lerp3([9.5, 3.6, -13], [7.5, 3.2, -11], g),
         look: lerp3([-2.5, 1.4, -7], [-3.5, 1.2, -16], g),
@@ -105,7 +103,6 @@ export const camAt = (id: number, f: number): Cam => {
         roll: 0,
       };
     case 2:
-      // Clean side cutaway of tectonic seafloor diorama at z=-52 (never buried)
       return {
         pos: [22 - 2.5 * g + st.shakeX, 5.5 + 1.5 * g + st.shakeY, -46],
         look: [0, 2.2 + st.faultLift * 0.4, -52],
@@ -113,7 +110,6 @@ export const camAt = (id: number, f: number): Cam => {
         roll: 0.015 * Math.sin(u * Math.PI),
       };
     case 3:
-      // High-side tracking camera always above terrain/hill (y >= 9.5 -> cam y 11..14)
       return {
         pos: lerp3([11, 10.5, 10], [12, 13.5, 24], g),
         look: lerp3([-1, 4.0, -10], [0, 7.5, 20], g),
@@ -121,7 +117,6 @@ export const camAt = (id: number, f: number): Cam => {
         roll: -0.02 * g,
       };
     case 4:
-      // High angle overlooking flooded town & safe hill with warning siren tower
       return {
         pos: lerp3([-13, 15.5, 32], [-10, 14.0, 38], g),
         look: lerp3([0, 4.0, 8], [1.5, 8.5, 26], g),
@@ -130,7 +125,6 @@ export const camAt = (id: number, f: number): Cam => {
       };
     case 5:
     default:
-      // Centered golden-hour survivors on hill (y=8), ample margin so nobody clips edges
       return {
         pos: lerp3([0.5, 10.8, 39], [0.5, 10.4, 36.5], g),
         look: lerp3([0.5, 9.6, 26], [0.5, 9.8, 27], g),
@@ -142,51 +136,50 @@ export const camAt = (id: number, f: number): Cam => {
 
 export type WordCue = { start: number; end: number; text: string };
 export const TSUNAMI_WORDS: WordCue[] = [
-  // Shot 1 (0.0 - 5.5s)
-  { start: 0.2, end: 0.65, text: "THE" },
-  { start: 0.65, end: 1.2, text: "OCEAN" },
-  { start: 1.2, end: 1.9, text: "VANISHED" },
-  { start: 1.9, end: 2.5, text: "WITHOUT" },
-  { start: 2.5, end: 3.3, text: "WARNING." },
-  { start: 3.5, end: 4.1, text: "BOATS" },
-  { start: 4.1, end: 4.7, text: "HIT" },
-  { start: 4.7, end: 5.4, text: "SAND." },
+  // Babak 1 (0.0 - 5.5s)
+  { start: 0.2, end: 0.7, text: "LAUT" },
+  { start: 0.7, end: 1.4, text: "TIBA-TIBA" },
+  { start: 1.4, end: 2.0, text: "SURUT" },
+  { start: 2.0, end: 2.6, text: "TANPA" },
+  { start: 2.6, end: 3.4, text: "PERINGATAN." },
+  { start: 3.6, end: 4.2, text: "KAPAL" },
+  { start: 4.2, end: 4.8, text: "KANDAS" },
+  { start: 4.8, end: 5.4, text: "DI PASIR." },
 
-  // Shot 2 (5.5 - 11.5s)
-  { start: 5.6, end: 6.2, text: "DEEP" },
-  { start: 6.2, end: 6.9, text: "BELOW," },
-  { start: 6.9, end: 7.4, text: "THE" },
-  { start: 7.4, end: 8.1, text: "FAULT" },
-  { start: 8.1, end: 8.9, text: "SNAPPED" },
-  { start: 8.9, end: 9.8, text: "UPWARD," },
-  { start: 9.8, end: 10.5, text: "LIFTING" },
-  { start: 10.5, end: 11.4, text: "THE SEA." },
+  // Babak 2 (5.5 - 11.5s)
+  { start: 5.6, end: 6.3, text: "DI BAWAH" },
+  { start: 6.3, end: 7.0, text: "LAUT," },
+  { start: 7.0, end: 7.8, text: "PATAHAN" },
+  { start: 7.8, end: 8.6, text: "TERANGKAT" },
+  { start: 8.6, end: 9.5, text: "MENDADAK," },
+  { start: 9.5, end: 10.3, text: "MENDORONG" },
+  { start: 10.3, end: 10.9, text: "AIR" },
+  { start: 10.9, end: 11.4, text: "KE ATAS." },
 
-  // Shot 3 (11.5 - 18.0s)
-  { start: 11.6, end: 12.1, text: "A" },
-  { start: 12.1, end: 12.8, text: "GIANT" },
-  { start: 12.8, end: 13.5, text: "WALL" },
-  { start: 13.5, end: 14.0, text: "OF" },
-  { start: 14.0, end: 14.8, text: "WATER" },
-  { start: 14.9, end: 15.6, text: "RACED" },
-  { start: 15.6, end: 16.4, text: "INWARD." },
-  { start: 16.5, end: 17.2, text: "RUN" },
-  { start: 17.2, end: 17.9, text: "UPHILL!" },
+  // Babak 3 (11.5 - 18.0s)
+  { start: 11.6, end: 12.3, text: "DINDING" },
+  { start: 12.3, end: 12.9, text: "AIR" },
+  { start: 12.9, end: 13.7, text: "RAKSASA" },
+  { start: 13.7, end: 14.6, text: "MENERJANG" },
+  { start: 14.6, end: 15.4, text: "KOTA." },
+  { start: 15.6, end: 16.3, text: "WARGA" },
+  { start: 16.3, end: 17.0, text: "LARI" },
+  { start: 17.0, end: 17.9, text: "KE BUKIT!" },
 
-  // Shot 4 (18.0 - 24.0s)
-  { start: 18.2, end: 18.8, text: "THE" },
-  { start: 18.8, end: 19.6, text: "SURGE" },
-  { start: 19.6, end: 20.6, text: "SWALLOWED" },
-  { start: 20.6, end: 21.2, text: "THE" },
-  { start: 21.2, end: 22.1, text: "HARBOR" },
-  { start: 22.1, end: 22.7, text: "IN" },
-  { start: 22.7, end: 23.8, text: "SECONDS." },
+  // Babak 4 (18.0 - 24.0s)
+  { start: 18.2, end: 19.1, text: "GELOMBANG" },
+  { start: 19.1, end: 19.9, text: "BESAR" },
+  { start: 19.9, end: 20.8, text: "MENELAN" },
+  { start: 20.8, end: 21.8, text: "PELABUHAN" },
+  { start: 21.8, end: 22.5, text: "DALAM" },
+  { start: 22.5, end: 23.2, text: "HITUNGAN" },
+  { start: 23.2, end: 23.9, text: "DETIK." },
 
-  // Shot 5 (24.0 - 30.0s)
-  { start: 24.2, end: 24.9, text: "HIGH" },
-  { start: 24.9, end: 25.7, text: "GROUND" },
-  { start: 25.7, end: 26.5, text: "SAVED" },
-  { start: 26.5, end: 27.3, text: "THEM." },
+  // Babak 5 (24.0 - 30.0s)
+  { start: 24.2, end: 24.9, text: "BUKIT" },
+  { start: 24.9, end: 25.6, text: "TINGGI" },
+  { start: 25.6, end: 26.5, text: "MENYELAMATKAN" },
+  { start: 26.5, end: 27.3, text: "MEREKA." },
   { start: 27.5, end: 28.3, text: "SUBSCRIBE," },
   { start: 28.3, end: 29.0, text: "LIKE," },
   { start: 29.0, end: 29.9, text: "SHARE!" },
