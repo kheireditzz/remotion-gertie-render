@@ -172,8 +172,10 @@ const addBox = (g: THREE.Group, geo: THREE.BufferGeometry, mat: THREE.Material, 
 const box = (w: number, h: number, d: number) => new THREE.BoxGeometry(w, h, d);
 
 /** the low white bed: white frame + headboard + mattress + pillow + light-grey
- *  blanket. Headboard at local -z (against the north wall). */
-export const bedGroup = (w = 1.2, len = 2.0): THREE.Group => {
+ *  blanket. Headboard at local -z (against the north wall). Returns the group
+ *  plus the pillow + blanket meshes — world.ts hides them during S6a
+ *  (TIDUR REBAHAN: diganti kartu top-down "sleepersTop" di cast.ts). */
+export const bedGroup = (w = 1.2, len = 2.0): THREE.Group & { pillow: THREE.Mesh; blanket: THREE.Mesh } => {
   const g = new THREE.Group();
   const frame = lam("chBedFrame", () => ({ color: "#efe9dc" }));
   const sheet = lam("chBedSheet", () => ({ color: "#ffffff" }));
@@ -181,9 +183,11 @@ export const bedGroup = (w = 1.2, len = 2.0): THREE.Group => {
   addBox(g, box(w, 0.25, len), frame, 0, 0.2, 0);
   addBox(g, box(w, 0.9, 0.08), frame, 0, 0.7, -len / 2);
   addBox(g, box(w - 0.08, 0.22, len - 0.08), sheet, 0, 0.42, 0);
-  addBox(g, box(0.6, 0.12, 0.4), lam("chBedPillow", () => ({ color: "#ffffff" })), 0, 0.56, -len / 2 + 0.35);
-  addBox(g, box(w - 0.04, 0.1, len * 0.58), blanket, 0, 0.52, len * 0.2);
-  return g;
+  const pillow = addBox(g, box(0.6, 0.12, 0.4), lam("chBedPillow", () => ({ color: "#ffffff" })), 0, 0.56, -len / 2 + 0.35);
+  const blanketMesh = addBox(g, box(w - 0.04, 0.1, len * 0.58), blanket, 0, 0.52, len * 0.2);
+  const out = g as THREE.Group & { pillow: THREE.Mesh; blanket: THREE.Mesh };
+  out.pillow = pillow; out.blanket = blanketMesh;
+  return out;
 };
 
 /** the small white table: round top + 4 legs + the grey drink glass + dead phone
@@ -305,6 +309,7 @@ export type ChallengeSet = {
   box1: THREE.Group; box2: THREE.Group;
   scribbles: THREE.Mesh; note: THREE.Mesh;
   money: THREE.Group; jimmy: THREE.Group; redLamp: THREE.Group;
+  bedPillow: THREE.Mesh; bedBlanket: THREE.Mesh;
 };
 
 /** a theatre-set room shell: white tile floor + north (back) wall + two side
@@ -460,5 +465,5 @@ export const buildChallenge = (root: THREE.Object3D, kit: Kit, rays: unknown[] =
 
   void NOINK;
   void D0;
-  return { door, screenOff: screen.off, screenCountdown: screen.countdown, screenTreat: screen.treat, box1, box2, scribbles, note, money, jimmy, redLamp };
+  return { door, screenOff: screen.off, screenCountdown: screen.countdown, screenTreat: screen.treat, box1, box2, scribbles, note, money, jimmy, redLamp, bedPillow: bed.pillow, bedBlanket: bed.blanket };
 };

@@ -283,6 +283,13 @@ export const ENTER_FROM: [number, number] = [2.6, -2.6];
 export const ENTER_TO: [number, number] = [1.8, -1.0];
 export const ENTER_F0 = 123;
 export const ENTER_F1 = 185;
+/** TIDUR REBAHAN (Kondo 5 Des 2026 ~03:26 WIB): S6a (f 580-672) — dua tokoh
+ *  REBAHAN horizontal di kasur, kepala di bantal, selimut menutupi badan,
+ *  mata tertutup. BUKAN duduk tegak. world.ts menyembunyikan bantal +
+ *  selimut 3D selama rentang ini (diganti kartu top-down "sleepersTop"
+ *  di cast.ts); cast.ts memakai SLEEP_F1 sebagai batas S6a/S6b. */
+export const SLEEP_F0 = 580;
+export const SLEEP_F1 = 672;
 
 // ---------------- shots ----------------
 export type Light = "day" | "golden" | "night" | "silver";
@@ -294,7 +301,7 @@ export const SHOTS: ShotDef[] = [
   { id: 3, a: 203, b: 334, light: "day", crowd: "rules", tau: (t) => t },    // S3 cutaway aturan: HP mati -> ranjang -> gelas minuman — CU per objek
   { id: 4, a: 334, b: 432, light: "day", crowd: "deal", tau: (t) => t },     // S4 two-shot sepakat, countdown mulai di layar dinding — 3/4 SE
   { id: 5, a: 432, b: 580, light: "day", crowd: "celebrate", tau: (t) => t }, // S5 countdown + perayaan, lalu wajah khawatir — medium + CU
-  { id: 6, a: 580, b: 765, light: "night", crowd: "dark", tau: (t) => t },   // S6 montase hari berulang: lampu mati (GELAP + merah redup) -> lampu nyala -> minum meringis — wide dark + medium
+  { id: 6, a: 580, b: 765, light: "night", crowd: "dark", tau: (t) => t },   // S6 montase hari berulang: lampu mati (GELAP + merah redup, TIDUR REBAHAN top-down) -> lampu nyala -> minum meringis — top-down bed + medium
   { id: 7, a: 765, b: 940, light: "day", crowd: "bug", tau: (t) => t },      // S7 DAY 20: kumbang Jimmy di lantai; Mikey menunjuk, Kate menggeleng — low floor + 3/4
   { id: 8, a: 940, b: 1068, light: "day", crowd: "step", tau: (t) => t },    // S8 Kate berbalik, melangkah, menginjak Jimmy; Mikey kaget — medium + low floor + CU
   { id: 9, a: 1068, b: 1221, light: "day", crowd: "screen", tau: (t) => t }, // S9 layar TREAT #1 $500,000, jari menekan ACCEPT diam-diam — CU + straight-on
@@ -373,13 +380,16 @@ const S4a = (f: number) => dolly([0, 1.9, 7.0], [-0.35, 1.15, -0.6], pushK(f, 33
 // Cut f=504 (S5b): wajah khawatir — framing medium yang sama, bukan CU rapat.
 const S5a = (f: number) => dolly([-0.1, 1.7, 6.0], [-0.1, 1.2, 0.0], pushK(f, 432, 0.0008), { fov: 46 });
 const S5b = (f: number) => dolly([-0.1, 1.7, 5.7], [-0.1, 1.15, 0.2], pushK(f, 504, 0.0008), { fov: 46 });
-// S6a: lampu mati — QA fix: kamera lama menatap tengah ruangan (look x=0.5)
-// sehingga ranjang + kedua karakter (x -3.5/-2.9) keluar frame kiri sama
-// sekali. Kini kamera menatap langsung ke ranjang: keduanya duduk UTUH di
-// ranjang, GELAP + cahaya merah redup dipertahankan. Cut f=672 (S6b): lampu
-// NYALA — QA fix: kamera lama memotong Kate setengah di tepi kanan; kini
-// tarik mundur (z 5.0) + look geser ke Kate (x=0.45) + fov 40: keduanya utuh.
-const S6a = (f: number) => dolly([-0.5, 1.9, 3.5], [-3.0, 0.9, -1.6], pushK(f, 580, 0.001), { fov: 42 });
+// S6a: lampu mati — TIDUR REBAHAN (Kondo 5 Des 2026 ~03:26 WIB, foto
+// referensi 17726_4_lgs0.jpg): kamera HIGH ANGLE dari kaki kasur, menatap
+// ke bawah sepanjang kasur — kepala di bantal di ATAS frame, selimut di
+// bawahnya, lantai di foreground bawah, headboard + dinding utara di
+// background atas. Persis framing referensi. BUKAN kamera lama (dari
+// tenggara, y=1,9) yang membuat dua tokoh duduk tegak di kasur.
+// Cut f=672 (S6b): lampu NYALA — QA fix: kamera lama memotong Kate setengah
+// di tepi kanan; kini tarik mundur (z 5.0) + look geser ke Kate (x=0.45) +
+// fov 40: keduanya utuh.
+const S6a = (f: number) => dolly([-3.2, 3.3, 1.15], [-3.2, 0.55, -1.9], pushK(f, 580, 0.0006), { fov: 40 });
 const S6b = (f: number) => dolly([2.8, 1.7, 5.0], [0.45, 1.2, 0.4], pushK(f, 672, 0.0015), { fov: 40 });
 // S7a: DAY 20 — QA fix TOTAL: kamera lama (y=0.35, jarak ~2.9 m, look y=0.1)
 // hanya menangkap perut + kaki Mikey, kepala terpotong, Jimmy tak kelihatan.

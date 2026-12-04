@@ -17,7 +17,7 @@
 import * as THREE from "three";
 import {
   Pen, bodyFront, bodySide, townsfolk, fxBurst, fxPuff, fxShadow, fxContact,
-  Outfit, Expr, FrontOpts, SideOpts,
+  Outfit, Expr, FrontOpts, SideOpts, INK,
 } from "./toon";
 import {
   FPS, D0, SHOTS, smooth, clamp01,
@@ -28,6 +28,7 @@ import {
   EXPLODED, ANYMORE, WALKED_OUT, VANISHED, TELL_ME, SUBSCRIBE, WOULD_END,
   walkPhase, EXIT_FROM, EXIT_TO, EXIT_F0, EXIT_F1, STEP_FROM, STEP_TO,
   STEP_F0, STEP_F1, ENTER_FROM, ENTER_TO, ENTER_F0, ENTER_F1,
+  BED_POS, SLEEP_F1,
 } from "./story";
 import { NOINK } from "./ink";
 import { cardShade, blobMaterial, CARD_K } from "./cardshade";
@@ -121,7 +122,7 @@ export class Fx {
 // ---------------- placements ----------------
 export type Place = {
   key: string; draw: (p: Pen) => void; x: number; y: number; z: number;
-  scale?: number; mirror?: boolean; yaw?: number; roll?: number; size?: [number, number, number];
+  scale?: number; mirror?: boolean; yaw?: number; roll?: number; pitch?: number; size?: [number, number, number];
 };
 export type FxPlace = { key: string; cw: number; ch: number; draw: (p: Pen) => void; x: number; y: number; z: number; w: number; h: number; flat?: boolean; rot?: number; soft?: boolean };
 export type CamInfo = { pos: THREE.Vector3; right: THREE.Vector3; sun?: THREE.Vector3 };
@@ -384,6 +385,74 @@ const drawHandCrayon = (p: Pen) => {
   p.stroke([[252, 208], [266, 224]], 3, "#7ddf7a"); // shine
 };
 
+/** TIDUR REBAHAN — top-down sleepers (Kondo 5 Des 2026 ~03:26 WIB, foto
+ *  referensi BENAR 17726_4_lgs0.jpg): dua tokoh REBAHAN horizontal di kasur,
+ *  kepala di bantal, selimut menutupi badan, mata TERTUTUP. BUKAN duduk tegak.
+ *  Digambar di kanvas 600x1000 yang dibaringkan (pitch -90°) di atas kasur:
+ *  kanvas ATAS = utara (kepala kasur / headboard), kanvas BAWAH = kaki kasur.
+ *  Warna digambar TERANG seperti siang — material Lambert + preset night yang
+ *  menggelapkannya otomatis, sama seperti bantal/selimut 3D yang digantikannya
+ *  (world.ts menyembunyikan bantal + selimut 3D selama S6a).
+ *  Pemetaan kanvas -> dunia (scale 0.93, posisi kaki kasur z=-0.55):
+ *  kepala (y~135) -> z~-2.24 di atas bantal; selimut (y 250..965) ->
+ *  z -2.01..-0.57; Mikey x~159 -> dunia -3.48, Kate x~441 -> dunia -2.92. */
+const drawSleepersTop = (p: Pen) => {
+  // ---- selimut: menutupi badan dari bahu sampai kaki, bergaris halus ----
+  p.poly([[24, 250], [576, 250], [576, 965], [24, 965]], "#d8d8de", 10);
+  for (let y = 340; y <= 940; y += 56) p.stroke([[38, y], [562, y]], 5, "#c4c4cc");
+  // lipatan atas selimut (tepi yang dilipat di dada)
+  p.poly([[24, 250], [576, 250], [576, 292], [24, 292]], "#c9c9d2", 8);
+  p.stroke([[32, 292], [568, 292]], 4, "#a9a9b4");
+  // ---- bantal: dua bantal putih di ujung utara ----
+  for (const cx of [159, 441]) {
+    p.poly([[cx - 132, 42], [cx + 132, 42], [cx + 132, 228], [cx - 132, 228]], "#ffffff", 10);
+    p.stroke([[cx - 118, 216], [cx + 118, 216]], 6, "#dcdce2"); // bayangan lembut di bawah bantal
+  }
+  // ---- lengan: bertumpu di atas selimut, tangan dekat dada ----
+  // lengan kiri/kanan tiap orang: lengan baju (scrub) dari bahu ke siku,
+  // lalu lengan bawah (kulit) menekuk ke dalam, tangan di atas selimut.
+  const arm = (sx: number, jacket: string, skin: string, dir: number) => {
+    const sh: [number, number] = [sx, 258], el: [number, number] = [sx + dir * 16, 338], hd: [number, number] = [sx - dir * 22, 402];
+    p.line([sh, [sx + dir * 8, 300], el], jacket, 30);
+    p.line([el, [sx - dir * 4, 372], hd], skin, 22);
+    p.ell(hd[0], hd[1], 15, 14, skin, 6);
+  };
+  arm(100, MIKEY_O.jacket, MIKEY_O.skin!, -1);
+  arm(218, MIKEY_O.jacket, MIKEY_O.skin!, 1);
+  arm(382, KATE_O.jacket, KATE_O.skin!, -1);
+  arm(500, KATE_O.jacket, KATE_O.skin!, 1);
+  // ---- kepala: wajah bulat besar di bantal, mata TERTUTUP ----
+  // Urutan gambar PENTING: rambut yang di belakang wajah dulu, wajah,
+  // lalu cap rambut di ATAS wajah (kalau cap digambar sebelum wajah,
+  // wajah menutupinya).
+  const head = (cx: number, skin: string, hair: string, bun: boolean) => {
+    if (bun) {
+      // Kate: rambut pirang terurai di bantal (di belakang wajah) + sanggul
+      p.ell(cx, 150, 98, 92, hair, 8);
+      p.ell(cx, 42, 26, 24, hair, 8);
+    }
+    p.ell(cx, 135, 80, 80, skin, 10); // wajah
+    // cap rambut di atas wajah (setengah atas kepala, garis rambut lurus
+    // + outline tinta di busur dan garis rambutnya)
+    p.ell(cx, 118, 82, 62, hair, 6, 180, 360);
+    if (!bun) {
+      // Mikey: dua jambul kecil di atas cap rambut gelap
+      p.poly([[cx - 22, 64], [cx - 12, 30], [cx, 62]], hair, 6);
+      p.poly([[cx + 8, 60], [cx + 22, 28], [cx + 32, 64]], hair, 6);
+    }
+    // alis rileks (tidur): dua busur kecil di atas mata
+    p.stroke([[cx - 46, 110], [cx - 29, 105], [cx - 14, 110]], 5, INK);
+    p.stroke([[cx + 14, 110], [cx + 29, 105], [cx + 46, 110]], 5, INK);
+    // mata TERTUTUP: dua garis datar melengkung ke bawah (bukan mata terbuka)
+    p.stroke([[cx - 46, 140], [cx - 30, 145], [cx - 14, 140]], 6, INK);
+    p.stroke([[cx + 14, 140], [cx + 30, 145], [cx + 46, 140]], 6, INK);
+    // mulut: garis kecil tenang
+    p.stroke([[cx - 11, 176], [cx + 11, 176]], 6, INK);
+  };
+  head(159, MIKEY_O.skin!, MIKEY_O.hair!, false);
+  head(441, KATE_O.skin!, KATE_O.hair!, true);
+};
+
 /** everything with a face in shot `id` at time t (frame f) */
 export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => {
   const out: Stage = { places: [], fx: [] };
@@ -456,14 +525,21 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       break;
     }
     case "dark": {
-      // S6a (f<672): LIGHTS OUT — Mikey + Kate sit on the bed in the dark
-      // (night light preset + dim red glow, world.ts), eyes closed-ish
-      // (blink 0.5). S6b (f>=672): lights on — Mikey stands drinking the
-      // grey drink (Fx glass at his hand) and grimaces ("pained"), Kate
-      // watches, neutral.
-      if (f < 672) {
-        mikey(cam, t, f, out, "neutral", -3.5, 0, -1.6, { side: false, mirror: false }, { mode: "sit", blink: 0.5, headTilt: 0.25 });
-        kate(cam, t, f, out, "neutral", -2.9, 0, -1.6, { side: false, mirror: false }, { mode: "sit", blink: 0.5, headTilt: 0.25 });
+      // S6a (f<SLEEP_F1): LIGHTS OUT — TIDUR REBAHAN (Kondo 5 Des 2026
+      // ~03:26 WIB, referensi 17726_4_lgs0.jpg): dua tokoh REBAHAN horizontal
+      // di kasur — kepala di bantal, selimut menutupi badan, mata tertutup.
+      // BUKAN duduk tegak (versi lama: mode "sit" — DITOLAK Kondo).
+      // Satu kartu Actor dibaringkan (pitch -90°) di atas kasur, digambar
+      // top-down (drawSleepersTop): bantal + selimut 3D disembunyikan
+      // world.ts selama S6a. S6b (f>=SLEEP_F1): lights on — Mikey stands
+      // drinking the grey drink (Fx glass at his hand) and grimaces
+      // ("pained"), Kate watches, neutral.
+      if (f < SLEEP_F1) {
+        out.places.push({
+          key: "sleepersTop", draw: drawSleepersTop,
+          x: BED_POS[0], y: 0.54, z: -0.55, scale: 0.93, yaw: 0, pitch: -Math.PI / 2,
+          size: [1080, 1800, 1.8],
+        });
       } else {
         mikey(cam, t, f, out, "pained", 0, 0, 0.5, { side: false, mirror: false }, { headTilt: 0.1 });
         out.fx.push({ key: "drinkHand", cw: 300, ch: 400, draw: drawDrinkGlass,

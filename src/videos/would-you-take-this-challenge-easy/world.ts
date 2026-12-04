@@ -25,7 +25,7 @@ import { Pool, Actor, Fx, stage } from "./cast";
 import {
   FPS, SHOTS, camAt, V3, smooth, clamp01, ShotDef,
   doorOpen, box1Scale, box2Scale, jimmyAt, jimmyVisible, moneyVisible,
-  scribbleVisible, noteVisible, screenState, redLightOn,
+  scribbleVisible, noteVisible, screenState, redLightOn, SLEEP_F0, SLEEP_F1,
 } from "./story";
 
 type Mats = Record<string, THREE.Material>;
@@ -193,6 +193,12 @@ export class World {
       // the red ceiling lamp + its red glow: only while the lights are out (S6a)
       m.redLamp.visible = redLightOn(f);
       this.redLight.intensity = redLightOn(f) ? 20 : 0;
+      // TIDUR REBAHAN (S6a): bantal + selimut 3D disembunyikan — diganti kartu
+      // top-down "sleepersTop" di cast.ts (kepala di bantal, selimut menutupi
+      // badan). Di luar S6a keduanya tampil normal (S3b: kasur kosong).
+      const sleeping = f >= SLEEP_F0 && f < SLEEP_F1;
+      m.bedPillow.visible = !sleeping;
+      m.bedBlanket.visible = !sleeping;
     }
     // ---- cast + effects ----
     const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
@@ -209,7 +215,7 @@ export class World {
       a.r = this.pool.req(p2.key, w, h, k, p2.draw);
       a.mesh.visible = true;
       a.mesh.position.set(p2.x, p2.y, p2.z);
-      a.mesh.rotation.set(0, p2.yaw ?? Math.atan2(cam.position.x - p2.x, cam.position.z - p2.z), p2.roll ?? 0);
+      a.mesh.rotation.set(p2.pitch ?? 0, p2.yaw ?? Math.atan2(cam.position.x - p2.x, cam.position.z - p2.z), p2.roll ?? 0);
       a.mesh.scale.set(p2.mirror ? -sc2 : sc2, sc2, sc2);
       if (a.mat.emissiveMap) a.mat.emissive.set(tint);
       a.mesh.castShadow = L.actorShadow;
