@@ -128,7 +128,11 @@
 // - Langit: siang terik cerah di SEMUA shot (aslinya tetap siang terang);
 //   matahari tidak melompat di tengah shot; cahaya berubah hanya saat cut
 //   (tidak ada cut cahaya di video ini — semua "day").
-import { orbit3d, craneUp, craneDown, trackingSide, lowAngle, highAngle, ots, pushIn3d, anglePlan, toCamFn } from "../../assets";
+import { orbit3d, craneUp, craneDown, trackingSide, lowAngle, highAngle, ots, pushIn3d, anglePlan, toCamFn } from "./camera3d";
+// CATATAN VENDOR (5 Des 2026): camera3d.ts adalah SALINAN dari
+// src/assets/camera/camera3d.ts — repo render TIDAK berisi src/assets/,
+// jadi helper ini WAJIB ikut di folder komposisi (render GitHub 47391616385
+// gagal bundling: Can't resolve '../../assets'). Isi identik dengan aslinya.
 
 export const FPS = 30;
 export const TOTAL = 2082; // 69.40 s voice (69.38 s); end card overlays from f 1985
