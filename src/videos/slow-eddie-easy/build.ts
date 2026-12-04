@@ -1033,7 +1033,9 @@ export const horseGroup = (label: string, coat: string, blanketCol: string): THR
   }
   // ---- blanket (sticks out past the saddle) + WESTERN saddle ----
   const blanket = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.07, 0.95),
-    new THREE.MeshLambertMaterial({ map: blanketTex(label, blanketCol) }));
+    // v3: flap=true — label ke setengah BELAKANG (dua baris utk "NEW MEXICO"),
+    // supaya kaki penunggang tidak menutupi tengah label (v2: "NEW ME[ ]ICO").
+    new THREE.MeshLambertMaterial({ map: blanketTex(label, blanketCol, true) }));
   blanket.position.set(0.05, 1.38, 0); g.add(blanket);
   const saddle = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.10, 0.48), leatherM);
   saddle.position.set(0.05, 1.46, 0); saddle.castShadow = true; g.add(saddle);
@@ -1267,9 +1269,12 @@ export const buildSlowEddie = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [])
   }
   cactus(b, -48, -22, 3.2); cactus(b, 44, -24, 2.8); cactus(b, -52, 20, 3.6); cactus(b, 52, 22, 3.0);
   // ---- round trees (8) behind the buildings, for green accents ----
+  // v3: pohon i=5 (x≈20-24, z≈-24..-32) = "lollipop" di belakang koboi S2a
+  // (bola hijau di tongkat, terbaca di atas topi Eddie). Diganti "tall"
+  // (tajuk berlapis/bercabang, bukan bola di tongkat) — hanya pohon ini.
   for (let i = 0; i < 8; i++) {
     const x = -50 + i * 14 + r() * 4, z = (i % 2 ? -1 : 1) * (24 + r() * 8);
-    addVeg(b, "round", x, 0, z, 3.5 + r() * 2, 200 + i);
+    addVeg(b, i === 5 ? "tall" : "round", x, 0, z, 3.5 + r() * 2, 200 + i);
   }
   b.build(root);
 

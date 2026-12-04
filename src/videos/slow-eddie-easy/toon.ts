@@ -18,6 +18,10 @@ export type Outfit = {
   jacket: string; pants: string; boots: string; hat?: string | null; belt?: string | null; buttons?: string; rifle?: boolean;
   sash?: string; sword?: boolean; moustache?: string; toothpick?: boolean; skin?: string; head?: number; cap?: string; hair?: string; dress?: string;
   build?: Build;
+  /** KOSTUM SESUAI PROFESI (v3, Kondo 4 Des 2026): sabuk kulit horizontal di
+   *  pinggang (bukan pita diagonal `belt`) + rompi: panel kemeja V di dada.
+   *  Koboi = topi + jas/kemeja + rompi + boot + sabuk + holster. */
+  gunbelt?: string | null; vest?: string | null;
 };
 export type P2 = [number, number];
 
@@ -629,6 +633,13 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
         p.poly([[xc - 3.5 * u, yc - 3.5 * u], [xc + 3.5 * u, yc - 3.5 * u], [xc + 3.5 * u, yc + 3.5 * u], [xc - 3.5 * u, yc + 3.5 * u]], "#d9dde0", 1.5 * u);
       }
       if (o.sash) p.band([[tcx - 1.3 * T.a, torsoBot - 0.32 * HH], [tcx + 1.3 * T.a, torsoBot - 0.32 * HH]], o.sash, 0.13 * HH, 1.8 * u);
+      if (o.vest) {
+        // ROMPI: kerah V kemeja di dada (jas terbuka di leher, kemeja kelihatan)
+        // + saku dada kiri. Kemeja kontras dengan jaket supaya profesi terbaca.
+        p.poly([[tcx - 0.38 * T.a, chin + 0.02 * HH], [tcx + 0.38 * T.a, chin + 0.02 * HH], [tcx + 0.06 * T.a, chin + 0.34 * HH]], o.vest!, 1.6 * u);
+        p.poly([[tcx - 0.62 * T.a, chin + 0.38 * HH], [tcx - 0.30 * T.a, chin + 0.38 * HH], [tcx - 0.30 * T.a, chin + 0.52 * HH], [tcx - 0.62 * T.a, chin + 0.52 * HH]], shade(o.jacket, 0.72), 1.4 * u);
+        p.stroke([[tcx - 0.62 * T.a, chin + 0.42 * HH], [tcx - 0.30 * T.a, chin + 0.42 * HH]], 1.4 * u, shade(o.jacket, 0.55));
+      }
       for (let i = 0; i < 4; i++) {
         const y = chin + 0.12 * HH + i * 0.2 * HH;
         if (o.sash && Math.abs(y - (torsoBot - 0.32 * HH)) < 0.08 * HH) continue;
@@ -641,6 +652,14 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
           p.band([[tcx + s * 0.42 * T.a, chin + 0.02 * HH], [tcx + s * 0.42 * T.a, torsoBot - 0.12 * HH]], "#a8906a", 6 * u, 1.6 * u);
         }
         p.band([[tcx - 0.45 * T.a, chin + 0.55 * HH], [tcx + 0.45 * T.a, chin + 0.55 * HH]], "#a8906a", 5 * u, 1.6 * u);
+      }
+      if (o.gunbelt) {
+        // SABUK KULIT horizontal di pinggang + gesper kuningan (kostum koboi).
+        // Di atas sash (sash lebih tinggi), di bawah tepi torso.
+        const beltY = torsoBot - 0.08 * HH;
+        p.band([[tcx - 1.05 * T.a, beltY], [tcx + 1.05 * T.a, beltY]], o.gunbelt!, 0.085 * HH, 1.6 * u);
+        p.poly([[tcx - 5 * u, beltY - 4.5 * u], [tcx + 5 * u, beltY - 4.5 * u], [tcx + 5 * u, beltY + 4.5 * u], [tcx - 5 * u, beltY + 4.5 * u]], "#d8a03a", 1.6 * u);
+        p.poly([[tcx - 2.5 * u, beltY - 2 * u], [tcx + 2.5 * u, beltY - 2 * u], [tcx + 2.5 * u, beltY + 2 * u], [tcx - 2.5 * u, beltY + 2 * u]], shade(o.gunbelt!, 0.6), 1 * u);
       }
     });
     if (o.sash) { const s = facing || 1; p.poly([[tcx + s * 0.55 * T.a, torsoBot - 0.3 * HH], [tcx + s * 0.75 * T.a, torsoBot + 0.05 * HH], [tcx + s * 0.45 * T.a, torsoBot + 0.02 * HH]], o.sash, 1.6 * u); }
@@ -829,6 +848,17 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
     if (o.belt) p.band([[tcx - 0.65 * T.a, chin - 0.05 * HH], [tcx + 0.75 * T.a, torsoBot - 0.1 * HH]], o.belt!, 5.5 * u, 1.8 * u);
     if (o.sash) p.band([[tcx - 1.3 * T.a, torsoBot - 0.32 * HH], [tcx + 1.3 * T.a, torsoBot - 0.32 * HH]], o.sash, 0.13 * HH, 1.8 * u);
     if (!o.dress) for (let i = 0; i < 3; i++) { const y = chin + 0.16 * HH + i * 0.24 * HH; p.dot(tcx + 0.8 * T.a, y, 3 * u, INK); p.dot(tcx + 0.8 * T.a, y, 2.2 * u, o.buttons ?? shade(o.jacket, 0.7)); }
+    if (o.vest) {
+      // ROMPI (tampak samping): panel kemeja di dada depan + saku dada.
+      p.poly([[tcx + 0.45 * T.a, chin + 0.04 * HH], [tcx + 0.95 * T.a, chin + 0.04 * HH], [tcx + 0.75 * T.a, chin + 0.36 * HH]], o.vest!, 1.6 * u);
+      p.poly([[tcx + 0.05 * T.a, chin + 0.40 * HH], [tcx + 0.45 * T.a, chin + 0.40 * HH], [tcx + 0.45 * T.a, chin + 0.54 * HH], [tcx + 0.05 * T.a, chin + 0.54 * HH]], shade(o.jacket, 0.72), 1.4 * u);
+    }
+    if (o.gunbelt) {
+      // SABUK KULIT horizontal di pinggang + gesper kuningan (tampak samping).
+      const beltY = torsoBot - 0.08 * HH;
+      p.band([[tcx - 1.02 * T.a, beltY], [tcx + 1.02 * T.a, beltY]], o.gunbelt!, 0.085 * HH, 1.6 * u);
+      p.poly([[tcx + 0.62 * T.a, beltY - 4.5 * u], [tcx + 0.98 * T.a, beltY - 4.5 * u], [tcx + 0.98 * T.a, beltY + 4.5 * u], [tcx + 0.62 * T.a, beltY + 4.5 * u]], "#d8a03a", 1.6 * u);
+    }
   });
   p.inkRing(tp, ow, thick);
   if (rifle) {

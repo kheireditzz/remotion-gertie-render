@@ -177,10 +177,13 @@ export const twitchAt = (f: number): number => {
 };
 /** the phone fall 0 (on the table edge) .. 1 (caught): slides off 950-995,
  *  falls 995-1010, caught at CATCH (995-1010 lands 0-3 f before "catch"). */
+/** v3: tangkap di f=993 (tepat sebelum kata "catch" f=995). pa 0->0.5 =
+ *  HP meluncur datar di meja (f 950-980), pa 0.5->1 = terjungkal jatuh
+ *  (f 980-993). v2: pa=1 baru di f=1010 — 15 f SETELAH kata "catch". */
 export const phoneAt = (f: number): number => {
   if (f < 950) return 0;
-  if (f < 995) return smooth((f - 950) / 45) * 0.3;
-  if (f < 1010) return 0.3 + smooth((f - 995) / 15) * 0.7;
+  if (f < 980) return smooth((f - 950) / 30) * 0.5;
+  if (f < 993) return 0.5 + smooth((f - 980) / 13) * 0.5;
   return 1;
 };
 /** the riders ride in: x 45 -> 22 across S6 (773-890), canter pace.

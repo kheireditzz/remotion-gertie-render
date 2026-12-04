@@ -216,15 +216,19 @@ const blob = (out: Stage, x: number, y: number, z: number, sc = 1, k = 1) => {
 
 // ---------------- outfits (warna = identitas, SAMA dengan referensi) ----------------
 /** Slow Eddie: topi koboi krem + mantel coklat + kemeja teal (sash) + kumis
- *  gelap + tusuk gigi. Teal dibaca lewat sash (pita diagonal) + kerah. */
-const EDDIE_O: Outfit = { jacket: "#8a5a34", pants: "#4a3426", boots: "#2a1a12", hat: "cowboy", cap: "#d8c49a", buttons: "#8a6a3a", sash: "#2f6a6a", moustache: "#2a2018", toothpick: true, skin: "#ffe2c2" };
-/** The challenger: torso merah + topi koboi hitam pita emas */
-const CHALL_O: Outfit = { jacket: "#c8352c", pants: "#3b3f52", boots: "#2a1a12", hat: "cowboy", cap: "#1a1a1a", buttons: "#e8c45a", moustache: "#2a2018", skin: "#f5c9a0" };
-/** The three riders: warna beda-beda (biru / hijau / ungu), topi beda warna */
+ *  gelap + tusuk gigi. Teal dibaca lewat sash (pita diagonal) + kerah.
+ *  v3: rompi (kerah V kemeja krem + saku dada) + sabuk kulit + gesper — kostum
+ *  koboi lengkap, profesi terbaca dalam 1 detik (Kondo 4 Des 2026). */
+const EDDIE_O: Outfit = { jacket: "#8a5a34", pants: "#4a3426", boots: "#2a1a12", hat: "cowboy", cap: "#d8c49a", buttons: "#8a6a3a", sash: "#2f6a6a", moustache: "#2a2018", toothpick: true, skin: "#ffe2c2", vest: "#e8ddc0", gunbelt: "#4a3426" };
+/** The challenger: torso merah + topi koboi hitam pita emas.
+ *  v3: rompi (kerah V kemeja putih + saku) + sabuk kulit + gesper. */
+const CHALL_O: Outfit = { jacket: "#c8352c", pants: "#3b3f52", boots: "#2a1a12", hat: "cowboy", cap: "#1a1a1a", buttons: "#e8c45a", moustache: "#2a2018", skin: "#f5c9a0", vest: "#f1efe6", gunbelt: "#4a3426" };
+/** The three riders: warna beda-beda (biru / hijau / ungu), topi beda warna.
+ *  v3: sabuk kulit + kerah V kemeja (kostum koboi lengkap). */
 const RIDER_O = (v: number): Outfit => ([
-  { jacket: "#3f6fb5", pants: "#3b3f52", boots: "#2a1a12", hat: "cowboy", cap: "#c9a86a", buttons: "#5a3b2a", skin: "#ffe2c2" },
-  { jacket: "#4f8a5a", pants: "#3b3f52", boots: "#2a1a12", hat: "cowboy", cap: "#8a8a86", buttons: "#3a3a40", skin: "#f5c9a0" },
-  { jacket: "#7b5ac9", pants: "#3b3f52", boots: "#2a1a12", hat: "cowboy", cap: "#2e2a36", buttons: "#e8c45a", moustache: "#4a3426", skin: "#ecd0b6" },
+  { jacket: "#3f6fb5", pants: "#3b3f52", boots: "#2a1a12", hat: "cowboy", cap: "#c9a86a", buttons: "#5a3b2a", skin: "#ffe2c2", vest: "#e8ddc0", gunbelt: "#4a3426" },
+  { jacket: "#4f8a5a", pants: "#3b3f52", boots: "#2a1a12", hat: "cowboy", cap: "#8a8a86", buttons: "#3a3a40", skin: "#f5c9a0", vest: "#f1efe6", gunbelt: "#4a3426" },
+  { jacket: "#7b5ac9", pants: "#3b3f52", boots: "#2a1a12", hat: "cowboy", cap: "#2e2a36", buttons: "#e8c45a", moustache: "#4a3426", skin: "#ecd0b6", vest: "#e8ddc0", gunbelt: "#4a3426" },
 ][v % 3] as Outfit);
 /** Western townsfolk: men wear a cowboy hat, women wear hair + dress.
  *  (townsfolk() alternates tophat/bonnet — a black top hat on a Western
@@ -239,14 +243,22 @@ const WESTERNER = (v: number): Outfit => {
 const BEERMAN_O: Outfit = { jacket: "#e8e0d0", pants: "#3b3f52", boots: "#4a3426", hat: "cowboy", cap: "#8a6a44", buttons: "#5a3b2a", skin: "#c99067" };
 
 /** townsfolk watching from the boardwalk (x, z) — HARUS BANYAK, tapi di tepi
- *  frame supaya subjek utama tetap satu dan jelas (gaya referensi). */
-const BOARDWALK_N: [number, number][] = [[-6, -8.5], [-3, -8.5], [6, -8.5], [9, -8.5]];
+ *  frame supaya subjek utama tetap satu dan jelas (gaya referensi).
+ *  v3: [6,-8.5] -> [7.5,-8.5] — di S2a koboi biru itu TEPAT di belakang topi
+ *  Eddie (terbaca BERDIRI DI ATAS TOPI); digeser ke tepi kanan frame. */
+const BOARDWALK_N: [number, number][] = [[-6, -8.5], [-3, -8.5], [7.5, -8.5], [9, -8.5]];
 const BOARDWALK_S: [number, number][] = [[-8, 8.5], [8, 8.5], [12, 8.5]];
 /** saloon crowd: 2 at the bar's east end + the bartender behind it — SEMUA
  *  DALAM FRAME S5a (kamera menatap x=-20, frame ~x -21,5..-18,5 di dinding
- *  belakang). QA Video 68: posisi lama (x -24/-22/-16) semua di luar frame. */
-const BAR_CROWD: [number, number][] = [[-20.7, -18.6], [-19.3, -18.6]];
-const BARTENDER: [number, number] = [-20.9, -19.3];
+ *  belakang). QA Video 68: posisi lama (x -24/-22/-16) semua di luar frame.
+ *  v3: kepala BERTUMPUK (teal di belakang Eddie duduk + bartender tepat di
+ *  atasnya = dua kepala satu badan). Disebar pakai geometri layar S5a
+ *  (kamera (-16.8,2.6,-13.2), arah (-3.2,-1.6,-4.6)): teal ke kiri
+ *  (screen-x -0,75), bartender ke belakang bar (z=-19,8, DI BELAKANG konter —
+ *  posisi lama z=-19,3 malah DI DALAM kotak konter) di screen-x -0,10,
+ *  crowd kedua ke kanan (screen-x +0,60, utuh di frame, bukan terpotong). */
+const BAR_CROWD: [number, number][] = [[-21.5, -18.6], [-19.8, -18.6]];
+const BARTENDER: [number, number] = [-21.5, -19.8];
 
 /** Eddie, wherever he is. Standing: hands loose, bored/smug (half-lidded
  *  smile + toothpick). Sitting (saloon): eating, spoon cycle from story.ts.
@@ -284,62 +296,77 @@ const onlooker = (cam: CamInfo, t: number, f: number, out: Stage, k: number, x: 
 };
 
 // ---------------- Fx drawings: props with more detail than the flat characters ----------------
-/** Eddie's revolver, FRONT view (muzzle at the viewer) — the hook image.
- *  QA Video 68: versi lama = cakram hitam besar (silinder polos + lubang
- *  besar) terbaca seperti MERIAM, bukan revolver. Supaya terbaca sebagai
- *  REVOLVER dalam 1 detik, gambar ini memakai ciri khas revolver yang tidak
- *  dimiliki meriam: silinder dengan 6 KAMAR PELURU melingkar, LARAS (muzzle
- *  kecil) DI ATAS silinder + top strap, HAMMER di puncak, TRIGGER GUARD +
- *  picu di bawah, dan GRIP kayu yang kelihatan di samping bawah (tidak
- *  tersembunyi di balik silinder). Kilau logam + outline tinta di semua tepi. */
+/** Eddie's revolver, 3/4 AIMING view (v3) — the hook image.
+ *  QA Video 68 v2: silinder menghadap kamera = DONAT / film reel (6 kamar
+ *  melingkar di muka datar), laras cuma lingkaran kecil di atas, lengan
+ *  tongkat diagonal kaku, tangan blob kecil. v3 (referensi foto Colt SAA
+ *  asli — airgun-world, True Grit): LARAS PANJANG kelihatan (tabung baja
+ *  mengarah ke penonton, miring 30° supaya panjangnya terbaca), SILINDER
+ *  DARI SAMPING (bentuk memanjang + 3 kamar di sisi + flutes, bukan cakram
+ *  muka), GRIP KAYU dipegang benar (jari MELINGKARI grip, jempol di sisi,
+ *  telunjuk di pelatuk), LENGAN membidik natural (siku sedikit menekuk, dua
+ *  segmen, bukan tongkat lurus). Kilau logam + outline tinta di semua tepi. */
 const drawRevolverFront = (p: Pen) => {
-  const cx = 270, cy = 215;
-  // LENGAN PENODONG (100% realistis — revolver HARUS DI TANGAN, bukan
-  // melayang): lengan Eddie (mantel coklat) masuk dari kiri-bawah kartu
-  // (arah bahu Eddie) menuju grip. Lengan digambar DULU (di belakang grip),
-  // tangan digambar TERAKHIR (di atas grip, menggenggam).
-  p.stroke([[40, 500], [300, 330]], 58, "#6a4a2a"); // lengan mantel coklat
-  p.stroke([[262, 372], [300, 330]], 60, "#5a3b22"); // manset (lebih gelap)
-  // grip kayu: miring ke kanan-bawah, KELIHATAN (bukan di balik silinder)
-  p.poly([[cx + 28, cy + 78], [cx + 88, cy + 62], [cx + 128, cy + 218], [cx + 118, cy + 248], [cx + 52, cy + 238], [cx + 18, cy + 128]], "#7a4b2a", 6);
-  p.stroke([[cx + 52, cy + 100], [cx + 104, cy + 216]], 4, "#5a3420");
-  p.dot(cx + 96, cy + 150, 5);
-  // trigger guard (lengkung) + picu, di bawah silinder
-  p.arc(cx - 6, cy + 96, 46, 34, 20, 160, 8, "#2e2a36");
-  p.stroke([[cx - 6, cy + 82], [cx - 14, cy + 112]], 7, "#2e2a36");
-  // frame bawah silinder (jembatan ke grip)
-  p.poly([[cx - 78, cy + 62], [cx + 62, cy + 62], [cx + 52, cy + 96], [cx - 66, cy + 96]], "#4a4a52", 4);
-  // top strap: penghubung laras ke silinder
-  p.poly([[cx - 26, cy - 92], [cx + 26, cy - 92], [cx + 34, cy - 58], [cx - 34, cy - 58]], "#4a4a52", 4);
-  // LARAS: muzzle kecil di ATAS silinder (ciri revolver dari depan)
-  p.ell(cx, cy - 108, 34, 34, "#2e2a36", 5);
-  p.ell(cx, cy - 108, 24, 24, "#8a8a96", 3);
-  p.ell(cx, cy - 108, 13, 13, "#000000", 0);
-  p.arc(cx, cy - 108, 28, 28, 200, 320, 5, "#d8d8e2");
-  // hammer spur di puncak, di belakang laras
-  p.stroke([[cx, cy - 140], [cx - 4, cy - 168]], 9, "#4a4a52");
-  p.dot(cx - 5, cy - 172, 8);
-  // SILINDER: cincin luar gelap, muka baja, 6 KAMAR PELURU melingkar + pin tengah
-  p.ell(cx, cy, 128, 128, "#2e2a36", 6);
-  p.ell(cx, cy, 102, 102, "#7a7a84", 4);
-  for (let i = 0; i < 6; i++) {
-    const a = (i * Math.PI) / 3 - Math.PI / 2;
-    p.ell(cx + 58 * Math.cos(a), cy + 58 * Math.sin(a), 17, 17, "#14141a", 3);
-    p.ell(cx + 58 * Math.cos(a), cy + 58 * Math.sin(a), 9, 9, "#000000", 0);
-  }
-  p.ell(cx, cy, 13, 13, "#4a4a52", 3);
-  p.dot(cx, cy, 5);
-  // kilau logam: busur di kiri atas silinder + garis di laras
-  p.arc(cx, cy, 88, 88, 185, 315, 8, "#d8d8e2");
-  p.stroke([[cx - 22, cy - 118], [cx - 22, cy - 98]], 4, "#e8e8f2");
-  // TANGAN MENGGENGGAM grip (di atas grip): telapak + 3 jari melintang grip
-  // + ibu jari di sisi kiri — revolver DI TANGAN Eddie, bukan melayang.
-  p.ell(318, 312, 34, 28, "#ffe2c2", 4); // telapak
+  // sumbu revolver: laras mengarah ke kiri-atas (ke penonton), 30° di atas
+  // horizontal. u = arah laras, v = tegak lurus (ke muka revolver).
+  const u: [number, number] = [0.866, 0.5], v: [number, number] = [-0.5, 0.866];
+  const at = (cx: number, cy: number, a: number, b: number): [number, number] =>
+    [cx + a * u[0] + b * v[0], cy + a * u[1] + b * v[1]];
+  // ---- LENGAN MEMBIDIK (dua segmen, siku sedikit menekuk) ----
+  // bahu Eddie di kiri-bawah kartu -> siku -> pergelangan di grip.
+  p.stroke([[30, 480], [170, 420]], 58, "#6a4a2a"); // lengan atas (mantel coklat)
+  p.stroke([[170, 420], [390, 382]], 56, "#6a4a2a"); // lengan bawah
+  p.stroke([[352, 388], [392, 380]], 60, "#5a3b22"); // manset (lebih gelap)
+  // ---- TELAPAK (di belakang grip, digambar dulu) ----
+  p.ell(412, 372, 36, 30, "#ffe2c2", 4);
+  // ---- GRIP KAYU: miring ~23° dari vertikal, melebar ke bawah ----
+  p.poly([[378, 312], [428, 326], [448, 424], [392, 436]], "#7a4b2a", 6);
+  p.stroke([[392, 330], [428, 416]], 4, "#5a3420"); // serat kayu
+  p.stroke([[404, 326], [436, 408]], 3, "#9a6a42"); // serat terang
+  p.dot(414, 380, 6); // sekrup kuningan
+  // ---- JARI MELINGKARI GRIP (3 jari melintang + jempol di sisi) ----
   for (let i = 0; i < 3; i++) {
-    const fy = 296 + i * 18;
-    p.stroke([[300, fy], [352, fy + 8]], 9, "#e8b88a"); // garis jari
+    const fy = 344 + i * 24;
+    p.stroke([[372, fy], [446, fy + 8]], 13, "#ffe2c2"); // jari membungkus grip
+    p.stroke([[372, fy - 5], [446, fy + 3]], 3, "#d8a06a"); // bayangan jari
   }
-  p.stroke([[292, 300], [278, 330]], 10, "#ffe2c2"); // ibu jari
+  p.stroke([[446, 336], [452, 392]], 12, "#ffe2c2"); // jempol di sisi grip
+  // ---- FRAME (baja, di atas grip) ----
+  p.poly([[286, 296], [418, 296], [408, 326], [296, 326]], "#4a4a52", 4);
+  // ---- SILINDER DARI SAMPING: memanjang sepanjang sumbu laras ----
+  const cc: [number, number] = [330, 280];
+  p.poly([at(cc[0], cc[1], -70, -35), at(cc[0], cc[1], 70, -35), at(cc[0], cc[1], 70, 35), at(cc[0], cc[1], -70, 35)], "#7a7a84", 5);
+  // muka depan silinder (ujung laras) + 3 kamar di sisi + flutes
+  const fe = at(cc[0], cc[1], -70, 0);
+  p.ell(fe[0], fe[1], 16, 22, "#4a4a52", 4);
+  p.ell(fe[0], fe[1], 8, 12, "#14141a", 0);
+  for (let i = -1; i <= 1; i++) {
+    const c = at(cc[0], cc[1], i * 38, 12);
+    p.ell(c[0], c[1], 11, 11, "#14141a", 3);
+    p.ell(c[0], c[1], 5, 5, "#000000", 0);
+  }
+  p.stroke([at(cc[0], cc[1], -60, -20), at(cc[0], cc[1], 60, -20)], 3, "#5a5a62"); // flute
+  p.stroke([at(cc[0], cc[1], -60, 22), at(cc[0], cc[1], 60, 22)], 3, "#5a5a62"); // flute
+  // ---- TOP STRAP: penghubung silinder ke laras ----
+  p.poly([at(cc[0], cc[1], -64, -42), at(cc[0], cc[1], 40, -42), at(cc[0], cc[1], 40, -30), at(cc[0], cc[1], -64, -30)], "#4a4a52", 3);
+  // ---- LARAS PANJANG: tabung baja dari silinder ke kiri-atas (ke penonton) ----
+  // tepi atas + tepi bawah laras (meruncing ke muzzle), kilau di tepi atas.
+  p.poly([[168, 172], [292, 232], [282, 258], [176, 200]], "#6a6a72", 5);
+  p.stroke([[172, 176], [288, 234]], 4, "#d8d8e2"); // kilau laras
+  p.stroke([[180, 196], [282, 254]], 3, "#3a3a42"); // bayangan bawah laras
+  // muzzle: cincin baja + lubang gelap + front sight (bilah kecil di atas)
+  p.ell(172, 186, 15, 15, "#2e2a36", 4);
+  p.ell(172, 186, 9, 9, "#000000", 0);
+  p.poly([[164, 168], [178, 168], [176, 150], [168, 150]], "#4a4a52", 3); // front sight
+  // ---- HAMMER: cocked back di belakang atas ----
+  p.stroke([[404, 282], [442, 236]], 9, "#4a4a52");
+  p.dot(444, 232, 8);
+  // ---- TRIGGER GUARD + picu + TELUNJUK di pelatuk ----
+  p.arc(352, 336, 26, 20, 10, 170, 7, "#2e2a36");
+  p.stroke([[362, 330], [368, 348]], 6, "#2e2a36"); // picu
+  p.stroke([[396, 344], [370, 338]], 11, "#ffe2c2"); // telunjuk ke pelatuk
+  // ---- kilau logam: busur di atas silinder ----
+  p.stroke([at(cc[0], cc[1], -50, -32), at(cc[0], cc[1], 50, -32)], 5, "#d8d8e2");
 };
 /** a revolver, SIDE view (pointing right) — Eddie's drawn gun (S10b) */
 const drawRevolverSide = (p: Pen) => {
@@ -353,42 +380,63 @@ const drawRevolverSide = (p: Pen) => {
   p.stroke([[300, 152], [300, 172]], 6, "#2e2a36"); // trigger guard
 };
 /** the challenger's pistol, half-out of its holster (S3a/S9/S10a).
- *  draw01: 0 = in the holster, 1 = half-out. */
+ *  draw01: 0 = in the holster, 1 = half-out.
+ *  v3: sarung BUKAN KOTAK (v2: persegi panjang 100x180 = koper kecil di
+ *  kaki penantang). Sekarang kantong kulit MERUNCING mengikuti bentuk pistol
+ *  (lebar di mulut, menyempit ke ujung laras, bawah membulat) + belt loop +
+ *  jahitan di tepi meruncing + tooling kulit (lengkung dekoratif) — terbaca
+ *  sebagai HOLSTER dalam 1 detik. Jari MELINGKARI grip (garis melengkung,
+ *  bukan garis lurus melintang). */
 const drawPistolHalf = (draw01: number) => (p: Pen) => {
   const lift = draw01 * 46, rot = draw01 * 0.5;
-  // holster: brown leather, stitched edge, belt loop
-  p.poly([[150, 120], [250, 120], [250, 300], [150, 300]], "#6a4a2a", 5);
-  p.stroke([[162, 130], [162, 290]], 3, "#d8c49a");
-  p.stroke([[238, 130], [238, 290]], 3, "#d8c49a");
-  for (let y = 140; y < 290; y += 18) { p.dot(162, y, 2.5); p.dot(238, y, 2.5); }
+  // holster: kantong kulit meruncing — mulut lebar (140-260), ujung laras
+  // sempit membulat (170-230), jahitan mengikuti tepi meruncing.
+  p.poly([[140, 120], [260, 120], [248, 220], [232, 292], [168, 292], [152, 220]], "#6a4b2a", 5);
+  p.stroke([[154, 132], [164, 220], [176, 282]], 3, "#d8c49a"); // jahitan kiri
+  p.stroke([[246, 132], [236, 220], [224, 282]], 3, "#d8c49a"); // jahitan kanan
+  for (let y = 140; y < 280; y += 18) { p.dot(158 + (y - 140) * 0.08, y, 2.5); p.dot(242 - (y - 140) * 0.08, y, 2.5); }
+  p.arc(200, 240, 34, 34, 200, 340, 3, "#8a5f36"); // tooling kulit (lengkung)
   p.poly([[140, 110], [260, 110], [260, 140], [140, 140]], "#5a3b22", 4); // belt loop
+  p.stroke([[150, 125], [250, 125]], 3, "#3a2416"); // bayangan belt loop
   // pistol grip + hammer rising out of the holster as draw01 grows
   const gy = 120 - lift;
   p.poly([[180, gy], [225, gy], [225, gy + 60], [180, gy + 60]], "#7a4b2a", 4);
+  p.stroke([[190, gy + 8], [215, gy + 52]], 3, "#5a3420"); // serat grip
   p.ell(202, gy - 8, 14, 10, "#4a4a52", 3);
   // TANGAN MENGGENGGAM grip (100% realistis — referensi fast-draw: tangan
-  // menggenggam grip, jari di pelatuk): kepalan kulit membungkus pangkal grip,
-  // 3 garis jari melintang + ibu jari di sisi. Tangan ikut naik bersama grip
-  // (pakai gy) supaya kontak tangan-grip TIDAK PERNAH lepas selama draw.
+  // menggenggam grip, jari MELINGKARI, ibu jari di sisi): kepalan kulit
+  // membungkus pangkal grip, 3 garis jari MELENGKUNG + ibu jari di sisi.
+  // Tangan ikut naik bersama grip (pakai gy) supaya kontak tangan-grip
+  // TIDAK PERNAH lepas selama draw.
   p.ell(202, gy + 16, 30, 20, "#ffe2c2", 4); // kepalan
   for (let i = 0; i < 3; i++) {
     const fy = gy + 8 + i * 12;
-    p.stroke([[182, fy], [222, fy]], 4, "#d8a06a"); // garis jari
+    p.stroke([[182, fy], [202, fy + 4], [222, fy]], 5, "#d8a06a"); // jari melengkung
   }
   p.stroke([[228, gy + 10], [240, gy + 26]], 8, "#ffe2c2"); // ibu jari
   void rot;
 };
-/** S4 ECU: the leather holster, BIG, pistol half-out + stitching (freeze-frame) */
+/** S4 ECU: the leather holster, BIG, pistol half-out + stitching (freeze-frame).
+ *  v3: bentuk lama = tas kulit lebar (trapesium 220x330, terbaca seperti
+ *  celemek/tas). Sekarang kantong sarung RAMPING mengikuti bentuk pistol:
+ *  mulut lebar di atas (120-280), menyempit ke ujung laras, bawah MEMBULAT
+ *  (bukan datar), trigger guard mengintip di sisi, sabuk + gesper kuningan. */
 const drawHolsterECU = (p: Pen) => {
-  // belt across the top
+  // belt across the top + brass buckle
   p.poly([[20, 60], [380, 60], [380, 130], [20, 130]], "#4a3426", 6);
   for (let x = 40; x < 380; x += 24) p.dot(x, 95, 3);
-  // holster body: tooled leather with a stitched border
-  p.poly([[90, 130], [310, 130], [330, 330], [290, 460], [110, 460], [70, 330]], "#6a4a2a", 7);
-  p.stroke([[104, 146], [296, 146], [314, 326], [282, 444], [118, 444], [86, 326], [104, 146]], 3, "#e8d8a8");
-  for (let i = 0; i < 14; i++) { const u = i / 13; p.dot(104 + (296 - 104) * u, 146, 2.5); }
+  p.poly([[180, 78], [220, 78], [220, 112], [180, 112]], "#d8a03a", 3); // gesper
+  p.poly([[190, 88], [210, 88], [210, 102], [190, 102]], "#4a3426", 2);
+  // holster body: kantong kulit ramping, mulut lebar -> ujung laras membulat
+  p.poly([[120, 130], [280, 130], [268, 320], [248, 420], [200, 452], [152, 420], [132, 320]], "#6a4b2a", 7);
+  p.stroke([[134, 146], [266, 146], [254, 316], [236, 406], [200, 434], [164, 406], [146, 316], [134, 146]], 3, "#e8d8a8");
+  for (let i = 0; i < 14; i++) { const u = i / 13; p.dot(134 + (266 - 134) * u, 146, 2.5); }
+  p.arc(200, 300, 40, 40, 200, 340, 3, "#8a5f36"); // tooling kulit
+  // trigger guard mengintip di sisi kanan mulut (pistol di dalam sarung)
+  p.arc(268, 170, 18, 14, 20, 160, 5, "#2e2a36");
   // pistol grip + hammer sticking out of the holster mouth
   p.poly([[170, 60], [235, 60], [245, 140], [160, 140]], "#7a4b2a", 5);
+  p.stroke([[182, 70], [222, 130]], 3, "#5a3420"); // serat grip
   p.ell(202, 52, 16, 12, "#4a4a52", 3);
   p.stroke([[202, 44], [202, 22]], 7, "#4a4a52");
   // bullet loops on the belt: 3 brass cartridges
@@ -443,8 +491,19 @@ const drawProne = (p: Pen) => {
   p.stroke([[78, 142], [142, 142]], 5, "#e8c45a"); // pita emas
   p.rot = null;
   // pistol on the ground beside the right hand, half-out of the holster
-  p.poly([[390, 130], [440, 130], [440, 150], [390, 150]], "#8a8a96", 4);
-  p.poly([[400, 150], [420, 150], [415, 185], [398, 185]], "#7a4b2a", 3);
+  // v3: dulu cuma batang abu + grip coklat kecil (terbaca seperti palu).
+  // Sekarang pistol utuh tergeletak miring: laras baja + silinder + grip
+  // kayu + hammer, lebih besar supaya dikenali dalam 1 detik.
+  p.rot = [0.12, 415, 150];
+  p.poly([[372, 128], [452, 128], [452, 146], [372, 146]], "#8a8a96", 4); // laras
+  p.stroke([[380, 132], [444, 132]], 3, "#d8d8e2"); // kilau laras
+  p.ell(412, 137, 20, 20, "#6a6a72", 4); // silinder
+  for (let i = 0; i < 6; i++) { const a = (i * Math.PI) / 3; p.dot(412 + 11 * Math.cos(a), 137 + 11 * Math.sin(a), 2.5); }
+  p.poly([[404, 146], [428, 146], [420, 196], [398, 196]], "#7a4b2a", 4); // grip kayu
+  p.stroke([[410, 152], [414, 190]], 3, "#5a3420"); // serat grip
+  p.stroke([[428, 128], [440, 112]], 6, "#4a4a52"); // hammer
+  p.dot(442, 110, 5);
+  p.rot = null;
 };
 /** the phone, sliding and falling (S8): dark slab + lit screen WITH APP ICONS.
  *  QA Video 68: layar polos biru + 2 garis, berdiri tegak seperti
@@ -473,18 +532,69 @@ const drawPhone = (p: Pen) => {
   // tombol samping
   p.stroke([[50, 90], [50, 130]], 4, "#4a4a52");
 };
-/** a catching hand, palm up, fingers curled (S8b) — v2 stills: jari lama
- *  terlalu TIPIS (lebar 13) + titik HITAM di ujung jari (seperti peniti).
- *  Sekarang jari TEBAL (18, seperti jari asli) + ujung jari sewarna kulit. */
-const drawCatchHand = (p: Pen) => {
-  p.ell(150, 200, 70, 46, "#ffe2c2", 5); // palm
+/** LENGAN + BAHU si pemilik HP (S8) — v3: tangan v2 = mitten putih MELAYANG
+ *  (telapak + jari, tanpa lengan/badan). Sekarang SATU gambar utuh: bahu +
+ *  dada (kemeja koboi biru) di sudut kanan-atas kartu -> lengan baju -> lengan
+ *  bawah (kulit) -> pergelangan -> TANGAN. Dipakai bersama oleh drawWaitArm
+ *  (telapak terbuka menunggu) dan drawGripArm (tangan menggenggam HP) supaya
+ *  pergantian di momen tangkap mulus (lengan sama, hanya tangan berubah). */
+const armBase = (p: Pen) => {
+  // bahu + dada (kemeja koboi biru) di sudut kanan-BAWAH — y dunia ~0.3,
+  // di bawah tepi meja, jadi tidak menutupi meja/HP di still S8 (v3.1: bahu
+  // lama di kanan-atas jadi kotak biru di atas meja). Bentuk bahu membulat.
+  p.ell(525, 500, 95, 115, "#3f6fb5", 5);
+  p.poly([[480, 400], [570, 400], [545, 460], [505, 460]], "#e8ddc0", 3); // kerah V krem
+  p.stroke([[470, 440], [520, 500]], 3, "#2f5a8a"); // lipatan bahu
+  // lengan baju (biru) bahu -> manset (siku menekuk di (410,210))
+  p.stroke([[520, 450], [410, 210]], 70, "#3f6fb5");
+  p.stroke([[480, 400], [430, 240]], 74, "#2f5a8a"); // bayangan lengan
+  p.stroke([[418, 196], [398, 224]], 6, "#2f5a8a"); // manset
+  // lengan bawah (kulit) manset -> pergelangan
+  p.stroke([[405, 215], [312, 308]], 48, "#ffe2c2");
+  p.stroke([[405, 228], [312, 318]], 8, "#d8a06a"); // bayangan lengan bawah
+};
+/** tangan MENUNGGU di bawah tepi meja (S8a): telapak menghadap ke atas,
+ *  jari siap menggenggam — HP jatuh dari atas ke telapak ini. */
+const drawWaitArm = (p: Pen) => {
+  armBase(p);
+  // telapak terbuka (menghadap ke atas) + 4 jari melengkung ke atas + jempol
+  p.ell(300, 322, 52, 42, "#ffe2c2", 5);
   for (let i = 0; i < 4; i++) {
-    const x = 95 + i * 36;
-    p.stroke([[x, 170], [x - 6, 110]], 18, "#ffe2c2"); // fingers (tebal)
-    p.dot(x - 6, 106, 4, "#ffe2c2"); // ujung jari (kulit, bukan hitam)
+    const x = 262 + i * 26;
+    p.stroke([[x, 300], [x - 4, 252], [x - 10, 226]], 16, "#ffe2c2"); // jari ke atas
+    p.dot(x - 10, 222, 4, "#ffe2c2");
   }
-  p.stroke([[210, 190], [250, 150]], 18, "#ffe2c2"); // thumb (tebal)
-  p.dot(252, 148, 4, "#ffe2c2");
+  p.stroke([[340, 330], [378, 282]], 16, "#ffe2c2"); // jempol
+  p.dot(380, 278, 4, "#ffe2c2");
+};
+/** tangan MENGGENGGAM HP (S8a akhir + S8b): HP DI DALAM tangan — jari
+ *  melingkari sisi HP, jempol menekan muka HP, pangkal HP di telapak.
+ *  HP miring 15° (baru ditangkap), layar + ikon aplikasi kelihatan. */
+const drawGripArm = (p: Pen) => {
+  armBase(p);
+  // telapak di belakang HP (pangkal HP bertumpu di telapak)
+  p.ell(300, 372, 54, 40, "#ffe2c2", 5);
+  // HP: bodi gelap + layar biru + 6 ikon, miring 15° (rotasi di sekitar tengah)
+  p.rot = [-0.26, 300, 300];
+  p.poly([[252, 200], [348, 200], [348, 404], [252, 404]], "#1a1a22", 5);
+  p.poly([[260, 218], [340, 218], [340, 386], [260, 386]], "#7ab8ff", 3);
+  p.stroke([[268, 232], [292, 232]], 4, "#ffffff"); // status bar
+  p.poly([[322, 226], [332, 226], [332, 236], [322, 236]], "#ffffff", 2);
+  const icons: [number, number, string][] = [
+    [272, 262, "#e84a4a"], [300, 262, "#4a9a4a"], [328, 262, "#e8c33a"],
+    [272, 296, "#7a5ac9"], [300, 296, "#e88a3a"], [328, 296, "#3a8ac9"],
+  ];
+  for (const [ix, iy, col] of icons) p.poly([[ix - 10, iy - 10], [ix + 10, iy - 10], [ix + 10, iy + 10], [ix - 10, iy + 10]], col, 2);
+  p.stroke([[268, 336], [332, 336]], 4, "rgba(255,255,255,0.8)");
+  p.stroke([[282, 372], [318, 372]], 4, "#ffffff"); // home bar
+  p.rot = null;
+  // JARI MELINGKARI sisi HP (ujung jari kelihatan di muka HP) + jempol menekan
+  for (let i = 0; i < 3; i++) {
+    const fy = 282 + i * 30;
+    p.stroke([[248, fy], [276, fy + 4], [300, fy]], 13, "#ffe2c2"); // jari kiri melingkari
+    p.stroke([[352, fy + 6], [326, fy + 2]], 13, "#ffe2c2"); // jari kanan melingkari
+  }
+  p.stroke([[268, 396], [330, 388]], 14, "#ffe2c2"); // jempol menekan muka HP
 };
 /** two mugs of beer on a tray (S5b, carried by the beer man) — 100%
  *  realistis: mug DI ATAS NAMPAN, tangan memegang nampan (bukan mug
@@ -555,8 +665,10 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
         eddie(cam, t, f, out, "smile", { blink: 0.5 });
         challenger(cam, t, f, out, "stern", true);
         const d = drawAt(f);
+        // v3: sarung DI PINGGUL penantang (x=1.55, 0.25 m di kiri badan, y=0.95
+        // = pinggang) — v2 di (1.38,0.85,0.35) melayang di kaki, terbaca koper.
         out.fx.push({ key: `pistolHalf${Math.round(d * 20)}`, cw: 400, ch: 320, draw: drawPistolHalf(d),
-          x: 1.8 - 0.42, y: 0.85 + d * 0.22, z: 0.35, w: 0.55, h: 0.44 });
+          x: 1.55, y: 0.95 + d * 0.22, z: 0.2, w: 0.55, h: 0.44 });
       } else {
         // S3b: the challenger is DOWN — prone flat card + dust + his pistol
         // on the ground; Eddie stands over the scene, unhurried.
@@ -658,34 +770,42 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       eddie(cam, t, f, out, "smile", { look: -0.6, blink: 0.5 });
       break;
     case "phone":
+      // v3: HP TERGELETAK DATAR di meja (v2: balok berdiri tegak melayang di
+      // depan meja), meluncur ke tepi selatan lalu terjungkal jatuh; tangan
+      // + LENGAN + BAHU (v2: mitten putih melayang) menunggu di bawah tepi,
+      // lalu MENGGENGGAM HP (jari melingkari, HP di dalam tangan).
+      // Tangkap di f=993 — tepat sebelum kata "catch" (f=995). phoneAt (story.ts)
+      // sudah di-retime: pa=1 di f=993.
       if (f < 1043) {
-        // S8a: the phone slides off the table edge and starts to fall.
-        // QA Video 68 v1: cuma balok biru di atas meja kosong — TANPA TANGAN,
-        // tanpa orang, tanpa konteks. Sekarang TANGAN MENUNGGU di bawah tepi
-        // meja sejak awal (telapak menghadap ke atas, jari siap menggenggam —
-        // referensi: tangan palm-up di bawah HP jatuh), naik mengikuti HP
-        // yang jatuh supaya mekanismenya terbaca: HP jatuh -> tangan menangkap.
         const pa = phoneAt(f);
-        out.fx.push({ key: `phone${Math.round(pa * 20)}`, cw: 200, ch: 320, draw: drawPhone,
-          x: 8, y: 1.02 - pa * 0.45, z: -7.6 + pa * 0.35, w: 0.34, h: 0.55, rot: -pa * 0.5 });
-        out.fx.push({ key: `waitHand${Math.round(pa * 12)}`, cw: 300, ch: 300, draw: drawCatchHand,
-          x: 8, y: 0.42 + pa * 0.18, z: -7.4, w: 0.55, h: 0.55 });
+        if (pa < 1) {
+          // HP datar di meja (layar ke atas), meluncur ke tepi (pa 0->0.5),
+          // lalu terjungkal jatuh (pa 0.5->1): turun + ke selatan + berputar.
+          const slide = Math.min(pa / 0.5, 1);
+          const fall = Math.max(0, (pa - 0.5) / 0.5);
+          out.fx.push({ key: `phoneFlat${Math.round(pa * 20)}`, cw: 200, ch: 320, draw: drawPhone,
+            x: 8, y: 0.84 - fall * 0.24, z: -8.15 + slide * 0.53 + fall * 0.2, w: 0.18, h: 0.36,
+            flat: true, rot: 0.3 + fall * 0.8 });
+          out.fx.push({ key: `waitArm${Math.round(pa * 12)}`, cw: 600, ch: 600, draw: drawWaitArm,
+            x: 8, y: 0.62, z: -7.45, w: 1.0, h: 1.0 });
+        } else {
+          // sudah ditangkap (f>=993): lengan + tangan menggenggam HP
+          out.fx.push({ key: "gripArmA", cw: 600, ch: 600, draw: drawGripArm,
+            x: 8, y: 0.62, z: -7.45, w: 1.0, h: 1.0 });
+        }
       } else {
-        // S8b: the hand catches it (lands 0-3 f before "catch").
-        // HP DI GENGGAMAN (bukan balok melayang): dasar HP (y=0,605) tepat di
-        // telapak tangan (telapak di y≈0,61), jari melingkari sisi HP.
-        out.fx.push({ key: "catchHand", cw: 300, ch: 300, draw: drawCatchHand,
-          x: 8, y: 0.62, z: -7.5, w: 0.55, h: 0.55 });
-        out.fx.push({ key: "phoneCaught", cw: 200, ch: 320, draw: drawPhone,
-          x: 8, y: 0.88, z: -7.45, w: 0.34, h: 0.55, rot: -0.25 });
+        // S8b: close-up tangan menggenggam HP yang tertangkap
+        out.fx.push({ key: "gripArmB", cw: 600, ch: 600, draw: drawGripArm,
+          x: 8, y: 0.62, z: -7.45, w: 1.0, h: 1.0 });
       }
       break;
     case "nervous":
       // S9: the challenger, medium — PANIC (gold-ringed wide eyes, blue sweat,
       // gritted teeth), hand hovering at the holster, indecision.
       challenger(cam, t, f, out, "panic", false);
+      // v3: sarung DI PINGGUL (1.55,0.95,0.2) — v2 melayang di kaki (koper).
       out.fx.push({ key: "hoverHand", cw: 400, ch: 320, draw: drawPistolHalf(0.15),
-        x: 1.8 - 0.42, y: 0.85, z: 0.35, w: 0.55, h: 0.44 });
+        x: 1.55, y: 0.95, z: 0.2, w: 0.55, h: 0.44 });
       BOARDWALK_N.slice(0, 2).forEach(([x, z], k) => onlooker(cam, t, f, out, 60 + k, x, z, "nervous"));
       break;
     case "twitch":
@@ -697,8 +817,9 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
         // sarung (tengah-kiri) + badan penantang (kanan) SAMA-SAMA di frame.
         challenger(cam, t, f, out, "nervous", false);
         const tw = twitchAt(f);
+        // v3: sarung DI PINGGUL (1.55,0.95,0.2) — v2 melayang di kaki (koper).
         out.fx.push({ key: `twitchHand${Math.round(tw * 10)}`, cw: 400, ch: 320, draw: drawPistolHalf(0.15),
-          x: 1.8 - 0.42 + tw * 0.04, y: 0.85, z: 0.35, w: 0.55, h: 0.44 });
+          x: 1.55 + tw * 0.04, y: 0.95, z: 0.2, w: 0.55, h: 0.44 });
         out.fx.push({ key: "twitchBurst", cw: 200, ch: 200, draw: (p) => fxBurst(p, 0.5, "#ffd24a", 6, 10, 50),
           x: 1.8 - 0.2 + tw * 0.04, y: 1.0, z: 0.4, w: 0.5, h: 0.5 });
       } else {
