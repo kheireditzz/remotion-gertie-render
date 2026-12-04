@@ -1035,7 +1035,11 @@ export const mapBoardGroup = (): THREE.Group => {
     // 60px (~430 px) fits inside the border with margin; same for the 34px
     // second line (was 40px, also kissing both edges).
     gr.font = "900 60px Arial"; gr.fillText("55 km → 15 km", 256, 140);
-    gr.font = "900 34px Arial"; gr.fillText("GEHLAUR — WAZIRGANJ", 256, 215);
+    // 28px: at 34px the line measured ~440 px wide (Arial Black caps are
+    // wide), spanning ±1.38 m in world units — the outer glyphs sat exactly
+    // behind the posts at ±1.3, so "G" and "J" were hidden. 28px (~364 px,
+    // ±1.14 m) clears the posts with margin.
+    gr.font = "900 28px Arial"; gr.fillText("GEHLAUR — WAZIRGANJ", 256, 215);
     gr.font = "700 34px Arial"; gr.fillText("ONE MAN'S ROAD", 256, 280);
     gr.font = "700 28px Arial"; gr.fillText("1960 — 1982", 256, 330);
   });
@@ -1045,7 +1049,7 @@ export const mapBoardGroup = (): THREE.Group => {
   const postM = lam("manjhiPost", () => ({ color: "#5a3b2a" }));
   for (const s of [-1, 1] as const) {
     const post = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.9, 0.14), postM);
-    post.position.set(s * 1.3, 0.95, 0); g.add(post);
+    post.position.set(s * 1.45, 0.95, 0); g.add(post); // ±1.45 (was ±1.3): extra clearance from the place-name line
   }
   return g;
 };
