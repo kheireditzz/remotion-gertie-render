@@ -216,8 +216,16 @@ const MANJHI_O: Outfit = { jacket: "#f4f1ea", pants: "#e8e0d0", boots: "#5a3b2a"
 const MANJHI_OLD_O: Outfit = { ...MANJHI_O, jacket: "#e8e4da", hair: "#d8d8d8" };
 /** Falguni: warm red sari (dress), dark hair, brown skin */
 const FALGUNI_O: Outfit = { jacket: "#c8352c", pants: "#7a2a20", boots: "#5a3b2a", hat: "hair", hair: "#1a1210", dress: "#c8352c", skin: SKIN_IN };
-/** Gehlaur villagers: townsfolk variety, Indian skin tones */
-const VILLAGER = (v: number): Outfit => ({ ...townsfolk(v), skin: SKIN_IN });
+/** Gehlaur villagers: townsfolk variety, Indian skin tones — but NO top hats
+ *  and NO bonnets (townsfolk alternates tophat/bonnet; a black top hat on a
+ *  Bihar villager is wrong — QA stills 4 Des caught one at the funeral).
+ *  Men wear a white headcloth (cap), women wear their hair + a dress (sari). */
+const VILLAGER = (v: number): Outfit => {
+  const t = townsfolk(v);
+  return v % 2
+    ? { ...t, skin: SKIN_IN, hat: "hair", hair: "#1a1210" }
+    : { ...t, skin: SKIN_IN, hat: "cap", cap: "#efe8d8" };
+};
 /** schoolchildren: kid build, bright shirts */
 const SCHOOLKID = (v: number): Outfit => ({ ...KID, skin: SKIN_IN, jacket: ["#f08a2c", "#3b8fc2", "#5aa83c", "#c25a7a"][v % 4], cap: ["#e2453c", "#2f6a43", "#d9a441", "#3b5b9a"][v % 4] });
 
@@ -231,9 +239,12 @@ const LAUGHERS: [number, number][] = [[-22, -3], [-20, 3]];
 const HELPERS: [number, number][] = [[4, -2.5], [6.5, 2.5], [3, 3.5]];
 /** the schoolchildren (S8b): 6 kids walking the new road */
 const CHILDREN: [number, number][] = [[26, -1.5], [24, 1.5], [22, -2], [20, 2], [18, -1], [16, 1.5]];
-/** the funeral crowd (S9b): 10 people around the flag, heads bowed */
+/** the funeral crowd (S9b): 10 people around the flag, heads bowed.
+ *  Kept inside a 9 x 8 m box around the flag (60,-10) so the S9b camera
+ *  (44,3,4) holds all 10 in its 44 deg frame — the old spread (z -4..-16)
+ *  put the corner members off-frame (QA stills 4 Des 2026). */
 const FUNERAL_CROWD: [number, number][] = [
-  [56, -6], [58, -13], [62, -6], [64, -12], [57, -16], [63, -16], [55, -10], [65, -8], [59, -4], [61, -14],
+  [56, -6], [58, -13], [62, -6], [64, -12], [58, -14], [63, -14], [55, -10], [65, -8], [59, -6], [61, -13],
 ];
 /** the celebrating villagers (S10): 10 behind old Manjhi on his road */
 const CELEBRANTS: [number, number][] = [
@@ -244,17 +255,23 @@ const BUYER: [number, number] = [-54, 8];
 
 /** Manjhi, wherever he is. Hammering: hammer prop with the strike cycle from
  *  story.ts (hammerAt). Walking: stroll mode, phase advancing with distance.
- *  Old (grey hair) from the crack on. */
+ *  Old (grey hair) from the crack on.
+ *  THE RUN (S4b, f 660-750): side view (profile, running west) — a front view
+ *  while translating sideways reads as a moonwalk. The walk-through (S6b) keeps
+ *  the front view: the camera is ahead of him, looking back at him. */
 const manjhi = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, headTilt = 0, wave = 0) => {
   const swaps = [HOOK_END / FPS, DASHRATH / FPS, GONE / FPS, SOLD / FPS, LAUGHED / FPS, CRACK / FPS, BROKE / FPS, LUCKILY / FPS, MOVED / FPS];
   const at = manjhiAt(f);
   const o = at.old ? MANJHI_OLD_O : MANJHI_O;
   const okey = at.old ? "manjhiOld" : "manjhi";
   const hammering = (f < 124) || (f >= 960 && f < 1060) || (f >= 1136 && f < BROKE);
+  const running = f >= 660 && f < 750;
   const phase = at.walking ? ((f - (f >= 1310 ? 1310 : 660)) * 0.09) % 1 : 0;
-  out.places.push(person(cam, { i: 6200, o, okey }, at.x, at.y, at.z, { side: false, mirror: false },
+  const view = running ? viewOf(cam, at.x, at.z, -1, 0) : { side: false, mirror: false };
+  out.places.push(person(cam, { i: 6200, o, okey }, at.x, at.y, at.z, view,
     { mode: at.walking ? "stroll" : "stand", expr, blink: lidAt(t, 6200, swaps), headTilt, wave,
-      prop: hammering ? ["hammer", hammerAt(f)] : null, phase }, {}));
+      prop: hammering ? ["hammer", hammerAt(f)] : null, phase },
+    { mode: "march", phase, stride: 1.5 }));
   blob(out, at.x, at.y, at.z);
   // rock chips burst at each hammer strike (the chisel point, on the plug face)
   if (chipAt(f)) {
@@ -302,7 +319,9 @@ const onlooker = (cam: CamInfo, t: number, f: number, out: Stage, k: number, x: 
 };
 /** the crack in the plug wall: a dark jagged card on the rock face, growing with
  *  crackAt(f). Sits just in front of the plug face (x = PLUG_X - 0.15), facing the
- *  village side (the S6a camera). */
+ *  village side (the S6a camera). DRAWN AS A CRACK, NOT A FIGURE: a many-segment
+ *  zigzag main line (never a straight limb) + short thin side branches, stroke
+ *  10/6 — the first version's 3 long straight strokes read as a stickman. */
 const crackFx = (f: number, out: Stage) => {
   const c = crackAt(f);
   if (c <= 0.01 || f >= BREAK) return;
@@ -310,10 +329,15 @@ const crackFx = (f: number, out: Stage) => {
   out.fx.push({
     key: `crack${s}`, cw: 300, ch: 500,
     draw: (p) => {
-      p.stroke([[150, 30], [138, 130], [168, 210], [140, 300], [162, 380], [150, 470]], 14, "#2a1a12");
-      p.stroke([[150, 130], [90, 180], [60, 260]], 9, "#2a1a12");
-      p.stroke([[168, 210], [230, 280], [260, 360]], 9, "#2a1a12");
-      p.stroke([[140, 300], [80, 360], [70, 430]], 8, "#2a1a12");
+      // main zigzag: 10 short segments, alternating x — a crack, never a limb
+      p.stroke([[150, 20], [132, 70], [162, 115], [138, 165], [168, 210], [142, 260],
+                [166, 305], [140, 355], [160, 405], [146, 455], [154, 485]], 10, "#2a1a12");
+      // short thin side branches (2-3 segments each, never limb-long)
+      p.stroke([[138, 165], [100, 195], [78, 230]], 6, "#2a1a12");
+      p.stroke([[168, 210], [208, 240], [232, 275]], 6, "#2a1a12");
+      p.stroke([[142, 260], [104, 290], [88, 320]], 6, "#2a1a12");
+      p.stroke([[166, 305], [204, 335], [222, 365]], 6, "#2a1a12");
+      p.stroke([[140, 355], [108, 385], [96, 415]], 6, "#2a1a12");
     },
     x: 7.8, y: 6, z: 0, w: 1.2 + 2.2 * c, h: 2 + 5 * c,
   });

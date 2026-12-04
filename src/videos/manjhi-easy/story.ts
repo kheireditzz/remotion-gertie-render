@@ -173,7 +173,7 @@ const lerpKeys = (keys: [number, number][], f: number): number => {
 const MANJHI_X: [number, number][] = [
   [0, 5.5], [124, 5.5], [125, -50], [560, -50], [660, -40], [750, -58], [751, -66],
   [815, -66], [816, -58], [900, -58], [901, 5.5], [1136, 5.5],
-  [1310, 10], [1383, 18], [1384, 16], [2182, 16],
+  [1304, 5.5], [1383, 16], [1384, 16], [2182, 16],
 ];
 const MANJHI_Z: [number, number][] = [
   [0, 0.5], [124, 0.5], [125, -12], [560, -12], [660, 12], [750, 8], [751, 2],
@@ -220,8 +220,13 @@ export const SHOTS: ShotDef[] = [
   { id: 9, a: 1770, b: 1990, light: "golden", crowd: "consequence", tau: (t) => t }, // consequence: the road in use + the hero's funeral
   { id: 10, a: 1990, b: TOTAL, light: "golden", crowd: "callback", tau: (t) => t }, // callback + end card: old Manjhi smiling on his road
 ];
-/** crossfades (frames) at place/time changes; longer (18 f) at the callback echo */
-export const XFADE: Record<number, number> = { 2: 8, 3: 8, 4: 8, 5: 8, 6: 8, 7: 8, 8: 8, 9: 8, 10: 18 };
+/** crossfades (frames) at place/time changes; longer (18 f) at the callback echo.
+ *  Shots 4, 6, 7 are HARD CUTS, not dissolves (QA stills 4 Des 2026): each of them
+ *  reframes the SAME subject at the SAME place from a different camera (Falguni on
+ *  the path S3b->S4a; Manjhi young->old at the wall S5d->S6a; Manjhi walking out
+ *  S6b->S7a) — an 8 f opacity dissolve double-exposes the character (a giant faint
+ *  ghost Manjhi over the small one at f1380). Big reframes are cuts. */
+export const XFADE: Record<number, number> = { 2: 8, 3: 8, 5: 8, 8: 8, 9: 8, 10: 18 };
 
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
 export const layersAt = (f: number): { id: number; alpha: number }[] => {
@@ -269,6 +274,8 @@ const dolly = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot =>
 // along the road sits INSIDE the corridor (z -4..+4) or on its axis (z=0), and
 // Falguni's walk/sit point stays west of x=-25 (see falguniAt). S1b/S5d look
 // straight down the cut mouth from z=0; S6a/S10a sit at z=3, 1.2 m+ off the wall.
+// S8b/S9a were at z=8 (INSIDE the south rock mass — the frame went solid orange,
+// QA stills 4 Des) and are now at z=2, y=4, above the wall-base boulders.
 // S1 hook — STOP SCROLL. S1a: Manjhi's sweating face BIG at the rock face, hammer
 // raised, the plug wall behind him (push-in 6-10%/s). S1b (cut f=60): wide down
 // the cut mouth — the mountain towers over tiny Manjhi at the wall (the scale of the task).
@@ -284,8 +291,12 @@ const S3a = (f: number) => dolly([-58, 2.6, -4], [-50, 1.2, -12], pushK(f, 358, 
 const S3b = (f: number) => { const a = falguniAt(f); return dolly([a.x - 12, a.y + 2.5, a.z + 10], [a.x, a.y + 1.2, a.z], pushK(f, 460, 0.0012), { fov: 44 }); };
 // S4 action 2: the slip (S4a, on the path); Manjhi running along the mountain
 // base (S4b, tracking, cut at 660f); the village mourning (S4c, cut at 750f).
+// S4b camera sits DEAD SIDE-ON (x = m.x, due south of him, looking due north):
+// the old lead (m.x-6) put viewOf's cos at 0.60, just over the 0.57 side
+// threshold, so the run rendered FRONT view — a moonwalk, not a run (QA stills
+// 4 Des 2026: legs together, facing camera). Dead side gives a true profile run.
 const S4a = (f: number) => dolly([-34, 8, 26], [-26, 5, 18], pushK(f, 560, 0.0015), { fov: 44 });
-const S4b = (f: number) => { const m = manjhiAt(f); return dolly([m.x - 8, 2.4, 22], [m.x + 4, 1.2, 14], pushK(f, 660, 0.0012), { fov: 44 }); };
+const S4b = (f: number) => { const m = manjhiAt(f); return dolly([m.x, 2.2, m.z + 8], [m.x, 1.2, m.z], pushK(f, 660, 0.0012), { fov: 44 }); };
 const S4c = (f: number) => dolly([-74, 2.6, 10], [-66, 1.4, 2], pushK(f, 750, 0.0015), { fov: 44 });
 // S5 action 3: the goat sale (S5a); the tools close-up (S5b, cut at 900f); Manjhi
 // hammering at the wall (S5c, cut at 960f); the villagers laughing wide (S5d, cut
@@ -294,11 +305,13 @@ const S5a = (f: number) => dolly([-64, 2.4, 12], [-57, 1.2, 6], pushK(f, 815, 0.
 const S5b = (f: number) => dolly([3.5, 1.0, 1.5], [6.8, 0.6, 3.2], pushK(f, 900, 0.0018), { fov: 40 });
 const S5c = (f: number) => dolly([1.2, 1.9, 2.4], [5.5, 1.5, 0.3], pushK(f, 960, 0.002), { fov: 40 });
 const S5d = (f: number) => dolly([-30, 4, 0], [0, 3, 0], pushK(f, 1060, 0.0012), { fov: 50 });
-// S6 action 4 (golden): the crack close-up on the plug face (S6a); the helpers
-// chipping beside him (S6a continues); the breakthrough — cut at BROKE (1310f)
-// to the open road, old Manjhi walking out toward the light (S6b).
-const S6a = (f: number) => dolly([2, 3, 3], [8, 6, 0], pushK(f, 1136, 0.0015), { fov: 42 });
-const S6b = (f: number) => { const m = manjhiAt(f); return dolly([m.x + 12, 2.5, 3], [m.x, 1.5, 0], pushK(f, 1310, 0.0012), { fov: 44 }); };
+// S6 action 4 (golden): the crack on the plug face, WIDE enough to hold old
+// Manjhi + the 3 helpers chipping at the wall base (the first close-up framing
+// hid them all — QA stills 4 Des). The camera sits INSIDE the road cut
+// (z=2) and looks east down the corridor; the breakthrough — cut at BROKE
+// (1310f) to the open road, old Manjhi walking out toward the light (S6b).
+const S6a = (f: number) => dolly([-8, 4, 2], [7, 3.5, 0], pushK(f, 1136, 0.0015), { fov: 48 });
+const S6b = (f: number) => { const m = manjhiAt(f); return dolly([m.x + 8, 2.5, 3], [m.x, 1.5, 0], pushK(f, 1310, 0.0012), { fov: 44 }); };
 // S7 deadpan (golden): medium on Manjhi standing in the new road (S7a); wide —
 // the road between the towering walls, light at the end (S7b, cut at 1450f).
 const S7a = (f: number) => dolly([12, 1.9, 1.8], [16, 1.6, 0], pushK(f, 1383, 0.0015), { fov: 40 });
@@ -307,12 +320,16 @@ const S7b = (f: number) => dolly([2, 2.6, 2.5], [30, 3, 0], pushK(f, 1450, 0.001
 // schoolchildren walking the road (S8b, cut at 1620f); the 55->15 km board (S8c,
 // cut at 1700f).
 const S8a = (f: number) => dolly([-22, 3.5, 0], [35, 3, 0], pushK(f, 1515, 0.001), { fov: 48 });
-const S8b = (f: number) => dolly([30, 2.5, 8], [20, 1, 0], pushK(f, 1620, 0.0012), { fov: 44 });
+const S8b = (f: number) => dolly([30, 4, 2], [20, 1.5, 0], pushK(f, 1620, 0.0012), { fov: 44 });
 const S8c = (f: number) => dolly([40, 2.2, -2], [46, 1.9, -8], pushK(f, 1700, 0.0015), { fov: 42 });
 // S9 consequence (golden): the road in use — a villager pushes a bicycle past the
 // children (S9a); the hero's funeral — flag + bowed crowd (S9b, cut at 1880f).
-const S9a = (f: number) => dolly([30, 2.5, 8], [18, 1.2, 0], pushK(f, 1770, 0.0012), { fov: 44 });
-const S9b = (f: number) => dolly([52, 2.6, 0], [60, 2, -8], pushK(f, 1880, 0.0012), { fov: 44 });
+// S9b camera pulled back + re-aimed at the flag (60,2,-10, the crowd centroid):
+// the old camera (52,2.6,0) sat ~7 m from the nearest mourner, who filled the
+// left edge half out of frame, and the north members fell off the frame (QA
+// stills 4 Des 2026). From (44,3,4) all 10 are inside the 44 deg frame.
+const S9a = (f: number) => dolly([30, 4, 2], [18, 1.5, 0], pushK(f, 1770, 0.0012), { fov: 44 });
+const S9b = (f: number) => dolly([44, 3, 4], [60, 2, -10], pushK(f, 1880, 0.0012), { fov: 44 });
 // S10 callback (golden): old Manjhi smiling on his road, the village crowd
 // behind him (S10a); the camera holds as the end card fades in (S10b is the same
 // shot — the end card is a DOM overlay from ENDCARD_START).

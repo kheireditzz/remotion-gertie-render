@@ -284,9 +284,12 @@ export class World {
       // hammering (S5c) and the last wall (S6a, until BREAK)
       m.tools.visible = (id === 5 && f >= 900) || (id === 6 && f < BREAK);
       // the bicycle: pushed down the new road (S9a, f < 1880), moving with the
-      // villager who pushes it (same 8 -> 30 travel as in cast.ts)
+      // villager who pushes it (same 8 -> 30 travel as in cast.ts); z = 0.3 puts
+      // it in the pusher's lane, directly ahead of him (QA stills 4 Des 2026:
+      // at the built z = 1.5 it rode 1.2 m to his side, arms never reaching it)
       m.bicycle.visible = id === 9 && f < 1880;
       m.bicycle.position.x = 8 + 22 * smooth((f - 1770) / 110);
+      m.bicycle.position.z = 0.3;
       // the 55 -> 15 km board: the explain close-up (S8c, f >= 1700)
       m.mapBoard.visible = id === 8 && f >= 1700;
       // the Indian flag: the hero's funeral (S9b, f >= 1880)
