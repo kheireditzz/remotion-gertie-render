@@ -1,0 +1,126 @@
+# Render "What Was In The Sand?" (Video 75, Global) — versi kita dari Ricks Clips
+# (Sahara 1943, Tambul di sumur Bir Acroma, Libya 1942) — versi EASY — GitHub Actions
+# ENTRY KHUSUS (keputusan induk 4 Des 2026, sama seperti burglar/chainsaw/prisoner):
+# render dari src/index-what-was-in-the-sand-only.tsx (hanya WhatWasInTheSandEasy),
+# bukan dari Root.tsx — supaya bundle kecil dan tidak tergantung puluhan komposisi lain.
+# Komposisi WhatWasInTheSandEasy (720x1280, 30fps, 2082 frame = 69,40 dtk), dipecah jadi
+# 22 chunk ~98 frame yang jalan bersamaan, lalu satu job stitch menjahit chunk +
+# memasang audio mix.wav. Output SUDAH 720p — tidak perlu downscale.
+# *** TEMPLATE UPGRADE TEST *** — video ini WAJIB memakai template upgrade:
+# ACESFilmicToneMapping + shadow map 4096 + PMREM sky environment + GTAO (N8AO) + MSAA 4.
+# UKUR WAKTU CHUNK (menit per chunk job) — ini yang menentukan apakah upgrade digulirkan
+# ke semua video. Bila chunk >180 dtk (timeout) karena 4096, LAPORKAN angkanya — JANGAN
+# diam-diam balik ke 1024.
+# PELAJARAN dari render Niagara: runner ubuntu-latest TIDAK punya ffmpeg di PATH
+# (exit 127 di job stitch). Karena itu job stitch WAJIB install ffmpeg dulu.
+# Aritmetika chunk: ceil(2082/98) = 22 chunk (matrix 0-21).
+# Chunk terakhir 21: START = 21*98 = 2058, END = min(2058+97, 2082-1) = 2081.
+# Prasyarat di repo (root = proyek remotion-cartoon):
+#   - package.json, src/, public/ (proyek Remotion; Root.tsx TIDAK mendaftarkan komposisi ini)
+#   - audio-what-was-in-the-sand/mix.wav (audio lengkap, 69,40 dtk — mono 16-bit 48kHz mix-repo.wav,
+#     didorong sebagai mix.wav di repo sesuai konvensi; mix.wav stereo master ~20 MB)
+# Cara pakai: taruh file ini di .github/workflows/what-was-in-the-sand-only.yml di repo,
+# lalu jalankan dari tab Actions > Run workflow.
+
+name: Render What Was In The Sand Only 720p
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    name: Render what-was-in-the-sand chunk ${{ matrix.chunk }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
+      fail-fast: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Hitung frame chunk
+        id: frames
+        run: |
+          COMP=WhatWasInTheSandEasy; TOTAL=2082
+          CHUNK=${{ matrix.chunk }}
+          START=$((CHUNK * 98))
+          END=$((START + 97))
+          if [ "$END" -ge "$TOTAL" ]; then END=$((TOTAL - 1)); fi
+          echo "comp=$COMP" >> "$GITHUB_OUTPUT"
+          echo "total=$TOTAL" >> "$GITHUB_OUTPUT"
+          echo "start=$START" >> "$GITHUB_OUTPUT"
+          echo "end=$END" >> "$GITHUB_OUTPUT"
+          if [ "$START" -ge "$TOTAL" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "Chunk $CHUNK: kosong (START $START >= TOTAL $TOTAL), skip"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            echo "Chunk $CHUNK: frame $START-$END ($COMP)"
+          fi
+
+      - name: Render chunk
+        if: steps.frames.outputs.skip != 'true'
+        run: |
+          npx remotion render src/index-what-was-in-the-sand-only.tsx ${{ steps.frames.outputs.comp }} out/chunk-${{ matrix.chunk }}.mp4 \
+            --codec=h264 --crf 16 --concurrency=2 \
+            --frames=${{ steps.frames.outputs.start }}-${{ steps.frames.outputs.end }} \
+            --chromium-flags='{"enable-unsafe-swiftshader": true}' \
+            --timeout=180000
+
+      - name: Upload chunk
+        if: steps.frames.outputs.skip != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: what-was-in-the-sand-chunk-${{ matrix.chunk }}
+          path: out/chunk-${{ matrix.chunk }}.mp4
+          retention-days: 1
+
+  stitch:
+    name: Jahit what-was-in-the-sand 720p
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          ffmpeg -version | head -1
+
+      - name: Download chunk
+        uses: actions/download-artifact@v4
+        with:
+          pattern: what-was-in-the-sand-chunk-*
+          path: chunks
+
+      - name: Jahit video + mux audio
+        run: |
+          : > concat.txt
+          for i in $(seq 0 21); do
+            f="chunks/what-was-in-the-sand-chunk-$i/chunk-$i.mp4"
+            [ -f "$f" ] && echo "file '$f'" >> concat.txt
+          done
+          echo "Chunk yang dijahit:"; cat concat.txt
+          ffmpeg -y -v error -f concat -safe 0 -i concat.txt -c copy "what-was-in-the-sand-video.mp4"
+          ffmpeg -y -v error -i "what-was-in-the-sand-video.mp4" -i "audio-what-was-in-the-sand/mix.wav" \
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac "what-was-in-the-sand-720p.mp4"
+          ffprobe -v error -show_entries stream=codec_name,width,height -show_entries format=duration -of default=noprint_wrappers=1 "what-was-in-the-sand-720p.mp4"
+          ls -lh "what-was-in-the-sand-720p.mp4"
+
+      - name: Upload video jadi
+        uses: actions/upload-artifact@v4
+        with:
+          name: what-was-in-the-sand-720p
+          path: what-was-in-the-sand-720p.mp4
+          retention-days: 7
