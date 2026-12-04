@@ -1,7 +1,7 @@
-// Cast & 2D effects for TsunamiEasy, reusing the existing toon + cardShade helpers.
+// Cast & 2D effects for TsunamiEasy v2 (30s, hill height y=8m, centered golden-hour cast).
 import * as THREE from "three";
 import {
-  Pen, bodyFront, bodySide, townsfolk, KID, fxSplash, fxRing, fxShadow, fxContact,
+  Pen, bodyFront, bodySide, townsfolk, KID, fxSplash, fxRing, fxContact,
   Outfit, Expr, FrontOpts, SideOpts,
 } from "../alaska-quake-easy/toon";
 import { NOINK } from "../alex-honnold-easy/ink";
@@ -12,8 +12,7 @@ type Entry = { cv: HTMLCanvasElement; tex: THREE.CanvasTexture; w: number; h: nu
 export type Req = { key: string; w: number; h: number; k: number; draw: (p: Pen) => void; tex?: THREE.CanvasTexture };
 const makeEntry = (w: number, h: number): Entry => {
   const cv = document.createElement("canvas");
-  cv.width = w;
-  cv.height = h;
+  cv.width = w; cv.height = h;
   const tex = new THREE.CanvasTexture(cv);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 8;
@@ -33,8 +32,7 @@ export class Pool {
     const want = new Map<string, Req[]>();
     for (const r of this.reqs) {
       const l = want.get(r.key);
-      if (l) l.push(r);
-      else want.set(r.key, [r]);
+      if (l) l.push(r); else want.set(r.key, [r]);
     }
     for (const [key, e] of this.live) if (!want.has(key)) { this.live.delete(key); this.free.push(e); }
     for (const [key, rs] of want) {
@@ -103,7 +101,7 @@ export class Fx {
 
 export type Place = {
   key: string; draw: (p: Pen) => void; x: number; y: number; z: number;
-  scale?: number; mirror?: boolean; yaw?: number; roll?: number; size?: [number, number, number];
+  scale?: number; mirror?: boolean; size?: [number, number, number];
 };
 export type FxPlace = {
   key: string; cw: number; ch: number; draw: (p: Pen) => void;
@@ -137,7 +135,6 @@ const lidAt = (t: number, i: number) => {
   return 0;
 };
 const fkey = (o: object) => JSON.stringify(o, (_k, v) => (typeof v === "number" ? q(v) : v));
-
 const FOLK = [0, 1, 2, 3, 4, 5].map((v) => townsfolk(v));
 
 const person = (
@@ -164,14 +161,13 @@ const blob = (out: Stage, x: number, y: number, z: number, sc = 1) => {
     draw: (p) => fxContact(p, "#343654", "#6b709e", 1),
     x, y: y + 0.04, z, w: 0.72 * sc, h: 0.36 * sc, flat: true,
   });
-  void fxShadow;
 };
 
 export const hillYAt = (z: number) => {
   if (z <= 16) return 0;
-  if (z >= 25) return 9.5;
+  if (z >= 25) return 8.0;
   const u = (z - 16) / 9;
-  return 9.5 * u * u * (3 - 2 * u);
+  return 8.0 * u * u * (3 - 2 * u);
 };
 
 export const stage = (id: number, _f: number, st: TsunamiState, cam: CamInfo): Stage => {
@@ -181,35 +177,35 @@ export const stage = (id: number, _f: number, st: TsunamiState, cam: CamInfo): S
 
   switch (s.crowd) {
     case "recede": {
-      const spots: [number, number][] = [[-2.8, -6], [-0.5, -7.2], [2.1, -6.5], [4.0, -5.0], [-4.5, -4.5]];
-      spots.forEach(([x, z], idx) => {
-        const expr: Expr = t < 2.5 ? "neutral" : "shock";
-        out.places.push(person(cam, 10 + idx, FOLK[idx % 6], `f${idx % 6}`, x, D0, z,
-          { side: false, mirror: false }, { mode: "stand", expr, blink: lidAt(t, 10 + idx) }, {}));
-        blob(out, x, D0, z);
+      const spots: [number, number, boolean][] = [[-2.5, -6, false], [0.2, -7.2, false], [2.4, -6.2, true], [4.2, -5.0, false]];
+      spots.forEach(([x, z, isKid], idx) => {
+        const expr: Expr = t < 1.5 ? "neutral" : "shock";
+        const sc = isKid ? 0.72 : 1;
+        out.places.push(person(cam, 10 + idx, isKid ? KID : FOLK[idx % 6], isKid ? "kid" : `f${idx % 6}`, x, D0, z,
+          { side: false, mirror: false }, { mode: "stand", expr, blink: lidAt(t, 10 + idx) }, {}, sc));
+        blob(out, x, D0, z, sc);
       });
       break;
     }
     case "cutaway": {
-      if (t >= 9.5 && t < 13.5) {
-        const u = clamp01((t - 9.5) / 2.2);
-        out.fx.push({ key: `ring${q(u, 30)}`, cw: 600, ch: 600, draw: (p) => fxRing(p, q(u, 30)), x: 0, y: 1.5 + st.faultLift, z: -52, w: 12 * (0.4 + u), h: 12 * (0.4 + u), flat: true });
+      if (t >= 6.6 && t < 10.5) {
+        const u = clamp01((t - 6.6) / 2.2);
+        out.fx.push({
+          key: `ring${q(u, 30)}`, cw: 600, ch: 600,
+          draw: (p) => fxRing(p, q(u, 30)),
+          x: 4, y: 1.8 + st.faultLift + 4.0, z: -52, w: 12 * (0.4 + u), h: 12 * (0.4 + u), flat: true,
+        });
       }
       break;
     }
     case "run": {
       const runners: [number, number, number, boolean][] = [
-        [-3.2, -2, 24, false],
-        [-1.0, 0, 26, false],
-        [1.4, -4, 27, true],
-        [3.3, 1, 25, false],
-        [-4.6, 2, 28, false],
-        [4.8, -1, 29, false],
+        [-3.0, 2, 25, false], [-0.8, 4, 26.5, false], [1.4, 1, 27, true], [3.4, 3, 25.5, false], [-4.4, 5, 28, false],
       ];
       runners.forEach(([x, z0, z1, isKid], idx) => {
         const z = z0 + (z1 - z0) * st.runU;
         const y = hillYAt(z);
-        const phase = (t * 2.4 + idx * 0.21) % 1;
+        const phase = (t * 2.5 + idx * 0.21) % 1;
         const outfit = isKid ? KID : FOLK[idx % 6];
         const okey = isKid ? "kid" : `f${idx % 6}`;
         const sc = isKid ? 0.72 : 1;
@@ -221,11 +217,11 @@ export const stage = (id: number, _f: number, st: TsunamiState, cam: CamInfo): S
       });
       if (st.waveLive) {
         const u = (t * 1.4) % 1;
-        for (const [wx, s0] of [[-6, 1.1], [0, 1.3], [6, 1.0]] as const) {
+        for (const [wx, s0] of [[-5, 1.1], [0, 1.3], [5, 1.0]] as const) {
           out.fx.push({
             key: `ws${q(u, 24)}`, cw: 800, ch: 800,
             draw: (p) => fxSplash(p, q(u, 24)),
-            x: wx, y: st.waveH + 1.5, z: st.waveZ + 2.5, w: 8 * s0, h: 8 * s0,
+            x: wx, y: st.waveH + 1.5, z: st.waveZ + 2.5, w: 7 * s0, h: 7 * s0,
           });
         }
       }
@@ -233,7 +229,7 @@ export const stage = (id: number, _f: number, st: TsunamiState, cam: CamInfo): S
     }
     case "flood": {
       const safeSpots: [number, number, boolean][] = [
-        [-3.5, 26, false], [-1.2, 27.5, false], [1.0, 26.8, true], [3.2, 27.2, false], [5.0, 28.0, false],
+        [-2.8, 26.5, false], [-0.8, 27.2, false], [1.1, 26.8, true], [2.9, 27.5, false],
       ];
       safeSpots.forEach(([x, z, isKid], idx) => {
         const y = hillYAt(z);
@@ -245,12 +241,12 @@ export const stage = (id: number, _f: number, st: TsunamiState, cam: CamInfo): S
         blob(out, x, y, z, sc);
       });
       const u = (t * 1.1) % 1;
-      out.fx.push({ key: `flsp${q(u, 24)}`, cw: 800, ch: 800, draw: (p) => fxSplash(p, q(u, 24)), x: 0, y: st.floodY + 2.0, z: 4, w: 9, h: 9 });
+      out.fx.push({ key: `flsp${q(u, 24)}`, cw: 800, ch: 800, draw: (p) => fxSplash(p, q(u, 24)), x: 0, y: st.floodY + 2.0, z: 4, w: 8, h: 8 });
       break;
     }
     case "callback": {
       const survivors: [number, number, boolean][] = [
-        [-3.0, 27.5, false], [-0.9, 28.2, false], [1.1, 27.8, true], [3.1, 28.4, false], [4.8, 27.2, false],
+        [-1.8, 27.0, false], [-0.2, 27.5, false], [1.4, 27.2, true], [2.8, 27.6, false],
       ];
       survivors.forEach(([x, z, isKid], idx) => {
         const y = hillYAt(z);
