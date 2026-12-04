@@ -1029,8 +1029,13 @@ export const mapBoardGroup = (): THREE.Group => {
     gr.fillStyle = "#f2e6c8"; gr.fillRect(0, 0, 512, 384);
     gr.strokeStyle = "#5a3b2a"; gr.lineWidth = 10; gr.strokeRect(14, 14, 484, 356);
     gr.fillStyle = "#2a2a30"; gr.textAlign = "center";
-    gr.font = "900 84px Arial"; gr.fillText("55 km → 15 km", 256, 140);
-    gr.font = "900 40px Arial"; gr.fillText("GEHLAUR — WAZIRGANJ", 256, 215);
+    // NOTE (render 2/3): "55 km -> 15 km" at 84px measured ~600 px wide on
+    // this 512 px canvas, so the texture itself clipped the first "5" and the
+    // final "km" — the board looked cut even with the camera pulled back.
+    // 60px (~430 px) fits inside the border with margin; same for the 34px
+    // second line (was 40px, also kissing both edges).
+    gr.font = "900 60px Arial"; gr.fillText("55 km → 15 km", 256, 140);
+    gr.font = "900 34px Arial"; gr.fillText("GEHLAUR — WAZIRGANJ", 256, 215);
     gr.font = "700 34px Arial"; gr.fillText("ONE MAN'S ROAD", 256, 280);
     gr.font = "700 28px Arial"; gr.fillText("1960 — 1982", 256, 330);
   });
