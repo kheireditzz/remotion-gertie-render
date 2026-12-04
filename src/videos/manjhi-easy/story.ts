@@ -321,7 +321,7 @@ const S7b = (f: number) => dolly([2, 2.6, 2.5], [30, 3, 0], pushK(f, 1450, 0.001
 // cut at 1700f).
 const S8a = (f: number) => dolly([-22, 3.5, 0], [35, 3, 0], pushK(f, 1515, 0.001), { fov: 48 });
 const S8b = (f: number) => dolly([30, 4, 2], [20, 1.5, 0], pushK(f, 1620, 0.0012), { fov: 44 });
-const S8c = (f: number) => dolly([44, 2.4, -1], [50, 1.8, -6], pushK(f, 1700, 0.0015), { fov: 42 }); // board moved to (50,-6) east of the north wall's end (x<46) — the old camera (40,2.2,-2) looked THROUGH the wall: board invisible the whole shot
+const S8c = (f: number) => dolly([40, 2.4, -1], [50, 1.8, -6], pushK(f, 1700, 0.0015), { fov: 42 }); // pulled back 44->40 (render 2: board 3.2 m wide overflowed the frame at 7.8 m, "55 km -> 15 km" cut at both edges; at 11.2 m the board spans ~62% of frame width with margin) — sightline still clears the north wall end (x<46) at x=48
 // S9 consequence (golden): the road in use — a villager pushes a bicycle past the
 // children (S9a); the hero's funeral — flag + bowed crowd (S9b, cut at 1880f).
 // S9b camera pulled back + re-aimed at the flag (60,2,-10, the crowd centroid):

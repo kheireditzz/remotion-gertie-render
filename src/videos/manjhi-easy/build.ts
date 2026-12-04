@@ -875,8 +875,17 @@ const mountain = (b: Batch, r: () => number) => {
       // horizontal ledge strip jutting out mid-height (strata ledge)
       const ly = h * (0.35 + r() * 0.3);
       b.add(boxGeo(V(x, ly, Math.min(jz, jz - s * 0.9)), V(x + seg, ly + 0.5, Math.max(jz, jz - s * 0.9))), dark);
-      // boulders at the base of the wall
-      for (let k = 0; k < 2; k++) boulder(b, x + r() * seg, z - s * (0.8 + r() * 1.6), 0.5 + r() * 1.1);
+      // boulders at the base of the wall — EXCEPT the S5b tools sightline:
+      // the tools lean at (6.8, 0, 3.2) and the S5b camera (5.5, 2, -1) looks
+      // at them from the north; a south-wall boulder at x 3..10, z 1.5..5 sits
+      // dead in that sightline and hid the hammer + chisel (render 2: only
+      // the crowbar tip showed). r() calls kept in the same order/count so
+      // the seeded layout of everything else is unchanged.
+      for (let k = 0; k < 2; k++) {
+        const bx = x + r() * seg, bz = z - s * (0.8 + r() * 1.6), bs = 0.5 + r() * 1.1;
+        const blocksTools = s === 1 && bx > 3 && bx < 10 && bz > 1.5 && bz < 5;
+        if (!blocksTools) boulder(b, bx, bz, bs);
+      }
       x += seg;
     }
   }
@@ -1155,11 +1164,16 @@ export const buildManjhi = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): M
     const rock = rockMat();
     pb.add(boxGeo(V(PLUG_X, 0, -CUT_HALF), V(PLUG_X + 4, 13, CUT_HALF), 6), rock);
     pb.add(boxGeo(V(PLUG_X - 0.5, 13, -CUT_HALF + 0.5), V(PLUG_X + 3.5, 15.5, CUT_HALF - 0.5), 4), rock);
-    // boulders wedged at its base (the wall Manjhi chips at)
+    // boulders wedged at its base (the wall Manjhi chips at) — EXCEPT right
+    // behind the tools at (6.8, 0, 3.2): a dark boulder there would sit
+    // directly behind the small tools in the S5b close-up and kill contrast.
+    // r() calls kept in the same order/count so the seeded layout is unchanged.
     for (let i = 0; i < 5; i++) {
       const bx = PLUG_X - 0.6 + r() * 1.2, bz = -4 + r() * 8;
-      pb.add(new THREE.SphereGeometry(1, 9, 7), rockDarkMat(),
-        new THREE.Matrix4().compose(V(bx, 0.3, bz), new THREE.Quaternion(), V(0.7 + r() * 0.7, 0.5 + r() * 0.4, 0.7 + r() * 0.7)));
+      const sx = 0.7 + r() * 0.7, sy = 0.5 + r() * 0.4, sz = 0.7 + r() * 0.7;
+      const behindTools = Math.hypot(bx - 6.8, bz - 3.2) < 2;
+      if (!behindTools) pb.add(new THREE.SphereGeometry(1, 9, 7), rockDarkMat(),
+        new THREE.Matrix4().compose(V(bx, 0.3, bz), new THREE.Quaternion(), V(sx, sy, sz)));
     }
     pb.build(plug);
   }
