@@ -68,7 +68,7 @@ export type TsunamiState = {
 export const tsunamiState = (f: number): TsunamiState => {
   const t = f / FPS;
   const rec = smooth((t - T_RECEDE) / 5.5);
-  const faultLift = t < T_FAULT_SNAP ? 0 : 4.2 * easeOut((t - T_FAULT_SNAP) / 2.2);
+  const faultLift = t < T_FAULT_SNAP ? 0 : 4.8 * easeOut((t - T_FAULT_SNAP) / 2.2);
   const waveU = clamp01((t - T_WAVE_START) / 11.0);
   const waveZ = -82 + 84 * (waveU ** 1.15);
   const waveH = t < T_WAVE_START ? 0 : 14.5 * smooth((t - T_WAVE_START) / 3.5) * (1 - smooth((t - 29.0) / 3.0));
@@ -112,15 +112,15 @@ export const camAt = (id: number, f: number): Cam => {
       };
     case 2:
       return {
-        pos: [lerp3([12, 8, -36], [10, 10, -40], g)[0] + st.shakeX, 8 + 2 * g + st.shakeY, -38],
-        look: [0, 1.5 + st.faultLift * 0.35, -52],
+        pos: [18 - 3 * g + st.shakeX, 4.5 + 1.5 * g + st.shakeY, -44],
+        look: [0, 1.0 + st.faultLift * 0.45, -52],
         fov: 46,
         roll: 0.02 * Math.sin(u * Math.PI),
       };
     case 3:
       return {
-        pos: lerp3([3.5, 4.0, 26], [5.0, 11.5, 42], g),
-        look: lerp3([0, 3.5, -18], [0, 4.5, 16], g),
+        pos: lerp3([6.5, 11.5, 22], [8.0, 13.5, 34], g),
+        look: lerp3([0, 4.5, -14], [0, 7.0, 18], g),
         fov: 50,
         roll: -0.025 * g,
       };
