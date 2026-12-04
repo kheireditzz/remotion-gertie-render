@@ -3,6 +3,9 @@ name: Render Tsunami Easy 720p
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   render:
     name: Render tsunami chunk ${{ matrix.chunk }}
@@ -102,3 +105,13 @@ jobs:
           name: tsunami-easy-720p
           path: tsunami-easy-720p.mp4
           retention-days: 7
+
+      - name: Publish public release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view tsunami-latest -R ${{ github.repository }} >/dev/null 2>&1; then
+            gh release upload tsunami-latest tsunami-easy-720p.mp4 -R ${{ github.repository }} --clobber
+          else
+            gh release create tsunami-latest tsunami-easy-720p.mp4 -R ${{ github.repository }} --title "Tsunami Easy 720p" --notes "Tsunami 3D Stickmen MP4"
+          fi
