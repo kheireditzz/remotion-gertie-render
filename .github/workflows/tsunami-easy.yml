@@ -44,7 +44,7 @@ jobs:
       - name: Render chunk
         if: steps.frames.outputs.skip != 'true'
         run: |
-          npx remotion render src/tsunami-entry.ts ${{ steps.frames.outputs.comp }} out/chunk-${{ matrix.chunk }}.mp4 \
+          npx remotion render src/tsunami-entry.tsx ${{ steps.frames.outputs.comp }} out/chunk-${{ matrix.chunk }}.mp4 \
             --codec=h264 --crf 16 --concurrency=2 \
             --frames=${{ steps.frames.outputs.start }}-${{ steps.frames.outputs.end }} \
             --chromium-flags='{"enable-unsafe-swiftshader": true}' \
