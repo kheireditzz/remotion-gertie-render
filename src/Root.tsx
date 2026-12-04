@@ -112,6 +112,7 @@ import { LindberghAtlanticEasy } from "./videos/lindbergh-atlantic-easy/Lindberg
 import { TeukuUmarEasy } from "./videos/teuku-umar-easy/TeukuUmarEasy";
 import { ManjhiEasy } from "./videos/manjhi-easy/ManjhiEasy";
 import { SlowEddieEasy } from "./videos/slow-eddie-easy/SlowEddieEasy";
+import { SelfHealingConcreteEasy } from "./videos/self-healing-concrete-easy/SelfHealingConcreteEasy";
 import { BurglarFurnitureEasy } from "./videos/burglar-furniture-easy/BurglarFurnitureEasy";
 import { AnatolyEasy } from "./videos/anatoly-easy/AnatolyEasy";
 import { ChainsawPantsEasy } from "./videos/chainsaw-pants-easy/ChainsawPantsEasy";
@@ -137,9 +138,12 @@ import { FPS as LBFPS, TOTAL as LBTOTAL } from "./videos/lindbergh-atlantic-easy
 import { FPS as TUFPS, TOTAL as TUTOTAL } from "./videos/teuku-umar-easy/story";
 import { FPS as MJFPS, TOTAL as MJTOTAL } from "./videos/manjhi-easy/story";
 import { FPS as EDFPS, TOTAL as EDTOTAL } from "./videos/slow-eddie-easy/story";
-import { FPS as BFFPS, TOTAL as BFTOTAL } from "./videos/burglar-furniture-easy/story";
+import { FPS as SHCFPS, TOTAL as SHCTOTAL } from "./videos/self-healing-concrete-easy/story";
+import { FPS as BGFPS, TOTAL as BGTOTAL } from "./videos/burglar-furniture-easy/story";
 import { FPS as ANFPS, TOTAL as ANTOTAL } from "./videos/anatoly-easy/story";
 import { FPS as CPFPS, TOTAL as CPTOTAL } from "./videos/chainsaw-pants-easy/story";
+import { PrisonerBankEasy } from "./videos/prisoner-bank-easy/PrisonerBankEasy";
+import { FPS as PBFPS, TOTAL as PBTOTAL } from "./videos/prisoner-bank-easy/story";
 import { FPS as NRFPS, TOTAL as NRTOTAL } from "./videos/ngurah-rai-easy/story";
 import { FPS as MLFPS, TOTAL as MLTOTAL } from "./videos/michel-lotito-easy/story";
 import { FPS as JWFPS, TOTAL as JWTOTAL } from "./videos/jessica-watson-easy/story";
@@ -649,13 +653,33 @@ export const RemotionRoot: React.FC = () => {
         width={720}
         height={1280}
       />
+      {/* SelfHealingConcreteEasy: "A builder in Holland mixed living germs into wet concrete — and the concrete healed itself." (Video 74, Global, True Toon Tales; 720x1280, 30 fps, 1733 frames = 57.76 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Our version of the water-tower reference video (self-healing concrete) — same beats/shots/framing, our stickman characters, our 3D town plaza, our voice (History 140). Henk Jonkers, TU Delft 2006: bacteria + calcium lactate in concrete; crack + water wakes the bacteria, they make limestone that seals the crack. First video with the video-detail-referensi skill (PBR textures, costume = profession, correct grips, mechanism cutaways). Voice History 140. Subtitle Inggris kata-per-kata. */}
+      <Composition
+        id="SelfHealingConcreteEasy"
+        component={SelfHealingConcreteEasy}
+        durationInFrames={SHCTOTAL}
+        fps={SHCFPS}
+        width={720}
+        height={1280}
+      />
       {/* BurglarFurnitureEasy: "A man snuck into a family's house every night — and moved every single thing one inch to the left." (Video 72, Global, True Toon Tales; 720x1280, 30 fps, 1939 frames = 64.63 s).
           EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Our version of Ricks Clips "The Burglar Who Only Moved Furniture" — same beats/shots/framing, our stickman characters, our 3D suburban house, our voice (NoSugar 135). The burglar who never stole anything — he slid the furniture one inch a night to buy the house back at half price. Voice NoSugar 135. Subtitle Inggris kata-per-kata. */}
       <Composition
         id="BurglarFurnitureEasy"
         component={BurglarFurnitureEasy}
-        durationInFrames={BFTOTAL}
-        fps={BFFPS}
+        durationInFrames={BGTOTAL}
+        fps={BGFPS}
+        width={720}
+        height={1280}
+      />
+      {/* PrisonerBankEasy: "He dug a tunnel under his prison cell — and came up inside the bank across the street." (Video 73, Global, True Toon Tales; 720x1280, 30 fps, 1947 frames = 64.9 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 2048, ACES tone mapping. Our version of Ricks Clips No 149 "The Prisoner Who Tunneled Into a Bank" (7dGWuCeZ8Ic) — same beats/shots/framing, our stickman characters, our 3D prison + bank + tunnel diorama, our voice (Miles 125). Fictional Ricks Clips-style legend with real tunnel-heist anchors (Morris Johnson 1974, Banco Central Fortaleza 2005, Willie Sutton 1945). Voice Miles 125. Subtitle Inggris kata-per-kata. */}
+      <Composition
+        id="PrisonerBankEasy"
+        component={PrisonerBankEasy}
+        durationInFrames={PBTOTAL}
+        fps={PBFPS}
         width={720}
         height={1280}
       />
