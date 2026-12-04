@@ -234,7 +234,7 @@ const MOURNERS: [number, number][] = [
   [-70, 0], [-68, 4], [-66, -2], [-64, 3], [-62, 0], [-69, 7], [-63, 6], [-67, -5],
 ];
 /** the laughing villagers (S5d): 2 at the cut mouth, pointing at tiny Manjhi */
-const LAUGHERS: [number, number][] = [[-22, -3], [-20, 3]];
+const LAUGHERS: [number, number][] = [[-22, -1.5], [-20, 1.5]]; // z=+-1.5: inside the S5d 50deg frame (was +-3, off-frame — the laughers were invisible in the render)
 /** the hammer helpers (S6a): 3 villagers chipping beside old Manjhi */
 const HELPERS: [number, number][] = [[4, -2.5], [6.5, 2.5], [3, 3.5]];
 /** the schoolchildren (S8b): 6 kids walking the new road */

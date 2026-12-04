@@ -287,7 +287,7 @@ const S2a = (f: number) => dolly([-115, 14 + (f - 124) * 0.02, 48], [-60, 4, 0],
 const S2b = (f: number) => dolly([-30, 8, 26], [-27, 4, 15], pushK(f, 240, 0.0012), { fov: 46 });
 // S3 action 1: Manjhi hoeing in the field (S3a); then Falguni walking the rocky
 // path with the tiffin (S3b, cut at 460f, tracking her along the path).
-const S3a = (f: number) => dolly([-58, 2.6, -4], [-50, 1.2, -12], pushK(f, 358, 0.0015), { fov: 44 });
+const S3a = (f: number) => dolly([-56, 3.0, -2], [-50, 1.2, -12], pushK(f, 358, 0.0015), { fov: 44 }); // was (-58,2.6,-4): a foreground bush hid Manjhi's legs — this sightline puts the bush off-frame
 const S3b = (f: number) => { const a = falguniAt(f); return dolly([a.x - 12, a.y + 2.5, a.z + 10], [a.x, a.y + 1.2, a.z], pushK(f, 460, 0.0012), { fov: 44 }); };
 // S4 action 2: the slip (S4a, on the path); Manjhi running along the mountain
 // base (S4b, tracking, cut at 660f); the village mourning (S4c, cut at 750f).
@@ -302,7 +302,7 @@ const S4c = (f: number) => dolly([-74, 2.6, 10], [-66, 1.4, 2], pushK(f, 750, 0.
 // hammering at the wall (S5c, cut at 960f); the villagers laughing wide (S5d, cut
 // at 1060f — tiny Manjhi at the huge wall, they point and laugh).
 const S5a = (f: number) => dolly([-64, 2.4, 12], [-57, 1.2, 6], pushK(f, 815, 0.0015), { fov: 44 });
-const S5b = (f: number) => dolly([3.5, 1.0, 1.5], [6.8, 0.6, 3.2], pushK(f, 900, 0.0018), { fov: 40 });
+const S5b = (f: number) => dolly([5.5, 2.0, -1.0], [6.8, 0.5, 3.2], pushK(f, 900, 0.0018), { fov: 40 }); // from the NORTH (road) — the old west camera (3.5,1.0,1.5) was blocked by a south-wall base boulder: only the crowbar tip showed
 const S5c = (f: number) => dolly([1.2, 1.9, 2.4], [5.5, 1.5, 0.3], pushK(f, 960, 0.002), { fov: 40 });
 const S5d = (f: number) => dolly([-30, 4, 0], [0, 3, 0], pushK(f, 1060, 0.0012), { fov: 50 });
 // S6 action 4 (golden): the crack on the plug face, WIDE enough to hold old
@@ -321,7 +321,7 @@ const S7b = (f: number) => dolly([2, 2.6, 2.5], [30, 3, 0], pushK(f, 1450, 0.001
 // cut at 1700f).
 const S8a = (f: number) => dolly([-22, 3.5, 0], [35, 3, 0], pushK(f, 1515, 0.001), { fov: 48 });
 const S8b = (f: number) => dolly([30, 4, 2], [20, 1.5, 0], pushK(f, 1620, 0.0012), { fov: 44 });
-const S8c = (f: number) => dolly([40, 2.2, -2], [46, 1.9, -8], pushK(f, 1700, 0.0015), { fov: 42 });
+const S8c = (f: number) => dolly([44, 2.4, -1], [50, 1.8, -6], pushK(f, 1700, 0.0015), { fov: 42 }); // board moved to (50,-6) east of the north wall's end (x<46) — the old camera (40,2.2,-2) looked THROUGH the wall: board invisible the whole shot
 // S9 consequence (golden): the road in use — a villager pushes a bicycle past the
 // children (S9a); the hero's funeral — flag + bowed crowd (S9b, cut at 1880f).
 // S9b camera pulled back + re-aimed at the flag (60,2,-10, the crowd centroid):

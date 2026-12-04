@@ -1167,16 +1167,16 @@ export const buildManjhi = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): M
 
   // ---- goats (S5a: the sale), bicycle (S8), map board (S8), flag (S9), tools (S5/S6) ----
   const goats = [goatGroup(), goatGroup(), goatGroup()];
-  goats[0].position.set(-58, 0, 6); goats[0].rotation.y = 0.6;
-  goats[1].position.set(-56, 0, 8.5); goats[1].rotation.y = -0.4;
-  goats[2].position.set(-60, 0, 9); goats[2].rotation.y = 2.4;
+  goats[0].position.set(-58, 0, 6); goats[0].rotation.y = -2.36;
+  goats[1].position.set(-56, 0, 8.5); goats[1].rotation.y = -2.0;
+  goats[2].position.set(-60, 0, 9); goats[2].rotation.y = -2.7; // heads face SW toward the S5a camera (-64,12) — was 0.6/-0.4/2.4 (rears to camera: white boxes)
   goats.forEach((g2) => { g2.visible = false; root.add(g2); });
   const bicycle = bicycleGroup();
   bicycle.position.set(20, 0, 1.5); bicycle.rotation.y = -Math.PI / 2; // facing +x (down the road)
   bicycle.visible = false;
   root.add(bicycle);
   const mapBoard = mapBoardGroup();
-  mapBoard.position.set(46, 0, -8); mapBoard.rotation.y = -0.5;
+  mapBoard.position.set(50, 0, -6); mapBoard.rotation.y = -0.5; // east of the north wall's end (x<46) so the S8c camera can see its face — was (46,-8), hidden behind the wall
   mapBoard.visible = false;
   root.add(mapBoard);
   const flag = flagGroup();
