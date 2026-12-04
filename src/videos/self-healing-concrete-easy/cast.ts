@@ -251,7 +251,7 @@ const stand = (cam: CamInfo, t: number, f: number, out: Stage, i: number, o: Out
 };
 const worker = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, x: number, z: number, opts: { prop?: FrontOpts["prop"]; headTilt?: number; look?: number } = {}) => stand(cam, t, f, out, 7400, WORKER_O, "worker", x, z, expr, opts);
 const mayor = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, x: number, z: number, headTilt = 0) => stand(cam, t, f, out, 7410, MAYOR_O, "mayor", x, z, expr, { headTilt });
-const repairman = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, x: number, z: number) => stand(cam, t, f, out, 7420, REPAIR_O, "repair", x, z, expr);
+const repairman = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, x: number, z: number, opts: { prop?: FrontOpts["prop"]; headTilt?: number; look?: number } = {}) => stand(cam, t, f, out, 7420, REPAIR_O, "repair", x, z, expr, opts);
 const woman = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, x: number, z: number) => stand(cam, t, f, out, 7430, WOMAN_O, "woman", x, z, expr, { prop: "paper" });
 /** satu penonton latar, front-facing */
 const onlooker = (cam: CamInfo, t: number, f: number, out: Stage, k: number, x: number, z: number, expr: Expr, wave = 0, headTilt = 0) => {
@@ -361,19 +361,10 @@ const drawChalkCircle = (u: number) => (p: Pen) => {
     const a = ((-90 + 360 * u * (i / 8)) * Math.PI) / 180;
     p.dot(250 + 150 * Math.cos(a) + (i % 2 ? 8 : -8), 280 + 150 * Math.sin(a) + 6, 3, "rgba(255,255,255,0.85)");
   }
-  if (u < 1) {
-    // TANGAN + KAPUR di ujung busur (tangan menggambar — kapur DI tangan)
-    const a = ((-90 + 360 * u) * Math.PI) / 180;
-    const hx = 250 + 150 * Math.cos(a), hy = 280 + 150 * Math.sin(a);
-    // lengan bawah (kemeja kotak merah) masuk dari kanan-bawah kartu
-    p.stroke([[hx + 90, hy + 110], [hx + 22, hy + 18]], 40, "#b03a2e");
-    p.stroke([[hx + 84, hy + 104], [hx + 22, hy + 18]], 44, "#8a2a22"); // bayangan lengan
-    // telapak + jari MELINGKARI kapur (kapur putih di dalam genggaman)
-    p.ell(hx, hy, 26, 22, "#ecd0b6", 4);
-    p.poly([[hx - 8, hy - 26], [hx + 10, hy - 26], [hx + 10, hy + 6], [hx - 8, hy + 6]], "#ffffff", 3); // batang kapur
-    p.stroke([[hx - 18, hy - 8], [hx + 16, hy - 6]], 7, "#ecd0b6"); // jari di kapur
-    p.stroke([[hx - 18, hy + 4], [hx + 16, hy + 6]], 7, "#ecd0b6");
-  }
+  // (DULU: tangan + lengan merah di ujung busur saat u<1 — DIHAPUS QA ronde 3:
+  // lengan merah 40px itu ter-render sebagai tabung merah raksasa MELAYANG,
+  // lepas dari badan tukang repair (still S5 f770). Busur yang tumbuh progresif
+  // + tukang repair berdiri di dinding sudah cukup sebagai isyarat "menggambar".)
 };
 /** drawDrill: bor oranye + laras biru + chuck abu-abu, DIPEGGANG tangan —
  *  jari melingkari grip, telunjuk di pelatuk, lengan bawah masuk dari bawah.
@@ -493,41 +484,43 @@ const drawWaterJet = (u: number) => (p: Pen) => {
  *  g 0..1 = kristal tumbuh (0 = retakan terbuka penuh, 1 = tertutup rapat).
  *  Kanvas 600x420. */
 const drawBacteriaMacro = (g: number) => (p: Pen) => {
-  // potongan beton abu-abu + agregat (bintik batu)
-  p.poly([[20, 20], [580, 20], [580, 400], [20, 400]], "#8f8a80", 6);
-  for (const [ax, ay, r, c] of [[80, 80, 14, "#6a655c"], [180, 60, 10, "#a89f92"], [300, 90, 16, "#6a655c"], [450, 70, 12, "#a89f92"], [520, 140, 14, "#6a655c"], [120, 330, 12, "#a89f92"], [420, 330, 16, "#6a655c"], [520, 300, 10, "#a89f92"], [250, 350, 10, "#6a655c"]] as const) p.dot(ax, ay, r, c);
+  // potongan beton abu-abu + agregat (bintik batu) — kanvas PORTRAIT 420x600
+  // (QA still S10: versi landscape 600x420 + kartu di tengah plaza = macro
+  // kosong; kini portrait supaya mengisi frame 9:16, kartu di dinding).
+  p.poly([[20, 20], [400, 20], [400, 580], [20, 580]], "#8f8a80", 6);
+  for (const [ax, ay, r, c] of [[70, 70, 13, "#6a655c"], [160, 50, 9, "#a89f92"], [300, 80, 14, "#6a655c"], [360, 60, 10, "#a89f92"], [350, 140, 12, "#6a655c"], [90, 480, 11, "#a89f92"], [330, 500, 14, "#6a655c"], [360, 430, 9, "#a89f92"], [180, 540, 9, "#6a655c"]] as const) p.dot(ax, ay, r, c);
   // honeycomb: sel heksagonal hitam (kapsul bakteri) di kiri + kanan retakan
   const hex = (cx: number, cy: number, r: number) => {
     const pts: [number, number][] = [];
     for (let i = 0; i < 6; i++) { const a = (i * Math.PI) / 3 + Math.PI / 6; pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
     p.poly(pts, "#1d1b22", 3);
   };
-  for (const [hx, hy] of [[90, 150], [150, 120], [150, 200], [210, 160], [420, 130], [480, 170], [470, 250], [520, 210]] as const) hex(hx, hy, 26);
-  // retakan diagonal (celah gelap dari atas-kiri ke bawah-kanan)
-  const gap = 34 * (1 - g); // celah menyempit saat kristal tumbuh
-  p.poly([[270, 20], [270 + gap, 20], [360 + gap, 400], [360, 400]], "#14141a", 0);
+  for (const [hx, hy] of [[70, 160], [120, 120], [120, 210], [80, 280], [330, 150], [370, 210], [340, 300], [380, 360]] as const) hex(hx, hy, 24);
+  // retakan VERTIKAL (celah gelap dari atas ke bawah, sedikit diagonal)
+  const gap = 30 * (1 - g); // celah menyempit saat kristal tumbuh
+  p.poly([[190, 20], [190 + gap, 20], [230 + gap, 580], [230, 580]], "#14141a", 0);
   // air biru mengalir di dalam retakan (menyempit bersama celah)
   if (gap > 4) {
-    p.poly([[272, 20], [272 + gap * 0.8, 20], [362 + gap * 0.8, 400], [362, 400]], "#3a8ac9", 0);
-    p.stroke([[280, 60], [330, 360]], 5, "#bfe3ff");
+    p.poly([[192, 20], [192 + gap * 0.8, 20], [232 + gap * 0.8, 580], [232, 580]], "#3a8ac9", 0);
+    p.stroke([[200, 60], [220, 540]], 5, "#bfe3ff");
   }
   // bakteri hijau MENYALA di sepanjang retakan (halo + inti terang)
-  for (const [bx, by] of [[300, 120], [322, 200], [336, 290], [352, 350], [292, 250]] as const) {
-    p.ell(bx, by, 16, 16, "rgba(87,196,101,0.45)", 0);
-    p.ell(bx, by, 9, 9, "#57c465", 2);
+  for (const [bx, by] of [[205, 120], [215, 220], [225, 320], [235, 420], [210, 500]] as const) {
+    p.ell(bx, by, 15, 15, "rgba(87,196,101,0.45)", 0);
+    p.ell(bx, by, 8, 8, "#57c465", 2);
     p.dot(bx - 2, by - 2, 3, "#d8ffd8");
   }
   // kristal batu kapur putih TUMBUH dari kedua dinding retakan (segitiga runcing)
-  const ch = 8 + g * 64; // tinggi kristal
-  for (let i = 0; i < 7; i++) {
-    const y = 60 + i * 52, lx = 270 + (y / 400) * 90, rx = lx + gap;
-    p.poly([[lx, y - 10], [lx + ch * 0.7, y + 12], [lx, y + 26]], "#ffffff", 3); // kristal kiri
-    p.poly([[rx, y - 10], [rx - ch * 0.7, y + 12], [rx, y + 26]], "#f1efe6", 3); // kristal kanan
+  const ch = 8 + g * 56; // tinggi kristal
+  for (let i = 0; i < 9; i++) {
+    const y = 60 + i * 58, lx = 190 + (y / 600) * 40, rx = lx + gap;
+    p.poly([[lx, y - 8], [lx + ch * 0.7, y + 10], [lx, y + 22]], "#ffffff", 3); // kristal kiri
+    p.poly([[rx, y - 8], [rx - ch * 0.7, y + 10], [rx, y + 22]], "#f1efe6", 3); // kristal kanan
   }
   if (g > 0.9) {
     // retakan TERTUTUP: jahitan batu kapur putih di tengah
-    p.stroke([[282, 30], [372, 390]], 10, "#ffffff");
-    p.stroke([[282, 30], [372, 390]], 4, "#e8e4d8");
+    p.stroke([[200, 30], [240, 570]], 10, "#ffffff");
+    p.stroke([[200, 30], [240, 570]], 4, "#e8e4d8");
   }
 };
 /** drawColaBottle: botol kaca oranye, label merah "COLA" terbaca.
@@ -676,16 +669,17 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       // Cast men-stage pekerja DI mixer (3.3,0,0.7) supaya adukan terbaca;
       // story.ts sebaiknya pindah WORKER_X S3 ke mixer (lihat laporan).
       if (u < 0.55) {
-        worker(cam, t, f, out, "smile", 3.3, 0.7);
+        // pekerja MEMUTAR engkol mixer: prop ["crank", stirPh] (tangan berputar
+        // di depan bahu, satu putaran per fase). Kartu Fx drawMixer DIHAPUS:
+        // posisinya sama dengan drum 3D sehingga tertelan/tak terlihat (QA still S3).
         const stirPh = ((f - s.a) * 0.5 / FPS) % 1;
-        out.fx.push({ key: `mixerStir${Math.round(stirPh * 12)}`, cw: 500, ch: 420, draw: drawMixer(stirPh, true),
-          x: MIXER[0] + 0.1, y: 0.9, z: MIXER[1] - 0.1, w: 1.1, h: 0.92 });
+        worker(cam, t, f, out, "smile", 3.3, 0.7, { prop: ["crank", stirPh] });
         out.fx.push({ key: "wetDots", cw: 500, ch: 300, draw: drawSleepDots(0),
           x: 4, y: 0.35, z: 0.9, w: 1.2, h: 0.72 });
       } else {
         const sleep = smooth(clamp01((u - 0.55) / 0.45));
         out.fx.push({ key: `sleepDots${Math.round(sleep * 12)}`, cw: 500, ch: 300, draw: drawSleepDots(sleep),
-          x: -6, y: 1.4, z: -13.5, w: 2.4, h: 1.44 });
+          x: -7.88, y: 1.4, z: -13.0, w: 2.4, h: 1.44 });
       }
       break;
     }
@@ -695,9 +689,18 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       const w = workerAt(f), m = mayorAt(f);
       worker(cam, t, f, out, "nervous", w.x, w.z);
       mayor(cam, t, f, out, "nervous", m.x, m.z);
+      if (f < 593) {
+        // S4a: bakteri TIDUR di dinding — titik hijau meredup (QA still S4a:
+        // dinding kosong, titik tidak di-stage di case ini; kamera S4a hanya
+        // melihat dinding, pekerja/wali kota di plaza di luar frame).
+        out.fx.push({ key: "sleepDotsS4", cw: 500, ch: 300, draw: drawSleepDots(0.9),
+          x: -7.88, y: 1.4, z: -13.0, w: 2.4, h: 1.44 });
+      }
       const drip = dripAt(f);
-      out.fx.push({ key: `drip${Math.round(drip * 20)}`, cw: 200, ch: 400, draw: drawDrip(drip),
-        x: DRIP_AT[0], y: DRIP_AT[1], z: DRIP_AT[2], w: 0.3, h: 0.6 });
+      if (drip > 0.02) {
+        out.fx.push({ key: `drip${Math.round(drip * 20)}`, cw: 200, ch: 400, draw: drawDrip(drip),
+          x: DRIP_AT[0], y: DRIP_AT[1], z: DRIP_AT[2], w: 0.3, h: 0.6 });
+      }
       [[-2, -5], [-8, -5]].forEach(([x, z], k) => onlooker(cam, t, f, out, 10 + k, x, z, "shock"));
       break;
     }
@@ -707,7 +710,11 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       // chalkAt 0..1 = 6 lingkaran, satu per ~10 f; lingkaran aktif digambar
       // progresif (tangan + kapur di ujung busur), yang selesai penuh.
       const r = repairmanAt(f);
-      repairman(cam, t, f, out, "stern", r.x, r.z);
+      // QA ronde 3: tukang repair digeser ke (-7.6,-13.2) (tengah celah, dekat
+      // lingkaran) supaya wajahnya utuh di frame — sebelumnya di tepi kanan
+      // terpotong. Void r: posisi story dipertahankan untuk shot lain.
+      void r;
+      repairman(cam, t, f, out, "stern", -7.6, -13.2);
       const n = chalkAt(f) * 6, done = Math.floor(n), frac = n - done;
       CHALK_CIRCLES.forEach(([cx, cy, cz], k) => {
         if (k < done) {
@@ -776,15 +783,18 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       // + debu. Bakteri mulai bangun di ujung shot (bacteriaAt naik 850-910
       // sudah lewat — di sini mereka sudah menyala, lihat S10).
       const r = repairmanAt(f);
+      // Bor via kartu Fx drawDrillTwoHands (TERBUKTI di S6b) + kamera S8 = kamera
+      // S6b. Prop ["drill"] DICOBA lalu DIBATALKAN (QA ronde 2): mata bor
+      // ter-render sebagai garis putih tapi badan/lengan tidak terlihat.
       repairman(cam, t, f, out, "stern", r.x, r.z);
       out.fx.push({ key: "drillWall", cw: 520, ch: 420, draw: drawDrillTwoHands,
         x: -7.8, y: 1.4, z: -13.5, w: 0.7, h: 0.56 });
       const jet = waterJetAt(f);
       if (jet > 0.02) {
         out.fx.push({ key: `waterSeep${Math.round(jet * 12)}`, cw: 400, ch: 400, draw: drawWaterJet(jet),
-          x: -7.9, y: 1.4, z: -13.4, w: 0.8, h: 0.8 });
+          x: -7.88, y: 1.3, z: -13.4, w: 0.8, h: 0.8 });
         out.fx.push({ key: `drillDust_${Math.round(jet * 8)}`, cw: 300, ch: 300,
-          draw: (p) => fxPuff(p, 0.5), x: -7.9, y: 1.2, z: -13.3, w: 0.9, h: 0.9, soft: true });
+          draw: (p) => fxPuff(p, 0.5), x: -7.88, y: 1.15, z: -13.4, w: 0.9, h: 0.9, soft: true });
       }
       break;
     }
@@ -810,11 +820,14 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       // supaya mekanisme kelihatan; kalau tidak, kartunya statis tertutup.
       void bacteriaAt; void limestoneAt;
       const g = smooth(u);
-      out.fx.push({ key: `bacteriaMacro${Math.round(g * 20)}`, cw: 600, ch: 420, draw: drawBacteriaMacro(g),
-        x: 0, y: 1.6, z: -1, w: 2.8, h: 1.96 });
+      // QA still S10: kartu macro lama di (0,1.6,-1) tengah plaza + kanvas
+      // landscape — kini DI DINDING (x=-7.88, 12 cm off wall) + kanvas PORTRAIT
+      // 420x600 supaya mengisi frame 9:16.
+      out.fx.push({ key: `bacteriaMacro${Math.round(g * 20)}`, cw: 420, ch: 600, draw: drawBacteriaMacro(g),
+        x: -7.88, y: 1.4, z: -13.0, w: 1.0, h: 1.43 });
       if (u > 0.05 && u < 0.25) {
         out.fx.push({ key: "wakeBurst", cw: 200, ch: 200, draw: (p) => fxBurst(p, 0.6, "#57c465", 8, 10, 60),
-          x: 0, y: 1.6, z: -0.9, w: 0.5, h: 0.5 });
+          x: -7.8, y: 1.4, z: -12.9, w: 0.5, h: 0.5 });
       }
       break;
     }
@@ -831,7 +844,7 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       const knock = knockAt(f);
       if (knock > 0) {
         out.fx.push({ key: `knockRing${Math.round(knock * 8)}`, cw: 200, ch: 200, draw: (p) => fxRing(p, knock),
-          x: -8, y: 1.3, z: -13, w: 0.4, h: 0.4 });
+          x: -7.88, y: 1.3, z: -12.8, w: 0.4, h: 0.4 });
       }
       CHALK_CIRCLES.forEach(([cx, cy, cz], k) => out.fx.push({ key: `chalkKnock${k}`, cw: 500, ch: 500, draw: drawChalkCircle(1),
         x: cx, y: cy, z: cz, w: 0.55, h: 0.55 }));

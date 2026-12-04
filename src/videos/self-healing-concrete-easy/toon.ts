@@ -474,7 +474,7 @@ export type Arms = [P2[], P2[]];
  *  Self-healing addition: ["bucket", k] — a metal pail of green bacteria held in the right
  *  hand; k = pour 0 (upright, hanging at the side) .. 1 (raised + tilted ~65 deg, pouring).
  *  The arm lifts with k (generic array-prop arm); the pail hangs below the hand and tilts. */
-export type Prop = null | "icecream" | "shako" | "paper" | "notebook" | "chest" | ["hammer", number] | ["knife", number] | ["crank", number] | ["bucket", number];
+export type Prop = null | "icecream" | "shako" | "paper" | "notebook" | "chest" | ["hammer", number] | ["knife", number] | ["crank", number] | ["bucket", number] | ["drill", number];
 
 const BUILD: Record<Build, { a: number; torso: number; legs: number; tw: number }> = {
   adult: { a: 118, torso: 1.1, legs: 1.4, tw: 0.8 },
@@ -731,6 +731,22 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
         // green drips on the side (freshly poured)
         const d1 = Rb([[hx - 44 * u, hy + 55 * u]])[0], d2 = Rb([[hx - 46 * u, hy + 75 * u]])[0];
         p.dot(d1[0], d1[1], 3.5 * u, "#57c465"); p.dot(d2[0], d2[1], 2.5 * u, "#57c465");
+        p.dot(hx, hy, 5.5 * u);
+      } else if (prop[0] === "drill") {
+        // a cordless drill held in the hand, bit pointing LEFT (toward the wall
+        // the character faces in the frame plane): orange body above the grip,
+        // long steel bit + chuck to the left, dark grip under the hand. The hand
+        // (hx,hy, from the generic array-prop arm, k=1) grips the handle; the
+        // bit tip lands on the wall's image behind the character, so the drill
+        // reads as pressed against the wall (S8 close-up). QA: kartu bor Fx
+        // terpisah tersembunyi di belakang badan — prop ini menggantikannya.
+        p.poly([[hx - 32 * u, hy - 26 * u], [hx + 20 * u, hy - 26 * u], [hx + 20 * u, hy - 8 * u], [hx - 32 * u, hy - 8 * u]], "#e8702c", 2 * u);
+        p.band([[hx - 32 * u, hy - 20 * u], [hx + 20 * u, hy - 20 * u]], "#f2a06a", 2.5 * u, 1.2 * u, "round"); // highlight
+        p.poly([[hx - 40 * u, hy - 20 * u], [hx - 32 * u, hy - 20 * u], [hx - 32 * u, hy - 12 * u], [hx - 40 * u, hy - 12 * u]], "#3a3a42", 1.5 * u); // chuck
+        p.band([[hx - 150 * u, hy - 16 * u], [hx - 40 * u, hy - 16 * u]], "#c9ccd2", 3.5 * u, 1.2 * u, "round"); // steel bit
+        p.band([[hx - 150 * u, hy - 16 * u], [hx - 138 * u, hy - 16 * u]], "#8a8f96", 4.5 * u, 1.2 * u, "round"); // bit tip
+        p.poly([[hx - 2 * u, hy - 8 * u], [hx + 12 * u, hy - 8 * u], [hx + 10 * u, hy + 22 * u], [hx - 4 * u, hy + 22 * u]], "#3a3a42", 1.8 * u); // grip
+        p.dot(hx + 4 * u, hy + 2 * u, 2 * u, "#e8702c"); // trigger
         p.dot(hx, hy, 5.5 * u);
       } else {
         p.band(Rh([[hx, hy + 12 * u], [hx, hy - 44 * u]]), "#8a5a34", 5 * u, 1.5 * u, "round");

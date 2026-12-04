@@ -149,10 +149,14 @@ export const MIXER: [number, number] = [4, 0];   // concrete mixer
 export const CAT_AT: [number, number] = [7, 5];  // orange cat (by the pump)
 // 6 chalk circles on the tower east face (x = FACE_X, y up, z along the face)
 export const CHALK_CIRCLES: V3[] = [
-  [-8, 1.2, -15.5], [-8, 1.8, -14.2], [-8, 1.0, -13.0],
-  [-8, 2.0, -12.2], [-8, 1.4, -11.2], [-8, 0.9, -16.2],
+  // Cluster 3x2 di CELAH antar-kolom menara (z -13.4..-12.2, y 1.05/1.75).
+  // Kolom timur menara di (-7.4,-14) r=0.36 menutupi semua kartu di z≈-14
+  // (QA ronde 2: lingkaran/macro/wali kota S11 hilang di balik kolom).
+  // x=-7.88: 12 cm di depan muka menara (anti z-fight).
+  [-7.88, 1.05, -13.4], [-7.88, 1.75, -13.4], [-7.88, 1.05, -12.8],
+  [-7.88, 1.75, -12.8], [-7.88, 1.05, -12.2], [-7.88, 1.75, -12.2],
 ];
-export const DRIP_AT: V3 = [-8, 1.6, -13.5]; // crack the water drips from
+export const DRIP_AT: V3 = [-7.88, 1.6, -13.0]; // crack the water drips from (di celah, 12 cm off the wall)
 
 // ---------------- story beats (frames at 30 fps, from words.json) ----------------
 export const MIXED = 17;      // "mixed" 0.58 s — "...mixed living germs..."
@@ -306,10 +310,10 @@ export const workerAt = (f: number): CharState => {
 /** Mayor (tall black hat, blue coat, red sash): at the pump (S2) -> watches
  *  the leak (S4b) -> two-shot at the chalk wall (S6) -> taps the wall (S11). */
 const MAYOR_X: [number, number][] = [
-  [0, 5], [593, 5], [594, -5], [633, -5], [634, -6.8], [902, -6.8], [903, -8], [1733, -8],
+  [0, 5], [593, 5], [594, -5], [633, -5], [634, -6.8], [902, -6.8], [903, -7.6], [1733, -7.6],
 ];
 const MAYOR_Z: [number, number][] = [
-  [0, 4], [593, 4], [594, -13.6], [633, -13.6], [634, -11.8], [902, -11.8], [903, -13], [1733, -13],
+  [0, 4], [593, 4], [594, -13.6], [633, -13.6], [634, -11.8], [902, -11.8], [903, -12.6], [1733, -12.6],
 ];
 export const mayorAt = (f: number): CharState => {
   const mode = f < 301 ? "chat" : f < 633 ? "watch" : f < 902 ? "watch" : f >= 1531 ? "knock" : "idle";
@@ -401,11 +405,12 @@ const S1a = (f: number) => dolly([2, 0.5, 5.4], [2, 1.3, 2], pushK(f, 0, 0.0022)
 // S2: plaza wide — S2a dari tenggara atas (menara kiri, pompa + wali kota +
 // wanita kanan, rumah + pohon latar); S2b cut f=242 (akhir "cracks,"):
 // medium 3/4 wali kota + wanita di pompa, sudut geser ~60°.
-const S2a = (f: number) => dolly([16, 4, 15], [-8, 2.5, -8], pushK(f, 111, 0.0012), { fov: 46 });
-const S2b = (f: number) => dolly([12, 1.8, 9], [6.5, 1.2, 4.5], pushK(f, 242, 0.0015), { fov: 40 });
+const S2a = (f: number) => dolly([20, 5.5, 19], [-3, 2, -5], pushK(f, 111, 0.0012), { fov: 50 }); // QA still S2: wali kota terpotong tepi kiri, mixer menutupi pompa — kamera ditarik mundur + look ke tengah plaza
+const S2b = (f: number) => dolly([10.5, 1.9, 12], [6.8, 1.2, 5], pushK(f, 242, 0.0015), { fov: 44 }); // QA still S2b: wanita menutupi wali kota (kolinear) — kamera geser ke selatan supaya keduanya berdampingan
 // S3: mixer — 3/4 dari tenggara (pekerja mengaduk mixer, bakteri hijau
 // terlihat di beton basah, pompa di tepi kanan luar frame).
-const S3a = (f: number) => dolly([8.2, 1.9, 1.8], [4, 1.0, 0], pushK(f, 301, 0.0015), { fov: 40 });
+const S3a = (f: number) => dolly([8.8, 2.0, 2.6], [3.7, 1.0, 0.35], pushK(f, 301, 0.0015), { fov: 42 }); // QA still S3: pekerja terpotong tepi kiri — kamera mundur + look geser ke pekerja
+const S3b = (f: number) => dolly([-4.8, 1.6, -13.0], [-8, 1.4, -13.0], pushK(f, 383, 0.0012), { fov: 40 }); // QA ronde 2: kamera + titik tidur pindah ke celah antar-kolom (z=-13.0), bukan di balik kolom timur (-14)
 // S4: bakteri tidur -> bocor — S4a muka timur menara, titik-titik hijau
 // redup di beton (bakteri tidur, "Then the bacteria fell asleep..."); S4b
 // cut f=593 ("Years"): lewat jeruji — kamera di timur pagar jeruji (pagar
@@ -413,13 +418,13 @@ const S3a = (f: number) => dolly([8.2, 1.9, 1.8], [4, 1.0, 0], pushK(f, 301, 0.0
 // retakan, tetesan air di dinding belakang mereka. Pagar SENGAJA dilewati
 // garis pandang (foreground) — check-clearance.py mengecualikannya dari ray
 // check S4b, seperti saloonN di Video 68.
-const S4a = (f: number) => dolly([-4.7, 1.6, -10.8], [-8, 1.4, -14], pushK(f, 450, 0.0012), { fov: 40 });
+const S4a = (f: number) => dolly([-4.7, 1.6, -10.8], [-8, 1.4, -13.0], pushK(f, 450, 0.0012), { fov: 40 }); // QA ronde 2: look geser ke celah (z=-13.0) supaya titik tidur tidak di balik kolom timur
 const S4b = (f: number) => dolly([-1, 2.0, -10], [-5.6, 1.3, -13.1], pushK(f, 593, 0.0012), { fov: 40 });
 // S5: close-up kapur — 3/4 dari SELATAN (bukan frontal datar): retakan +
 // tetesan air di awal shot, lalu tangan tukang repair masuk dan melingkari
 // retakan, dinding menara mengisi frame, lingkaran kapur muncul mengikuti
 // tangan (chalkAt 748-786).
-const S5a = (f: number) => dolly([-4.6, 1.4, -16.8], [-7.9, 1.3, -13.6], pushK(f, 633, 0.002), { fov: 40 });
+const S5a = (f: number) => dolly([-4.8, 1.5, -13.2], [-7.8, 1.25, -13.2], pushK(f, 633, 0.002), { fov: 48 }); // QA ronde 3: look + fov digeser supaya wajah tukang repair utuh (sebelumnya terpotong tepi kanan)
 // S6: bor + air menyembur — S6a two-shot dari timur (tukang repair + wali
 // kota di dinding penuh lingkaran kapur); S6b cut f=850 ("rushed"): close-up
 // bor menembus dinding, air menyembur + SATU kick f850.
@@ -433,25 +438,29 @@ const S7b = (f: number) => dolly([9.8, 1.3, 7.8], [6.8, 0.5, 4.2], pushK(f, 993,
 // S8: close-up bor — 3/4 dari UTARA (geser ~90° dari S5 yang dari selatan):
 // mata bor di dinding, air merembes, kristal batu kapur tumbuh di retakan
 // (limestoneAt 1000-1200).
-const S8a = (f: number) => dolly([-5.0, 1.7, -10.6], [-7.8, 1.1, -13.6], pushK(f, 1052, 0.0018), { fov: 40 });
+// S8: kamera = S6b (TERBUKTI menampilkan bor di dada tukang repair).
+// Prop ["drill"] DICOBA lalu DIBATALKAN (QA ronde 2): mata bor ter-render
+// sebagai garis putih tapi badan/lengan tidak terlihat — penyebab belum
+// jelas, butuh debug toon.ts lebih lanjut; kartu Fx adalah cara kerja.
+const S8a = (f: number) => dolly([-4.8, 1.6, -10.8], [-7.9, 1.15, -13.7], pushK(f, 1052, 0.0018), { fov: 40 });
 // S9: CUTAWAY BERSIH — lurus ke muka timur menara (tanpa karakter, tanpa
 // pagar di frame: kamera di barat pagar), 6 lingkaran kapur di retakan,
 // retakan sudah terisi batu kapur (limestoneAt=1).
-const S9a = (f: number) => dolly([-5.5, 1.8, -14], [-8, 1.6, -14], pushK(f, 1205, 0.0012), { fov: 38 });
+const S9a = (f: number) => dolly([-4.8, 1.6, -12.8], [-8, 1.4, -12.8], pushK(f, 1205, 0.0012), { fov: 46 }); // QA ronde 2: look ke celah (z=-12.8, tengah cluster) — sebelumnya menatap kolom timur
 // S10: MACRO CUTAWAY — sangat dekat ke permukaan dinding: honeycomb beton +
 // bakteri hijau menyala + air biru mengalir di retakan + kristal batu kapur
 // putih menutup retakan (bacteriaAt=1, limestoneAt=1). Kamera 1,8 m dari
 // muka (≥1,5 m, lolos clearance).
-const S10a = (f: number) => dolly([-6.2, 1.5, -14], [-8, 1.4, -14], pushK(f, 1351, 0.0015), { fov: 38 });
+const S10a = (f: number) => dolly([-6.0, 1.5, -13.0], [-8, 1.4, -13.0], pushK(f, 1351, 0.0015), { fov: 38 }); // QA ronde 3: kamera lebih dekat supaya kartu macro mengisi frame (sebelumnya 40% frame dinding kosong)
 // S11: wali kota mengetuk — S11a 3/4 dari timur-laut: wali kota mengetuk
 // dinding (knockAt f1560/1574/1588), tukang repair tersenyum, bor di sisi;
 // S11b cut f=1662 ("Subscribe,"): sudut balik dari selatan, end card overlay
 // sudah naik.
-const S11a = (f: number) => dolly([-4.8, 1.8, -10.5], [-7.6, 1.3, -13.2], pushK(f, 1531, 0.0015), { fov: 40 });
+const S11a = (f: number) => dolly([-3.5, 1.9, -10.8], [-7.5, 1.3, -12.8], pushK(f, 1531, 0.0015), { fov: 44 }); // QA ronde 2: kamera mundur + look ke celah supaya wali kota (pindah ke -7.6,-12.6) + tukang repair sama-sama muat dan tidak di balik kolom
 const S11b = (f: number) => dolly([-5.0, 1.8, -16.8], [-7.5, 1.3, -13.1], pushK(f, 1662, 0.0015), { fov: 40 });
 // S12: golden hour + end card — CU pekerja tersenyum, menara golden hour di
 // belakang; hanya 22 f (ekor "day."), end card overlay sudah naik sejak 1662.
-const S12a = (f: number) => dolly([2, 1.8, 6.0], [2, 1.35, 2], pushK(f, 1711, 0.0018), { fov: 40 });
+const S12a = (f: number) => dolly([5, 1.8, 5], [0, 1.3, 0], pushK(f, 1711, 0.0018), { fov: 40 }); // QA still S12: menara tidak kelihatan — kamera geser tenggara, menara di latar barat-laut di belakang pekerja
 
 const CAMS: Record<number, Key[]> = {
   1: [{ f: 0, s: S1a }],
@@ -459,7 +468,10 @@ const CAMS: Record<number, Key[]> = {
     { f: 111, s: S2a },
     { f: 242, cut: true, s: S2b },
   ],
-  3: [{ f: 301, s: S3a }],
+  3: [
+    { f: 301, s: S3a },
+    { f: 383, cut: true, s: S3b },
+  ],
   4: [
     { f: 450, s: S4a },
     { f: 593, cut: true, s: S4b },
