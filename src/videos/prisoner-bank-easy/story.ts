@@ -372,14 +372,38 @@ const S4b = (f: number) => dolly([1.5, 2.4, -7.8], [-3, 1.0, -11.5], pushK(f, 51
 // lebih rendah dari S2 (sudut sama, ukuran beda 2 tingkat: wide -> close-up):
 // dinding tabung FOREGROUND, badan horizontal tahanan MIDGROUND, ujung
 // terowongan + karung terseret BACKGROUND.
-const S5a = (f: number) => dolly([50, 2.8, -16], [51, 2.2, -22], pushK(f, 599, 0.0015), { fov: 40 });
+const S5a = (f: number) => {
+  // PERBAIKAN 4 Des ~21:15 WIB (QA still f620/680/740 GAGAL): kamera lama statis
+  // sementara crawler menempuh 5 m (x 55->50) lewat jendela pandang ~2,5 m —
+  // tahanan tidak pernah utuh di terowongan (f620 kosong, f680 wajah di tepi,
+  // f740 badan di tepi). Kamera kini TRACKING: pos/look mengikuti crawlAt.
+  const tx = 55 - crawlAt(f) * 5;
+  return dolly([tx - 1, 2.8, -16], [tx, 2.2, -22], pushK(f, 599, 0.0015), { fov: 40 });
+};
 // S6: two-shot sel — dari selatan (straight-on): tahanan kiri dengan karung,
 // cellmate kanan menatap lebar; ranjang susun FOREGROUND kiri, jeruji BACKGROUND.
-const S6a = (f: number) => dolly([-3, 1.7, -6.5], [-3, 1.1, -11], pushK(f, 757, 0.002), { fov: 40 });
+const S6a = (f: number) => dolly([-2.0, 1.7, -6.5], [-2.0, 1.1, -11], pushK(f, 757, 0.002), { fov: 53 });
+// PERBAIKAN 4 Des ~21:15 WIB (QA still f780/800/830 GAGAL): kamera lama menatap
+// x -3 (tahanan) dengan fov 40 — jendela di z -11 hanya ~1,85 m, cellmate di
+// x -1,5 jatuh 0,6 m di luar tepi kanan, jadi two-shot hanya berisi 1 orang.
+// Kamera digeser ke tengah pasangan (-2,25) + fov 53 (lebar ~2,5 m): tahanan
+// kiri, cellmate kanan, karung di tengah — semua masuk frame.
+// KOREKSI 4 Des ~21:30 WIB (verifikasi v6): di -2,25 wajah tahanan masih
+// setengah tertutup tiang ranjang foreground (parallax) — geser ke -2,0 supaya
+// tiang bergeser ke barat relatif terhadap tahanan dan wajahnya bersih.
 // S7: S7a (f850-914) kasur — 3/4 dari tenggara, dekat: kasur FOREGROUND,
 // tahanan MIDGROUND, dinding sel BACKGROUND; S7b (f914-981, CUT) malam —
 // low angle dari barat-laut, lampu redup, tahanan menggali lagi.
-const S7a = (f: number) => dolly([-1.2, 1.6, -8.2], [-4.5, 0.6, -11], pushK(f, 850, 0.0018), { fov: 40 });
+const S7a = (f: number) => dolly([1.5, 1.8, -7.8], [-3.75, 0.7, -11], pushK(f, 850, 0.0018), { fov: 53 });
+// PERBAIKAN 4 Des ~21:15 WIB (QA still f860/880 GAGAL): kamera lama menatap
+// kasur (x -4,5) dengan fov 40 — tahanan di x -3 jatuh di luar tepi kanan,
+// jadi kasur terangkat melayang tanpa ada yang menyentuh. Kamera mundur +
+// fov 53 (lebar ~3 m): kasur + tahanan sama-sama masuk frame.
+// KOREKSI 4 Des ~21:30 WIB (verifikasi v7 GAGAL): kamera mundur itu (z -6,0)
+// jatuh di selatan jeruji sel — jeruji memenuhi 2/3 frame, tahanan terpotong
+// di tepi kanan, kasur tertutup jeruji. Kamera baru dari TIMUR-LAUT seperti
+// S4b (terbukti lolos): membidik lewat pintu yang terbuka, bukan lewat
+// jeruji — kasur + tangan + tahanan + bundel uang semua kelihatan.
 const S7b = (f: number) => dolly([-5.5, 1.2, -8.5], [-3, 0.8, -11], pushK(f, 914, 0.0015), { fov: 40 });
 // S8: S8a (f981-1070) koridor wide dari barat (28mm): penjaga berbaris
 // dari timur ke barat MENDEKATI kamera, pintu sel + jeruji FOREGROUND/BACKGROUND; S8b
@@ -407,7 +431,13 @@ const S10c = (f: number) => dolly([0, 1.9, -8.0], [-3, 0.9, -11], pushK(f, 1526,
 // penjaga membawa kotak makan siang keluar gerbang, tembok + menara jaga
 // BACKGROUND; S11b (f1706-1814, CUT) sel medium dari tenggara: dua tumpukan
 // uang di ranjang + kalender di dinding.
-const S11a = (f: number) => dolly([6, 2.2, 4.5], [0, 1.2, -2], pushK(f, 1580, 0.0008), { fov: 46 });
+const S11a = (f: number) => dolly([8, 2.6, 5.5], [2.4, 1.2, -3.1], pushK(f, 1580, 0.0008), { fov: 46 });
+// PERBAIKAN 4 Des ~21:15 WIB (QA still f1620/1650 GAGAL): kamera lama menatap
+// (0,-2) sementara penjaga berjalan (0,-5,5)->(4,75,-0,75) — di tengah jalan
+// mereka sudah 18 derajat di luar sumbu pandang (setengah fov horizontal
+// ~13,4 derajat), jadi keluar frame (f1620 satu penjaga di tepi, f1650 jalan
+// kosong). Kamera kini membidik tengah jalur (2,4,-3,1) dari tenggara: gerbang
+// + kedua penjaga + kotak makan siang masuk frame sepanjang jalan.
 const S11b = (f: number) => dolly([-1.0, 1.8, -7.2], [-3.2, 0.9, -11], pushK(f, 1706, 0.0015), { fov: 40 });
 // S12: CU tahanan tersenyum — CAM03 slow push-in dari barat-daya (sudut beda
 // dari S11b ~60°); end card overlay dari 1831 (bar kompak di bawah supaya

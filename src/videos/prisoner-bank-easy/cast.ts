@@ -411,13 +411,32 @@ const drawCashBundle = (p: Pen) => {
 /** the mattress (S7a lift / S9a flip) — canvas 400x200, side view: kasur
  *  biru-abu + garis ticking + bantal di kiri. lift01: ujung kanan terangkat;
  *  flip01: berputar terbalik (menunjukkan bawahnya KOSONG). */
-const drawMattress = (lift01: number, flip01: number) => (p: Pen) => {
+const drawMattress = (lift01: number, flip01: number, hands01 = 0) => (p: Pen) => {
+  // PERBAIKAN 4 Des ~21:15 WIB (QA still S7a f860/880 GAGAL): kasur terangkat
+  // melayang tanpa penyentuh karena tahanan di luar frame — kini ada TANGAN
+  // menggenggam tepi kasur + lengan ke arah tahanan (pola drawLunchBox).
+  // CATATAN PENTING (koreksi 4 Des ~21:35 WIB): JANGAN ubah tanda sudut lift!
+  // ang = -(lift*0.45) SUDAH menaikkan ujung TIMUR (ke arah tahanan di x -3);
+  // still lama yang tampak "ujung barat naik" itu efek cermin — kartu kasur
+  // menghadap utara, kamera selatan melihat sisi belakangnya. Sekali dibalik
+  // jadi +0.45, ujung timur malah turun ke balik ranjang (w7: kasur hilang).
+  // hands01 = 1 HANYA untuk S7a tuck — kasur "tossed" S4b/S8b tidak pakai
+  // tangan (tidak ada yang memegang kasur yang dilempar).
   const ang = -(lift01 * 0.45 + flip01 * 2.7);
   p.rot = [ang, 50, 130];
   p.poly([[30, 80], [370, 80], [370, 130], [30, 130]], "#7a8aa0", 5); // kasur
   p.poly([[30, 80], [370, 80], [370, 96], [30, 96]], "#8fa0b8", 3); // sisi atas
   for (const x of [90, 150, 210, 270, 330]) p.stroke([[x, 82], [x, 128]], 3, "rgba(255,255,255,0.35)"); // ticking
   p.ell(70, 68, 42, 16, "#efe8d2", 4); // bantal
+  if (hands01 > 0.5 && lift01 > 0.3) {
+    // tangan menggenggam tepi timur kasur yang terangkat + lengan ke tahanan
+    p.stroke([[345, 78], [385, 30]], 12, "#f5f5f5"); // lengan (baju garis)
+    p.stroke([[330, 82], [365, 38]], 12, "#f5f5f5"); // lengan kedua
+    p.ell(342, 82, 20, 13, "#ffe2c2", 4); // tangan 1 menggenggam tepi
+    p.ell(360, 76, 20, 13, "#ffe2c2", 4); // tangan 2 menggenggam tepi
+    for (let i = -1; i <= 1; i++) p.stroke([[334, 78 + i * 7], [350, 78 + i * 7]], 3, "#d8a06a"); // jari 1
+    for (let i = -1; i <= 1; i++) p.stroke([[352, 72 + i * 7], [368, 72 + i * 7]], 3, "#d8a06a"); // jari 2
+  }
   p.rot = null;
 };
 /** the lunch box (S11a) — canvas 300x200: kotak makan siang logam + latch;
@@ -598,7 +617,7 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
         prisoner(cam, t, f, out, "neutral");
         {
           const m = mattressAt(f);
-          out.fx.push({ key: `mattressLift${Math.round(m * 12)}`, cw: 400, ch: 200, draw: drawMattress(m, 0),
+          out.fx.push({ key: `mattressLift${Math.round(m * 12)}`, cw: 400, ch: 200, draw: drawMattress(m, 0, 1),
             x: -4.5, y: 0.6, z: -11, w: 1.6, h: 0.8 });
           if (m > 0.3) {
             out.fx.push({ key: "bundleUnder", cw: 200, ch: 120, draw: drawCashBundle,
