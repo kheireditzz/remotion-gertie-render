@@ -1,0 +1,29 @@
+name: Publish Tsunami MP4 Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download artifact from Run #2
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh run download 47278035956 -R ${{ github.repository }} -n tsunami-easy-720p -D out
+          ls -lh out/tsunami-easy-720p.mp4
+
+      - name: Upload to public GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view tsunami-latest -R ${{ github.repository }} >/dev/null 2>&1; then
+            gh release upload tsunami-latest out/tsunami-easy-720p.mp4 -R ${{ github.repository }} --clobber
+          else
+            gh release create tsunami-latest out/tsunami-easy-720p.mp4 -R ${{ github.repository }} --title "Tsunami Easy 720p" --notes "Tsunami 3D Stickmen MP4"
+          fi
