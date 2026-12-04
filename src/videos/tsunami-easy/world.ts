@@ -226,9 +226,9 @@ export class World {
     this.floodMesh.receiveShadow = true;
     R.add(this.floodMesh);
 
-    const faultMat = twoTone(new THREE.MeshLambertMaterial({ color: "#685c4e" }));
-    this.faultPlate = new THREE.Mesh(new THREE.BoxGeometry(50, 8, 22), faultMat);
-    this.faultPlate.position.set(0, -5, -52);
+    const faultMat = twoTone(new THREE.MeshLambertMaterial({ color: "#9c7b56" }));
+    this.faultPlate = new THREE.Mesh(new THREE.BoxGeometry(28, 7, 18), faultMat);
+    this.faultPlate.position.set(0, -1.2, -52);
     this.faultPlate.castShadow = this.faultPlate.receiveShadow = true;
     R.add(this.faultPlate);
 
@@ -304,7 +304,7 @@ export class World {
     this.oceanMesh.position.set(0, st.seaLevel, st.shoreZ + 2);
     this.floodMesh.visible = st.floodY > 0.05;
     this.floodMesh.position.set(0, st.floodY - 0.2, 0);
-    this.faultPlate.position.y = -5 + st.faultLift;
+    this.faultPlate.position.y = -1.2 + st.faultLift;
 
     this.waveGroup.visible = st.waveLive;
     this.waveGroup.position.set(0, Math.max(0.2, st.waveH * 0.45), st.waveZ);
