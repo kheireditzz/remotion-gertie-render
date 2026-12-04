@@ -471,7 +471,7 @@ export type Arms = [P2[], P2[]];
  *  around a pivot in front of the shoulder, matching the 3D crank arm (Video 18, Nancy Johnson).
  *  Tunguska additions: "paper" (a broadsheet newspaper held up to read), "notebook" (a
  *  scientist's field notebook held open), "chest" (a hand pressed to his own shirt — heat). */
-export type Prop = null | "icecream" | "shako" | "paper" | "notebook" | "chest" | ["hammer", number] | ["knife", number] | ["crank", number];
+export type Prop = null | "icecream" | "shako" | "paper" | "notebook" | "chest" | ["hammer", number] | ["knife", number] | ["crank", number] | ["raise", number]; // "raise": tangan kosong naik 0 (bawah) .. 1 (atas) — tanpa gambar benda di tangan (Anatoly angkat pel, Video 70 v2)
 
 const BUILD: Record<Build, { a: number; torso: number; legs: number; tw: number }> = {
   adult: { a: 118, torso: 1.1, legs: 1.4, tw: 0.8 },
@@ -690,6 +690,10 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
         p.band(Rh([[hx, hy + 12 * u], [hx, hy - 16 * u]]), "#5a3a22", 5 * u, 1.5 * u, "round");
         p.poly(Rh([[hx - 7 * u, hy - 16 * u], [hx + 7 * u, hy - 16 * u], [hx + 3 * u, hy - 52 * u], [hx - 1 * u, hy - 58 * u]]), "#c9ccd2", 2 * u);
         p.dot(hx, hy, 5.5 * u);
+      } else if (prop[0] === "raise") {
+        // tangan kosong terangkat (pel digambar sebagai kartu Fx terpisah di
+        // cast.ts) — JANGAN gambar palu di tangan (cabang else di bawah).
+        p.dot(hx, hy, 5.5 * u);
       } else {
         p.band(Rh([[hx, hy + 12 * u], [hx, hy - 44 * u]]), "#8a5a34", 5 * u, 1.5 * u, "round");
         p.poly(Rh([[hx - 12 * u, hy - 58 * u], [hx + 20 * u, hy - 58 * u], [hx + 20 * u, hy - 42 * u], [hx - 12 * u, hy - 42 * u]]), "#7d848c", 2.2 * u);
@@ -764,9 +768,10 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
     nearFwd = nL.x / (S / 2);
   } else if (mode === "push") {
     hipY = ankY - 0.87 * legLen;
-    // wide braced lunge (the Boulder Problem karate kick): back leg stretched
-    // far behind, front leg far forward, both feet planted
-    legs.push({ ank: [300 - 0.62 * legLen, ankY], pitch: rad(-8), near: false }, { ank: [300 + 0.45 * legLen, ankY], pitch: 0, near: true });
+    // kaki PARALEL selebar bahu (deadlift / angkat tegak): v1 lunge lebar
+    // (kaki belakang -0,62, depan +0,45) terbaca split-stance di S8 dan
+    // melempar satu kaki diagonal biru melintasi bar di S7 (f31).
+    legs.push({ ank: [300 - 0.28 * legLen, ankY], pitch: rad(-8), near: false }, { ank: [300 + 0.28 * legLen, ankY], pitch: 0, near: true });
     lean = 14 * pose;
   } else if (mode === "ride") {
     // mounted rider (S6 Slow Eddie): DUDUK JELAS di pelana — pinggul di

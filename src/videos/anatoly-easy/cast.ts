@@ -223,7 +223,7 @@ const ANATOLY_O: Outfit = { jacket: "#2f6fb5", pants: "#2f6fb5", boots: "#2a2a30
   pocket: "#1e4a7a" }; // overall cleaner: saku dada + kancing — profesi terbaca 1 dtk
 /** Vladimir the competitor (S8 only): singlet merah + sabuk kulit + tanpa topi.
  *  Hard cut menyembunyikan ganti baju (aturan kontinuitas). */
-const ANATOLY_COMP_O: Outfit = { jacket: "#c8352c", pants: "#3b3f52", boots: "#1a1a1a", hat: "hair", hair: "#2a2018", belt: "#6a4a2a", buttons: "#ffffff", skin: "#ffe2c2" };
+const ANATOLY_COMP_O: Outfit = { jacket: "#c8352c", pants: "#3b3f52", boots: "#1a1a1a", hat: "hair", hair: "#2a2018", sash: "#6a4a2a", buttons: "#ffffff", skin: "#ffe2c2" }; // v2: sash (HORIZONTAL di pinggang) — toon.ts menggambar `belt` DIAGONAL dari dagu (selempang), bukan sabuk angkat
 /** The giant bodybuilder (S6/S7): torso BESAR (build "stout"), kaos ketat merah,
  *  kepala botak + kumis. Dua kali ukuran Anatoly — "men lifting twice his size". */
 const GIANT_O: Outfit = { jacket: "#c8352c", pants: "#3b3f52", boots: "#1a1a1a", hat: "hair", hair: "#1a1210", moustache: "#1a1210", skin: "#e8b88a", build: "stout",
@@ -257,7 +257,7 @@ const KID_O = (v: number): Outfit => ({
  *  kartu 2D: karakter menghadap kamera). Mopping: mode "stand", mop Fx di
  *  tangan (cast.ts bawah), kepala pel MENYENTUH lantai (y=0,675, h=1,35).
  *  Lifting: mode "push" (hinged, tangan ke bar). Competition: singlet + belt. */
-const anatoly = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, opts: { look?: number; blink?: number | boolean; headTilt?: number; comp?: boolean; push?: number } = {}) => {
+const anatoly = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, opts: { look?: number; blink?: number | boolean; headTilt?: number; comp?: boolean; push?: number; raise?: number } = {}) => {
   const swaps = [LAUGH_END / FPS, THEN / FPS, PICKED / FPS, SMILED / FPS, LIFTED / FPS, BUT / FPS, MOP_LINE / FPS, SUBSCRIBE / FPS];
   const at = anatolyAt(f);
   const blink = opts.blink !== undefined ? opts.blink : lidAt(t, 6800, swaps);
@@ -282,7 +282,9 @@ const anatoly = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, opt
     }
     out.places.push(person(cam, { i: 6800, o: comp ? ANATOLY_COMP_O : ANATOLY_O, okey: comp ? "vladComp" : "anatoly" }, at.x, 0, at.z, view,
       { mode: at.moving ? "march" : "stand", expr, blink, headTilt: opts.headTilt ?? 0, look: opts.look ?? 0,
-        prop: null, phase: at.phase },
+        // raise: lengan kanan naik mulus 0..1 (prop "raise" di toon.ts — tangan
+        // kosong, tanpa gambar palu). Dipakai S10 saat pel diangkat jadi trofi.
+        prop: opts.raise !== undefined ? ["raise", 1 - opts.raise] : null, phase: at.phase },
       { mode: "march", phase: at.phase, stride: 1 }));
   }
   blob(out, at.x, 0, at.z);
@@ -372,17 +374,14 @@ const drawMopTrophy = (p: Pen) => {
     p.stroke([[100, fy], [140, fy]], 4, "#d8a06a");
   }
 };
-/** ONE hand gripping the bar (S7a CU): telapak + jari melingkari batang baja
- *  + lengan biru masuk dari kanan-bawah. Kanvas 400x240: bar horizontal
- *  y=120, tangan di tengah. Ini yang menjual "with one hand". */
+/** ONE hand gripping the bar (S7a CU): telapak + jari melingkari batang baja.
+ *  Kanvas 400x240: bar 3D di y~0,275 (jari sampai y~0,27 = melingkari bar
+ *  3D itu). v2: batang baja + lengan biru lukis DIHAPUS dari kartu — bar
+ *  lukis itu dobel dengan bar 3D (dua bar miring beda arah) dan lengan
+ *  lukisnya terbaca sebagai "bentuk biru aneh" melayang di bawah tangan
+ *  (f31). Yang tersisa hanya tangan; lengan Anatoly yang asli (push mode)
+ *  mencapai bar yang sama. */
 const drawGripHand = (p: Pen) => {
-  // batang baja horizontal + marka merah
-  p.stroke([[20, 120], [380, 120]], 16, "#9a9aa2");
-  p.stroke([[20, 114], [380, 114]], 4, "#e8e8f2");
-  p.stroke([[180, 112], [220, 112]], 18, "#c8352c");
-  // lengan (overall biru) masuk dari kanan-bawah ke telapak
-  p.stroke([[330, 230], [240, 150]], 34, "#2f6fb5");
-  p.stroke([[330, 230], [240, 150]], 30, "#2a5a92");
   // telapak di ATAS bar + 4 jari melingkari bar (terlihat di bawah bar)
   p.ell(215, 108, 34, 26, "#ffe2c2", 4);
   for (let i = 0; i < 4; i++) {
@@ -466,17 +465,22 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       // hook: Anatoly BIG in the middle, laughing crowd behind him.
       const at = anatolyAt(f);
       anatoly(cam, t, f, out, "neutral");
-      // carried diagonally while walking (rot -0.3): head clear of the floor,
-      // hands on the handle — never dragging, never floating level.
+      // carried at his LEFT hand (x+0.30 = jarak jangkau lengan, dulu +0.5 —
+      // gagang lewat 0,5 m dari badan jadi tangan lukis di kartu terbaca milik
+      // orang lain), di bidang badannya (z+0.1, dulu +0.35 = di belakang,
+      // tertutup kerumunan depan), tangan lukis di y 0,9-1,06 = tinggi tangan
+      // menggantungnya (~0,95). rot -0.3: kepala pel terangkat dari lantai.
       out.fx.push({ key: "mopHook", cw: 240, ch: 640, draw: drawMop,
-        x: at.x + 0.5, y: 1.0, z: at.z + 0.35, w: 0.42, h: 1.12, rot: -0.3 });
+        x: at.x + 0.3, y: 0.9, z: at.z + 0.1, w: 0.42, h: 1.12, rot: -0.3 });
       // the bucket in his OTHER hand (gagang digenggam — kontak kelihatan).
       out.fx.push({ key: "bucketHook", cw: 240, ch: 320, draw: drawBucket,
-        x: at.x - 0.55, y: 0.75, z: at.z + 0.35, w: 0.4, h: 0.55 });
+        x: at.x - 0.4, y: 0.75, z: at.z + 0.1, w: 0.4, h: 0.55 });
       // 6 bodybuilders laughing FLANKING the door path (stills QA: the old spots
       // z=-2..-7 were BEHIND the S1 camera, which looks south at the door — the
       // hook showed an empty gym. These sit on the sightline, x -1.2..2.2, z 5.6..7.8).
-      [[-0.8, 7.0], [1.5, 7.2], [-0.2, 5.6], [2.2, 6.2], [-1.2, 6.0], [0.8, 7.8]].forEach(([x, z], k) =>
+      // v2: k5 (0.8,7.8) digeser ke (1.8,7.8) — dia berdiri TEPAT di garis pel
+      // (x+0.5) dan pel terbaca di tangannya (f2/g1.5).
+      [[-0.8, 7.0], [1.5, 7.2], [-0.2, 5.6], [2.2, 6.2], [-1.2, 6.0], [1.8, 7.8]].forEach(([x, z], k) =>
         bodybuilder(cam, t, f, out, k, x, z, "laugh"));
       break;
     }
@@ -489,14 +493,19 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       if (lifting) anatoly(cam, t, f, out, "smile", { push: 0.6 - 0.6 * liftAt(f) });
       else anatoly(cam, t, f, out, f >= 205 ? "smile" : "neutral");
       out.fx.push({ key: "mopWalk", cw: 240, ch: 640, draw: drawMop,
-        x: at.x + 0.5, y: 1.0, z: at.z + 0.35, w: 0.42, h: 1.12, rot: -0.3 });
+        // v2: menempel di sisi badan (x+0.15, z-0.25 ke arah barbel) — dulu
+        // +0.5/+0.35: pel melayang 0,5 m dari badan dengan tangan lukis tanpa
+        // lengan (g6.5/g7.5). y 0.9: tangan lukis di 0,9-1,11 = tangan aslinya.
+        x: at.x + 0.15, y: 0.9, z: at.z - 0.25, w: 0.42, h: 1.12, rot: -0.15 });
       // ember DITARUH ke lantai sebelum lift (f 180-192, pas sebelum "picked"
       // 188) — bukan hilang mendadak: y 0,75 (dibawa) -> 0,30 (di lantai).
       const bkY = f < 180 ? 0.75 : f < 192 ? 0.75 - 0.45 * smooth((f - 180) / 12) : 0.30;
       out.fx.push({ key: "bucketWalk", cw: 240, ch: 320, draw: drawBucket,
-        x: at.x - 0.55, y: bkY, z: at.z + 0.35, w: 0.4, h: 0.55 });
-      // 10+ people in the wide: the full gym crowd, laughing
-      CROWD.forEach(([x, z], k) => bodybuilder(cam, t, f, out, k, x, z, f >= 188 ? "shock" : "laugh"));
+        x: at.x - 0.4, y: bkY, z: at.z - 0.25, w: 0.4, h: 0.55 });
+      // gym crowd BEHIND the platform only (z<3): v2 S2 camera moved south to
+      // z=6.2, so the old z 5..7 spots would stand ON the lens. North crowd
+      // stays visible in the background beyond the platform.
+      CROWD.filter(([, z]) => z < 3).forEach(([x, z], k) => bodybuilder(cam, t, f, out, k, x, z, f >= 188 ? "shock" : "laugh"));
       break;
     }
     case "name": {
@@ -506,8 +515,10 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       // standing with the mop planted: head ON the floor (y=0.675, h=1.35 ->
       // strings end at y~0.07), handle up, hands on the grip. (stills QA: the
       // mop stood 0.5 m away from him, alone — now at his hand, leaning in.)
+      // v2: pel menempel di tangan (x 0.20, z 0.30 — dulu 0.32/-0.1, berdiri
+      // sendiri 0,5 m dari badan dengan tangan lukis melayang, f12).
       out.fx.push({ key: "mopName", cw: 240, ch: 640, draw: drawMop,
-        x: 0.32, y: 0.675, z: -0.1, w: 0.42, h: 1.35, rot: 0.12 });
+        x: 0.2, y: 0.675, z: 0.3, w: 0.42, h: 1.35, rot: 0.12 });
       // crowd ON the S3 camera axis (stills QA: the wide CROWD spots fell
       // outside the narrow 9:16 horizontal fov — only 1 far bodybuilder showed.
       // These 5 stand behind the platform, on the sightline, laughing.)
@@ -524,11 +535,11 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
         out.fx.push({ key: "hammer", cw: 200, ch: 200, draw: drawHammer,
           x: -43.4, y: 1.0, z: 30.4, w: 0.35, h: 0.35 });
       } else {
-        // belt held out at CHEST height, both hands on it (stills QA: y=1.25 put
-        // the strap across his face, hiding the grin).
+        // v2: sabuk di DADA (y=0.85, dulu 1.0 = setinggi dagu/mulut remaja,
+        // f18) + lebih sempit (w 0.6) supaya tidak menutup wajah.
         teen(cam, t, f, out, "grin", 0.5);
         out.fx.push({ key: "belt", cw: 400, ch: 200, draw: drawBelt,
-          x: -43.5, y: 1.0, z: 30.4, w: 0.7, h: 0.3 });
+          x: -43.4, y: 0.85, z: 30.5, w: 0.6, h: 0.3 });
       }
       // 2 village kids watch, laughing
       [[-43.3, 31.8], [-46, 33]].forEach(([x, z], k) => {
@@ -632,14 +643,17 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
     case "trophy": {
       // S10: arc + rise — Anatoly raises the mop like a trophy
       // ("I train only with mop!"), crowd cheers, sparkles at the mop head.
-      anatoly(cam, t, f, out, "grin", { headTilt: 0.1 });
+      // v2: lengan kanan NAIK BERSAMA pel (raise=mr — dulu lengan turun,
+      // pel melayang di tangan orang lain, g58.5). Gagang pel di tangan yang
+      // terangkat: x 0.35, z 0.5 (di bidang badannya, menghadap kamera);
+      // grip lukis di y = my-0.23 -> 0,92..1,42 m mengikuti tangan naik.
       const mr = mopRaiseAt(f);
-      const my = 0.9 + mr * 1.3;
-      out.fx.push({ key: `mopTrophy${Math.round(mr * 12)}`, cw: 240, ch: 640, draw: drawMopTrophy,
-        x: 0.55, y: my, z: 0.0, w: 0.42, h: 1.12, rot: (1 - mr) * 0.5 });
+      anatoly(cam, t, f, out, "grin", { headTilt: 0.1, raise: mr });
+      const my = 1.15 + mr * 0.5;      out.fx.push({ key: `mopTrophy${Math.round(mr * 12)}`, cw: 240, ch: 640, draw: drawMopTrophy,
+        x: 0.35, y: my, z: 0.5, w: 0.42, h: 1.12, rot: (1 - mr) * 0.5 });
       if (mr > 0.8) {
         out.fx.push({ key: "trophyBurst", cw: 240, ch: 240, draw: (p) => fxBurst(p, mr, "#ffd24a", 10, 14, 70),
-          x: 0.55, y: my + 1.0, z: 0.0, w: 0.6, h: 0.6 });
+          x: 0.35, y: my + 1.0, z: 0.5, w: 0.6, h: 0.6 });
       }
       CROWD.slice(0, 10).forEach(([x, z], k) => bodybuilder(cam, t, f, out, 40 + k, x, z, "laugh", 1));
       break;
