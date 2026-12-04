@@ -5,7 +5,9 @@
 // boxes, green scribbles, the note, Jimmy the beetle, red ceiling lamp.
 // The door swings per doorOpen, the screen swaps state per screenState, the
 // boxes scale in, Jimmy walks the floor, the red lamp glows while the lights
-// are out. No DOF, no bloom, MSAA 0, shadow map 1024.
+// are out. TEMPLATE UPGRADE (5 Des 2026, ported from Video 75): ACES + MSAA 4 +
+// GTAO (N8AO) + shadow map 4096 + PMREM environment from the sky (see
+// WouldYouTakeThisChallengeEasy.tsx + applySkyEnvironment below).
 // STANDAR VISUAL — VIDEO REFERENSI REL KERETA + ES PUTER: tekstur per benda,
 // satu cahaya hangat + bayangan lembut, kedalaman berlapis (foreground
 // perabot -> midground karakter -> background dinding/layar), karakter BESAR
@@ -36,6 +38,7 @@ export class World {
   private hemi: THREE.HemisphereLight; private sun: THREE.DirectionalLight; private fill: THREE.DirectionalLight;
   private redLight: THREE.PointLight;
   private sky: THREE.Mesh; private skyMat: THREE.ShaderMaterial;
+  private pmrem: THREE.PMREMGenerator | null = null; private envRT: THREE.WebGLRenderTarget | null = null; private envKey = "";
   private fog = new THREE.Fog("#efe8dc", 25, 600);
   private sunCache = new Map<number, THREE.Vector3>();
   private field: ReturnType<typeof buildChallenge>;
@@ -69,7 +72,7 @@ export class World {
     this.hemi = new THREE.HemisphereLight("#f2ecdf", "#d8cfc0", 1.2);
     this.sun = new THREE.DirectionalLight("#fff2dd", 2.6);
     this.sun.castShadow = true;
-    this.sun.shadow.mapSize.set(1024, 1024); // EASY: 1024 shadow map
+    this.sun.shadow.mapSize.set(4096, 4096); // TEMPLATE UPGRADE: 4096 shadow map (was 1024)
     this.fill = new THREE.DirectionalLight("#9fb8ff", 0.35);
     // the red ceiling lamp light: only on while the lights are out (S6a)
     this.redLight = new THREE.PointLight("#ff5a3a", 0, 10, 1.5);
@@ -106,6 +109,26 @@ export class World {
     return this.actors[i];
   }
   private fx(i: number) { while (this.fxs.length <= i) this.fxs.push(new Fx(this.root)); return this.fxs[i]; }
+
+  /** PMREM environment from the sky dome itself (template upgrade: ACES + PMREM).
+   *  Regenerates only when the light preset changes; call after update() so the sky
+   *  uniforms are current. The dome clone is put on layer 0 (the PMREM cube camera
+   *  does not have the NOINK layer) and centred on the origin; far 2000 covers the
+   *  r=1100 dome. NOTE: twoTone materials zero their indirect term, so the env only
+   *  lights non-twoTone (Standard/Lambert) materials. Ported from Video 75. */
+  public applySkyEnvironment(renderer: THREE.WebGLRenderer, scene: THREE.Scene, lightKey: string): void {
+    if (this.envKey === lightKey && this.envRT) { scene.environment = this.envRT.texture; return; }
+    this.pmrem ??= new THREE.PMREMGenerator(renderer);
+    const skyScene = new THREE.Scene();
+    const dome = this.sky.clone();
+    dome.position.set(0, 0, 0);
+    dome.layers.set(0);
+    skyScene.add(dome);
+    this.envRT?.dispose();
+    this.envRT = this.pmrem.fromScene(skyScene, 0.04, 0.1, 2000);
+    scene.environment = this.envRT.texture;
+    this.envKey = lightKey;
+  }
 
   update(id: number, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Scene) {
     const t = f / FPS, s = SHOTS[id - 1];

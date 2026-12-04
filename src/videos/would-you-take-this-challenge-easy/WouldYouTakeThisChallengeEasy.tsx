@@ -3,8 +3,11 @@
 // (WouldYouTakeThisChallengeEasy, 720x1280, 30 fps, 2060 frames). Our version
 // of the Ricks Clips Short "Would You Take This Challenge?" — same beats, same
 // shots, our stickman characters, our 3D white room, our voice (Miles 135).
-// Simplified from Apollo13Short: NO lens blur / DOF, NO bloom, MSAA 0, shadow map 1024, no Kenney kit loading.
-// Post chain: InkPass (world ink lines, own pass) -> [NEUTRAL tone mapping + colour grade], MSAA 0.
+// Simplified from Apollo13Short: NO lens blur / DOF, NO bloom, no Kenney kit loading.
+// TEMPLATE UPGRADE (5 Des 2026, ported from Video 75 WhatWasInTheSandEasy —
+// rollout disetujui Kondo 5 Des ~01:54 WIB, STANDAR WAJIB): ACES tone mapping
+// + MSAA 4 + GTAO (N8AO) + shadow map 4096 + PMREM environment from the sky.
+// Post chain: InkPass (world ink lines, own pass) -> [GTAO -> ACES tone mapping + colour grade], MSAA 4.
 // One three.js world (world.ts) posed per frame from the story timeline (story.ts).
 // Place changes are HARD CUTS (reference style); no crossfade. No barrel
 // vignette in this video (no long POV shot).
@@ -13,7 +16,7 @@ import type { PerspectiveCamera } from "three";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
-import { EffectComposer } from "@react-three/postprocessing";
+import { EffectComposer, N8AO } from "@react-three/postprocessing";
 import { ToneMappingEffect, ToneMappingMode } from "postprocessing";
 import { World } from "./world";
 import { InkPass, noInkFallback } from "./ink";
@@ -24,22 +27,24 @@ export const WOULD_YOU_TAKE_THIS_CHALLENGE_EASY_FRAMES = TOTAL;
 
 const Inner: React.FC<{ id: number }> = ({ id }) => {
   const f = useCurrentFrame();
-  const { camera, scene } = useThree();
+  const { camera, scene, gl } = useThree();
   const world = useMemo(() => new World(), []);
   const fx = useMemo(() => ({
     ink: new InkPass(scene, camera as PerspectiveCamera),
-    tone: new ToneMappingEffect({ mode: ToneMappingMode.NEUTRAL }),
+    tone: new ToneMappingEffect({ mode: ToneMappingMode.ACES_FILMIC }),
     grade: new GradeEffect(GRADES.day, GRADE_STRENGTH.day),
   }), [camera, scene]);
   const post = useMemo(() => (
-    <EffectComposer multisampling={0}>
+    <EffectComposer multisampling={4}>
       <primitive object={fx.ink} dispose={null} />
+      <N8AO quality="performance" intensity={1} aoRadius={2} distanceFalloff={1} />
       <primitive object={fx.tone} dispose={null} />
       <primitive object={fx.grade} dispose={null} />
     </EffectComposer>
   ), [fx]);
   const cam = camera as PerspectiveCamera;
   world.update(id, f, cam, scene);
+  world.applySkyEnvironment(gl, scene, SHOTS[id - 1].light);
   noInkFallback(world.root);
   gradeFor(fx.grade, SHOTS[id - 1].light);
   return (
