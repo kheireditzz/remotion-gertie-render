@@ -239,6 +239,27 @@ export class Strand {
   }
 }
 
+/** 2D distance from a point (x,z) to a segment (ax,az)-(bx,bz) */
+const segDist2 = (x: number, z: number, ax: number, az: number, bx: number, bz: number) => {
+  const dx = bx - ax, dz = bz - az, L2 = dx * dx + dz * dz;
+  let t = L2 > 0 ? ((x - ax) * dx + (z - az) * dz) / L2 : 0;
+  t = Math.max(0, Math.min(1, t));
+  return Math.hypot(x - (ax + t * dx), z - (az + t * dz));
+};
+/** keep the shared SW->NE wide-shot sightlines clear (S1b/S5a/S6a all look
+ *  north-east across the field from the south-west). A "fat" tree at ~(-15,35)
+ *  stood dead-centre in S1b (and crowded the left edge of S5a/S6a) in the
+ *  first render (run 47263162636): the direct addVeg() calls below never
+ *  check inTheWay, so a tree can stand on a camera ray — only the exact
+ *  centre line is culled for Kenney props. Radius 5 m covers the canopy
+ *  (fat trees: canopy radius ~0.44*h, h up to 6 m). Same pattern as the
+ *  monument-plaza exclusion below (draw x/z/h first so the rng stream
+ *  stays in sync). */
+const inWideCorridor = (x: number, z: number) =>
+  segDist2(x, z, -28, 42, 15, 20) < 5 ||
+  segDist2(x, z, -30, 45, 15, 28) < 5 ||
+  segDist2(x, z, -22, 40, 10, 22) < 5;
+
 // ---------------- set dressing around the lens ----------------
 /** a sight line of the film: from the lens toward the shot's subject, `len` along d (d has unit forward component) */
 export type Ray = { o: THREE.Vector3; d: THREE.Vector3; len: number; core: boolean };
@@ -493,7 +514,7 @@ const STYLES: Style[] = [
 const roofMat = (col: string) => lam("roof" + col, () => ({ map: roofHD(col, col === "#8f97a8"), side: THREE.DoubleSide }));
 
 /** gabled house: front facade (local +z) at width w, depth d, wall height h, ridge along local x (left out if it blocks a shot) */
-export const house = (b: Batch, x: number, z: number, yaw: number, w: number, d: number, h: number, si: number, y = D0) => {
+export const house = (b: Batch, x: number, z: number, yaw: number, w: number, d: number, h: number, si: number, y = D0, chim = true) => {
   const across = Math.abs(Math.sin(yaw)) > 0.5, hx = (across ? d : w) / 2 + 0.6, hz = (across ? w : d) / 2 + 0.6;
   if (inTheWay(x - hx, x + hx, y, y + h + d * 0.42 + 1.2, z - hz, z + hz)) return;
   const st = STYLES[si % STYLES.length];
@@ -512,8 +533,8 @@ export const house = (b: Batch, x: number, z: number, yaw: number, w: number, d:
   b.add(quad(V(-hw - o, h - 0.25, hd + o), V(hw + o, h - 0.25, hd + o), V(hw + o, h + rh, 0), V(-hw - o, h + rh, 0), ru, rv), rm, m);
   b.add(quad(V(hw + o, h - 0.25, -hd - o), V(-hw - o, h - 0.25, -hd - o), V(-hw - o, h + rh, 0), V(hw + o, h + rh, 0), ru, rv), rm, m);
   const cx = hw * 0.45 * (si % 2 ? 1 : -1);
-  b.add(boxGeo(V(cx - 0.4, h + rh * 0.3, -hd * 0.35 - 0.4), V(cx + 0.4, h + rh + 1.1, -hd * 0.35 + 0.4), 2), lam("chim", () => ({ map: rep(brick(), 1, 1) })), m);
-  houseDetail(b, m, w, d, h, rh, cx);
+  if (chim) b.add(boxGeo(V(cx - 0.4, h + rh * 0.3, -hd * 0.35 - 0.4), V(cx + 0.4, h + rh + 1.1, -hd * 0.35 + 0.4), 2), lam("chim", () => ({ map: rep(brick(), 1, 1) })), m); // chimney (Bali houses: none)
+  houseDetail(b, m, w, d, h, rh, cx, chim);
 };
 
 // round 4: real 3D relief on every house (was a flat window-textured box): stone plinth, cornice under the eaves,
@@ -524,7 +545,7 @@ const capM = () => lam("chimCap", () => ({ color: "#9a8778" }));
 const plinthM = () => lam("plinthHD", () => ({ map: stoneHD("copeHD") }));
 const ub = (b: Batch, mat: THREE.Material, m: THREE.Matrix4, x0: number, x1: number, y0: number, y1: number, z0: number, z1: number) =>
   b.add(UB, mat, m.clone().multiply(new THREE.Matrix4().compose(V((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), new THREE.Quaternion(), V(x1 - x0, y1 - y0, z1 - z0))));
-const houseDetail = (b: Batch, m: THREE.Matrix4, w: number, d: number, h: number, rh: number, chx: number) => {
+const houseDetail = (b: Batch, m: THREE.Matrix4, w: number, d: number, h: number, rh: number, chx: number, chim = true) => {
   const hw = w / 2, hd = d / 2, tm = trimM(), floors = Math.max(1, Math.floor(h / 2.8));
   b.add(boxGeo(V(-hw - 0.07, -0.05, -hd - 0.07), V(hw + 0.07, 0.45, hd + 0.07), 2), plinthM(), m);          // plinth
   ub(b, tm, m, -hw - 0.12, hw + 0.12, h - 0.52, h - 0.25, hd, hd + 0.17);                                   // cornice front
@@ -552,10 +573,12 @@ const houseDetail = (b: Batch, m: THREE.Matrix4, w: number, d: number, h: number
   wins(8, false, (u) => [hw - u * w, -hd], [0, -1]);          // back: side texture (8 m layout) stretched over w
   wins(8, false, (u) => [-hw, -hd + u * d], [-1, 0]);         // left side (-x): side texture is always the 8 m layout
   wins(8, false, (u) => [hw, hd - u * d], [1, 0]);            // right side (+x)
-  // chimney cap + pot
-  const cz = -hd * 0.35, top = h + rh + 1.1;
-  ub(b, capM(), m, chx - 0.52, chx + 0.52, top, top + 0.16, cz - 0.52, cz + 0.52);
-  b.add(new THREE.CylinderGeometry(0.13, 0.16, 0.42, 10).translate(0, 0.21, 0), lam("chimPot", () => ({ color: "#b8684a" })), m.clone().multiply(new THREE.Matrix4().makeTranslation(chx, top + 0.16, cz)));
+  // chimney cap + pot (only when the house has a chimney)
+  if (chim) {
+    const cz = -hd * 0.35, top = h + rh + 1.1;
+    ub(b, capM(), m, chx - 0.52, chx + 0.52, top, top + 0.16, cz - 0.52, cz + 0.52);
+    b.add(new THREE.CylinderGeometry(0.13, 0.16, 0.42, 10).translate(0, 0.21, 0), lam("chimPot", () => ({ color: "#b8684a" })), m.clone().multiply(new THREE.Matrix4().makeTranslation(chx, top + 0.16, cz)));
+  }
 };
 
 // ---------------- painted extras ----------------
@@ -713,7 +736,7 @@ const STONE_COLS = ["#9a9a94", "#7a6a58", "#c9bda6", "#e8e2d2", "#5a5348"];
 export type BomberSet = { group: THREE.Group; props: THREE.Group[] };
 export const bomberGroups = (): BomberSet => {
   const g = new THREE.Group();
-  const olive = lam("b25Olive", () => ({ color: "#5a5a3a" }));
+  const olive = lam("b25Olive", () => ({ color: "#4a4a2c" })); // darker olive (QA 4 Des 2026: #5a5a3a washed pale grey in fog/bright sun at 130 m)
   const oliveDark = lam("b25OliveDark", () => ({ color: "#43432c" }));
   const glassM = lam("b25Glass", () => ({ color: "#9fc4d8" }));
   const darkM = lam("b25Dark", () => ({ color: "#2a2a30" }));
@@ -885,7 +908,7 @@ export const jetGroup = (): JetSet => {
 const monumentGroup = (b: Batch) => {
   const stoneM = lam("monStone", () => ({ map: stoneHD("monStone") }));
   const darkM = lam("monDark", () => ({ color: "#3a3230" }));
-  const goldM = lam("monGold", () => ({ color: "#c9a24e" }));
+  const goldM = lam("monGold", () => ({ color: "#c9a24e" })); // REVERTED after magenta test (bar stayed gold — not the statue pole)
   // three tiers, each smaller (base 6x6 -> 4.5x4.5 -> 3x3), total height 3.6
   b.add(boxGeo(V(31, 0, -33), V(37, 1.2, -27), 2), stoneM);
   b.add(boxGeo(V(31.75, 1.2, -32.25), V(36.25, 2.4, -27.75), 2), stoneM);
@@ -911,26 +934,31 @@ const monumentGroup = (b: Batch) => {
 
 /** one corn plant: stalk + 4 leaves + tassel + cob (merged into the Batch) */
 const cornMats = () => ({
-  stalk: lam("cornStalk", () => ({ color: "#4a7a2e" })),
+  stalk: lam("cornStalk", () => ({ color: "#558233" })),
   leaf: lam("cornLeaf", () => ({ color: "#5aa83c" })),
   tassel: lam("cornTassel", () => ({ color: "#d8c25a" })),
-  cob: lam("cornCob", () => ({ color: "#c8b25a" })),
+  cob: lam("cornCob", () => ({ color: "#a8a83e" })),          // muted yellow-green husk (was bright #c8b25a — read as yellow signposts, QA 4 Des 2026)
+  husk: lam("cornHusk", () => ({ color: "#6a8a34" })),        // green husk wrapping the cob
 });
 const addCorn = (b: Batch, x: number, z: number, h: number, seed: number) => {
   const r = rng(Math.abs(Math.floor(seed)) % 200000 + 7), M = cornMats();
   const lean = (r() - 0.5) * 0.12;
-  // stalk
-  b.add(boxGeo(V(x - 0.05, 0, z - 0.05), V(x + 0.05, h, z + 0.05)), M.stalk);
-  // leaves: 4 thin angled boxes at staggered heights
-  for (let i = 0; i < 4; i++) {
-    const ly = h * (0.35 + i * 0.16), a = r() * Math.PI * 2, len = 0.7 + r() * 0.4;
+  // stalk (thicker + lighter than v1: 0.1 m poles read as scaffolding, QA 4 Des 2026)
+  b.add(boxGeo(V(x - 0.07, 0, z - 0.07), V(x + 0.07, h, z + 0.07)), M.stalk);
+  // leaves: 6 long narrow arching leaves at staggered heights (v2 leaves were
+  // too wide + too flat — they read as green planks; longer + narrower + a
+  // stronger droop reads as corn leaves)
+  for (let i = 0; i < 6; i++) {
+    const ly = h * (0.3 + i * 0.12), a = r() * Math.PI * 2, len = 1.2 + r() * 0.5;
     const dx = Math.cos(a) * len, dz = Math.sin(a) * len;
-    const m = new THREE.Matrix4().makeRotationY(-a).setPosition(x + dx / 2, ly, z + dz / 2);
-    b.add(boxGeo(V(-len / 2, -0.03, -0.14), V(len / 2, 0.03, 0.14)), M.leaf, m);
+    const m = new THREE.Matrix4().makeRotationY(-a).multiply(new THREE.Matrix4().makeRotationZ(0.55)).setPosition(x + dx / 2, ly, z + dz / 2);
+    b.add(boxGeo(V(-len / 2, -0.03, -0.11), V(len / 2, 0.03, 0.11)), M.leaf, m);
   }
-  // tassel on top + one cob halfway up
+  // tassel on top + one cob halfway up, hugging the stalk: green husk with a
+  // small muted-yellow tip (was a big bright-yellow box floating off the stalk)
   b.add(boxGeo(V(x - 0.06 + lean * h, h, z - 0.06), V(x + 0.06 + lean * h, h + 0.35, z + 0.06)), M.tassel);
-  b.add(boxGeo(V(x + 0.08, h * 0.55, z - 0.07), V(x + 0.2, h * 0.55 + 0.3, z + 0.07)), M.cob);
+  b.add(boxGeo(V(x + 0.03, h * 0.55, z - 0.06), V(x + 0.12, h * 0.55 + 0.2, z + 0.06)), M.husk);
+  b.add(boxGeo(V(x + 0.05, h * 0.55 + 0.2, z - 0.04), V(x + 0.1, h * 0.55 + 0.26, z + 0.04)), M.cob);
 };
 
 /** the village flag: pole + red-white flag (the cloth is returned for waving) */
@@ -973,8 +1001,8 @@ export const buildNgurahRai = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [])
   const dirtM = lam("nrDirt", () => ({ color: "#a8885c" }));
   const dirtDark = lam("nrDirtDark", () => ({ color: "#8a6f4c" }));
   const hillM = lam("nrHill", () => ({ color: "#5a8a4a" }));
-  const agungM = lam("nrAgung", () => ({ color: "#7a7a72" }));
-  const agungTop = lam("nrAgungTop", () => ({ color: "#5a5348" }));
+  const agungM = lam("nrAgung", () => ({ color: "#6a6a60" })); // darker than v1 #7a7a72 (QA 4 Des 2026: Agung read as a white tent in the haze)
+  const agungTop = lam("nrAgungTop", () => ({ color: "#4a4438" }));
   const woodM = lam("nrWood", () => ({ color: "#8a6a44" }));
   const woodDark = lam("nrWoodDark", () => ({ color: "#5a4632" }));
   const stoneM = lam("nrStone", () => ({ map: stoneHD("nrStone") }));
@@ -1011,16 +1039,21 @@ export const buildNgurahRai = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [])
     b.add(hill, hillM, new THREE.Matrix4().compose(V(hx, -2, hz), new THREE.Quaternion(), V(hr, hh2, hr * 0.7)));
   }
   // ---- village houses (Balinese tile-roof, south side of the road) ----
-  house(b, -58, -16, 0.15, 8, 7, 8, 0);
-  house(b, -42, -24, -0.1, 7, 6, 7, 1);
-  house(b, -26, -15, 0.2, 9, 7, 9, 2);
-  house(b, -10, -26, 0, 8, 6, 8, 0);
-  house(b, 8, -16, -0.15, 7, 7, 7, 1);
-  house(b, 24, -25, 0.1, 8, 6, 8, 2);
-  house(b, 42, -15, -0.2, 7, 6, 7, 0);
-  house(b, 58, -24, 0.15, 9, 7, 9, 1);
-  house(b, -70, -28, 0.3, 7, 6, 7, 2);
-  house(b, 70, -28, -0.2, 8, 7, 8, 0);
+  // ---- Balinese village houses (single story, tall tile roof, NO chimney):
+  // styles 4 (straw + brown wood shutters + terracotta roof) and 6 (warm
+  // sandstone + dark-red shutters + terracotta roof). QA still 4 Des 2026:
+  // the template's 2-3 story European houses (grey roofs, blue shutters,
+  // chimneys) read wrong in a Balinese village — replaced here.
+  house(b, -58, -16, 0.15, 8, 7, 4.0, 4, D0, false);
+  house(b, -42, -24, -0.1, 7, 6, 3.8, 6, D0, false);
+  house(b, -26, -15, 0.2, 9, 7, 4.2, 4, D0, false);
+  house(b, -10, -26, 0, 8, 6, 4.0, 6, D0, false);
+  house(b, 8, -16, -0.15, 7, 7, 3.8, 4, D0, false);
+  house(b, 24, -25, 0.1, 8, 6, 4.0, 6, D0, false);
+  house(b, 42, -15, -0.2, 7, 6, 3.8, 4, D0, false);
+  house(b, 58, -24, 0.15, 9, 7, 4.2, 6, D0, false);
+  house(b, -70, -28, 0.3, 7, 6, 3.8, 4, D0, false);
+  house(b, 70, -28, -0.2, 8, 7, 4.0, 6, D0, false);
   // ---- pura gate (candi bentar: two split towers) at (-30, 0, -8) ----
   for (const s of [-1, 1] as const) {
     const px = -30 + s * 1.5;
@@ -1040,6 +1073,7 @@ export const buildNgurahRai = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [])
   // ---- flag pole at the village square (4, 0, 8) ----
   const flag = flagGroup();
   flag.group.position.set(4, 0, 8);
+  flag.group.visible = false; // DIAGNOSTIC 4 Des 2026: hide the village flag to test whether the gold bar + red/white band in the S7a candle still is the village flag — REVERT after the test
   root.add(flag.group);
   // ---- candle stone in front of the monument (34, 0, -26.5) ----
   const candle = new THREE.Group();
@@ -1062,11 +1096,19 @@ export const buildNgurahRai = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [])
   // ---- palms + trees + bushes + rocks (HARUS BANYAK) ----
   for (let i = 0; i < 16; i++) { // palms along the village + field edges
     const x = -75 + r() * 180, z = (r() < 0.5 ? -1 : 1) * (36 + r() * 14);
-    addVeg(b, "tall", x, 0, z, 5 + r() * 2.5, i + 1);
+    const h = 5 + r() * 2.5; // drawn before the check so the rng stream stays in sync
+    if (inWideCorridor(x, z)) continue; // keep the S1b/S5a/S6a sightlines clear (QA 4 Des 2026)
+    addVeg(b, "tall", x, 0, z, h, i + 1);
   }
   for (let i = 0; i < 14; i++) { // round trees around the village
     const x = -70 + r() * 170, z = (r() < 0.5 ? -1 : 1) * (30 + r() * 16);
-    addVeg(b, "fat", x, 0, z, 3.5 + r() * 2.5, 30 + i);
+    const h = 3.5 + r() * 2.5;
+    // keep the monument plaza clear: a tree at ~(33,-31) stood right in front
+    // of the S7a candle camera — its trunk filled the frame (QA 4 Des 2026).
+    // (h is drawn before the check so the rng stream stays in sync.)
+    if (x > 26 && x < 42 && z > -36 && z < -22) continue;
+    if (inWideCorridor(x, z)) continue; // keep the S1b/S5a/S6a sightlines clear (QA 4 Des 2026: fat tree at ~(-15,35) dead-centre in S1b)
+    addVeg(b, "fat", x, 0, z, h, 30 + i);
   }
   for (let i = 0; i < 26; i++) { // bushes along the road + field edge
     const x = -80 + r() * 200, z = (r() < 0.5 ? -1 : 1) * (5 + r() * 7);
@@ -1076,6 +1118,7 @@ export const buildNgurahRai = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [])
   for (let i = 0; i < 16; i++) {
     const x = -80 + r() * 200, z = (r() < 0.5 ? -1 : 1) * (14 + r() * 30);
     const s = 0.4 + r() * 1.1;
+    if (x > 26 && x < 42 && z > -36 && z < -22) continue; // keep the monument plaza clear (same reason as the trees above)
     b.add(new THREE.SphereGeometry(1, 9, 7), rockM,
       new THREE.Matrix4().compose(V(x, s * 0.25, z), new THREE.Quaternion(), V(s, s * 0.6, s)));
   }

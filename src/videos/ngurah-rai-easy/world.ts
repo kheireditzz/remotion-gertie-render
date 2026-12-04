@@ -342,14 +342,18 @@ export class World {
     // ---- bomb smoke + fire glow at the blast site (-8, 0, 25) ----
     {
       const sm = smoke;
-      this.smokeMat.opacity = 0.55 * sm;
+      this.smokeMat.opacity = 0.45 * sm;
       this.smoke.forEach((puff, i) => {
         puff.visible = sm > 0.01;
         if (!puff.visible) return;
         const px = -8 + (hh(i, 3) - 0.5) * 8, pz = 25 + (hh(i, 7) - 0.5) * 8;
         const rise = 1 + sm * (6 + i * 1.2);
         puff.position.set(px, rise, pz);
-        puff.scale.setScalar(2 + sm * (3 + i * 0.7));
+        // QA 4 Des 2026 (render 47263162636): puffs were up to radius 8.5 m and
+        // sat ~20 m from the S6a dusk camera — a giant dark faceted mass filled
+        // the top of every S6 frame. Smaller puffs read as lingering smoke over
+        // the blast site instead of a sky-filling blob.
+        puff.scale.setScalar(1.5 + sm * (1.8 + i * 0.4));
       });
       const fg = f >= EXPLOSION && f < EXPLOSION + 120 ? 1 - (f - EXPLOSION) / 120 : 0;
       this.fireMat.opacity = 0.8 * fg;

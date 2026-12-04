@@ -262,9 +262,12 @@ const dolly = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot =>
 
 // ---- framings (vertical 9:16: subjects centred, cameras close, characters 60-70% of frame height in medium/close-up) ----
 // S1 hook — STOP SCROLL. S1a: Rai's resolute face BIG in the cornfield, morning
-// light, Dutch silhouettes far behind (push-in 6-10%/s). S1b (cut f=60): low wide
+// light, Dutch silhouettes far behind (push-in 6-10%/s). The camera sits SOUTH
+// of Rai (z 13.5) and looks NORTH (+z) so the corn rows (z 26+) read behind him;
+// looking south would show the village and hide the corn entirely (QA still
+// 4 Des 2026: hook v1 had no corn in frame). S1b (cut f=60): low wide
 // — the cornfield, Rai standing, the Dutch column on the eastern horizon.
-const S1a = (f: number) => dolly([2.4, 2.1, 24.5], [0, 1.75, 20], pushK(f, 0, 0.0022), { fov: 40 });
+const S1a = (f: number) => dolly([2.4, 2.1, 13.5], [0, 1.75, 22], pushK(f, 0, 0.0022), { fov: 40 });
 const S1b = (f: number) => dolly([-28, 5, 42], [15, 1.5, 20], pushK(f, 60, 0.0012), { fov: 50 });
 // S2 setting: the village wide (S2a, boom RISE), then medium on the square +
 // the flag + villagers (S2b glides in at 300f).
@@ -296,7 +299,13 @@ const S6a = (f: number) => dolly([-22, 5, 40], [10, 1, 22], pushK(f, 1349, 0.001
 const S6b = (f: number) => dolly([8, 1.8, 14], [4, 4, 8], pushK(f, 1637, 0.0015), { fov: 44 });
 // S7 explanation: the candle close-up (S7a); then the monument + the crowd +
 // the airliner overhead (S7b glides in at AIRPORT 2039f).
-const S7a = (f: number) => dolly([32.5, 1.5, -23], [34, 1.0, -28], pushK(f, 1732, 0.0018), { fov: 40 });
+// S7a camera sits SOUTH-WEST of the candle stone (34, 0, -26.5) and looks
+// north-east: the candle fills the lower frame, the monument rises behind it
+// at an angle (depth, not a flat wall). The v1/v2 cameras looked straight north
+// from due south — the monument wall filled the whole frame and an unidentified
+// vertical gold bar (statue pole? tree? sun?) sat dead-centre (QA 4 Des 2026);
+// shooting at an angle moves any such object off-centre and gives the shot depth.
+const S7a = (f: number) => dolly([28, 2.0, -22], [34, 1.2, -27], pushK(f, 1732, 0.0018), { fov: 40 });
 const S7b = (f: number) => dolly([18, 4, -8], [34, 3, -30], pushK(f, 2039, 0.0012), { fov: 50 });
 // S8 monument: the crowd honours them (S8a); closer on the crowd + the flag
 // as the CTA is spoken (S8b, cut at CTA 2333f).
