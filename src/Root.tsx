@@ -109,6 +109,7 @@ import { MountPeleeSylbarisEasy } from "./videos/mount-pelee-sylbaris-easy/Mount
 import { LindberghAtlanticEasy } from "./videos/lindbergh-atlantic-easy/LindberghAtlanticEasy";
 import { TeukuUmarEasy } from "./videos/teuku-umar-easy/TeukuUmarEasy";
 import { ManjhiEasy } from "./videos/manjhi-easy/ManjhiEasy";
+import { SlowEddieEasy } from "./videos/slow-eddie-easy/SlowEddieEasy";
 import { BurtMunroEasy } from "./videos/burt-munro-easy/BurtMunroEasy";
 import { FPS as BMFPS, TOTAL as BMTOTAL } from "./videos/burt-munro-easy/story";
 import { NgurahRaiEasy } from "./videos/ngurah-rai-easy/NgurahRaiEasy";
@@ -130,6 +131,7 @@ import { FPS as MPFPS, TOTAL as MPTOTAL } from "./videos/mount-pelee-sylbaris-ea
 import { FPS as LBFPS, TOTAL as LBTOTAL } from "./videos/lindbergh-atlantic-easy/story";
 import { FPS as TUFPS, TOTAL as TUTOTAL } from "./videos/teuku-umar-easy/story";
 import { FPS as MJFPS, TOTAL as MJTOTAL } from "./videos/manjhi-easy/story";
+import { FPS as EDFPS, TOTAL as EDTOTAL } from "./videos/slow-eddie-easy/story";
 import { FPS as NRFPS, TOTAL as NRTOTAL } from "./videos/ngurah-rai-easy/story";
 import { FPS as MLFPS, TOTAL as MLTOTAL } from "./videos/michel-lotito-easy/story";
 import { FPS as JWFPS, TOTAL as JWTOTAL } from "./videos/jessica-watson-easy/story";
@@ -616,6 +618,16 @@ export const RemotionRoot: React.FC = () => {
         component={ManjhiEasy}
         durationInFrames={MJTOTAL}
         fps={MJFPS}
+        width={720}
+        height={1280}
+      />
+      {/* SlowEddieEasy: "The fastest gun in the West had one rule: never draw first." (Video 68, Global, True Toon Tales; 720x1280, 30 fps, 1673 frames = 55.75 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Our version of Ricks Clips "Why the Second Draw Always Wins" — same beats/shots/framing, our stickman characters, our 3D Western town, our voice (Briggs 120). Slow Eddie: the slowest gun in the West never lost a duel — he never decided anything, he waited and let his body react. Voice Briggs 120. Subtitle Inggris kata-per-kata. */}
+      <Composition
+        id="SlowEddieEasy"
+        component={SlowEddieEasy}
+        durationInFrames={EDTOTAL}
+        fps={EDFPS}
         width={720}
         height={1280}
       />
