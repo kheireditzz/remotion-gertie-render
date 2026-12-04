@@ -72,22 +72,22 @@ with wave.open(bed_path, "wb") as wf:
     wf.setframerate(SR)
     wf.writeframes(bytes(samples))
 
-# 2. Per-shot synced voiceover (Gemini AI Studio TTS if GEMINI_API_KEY set, else free edge-tts)
+# 2. Per-shot synced Indonesian voiceover (Gemini AI Studio TTS if GEMINI_API_KEY set, else free edge-tts id-ID-ArdiNeural)
 SHOT_LINES = [
-    (0.2, "The ocean vanished without warning. Boats hit sand."),
-    (5.6, "Deep below, the fault snapped upward, lifting the sea."),
-    (11.6, "A giant wall of water raced inward. Run uphill!"),
-    (18.2, "The surge swallowed the harbor in seconds."),
-    (24.2, "High ground saved them. Subscribe, like, share!"),
+    (0.2, "Laut tiba-tiba surut tanpa peringatan. Kapal kandas di pasir."),
+    (5.6, "Di bawah laut, patahan terangkat mendadak, mendorong air ke atas."),
+    (11.6, "Dinding air raksasa menerjang kota. Warga lari ke bukit!"),
+    (18.2, "Gelombang besar menelan pelabuhan dalam hitungan detik."),
+    (24.2, "Bukit tinggi menyelamatkan mereka. Subscribe, like, share!"),
 ]
 
 api_key = os.environ.get("GEMINI_API_KEY", "").strip()
 shot_wavs = []
 
-def gen_gemini(idx, text, out_wav):
+def gen_gemini(text, out_wav):
     url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key={api_key}"
     payload = json.dumps({
-        "contents": [{"parts": [{"text": f"Speak briskly and dramatically like a short documentary narrator: {text}"}]}],
+        "contents": [{"parts": [{"text": f"Ucapkan dengan tegas, jelas, dan dramatis dalam Bahasa Indonesia: {text}"}]}],
         "generationConfig": {
             "responseModalities": ["AUDIO"],
             "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Charon"}}},
@@ -105,7 +105,7 @@ def gen_gemini(idx, text, out_wav):
 
 async def gen_edge(text, out_mp3):
     import edge_tts
-    comm = edge_tts.Communicate(text, "en-US-AndrewNeural", rate="+6%")
+    comm = edge_tts.Communicate(text, "id-ID-ArdiNeural", rate="+6%")
     await comm.save(out_mp3)
 
 for idx, (start_s, line) in enumerate(SHOT_LINES):
@@ -113,7 +113,7 @@ for idx, (start_s, line) in enumerate(SHOT_LINES):
     ok = False
     if api_key:
         try:
-            gen_gemini(idx, line, wav_p)
+            gen_gemini(line, wav_p)
             ok = True
         except Exception as exc:
             print(f"Gemini TTS shot {idx} failed ({exc}), trying edge-tts")
@@ -140,7 +140,7 @@ if shot_wavs:
     f_parts.append(f"{''.join(mix_labels)}amix=inputs={len(mix_labels)}:duration=first:normalize=0[out]")
     cmd += ["-filter_complex", ";".join(f_parts), "-map", "[out]", "-ar", "48000", "-ac", "2", mix_path]
     subprocess.run(cmd, check=True)
-    print(f"Mixed {len(shot_wavs)} voice clips into {mix_path}")
+    print(f"Mixed {len(shot_wavs)} Indonesian voice clips into {mix_path}")
 else:
     os.replace(bed_path, mix_path)
     print("No voice clips generated; using SFX bed only")
