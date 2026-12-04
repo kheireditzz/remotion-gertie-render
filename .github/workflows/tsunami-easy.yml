@@ -72,6 +72,8 @@ jobs:
           ffmpeg -version | head -1
 
       - name: Generate Tsunami audio mix
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python3 scripts/make_tsunami_audio.py
 
       - name: Download chunk
