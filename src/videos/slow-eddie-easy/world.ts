@@ -21,7 +21,7 @@ import { LIGHTS, LOOK, LightPreset } from "./lights";
 import { TONE, CHAR, twoTone, untone } from "./shade";
 import { NOINK } from "./ink";
 import { Pool, Actor, Fx, stage } from "./cast";
-import { FPS, SHOTS, camAt, V3, smooth, clamp01, ShotDef, ridersX, horseBob } from "./story";
+import { FPS, SHOTS, camAt, V3, smooth, clamp01, ShotDef, ridersX, horseBob, RIDER_SPOT } from "./story";
 
 const discTex = () => ctex("sunDisc", 128, 128, (g) => {
   const gr = g.createRadialGradient(64, 64, 58, 64, 64, 64); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(1, "rgba(255,255,255,0)");
@@ -278,14 +278,42 @@ export class World {
       const m = this.eddie;
       // the three riders: only in the golden-hour wide (S6). The horses ride
       // in from the east (x 45 -> 22) with the riders from cast.ts on top —
-      // same x/z as the cast riders (offsets -2.4/0/+2.4, z -1.2/0/+1.2),
-      // same bob, facing west (-x) into town.
+      // SAME offsets as the cast riders (RIDER_SPOT, story.ts), same bob,
+      // facing west (-x) into town.
+      // QA Video 68: (1) horseBob() mengembalikan 0..1 — dipakai MENTAH di sini
+      // sehingga kuda melambung sampai 1 m; sekarang diskala 0,12 seperti
+      // penunggangnya. (2) offset kuda vs penunggang tidak sama — sekarang
+      // keduanya pakai RIDER_SPOT.
+      // v2 (Kondo: "naik kuda HARUS FULL kayak asli"): GAIT CANTER — 4 kaki
+      // bergerak BERGANTIAN (periode 15 f = horseBob, kuda 5,9 m/dtk), badan
+      // membob, ekor + surai bergoyang, kepala naik-turun sedikit. Kuda
+      // menghadap +x lokal (rotasi Y=PI -> barat); rotation.z POSITIF =
+      // kuku ke depan (+x lokal). Kaki depan: ayun + lipat lutut ke belakang;
+      // kaki belakang: paha condong ke belakang (rest -0,18), hock melipat
+      // ke depan (rest +0,30). Referensi: /tmp/ref-cowboy-gallop.jpg.
+      type Leg = { pivot: THREE.Group; knee: THREE.Group };
+      type Gait = { legFL: Leg; legFR: Leg; legBL: Leg; legBR: Leg; tailPivot: THREE.Group; neck: THREE.Mesh; head: THREE.Mesh };
       for (let k = 0; k < 3; k++) {
         const h2 = m.horses[k];
         h2.visible = id === 6;
         if (h2.visible) {
-          h2.position.set(ridersX(f) + (-2.4 + k * 2.4), horseBob(f), -1.2 + k * 1.2);
+          const [dx, dz] = RIDER_SPOT[k];
+          h2.position.set(ridersX(f) + dx, horseBob(f) * 0.12, dz);
           h2.rotation.y = Math.PI;
+          const ph = ((f - 773) / 15) * Math.PI * 2;
+          const gd = h2.userData as unknown as Gait;
+          const fold = (o: number) => Math.max(0, Math.sin(ph + o));
+          gd.legFL.pivot.rotation.z = 0.50 * Math.sin(ph);
+          gd.legFL.knee.rotation.z = -0.85 * fold(1.1);
+          gd.legFR.pivot.rotation.z = 0.50 * Math.sin(ph + 0.7);
+          gd.legFR.knee.rotation.z = -0.85 * fold(1.8);
+          gd.legBL.pivot.rotation.z = -0.18 + 0.45 * Math.sin(ph + 3.1);
+          gd.legBL.knee.rotation.z = 0.30 + 0.6 * fold(4.2);
+          gd.legBR.pivot.rotation.z = -0.18 + 0.45 * Math.sin(ph + 3.8);
+          gd.legBR.knee.rotation.z = 0.30 + 0.6 * fold(4.9);
+          gd.tailPivot.rotation.z = 0.65 + 0.10 * Math.sin(ph + 1.5);
+          gd.neck.rotation.z = -0.60 + 0.04 * Math.sin(ph + 2.0);
+          gd.head.rotation.z = -0.35 + 0.05 * Math.sin(ph + 2.2);
         }
       }
       // the WANTED board, the phone table and the wagon are static set dressing

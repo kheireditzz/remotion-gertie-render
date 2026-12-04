@@ -7,7 +7,7 @@
 // material). Reuses the template's Batch / house / prop / addVeg / paint helpers.
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { D0 } from "./story";
+import { D0, type V3 } from "./story";
 import { brick, rng, ctex, rep, facadeHD, roofHD, stoneHD, grass, water } from "./paint";
 import { NOINK } from "./ink";
 import { twoTone } from "./shade";
@@ -613,7 +613,12 @@ const ballastTex = () => ctex("ballastHD", 512, 512, (g, r) => {
     g.beginPath(); g.ellipse(x, y, rad, rad * (0.6 + r() * 0.5), r() * 3, 0, Math.PI * 2); g.stroke();
   }
 });
-/** desert sand: grain + speckle + faint wheel ruts, never a flat plane */
+/** desert sand: grain + speckle + pebbles + footprints + faint BROKEN wheel
+ *  tracks, never a flat plane, never straight lines.
+ *  QA Video 68 v1: jejak roda berupa 7 GARIS LURUS horizontal sejajar —
+ *  dari kamera rendah terbaca seperti PAPAN KAYU. Sekarang: garisnya
+ *  PUTUS-PUTUS (dash, tidak kontinu), lebih samar, + kerikil + jejak kaki
+ *  (oval kecil bergerombol) supaya tanah terbaca sebagai GURUN BERDEBU. */
 const sandTex = () => ctex("sandHD", 512, 512, (g, r) => {
   g.fillStyle = "#d8a86a"; g.fillRect(0, 0, 512, 512);
   const cols = ["#c89858", "#e8c088", "#b8884e", "#e0b878", "#a87a48"];
@@ -621,23 +626,37 @@ const sandTex = () => ctex("sandHD", 512, 512, (g, r) => {
     g.fillStyle = cols[Math.floor(r() * cols.length)];
     g.fillRect(r() * 512, r() * 512, 1 + r() * 3, 1 + r() * 2);
   }
-  g.strokeStyle = "rgba(120,80,40,0.18)"; g.lineWidth = 5;
-  for (let i = 0; i < 7; i++) { // faint ruts / tracks
+  for (let i = 0; i < 130; i++) { // pebbles (kerikil)
+    g.fillStyle = r() < 0.5 ? "rgba(90,60,30,0.5)" : "rgba(240,210,170,0.55)";
+    g.beginPath(); g.arc(r() * 512, r() * 512, 1 + r() * 2.5, 0, Math.PI * 2); g.fill();
+  }
+  for (let i = 0; i < 26; i++) { // footprints (jejak kaki, oval kecil bergerombol)
+    const fx = r() * 512, fy = r() * 512;
+    g.fillStyle = "rgba(120,80,40,0.28)";
+    for (let k = 0; k < 5; k++) { g.beginPath(); g.ellipse(fx + k * 9, fy + (r() - 0.5) * 8, 4, 2.5, 0.3, 0, Math.PI * 2); g.fill(); }
+  }
+  g.strokeStyle = "rgba(120,80,40,0.13)"; g.lineWidth = 5; g.setLineDash([26, 34]);
+  for (let i = 0; i < 5; i++) { // faint BROKEN ruts (putus-putus, bukan garis utuh)
     const y = r() * 512;
     g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(170, y + (r() - 0.5) * 30, 340, y + (r() - 0.5) * 30, 512, y); g.stroke();
   }
+  g.setLineDash([]);
 });
-/** canyon strata: horizontal layered bands, wavy edges, speckle — red/orange/brown */
+/** canyon strata: horizontal layered bands, wavy edges, speckle — red/orange/brown.
+ *  QA Video 68: pita-pita tipis berulang terbaca seperti WALLPAPER. Sekarang:
+ *  pita LEBIH TINGGI (lebih sedikit, lebih besar), tepi LEBIH BERGELOMBANG
+ *  (tidak rata), garis bayangan di bawah tiap pita DILEMBUTKAN, dan ada pita
+ *  pucat + gelap untuk variasi warna. */
 const strataTex = (key: string) => ctex(key, 512, 512, (g, r) => {
-  const bands = ["#a83c22", "#c65a2a", "#d87a3a", "#8a3a26", "#e09858", "#7a3020", "#c05a30"];
+  const bands = ["#a83c22", "#c65a2a", "#d87a3a", "#8a3a26", "#e8c898", "#e09858", "#7a3020", "#c05a30", "#d8a878"];
   let y = 0, i = 0;
   while (y < 512) {
-    const h = 34 + r() * 52;
+    const h = 62 + r() * 78;
     g.fillStyle = bands[i % bands.length];
     g.beginPath(); g.moveTo(0, y);
-    for (let x = 0; x <= 512; x += 32) g.lineTo(x, y + Math.sin(x * 0.02 + i) * 4 + (r() - 0.5) * 5);
+    for (let x = 0; x <= 512; x += 32) g.lineTo(x, y + Math.sin(x * 0.02 + i * 1.7) * 9 + (r() - 0.5) * 12);
     g.lineTo(512, y + h); g.lineTo(0, y + h); g.closePath(); g.fill();
-    g.fillStyle = "rgba(0,0,0,0.14)"; g.fillRect(0, y + h - 4, 512, 4); // shadow line under each band
+    g.fillStyle = "rgba(0,0,0,0.07)"; g.fillRect(0, y + h - 5, 512, 5); // soft shadow line under each band
     for (let k = 0; k < 90; k++) { // speckle per band
       g.fillStyle = r() < 0.5 ? "rgba(255,220,180,0.10)" : "rgba(60,20,10,0.12)";
       g.fillRect(r() * 512, y + r() * h, 2 + r() * 4, 1 + r() * 2);
@@ -747,30 +766,59 @@ const signTex = (key: string, text: string, bg = "#5a3b2a", fg = "#f2e6c8") => c
   g.fillText(text, 256, 92);
 });
 /** the WANTED poster: readable in 1 s (skill: prop kunci WAJIB terbaca).
- *  512x640 canvas: WANTED 84px, SLOW EDDIE 58px, $500 REWARD 54px — all inside
- *  the border with margin (Manjhi lesson: measure text vs canvas). */
-const wantedTex = () => ctex("wantedEddie", 512, 640, (g) => {
+ *  512x640 canvas. QA Video 68: teks lama (WANTED 84px, SLOW EDDIE 58px)
+ *  selebar poster — di S7/S9 tepi kanan teks terpotong frame ("SLOW EDDI",
+ *  "THE FASTEST GU") dan kepala Eddie menutupi "S". Teks DIPERKECIL supaya
+ *  semua baris muat penuh dengan margin di dalam poster: WANTED 64px,
+ *  SLOW EDDIE 44px, THE FASTEST GUN / IN THE WEST 32px, $500 REWARD 44px. */
+const wantedTex = () => ctex("wantedEddie", 512, 640, (g, r) => {
   g.fillStyle = "#efe2c2"; g.fillRect(0, 0, 512, 640);
+  // kertas TUA bertekstur (100% realistis — referensi poster WANTED asli):
+  // noda coklat samar + bintik-bintik + tepi lebih gelap (bukan kertas polos).
+  for (let i = 0; i < 22; i++) {
+    g.fillStyle = `rgba(150,110,60,${0.05 + r() * 0.08})`;
+    g.beginPath(); g.ellipse(r() * 512, r() * 640, 20 + r() * 60, 14 + r() * 40, r() * 3, 0, Math.PI * 2); g.fill();
+  }
+  for (let i = 0; i < 500; i++) {
+    g.fillStyle = r() < 0.5 ? "rgba(120,85,40,0.10)" : "rgba(255,245,220,0.12)";
+    g.fillRect(r() * 512, r() * 640, 1 + r() * 2, 1 + r() * 2);
+  }
+  g.strokeStyle = "rgba(120,85,40,0.35)"; g.lineWidth = 14; g.strokeRect(7, 7, 498, 626);
   g.strokeStyle = "#5a3b2a"; g.lineWidth = 8; g.strokeRect(14, 14, 484, 612);
   g.fillStyle = "#2a2a30"; g.textAlign = "center";
-  g.font = "900 84px Georgia, serif"; g.fillText("WANTED", 256, 110);
-  g.fillRect(60, 132, 392, 4);
+  g.font = "900 64px Georgia, serif"; g.fillText("WANTED", 256, 104);
+  g.fillRect(70, 126, 372, 4);
   // portrait: a round-headed cowboy silhouette (hat + head, no face detail)
   g.fillStyle = "#2a2a30";
   g.beginPath(); g.arc(256, 250, 62, 0, Math.PI * 2); g.fill();
   g.fillRect(176, 196, 160, 14); // hat brim
   g.fillRect(206, 150, 100, 52); // hat crown
-  g.font = "900 58px Georgia, serif"; g.fillText("SLOW EDDIE", 256, 390);
-  g.font = "700 40px Georgia, serif"; g.fillText("THE FASTEST GUN", 256, 448);
-  g.fillText("IN THE WEST", 256, 496);
-  g.font = "900 54px Georgia, serif"; g.fillText("$500 REWARD", 256, 576);
+  g.font = "900 44px Georgia, serif"; g.fillText("SLOW EDDIE", 256, 390);
+  g.font = "700 32px Georgia, serif"; g.fillText("THE FASTEST GUN", 256, 448);
+  g.fillText("IN THE WEST", 256, 492);
+  g.font = "900 44px Georgia, serif"; g.fillText("$500 REWARD", 256, 576);
 });
-/** horse blanket: coloured wool + the state name, big and readable */
-const blanketTex = (label: string, col: string) => ctex("blanket" + label, 256, 128, (g) => {
+/** horse blanket: coloured wool + the state name, big and readable.
+ *  Font disesuaikan panjang label ("NEW MEXICO" 10 huruf tidak muat di 44px).
+ *  `flap`: teks digeser ke setengah BELAKANG (tengah x=72) — pada flap samping,
+ *  kaki penunggang menutupi tengah blanket, jadi nama negara bagian harus di
+ *  bagian belakang yang tidak tertutup kaki (QA Video 68: label harus terbaca).
+ *  Label panjang di flap ditulis DUA BARIS ("NEW" / "MEXICO") supaya muat di
+ *  setengah belakang flap. */
+const blanketTex = (label: string, col: string, flap = false) => ctex("blanket" + label + (flap ? "F" : ""), 256, 128, (g) => {
   g.fillStyle = col; g.fillRect(0, 0, 256, 128);
   g.strokeStyle = "#f2e6c8"; g.lineWidth = 5; g.strokeRect(8, 8, 240, 112);
-  g.fillStyle = "#f2e6c8"; g.textAlign = "center"; g.font = "900 44px Georgia, serif";
-  g.fillText(label, 128, 82);
+  g.fillStyle = "#f2e6c8"; g.textAlign = "center";
+  if (flap && label.includes(" ")) {
+    const [w1, w2] = label.split(" ");
+    g.font = "900 36px Georgia, serif";
+    g.fillText(w1, 72, 62); g.fillText(w2, 72, 104);
+  } else {
+    // flap: 36px untuk semua label supaya tidak mencapai kaki penunggang
+    const fs = flap ? 36 : (label.length > 6 ? 32 : 44);
+    g.font = `900 ${fs}px Georgia, serif`;
+    g.fillText(label, flap ? 72 : 128, 82);
+  }
 });
 
 const woodMat = (si: number) => lam("edWood" + si, () => ({ map: plankTex("edWood" + si, ["#a8724a", "#96683e", "#8a5a34", "#b8825a"][si % 4]) }));
@@ -898,45 +946,129 @@ export const cactus = (b: Batch, x: number, z: number, h: number) => {
 };
 
 /** a horse: body + neck + head + 4 legs + tail + mane + labelled blanket +
- *  saddle. Faces +x; world.ts turns it west (-x) for the ride-in. Origin =
- *  ground under the body centre. */
+ *  western saddle + stirrups + reins. Faces +x; world.ts turns it west (-x)
+ *  for the ride-in. Origin = ground under the body centre.
+ *  REFERENSI (foto asli, /tmp/ref-horse-side.jpg + /tmp/ref-cowboy-gallop.jpg):
+ *  badan = BARREL dalam (dada membulat + perut dalam + paha belakang bulat,
+ *  BUKAN elipsoid sosis); leher TEBAL 45° dari bahu; kepala PANJANG + moncong
+ *  + 2 telinga tegak; kaki BERUAS (paha/lengan atas tebal -> lutut/hock ->
+ *  betis ramping -> kuku lebar, menapak bergantian); ekor panjang menjuntai
+ *  ke belakang; surai di sepanjang leher; pelana WESTERN (dudukan + cantle
+ *  terangkat + horn + fender) + blanket menjulur; SANGGURDI menggantung di
+ *  kedua sisi (x=+0,18, pijakan y=1,02 — TEPAT di kaki penunggang, mode
+ *  "ride" toon.ts: pergelangan di y≈0,97); TALI KEKANG dari mulut ke tangan
+ *  penunggang (sisi selatan, menghadap kamera).
+ *  v1: badan elipsoid gemuk, kaki tongkat lurus tanpa ruas, kepala kotak kecil
+ *  gelap, pelana kotak datar, tanpa sanggurdi, tanpa kekang, ekor tegak.
+ *  Gait: kaki = pivot Group (pangkal) + knee Group (lutut/hock) — world.ts
+ *  memutarnya per frame (canter, periode 15 f = horseBob). userData menyimpan
+ *  semua pivot + ekor + leher + kepala untuk animasi. */
+const tubeBetween = (a: V3, b: V3, r: number, mat: THREE.Material): THREE.Mesh => {
+  const dir = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+  const len = dir.length();
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 5), mat);
+  m.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+  return m;
+};
 export const horseGroup = (label: string, coat: string, blanketCol: string): THREE.Group => {
   const g = new THREE.Group();
   const coatM = lam("horse" + coat, () => ({ color: coat }));
   const darkM = lam("horseDark", () => ({ color: "#2a2018" }));
-  const body = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), coatM);
-  body.scale.set(1.1, 0.5, 0.42); body.position.set(0, 0.95, 0); body.castShadow = true; g.add(body);
-  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.24, 0.75, 8), coatM);
-  neck.position.set(0.85, 1.3, 0); neck.rotation.z = -0.6; g.add(neck);
-  const head = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.26, 0.22), coatM);
-  head.position.set(1.2, 1.62, 0); head.rotation.z = -0.15; head.castShadow = true; g.add(head);
-  const muzzle = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.18, 0.18), darkM);
-  muzzle.position.set(1.45, 1.55, 0); g.add(muzzle);
+  const leatherM = lam("horseLeather", () => ({ color: "#5a3b22" }));
+  const steelM = lam("horseSteel", () => ({ color: "#8a8a96" }));
+  // ---- body: THREE overlapping spheres = chest + barrel + round rump ----
+  const barrel = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), coatM);
+  barrel.scale.set(1.0, 0.40, 0.33); barrel.position.set(0, 0.98, 0); barrel.castShadow = true; g.add(barrel);
+  const chest = new THREE.Mesh(new THREE.SphereGeometry(0.36, 14, 10), coatM);
+  chest.position.set(0.78, 0.98, 0); chest.castShadow = true; g.add(chest);
+  const rump = new THREE.Mesh(new THREE.SphereGeometry(0.36, 14, 10), coatM);
+  rump.position.set(-0.78, 1.0, 0); rump.castShadow = true; g.add(rump);
+  // ---- neck: thick, 45°, tapered (base 0.30 -> top 0.17) ----
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.30, 0.95, 8), coatM);
+  neck.position.set(0.88, 1.32, 0); neck.rotation.z = -0.60; neck.castShadow = true; g.add(neck);
+  // ---- head: long + muzzle + ears + bridle (bukan blob gelap kecil) ----
+  const head = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.28, 0.24), coatM);
+  head.position.set(1.32, 1.66, 0); head.rotation.z = -0.35; head.castShadow = true; g.add(head);
+  const muzzle = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.18, 0.18), darkM);
+  muzzle.position.set(1.58, 1.55, 0); muzzle.rotation.z = -0.35; g.add(muzzle);
   for (const s of [-1, 1] as const) {
-    const ear = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.18, 6), coatM);
-    ear.position.set(1.05, 1.82, s * 0.08); g.add(ear);
+    const ear = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.24, 6), coatM);
+    ear.position.set(1.18, 1.88, s * 0.08); g.add(ear);
   }
-  for (const [lx, lz] of [[-0.62, -0.18], [-0.62, 0.18], [0.62, -0.18], [0.62, 0.18]] as const) {
-    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.05, 0.95, 6), coatM);
-    leg.position.set(lx, 0.48, lz); g.add(leg);
-    const hoof = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.08, 6), darkM);
-    hoof.position.set(lx, 0.04, lz); g.add(hoof);
+  const bridle = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.30, 0.26), darkM);
+  bridle.position.set(1.45, 1.62, 0); bridle.rotation.z = -0.35; g.add(bridle);
+  const forelock = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.14, 0.10), darkM);
+  forelock.position.set(1.22, 1.82, 0); forelock.rotation.z = -0.35; g.add(forelock);
+  // ---- legs: 2 segments + hoof, pivoted at shoulder/hip + knee/hock ----
+  const mkLeg = (px: number, py: number, pz: number, upR: number, loR: number, upLen: number, loLen: number) => {
+    const pivot = new THREE.Group(); pivot.position.set(px, py, pz);
+    const upper = new THREE.Mesh(new THREE.CylinderGeometry(upR * 0.8, upR, upLen, 6), coatM);
+    upper.position.set(0, -upLen / 2, 0); upper.castShadow = true; pivot.add(upper);
+    const knee = new THREE.Group(); knee.position.set(0, -upLen, 0); pivot.add(knee);
+    const lower = new THREE.Mesh(new THREE.CylinderGeometry(loR * 0.85, loR, loLen, 6), coatM);
+    lower.position.set(0, -loLen / 2, 0); lower.castShadow = true; knee.add(lower);
+    const hoof = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.09, 0.09, 6), darkM);
+    hoof.position.set(0, -loLen - 0.02, 0); knee.add(hoof);
+    g.add(pivot);
+    return { pivot, knee };
+  };
+  const legFL = mkLeg(0.70, 1.00, 0.17, 0.085, 0.055, 0.50, 0.42); // front left
+  const legFR = mkLeg(0.70, 1.00, -0.17, 0.085, 0.055, 0.50, 0.42); // front right
+  const legBL = mkLeg(-0.70, 1.02, 0.17, 0.13, 0.06, 0.48, 0.44); // hind left (thigh thick)
+  const legBR = mkLeg(-0.70, 1.02, -0.17, 0.13, 0.06, 0.48, 0.44); // hind right
+  // ---- tail: long, angled back ~37°, swaying (pivot at the tailhead) ----
+  const tailPivot = new THREE.Group(); tailPivot.position.set(-0.95, 1.05, 0);
+  const tail = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.10, 0.85, 6), darkM);
+  tail.position.set(-0.17, -0.42, 0); tailPivot.add(tail);
+  const tailTuft = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.13, 0.30, 6), darkM);
+  tailTuft.position.set(-0.30, -0.78, 0); tailPivot.add(tailTuft);
+  tailPivot.rotation.z = 0.65; g.add(tailPivot);
+  // ---- mane: tufts along the neck's top edge (bukan lempeng datar) ----
+  const mane = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.13, 0.09), darkM);
+  mane.position.set(0.82, 1.42, 0); mane.rotation.z = -0.60; g.add(mane);
+  for (const [mx, my] of [[0.62, 1.22], [0.82, 1.42], [1.02, 1.60]] as const) {
+    const tuft = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.16, 0.10), darkM);
+    tuft.position.set(mx, my + 0.06, 0); tuft.rotation.z = -0.60; g.add(tuft);
   }
-  const tail = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.09, 0.7, 6), darkM);
-  tail.position.set(-1.08, 0.75, 0); tail.rotation.z = 0.25; g.add(tail);
-  const mane = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.12, 0.1), darkM);
-  mane.position.set(0.85, 1.62, 0); mane.rotation.z = -0.6; g.add(mane);
-  // blanket + saddle (the label faces +/-z so the camera sees it)
-  const blanket = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.07, 0.95),
+  // ---- blanket (sticks out past the saddle) + WESTERN saddle ----
+  const blanket = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.07, 0.95),
     new THREE.MeshLambertMaterial({ map: blanketTex(label, blanketCol) }));
   blanket.position.set(0.05, 1.38, 0); g.add(blanket);
-  const saddle = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.12, 0.5), darkM);
-  saddle.position.set(0.05, 1.46, 0); g.add(saddle);
+  const saddle = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.10, 0.48), leatherM);
+  saddle.position.set(0.05, 1.46, 0); saddle.castShadow = true; g.add(saddle);
+  const cantle = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.20, 0.48), leatherM);
+  cantle.position.set(-0.18, 1.52, 0); g.add(cantle); // raised back (penunggang duduk DI DALAM)
+  const horn = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.05, 0.14, 6), leatherM);
+  horn.position.set(0.28, 1.56, 0); g.add(horn); // pommel horn
+  const hornCap = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 6), leatherM);
+  hornCap.position.set(0.28, 1.63, 0); g.add(hornCap);
   for (const s of [-1, 1] as const) {
-    const strap = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.5, 0.03), darkM);
-    strap.position.set(0.05, 1.2, s * 0.48); g.add(strap);
+    const fender = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.38, 0.03), leatherM);
+    fender.position.set(0.05, 1.24, s * 0.44); g.add(fender); // wide leather flap
+    const strap = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.40, 0.02), darkM);
+    strap.position.set(0.18, 1.24, s * 0.42); g.add(strap); // stirrup strap
+    const stirrup = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.018, 6, 12), steelM);
+    stirrup.position.set(0.18, 1.02, s * 0.42); g.add(stirrup); // stirrup loop, tread y=1,02
+  }
+  // ---- reins (south side, camera side): mouth -> rider's hand ----
+  // (ujung di z=0,38 = posisi tangan di kartu penunggang, cast.ts: rz+0,38)
+  g.add(tubeBetween([1.50, 1.55, 0.12], [0.28, 1.68, 0.38], 0.015, darkM));
+  // side label flaps: the state name hanging down the flank, readable from the
+  // side camera (the top label is half-covered by the saddle). Text sits on
+  // the REAR half so the rider's legs (hanging mid-flank) never cover it.
+  // v2 stills: flap lama (1,15x0,5 m) TERLALU BESAR — menutupi seluruh sisi
+  // kuda seperti papan iklan + menutupi kaki penunggang. Sekarang 0,95x0,42 m
+  // (proporsi blanket asli), teks tetap terbaca (Georgia 900).
+  for (const s of [-1, 1] as const) {
+    const flap = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.42),
+      new THREE.MeshLambertMaterial({ map: blanketTex(label, blanketCol, true), side: THREE.DoubleSide }));
+    flap.position.set(0.0, 1.08, s * 0.46);
+    if (s < 0) flap.rotation.y = Math.PI;
+    g.add(flap);
   }
   g.traverse((o) => o.layers.set(NOINK));
+  g.userData = { legFL, legFR, legBL, legBR, tailPivot, neck, head };
   return g;
 };
 
@@ -984,22 +1116,27 @@ const saloonInterior = (b: Batch) => {
     b.add(new THREE.CylinderGeometry(0.07, 0.09, 0.42, 8), i % 2 ? bottleM : bottleM2,
       new THREE.Matrix4().makeTranslation(bx, 2.51, -19.7));
   }
-  // table + 2 chairs (Eddie sits at the table, facing +z / the camera)
+  // table + 1 chair (Eddie sits on the NORTH chair, facing +z / the camera).
+  // QA Video 68: kursi SELATAN (di antara kamera dan Eddie) menutupi Eddie —
+  // hanya ujung topinya yang kelihatan. Kursi selatan DIHAPUS; Eddie duduk di
+  // kursi utara (z=-17,8) supaya wajah + badan atasnya terlihat di atas meja.
   b.add(boxGeo(V(-21.2, 0.72, -17.1), V(-18.8, 0.8, -15.9)), wood); // table top
   for (const [lx, lz] of [[-21.0, -16.9], [-19.0, -16.9], [-21.0, -16.1], [-19.0, -16.1]] as const) {
     b.add(boxGeo(V(lx - 0.05, 0, lz - 0.05), V(lx + 0.05, 0.72, lz + 0.05)), dark);
   }
-  for (const [cx, cz] of [[-20, -15.2], [-20, -17.8]] as const) {
+  for (const [cx, cz] of [[-20, -17.8]] as const) { // north chair only (Eddie's seat)
     b.add(boxGeo(V(cx - 0.25, 0.45, cz - 0.25), V(cx + 0.25, 0.52, cz + 0.25)), wood); // seat
     b.add(boxGeo(V(cx - 0.25, 0.52, cz - 0.25), V(cx + 0.25, 1.15, cz - 0.18)), wood); // back
     for (const [lx, lz] of [[-0.2, -0.2], [0.2, -0.2], [-0.2, 0.2], [0.2, 0.2]] as const) {
       b.add(boxGeo(V(cx + lx - 0.03, 0, cz + lz - 0.03), V(cx + lx + 0.03, 0.45, cz + lz + 0.03)), dark);
     }
   }
-  // hanging lamp over the table (warm, small)
+  // hanging lamp over the table (warm, small). QA Video 68: kap kerucut lama
+  // bentuknya SAMA dengan topi koboi (trapesium) — sekarang KUBAH bulat, jelas
+  // terbaca sebagai lampu, bukan topi.
   b.add(new THREE.CylinderGeometry(0.02, 0.02, 0.9, 6), dark, new THREE.Matrix4().makeTranslation(-20, 2.95, -16.5));
-  b.add(new THREE.ConeGeometry(0.35, 0.3, 10, 1, true), lam("edLamp", () => ({ color: "#c9a24e", side: THREE.DoubleSide })),
-    new THREE.Matrix4().makeTranslation(-20, 2.45, -16.5));
+  b.add(new THREE.SphereGeometry(0.35, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), lam("edLamp", () => ({ color: "#c9a24e", side: THREE.DoubleSide })),
+    new THREE.Matrix4().makeTranslation(-20, 2.4, -16.5));
   b.add(new THREE.SphereGeometry(0.12, 10, 8), lam("edLampGlow", () => ({ color: "#ffd24a" })),
     new THREE.Matrix4().makeTranslation(-20, 2.32, -16.5));
 };
@@ -1048,9 +1185,9 @@ export const buildSlowEddie = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [])
   // ---- base ground: dirt everywhere (desert town), street strip raised ----
   b.add(boxGeo(V(-150, -0.5, -170), V(160, 0, 170), 16), dirtStreetMat());
   b.add(boxGeo(V(-135, 0.02, -3.2), V(150, 0.06, 3.2), 12), dirtStreetMat());
-  for (const s of [-1.2, 1.2] as const) {
-    b.add(boxGeo(V(-135, 0.06, s - 0.22), V(150, 0.09, s + 0.22)), lam("edRut", () => ({ color: "#8a6f4c" }))); // wheel ruts
-  }
+  // (Jejak roda HANYA di tekstur pasir (sandTex: garis putus-putus samar) —
+  // strip 3D dihapus di v2: dari kamera rendah, dua strip coklat panjang
+  // terbaca seperti PAPAN KAYU di atas tanah, bukan jejak roda.)
   // boardwalks (wood planks) along both sides of the street
   for (const s of [-1, 1] as const) {
     b.add(boxGeo(V(-60, 0.06, s * 5), V(60, 0.12, s * 8.5), 8), woodMat(s > 0 ? 1 : 0));
@@ -1068,7 +1205,12 @@ export const buildSlowEddie = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [])
   // ---- saloon interior set (inside the saloon footprint) ----
   saloonInterior(b);
   // ---- telegraph poles (north side, every 18 m) + sagging wires ----
-  const POLES: number[] = [-54, -36, -18, 0, 18, 36, 54];
+  // QA Video 68: tiang di x=0 muncul TEPAT dari balik topi Eddie di S1/S2
+  // (kamera menatap x=0) — seluruh baris digeser +6 m supaya tidak ada tiang
+  // tepat di belakang kepala subjek. (check-clearance.py ikut digeser.)
+  // v2 stills: tiang x=-12 TEPAT di belakang topi penantang di S3a (ndc +0,20
+  // vs kepala +0,23) — digeser ke x=-8 (ndc +0,67, bersih dari kedua kepala).
+  const POLES: number[] = [-48, -30, -8, 6, 24, 42, 60];
   POLES.forEach((x) => telegraphPole(b, x, -7));
   {
     const wire = lam("edWire2", () => ({ color: "#2a2a30" }));
@@ -1088,6 +1230,23 @@ export const buildSlowEddie = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [])
   mesa(b, 110, -135, 60, 22, 28);
   mesa(b, -40, 145, 80, 24, 32);
   mesa(b, 70, 150, 70, 28, 30);
+  // lapis ke-2 (lebih jauh + lebih pucat, depth): butte kecil di kejauhan
+  mesa(b, -130, -210, 50, 18, 24);
+  mesa(b, 90, -220, 60, 20, 26);
+  mesa(b, 0, 215, 55, 16, 24);
+  // ---- debu atmosfer: beberapa gumpal debu lembut melayang rendah di atas
+  // jalan (sprite, selalu menghadap kamera) — v1: udara terlalu bersih/datar.
+  {
+    const dustTex = ctex("edDust", 128, 128, (g2) => {
+      const gr = g2.createRadialGradient(64, 64, 4, 64, 64, 62);
+      gr.addColorStop(0, "rgba(216,180,130,0.55)"); gr.addColorStop(1, "rgba(216,180,130,0)");
+      g2.fillStyle = gr; g2.fillRect(0, 0, 128, 128);
+    });
+    for (const [dx, dz, ds] of [[-14, 1, 7], [-4, -1.5, 9], [8, 1.5, 6], [20, -1, 8], [34, 0.5, 7]] as const) {
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: dustTex, transparent: true, opacity: 0.2, depthWrite: false }));
+      sp.position.set(dx, 0.7, dz); sp.scale.set(ds, ds * 0.45, 1); root.add(sp);
+    }
+  }
   // ---- street furniture: barrels (12), troughs (3), hitching posts (6) ----
   const BARRELS: [number, number][] = [
     [-24, -8.8], [-12, -8.8], [-2, -8.8], [12, -8.8], [26, -8.8],
@@ -1095,7 +1254,7 @@ export const buildSlowEddie = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [])
     [-26, 7.5], [34, -8.8],
   ];
   BARRELS.forEach(([x, z], i) => barrel(b, x, z, 0.9 + (i % 3) * 0.15));
-  trough(b, -30, 6); trough(b, 14, -6); trough(b, 34, 6); // (14,-6), not (8,-6): the S8 camera sits at (8,1.5,-5.2) and its ray passes 0.5 m over a trough at (8,-6)
+  trough(b, -30, 6); trough(b, 14, -6); trough(b, 38, -6); // (14,-6), not (8,-6): the S8 camera sits at (8,1.5,-5.2) and its ray passes 0.5 m over a trough at (8,-6); (38,-6), not (34,6): the S6 low tracking camera flies at z 4,5..7,7, x 24..50 — a trough at (34,6) is ON its path (0,02 m clearance)
   [[-16, 8.8], [-6, -8.8], [10, 8.8], [20, -8.8], [-30, -8.8], [36, 8.8]].forEach(([x, z]) => hitchPost(b, x, z));
   // ---- rocks (18) + dry bushes (20) + cacti (4) — HARUS BANYAK, di tepi jalan ----
   for (let i = 0; i < 18; i++) {
@@ -1117,8 +1276,10 @@ export const buildSlowEddie = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [])
   // ---- the horses (S6: the ride-in), the WANTED board, the phone table, the wagon ----
   const horses = [
     horseGroup("TEXAS", "#8a5a34", "#b8553a"),
-    horseGroup("ARIZONA", "#5a3b2a", "#4f8a5a"),
-    horseGroup("NEW MEXICO", "#2e2a36", "#3f6fb5"),
+    horseGroup("ARIZONA", "#6a4530", "#4f8a5a"),
+    // v2 stills: NEW MEXICO lama #2e2a36 (hampir HITAM) — di cahaya golden
+    // hour terbaca sebagai BOLA GELAP, bukan kuda. Sekarang coklat tua.
+    horseGroup("NEW MEXICO", "#5a3b28", "#3f6fb5"),
   ];
   horses.forEach((h2) => { h2.visible = false; root.add(h2); });
   const wanted = wantedBoardGroup();

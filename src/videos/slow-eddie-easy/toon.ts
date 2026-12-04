@@ -411,16 +411,38 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
       }
     }
   } else if (o.hat === "cowboy") {
-    // wide-brim cowboy hat (Slow Eddie / challenger / riders): tall crown +
-    // broad flat brim; crown/brim colour = o.cap, band colour = o.buttons.
+    // Cowboy hat (Slow Eddie / challenger / riders) — HARUS TERBACA sebagai topi
+    // koboi dalam 1 detik (QA Video 68: bentuk lama = trapesium tinggi ber-atap
+    // datar, terbaca seperti LAMPU/kapur). Ciri topi koboi asli: crown TERJEPIT
+    // (menyempit ke atas + lekuk tengah di puncak), profil LEBIH RENDAH, brim
+    // MELENGKUNG ke atas di kedua sisi. Brim digambar sebagai pita melengkung
+    // (ujung naik), bukan elips datar.
     const col = o.cap ?? "#d8c49a", band = o.buttons ?? "#8a6a3a";
-    const yb = crown + 0.22 * HH, ht = 0.62 * HH, wb = 0.62 * W, wt = 0.34 * W;
-    const body = R([...sag(yb, wb).reverse(), [cx - wt, yb - ht], [cx + wt, yb - ht]]);
-    p.shadedFill(body, col, mul(col, SH_FELT), light, wt, 0.4);
-    p.clip(body, () => p.band(R([[cx - wt - 4 * u, yb - 0.12 * HH], [cx + wt + 4 * u, yb - 0.12 * HH]]), band, 0.12 * HH, 1.5 * u));
+    const yb = crown + 0.22 * HH, ht = 0.45 * HH, wb = 0.62 * W, wtB = 0.34 * W, wtT = 0.23 * W;
+    // crown: sisi menyempit ke atas, puncak berlekuk (dua punuk + lembah tengah)
+    const dip = 0.07 * HH;
+    const crownPts: P2[] = [
+      [cx - wtB, yb], [cx - wtT - 6 * u, yb - ht * 0.55],
+      [cx - wtT, yb - ht], [cx - 0.1 * W, yb - ht],
+      [cx, yb - ht + dip], [cx + 0.1 * W, yb - ht],
+      [cx + wtT, yb - ht], [cx + wtT + 6 * u, yb - ht * 0.55], [cx + wtB, yb],
+    ];
+    const body = R(crownPts);
+    p.shadedFill(body, col, mul(col, SH_FELT), light, wtB, 0.4);
+    p.clip(body, () => p.band(R([[cx - wtB + 6 * u, yb - 0.1 * HH], [cx + wtB - 6 * u, yb - 0.1 * HH]]), band, 0.11 * HH, 1.5 * u));
     p.poly(body, null, ow);
-    const [bx, by] = R([[cx, yb + 1 * u]])[0];
-    p.ell(bx, by, 0.62 * W, 0.07 * HH, col, ow, 0, 360, (a * 180) / Math.PI);
+    // crease line down the crown front, from the dip
+    const [dx0, dy0] = R([[cx, yb - ht + dip]])[0];
+    p.stroke([[dx0, dy0], [dx0, yb - 0.16 * HH]], 2.5 * u, mul(col, [0.72, 0.72, 0.78]));
+    // brim: pita melengkung — ujung kiri/kanan TERANGKAT, tengah sedikit turun
+    const brimTop: P2[] = [], brimBot: P2[] = [];
+    for (let i = 0; i <= 12; i++) {
+      const t = i / 12, xx = cx + wb * (2 * t - 1), yy = yb + 0.01 * HH - 0.07 * HH * (2 * t - 1) ** 2;
+      brimTop.push([xx, yy]); brimBot.push([xx, yy + 0.045 * HH]);
+    }
+    const brimPts = R([...brimTop, ...brimBot.reverse()]);
+    p.shadedFill(brimPts, col, mul(col, SH_FELT), light, wb, 0.4);
+    p.poly(brimPts, null, ow);
   } else if (o.hat === "tophat") {
     const yb = crown + 0.22 * HH, ht = 0.8 * HH, wb = 0.31 * W, wt = 0.33 * W, col = "#2e2a36";
     const body = R([...sag(yb, wb).reverse(), [cx - wt, yb - ht], [cx + wt, yb - ht]]);
@@ -685,7 +707,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
 };
 
 export type SideOpts = {
-  phase?: number; expr?: Expr; mode?: "march" | "stand" | "swing" | "push"; blink?: boolean | number; stomp?: number; pose?: number;
+  phase?: number; expr?: Expr; mode?: "march" | "stand" | "swing" | "push" | "ride"; blink?: boolean | number; stomp?: number; pose?: number;
   /** step length as a multiple of 0.8 m (370 units): matches 1.6 m/s at 2 steps/s; scale by the view's foreshortening */
   stride?: number; light?: number; seed?: number;
   /** push mode: where the hands land at pose 1, in final canvas units (e.g. the swing kid's back) */
@@ -736,6 +758,17 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
     // far behind, front leg far forward, both feet planted
     legs.push({ ank: [300 - 0.62 * legLen, ankY], pitch: rad(-8), near: false }, { ank: [300 + 0.45 * legLen, ankY], pitch: 0, near: true });
     lean = 14 * pose;
+  } else if (mode === "ride") {
+    // mounted rider (S6 Slow Eddie): DUDUK JELAS di pelana — pinggul di
+    // ketinggian sadel, kaki MENGGANTUNG ke bawah ke sanggurdi (lutut sedikit
+    // ke depan), bukan jalan di tempat. Kartu dipasang dengan kaki di sanggurdi
+    // (cast.ts), jadi hipY di sini = sadel (0.70 * legLen di atas kaki).
+    // QA Video 68: mode "march" membuat penunggang tampak BERDIRI/melayang di
+    // atas kuda (kaki melangkah di udara) — mode ini memperbaikinya.
+    hipY = ankY - 0.70 * legLen;
+    legs.push({ ank: [300 + 0.24 * legLen, ankY], pitch: rad(8), near: false },
+      { ank: [300 + 0.30 * legLen, ankY], pitch: rad(8), near: true });
+    lean = 3;
   } else if (mode === "swing") {
     hipY = SWING_HIP;
     const a = rad(60 * pose);
@@ -782,6 +815,12 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
     }
     near = [S, [(S[0] + hN[0]) / 2, (S[1] + hN[1]) / 2 + 0.06 * HH], hN];
     far = [S, [(S[0] + hN[0]) / 2 - 4 * u, (S[1] + hN[1]) / 2 - 0.02 * HH], [hN[0] - 6 * u, hN[1] - 0.08 * HH]];
+  } else if (mode === "ride") {
+    // reins: both hands forward-down toward the horse's neck, elbows bent —
+    // penunggang HARUS kelihatan memegang kendali (QA Video 68).
+    const reach = 0.5 * HH;
+    near = [S, [S[0] + reach * 0.55, S[1] + 0.26 * HH], [S[0] + reach, S[1] + 0.42 * HH]];
+    far = [S, [S[0] + reach * 0.45, S[1] + 0.22 * HH], [S[0] + reach * 0.82, S[1] + 0.34 * HH]];
   } else if (rifle) { near = [S, [S[0] - 4 * u, S[1] + 0.42 * HH], B0]; far = mode === "march" ? swingArm(rad(30) * nearFwd) : swingArm(0); }
   else { near = swingArm(rad(-30) * nearFwd); far = mode === "march" ? swingArm(rad(30) * nearFwd) : null; }
   if (far) { p.stroke(curve(far[0], far[1], far[2]), 5.2 * u, farArm); p.dot(far[2][0], far[2][1], 5.5 * u); }

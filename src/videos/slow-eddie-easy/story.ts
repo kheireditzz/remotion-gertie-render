@@ -24,7 +24,10 @@
 //   general store, bank, hotel, livery stable (south), telegraph poles north.
 // - Duel spot: x=0, z=0. Eddie (0,0,0); challenger (1.8,0,0) in S3/S9/S10.
 // - Saloon interior set: room x -26..-14, z -20..-13 (bar + table + window);
-//   Eddie eats at the table (-20,0,-16.5); beer man passes the south window.
+//   Eddie eats at the table (-20,0,-17.8), seated on the NORTH chair (his
+//   head + torso above the table, the south chair REMOVED — QA Video 68: it
+//   stood between the lens and Eddie and hid all but his hat); beer man
+//   passes the open front (x -23 -> -17, z -10.5).
 // - WANTED poster board: (3.0,0,-8), facing the street (+z) — 1 m right of Eddie, in frame in S7.
 // - Phone cutaway table: saloon porch side table (8,0,-8).
 // - Mesas: far north/south (z +/-120..160), flat-topped, hazy.
@@ -154,10 +157,10 @@ export const fallAt = (f: number): number => {
   if (f < 440) return smooth((f - 420) / 20);
   return 1;
 };
-/** dust puff after the fall: 0..1, rises and fades 440-500 (S3b) and 1380-1440 (S10b) */
+/** dust puff after the fall: 0..1, rises and fades 440-500 (S3b) and 1395-1455 (S10b) */
 export const dustAt = (f: number): number => {
   if (f >= 440 && f < 500) return smooth((f - 440) / 30) * (1 - smooth((f - 470) / 30));
-  if (f >= 1380 && f < 1440) return smooth((f - 1380) / 30) * (1 - smooth((f - 1410) / 30));
+  if (f >= 1395 && f < 1455) return smooth((f - 1395) / 30) * (1 - smooth((f - 1425) / 30));
   return 0;
 };
 /** spoon cycle 0 (in the bowl) .. 1 (at the mouth): one scoop every 30 f
@@ -198,12 +201,22 @@ export const nodAt = (f: number): number => {
   const u = (f - 277) / 33;
   return Math.sin(u * Math.PI);
 };
-/** the beer man walks past the open saloon front: x -27 -> -13 across S5b */
+/** the beer man walks past the open saloon front: x -23 -> -17 across S5b.
+ *  QA Video 68: jalur lama (-27 -> -13, 14 m dalam 2,4 dtk = lari 5,8 m/dtk)
+ *  TIDAK PERNAH masuk frame — kamera S5b menatap ke tenggara sementara dia
+ *  lewat di barat. Jalur baru 6 m (2,5 m/dtk, jalan cepat) dan kamera S5b
+ *  menatap ke arah jalurnya, jadi dia terbaca di tengah shot. */
 export const beerManX = (f: number): number => {
-  if (f < 700) return -27;
-  if (f < 773) return -27 + 14 * smooth((f - 700) / 73);
-  return -13;
+  if (f < 700) return -23;
+  if (f < 773) return -23 + 6 * smooth((f - 700) / 73);
+  return -17;
 };
+/** the three riders' spots RELATIVE to the group centre (ridersX): SAME offsets
+ *  for the 3D horses (world.ts) and the rider cards (cast.ts). QA Video 68:
+ *  world.ts pakai (-2.4/0/+2.4, z -1.2/0/+1.2) sementara cast.ts pakai
+ *  (-k*3.2, z -1.5/0.5/2.5) — penunggang ke-3 berdiri SENDIRI tanpa kuda dan
+ *  kuda ke-3 tanpa penunggang. Satu sumber kebenaran di sini. */
+export const RIDER_SPOT: [number, number][] = [[-2.0, -1.2], [0, 0], [2.0, 1.2]];
 
 // ---------------- Eddie + challenger positions ----------------
 const lerpKeys = (keys: [number, number][], f: number): number => {
@@ -222,7 +235,7 @@ const EDDIE_X: [number, number][] = [
   [1301, -1.2], [1673, -1.2],
 ];
 const EDDIE_Z: [number, number][] = [
-  [0, 0], [470, 0], [471, -16.5], [773, -16.5], [774, -6], [1300, -6],
+  [0, 0], [470, 0], [471, -17.8], [773, -17.8], [774, -6], [1300, -6],
   [1301, 0], [1673, 0],
 ];
 export type EddieState = { x: number; y: number; z: number; sitting: boolean };
@@ -233,7 +246,7 @@ export const eddieAt = (f: number): EddieState => {
 /** the challenger: duel spot (S3, S9, S10a) — face down from the fall on */
 const CHALL_X = 1.8;
 export const challengerAt = (f: number): { x: number; y: number; z: number; down: boolean } => {
-  const down = (f >= 440 && f < 470) || f >= 1380;
+  const down = (f >= 440 && f < 470) || f >= 1395;
   return { x: CHALL_X, y: 0, z: 0, down };
 };
 
@@ -290,64 +303,122 @@ const pushK = (f: number, f0: number, rate: number, punch = 0, n = 35) => {
 const dolly = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot =>
   ({ pos: [look[0] + (pos[0] - look[0]) * k, look[1] + (pos[1] - look[1]) * k, look[2] + (pos[2] - look[2]) * k], look, ...rest });
 
-// ---- framings (vertical 9:16: subjek di tengah, karakter 60-70% tinggi frame di medium/close-up) ----
-// GEOMETRI KAMERA: jalan utama sepanjang +x; duel di (0,0,0); kamera duel di sisi
-// selatan jalan (z+), melihat ke utara — bangunan utara jadi latar. Kamera tidak
-// pernah masuk ke dalam bangunan; semua kamera di atas jalan / di dalam set
-// saloon yang sengaja terbuka ke arah kamera.
-// S1 hook — STOP SCROLL. CAM03 push-in pelan (50mm, MS->MCU, 0,15-0,4 m/s):
-// Eddie medium-wide, revolver besar mengarah ke penonton, satu subjek tengah.
-const S1a = (f: number) => dolly([0, 1.9, 5.5], [0, 1.5, 0], pushK(f, 0, 0.0022), { fov: 40 });
-// S2: Eddie berdiri, tangan longgar (S2a medium); anggukan + "After you" (S2b
-// cut f=277: lebih dekat, CAM03 push-in pelan ke MCU).
-const S2a = (f: number) => dolly([0, 1.9, 4.5], [0, 1.5, 0], pushK(f, 95, 0.0015), { fov: 40 });
-const S2b = (f: number) => dolly([0, 1.9, 3.4], [0, 1.55, 0], pushK(f, 277, 0.002), { fov: 40 });
-// S3: two-shot duel (S3a) — Eddie (0,0,0) kiri, penantang (1,8) kanan, kamera
-// selatan; lalu CUT f=440 ke tubuh telungkup (S3b): CAM30 high angle (28mm,
-// ~6 m di atas, turun ~40°) + ACT08 fall drop (kamera ikut turun 2,2 -> 1,2 m
-// dalam 22 f pertama S3b, mengikuti badan yang jatuh).
-const S3a = (f: number) => dolly([0.3, 1.9, 8], [0.3, 1.4, 0], pushK(f, 345, 0.0012), { fov: 44 });
+// ---- framings v2 (4 Des 2026, perintah Kondo "ANGLE KAMERA HARUS 3D DARI
+// SEGALA ARAH DAN BAGUS"): tiap shot memakai ruang 3D — foreground +
+// midground + background jelas, arah kamera BERVARIASI, JANGAN dua shot
+// berurutan dari sudut yang sama (aturan 30°: geser ≥30° ATAU ganti 2 ukuran).
+// Lensa di sini = vertical fov: 24mm→53°, 28mm→46°, 35mm→38°, 50mm→27°,
+// 75mm→18°, 85mm→16°. CATATAN 9:16: CAM12 OTS 75mm terlalu sempit untuk dua
+// orang (frame 1,25 m di 7 m) — dipakai 50mm (fov 27°) dengan jarak 5,5 m di
+// belakang bahu; framing OTS tetap, keduanya utuh. Kartu orang Y-billboard ke
+// kamera (world.ts) — OTS murni (punggung) tidak mungkin tanpa gambar punggung
+// baru; v2 memakai OTS-style 3/4: penantang di tepi foreground, Eddie di
+// midground, lalu REVERSE dari belakang Eddie, garis 180° dijaga (kedua kamera
+// di selatan sumbu duel, z+).
+// S1 hook — CAM29 low angle (24mm, 1,1 m di bawah eye level, mendongak):
+// kamera rendah (y=0,45) menatap ke atas ke Eddie; langit + jalan + Eddie =
+// 3 lapisan. Tilt 18° (bukan 25° penuh — 25° memotong kaki Eddie di 9:16;
+// 18° menjaga Eddie UTUH + BESAR di tengah). Revolver tetap terbaca sebagai
+// revolver (cast.ts) + Eddie BESAR.
+const S1a = (f: number) => dolly([0, 0.45, 3.8], [0.15, 1.55, 0], pushK(f, 0, 0.0022), { fov: 53 });
+// S2: Eddie berdiri — S2a 3/4 dari barat-daya (jalan surut ke timur-laut,
+// bangunan utara + mesa jadi latar); S2b cut f=277: 3/4 dari tenggara, lebih
+// dekat (sudut geser ~75°, aturan 30° terpenuhi).
+const S2a = (f: number) => dolly([-2.5, 2.2, 3.5], [0, 1.4, 0], pushK(f, 95, 0.0015), { fov: 40 });
+const S2b = (f: number) => dolly([2.4, 2.0, 3.4], [0, 1.5, 0], pushK(f, 277, 0.002), { fov: 40 });
+// S3: two-shot duel — OTS pair. S3a (f345-392): OTS dari belakang penantang
+// (kamera 5,5 m di belakang bahu kanannya, penantang di tepi kanan foreground,
+// Eddie utuh di midground kiri). S3aRev (f392-440, CUT): REVERSE dari belakang
+// Eddie (Eddie di tepi kiri foreground, penantang utuh di midground kanan).
+// Keduanya di selatan sumbu duel (z+4,0) — garis 180° dijaga. Lalu CUT f=440
+// ke tubuh telungkup (S3b): CAM30 high angle (28mm, ~6 m di atas, turun ~40°)
+// + ACT08 fall drop.
+const S3a = (f: number) => dolly([9.5, 2.0, 4.0], [0.9, 1.35, 0], pushK(f, 345, 0.0012), { fov: 38 });
+const S3aRev = (f: number) => dolly([-7.7, 2.0, 4.0], [0.9, 1.35, 0], pushK(f, 392, 0.0012), { fov: 38 });
 const S3b = (f: number) => {
   const drop = f < 462 ? 2.2 - 1.0 * smooth((f - 440) / 22) : 1.2;
   return dolly([1.8, drop + 4.8, 3.2], [1.8, 0, 0], pushK(f, 440, 0.0008), { fov: 40 });
 };
-// S4: ECU sarung + peluru beku — OBJ01 push-in objek (50mm, wide->insert, 5-7 dtk
-// dipadatkan ke 3 dtk); freeze-frame peluru = SATU signature move video ini.
-const S4a = (f: number) => dolly([1.8, 1.15, 1.7], [1.8, 0.9, 0.2], pushK(f, 470, 0.0025), { fov: 40 });
-// S5: interior saloon (S5a) — Eddie duduk makan di meja, kamera statis + creep;
-// S5b cut f=700: reverse ke depan saloon yang terbuka, pria bir lewat membawa dua mug.
-const S5a = (f: number) => dolly([-20, 1.8, -12.8], [-20, 1.1, -16.5], pushK(f, 560, 0.0012), { fov: 40 });
-const S5b = (f: number) => dolly([-19, 1.8, -15], [-17, 1.4, -12], pushK(f, 700, 0.0012), { fov: 40 });
-// S6: wide golden-hour tiga penunggang — CAM07 crane up (28mm, naik 1,5 -> 6,5 m,
-// 3,9 dtk, dipadatkan dari 6-8 dtk); kamera mengikuti centroid penunggang.
+// S4: ECU sarung + peluru beku — OBJ01 push-in objek, kamera dimundurkan ke
+// ~4,3 m (sarung + SATU peluru beku terbaca dalam 1 detik) + sedikit 3/4 dari
+// tenggara supaya sarung punya depth (bukan frontal datar).
+const S4a = (f: number) => dolly([2.2, 1.25, 4.3], [1.9, 0.95, 0.2], pushK(f, 470, 0.0025), { fov: 40 });
+// S5: interior saloon — S5a 3/4 dari SAMPING (tenggara, bukan frontal datar):
+// meja di FOREGROUND, Eddie di MIDGROUND sedang makan (wajah + sendok ke
+// mulut terlihat), dinding saloon + lampu di BACKGROUND. Kursi selatan dihapus
+// (QA v1: menutupi Eddie); Eddie di kursi utara (z=-17,8).
+// v2 stills: kamera y=1,8 TERLALU RENDAH — meja menutupi badan Eddie (cuma
+// kepala yang kelihatan). Sekarang kamera NAIK ke y=2,6 (3/4 dari atas):
+// badan atas Eddie terlihat DI ATAS meja, sendok ke mulut terlihat.
+// S5b cut f=700: tracking pan mengikuti pria bir (look = beerManX) — kamera
+// tetap di dalam saloon, look menyapu mengikuti jalannya supaya dia UTUH di
+// frame sepanjang jalan (kamera statis tidak bisa: frame 9:16 terlalu sempit
+// untuk jalan 6 m).
+const S5a = (f: number) => dolly([-16.8, 2.6, -13.2], [-20, 1.0, -17.2], pushK(f, 560, 0.0012), { fov: 40 });
+const S5b = (f: number) => dolly([-15, 1.8, -14.5], [beerManX(f), 1.2, -10.5], pushK(f, 700, 0.0012), { fov: 40 });
+// S6: penunggang golden hour — CAM45 low follow (24mm, 1,2 m, 1,3 m/s) +
+// CAM24 short arc (10°/3,9 dtk): kamera RENDAH di sisi selatan jalan,
+// mengikuti centroid penunggang sambil mengorbit dari tenggara ke selatan.
+// Tanah gurun FOREGROUND, kuda MIDGROUND, mesa + langit golden hour
+// BACKGROUND. (Kamera lama crane tinggi z=15 membuat kuda kecil + foreground
+// papan boardwalk selatan — sekarang kamera di dalam jalan, foreground = tanah.)
+// v2 stills: R=9/az 40-55 masih menampilkan PANTAI kuda (bola gelap) —
+// sekarang R=10, az 45-55° (lebih ke selatan = sisi kuda), y=1,2 (lebih
+// tinggi, melihat punggung kuda + penunggang di pelana). v2b: az max 60°
+// membuat kamera melintas 0,42 m dari barel selatan (30,8,8) — az max 55°
+// (z maks 8,19 m) memberi jarak aman + frame tetap lolos (worst 0,77).
 const S6a = (f: number) => {
   const r = ridersX(f);
-  const y = 1.5 + 5 * smooth((f - 773) / 117);
-  return dolly([r + 2, y, 14], [r, 1.5, 0], pushK(f, 773, 0.0008), { fov: 46 });
+  const u = smooth((f - 773) / 117);
+  const az = (45 + 10 * u) * Math.PI / 180; // tenggara (45°) -> selatan-tenggara (55°)
+  const R = 10;
+  return dolly([r + R * Math.cos(az), 1.2, R * Math.sin(az)], [r + 0.5, 1.2, 0], pushK(f, 773, 0.0008), { fov: 53 });
 };
-// S7: CU wajah Eddie + poster WANTED — CAM38 push to close-up (85mm, MCU->CU,
-// 6 dtk dipadatkan ke 2 dtk); mata Eddie melirik ke bawah (cast: look=-0,6).
-const S7a = (f: number) => dolly([2, 1.75, -1.6], [2.2, 1.5, -6], pushK(f, 890, 0.0025), { fov: 40 });
-// S8: cutaway HP — S8a: HP meluncur dari tepi meja (close-up tangan + HP);
+// S7: CU wajah Eddie + poster WANTED — 3/4 ringan dari tenggara (bukan frontal
+// datar); poster tetap terbaca penuh (sudut ~25°, teks hanya menyempit 10%).
+// QA Video 68: poster terpotong di tepi kanan ("SLOW EDDI") — kamera digeser
+// (look x=2,6) + teks poster diperkecil (build.ts) supaya semua baris terbaca.
+const S7a = (f: number) => dolly([3.0, 1.75, -1.2], [2.6, 1.5, -6.5], pushK(f, 890, 0.0025), { fov: 40 });
+// S8: cutaway HP — CLOSE-UP 3/4 DARI ATAS (bukan frontal datar): meja
+// FOREGROUND, tangan menangkap HP di MIDGROUND (mekanisme HARUS kelihatan),
+// lantai BACKGROUND. S8a: HP meluncur + tangan menunggu di bawah tepi meja;
 // S8b cut f=1043: tangan menangkap HP yang jatuh.
-const S8a = (f: number) => dolly([8, 1.5, -5.2], [8, 0.95, -8], pushK(f, 950, 0.0015), { fov: 40 });
-const S8b = (f: number) => dolly([8, 1.35, -5.6], [8, 0.8, -8], pushK(f, 1043, 0.0018), { fov: 40 });
-// S9: medium penantang gugup — CAM03 push-in pelan; tangan melayang di sarung.
+const S8a = (f: number) => dolly([9.6, 2.6, -5.2], [8, 0.7, -7.6], pushK(f, 950, 0.0015), { fov: 40 });
+const S8b = (f: number) => dolly([9.3, 2.3, -5.8], [8, 0.7, -7.5], pushK(f, 1043, 0.0018), { fov: 40 });
+// S9: medium penantang gugup — DIPERTAHANKAN (parent: t≈38 dtk ini shot
+// TERBAIK v1, paling dekat referensi — mata kuning melotot, gigi terkatup,
+// poster terbaca penuh). CAM03 push-in pelan; tangan melayang di sarung.
 const S9a = (f: number) => dolly([1.8, 1.8, 4.6], [1.8, 1.4, 0], pushK(f, 1130, 0.0018), { fov: 40 });
-// S10: CU tangan penantang (S10a, twitch di f=1389) -> CUT f=1380 ke top-down
-// (S10b): OBJ06 top-down (35mm, ~10 m di atas, rotasi pelan), penantang
-// telungkup + Eddie sudah menghunus di tepi frame.
-const S10a = (f: number) => dolly([1.8, 1.25, 2.4], [1.8, 0.9, 0], pushK(f, 1300, 0.002), { fov: 40 });
-const S10b = (f: number) => dolly([1.8, 10, 2.2], [1.8, 0, 0], pushK(f, 1380, 0.0006), { fov: 40 });
+// S10: CU tangan penantang (S10a, twitch di f=1389) -> CUT f=1395 ke top-down
+// (S10b): OBJ06 top-down (35mm, ~8 m di atas, rotasi pelan), penantang
+// telungkup (topi + pistol terlepas di sampingnya, cast.ts).
+// QA Video 68 v1: (1) S10a FRAME MATI — kamera menatap x=1,8 sementara kartu
+// tangan di x=1,38 (2/3 tangan di luar frame) + twitch di f=1389 TIDAK PERNAH
+// terlihat (S10a berakhir f=1380, twitch jatuh di S10b). Sekarang kamera
+// dipusatkan ke tangan (x=1,38) DAN cut dipindah ke f=1395 supaya twitch
+// (f=1388-1390) terlihat di S10a. v2 stills: kamera (1,38,1,25,2,4) TERLALU
+// DEKAT — cuma sarung + tangan di frame, penantang TIDAK KELIHATAN (sarung
+// melayang di jalan kosong). Sekarang kamera MUNDUR ke (1,5,1,5,3,6), look
+// (1,5,1,15,0): tangan + sarung (tengah-kiri) + badan penantang (kanan)
+// SAMA-SAMA di frame + poster utuh di latar. (v2b: percobaan pertama
+// (1,6,1,4,3,2) masih memotong kepala penantang (ndc +1,12) + tepi kiri
+// sarung (-1,01) — kamera lebih jauh + look lebih tinggi.)
+const S10a = (f: number) => dolly([1.6, 1.5, 5.0], [1.6, 1.05, 0], pushK(f, 1300, 0.001), { fov: 40 });
+const S10b = (f: number) => dolly([1.8, 8, 2.2], [1.8, 0, 0], pushK(f, 1395, 0.0006), { fov: 40 });
 // S11: long POV menyusuri jalan lewat bukaan melingkar — CAM33 POV walk (24mm,
 // bob langkah 2 cm, ~1,7 m/s): kamera berjalan +x 3,4 m dalam 2 dtk.
+// QA Video 68 v1: lingkaran TERLALU BESAR (±40% frame hitam pekat di
+// atas-bawah 9:16) + penantang kecil tak terbaca — vignette diperkecil jadi
+// elips besar (SlowEddieEasy.tsx) + penantang didekatkan ke x=12 (cast.ts).
 const S11a = (f: number) => {
   const x = -6 + 3.4 * smooth((f - 1455) / 61);
   const bob = 0.02 * Math.sin(((f - 1455) / 15) * Math.PI * 2);
   return dolly([x, 1.6 + bob, 0], [x + 8, 1.4, 0], pushK(f, 1455, 0.0006), { fov: 46 });
 };
-// S12: CU wajah Eddie, senyum smug — statis + creep; end card overlay dari 1583.
-const S12a = (f: number) => dolly([-1.2, 1.8, 3.2], [-1.2, 1.55, 0], pushK(f, 1516, 0.0012), { fov: 40 });
+// S12: CU wajah Eddie, senyum smug — CAM03 slow push-in (MS->MCU) diperkuat
+// (creep 0,002); end card overlay dari 1583 (SlowEddieEasy.tsx: bar kompak di
+// bawah supaya tidak menutupi topi/wajah Eddie).
+const S12a = (f: number) => dolly([-1.2, 1.8, 3.2], [-1.2, 1.55, 0], pushK(f, 1516, 0.002), { fov: 40 });
 
 const CAMS: Record<number, Key[]> = {
   1: [{ f: 0, s: S1a }],
@@ -357,6 +428,7 @@ const CAMS: Record<number, Key[]> = {
   ],
   3: [
     { f: 345, s: S3a },
+    { f: 392, cut: true, s: S3aRev },
     { f: 440, cut: true, s: S3b },
   ],
   4: [{ f: 470, s: S4a }],
@@ -373,7 +445,7 @@ const CAMS: Record<number, Key[]> = {
   9: [{ f: 1130, s: S9a }],
   10: [
     { f: 1300, s: S10a },
-    { f: 1380, cut: true, s: S10b },
+    { f: 1395, cut: true, s: S10b },
   ],
   11: [{ f: 1455, s: S11a }],
   12: [{ f: 1516, s: S12a }],

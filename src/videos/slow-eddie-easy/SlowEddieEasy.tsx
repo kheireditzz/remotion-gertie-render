@@ -86,10 +86,18 @@ export const SlowEddieEasy: React.FC = () => {
         <AbsoluteFill style={{ pointerEvents: "none", opacity: barrelU }}>
           <div style={{
             position: "absolute", inset: 0,
-            background: "radial-gradient(circle at 50% 50%, transparent 0 33%, rgba(8,6,5,0.97) 45% 100%)",
+            // v2: ELIPS (bukan lingkaran) — lingkaran di frame 9:16 (720x1280)
+            // menyisakan ±40% frame hitam pekat di atas-bawah (QA v1: "lingkaran
+            // TERLALU BESAR"). Elips 46%x46% = bukaan 662x1178 px — hitam hanya
+            // di sudut-sudut (~25% luas frame), penantang di tengah terbaca.
+            // v2 stills: stop warna "transparent 0 46%" SALAH — 46% dihitung
+            // dari TEPI elips (46% x 46%), jadi bukaan cuma ~300x500 px.
+            // Sekarang "transparent 0 88%": bukaan ~580x1030 px, hitam hanya
+            // di tepi/sudut (cincin laras tetap di tepi elips).
+            background: "radial-gradient(ellipse 46% 46% at 50% 50%, transparent 0 88%, rgba(8,6,5,0.97) 100%)",
           }} />
           <div style={{
-            position: "absolute", left: "50%", top: "50%", width: 560, height: 560,
+            position: "absolute", left: "50%", top: "50%", width: 660, height: 1180,
             transform: "translate(-50%, -50%)", borderRadius: "50%",
             border: "12px solid #2a2a30", boxShadow: "0 0 0 4px #6a6a72, inset 0 0 40px rgba(0,0,0,0.6)",
           }} />
@@ -97,35 +105,35 @@ export const SlowEddieEasy: React.FC = () => {
       )}
       {endU > 0 && (
         <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", pointerEvents: "none" }}>
+          {/* v2: BAR KOMPAK HORIZONTAL di bawah (marginTop 950, tinggi ~110 px)
+            — QA v1: panel lama (marginTop 200, ~300 px, SUBSCRIBE + 2 lingkaran
+            besar bertumpuk) menutupi mahkota topi Eddie (topi ~480 px, wajah
+            600-780 px). Sekarang bar satu baris DI BAWAH dagu (~780 px) dan DI
+            BAWAH zona subtitle (~675-780 px): SUBSCRIBE + Like + Share sejajar.
+            Skill: end card Subscribe + Like + Share WAJIB di semua video. */}
           <div style={{
-            marginTop: 200, width: 560, padding: "26px 28px 24px", borderRadius: 24,
+            marginTop: 950, width: 600, padding: "16px 24px", borderRadius: 20,
             background: "rgba(18,14,10,0.78)", border: "4px solid #fff8e7",
-            display: "flex", flexDirection: "column", alignItems: "center", gap: 22,
+            display: "flex", flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 28,
             opacity: endU, transform: `translateY(${(1 - endU) * 24}px)`,
           }}>
             <div style={{
-              background: "#ff0000", color: "#ffffff", borderRadius: 14, padding: "14px 40px",
+              background: "#ff0000", color: "#ffffff", borderRadius: 12, padding: "12px 26px",
               fontFamily: "'Montserrat Black','Arial Black',sans-serif", fontWeight: 900,
-              fontSize: 44, letterSpacing: 2, lineHeight: 1,
+              fontSize: 30, letterSpacing: 2, lineHeight: 1,
             }}>SUBSCRIBE</div>
-            <div style={{ display: "flex", alignItems: "flex-start", gap: 56 }}>
-              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
-                <div style={{ width: 92, height: 92, borderRadius: "50%", background: "#2f7de1", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <svg width="52" height="52" viewBox="0 0 24 24"><path fill="#ffffff" d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z" /></svg>
-                </div>
-                <div style={{ color: "#ffffff", fontFamily: "'Montserrat Black','Arial Black',sans-serif", fontWeight: 900, fontSize: 22, letterSpacing: 2 }}>LIKE</div>
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
+              <div style={{ width: 56, height: 56, borderRadius: "50%", background: "#2f7de1", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <svg width="32" height="32" viewBox="0 0 24 24"><path fill="#ffffff" d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z" /></svg>
               </div>
-              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
-                <div style={{ width: 92, height: 92, borderRadius: "50%", background: "#2fae5f", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <svg width="52" height="52" viewBox="0 0 24 24"><path fill="#ffffff" d="M12 2l6 6h-3.5v5.5h-5V8H6l6-6zM5 17h14v3H5v-3z" /></svg>
-                </div>
-                <div style={{ color: "#ffffff", fontFamily: "'Montserrat Black','Arial Black',sans-serif", fontWeight: 900, fontSize: 22, letterSpacing: 2 }}>SHARE</div>
-              </div>
+              <div style={{ color: "#ffffff", fontFamily: "'Montserrat Black','Arial Black',sans-serif", fontWeight: 900, fontSize: 15, letterSpacing: 2 }}>LIKE</div>
             </div>
-            <div style={{
-              color: "#ffffff", fontFamily: "'Montserrat Black','Arial Black',sans-serif",
-              fontWeight: 900, fontSize: 30, letterSpacing: 1, lineHeight: 1.1, textAlign: "center",
-            }}>Subscribe • Like • Share</div>
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
+              <div style={{ width: 56, height: 56, borderRadius: "50%", background: "#2fae5f", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <svg width="32" height="32" viewBox="0 0 24 24"><path fill="#ffffff" d="M12 2l6 6h-3.5v5.5h-5V8H6l6-6zM5 17h14v3H5v-3z" /></svg>
+              </div>
+              <div style={{ color: "#ffffff", fontFamily: "'Montserrat Black','Arial Black',sans-serif", fontWeight: 900, fontSize: 15, letterSpacing: 2 }}>SHARE</div>
+            </div>
           </div>
         </AbsoluteFill>
       )}
