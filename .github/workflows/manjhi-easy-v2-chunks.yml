@@ -1,0 +1,72 @@
+# Render ulang HANYA chunk 18-19 ManjhiEasy (Video 62 v2, 4 Des 2026) — perbaikan
+# BUG SEPEDA di shot S9a (f 1770-1880): warga kini NAIK sepeda dengan benar
+# (duduk di sadel, kaki di pedal, tangan di stang), sepeda menghadap +x, roda +
+# crank berputar. Chunk 18 = f 1764-1861, chunk 19 = f 1862-1959 (S9a ada di
+# f 1770-1880, sepenuhnya di dalam kedua chunk ini). Chunk lain TIDAK dirender
+# ulang — stitch dilakukan lokal dari video v1 (frame 0-1763 + 1960-2181) +
+# kedua chunk baru ini. Tidak ada job stitch di workflow ini.
+# Komposisi ManjhiEasy (720x1280, 30fps, 2182 frame = 72,73 dtk).
+# Prasyarat di repo sama seperti manjhi-easy.yml.
+
+name: Render Manjhi Easy 720p v2 chunks
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    name: Render manjhi v2 chunk ${{ matrix.chunk }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        chunk: [18, 19]
+      fail-fast: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Hitung frame chunk
+        id: frames
+        run: |
+          COMP=ManjhiEasy; TOTAL=2182
+          CHUNK=${{ matrix.chunk }}
+          START=$((CHUNK * 98))
+          END=$((START + 97))
+          if [ "$END" -ge "$TOTAL" ]; then END=$((TOTAL - 1)); fi
+          echo "comp=$COMP" >> "$GITHUB_OUTPUT"
+          echo "total=$TOTAL" >> "$GITHUB_OUTPUT"
+          echo "start=$START" >> "$GITHUB_OUTPUT"
+          echo "end=$END" >> "$GITHUB_OUTPUT"
+          if [ "$START" -ge "$TOTAL" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "Chunk $CHUNK: kosong (START $START >= TOTAL $TOTAL), skip"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            echo "Chunk $CHUNK: frame $START-$END ($COMP)"
+          fi
+
+      - name: Render chunk
+        if: steps.frames.outputs.skip != 'true'
+        run: |
+          npx remotion render src/index.ts ${{ steps.frames.outputs.comp }} out/chunk-${{ matrix.chunk }}.mp4 \
+            --codec=h264 --crf 16 --concurrency=2 \
+            --frames=${{ steps.frames.outputs.start }}-${{ steps.frames.outputs.end }} \
+            --chromium-flags='{"enable-unsafe-swiftshader": true}' \
+            --timeout=180000
+
+      - name: Upload chunk
+        if: steps.frames.outputs.skip != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: manjhi-chunk-${{ matrix.chunk }}
+          path: out/chunk-${{ matrix.chunk }}.mp4
+          retention-days: 7
