@@ -101,6 +101,8 @@ import { FPS as FSFPS, TOTAL as FSTOTAL } from "./videos/frane-selak-easy/story"
 import { AlexHonnoldEasy } from "./videos/alex-honnold-easy/AlexHonnoldEasy";
 import { SimoHayhaEasy } from "./videos/simo-hayha-easy/SimoHayhaEasy";
 import { FPS as SHFPS, TOTAL as SHTOTAL } from "./videos/simo-hayha-easy/story";
+import { HussHussHussEasy } from "./videos/huss-huss-huss-easy/HussHussHussEasy";
+import { FPS as HHHFPS, TOTAL as HHHTOTAL } from "./videos/huss-huss-huss-easy/story";
 import { ParradoEasy } from "./videos/parrado-easy/ParradoEasy";
 import { FPS as PRFPS, TOTAL as PRTOTAL } from "./videos/parrado-easy/story";
 import { DianaNyadEasy } from "./videos/diana-nyad-easy/DianaNyadEasy";
@@ -110,6 +112,9 @@ import { LindberghAtlanticEasy } from "./videos/lindbergh-atlantic-easy/Lindberg
 import { TeukuUmarEasy } from "./videos/teuku-umar-easy/TeukuUmarEasy";
 import { ManjhiEasy } from "./videos/manjhi-easy/ManjhiEasy";
 import { SlowEddieEasy } from "./videos/slow-eddie-easy/SlowEddieEasy";
+import { BurglarFurnitureEasy } from "./videos/burglar-furniture-easy/BurglarFurnitureEasy";
+import { AnatolyEasy } from "./videos/anatoly-easy/AnatolyEasy";
+import { ChainsawPantsEasy } from "./videos/chainsaw-pants-easy/ChainsawPantsEasy";
 import { BurtMunroEasy } from "./videos/burt-munro-easy/BurtMunroEasy";
 import { FPS as BMFPS, TOTAL as BMTOTAL } from "./videos/burt-munro-easy/story";
 import { NgurahRaiEasy } from "./videos/ngurah-rai-easy/NgurahRaiEasy";
@@ -132,6 +137,9 @@ import { FPS as LBFPS, TOTAL as LBTOTAL } from "./videos/lindbergh-atlantic-easy
 import { FPS as TUFPS, TOTAL as TUTOTAL } from "./videos/teuku-umar-easy/story";
 import { FPS as MJFPS, TOTAL as MJTOTAL } from "./videos/manjhi-easy/story";
 import { FPS as EDFPS, TOTAL as EDTOTAL } from "./videos/slow-eddie-easy/story";
+import { FPS as BFFPS, TOTAL as BFTOTAL } from "./videos/burglar-furniture-easy/story";
+import { FPS as ANFPS, TOTAL as ANTOTAL } from "./videos/anatoly-easy/story";
+import { FPS as CPFPS, TOTAL as CPTOTAL } from "./videos/chainsaw-pants-easy/story";
 import { FPS as NRFPS, TOTAL as NRTOTAL } from "./videos/ngurah-rai-easy/story";
 import { FPS as MLFPS, TOTAL as MLTOTAL } from "./videos/michel-lotito-easy/story";
 import { FPS as JWFPS, TOTAL as JWTOTAL } from "./videos/jessica-watson-easy/story";
@@ -559,6 +567,16 @@ export const RemotionRoot: React.FC = () => {
         width={720}
         height={1280}
       />
+      {/* HussHussHussEasy: "Huss Huss Huss" — The Kid Who Stayed Home and Practised. (Video 69, Global, True Toon Tales; 720x1280, 30 fps, 2041 frames = 68.0 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. TikTok trend Nov 2026 — @larpniverse "While they are out partying" (13 Nov 2026), kid in a blue beanie practising basketball alone, "huss, huss, huss"; 36M views in 6 days, 70M+, most-used sound on TikTok that week; sequel: the whole town says HUSS (postman, teacher, grandma). Voice Miles 120. Subtitle Inggris kata-per-kata. */}
+      <Composition
+        id="HussHussHussEasy"
+        component={HussHussHussEasy}
+        durationInFrames={HHHTOTAL}
+        fps={HHHFPS}
+        width={720}
+        height={1280}
+      />
       {/* ZamperiniLong: "He Survived 47 Days at Sea, Then Two Years in a Prison Camp." (Long 7, True Toon Tales; 1920x1080, 30 fps, 8221 frames = 274.03 s, voice 274.032 s).
           EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Louis Zamperini 1936-1945 — Berlin Olympics 5000 m (8th, 56 s final lap), B-24 Super Man over Nauru, the Green Hornet crash 27 May 1943, 47 days on the raft (Mac died day 33), Kwajalein, Ofuna, Omori, Naoetsu, the Bird, the 37-minute beam, homecoming, the torch. Kualitas Referensi: Video Es Puter. HARUS BENER-BENER MIRIP ASLI (B-24, rakit, laut, kamp). */}
       <Composition
@@ -628,6 +646,36 @@ export const RemotionRoot: React.FC = () => {
         component={SlowEddieEasy}
         durationInFrames={EDTOTAL}
         fps={EDFPS}
+        width={720}
+        height={1280}
+      />
+      {/* BurglarFurnitureEasy: "A man snuck into a family's house every night — and moved every single thing one inch to the left." (Video 72, Global, True Toon Tales; 720x1280, 30 fps, 1939 frames = 64.63 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Our version of Ricks Clips "The Burglar Who Only Moved Furniture" — same beats/shots/framing, our stickman characters, our 3D suburban house, our voice (NoSugar 135). The burglar who never stole anything — he slid the furniture one inch a night to buy the house back at half price. Voice NoSugar 135. Subtitle Inggris kata-per-kata. */}
+      <Composition
+        id="BurglarFurnitureEasy"
+        component={BurglarFurnitureEasy}
+        durationInFrames={BFTOTAL}
+        fps={BFFPS}
+        width={720}
+        height={1280}
+      />
+      {/* AnatolyEasy: "Anatoly, the Cleaner Who Lifted the Heaviest Barbell" (Video 70, Global, True Toon Tales; 720x1280, 30 fps, 1971 frames = 65.69 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Vladimir Shmondenko — the cleaner who deadlifts 290 kg (verified PR), built his first gym from tractor parts + car wheels + bricks, prank cleaner with a 32 kg mop + bucket. Voice Miles 120. Subtitle Inggris kata-per-kata. */}
+      <Composition
+        id="AnatolyEasy"
+        component={AnatolyEasy}
+        durationInFrames={ANTOTAL}
+        fps={ANFPS}
+        width={720}
+        height={1280}
+      />
+      {/* ChainsawPantsEasy: "The Pants That Can Stop a Chainsaw" (Video 71, Global, True Toon Tales; 720x1280, 30 fps, 1890 frames = 63.0 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Format "what happens when..." ala Zack D. Films — chainsaw-protective pants: 6-9 fibre layers (Kevlar/Dyneema, 15x stronger than steel), fibres jam the sprocket, chain stops in 60 ms; Class 1 = 20 m/s, Class 3 = 28 m/s (EN ISO 11393-2 / ASTM F1897-20). Voice History 140. Subtitle Inggris kata-per-kata. */}
+      <Composition
+        id="ChainsawPantsEasy"
+        component={ChainsawPantsEasy}
+        durationInFrames={CPTOTAL}
+        fps={CPFPS}
         width={720}
         height={1280}
       />

@@ -322,13 +322,20 @@ const S7b = (f: number) => dolly([2, 2.6, 2.5], [30, 3, 0], pushK(f, 1450, 0.001
 const S8a = (f: number) => dolly([-22, 3.5, 0], [35, 3, 0], pushK(f, 1515, 0.001), { fov: 48 });
 const S8b = (f: number) => dolly([30, 4, 2], [20, 1.5, 0], pushK(f, 1620, 0.0012), { fov: 44 });
 const S8c = (f: number) => dolly([40, 2.4, -1], [50, 1.8, -6], pushK(f, 1700, 0.0015), { fov: 42 }); // pulled back 44->40 (render 2: board 3.2 m wide overflowed the frame at 7.8 m, "55 km -> 15 km" cut at both edges; at 11.2 m the board spans ~62% of frame width with margin) — sightline still clears the north wall end (x<46) at x=48
-// S9 consequence (golden): the road in use — a villager pushes a bicycle past the
-// children (S9a); the hero's funeral — flag + bowed crowd (S9b, cut at 1880f).
+// S9 consequence (golden): the road in use — a villager RIDES his bicycle
+// past the children (S9a); the hero's funeral — flag + bowed crowd (S9b, cut at 1880f).
 // S9b camera pulled back + re-aimed at the flag (60,2,-10, the crowd centroid):
 // the old camera (52,2.6,0) sat ~7 m from the nearest mourner, who filled the
 // left edge half out of frame, and the north members fell off the frame (QA
 // stills 4 Des 2026). From (44,3,4) all 10 are inside the 44 deg frame.
-const S9a = (f: number) => dolly([30, 4, 2], [18, 1.5, 0], pushK(f, 1770, 0.0012), { fov: 44 });
+// S9a camera (v2, 4 Des 2026): TRACKS the cyclist from the front-side
+// (bx+3, 2.4, 3.0) -> (bx, 1.1, 0.3) — the old camera (30,4,2) looked straight
+// down the road, so the bike read sideways under a standing man (Kondo:
+// "naik sepeda bukannya dinaikin tapi malah didorong"). From ~45 deg off the
+// bike's axis the saddle, the pedals and both hands on the grips read in 1 s;
+// the camera stays inside the road corridor (z = 3.0, 1.2 m from the north
+// wall, above the wall-base boulders) and the rider fills ~50% of the frame height.
+const S9a = (f: number) => { const bx = 8 + 22 * smooth((f - 1770) / 110); return dolly([bx + 3, 2.4, 3.0], [bx, 1.1, 0.3], pushK(f, 1770, 0.0012), { fov: 44 }); };
 const S9b = (f: number) => dolly([44, 3, 4], [60, 2, -10], pushK(f, 1880, 0.0012), { fov: 44 });
 // S10 callback (golden): old Manjhi smiling on his road, the village crowd
 // behind him (S10a); the camera holds as the end card fades in (S10b is the same

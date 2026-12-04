@@ -11,8 +11,9 @@
 import * as THREE from "three";
 import {
   Pen, bodyFront, bodySide, townsfolk, KID, fxNote, fxBurst, fxStars, fxShadow, fxContact,
-  Outfit, Expr, FrontOpts, SideOpts,
+  Outfit, Expr, FrontOpts, SideOpts, P2, RIDE_HIP,
 } from "./toon";
+import { BIKE } from "./build";
 import {
   FPS, D0, SHOTS, smooth, clamp01, V3,
   HOOK_END, YEAR, FIFTY, DASHRATH, FALGUNI, CARRIED, SLIPPED, FELL, HURT, GONE,
@@ -228,6 +229,11 @@ const VILLAGER = (v: number): Outfit => {
 };
 /** schoolchildren: kid build, bright shirts */
 const SCHOOLKID = (v: number): Outfit => ({ ...KID, skin: SKIN_IN, jacket: ["#f08a2c", "#3b8fc2", "#5aa83c", "#c25a7a"][v % 4], cap: ["#e2453c", "#2f6a43", "#d9a441", "#3b5b9a"][v % 4] });
+/** the S9a cyclist: a Gehlaur villager — cream kurta + dhoti, saffron gamchha
+ *  sash over the shoulder, white headcloth (Kondo 4 Des 2026: kostum HARUS
+ *  menunjukkan profesi dalam 1 detik — baju sederhana yang benar + ikat kepala
+ *  yang cocok, lengkap dengan detail, warna harmonis, bentuk utuh). */
+const RIDER_O: Outfit = { jacket: "#efe4c2", pants: "#e8e0d0", boots: "#5a3b2a", hat: "cap", cap: "#efe8d8", hair: "#1a1210", skin: SKIN_IN, sash: "#e07b2a" };
 
 /** the village mourners (S4c): 8 people in a loose group, heads bowed */
 const MOURNERS: [number, number][] = [
@@ -444,15 +450,36 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       break;
     case "consequence":
       if (f < 1880) {
-        // S9a: the road in use — a villager pushes his bicycle down the road,
-        // children walk behind him
+        // S9a: the road in use — a villager RIDES his bicycle down the new
+        // road, children walk behind him (v2 fix 4 Des 2026: the v1 "push"
+        // staging put a walking man 0.7 m behind the bike, so from the old
+        // head-on camera he read as STANDING over it while it slid sideways
+        // — Kondo: "naik sepeda bukannya dinaikin tapi malah didorong".
+        // Now he SITS on the saddle, feet on the pedals, hands on the grips;
+        // the crank turns with the distance travelled (walk-cycle discipline:
+        // phase advances with distance, feet opposite, hip bobs at 2x).
         const bx = 8 + 22 * smooth((f - 1770) / 110); // the bicycle moves +x with him
         const i = 6500;
-        const view = viewOf(cam, bx - 0.7, 0.3, 1, 0);
-        out.places.push(person(cam, { i, o: VILLAGER(30), okey: "bikePush" }, bx - 0.7, 0, 0.3, view,
+        const d = bx - 8; // distance travelled (m)
+        const phase = (d / (2 * Math.PI * BIKE.wheel.r * BIKE.gear)) % 1; // ~1 crank rev/s at 6 m/s
+        const alpha = 2 * Math.PI * phase;
+        // pedal + grip positions in design units — the card is placed at the
+        // saddle, so the hip (design 300, RIDE_HIP) sits exactly on it
+        const CR = BIKE.crank.r / SU;
+        const ccx = 300 + (BIKE.crank.x - BIKE.saddle.x) / SU;
+        const ccy = RIDE_HIP + (BIKE.saddle.y - BIKE.crank.y) / SU;
+        const pedN: P2 = [ccx + CR * Math.cos(alpha), ccy - CR * Math.sin(alpha)];
+        const pedF: P2 = [ccx - CR * Math.cos(alpha), ccy + CR * Math.sin(alpha)];
+        const grip: P2 = [300 + (BIKE.grip.x - BIKE.saddle.x) / SU, RIDE_HIP - (BIKE.grip.y - BIKE.saddle.y) / SU];
+        // forced side view (the camera tracks from the front-side, so the
+        // whole ride reads in 1 s) + yaw 0 (the card stays parallel to the
+        // bike's plane, so rider and bike never drift apart on screen)
+        const rider = person(cam, { i, o: RIDER_O, okey: "bikeRide" }, bx + BIKE.saddle.x, 0, 0.36, { side: true, mirror: false },
           { mode: "stroll", expr: "grin", blink: lidAt(t, i, []) },
-          { mode: "push", phase: ((f - 1770) * 2 / FPS) % 1, hand: [330, 420] }));
-        blob(out, bx - 0.7, 0, 0.3);
+          { mode: "ride", phase, pedals: [pedN, pedF], hand: grip, expr: "grin", blink: lidAt(t, i, []) });
+        rider.yaw = 0;
+        out.places.push(rider);
+        blob(out, bx + BIKE.saddle.x, 0, 0.36);
         CHILDREN.slice(0, 3).forEach(([x, z], k) => {
           const j = 6510 + k;
           const xx = x + 6 - (f - 1770) * 0.03;

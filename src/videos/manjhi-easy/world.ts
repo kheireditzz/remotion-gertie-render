@@ -14,7 +14,7 @@
 // enforced at build time by camClear() (every camera, every 3 f) and verified by
 // ~/workspace/cartoon-shorts-10/manjhi/check-clearance.py.
 import * as THREE from "three";
-import { Batch, V, lam, buildManjhi } from "./build";
+import { Batch, V, lam, buildManjhi, BIKE } from "./build";
 import type { ManjhiSet } from "./build";
 import { ctex } from "./paint";
 import { LIGHTS, LOOK, LightPreset } from "./lights";
@@ -283,13 +283,29 @@ export class World {
       // the tools (hammer + chisel + crowbar): the close-up (S5b) and the
       // hammering (S5c) and the last wall (S6a, until BREAK)
       m.tools.visible = (id === 5 && f >= 900) || (id === 6 && f < BREAK);
-      // the bicycle: pushed down the new road (S9a, f < 1880), moving with the
-      // villager who pushes it (same 8 -> 30 travel as in cast.ts); z = 0.3 puts
-      // it in the pusher's lane, directly ahead of him (QA stills 4 Des 2026:
-      // at the built z = 1.5 it rode 1.2 m to his side, arms never reaching it)
+      // the bicycle: RIDDEN down the new road (S9a, f < 1880) — v2 fix 4 Des
+      // 2026: the rider sits on it (cast.ts), so the bike faces its travel
+      // (+x, rotation.y = 0 — v1 had -PI/2, sideways to its motion) and the
+      // wheels + crank turn with the distance travelled. The wheels spin
+      // forwards (the TRUE forward spin is wagon-wheeled backwards by the
+      // 60 deg spoke symmetry at 30 fps, so I under-spin at 0.75x true —
+      // a 25% speed mismatch is not perceivable). The crank turns with the
+      // gear ratio (2.75) and the pedals stay level (they are positioned per
+      // frame, not children of the rotating crank group).
       m.bicycle.visible = id === 9 && f < 1880;
-      m.bicycle.position.x = 8 + 22 * smooth((f - 1770) / 110);
+      const bx = 8 + 22 * smooth((f - 1770) / 110);
+      m.bicycle.position.x = bx;
       m.bicycle.position.z = 0.3;
+      m.bicycle.rotation.y = 0; // face +x (down the road)
+      const d = bx - 8;
+      const ud = m.bicycle.userData as { wheelF?: THREE.Group; wheelR?: THREE.Group; crank?: THREE.Group; pedalN?: THREE.Mesh; pedalF?: THREE.Mesh };
+      const spin = -0.75 * (d / BIKE.wheel.r);
+      if (ud.wheelF) ud.wheelF.rotation.z = spin;
+      if (ud.wheelR) ud.wheelR.rotation.z = spin;
+      const alpha = 2 * Math.PI * ((d / (2 * Math.PI * BIKE.wheel.r * BIKE.gear)) % 1);
+      if (ud.crank) ud.crank.rotation.z = -alpha;
+      if (ud.pedalN) ud.pedalN.position.set(BIKE.crank.r * Math.cos(alpha), BIKE.crank.y - BIKE.crank.r * Math.sin(alpha), 0.09);
+      if (ud.pedalF) ud.pedalF.position.set(-BIKE.crank.r * Math.cos(alpha), BIKE.crank.y + BIKE.crank.r * Math.sin(alpha), -0.09);
       // the 55 -> 15 km board: the explain close-up (S8c, f >= 1700)
       m.mapBoard.visible = id === 8 && f >= 1700;
       // the Indian flag: the hero's funeral (S9b, f >= 1880)

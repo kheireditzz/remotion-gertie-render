@@ -985,15 +985,40 @@ export const toolsGroup = (): THREE.Group => {
   return g;
 };
 
-/** a simple black bicycle (S8: villagers ride the new road) */
+/** Dimensions of the roadster bicycle — ONE source of truth, shared with
+ *  cast.ts (the rider's saddle/grips/pedals in the drawing) and world.ts
+ *  (wheel spin + crank). If these numbers change, the rider's contact points
+ *  MUST change with them, or the hands/feet will not land on the bike. */
+export const BIKE = {
+  saddle: { x: -0.25, y: 0.76 },   // saddle top (the butt sits here)
+  grip: { x: 0.30, y: 0.90 },      // handlebar grip centre
+  crank: { x: 0.0, y: 0.30, r: 0.15 }, // bottom bracket + crank radius
+  wheel: { x: 0.52, r: 0.34 },     // wheel centres at ±x, full-size 700c radius
+  gear: 2.75,                      // chainring/cog ratio (crank revs = wheel revs / gear)
+};
+
+/** a proper Indian roadster bicycle (v2, 4 Des 2026 — the v1 model was a squat
+ *  frame with no crank/pedals/chain and a slab saddle; Kondo 4 Des: sepeda
+ *  harus lengkap + benar, 100% kayak asli, bertekstur, cek vs foto asli).
+ *  Full-size 700c wheels (r 0.34) with chrome rims, diamond frame in deep
+ *  roadster green, upright handlebar with rubber grips, brown leather saddle
+ *  (wide back + narrow nose), chainring + chain + rear cog, crank arms +
+ *  level pedals, rear rack. Wheels / crank / pedals are exposed on userData
+ *  so world.ts can turn them with the distance travelled. */
 export const bicycleGroup = (): THREE.Group => {
   const g = new THREE.Group();
-  const frame = lam("bikeFrame", () => ({ color: "#1e1e22" }));
+  const frame = lam("bikeFrame", () => ({ color: "#1f4d2e" })); // deep roadster green, painted steel
   const tire = lam("bikeTire", () => ({ color: "#141416" }));
   const chrome = lam("bikeChrome", () => ({ color: "#c8ccd2" }));
+  const steel = lam("bikeSteel", () => ({ color: "#3a3a40" }));
+  const leather = lam("bikeSaddle", () => ({ color: "#6b4226" })); // brown leather saddle
+  const rubber = lam("bikeGrip", () => ({ color: "#1a1a1a" }));
+  const W = BIKE.wheel;
   const wheel = (x: number) => {
     const w = new THREE.Group();
-    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.03, 8, 20), tire);
+    const rimT = new THREE.Mesh(new THREE.TorusGeometry(W.r, 0.03, 8, 20), tire);
+    w.add(rimT);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(W.r - 0.045, 0.015, 6, 20), chrome);
     w.add(rim);
     const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.06, 8), chrome);
     hub.rotation.x = Math.PI / 2; w.add(hub);
@@ -1001,24 +1026,78 @@ export const bicycleGroup = (): THREE.Group => {
       const sp = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.015, 0.015), chrome);
       sp.rotation.z = (i * Math.PI) / 6; w.add(sp);
     }
-    w.position.set(x, 0.34, 0);
+    w.position.set(x, W.r, 0);
     return w;
   };
-  g.add(wheel(-0.55), wheel(0.55));
-  const tube = (x0: number, y0: number, x1: number, y1: number) => {
+  const wheelR = wheel(-W.x), wheelF = wheel(W.x);
+  g.add(wheelR, wheelF);
+  const tube = (x0: number, y0: number, x1: number, y1: number, mat = frame) => {
     const dx = x1 - x0, dy = y1 - y0, len = Math.hypot(dx, dy);
-    const t = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, len, 6), frame);
+    const t = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, len, 6), mat);
     t.position.set((x0 + x1) / 2, (y0 + y1) / 2, 0);
     t.rotation.z = Math.atan2(dy, dx) + Math.PI / 2;
     g.add(t);
   };
-  tube(-0.55, 0.34, 0.05, 0.85); tube(0.55, 0.34, 0.05, 0.85); tube(0.05, 0.85, -0.35, 0.62);
-  tube(-0.35, 0.62, 0.45, 0.62); tube(0.45, 0.62, 0.55, 0.34); tube(0.05, 0.85, 0.45, 0.62);
-  const seat = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.05, 0.1), frame);
-  seat.position.set(-0.32, 0.68, 0); g.add(seat);
+  // diamond frame: seat tube, top tube, down tube, head tube, fork, stays
+  tube(0.0, 0.30, -0.25, 0.74);  // seat tube
+  tube(-0.25, 0.74, 0.30, 0.86); // top tube
+  tube(0.0, 0.30, 0.30, 0.80);   // down tube
+  tube(0.30, 0.80, 0.30, 0.88);  // head tube
+  tube(0.30, 0.84, 0.52, 0.34);  // fork
+  tube(-0.25, 0.72, -0.52, 0.34);// seat stay
+  tube(0.0, 0.30, -0.52, 0.34);  // chain stay
+  // seat post + leather saddle (wide back, narrow nose — like a real saddle)
+  const post = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.14, 6), steel);
+  post.position.set(-0.25, 0.67, 0); g.add(post);
+  const sadBack = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.045, 0.11), leather);
+  sadBack.position.set(-0.29, 0.7375, 0); g.add(sadBack);
+  const sadNose = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.04, 0.05), leather);
+  sadNose.position.set(-0.17, 0.735, 0); g.add(sadNose);
+  // handlebar: stem + chrome bar + rubber grips
+  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.08, 6), steel);
+  stem.position.set(0.30, 0.87, 0); g.add(stem);
   const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.5, 6), chrome);
-  bar.rotation.x = Math.PI / 2; bar.position.set(0.5, 0.9, 0); g.add(bar);
+  bar.rotation.x = Math.PI / 2; bar.position.set(0.30, 0.90, 0); g.add(bar);
+  for (const s of [-1, 1] as const) {
+    const grip = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.12, 6), rubber);
+    grip.rotation.x = Math.PI / 2; grip.position.set(0.30, 0.90, s * 0.19); g.add(grip);
+  }
+  // chainring + chain + rear cog (drive side, z = +0.05)
+  const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.10, 0.02, 20), steel);
+  ring.rotation.x = Math.PI / 2; ring.position.set(0.0, 0.30, 0.05); g.add(ring);
+  const cog = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.02, 12), steel);
+  cog.rotation.x = Math.PI / 2; cog.position.set(-0.52, 0.34, 0.05); g.add(cog);
+  const chain = (x0: number, y0: number, x1: number, y1: number) => {
+    const dx = x1 - x0, dy = y1 - y0, len = Math.hypot(dx, dy);
+    const t = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, len, 4), steel);
+    t.position.set((x0 + x1) / 2, (y0 + y1) / 2, 0.05);
+    t.rotation.z = Math.atan2(dy, dx) + Math.PI / 2;
+    g.add(t);
+  };
+  chain(0.0, 0.40, -0.52, 0.385); // top run (chainring top -> cog top)
+  chain(0.0, 0.20, -0.52, 0.295); // bottom run
+  // crank: two arms on the drive side, rotating with the pedals (world.ts)
+  const crank = new THREE.Group();
+  crank.position.set(BIKE.crank.x, BIKE.crank.y, 0.07);
+  for (const s of [1, -1] as const) {
+    const arm = new THREE.Mesh(new THREE.BoxGeometry(BIKE.crank.r, 0.03, 0.015), steel);
+    arm.position.set(s * BIKE.crank.r / 2, 0, 0); crank.add(arm);
+  }
+  const crankCap = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.03, 8), steel);
+  crankCap.rotation.x = Math.PI / 2; crank.add(crankCap);
+  g.add(crank);
+  // pedals: level boxes, positioned per frame by world.ts (they stay flat while the crank turns)
+  const pedalGeo = new THREE.BoxGeometry(0.09, 0.02, 0.06);
+  const pedalN = new THREE.Mesh(pedalGeo, rubber);
+  const pedalF = new THREE.Mesh(pedalGeo, rubber);
+  g.add(pedalN, pedalF);
+  // rear rack (roadsters carry loads — a villager's bike has one)
+  const rack = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.015, 0.24), steel);
+  rack.position.set(-0.38, 0.70, 0); g.add(rack);
+  tube(-0.52, 0.70, -0.52, 0.42, steel); // rack stay (rear)
+  tube(-0.24, 0.70, -0.28, 0.56, steel); // rack stay (front)
   g.traverse((o) => o.layers.set(NOINK));
+  g.userData = { wheelF, wheelR, crank, pedalN, pedalF };
   return g;
 };
 
@@ -1195,7 +1274,7 @@ export const buildManjhi = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): M
   goats[2].position.set(-60, 0, 9); goats[2].rotation.y = -2.7; // heads face SW toward the S5a camera (-64,12) — was 0.6/-0.4/2.4 (rears to camera: white boxes)
   goats.forEach((g2) => { g2.visible = false; root.add(g2); });
   const bicycle = bicycleGroup();
-  bicycle.position.set(20, 0, 1.5); bicycle.rotation.y = -Math.PI / 2; // facing +x (down the road)
+  bicycle.position.set(20, 0, 0.3); bicycle.rotation.y = 0; // faces +x (down the road) — v2; world.ts poses it per frame
   bicycle.visible = false;
   root.add(bicycle);
   const mapBoard = mapBoardGroup();

@@ -668,11 +668,14 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
 };
 
 export type SideOpts = {
-  phase?: number; expr?: Expr; mode?: "march" | "stand" | "swing" | "push"; blink?: boolean | number; stomp?: number; pose?: number;
+  phase?: number; expr?: Expr; mode?: "march" | "stand" | "swing" | "push" | "ride"; blink?: boolean | number; stomp?: number; pose?: number;
   /** step length as a multiple of 0.8 m (370 units): matches 1.6 m/s at 2 steps/s; scale by the view's foreshortening */
   stride?: number; light?: number; seed?: number;
   /** push mode: where the hands land at pose 1, in final canvas units (e.g. the swing kid's back) */
   hand?: [number, number];
+  /** ride mode: near/far pedal positions in final canvas units (drive side first);
+   *  the feet land exactly on them — the crank circle, opposite phases */
+  pedals?: [P2, P2];
 };
 
 /** two-bone leg, knee bending forward (+x) */
@@ -684,6 +687,10 @@ const ik = (hip: P2, ank: P2, l1: number, l2: number): P2 => {
 
 /** hip height of the seated kid in `swing` mode (design units); swingKid seats the torso bottom on the plank */
 const SWING_HIP = 733;
+/** hip height of a cyclist in `ride` mode (design units) — the hip sits on the
+ *  saddle: saddle top 0.76 m above the card's ground (sole 975) at SU 0.00216
+ *  => 975 - 0.76/0.00216 = 623. Shared with cast.ts (rider placement). */
+export const RIDE_HIP = 623;
 
 /** side view facing screen-right; march footfalls land at phase 0 (near foot) and 0.5 (far foot), like the front view.
  *  The stance foot is planted: it slides back at exactly the walking speed while the hip rises and falls over it. */
@@ -726,6 +733,17 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
       const knee: P2 = [300 + l1 * 0.98 + dx * u, hipY + 6 * u];
       legs.push({ ank: [knee[0] + l2 * Math.sin(a), knee[1] + l2 * Math.cos(a)], pitch: -a * 0.5, near });
     }
+  } else if (mode === "ride") {
+    // seated on the saddle, feet on the pedals (opts.pedals[0] = near/drive
+    // side, [1] = far side) — the crank circle, opposite phases, like the
+    // walking-characters walk cycle but rotary: the feet follow the crank, the
+    // hip bobs at 2x the pedal frequency (small — the butt stays on the saddle),
+    // the knees point forward (+x) via the two-bone IK. Upright city bike:
+    // a slight forward lean, not a racer's crouch.
+    hipY = RIDE_HIP + 3.5 * Math.sin(2 * two * phase);
+    const pd = opts.pedals ?? [[300 + 80, ankY], [300 - 80, ankY]];
+    legs.push({ ank: pd[1], pitch: 0, near: false }, { ank: pd[0], pitch: 0, near: true });
+    lean = 8;
   } else {
     legs.push({ ank: [300 - 4 * u, ankY], pitch: 0, near: false }, { ank: [300 + 4 * u, ankY], pitch: 0, near: true });
   }
@@ -765,6 +783,16 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
     }
     near = [S, [(S[0] + hN[0]) / 2, (S[1] + hN[1]) / 2 + 0.06 * HH], hN];
     far = [S, [(S[0] + hN[0]) / 2 - 4 * u, (S[1] + hN[1]) / 2 - 0.02 * HH], [hN[0] - 6 * u, hN[1] - 0.08 * HH]];
+  } else if (mode === "ride") {
+    // both hands ON the grips (opts.hand = near grip, final canvas units) —
+    // the arms stretch to the grips like push mode (Kondo 4 Des 2026: tangan
+    // HARUS MENGGENGGAM, jari melingkari gagang, kontak kelihatan, tidak ada
+    // tangan melayang). The target is un-rotated out of the lean like push.
+    const th = -rad(lean), dx = (opts.hand?.[0] ?? 555) - 300, dy = (opts.hand?.[1] ?? 549) - hipY;
+    const g1: P2 = [300 + dx * Math.cos(th) - dy * Math.sin(th), hipY + dx * Math.sin(th) + dy * Math.cos(th)];
+    const g2: P2 = [g1[0] - 6 * u, g1[1] - 0.08 * HH];
+    near = [S, [(S[0] + g1[0]) / 2, (S[1] + g1[1]) / 2 + 0.05 * HH], g1];
+    far = [S, [(S[0] + g2[0]) / 2 - 4 * u, (S[1] + g2[1]) / 2 - 0.02 * HH], g2];
   } else if (rifle) { near = [S, [S[0] - 4 * u, S[1] + 0.42 * HH], B0]; far = mode === "march" ? swingArm(rad(30) * nearFwd) : swingArm(0); }
   else { near = swingArm(rad(-30) * nearFwd); far = mode === "march" ? swingArm(rad(30) * nearFwd) : null; }
   if (far) { p.stroke(curve(far[0], far[1], far[2]), 5.2 * u, farArm); p.dot(far[2][0], far[2][1], 5.5 * u); }
