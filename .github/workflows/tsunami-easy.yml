@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
       fail-fast: false
     steps:
       - name: Checkout
@@ -30,10 +30,10 @@ jobs:
       - name: Hitung frame chunk
         id: frames
         run: |
-          COMP=TsunamiEasy; TOTAL=1350
+          COMP=TsunamiEasy; TOTAL=900
           CHUNK=${{ matrix.chunk }}
-          START=$((CHUNK * 98))
-          END=$((START + 97))
+          START=$((CHUNK * 90))
+          END=$((START + 89))
           if [ "$END" -ge "$TOTAL" ]; then END=$((TOTAL - 1)); fi
           echo "comp=$COMP" >> "$GITHUB_OUTPUT"
           echo "start=$START" >> "$GITHUB_OUTPUT"
@@ -69,9 +69,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install ffmpeg
+      - name: Install ffmpeg & edge-tts
         run: |
           if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          python3 -m pip install -q edge-tts
           ffmpeg -version | head -1
 
       - name: Generate Tsunami audio mix
@@ -88,7 +89,7 @@ jobs:
       - name: Jahit video + mux audio
         run: |
           : > concat.txt
-          for i in $(seq 0 13); do
+          for i in $(seq 0 9); do
             f="chunks/tsunami-chunk-$i/chunk-$i.mp4"
             [ -f "$f" ] && echo "file '$f'" >> concat.txt
           done
