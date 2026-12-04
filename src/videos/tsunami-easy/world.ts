@@ -1,5 +1,4 @@
-// V2 Tsunami 3D World: 3/4 shoreline, visible diorama fault cutaway + rising ocean column,
-// curling 3D tsunami wave, evacuation hill (y=8m), warning tower, houses, boats, rounded trees.
+// V2 Tsunami 3D World (90s, 8 shots): Shot 4 is the tectonic diorama cutaway.
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { lam } from "../alex-honnold-easy/build";
@@ -212,7 +211,7 @@ export class World {
     this.floodMesh = new THREE.Mesh(quadUp(-180, 180, -20, 26, 1, 1, 0), floodMat);
     this.floodMesh.receiveShadow = true; R.add(this.floodMesh);
 
-    // Shot 2 Tectonic Diorama Cutaway: fixed left plate + snapping right plate + translucent water column above it
+    // Shot 4 Tectonic Diorama Cutaway: fixed left plate + snapping right plate + translucent water column above it
     this.cutawayGroup = new THREE.Group();
     const plateBaseM = twoTone(new THREE.MeshLambertMaterial({ color: "#735a44" }));
     const plateTopM = twoTone(new THREE.MeshLambertMaterial({ color: "#a68563" }));
@@ -274,12 +273,12 @@ export class World {
     this.applyLight(s.light, cam);
     const st = tsunamiState(f);
 
-    this.oceanMesh.visible = id !== 2;
+    this.oceanMesh.visible = id !== 4;
     this.oceanMesh.position.set(0, st.seaLevel, st.shoreZ + 2);
     this.floodMesh.visible = st.floodY > 0.05;
     this.floodMesh.position.set(0, st.floodY - 0.2, 0);
 
-    this.cutawayGroup.visible = id === 2;
+    this.cutawayGroup.visible = id === 4;
     this.faultPlate.position.y = 0.2 + st.faultLift;
     this.waterColumn.position.y = 4.2 + st.faultLift * 0.9;
 
