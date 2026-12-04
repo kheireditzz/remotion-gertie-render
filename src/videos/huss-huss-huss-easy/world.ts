@@ -500,7 +500,11 @@ export class World {
       bleg1.position.set(0, 0.22, -0.75);
       const bleg2 = bleg1.clone(); bleg2.position.z = 0.75;
       bench.add(seat, back, bleg1, bleg2);
-      bench.position.set(18.5, 0, 4.5);
+      // MOVED 4 Des 2026 (Video 69 finisher): was (18.5, 4.5), almost exactly
+      // on the S5c sight line (cam 13.5,11.5 -> grandma 16,6) — in grandma.jpg
+      // (f1560) it read as a grey bar across her midsection. Now 3 m east,
+      // still in the park corner, clear of the S5c frame. Verify from render.
+      bench.position.set(21.5, 0, 4.5);
       bench.rotation.y = -Math.PI / 2;
       bench.traverse((o) => o.layers.set(NOINK));
       R.add(bench);
@@ -618,8 +622,10 @@ export class World {
     //  on a short tripod, right of the kid, tilted toward his face. It used to
     //  sit centre-frame on a tall tripod and read as a black monolith (we saw
     //  its dark back, huge, blocking the kid); then it sat too far at the frame
-    //  edge (1.5, -1.5) — now closer in (1.2, -1.2) and a touch bigger, with a
-    //  visible lens dot on its back so it reads as a phone. ----
+    //  edge (1.5, -1.5) — then at (1.2, -1.2), which projects to NDC x=+1.9 at
+    //  f800 (S3d cam), i.e. OFF-FRAME right: phone3.jpg shows no phone at all.
+    //  Now at (0.35, -1.2): NDC (0.14, -0.32) at f800 — in frame, right of the
+    //  kid, clear of his face. Lens dot on its back so it reads as a phone. ----
     {
       const phone = new THREE.Group();
       const bodyM = new THREE.MeshBasicMaterial({ color: "#2a3550" });
@@ -636,7 +642,7 @@ export class World {
         twoTone(new THREE.MeshLambertMaterial({ color: "#2a2f3e" }), 0.15));
       stick.position.y = 0.5;
       phone.add(body, screen, lens, stick);
-      phone.position.set(1.2, 0, -1.2);
+      phone.position.set(0.35, 0, -1.2);
       phone.traverse((o) => o.layers.set(NOINK));
       this.phone = phone;
       R.add(phone);

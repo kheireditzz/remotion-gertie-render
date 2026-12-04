@@ -1,0 +1,127 @@
+# Render "The Kid Who Practiced Alone — Then the Whole Town Said HUSS" — versi EASY — GitHub Actions
+# Komposisi HussHussHussEasy (720x1280, 30fps, 2041 frame = 68,02 dtk), dipecah jadi
+# 21 chunk ~98 frame yang jalan bersamaan, lalu satu job stitch menjahit chunk +
+# memasang audio mix.wav. Output SUDAH 720p — tidak perlu downscale.
+# PELAJARAN dari render Niagara: runner ubuntu-latest TIDAK punya ffmpeg di PATH
+# (exit 127 di job stitch). Karena itu job stitch WAJIB install ffmpeg dulu.
+# Aritmetika chunk: ceil(2041/98) = 21 chunk (matrix 0-20).
+# Chunk terakhir 20: START = 20*98 = 1960, END = min(1960+97, 2041-1) = 2040.
+# ENTRY SCOPED (4 Des 2026): render memakai src/index-huss-only.tsx — BUKAN
+# src/index.ts (Root.tsx penuh). Alasan: Root.tsx di repo saat ini mengimpor
+# folder builder paralel yang BELUM di-push (anatoly-easy, burglar-furniture-easy,
+# chainsaw-pants-easy) — bundle penuh akan gagal "module not found" sebelum
+# render mulai. Entry scoped hanya mengimpor HussHussHussEasy, jadi bundle hanya
+# butuh folder ini + audio. Root.tsx di repo SUDAH meregistrasi HussHussHussEasy
+# (jadi push ini TIDAK menyertakan Root.tsx — jangan tambahkan sebelum folder
+# builder lain mendarat). Bila suatu saat render penuh dibutuhkan, kembalikan
+# entry ke src/index.ts setelah semua folder ada di repo.
+# Prasyarat di repo (root = proyek remotion-cartoon):
+#   - package.json, src/, public/ (proyek Remotion; src/index-huss-only.tsx
+#     mendaftarkan HussHussHussEasy; src/videos/huss-huss-huss-easy lengkap)
+#   - audio-huss-huss-huss/mix.wav (audio lengkap, 68,02 dtk — mono 16-bit 48kHz mix-repo.wav,
+#     didorong sebagai mix.wav di repo sesuai konvensi; mix.wav stereo master ~19,6 MB)
+# Cara pakai: taruh file ini di .github/workflows/huss-huss-huss-easy.yml di repo,
+# lalu jalankan dari tab Actions > Run workflow.
+
+name: Render Huss Huss Huss Easy 720p
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    name: Render huss-huss-huss chunk ${{ matrix.chunk }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+      fail-fast: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Hitung frame chunk
+        id: frames
+        run: |
+          COMP=HussHussHussEasy; TOTAL=2041
+          CHUNK=${{ matrix.chunk }}
+          START=$((CHUNK * 98))
+          END=$((START + 97))
+          if [ "$END" -ge "$TOTAL" ]; then END=$((TOTAL - 1)); fi
+          echo "comp=$COMP" >> "$GITHUB_OUTPUT"
+          echo "total=$TOTAL" >> "$GITHUB_OUTPUT"
+          echo "start=$START" >> "$GITHUB_OUTPUT"
+          echo "end=$END" >> "$GITHUB_OUTPUT"
+          if [ "$START" -ge "$TOTAL" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "Chunk $CHUNK: kosong (START $START >= TOTAL $TOTAL), skip"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            echo "Chunk $CHUNK: frame $START-$END ($COMP)"
+          fi
+
+      - name: Render chunk
+        if: steps.frames.outputs.skip != 'true'
+        run: |
+          npx remotion render src/index-huss-only.tsx ${{ steps.frames.outputs.comp }} out/chunk-${{ matrix.chunk }}.mp4 \
+            --codec=h264 --crf 16 --concurrency=2 \
+            --frames=${{ steps.frames.outputs.start }}-${{ steps.frames.outputs.end }} \
+            --chromium-flags='{"enable-unsafe-swiftshader": true}' \
+            --timeout=180000
+
+      - name: Upload chunk
+        if: steps.frames.outputs.skip != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: huss-huss-huss-chunk-${{ matrix.chunk }}
+          path: out/chunk-${{ matrix.chunk }}.mp4
+          retention-days: 1
+
+  stitch:
+    name: Jahit huss-huss-huss 720p
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          ffmpeg -version | head -1
+
+      - name: Download chunk
+        uses: actions/download-artifact@v4
+        with:
+          pattern: huss-huss-huss-chunk-*
+          path: chunks
+
+      - name: Jahit video + mux audio
+        run: |
+          : > concat.txt
+          for i in $(seq 0 20); do
+            f="chunks/huss-huss-huss-chunk-$i/chunk-$i.mp4"
+            [ -f "$f" ] && echo "file '$f'" >> concat.txt
+          done
+          echo "Chunk yang dijahit:"; cat concat.txt
+          ffmpeg -y -v error -f concat -safe 0 -i concat.txt -c copy "huss-huss-huss-video.mp4"
+          ffmpeg -y -v error -i "huss-huss-huss-video.mp4" -i "audio-huss-huss-huss/mix.wav" \
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac "huss-huss-huss-720p.mp4"
+          ffprobe -v error -show_entries stream=codec_name,width,height -show_entries format=duration -of default=noprint_wrappers=1 "huss-huss-huss-720p.mp4"
+          ls -lh "huss-huss-huss-720p.mp4"
+
+      - name: Upload video jadi
+        uses: actions/upload-artifact@v4
+        with:
+          name: huss-huss-huss-720p
+          path: huss-huss-huss-720p.mp4
+          retention-days: 7
