@@ -434,7 +434,7 @@ const S6b = (f: number) => dolly([-4.8, 1.6, -10.8], [-7.9, 1.15, -13.7], pushK(
 // kerja mengangkat bor, kotak alat di foreground); S7b cut f=993 (akhir
 // "them,"): close-up kucing oranye di samping pompa, pompa biru di latar.
 const S7a = (f: number) => dolly([13.5, 1.9, 1.5], [10, 1.0, -2], pushK(f, 902, 0.0015), { fov: 40 });
-const S7b = (f: number) => dolly([9.8, 1.3, 7.8], [6.8, 0.5, 4.2], pushK(f, 993, 0.0015), { fov: 40 });
+const S7b = (f: number) => dolly([9.8, 1.2, 7.8], [7, 0.35, 5], pushK(f, 993, 0.0015), { fov: 40 }); // QA mp4 ronde 4: look ke kucing (7,0.35,5), bukan ke pompa — kucing sebelumnya terpotong di tepi bawah
 // S8: close-up bor — 3/4 dari UTARA (geser ~90° dari S5 yang dari selatan):
 // mata bor di dinding, air merembes, kristal batu kapur tumbuh di retakan
 // (limestoneAt 1000-1200).
@@ -460,7 +460,7 @@ const S11a = (f: number) => dolly([-3.5, 1.9, -10.8], [-7.5, 1.3, -12.8], pushK(
 const S11b = (f: number) => dolly([-5.0, 1.8, -16.8], [-7.5, 1.3, -13.1], pushK(f, 1662, 0.0015), { fov: 40 });
 // S12: golden hour + end card — CU pekerja tersenyum, menara golden hour di
 // belakang; hanya 22 f (ekor "day."), end card overlay sudah naik sejak 1662.
-const S12a = (f: number) => dolly([5, 1.8, 5], [0, 1.3, 0], pushK(f, 1711, 0.0018), { fov: 40 }); // QA still S12: menara tidak kelihatan — kamera geser tenggara, menara di latar barat-laut di belakang pekerja
+const S12a = (f: number) => dolly([5, 2.3, 5.5], [-0.5, 1.5, -0.5], pushK(f, 1711, 0.0018), { fov: 40 }); // QA mp4 ronde 4: kamera dinaikkan + look naik supaya objek foreground rendah (drum mixer) keluar dari frame bawah
 
 const CAMS: Record<number, Key[]> = {
   1: [{ f: 0, s: S1a }],

@@ -773,7 +773,7 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       out.fx.push({ key: "colaBottle7", cw: 200, ch: 420, draw: drawColaBottle,
         x: 11.2, y: 0.9, z: -2.8, w: 0.16, h: 0.34 });
       out.fx.push({ key: "cat", cw: 360, ch: 400, draw: drawCat,
-        x: c.x, y: 0, z: c.z, w: 0.6, h: 0.67 });
+        x: c.x, y: 0.33, z: c.z, w: 0.6, h: 0.67 }); // QA mp4 ronde 4: kartu berpusat y=0 -> setengah kucing di bawah tanah (hanya telinga) — naikkan ke y=0.33 (setengah tinggi) supaya utuh di atas tanah
       blob(out, c.x, 0, c.z, 0.6);
       break;
     }
@@ -788,13 +788,13 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       // ter-render sebagai garis putih tapi badan/lengan tidak terlihat.
       repairman(cam, t, f, out, "stern", r.x, r.z);
       out.fx.push({ key: "drillWall", cw: 520, ch: 420, draw: drawDrillTwoHands,
-        x: -7.8, y: 1.4, z: -13.5, w: 0.7, h: 0.56 });
+        x: -7.7, y: 1.35, z: -13.1, w: 0.8, h: 0.64 }); // QA mp4 ronde 4: bor tersembunyi di balik badan (kartu tepat di belakang repairman) — pindah ke celah utara (z=-13.1) + sedikit ke kamera, lebih besar, supaya bor kelihatan di sisi repairman
       const jet = waterJetAt(f);
       if (jet > 0.02) {
         out.fx.push({ key: `waterSeep${Math.round(jet * 12)}`, cw: 400, ch: 400, draw: drawWaterJet(jet),
-          x: -7.88, y: 1.3, z: -13.4, w: 0.8, h: 0.8 });
+          x: -7.88, y: 1.3, z: -13.1, w: 0.8, h: 0.8 });
         out.fx.push({ key: `drillDust_${Math.round(jet * 8)}`, cw: 300, ch: 300,
-          draw: (p) => fxPuff(p, 0.5), x: -7.88, y: 1.15, z: -13.4, w: 0.9, h: 0.9, soft: true });
+          draw: (p) => fxPuff(p, 0.5), x: -7.88, y: 1.15, z: -13.1, w: 0.9, h: 0.9, soft: true });
       }
       break;
     }
