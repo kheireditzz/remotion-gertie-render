@@ -1572,11 +1572,13 @@ export const buildBurglar = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): 
   {
     const wood = lam("bfKidFloor", () => ({ map: plankTex("bfKidFloor", "#b8825a") }));
     roomShell(b, 8, 17, 14, 23, wood, "#f2d8e0");
-    // wall clock showing 3:00 (the S6 prop) on the north wall
+    // wall clock showing 3:00 (the S6 prop) on the north wall — FIX 4 Des 2026:
+    // dipindah dari x=12.5 ke x=10.6 supaya masuk frame close-up S6 (kamera
+    // menatap anak di x=9.8; jam di 12.5 berada di luar tepi kanan frame).
     const clock = new THREE.Mesh(new THREE.CircleGeometry(0.35, 24),
       new THREE.MeshLambertMaterial({ map: clock3Tex() }));
-    clock.position.set(12.5, 1.7, 17.08); b.add(clock.geometry, clock.material as THREE.Material,
-      new THREE.Matrix4().makeTranslation(12.5, 1.7, 17.08));
+    clock.position.set(10.6, 1.7, 17.08); b.add(clock.geometry, clock.material as THREE.Material,
+      new THREE.Matrix4().makeTranslation(10.6, 1.7, 17.08));
     // poster (pink) + nightstand + warm lamp + toys
     b.add(boxGeo(V(9.0, 1.6, 17.02), V(10.2, 2.5, 17.08)), lam("bfPoster", () => ({ color: "#e88aa8" })));
     b.add(boxGeo(V(11.6, 0.06, 17.1), V(12.2, 0.6, 17.7)), wood);

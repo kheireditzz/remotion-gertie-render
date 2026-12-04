@@ -296,14 +296,24 @@ const S5b = (f: number) => dolly([-8.6, 3.4, 14.6], [-11.5, 0.7, 8.6], pushK(f, 
 // S6: kamar anak jam 3 pagi — close-up lurus dari selatan, rendah: kaki
 // tempat tidur + mainan FOREGROUND, anak duduk mendengarkan MIDGROUND, jam
 // dinding 3:00 + lampu hangat BACKGROUND.
-const S6a = (f: number) => dolly([11.0, 1.5, 22.4], [10.2, 1.05, 18.0], pushK(f, 953, 0.002), { fov: 38 });
+// FIX 4 Des 2026 (verifikasi render run 47341198356): kamera lama menatap
+// (10.2, 1.05, 18.0) sementara anak duduk di (9.8, 0.5, 18.9) — wajahnya
+// terpotong tepi kiri sepanjang shot + jam 3:00 (x=12.5) di luar frame.
+// Kamera digeser -0.4 m di x + tatap ke posisi anak; jam dipindah ke x=10.6
+// (build.ts) supaya masuk frame di belakang kepalanya.
+const S6a = (f: number) => dolly([10.6, 1.5, 22.4], [9.8, 1.05, 18.9], pushK(f, 953, 0.002), { fov: 38 });
 // S7a: ayah berkemah — wide dari selatan, sedikit rendah: karpet + meja kopi
 // FOREGROUND, ayah di sofa + pemukul + headlamp MIDGROUND, dinding + lampu
 // BACKGROUND. Gelap malam, headlamp menyala. Cut f=1145 (S7a2): ayah SUDAH
 // TERTIDUR + penyusup mendorong sofa dari sisi timur — 3/4 dari timur, push
 // rig (lean + tangan di lengan sofa), sofa mulai bergeser.
 const S7a = (f: number) => dolly([0, 1.6, 17.5], [0, 1.0, 8.4], pushK(f, 1072, 0.0012), { fov: 42 });
-const S7a2 = (f: number) => dolly([4.2, 1.6, 12.5], [-0.6, 0.9, 8.3], pushK(f, 1145, 0.0015), { fov: 40 });
+// FIX 4 Des 2026 (verifikasi render run 47341198356): kamera lama menatap
+// (-0.6, 0.9, 8.3) sementara penyusup mendorong di x≈+1.1 — dia di luar
+// tepi kanan frame (hanya secuil kepala kelihatan), padahal komentar kode
+// bilang "the push is fully visible". Tatap digeser ke x=0.4 + kamera +0.6 m
+// ke timur supaya ayah (x≈0) DAN penyusup (x≈+1.1) sama-sama masuk frame.
+const S7a2 = (f: number) => dolly([4.8, 1.6, 12.5], [0.4, 0.9, 8.3], pushK(f, 1145, 0.0015), { fov: 40 });
 // S7b: pagi, sofa bergeser — 3/4 dari barat-daya, medium: karpet FOREGROUND,
 // ayah terbangun di sofa yang bergeser + tanda selotip di lantai MIDGROUND,
 // dinding BACKGROUND. Geser sofa 0 -> -0,35 m terjadi di awal shot ini.
@@ -329,7 +339,13 @@ const S9b = (f: number) => dolly([1.0, 1.7, 12.5], [0, 1.1, 9.9], pushK(f, 1592,
 // bersantai di sofa + kucing di lengan sofa MIDGROUND, dinding + lampu
 // BACKGROUND. End card visual (SUBSCRIBE/Like/Share) dari f=1830, di bawah
 // supaya tidak menutupi wajah.
-const S10a = (f: number) => dolly([0, 1.7, 14.8], [0, 1.05, 8.4], pushK(f, 1830, 0.0015), { fov: 40 });
+// FIX 4 Des 2026 (verifikasi render run 47341198356): kamera lama menatap
+// (0, 1.05, 8.4) — posisi AWAL sofa — sementara sofa sudah bergeser ke
+// x=-2.6 (sofaAt) sehingga end card menampilkan RUANG KOSONG (penyusup +
+// kucing di luar tepi kiri). Kamera digeser ke x=-1.7 (tengah antara
+// penyusup x=-2.6 dan kucing x=-1.35, +0.3 m ke timur dari -2.0 supaya
+// sinar pandang berjarak >=1,0 m dari kursi lengan di x -4,1..-2,9).
+const S10a = (f: number) => dolly([-1.7, 1.7, 14.8], [-1.7, 1.05, 8.4], pushK(f, 1830, 0.0015), { fov: 40 });
 
 const CAMS: Record<number, Key[]> = {
   1: [
