@@ -176,10 +176,16 @@ const S1 = (f: number) => dolly([5.5, 3.2, 11], [0, 1.2, -1], pushK(f, 0, 0.0015
 // S2 medium (f30-150): blacksmith ~65% of frame height. Camera ~3.9 m away,
 // low angle, slow push-in following the hammer rhythm.
 const S2 = (f: number) => dolly([1.6, 1.8, 4.0], [-0.3, 1.3, 0.3], pushK(f, 30, 0.0012), { fov: 46 });
-// S3 macro (f150-300): hammer + white-hot steel on the anvil. Camera ~2 m,
-// slight push-in; the anvil fills the lower half, the smith's hands + hammer
-// the upper half.
-const S3 = (f: number) => dolly([1.3, 1.25, 2.2], [0.35, 0.95, 0.25], pushK(f, 150, 0.001), { fov: 38 });
+// S3 macro (f150-300): hammer + white-hot steel on the anvil.
+// V2 FIX (parent 5 Des 2026 ~19:42 WIB — v1 macro RUSAK: karakter + palu
+// TIDAK ADA di frame, cuma landasan statis): camera pulled BACK + EAST and
+// the look point moved WEST so the smith's torso + arm + hammer AND the
+// hammer-steel contact point are ALL in frame for the whole macro.
+// Verified numerically BEFORE the re-render (three.js projection):
+// f150: head (181,317), torso (186,668), hand (381,630), bar (483..658, 748..778),
+// spark (566,747); f299 (push-in 0.928): head (166,290), bar right (684,790) —
+// still inside. Forge fire also in frame left (223,596) for depth.
+const S3 = (f: number) => dolly([2.8, 1.6, 3.6], [-0.15, 1.05, 0.5], pushK(f, 150, 0.0005), { fov: 44 });
 
 const CAMS: Record<number, Key[]> = {
   1: [{ f: 0, s: S1 }],

@@ -574,17 +574,18 @@ const sparkFx = (f: number, out: Stage) => {
   for (const s of STRIKE_FRAMES) {
     const u = (f - s) / 8;
     if (u < 0 || u >= 1) continue;
-    const sc = u < 0.25 ? u / 0.25 : 1 - (u - 0.25) / 0.75;
+    // V2 FIX (parent 5 Des 2026 ~19:42 WIB): v1 spark started at size 0 on
+    // the impact frame (invisible at the hit) and the second offset burst
+    // floated up-right of the bar, reading as a disconnected star at the
+    // frame edge. Now ONE burst, EXACTLY at the contact point (ANVIL_X,
+    // 0.8, ANVIL_Z — verified on-screen at (566,747) macro-A f150), already
+    // 55% size on the impact frame, full at u=0.25, fading after. No offset
+    // second burst.
+    const sc = u < 0.25 ? 0.55 + 0.45 * (u / 0.25) : 1 - (u - 0.25) / 0.75;
     out.fx.push({
       key: `spark${s}_${Math.round(u * 8)}`, cw: 300, ch: 300,
       draw: (p) => fxBurst(p, 0.6, "#ffd23a", 12, 30, 150),
       x: ANVIL_X, y: 0.8, z: ANVIL_Z, w: 0.9 * sc + 0.15, h: 0.9 * sc + 0.15, soft: true,
-    });
-    // a few hot embers fly up and out (second, smaller burst, offset)
-    out.fx.push({
-      key: `ember${s}_${Math.round(u * 8)}`, cw: 300, ch: 300,
-      draw: (p) => fxBurst(p, 0.4, "#ff8a2a", 8, 20, 110),
-      x: ANVIL_X + 0.15, y: 0.95 + u * 0.3, z: ANVIL_Z, w: 0.5 * sc + 0.1, h: 0.5 * sc + 0.1, soft: true,
     });
   }
 };
@@ -622,9 +623,13 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
   // Villagers in the yard (8 people, never one lonely figure): watching the
   // smith, carrying baskets, talking — in the wide + medium shots; the
   // macro (id 3) frames them out by camera position, not by hiding them.
+  // V2: the two yard villagers nearest the S1 wide camera (-2.5,6.5) and
+  // (-5.5,7.5) stood ~4.7 m from the lens and filled the centre foreground
+  // (v1 f1/f15: the blue villager's head was covered by the subtitle).
+  // All 8 now stand at z <= 4.5, spread wide, >= 7 m from the wide camera.
   const YARD: [number, number][] = [
-    [-4, 5], [-2.5, 6.5], [3, 5.5], [4.5, 3.5],
-    [-6, 2], [5.5, 7], [6.5, 1], [-5.5, 7.5],
+    [-5, 4], [-2, 4.5], [2.5, 4], [4.5, 3.5],
+    [-6.5, 2], [6, 3], [6.5, 1], [-7, 2],
   ];
   YARD.forEach(([x, z], k) => villager(cam, t, f, out, k, x, z, k % 3 === 0 ? "neutral" : "grin"));
   void s;

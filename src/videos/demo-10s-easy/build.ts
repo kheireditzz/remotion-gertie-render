@@ -1519,12 +1519,19 @@ export const buildPattimura = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [])
   b.add(boxGeo(V(0.15, 0, 0.1), V(0.65, 0.25, 0.5)), steelM); // base
   b.add(boxGeo(V(0.28, 0.25, 0.2), V(0.52, 0.55, 0.4)), steelM); // waist
   b.add(boxGeo(V(-0.05, 0.55, 0.15), V(0.85, 0.73, 0.45)), steelLight); // top
+  // V2 FIX (parent 5 Des 2026 ~19:42 WIB): v1 bar (2.2,0.55,0.12) rendered
+  // PALE CREAM — ACES washed it into a wooden-plank look, not glowing steel.
+  // Hotter + more saturated HDR orange (3.2,1.1,0.18) so it survives ACES as
+  // bright orange and stays above the bloom-1.0 threshold.
   const steel = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.06, 0.12),
-    new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 0.55, 0.12) }));
+    new THREE.MeshBasicMaterial({ color: new THREE.Color(3.2, 1.1, 0.18) }));
   steel.position.set(0.4, 0.76, 0.3); // glowing bar on the anvil — strike point
   root.add(steel);
-  const steelGlow = new THREE.Mesh(new THREE.SphereGeometry(0.32, 10, 8),
-    new THREE.MeshBasicMaterial({ color: "#ff7a2a", transparent: true, opacity: 0.2, blending: THREE.AdditiveBlending, depthWrite: false }));
+  // V2 FIX: v1 glow shell (r 0.32, opacity 0.2) rendered as a big flat PINK
+  // DOME filling half the macro frame. Now r 0.18, opacity 0.12 — a small
+  // halo hugging the bar, not a stain on the wall.
+  const steelGlow = new THREE.Mesh(new THREE.SphereGeometry(0.18, 10, 8),
+    new THREE.MeshBasicMaterial({ color: "#ff7a2a", transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false }));
   steelGlow.position.set(0.4, 0.78, 0.3);
   root.add(steelGlow);
 
@@ -1544,16 +1551,23 @@ export const buildPattimura = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [])
   b.add(boxGeo(V(-2.0, 0.5, -1.1), V(-1.6, 0.6, -0.7)), woodDark); // bellows handle
 
   // ---- tool wall (north, z=-4.3): 8 hanging tools — hammers, tongs, saw ----
+  // V2 FIX (parent 5 Des 2026 ~19:42 WIB): v1 tools floated 8-12 cm in front
+  // of the north wall (z -4.32 vs wall face -4.4) and read as a dark "T"
+  // hovering in mid-air. Now flush (2 cm proud, z -4.42..-4.38) and hung on
+  // a visible wooden rail so they read as HANGING on the wall.
+  // tool rail in TWO segments — it must NOT cross the window gap (x -1..1.5)
+  b.add(boxGeo(V(-4.6, 1.55, -4.44), V(-1.1, 1.68, -4.38)), woodDark);
+  b.add(boxGeo(V(1.6, 1.55, -4.44), V(4.0, 1.68, -4.38)), woodDark);
   const hangTool = (x: number, y: number, kind: number) => {
     if (kind === 0) { // hammer: handle + head
-      b.add(boxGeo(V(x - 0.03, y - 0.35, -4.32), V(x + 0.03, y + 0.25, -4.28)), woodDark);
-      b.add(boxGeo(V(x - 0.14, y + 0.25, -4.32), V(x + 0.14, y + 0.4, -4.28)), steelM);
+      b.add(boxGeo(V(x - 0.03, y - 0.35, -4.42), V(x + 0.03, y + 0.25, -4.38)), woodDark);
+      b.add(boxGeo(V(x - 0.14, y + 0.25, -4.42), V(x + 0.14, y + 0.4, -4.38)), steelM);
     } else if (kind === 1) { // tongs: two thin bars
-      b.add(boxGeo(V(x - 0.08, y - 0.3, -4.32), V(x - 0.03, y + 0.3, -4.28)), steelM);
-      b.add(boxGeo(V(x + 0.03, y - 0.3, -4.32), V(x + 0.08, y + 0.3, -4.28)), steelM);
+      b.add(boxGeo(V(x - 0.08, y - 0.3, -4.42), V(x - 0.03, y + 0.3, -4.38)), steelM);
+      b.add(boxGeo(V(x + 0.03, y - 0.3, -4.42), V(x + 0.08, y + 0.3, -4.38)), steelM);
     } else { // saw: blade + handle
-      b.add(boxGeo(V(x - 0.25, y - 0.05, -4.32), V(x + 0.2, y + 0.12, -4.28)), steelLight);
-      b.add(boxGeo(V(x + 0.2, y - 0.08, -4.32), V(x + 0.3, y + 0.15, -4.28)), woodDark);
+      b.add(boxGeo(V(x - 0.25, y - 0.05, -4.42), V(x + 0.2, y + 0.12, -4.38)), steelLight);
+      b.add(boxGeo(V(x + 0.2, y - 0.08, -4.42), V(x + 0.3, y + 0.15, -4.38)), woodDark);
     }
   };
   [[-4.2, 1.9, 0], [-3.4, 1.7, 1], [-2.6, 2.0, 0], [-0.2, 1.8, 2], [0.6, 2.0, 0],
@@ -1561,7 +1575,7 @@ export const buildPattimura = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [])
   // horseshoes on the wall + a stack of steel bars by the bench
   for (let i = 0; i < 4; i++)
     b.add(new THREE.TorusGeometry(0.09, 0.025, 6, 12, Math.PI), steelM,
-      new THREE.Matrix4().makeTranslation(-4.4 + i * 0.3, 1.2, -4.3));
+      new THREE.Matrix4().makeTranslation(-4.4 + i * 0.3, 1.2, -4.39));
   for (let i = 0; i < 5; i++)
     b.add(boxGeo(V(3.4, 0.06 + i * 0.07, -3.0), V(3.9, 0.12 + i * 0.07, -2.85)), steelM);
 
