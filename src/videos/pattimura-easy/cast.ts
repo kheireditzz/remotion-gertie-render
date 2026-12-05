@@ -431,11 +431,14 @@ const smokeFx = (f: number, out: Stage) => {
     out.fx.push({
       key: `smoke${Math.round(s * 10)}`, cw: 300, ch: 300,
       draw: (p) => {
-        p.ell(150, 170, 62, 46, "#b8bcc2", 4, 0, 360, -20);
-        p.ell(105, 215, 46, 34, "#a8adb4", 4, 0, 360, -10);
-        p.ell(200, 220, 50, 36, "#c8ccd2", 4, 0, 360, 10);
+        // BUGFIX 5 Des 2026 ~19:00 WIB (verifikasi frame render run 47514515291):
+        // asap lama (#b8bcc2, 3.2 m) tidak terbaca di langit biru — "smoking fort"
+        // tidak kelihatan di f1/f53. Lebih gelap + lebih besar.
+        p.ell(150, 170, 62, 46, "#98a0a8", 4, 0, 360, -20);
+        p.ell(105, 215, 46, 34, "#888f97", 4, 0, 360, -10);
+        p.ell(200, 220, 50, 36, "#a8b0b8", 4, 0, 360, 10);
       },
-      x: x + drift, y: yy, z, w: 3.2 * s, h: 3.2 * s, soft: true,
+      x: x + drift, y: yy, z, w: 4.4 * s, h: 4.4 * s, soft: true,
     });
   }
 };
@@ -502,6 +505,9 @@ const starsFx = (f: number, out: Stage) => {
   });
 };
 /** STEAM FROM THE EARS (S3a oath climax f440-477 — 3-video "warna = emosi"):
+ *  RETIRED 5 Des 2026 ~19:00 WIB: ungu + uap terbaca komedi di verifikasi frame
+ *  render (run 47514515291) — diganti wajah MERAH tanpa uap. Fungsi disimpan
+ *  (tidak dipanggil) supaya mudah dikembalikan bila Kondo minta.
  *  Pattimura's anger peaks as the oath is sworn: 3 white puffs (left ear,
  *  crown, right ear) rise + expand + fade, staggered 4 f apart, cycling every
  *  12 f; intensity follows the same anger ramp as the purple headTint.
@@ -585,13 +591,14 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
         // The oath weighs on him mid-shot (stern -> nervous -> ANGRY at the
         // climax, never one expression >4 s) before the name is spoken and he
         // grins (S3b). 3-VIDEO colour-change: at the climax (f440-477) his head
-        // turns purple (headTint ramps in 8 f, holds, ramps out 7 f) + steam
-        // puffs from his ears (steamFx) — anger made visible.
+        // turns RED with anger (headTint ramps in 8 f, holds, ramps out 7 f).
+        // BUGFIX 5 Des 2026 ~19:00 WIB (verifikasi frame render run 47514515291):
+        // ungu #8b5cf6 + uap dari telinga terbaca KOMEDI di frame kecil, bukan
+        // marah — sesuai instruksi tugas, diturunkan ke MERAH dan uap DIHAPUS.
         const s3expr: Expr = f < 380 ? "stern" : f < 440 ? "nervous" : "angry";
         const anger = f < 440 ? 0 : f < 448 ? (f - 440) / 8 : f < 470 ? 1 : 1 - (f - 470) / 7;
-        const headTint = anger > 0 ? mix(PATT_O.skin ?? "#ffe2c2", "#8b5cf6", anger) : undefined;
+        const headTint = anger > 0 ? mix(PATT_O.skin ?? "#ffe2c2", "#c0392b", anger) : undefined;
         pattimura(cam, t, f, out, s3expr, 0, 1, null, headTint);
-        steamFx(f, out);
         SANIRI_CROWD.forEach(([x, z], k) => villager(cam, t, f, out, k, x, z, "neutral"));
       } else {
         // S3b: his name is spoken — he raises his parang, the crowd cheers
@@ -705,7 +712,12 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
         // face (kit: sly = licik) — anticipation + easeOutBack overshoot.
         const pexpr: Expr = f < BETRAYED ? "nervous" : f < BETRAYED + 16 ? "shock" : "stern";
         pattimura(cam, t, f, out, pexpr);
-        villager(cam, t, f, out, 90, 86, -3, f < BETRAYED ? "nervous" : "sly", betrayWave(fq(f)));
+        // BUGFIX 5 Des 2026 ~19:00 WIB (verifikasi frame render run 47514515291):
+        // betrayer di (86,-3) terpotong SETENGAH di tepi kiri frame S8a — gesture
+        // tunjuk (betrayWave) tidak terbaca. Pindah ke (87.5,-2): utuh di frame,
+        // tetap terpisah dari cluster, menunjuk ke arah Pattimura. Kamera S8a
+        // TIDAK diubah (clearance tetap).
+        villager(cam, t, f, out, 90, 87.5, -2, f < BETRAYED ? "nervous" : "sly", betrayWave(fq(f)));
         beetjes(cam, t, f, out, "stern", 85, 3);
         CAPTURE_SOLDIERS.forEach(([x, z], k) => dutch(cam, t, f, out, 70 + k, x, z, "stern"));
       } else {

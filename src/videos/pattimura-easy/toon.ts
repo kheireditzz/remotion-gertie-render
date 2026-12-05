@@ -244,7 +244,8 @@ const FACE: Record<Expr, { eye: [EyeK, EyeK]; brow: [number, number]; mouth: Mou
   stern: { eye: ["lid", "lid"], brow: [3, -2], mouth: "frown" },
   /** ANGRY (kit stickman 2.5D: alis -18°/+18° — inner ke bawah, outer ke atas,
    *  gigi terkatup) — marah besar; dipakai Pattimura di klimaks sumpah Saniri
-   *  S3a (f440-477), bareng wajah ungu (headTint) + uap dari telinga (steamFx). */
+   *  S3a (f440-477), bareng wajah MERAH (headTint) — dulu ungu + uap telinga,
+   *  diubah 5 Des 2026 ~19:00 WIB karena terbaca komedi di verifikasi frame. */
   angry: { eye: ["squeeze", "squeeze"], brow: [6, -3], mouth: "teeth" },
   grin: { eye: ["happy", "happy"], brow: [-3, -3], mouth: "grin" },
   laugh: { eye: ["squeeze", "squeeze"], brow: [-4, -4], mouth: "laugh" },
