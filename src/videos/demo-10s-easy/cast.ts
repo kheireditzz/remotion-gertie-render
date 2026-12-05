@@ -588,11 +588,39 @@ const sparkFx = (f: number, out: Stage) => {
     // it reads against the dark anvil + grey wall, in near-WHITE "#fff8d0"
     // (sparks are white-hot, not bar-yellow) and BIGGER (1.1 m). It still
     // erupts FROM the contact point on every strike frame.
+    // V3-FINAL (Kondo 5 Des 2026 ~20:06 WIB — "HARUS ADA PERCIKAN DAN BAGUS",
+    // standar demo v2 = patokan minimum): spark HARUS BESAR + TERANG + TEPAT
+    // di titik kontak, terbaca jelas dalam 1 detik. Tiga lapis per hantaman:
+    // (1) burst putih-panas 20 sinar (bukan 12 — lebih banyak partikel),
+    // 1.3 m, di titik hantaman palu (ujung kiri batang, 0.15 m di atasnya,
+    // melawan landasan gelap + dinding abu-abu); (2) glow oranye (flash
+    // additive di titik kontak, paling terang di frame hantaman, padam
+    // dalam 4 frame); (3) 6 bara kecil yang beterbangan (burst oranye
+    // kedua, lebih kecil, naik sedikit). Satu-satunya yang berubah dari v2
+    // adalah percikannya — kamera/baja/dunia tetap v2 yang disukai Kondo.
     const sc = u < 0.25 ? 0.55 + 0.45 * (u / 0.25) : 1 - (u - 0.25) / 0.75;
     out.fx.push({
       key: `spark${s}_${Math.round(u * 8)}`, cw: 300, ch: 300,
-      draw: (p) => fxBurst(p, 0.6, "#fff8d0", 12, 30, 150),
-      x: ANVIL_X - 0.18, y: 0.95, z: ANVIL_Z, w: 1.1 * sc + 0.2, h: 1.1 * sc + 0.2, soft: true,
+      draw: (p) => fxBurst(p, 0.6, "#fff8d0", 20, 25, 160),
+      x: ANVIL_X - 0.18, y: 0.95, z: ANVIL_Z, w: 1.3 * sc + 0.25, h: 1.3 * sc + 0.25, soft: true,
+    });
+    if (u < 0.5) {
+      const ga = (0.85 * (1 - u / 0.5)).toFixed(2);
+      const gr = (0.45 * (1 - u / 0.5)).toFixed(2);
+      out.fx.push({
+        key: `glow${s}_${Math.round(u * 8)}`, cw: 300, ch: 300,
+        draw: (p) => {
+          p.ell(150, 150, 110, 110, `rgba(255,150,50,${ga})`, 0, 0, 360, 0);
+          p.ell(150, 150, 70, 70, `rgba(255,210,90,${gr})`, 0, 0, 360, 0);
+          p.ell(150, 150, 34, 34, `rgba(255,255,230,${ga})`, 0, 0, 360, 0);
+        },
+        x: ANVIL_X - 0.18, y: 0.88, z: ANVIL_Z, w: 0.55, h: 0.55, soft: true,
+      });
+    }
+    out.fx.push({
+      key: `embers${s}_${Math.round(u * 8)}`, cw: 300, ch: 300,
+      draw: (p) => fxBurst(p, 0.5, "#ff8a2a", 8, 40, 130),
+      x: ANVIL_X - 0.18, y: 0.95 + u * 0.35, z: ANVIL_Z, w: 0.7 * sc + 0.15, h: 0.7 * sc + 0.15, soft: true,
     });
   }
 };

@@ -167,6 +167,29 @@ export class Pen {
     g.beginPath(); trace(out); trace(inn.reverse());
     g.fillStyle = col; g.fill("evenodd");
   }
+  /** warm rim light on the contour's lit edge (light = canvas angle the light comes FROM):
+   *  a thin bright stroke hugging the OUTSIDE of the ink ring on the side facing the
+   *  light — makes a 2.5D character pop off the background instead of reading as a
+   *  flat sticker. (Kondo 5 Des 2026 ~20:08 WIB: karakter HARUS TIMBUL, rim light
+   *  hangat di tepi + shading gradien + bayangan kontak + outline tebal.) */
+  rimLight(pts: P2[], light: number, w: number, off: number, col = "rgba(255,200,130,0.95)") {
+    const g = this.g, n = pts.length;
+    const dx = Math.cos(light), dy = Math.sin(light);
+    g.save();
+    g.strokeStyle = col; g.lineWidth = w; g.lineCap = "round"; g.lineJoin = "round";
+    g.beginPath();
+    let pen = false;
+    for (let i = 0; i < n; i++) {
+      const a = pts[(i + n - 1) % n], b = pts[(i + 1) % n], q = pts[i];
+      let nx = b[1] - a[1], ny = a[0] - b[0];
+      const l = Math.hypot(nx, ny) || 1; nx /= l; ny /= l;
+      const lit = nx * dx + ny * dy > 0.25;
+      const [x, y] = this.P(q[0] + nx * off, q[1] + ny * off);
+      if (lit) { if (!pen) { g.moveTo(x, y); pen = true; } else g.lineTo(x, y); }
+      else pen = false;
+    }
+    g.stroke(); g.restore();
+  }
   /** flat strap with a thin ink rim (cross belts, sash, rifle, handles) */
   band(pts: P2[], fill: string, w: number, rim: number, cap: CanvasLineCap = "butt") {
     const g = this.g; g.lineCap = cap; g.lineJoin = "round";
@@ -487,8 +510,9 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   // body bob 5 % (march) / 3 % (stroll) of the height, lowest at contact (phase 0 and 0.5)
   // MOVING HOLD (5 Des 2026): stand BREATHES — phase is breathing time (f/66.7 =
   // 0.45 Hz, kit stickman 2.5D) here, so a standing character is never truly
-  // still like a sticker.
-  const bob = mode === "march" ? 0.025 * tall * Math.cos(2 * two * phase) : mode === "stroll" ? 0.015 * tall * Math.cos(2 * two * phase) : mode === "stand" ? 0.004 * tall * Math.sin(two * phase) : 0;
+  // still like a sticker. (5 Des 2026 ~20:08 WIB, Kondo: HARUS HIDUP — napas
+  // diperkuat 0.004 -> 0.006 tall supaya terbaca di frame berurutan.)
+  const bob = mode === "march" ? 0.025 * tall * Math.cos(2 * two * phase) : mode === "stroll" ? 0.015 * tall * Math.cos(2 * two * phase) : mode === "stand" ? 0.006 * tall * Math.sin(two * phase) : 0;
   const torsoBot = mode === "sit" ? sole - 0.2 * HH : sole - Bd.legs * HH + bob;
   const chin = torsoBot - Bd.torso * HH, hc = chin - H.b, crown = hc - H.b, hipY = torsoBot - 0.12 * HH;
   const thick = thickAngle(light), ow = 5 * u;
@@ -613,6 +637,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     const sp = blobPts(300, chin + 0.12 * HH, Sw);
     p.gradFill(sp, o.jacket, mul(o.jacket, SH_CLOTH), light);
     p.inkRing(sp, ow * 0.9, thick);
+    p.rimLight(sp, light, 2.2 * u, 3.5 * u);
   } else {
     p.gradFill(tp, o.jacket, mul(o.jacket, SH_CLOTH), light);
     p.clip(tp, () => {
@@ -638,6 +663,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     });
     if (o.sash) { const s = facing || 1; p.poly([[tcx + s * 0.55 * T.a, torsoBot - 0.3 * HH], [tcx + s * 0.75 * T.a, torsoBot + 0.05 * HH], [tcx + s * 0.45 * T.a, torsoBot + 0.02 * HH]], o.sash, 1.6 * u); }
     p.inkRing(tp, ow, thick);
+    p.rimLight(tp, light, 2.2 * u, 3.5 * u);
   }
   // in front of the body: hands holding props
   for (const a of arms) if (a.front) {
@@ -698,6 +724,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const headSkin = headTint ?? skin;
   p.shadedFill(hp, headSkin, mul(headSkin, SH_SKIN), light, H.a);
   p.inkRing(hp, ow, thick);
+  p.rimLight(hp, light, 2.2 * u, 3.5 * u);
   hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap";
   faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout");
@@ -812,6 +839,7 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
     if (!o.dress) for (let i = 0; i < 3; i++) { const y = chin + 0.16 * HH + i * 0.24 * HH; p.dot(tcx + 0.8 * T.a, y, 3 * u, INK); p.dot(tcx + 0.8 * T.a, y, 2.2 * u, o.buttons ?? shade(o.jacket, 0.7)); }
   });
   p.inkRing(tp, ow, thick);
+  p.rimLight(tp, light, 2.2 * u, 3.5 * u);
   if (rifle) {
     p.band([B0, B1], "#7a4b2a", 5 * u, 1.5 * u, "round");
     p.band([lerp2(B0, B1, 0.6), B1], "#8d949c", 2.4 * u, 1.2 * u, "round");
@@ -823,6 +851,7 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   const hp = blobPts(hx, hc, H);
   p.shadedFill(hp, skin, mul(skin, SH_SKIN), light, H.a);
   p.inkRing(hp, ow, thick);
+  p.rimLight(hp, light, 2.2 * u, 3.5 * u);
   hatOn(p, o, hp, H, hx, hc, light, seed, 1, true);
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap";
   faceSide(p, hx, hc, W, expr, lid, brim, skin, o.moustache, o.build === "stout");
