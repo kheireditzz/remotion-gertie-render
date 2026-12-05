@@ -175,7 +175,8 @@ export interface BusUserData {
  *
  * Detail bus nyata (yang membuat v1 dibaca "tembok kuning" karena absen):
  * atap melengkung + lis atap + pod AC, pintu depan 2 daun di belakang
- * kaca depan (sisi kamera), dasbor + setir, spion di lengan, lampu depan
+ * kaca depan (sisi kamera), setir (tanpa dasbor — dasbor dihapus v3 karena
+ *  berkedip di CU S1, lihat catatan di bawah), spion di lengan, lampu depan
  * bulat + grille + bemper, lampu peringatan kuning/merah, papan trayek,
  * lis hitam (rub strip) di rok, lengkung roda (arch trim) di atas tiap
  * roda, lampu penanda samping, lampu belakang merah.
@@ -271,11 +272,17 @@ export function buildBus(bodyCol: string = BUS.bodyCol): THREE.Group {
     add(box(0.45, 0.12, 0.5, seatM), s.x, 0.62, 0); // dudukan (atas y 0,68)
     add(box(0.1, 0.42, 0.5, seatM), s.x - 0.24, 0.89, 0); // sandaran v2: 0,42 (atas 1,10 m, di bawah dagu penumpang)
   }
-  // ---- dasbor + setir (sopir kursi 0, x 3,6): setir di depan tangan sopir ----
-  // v2 (6 Des ~01:40 WIB): dasbor diperkecil + digeser ke depan (tidak menutupi
-  // sopir di CU), setir r=0,19 di (3,98, 1,12) — v1 r=0,22 di (3,82, 1,28)
-  // menutupi sebagian sopir di frame f45.
-  add(box(0.35, 0.2, 1.2, dark), 3.98, 0.95, 0); // dasbor
+  // ---- setir (sopir kursi 0, x 3,6): setir di depan tangan sopir ----
+  // v3 (6 Des ~02:38 WIB): DASBOR DIHAPUS — kotak dasbor (0,35×0,2×1,2 di
+  // (3,98, 0,95)) adalah segitiga hitam BERKEDIP di pojok kanan-bawah S1
+  // (muncul/hilang per 1-4 frame, f38-52 — terverifikasi di render GitHub
+  // v2 + still lokal f39/f46; hilang total saat dasbor disembunyikan).
+  // Penyebab: dasbor mengangkangi tepi frustum kamera CU S1 (z 1,35→1,10),
+  // bagiannya yang terlihat terpotong frustum dan berdenyut saat kamera
+  // push-in + bob bus. Dasbor tidak terlihat dari luar (tersembunyi di balik
+  // rok bus; hanya kelihatan di CU ekstrem S1) — menghapusnya tidak merusak
+  // tampilan bus di shot mana pun. Setir TETAP (sliver statis di tepi frame,
+  // tidak berkedip — terverifikasi).
   const wheel = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.03, 8, 20), dark);
   wheel.position.set(3.98, 1.12, 0);
   wheel.rotation.y = Math.PI / 2 - 0.35;
