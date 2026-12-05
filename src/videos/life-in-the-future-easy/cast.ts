@@ -277,9 +277,13 @@ const drawCoffee = (p: Pen) => {
  *  16 f setelah scan selesai (dulu pop-off mendadak). */
 const scanFx = (f: number, out: Stage, px: number, pz: number) => {
   if (!scanOn(f)) return;
-  const u = scanAt(f);
-  const lineY = 2.0 - u * 1.8;
   const end = f < 200 ? 124 : 654;
+  // v4 (verifikasi v3): tahan u=1 selama fade 16 f setelah scan selesai —
+  // scanAt() kembali 0 di luar jangkauannya, jadi garis LOMPAT dari kaki ke
+  // atas lalu memudar di atas (f654-670, terlihat di frame v3). Sekarang
+  // garis memudar di tempatnya berakhir (kaki), tanpa lompat.
+  const u = f >= end ? 1 : scanAt(f);
+  const lineY = 2.0 - u * 1.8;
   const fade = f > end ? 1 - smooth((f - end) / 16) : 1;
   if (fade <= 0) return;
   out.fx.push({
@@ -457,15 +461,17 @@ const phoneFx = (f: number, out: Stage) => {
   if (f < 1492) return;
   const at = copyAt(f);
   const n = f < TAPS ? 0 : f < STARS + 12 ? 1 : f < STARS + 24 ? 3 : 5;
-  // v3-audit (skill 09/06): HP turun y 1.05 -> 0.90 — tadinya melayang setinggi
-  // pipi, tangan di 0.88. Bintang tetap di atas kepala (UI rating, bukan prop).
+  // v4 (verifikasi v3, crop f1570): HP MASIH melayang ~170 px di atas tangan —
+  // perbaikan v3 pakai "tangan di 0.88" (koordinat desain, bukan meter dunia).
+  // Diukur dari frame: HP turun 0.40 m (y 0.90 -> 0.50) supaya tangan
+  // menyentuh HP. Bintang tetap di atas kepala (UI rating, bukan prop).
   out.fx.push({
     key: `phone${n}`, cw: 300, ch: 300,
     draw: (p) => {
       p.poly([[110, 90], [190, 90], [190, 230], [110, 230]], "#1a1a22", 5);
       p.poly([[120, 100], [180, 100], [180, 160], [120, 160]], "#3a6ab5", 0);
     },
-    x: at.x + 0.45, y: 0.90, z: at.z + 0.3, w: 0.55, h: 0.55, soft: false,
+    x: at.x + 0.45, y: 0.50, z: at.z + 0.3, w: 0.55, h: 0.55, soft: false,
   });
   if (n > 0) {
     out.fx.push({
@@ -490,11 +496,14 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       // v3-audit (±4 dtk, kit §3.3): ekspresi ganti di cut teleport — smile (NY)
       // -> relief (tiba di Tokyo, kagum). Satu ekspresi tidak ditahan >4 dtk.
       traveler(cam, t, f, out, f < 96 ? "smile" : "relief", at.x, at.z);
-      // v3-audit (skill 09/06: prop harus menyentuh tangan): kartu kopi turun
-      // y 1.0 -> 0.85 — cangkir tadinya melayang setinggi dada, tangan di 0.88.
+      // v4 (verifikasi v3, crop f50): cangkir MASIH melayang ~140 px di atas
+      // tangan — perbaikan v3 pakai "tangan di 0.88" (koordinat desain, bukan
+      // meter dunia; tangan sebenarnya ~0.43 m). Diukur dari frame: cangkir
+      // turun 0.30 m (y 0.85 -> 0.55) + geser kiri 0.11 m (x +0.42 -> +0.31)
+      // supaya cangkir tepat di tangan.
       if (f < 195) {
         out.fx.push({ key: "coffee", cw: 300, ch: 300, draw: drawCoffee,
-          x: at.x + 0.42, y: 0.85, z: at.z + 0.25, w: 0.4, h: 0.4, soft: false });
+          x: at.x + 0.31, y: 0.55, z: at.z + 0.25, w: 0.4, h: 0.4, soft: false });
       }
       // v3: scan beam only BEFORE the jump cut (f<96); after the cut the
       // Tokyo arrival materializes (veil + ascending line), no second scan.
