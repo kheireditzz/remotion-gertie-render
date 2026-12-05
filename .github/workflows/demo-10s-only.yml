@@ -1,0 +1,122 @@
+# Render Demo 10 s realism — blacksmith (Japan 1843) — GitHub Actions
+# Komposisi Demo10sEasy (720x1280, 30fps, 300 frame = 10,00 dtk), dipecah jadi
+# 3 chunk ~100 frame yang jalan bersamaan, lalu satu job stitch menjahit chunk +
+# memasang audio mix.wav. Output SUDAH 720p — tidak perlu downscale.
+# PELAJARAN dari render Niagara: runner ubuntu-latest TIDAK punya ffmpeg di PATH
+# (exit 127 di job stitch). Karena itu job stitch WAJIB install ffmpeg dulu.
+# Aritmetika chunk: ceil(300/100) = 3 chunk (matrix 0-2).
+# Chunk terakhir 2: START = 2*100 = 200, END = min(200+99, 300-1) = 299.
+# ENTRY KHUSUS (pola slow-eddie-easy-v3.yml): workflow ini render dari
+# src/index-demo-10s-only.tsx (HANYA Demo10sEasy), BUKAN src/index.ts/Root.tsx —
+# Root.tsx sedang dipakai agen lain (Video 75) dan meng-import folder yang belum
+# tentu ada di repo GitHub, sehingga bundle dari Root.tsx bisa GAGAL.
+# Prasyarat di repo (root = proyek remotion-cartoon):
+#   - package.json + package-lock.json (three 0.187.0), src/index-demo-10s-only.tsx,
+#     src/videos/demo-10s-easy/ (komposisi mandiri), public/
+#   - audio-demo-10s/mix.wav (audio lengkap, 10,00 dtk — mono 16-bit 48kHz mix-repo.wav,
+#     didorong sebagai mix.wav di repo sesuai konvensi; mix.wav akan disediakan induk)
+# Cara pakai: taruh file ini di .github/workflows/demo-10s-only.yml di repo,
+# lalu jalankan dari tab Actions > Run workflow.
+
+name: Render Demo 10s Realism 720p
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    name: Render demo-10s-realism chunk ${{ matrix.chunk }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        chunk: [0, 1, 2]
+      fail-fast: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Hitung frame chunk
+        id: frames
+        run: |
+          COMP=Demo10sEasy; TOTAL=300
+          CHUNK=${{ matrix.chunk }}
+          START=$((CHUNK * 100))
+          END=$((START + 99))
+          if [ "$END" -ge "$TOTAL" ]; then END=$((TOTAL - 1)); fi
+          echo "comp=$COMP" >> "$GITHUB_OUTPUT"
+          echo "total=$TOTAL" >> "$GITHUB_OUTPUT"
+          echo "start=$START" >> "$GITHUB_OUTPUT"
+          echo "end=$END" >> "$GITHUB_OUTPUT"
+          if [ "$START" -ge "$TOTAL" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "Chunk $CHUNK: kosong (START $START >= TOTAL $TOTAL), skip"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            echo "Chunk $CHUNK: frame $START-$END ($COMP)"
+          fi
+
+      - name: Render chunk
+        if: steps.frames.outputs.skip != 'true'
+        run: |
+          npx remotion render src/index-demo-10s-only.tsx ${{ steps.frames.outputs.comp }} out/chunk-${{ matrix.chunk }}.mp4 \
+            --codec=h264 --crf 16 --concurrency=2 \
+            --frames=${{ steps.frames.outputs.start }}-${{ steps.frames.outputs.end }} \
+            --chromium-flags='{"enable-unsafe-swiftshader": true}' \
+            --timeout=180000
+
+      - name: Upload chunk
+        if: steps.frames.outputs.skip != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: demo-10s-realism-chunk-${{ matrix.chunk }}
+          path: out/chunk-${{ matrix.chunk }}.mp4
+          retention-days: 1
+
+  stitch:
+    name: Jahit demo-10s-realism 720p
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          ffmpeg -version | head -1
+
+      - name: Download chunk
+        uses: actions/download-artifact@v4
+        with:
+          pattern: demo-10s-realism-chunk-*
+          path: chunks
+
+      - name: Jahit video + mux audio
+        run: |
+          : > concat.txt
+          for i in $(seq 0 2); do
+            f="chunks/demo-10s-realism-chunk-$i/chunk-$i.mp4"
+            [ -f "$f" ] && echo "file '$f'" >> concat.txt
+          done
+          echo "Chunk yang dijahit:"; cat concat.txt
+          ffmpeg -y -v error -f concat -safe 0 -i concat.txt -c copy "demo-10s-realism-video.mp4"
+          ffmpeg -y -v error -i "demo-10s-realism-video.mp4" -i "audio-demo-10s/mix.wav" \
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac "demo-10s-realism-720p.mp4"
+          ffprobe -v error -show_entries stream=codec_name,width,height -show_entries format=duration -of default=noprint_wrappers=1 "demo-10s-realism-720p.mp4"
+          ls -lh "demo-10s-realism-720p.mp4"
+
+      - name: Upload video jadi
+        uses: actions/upload-artifact@v4
+        with:
+          name: demo-10s-realism-720p
+          path: demo-10s-realism-720p.mp4
+          retention-days: 7
