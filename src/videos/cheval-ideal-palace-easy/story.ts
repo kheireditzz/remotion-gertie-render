@@ -55,17 +55,19 @@ export const PALACE: [number, number] = [0, -9]; // palace centre (x, z)
 export const ROAD_Z = 5; // Cheval's mail route
 export const CHEVAL_HOME: [number, number] = [0, 5];
 // tourists in front of the finished palace (S10) — all inside the S10
-// frustum (camera looks down the palace axis from x 3.2): x -0.35..3.25,
-// z 1.2..2.9, every tourist >= 0.67 m from Cheval (1.5, 1.5) so nobody
-// overlaps him (v1: only 4-5 visible, green man merged behind Cheval).
+// frustum (camera looks down the palace axis from x 3.2). v3: every tourist
+// sits at z <= 2.0 while old Cheval steps forward to z 2.7 (cast.ts case 10),
+// so he stands IN FRONT of the crowd — v2 he stood at their depth (z 1.5)
+// and the centre-front woman hid ~70% of him. Every tourist is >= 0.67 m
+// from Cheval's drawn spot (1.5, 2.7).
 export const TOURISTS: [number, number][] = [
-  [-0.3, 2.5], [0.35, 1.2], [0.95, 2.7], [2.15, 1.3], [2.7, 2.6], [3.25, 1.6], [-0.35, 1.3], [1.6, 2.9],
+  [-0.3, 1.6], [0.35, 1.2], [0.95, 1.9], [2.15, 1.3], [2.7, 1.8], [3.05, 1.4], [-0.35, 2.0], [2.6, 2.0],
 ];
-// village neighbours who laugh at Cheval (S5) — v1 put them at z 6.2-6.8,
-// outside the S5 frustum (only a face sliver at the left edge, gone by
-// f1150). Now a tight laughing cluster RIGHT of Cheval, same depth band
-// (z 4.3-4.6, x 0.45-1.15), inside the frame at every S5 frame.
-export const NEIGHBOURS: [number, number][] = [[0.45, 4.3], [0.85, 4.6], [1.15, 4.35]];
+// village neighbours who laugh at Cheval (S5) — v3: spread across the right
+// of Cheval (x 0.35 / 0.85 / 1.25) at two depths (z 4.5 / 4.5 / 5.0), all
+// whole in frame (v2: two were fragments behind Cheval / the barrow, and
+// nobody pointed — the two outer ones point now, cast.ts case 5).
+export const NEIGHBOURS: [number, number][] = [[0.35, 4.5], [0.85, 4.5], [1.25, 5.0]];
 
 // ---------------- story beats (frames at 30 fps, from words.json) ----------------
 export const TRIP = 13;        // "tripped"
@@ -199,7 +201,14 @@ export type CharState = { x: number; y: number; z: number; mode: string };
  *  S2/S4/S6 walk MAJU (position advances with the walk phase). */
 const CHEV_X: [number, number][] = [
   [0, 0], [124, 0], [125, -4.5], [430, 4.5], [431, 0], [700, 0],
-  [701, -3], [980, 3], [981, 0], [1180, 0], [1181, -3], [1300, 3],
+  // v3: he STOPS at x -1.74 f780-860 to bend and pick a stone (cast.ts case 4)
+  // — v2 he walked straight through the bend window, so the reach never
+  // landed on a stone. The pause freezes chevalPhase too (feet stop).
+  [701, -3], [780, -1.74], [860, -1.74], [980, 3],
+  // v3: S5 Cheval steps west to x -0.35 so the 3 neighbours (x 0.35-1.25) are
+  // clear of him instead of hiding behind him (v2: x 0, two neighbours
+  // fragmented behind his body).
+  [981, -0.35], [1180, -0.35], [1181, -3], [1300, 3],
   [1301, 0], [1440, 0], [1441, 0], [1650, 0], [1651, 0], [1820, 0],
   [1821, 1.5], [2009, 1.5], [2010, 0.5], [2011, 0], [2187, 0],
 ];
@@ -218,18 +227,18 @@ export const chevalPhase = (f: number): number => {
   const at = chevalAt(f);
   return ((at.x + 4.5) / 0.8) % 1;
 };
-/** wheelbarrow follows Cheval in S6 (pushed ahead of him). v1 BUG: the
- *  barrow centre was 0.9 m ahead, so the wheel (+0.5 m) sat at +1.4 m —
- *  OUTSIDE the S6 frame (half-width only ~1.04 m), which is why the render
- *  showed a table with legs and no wheel. Now 0.8 m ahead: wheel at +1.3 m
- *  rel. Cheval, +0.85 m rel. the S6 look point — inside the frame. Parked
- *  S5 barrow moved 1.6 -> 1.25 so the push-in does not shove it off the
- *  right edge by f1150. */
+/** wheelbarrow follows Cheval in S6 (pushed ahead of him). v3: the pushed
+ *  barrow sits 0.55 m NORTH of Cheval (bz = at.z - 0.55), so the tub's south
+ *  face (z 4.9) is BEHIND his body plane (z 5.0) — v2 the tub (z 5.0-5.35)
+ *  stood in front of the plane and hid his arms + torso, so no hand ever
+ *  read on the handles. Parked S5 barrow moved to (1.6, 4.0): north, behind
+ *  the neighbours, so its handles no longer cross Cheval's chest (v2) or any
+ *  neighbour's waist — they hide behind the neighbours where they overlap. */
 export const barrowAt = (f: number): { x: number; z: number; vis: boolean } => {
   const at = chevalAt(f);
   const vis = (f >= 1180 && f < 1300) || (f >= 980 && f < 1180);
-  const bx = f >= 1180 ? at.x + 0.8 : 1.25;
-  const bz = f >= 1180 ? at.z : 5;
+  const bx = f >= 1180 ? at.x + 0.8 : 1.6;
+  const bz = f >= 1180 ? at.z - 0.55 : 4.0;
   return { x: bx, z: bz, vis };
 };
 // compat (template cast imported these; our cast does not use them)
@@ -365,6 +374,10 @@ const S10 = (f: number) => dolly([3.2, 2.4, 11.0], [0.6, 1.9, -2.5], pushK(f, 18
 // panel (bottom ~y531) with feet at the bottom edge — 60-70% is impossible
 // without the head sliding behind the end card, so 58-59% is the CU maximum
 // with the card untouched. Push-in nearly flat (0.0003) for the same reason.
+// v3: z STAYS 5.0 — the projector proves any closer (z 4.9) already cuts the
+// feet (8 px) and z 4.4 would cut ~110 px while pushing the head ~20 px
+// behind the card. The v3 S11 fix is REMOVING the two neighbours (cast.ts
+// case 11), which restores the solo CU at 58-59% — inside the 58-70% band.
 const S11 = (f: number) => dolly([0.4, 1.42, 5.0], [0, 1.27, 1.5], pushK(f, 2010, 0.0003), { fov: 40 });
 
 const CAMS: Record<number, Key[]> = {

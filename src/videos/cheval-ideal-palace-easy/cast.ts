@@ -244,7 +244,7 @@ const VILLAGER_O = (k: number): Outfit => townsfolk(40 + k);
  *  `sideOpts` = bodySide push mode (S4 bend-to-pick, S6 push, S7 strike):
  *  mode "push" leans the body and reaches the arms to `hand` (canvas
  *  units, 600x1000 design space) at `pose` 0..1. */
-const cheval = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, x: number, z: number, side = false, mirror = false, old = false, tilt = 0, prop: FrontOpts["prop"] = null, sideOpts?: { mode?: SideOpts["mode"]; pose?: number; hand?: [number, number] }) => {
+const cheval = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, x: number, z: number, side = false, mirror = false, old = false, tilt = 0, prop: FrontOpts["prop"] = null, sideOpts?: { mode?: SideOpts["mode"]; pose?: number; hand?: [number, number]; prop?: ["hammer", number] }) => {
   const i = old ? 3801 : 3800;
   const o = old ? CHEVAL_OLD_O : CHEVAL_O;
   const swaps = [HOOK_END / FPS, STONE / FPS, DREAM / FPS, DECISION / FPS, LUCKILY / FPS, UNLUCKILY / FPS, FOOL / FPS, WHEELBARROW / FPS, LAMP / FPS, GREW / FPS, Y1912 / FPS, BECAUSE / FPS, CTA / FPS];
@@ -252,19 +252,20 @@ const cheval = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, x: n
   const walking = at.mode === "walk";
   if (side) {
     out.places.push(person(cam, { i, o, okey: old ? "chevOldS" : "chevS" }, x, 0, z, { side: true, mirror },
-      { tilt }, { mode: sideOpts?.mode ?? (walking ? "march" : "stand"), expr, blink: lidAt(t, i, swaps), phase: walking ? chevalPhase(fq(f)) : fq(f) / 66.7 + 1.11, pose: sideOpts?.pose, hand: sideOpts?.hand }));
+      { tilt }, { mode: sideOpts?.mode ?? (walking ? "march" : "stand"), expr, blink: lidAt(t, i, swaps), phase: walking ? chevalPhase(fq(f)) : fq(f) / 66.7 + 1.11, pose: sideOpts?.pose, hand: sideOpts?.hand, prop: sideOpts?.prop }));
   } else {
     out.places.push(person(cam, { i, o, okey: old ? "chevOld" : "chev" }, x, 0, z, { side: false, mirror: false },
       { mode: walking ? "march" : "stand", expr, blink: lidAt(t, i, swaps), phase: walking ? chevalPhase(fq(f)) : fq(f) / 66.7 + 1.11, tilt, prop }, {}));
   }
   blob(out, x, 0, z);
 };
-/** one villager / tourist, front-facing. */
-const villager = (cam: CamInfo, t: number, f: number, out: Stage, k: number, x: number, z: number, expr: Expr, kid = false) => {
+/** one villager / tourist, front-facing. `prop` = hand prop, e.g. "point" for
+ *  the S5 neighbours mocking Cheval. */
+const villager = (cam: CamInfo, t: number, f: number, out: Stage, k: number, x: number, z: number, expr: Expr, kid = false, prop: FrontOpts["prop"] = null) => {
   const i = 3870 + k;
   const o = kid ? KID : VILLAGER_O(k);
   out.places.push(person(cam, { i, o, okey: kid ? `kid${k}` : `villager${k}` }, x, 0, z, { side: false, mirror: false },
-    { mode: "stand", expr, blink: lidAt(t, i, [TODAY / FPS, CTA / FPS]), phase: fq(f) / 66.7 + ((3870 + k) % 7) * 0.37 }, {}));
+    { mode: "stand", expr, blink: lidAt(t, i, [TODAY / FPS, CTA / FPS]), phase: fq(f) / 66.7 + ((3870 + k) % 7) * 0.37, prop }, {}));
   blob(out, x, 0, z);
 };
 
@@ -334,14 +335,16 @@ const lampFx = (f: number, out: Stage) => {
   out.fx.push({
     key: `lamp${Math.round(a * 10)}`, cw: 300, ch: 300,
     draw: (p) => {
-      // halo kept SMALL (w/h 1.0 m): the old 1.6 m glow washed out half the
-      // night frame and hid Cheval (stills gate). Warm core + soft edge only.
-      p.ell(150, 150, 130, 130, `rgba(255,180,80,${(a * 0.22).toFixed(2)})`, 0);
-      p.ell(150, 150, 70, 70, `rgba(255,200,110,${(a * 0.35).toFixed(2)})`, 0);
-      p.ell(150, 150, 26, 34, `rgba(255,230,160,${(a * 0.95).toFixed(2)})`, 0);
-      p.ell(150, 150, 12, 16, "#ffffff", 0);
+      // v3: halo SMALL (0.7 m) and OFF his torso — it now sits over the work
+      // area by the wall (x +0.45, z -0.6, on the stone pile), NOT between the
+      // camera and Cheval. v2 BUG: at (x +0.7, z +0.4) the 1.0 m halo hung
+      // between camera and Cheval and washed his whole torso yellow.
+      p.ell(150, 150, 95, 95, `rgba(255,180,80,${(a * 0.15).toFixed(2)})`, 0);
+      p.ell(150, 150, 50, 50, `rgba(255,200,110,${(a * 0.25).toFixed(2)})`, 0);
+      p.ell(150, 150, 20, 26, `rgba(255,230,160,${(a * 0.8).toFixed(2)})`, 0);
+      p.ell(150, 150, 9, 12, "#ffffff", 0);
     },
-    x: at.x + 0.7, y: 0.9, z: at.z + 0.4, w: 1.0, h: 1.0, soft: true,
+    x: at.x + 0.45, y: 0.8, z: at.z - 0.6, w: 0.7, h: 0.7, soft: true,
   });
 };
 /** the postcard that inspired him (S3, f590-700): cream card, "CARTE POSTALE"
@@ -359,8 +362,11 @@ const postcardFx = (f: number, out: Stage) => {
       p.poly([[30, 20], [270, 20], [270, 180], [30, 180]], "#f2e6c4", 5);
       p.g.save(); p.g.fillStyle = "#2a2418"; p.g.font = "bold 26px Georgia, serif"; p.g.textAlign = "center";
       p.g.fillText("CARTE POSTALE", 150, 62); p.g.restore();
-      p.poly([[225, 32], [262, 32], [262, 68], [225, 68]], "#b8452f", 3);
-      p.ell(243, 50, 10, 12, "#e8dcc0", 0);
+      // v3: stamp in the BOTTOM-RIGHT corner — v2 put it top-right, on top of
+      // the "CARTE POSTALE" header ("CARTE POSTA"). The ruled lines end at
+      // x 210/180, so the bottom-right is clear.
+      p.poly([[228, 138], [264, 138], [264, 174], [228, 174]], "#b8452f", 3);
+      p.ell(246, 156, 10, 12, "#e8dcc0", 0);
       p.g.save(); p.g.strokeStyle = "#2a2418"; p.g.lineWidth = 3;
       p.g.beginPath(); p.g.moveTo(50, 110); p.g.lineTo(210, 110); p.g.moveTo(50, 140); p.g.lineTo(180, 140); p.g.stroke(); p.g.restore();
     },
@@ -379,12 +385,14 @@ const mailbagFx = (f: number, out: Stage) => {
   out.fx.push({
     key: "mailbag", cw: 200, ch: 200,
     draw: (p) => {
-      // shoulder strap: bag top -> up-right toward his shoulder (overlaps body)
-      p.line([[112, 62], [178, 8]], "#5a3a20", 9);
+      // shoulder strap: SHORT and steep, hugging the body — v2 BUG: the strap
+      // ran to the canvas corner (178, 8) and stuck out of his back like a
+      // lever in side view (S6). Now it ends just above the bag.
+      p.line([[110, 58], [146, 20]], "#5a3a20", 6);
       p.poly([[60, 60], [140, 60], [150, 150], [50, 150]], "#7a4a28", 5);
       p.poly([[55, 60], [145, 60], [145, 95], [55, 95]], "#8a5a34", 4);
       p.ell(100, 78, 12, 12, "#e8c45a", 3);
-      p.line([[100, 20], [100, 60]], "#5a3a20", 8);
+      p.line([[100, 34], [100, 60]], "#5a3a20", 6);
     },
     x: at.x - 0.26, y: 0.82, z: at.z + 0.18, w: 0.42, h: 0.42, soft: false,
   });
@@ -409,7 +417,9 @@ const pileFx = (f: number, out: Stage) => {
 };
 /** wicker basket (S4): Cheval gathers stones into it — it fills up as the
  *  shot runs (0 stones at f700, 6 by f980). v1 BUG: no basket was ever
- *  visible in S4. Carried at his left side, stones piled above the rim. */
+ *  visible in S4. v2 BUG: it sat at y 0.3 on the ground behind his heels, so
+ *  it read as DRAGGED. v3: carried at his hip (y 0.55, bottom 0.32 m up),
+ *  tucked to his side — clearly held, never touching the ground. */
 const basketFx = (f: number, out: Stage) => {
   if (f < 700 || f >= 980) return;
   const at = chevalAt(f);
@@ -427,30 +437,13 @@ const basketFx = (f: number, out: Stage) => {
       p.g.save(); p.g.strokeStyle = "#7a5228"; p.g.lineWidth = 5;
       p.g.beginPath(); p.g.arc(100, 72, 42, Math.PI, 0); p.g.stroke(); p.g.restore();
     },
-    x: at.x - 0.45, y: 0.3, z: at.z + 0.25, w: 0.5, h: 0.45, soft: false,
+    x: at.x - 0.38, y: 0.55, z: at.z + 0.05, w: 0.5, h: 0.45, soft: false,
   });
 };
-/** hammer (S7 night): a billboarded hammer at Cheval's hand, rotating with
- *  the strike cycle (strike 0 = raised, 1 = contact). v1 BUG: the front-view
- *  hammer prop sat static at 0.6 with an identical pose at f1350 vs f1400.
- *  The arm now animates (push pose, case 7) and this hammer follows it. */
-const hammerFx = (f: number, out: Stage, strike: number) => {
-  if (f < 1300 || f >= 1440) return;
-  const at = chevalAt(f);
-  out.fx.push({
-    key: `hammer${Math.round(strike * 8)}`, cw: 120, ch: 160,
-    draw: (p) => {
-      p.g.save(); p.g.translate(60, 80); p.g.rotate(-0.7 + 1.1 * strike); p.g.translate(-60, -80);
-      p.poly([[54, 30], [66, 30], [66, 130], [54, 130]], "#8a5a34", 3);
-      p.poly([[28, 18], [92, 18], [92, 44], [28, 44]], "#7d848c", 3);
-      p.g.restore();
-      p.dot(60, 132, 7);
-    },
-    // hand: push-mode hand target [420,620] -> ~0.26 m along camera-right
-    // (0.5, 0, -0.87) from Cheval, 0.77 m up; hammer head sits just past it.
-    x: at.x + 0.16, y: 0.85, z: at.z - 0.28, w: 0.35, h: 0.45, soft: false, rot: 0,
-  });
-};
+/** hammer (S7 night): REMOVED in v3 — the billboarded hammer sat ~2 cm BEHIND
+ *  Cheval's body plane, exactly on his torso silhouette, so its head never
+ *  read in any S7 frame. The hammer is now drawn INSIDE his texture
+ *  (prop ["hammer", strike] in bodySide, toon.ts), at his near hand. */
 /** dust puff at the hammer's contact point (S7): bursts right after each
  *  strike (cycle u in [0.3, 0.7]) then fades — the impact must READ. */
 const strikeDustFx = (f: number, out: Stage, u: number) => {
@@ -488,10 +481,13 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
     case 2: { // WIDE village: Cheval walks his mail route, bag at his hip
       cheval(cam, t, f, out, "neutral", at.x, at.z, true, false);
       mailbagFx(f, out);
-      // villagers going about their day along the road (HARUS BANYAK)
-      villager(cam, t, f, out, 0, -6.5, 6.5, "neutral");
+      // villagers going about their day along the road (HARUS BANYAK).
+      // v3: the f280 half-cut neighbour at (-2.0, 7.0) moves in to (-1.2, 7.0);
+      // the far-left one moves (-6.5 -> -5.5, 6.5) so its head stays in frame
+      // while Cheval walks past it (passing figures, not defects).
+      villager(cam, t, f, out, 0, -5.5, 6.5, "neutral");
       villager(cam, t, f, out, 1, 6.8, 6.2, "neutral");
-      villager(cam, t, f, out, 2, -2.0, 7.0, "grin");
+      villager(cam, t, f, out, 2, -1.2, 7.0, "grin");
       villager(cam, t, f, out, 3, 3.5, 6.8, "neutral", true);
       break;
     }
@@ -507,37 +503,40 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       break;
     }
     case 4: { // MEDIUM: returns, finds more stones, decides — "Luckily"
-      // v1 BUG: only walking, never bending; no stones, no basket visible;
-      // and the roadside villagers at z 6.0-7.2 stood BETWEEN camera and
-      // Cheval (one giant blue shirt blocked him f700-750). FIX: villagers
-      // moved to z 4.3-4.7 (BEHIND the road, never between camera and
-      // Cheval, fixed spots he walks past); roadside stones lie ahead of
-      // him; he BENDS to pick one up f780-860 (push pose, lean + arms down
-      // to the stone); the basket at his side fills up across the shot.
+      // v3: a REAL bend now. (a) He STOPS to pick (story.ts CHEV_X holds
+      // x -1.74 f780-860 — v2 he walked straight through the bend, so the
+      // reach never landed). (b) The hand target is [520, 925]: down to the
+      // ground at the stone (v2 [430, 780] stopped at knee height). (c) The
+      // stone he picks is FIXED on the road at (-1.2, 0.18, 5.3) — v2 drew it
+      // at at.x+0.55, so it slid along the ground WITH him. It vanishes after
+      // f860 (it is in the basket now). (d) The woman at (-1.3, 4.6) stood
+      // exactly where he stops (x -1.74) — her head merged with his
+      // ("kepala ganda" f~790). Villagers moved so his stopped head is
+      // >= 320 px from every villager head (projector v3).
       const bendU = f < 780 || f >= 860 ? 0 : f < 800 ? smooth((f - 780) / 20) : f < 840 ? 1 : 1 - smooth((f - 840) / 20);
       if (bendU > 0) {
         cheval(cam, t, f, out, "neutral", at.x, at.z, true, false, false, 0, null,
-          { mode: "push", pose: 0.55 + 0.45 * bendU, hand: [430, 780] });
-        stoneFx(f, out, at.x + 0.55, 0.18, at.z + 0.35, 0.7);
+          { mode: "push", pose: 0.55 + 0.45 * bendU, hand: [520, 925] });
       } else {
         cheval(cam, t, f, out, f < DECISION ? "neutral" : "smile", at.x, at.z, true, false);
       }
-      for (const sx of [-2.5, -1.2, 0.2, 1.5, 2.6, 3.6]) stoneFx(f, out, sx, 0.18, 5.7, 0.7);
+      if (f < 860) stoneFx(f, out, -1.2, 0.18, 5.3, 0.7);
+      for (const sx of [-2.5, 0.2, 1.5, 2.6, 3.6]) stoneFx(f, out, sx, 0.18, 5.7, 0.7);
       basketFx(f, out);
-      villager(cam, t, f, out, 6, -2.6, 4.4, "neutral");
-      villager(cam, t, f, out, 7, -1.3, 4.6, "grin");
-      villager(cam, t, f, out, 8, 1.4, 4.3, "neutral");
-      villager(cam, t, f, out, 9, 3.9, 4.7, "grin");
+      villager(cam, t, f, out, 6, -2.9, 4.2, "neutral");
+      villager(cam, t, f, out, 7, -0.55, 4.2, "grin");
+      villager(cam, t, f, out, 8, 1.5, 4.3, "neutral");
+      villager(cam, t, f, out, 9, 3.6, 4.2, "grin");
       break;
     }
     case 5: { // DOUBT: neighbours laugh at Cheval + his wheelbarrow
       cheval(cam, t, f, out, "nervous", at.x, at.z);
       mailbagFx(f, out);
-      // v1 BUG: NEIGHBOURS at z 6.2-6.8 were outside the S5 frustum (only a
-      // face sliver at the left edge, gone by f1150). New NEIGHBOURS const
-      // (story.ts) puts the 3 of them right of Cheval, in frame, laughing.
-      // The two extra far villagers at z 6.6-6.8 are dropped (same bug).
-      NEIGHBOURS.forEach(([x, z], k) => villager(cam, t, f, out, 10 + k, x, z, k === 1 ? "laugh" : "grin"));
+      // v3: Cheval steps WEST to x -0.35 (story.ts) so the cluster is clear of
+      // him, and the neighbours spread to x 0.35 / 0.85 / 1.25 — all three
+      // whole in frame (v2: two were fragments behind him / the barrow, and
+      // nobody pointed). Two of them POINT at him now (prop "point").
+      NEIGHBOURS.forEach(([x, z], k) => villager(cam, t, f, out, 10 + k, x, z, k === 1 ? "laugh" : "grin", false, k === 1 ? null : "point"));
       break;
     }
     case 6: { // ESCALATION: pushes the wheelbarrow along the road (MAJU)
@@ -552,15 +551,15 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       break;
     }
     case 7: { // NIGHT: builds the first wall by oil-lamp light, hammer in hand
-      // v1 BUG: front-facing, hammer prop frozen at 0.6, pose IDENTICAL
-      // f1350 vs f1400. FIX: side profile facing the wall (camera now sits
-      // east, story.ts S7) + a 20 f strike cycle: push pose leans in, the
-      // hammer Fx swings (raised -> contact), dust bursts at the wall.
+      // v3: the hammer is the in-texture prop (toon.ts bodySide) at his near
+      // hand — it swings with the 20 f strike cycle and can never hide behind
+      // his torso. The lamp halo moved to the work area (lampFx) and the 3D
+      // lamp prop is hidden (world.ts), so neither washes nor pokes through
+      // his body any more. His side profile faces the wall (camera east).
       const u7 = ((f - 1300) % 20) / 20;
       const strike = u7 < 0.3 ? (u7 / 0.3) * (u7 / 0.3) : 1 - (u7 - 0.3) / 0.7;
       cheval(cam, t, f, out, "neutral", at.x, at.z, true, false, false, 0, null,
-        { mode: "push", pose: 0.55 + 0.45 * strike, hand: [420, 620] });
-      hammerFx(f, out, strike);
+        { mode: "push", pose: 0.55 + 0.45 * strike, hand: [420, 620], prop: ["hammer", strike] });
       strikeDustFx(f, out, u7);
       lampFx(f, out);
       pileFx(f, out);
@@ -568,8 +567,14 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
     }
     case 8: { // PALACE GROWS: Cheval places stones at the base, towers rise
       cheval(cam, t, f, out, f < GREW ? "neutral" : "smile", at.x, at.z, false, false, false, 0, ["hammer", 0.4]);
-      villager(cam, t, f, out, 17, -5.0, 2.5, "neutral");
-      villager(cam, t, f, out, 18, 5.0, 2.8, "grin");
+      // v3: the left villager moves (-5.0 -> -3.8, 2.2) — at (-5.0, 2.5) only a
+      // sliver showed at the left edge. The right one moves (5.0 -> 1.0, 2.6)
+      // — at (5.0, 2.8) it was entirely out of frame right, and even the
+      // first v3 value (2.8) still projected to px 867/788/732 (projector:
+      // the S8 crane camera looks from the west, so east figures need x <=
+      // ~1.2 to stay in frame). At x 1.0 both flankers read whole f1440-1640.
+      villager(cam, t, f, out, 17, -3.8, 2.2, "neutral");
+      villager(cam, t, f, out, 18, 1.0, 2.6, "grin");
       break;
     }
     case 9: { // GOLDEN REVEAL: old Cheval stands proud before the finished palace
@@ -579,13 +584,19 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       break;
     }
     case 10: { // TOURISTS: crowd in front of the palace, old Cheval among them
-      cheval(cam, t, f, out, "smile", at.x, at.z, false, false, true);
+      // v3: old Cheval steps 1.2 m FORWARD (z 1.5 -> 2.7), in FRONT of the
+      // crowd — v2 he stood at the tourists' depth and the centre-front woman
+      // hid ~70% of him. All 8 tourists are now behind him (story.ts
+      // TOURISTS z <= 2.0), so depth puts him in front wherever they overlap.
+      cheval(cam, t, f, out, "smile", at.x, at.z + 1.2, false, false, true);
       TOURISTS.forEach(([x, z], k) => villager(cam, t, f, out, 30 + k, x, z, k % 3 === 0 ? "grin" : "neutral", k === 5));
       break;
     }
     case 11: { // FINALE golden: old Cheval faces the camera, asks nothing — CTA
+      // v3: Cheval SOLO — v2 drew TOURISTS.slice(0, 2) here and the two
+      // neighbours (at Cheval's own depth, 1.5 m away) read as giants
+      // cropping the left/right/top edges. S11 = old Cheval + palace + card.
       cheval(cam, t, f, out, f < BECAUSE ? "smile" : "grin", at.x, at.z, false, false, true);
-      TOURISTS.slice(0, 2).forEach(([x, z], k) => villager(cam, t, f, out, 40 + k, x, z, "neutral"));
       break;
     }
     default: break;

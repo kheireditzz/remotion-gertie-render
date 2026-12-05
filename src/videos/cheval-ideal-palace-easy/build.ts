@@ -1904,7 +1904,12 @@ export const buildCheval = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): C
   // from the S9 camera and its canopy filled the reveal's top-right corner
   // (stills gate). inTheWay only culls trunk footprints, not canopies, so
   // trees this close must be moved, not just un-culled.
-  const clearOfCams = (x: number, z: number) => !(z < 14 && Math.hypot(x + 3, z - 14) < 7);
+  // v3: the guard ALSO clears the S9 camera corridor itself (z 14-22 around
+  // (-3.5, 18)): v2 moved the S9 camera to z 19.5 and a fat tree at
+  // (-2.0, 19.6) — OUTSIDE the old z < 14 guard — stood 2.2 m from the lens,
+  // its canopy engulfing the top-right ~35-40% of the golden reveal f1650-
+  // 1690 (the v2 REGRESSION; v1's camera at z 17 had the tree behind it).
+  const clearOfCams = (x: number, z: number) => !((z < 14 && Math.hypot(x + 3, z - 14) < 7) || (z >= 14 && z <= 22 && Math.hypot(x + 3.5, z - 18) < 7));
   for (let i = 0; i < 14; i++) {
     const a = (i / 14) * Math.PI * 2 + 0.3, d = 20 + r() * 8;
     let tx = Math.cos(a) * d, tz = Math.sin(a) * d * 0.75;
@@ -1933,8 +1938,10 @@ export const buildCheval = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): C
       new THREE.Matrix4().compose(V(x, s * 0.25, z), new THREE.Quaternion(), V(s, s * 0.6, s)));
   }
   // stones piled along the road (Cheval's raw material, S4)
+  // v3: at z 7.8-8.2 several stones straddled the S8 bottom edge (f1550) and
+  // read as cut in half — moved 0.8 m north, still on the road's south edge.
   for (let i = 0; i < 10; i++) {
-    const x = -8 + i * 1.8 + r() * 0.6, z = 7.8 + r() * 0.4;
+    const x = -8 + i * 1.8 + r() * 0.6, z = 7.0 + r() * 0.4;
     const s = 0.25 + r() * 0.35;
     b.add(new THREE.SphereGeometry(1, 8, 6), lam("chRoadStone" + (i % 3), () => ({ color: ["#d8cbb2", "#c9bda6", "#b3a88f"][i % 3] })),
       new THREE.Matrix4().compose(V(x, s * 0.4, z), new THREE.Quaternion(), V(s, s * 0.7, s)));
@@ -2021,7 +2028,9 @@ export const buildCheval = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): C
   }
   // right round turret (x 6) with ball finial
   t2.add(mk(new THREE.CylinderGeometry(1.15, 1.25, 3.6, 14), stoneM, 6, 5.0, -9));
-  t2.add(mk(new THREE.SphereGeometry(0.45, 12, 10), lam("chFinial", () => ({ color: "#b8452f" })), 6, 7.0, -9));
+  // v3: finial RED (#b8452f) -> GOLD — v2 claimed "no red ball in the code",
+  // but this IS the red ball on the right turret (S8 f1550 / S9 f1740).
+  t2.add(mk(new THREE.SphereGeometry(0.45, 12, 10), lam("chFinial", () => ({ color: "#e8c45a" })), 6, 7.0, -9));
   // tall centre tower with narrow windows
   t2.add(mk(boxGeo(V(-0.9, 4.2, -10), V(0.9, 7.2, -8.2), 2), stoneM, 0, 0, 0));
   for (const wy of [5.2, 6.1]) {
@@ -2048,9 +2057,11 @@ export const buildCheval = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): C
   t3.add(mk(boxGeo(V(-4.1, 5.0, -7.32), V(-3.7, 5.12, -7.28), 1), lam("chStatue", () => ({ color: "#c9b8a0" })), 0, 0, 0));
   t3.add(mk(boxGeo(V(-3.1, 5.0, -7.32), V(-2.7, 5.12, -7.28), 1), lam("chStatue", () => ({ color: "#c9b8a0" })), 0, 0, 0));
   // ostrich-like bird statue on the right wing
-  t3.add(mk(new THREE.SphereGeometry(0.32, 10, 8), lam("chStatue2", () => ({ color: "#b8a88f" })), 7.8, 3.0, -8.6, 1, 0.8, 1.4));
-  t3.add(mk(new THREE.CylinderGeometry(0.06, 0.09, 0.9, 8), lam("chStatue2", () => ({ color: "#b8a88f" })), 7.8, 3.6, -8.2));
-  t3.add(mk(new THREE.SphereGeometry(0.14, 8, 8), lam("chStatue2", () => ({ color: "#b8a88f" })), 7.8, 4.1, -8.1));
+  // v3: moved west (x 7.8 -> 7.0) — at x 7.8 its neck + head sat exactly on
+  // the frame's right edge in S9 f1740 and read as a strange pole+ball.
+  t3.add(mk(new THREE.SphereGeometry(0.32, 10, 8), lam("chStatue2", () => ({ color: "#b8a88f" })), 7.0, 3.0, -8.6, 1, 0.8, 1.4));
+  t3.add(mk(new THREE.CylinderGeometry(0.06, 0.09, 0.9, 8), lam("chStatue2", () => ({ color: "#b8a88f" })), 7.0, 3.6, -8.2));
+  t3.add(mk(new THREE.SphereGeometry(0.14, 8, 8), lam("chStatue2", () => ({ color: "#b8a88f" })), 7.0, 4.1, -8.1));
   // elephant-ish statue on the left wing (body + trunk)
   t3.add(mk(boxGeo(V(-8.5, 2.2, -9.2), V(-7.6, 3.0, -8.4), 1), lam("chStatue3", () => ({ color: "#a89a85" })), 0, 0, 0));
   t3.add(mk(new THREE.CylinderGeometry(0.09, 0.13, 0.9, 8), lam("chStatue3", () => ({ color: "#a89a85" })), -7.55, 2.5, -8.4, 1, 1, 1, 0.5));
@@ -2093,8 +2104,11 @@ export const buildCheval = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): C
     const bw = mk(boxGeo(V(-0.45, 0.55, -0.35), V(0.45, 0.95, 0.35), 1), woodOldM, 0, 0, 0);
     wheelbarrow.add(bw);
     // two long handles to the back
-    wheelbarrow.add(mk(boxGeo(V(-0.08, 0.62, 0.3), V(0.08, 0.72, 1.15), 1), woodOldM, -0.32, 0, 0));
-    wheelbarrow.add(mk(boxGeo(V(-0.08, 0.62, 0.3), V(0.08, 0.72, 1.15), 1), woodOldM, 0.32, 0, 0));
+    // v3: shortened (z 1.15 -> 0.85): the old handles ended 0.35 m BEHIND
+    // Cheval in S6 — past his back — while his hands reached forward to the
+    // handles, so no grip ever read. The grips now land at his hands.
+    wheelbarrow.add(mk(boxGeo(V(-0.08, 0.62, 0.3), V(0.08, 0.72, 0.85), 1), woodOldM, -0.32, 0, 0));
+    wheelbarrow.add(mk(boxGeo(V(-0.08, 0.62, 0.3), V(0.08, 0.72, 0.85), 1), woodOldM, 0.32, 0, 0));
     // one big front wheel (spoked): a GROUP so the spin is visible — v1 BUG:
     // a lone torus in the XY plane became EDGE-ON after the group's -90 deg
     // Y rotation (and sat +1.4 m ahead, outside the S6 frame), so the barrow

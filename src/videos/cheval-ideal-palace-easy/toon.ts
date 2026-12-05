@@ -477,7 +477,7 @@ export type Arms = [P2[], P2[]];
  *  around a pivot in front of the shoulder, matching the 3D crank arm (Video 18, Nancy Johnson).
  *  Tunguska additions: "paper" (a broadsheet newspaper held up to read), "notebook" (a
  *  scientist's field notebook held open), "chest" (a hand pressed to his own shirt — heat). */
-export type Prop = null | "icecream" | "shako" | "paper" | "notebook" | "chest" | ["hammer", number] | ["knife", number] | ["crank", number];
+export type Prop = null | "icecream" | "shako" | "paper" | "notebook" | "chest" | "point" | ["hammer", number] | ["knife", number] | ["crank", number];
 
 /** HEAD 35% (kit stickman 2.5D, 5 Des 2026): head height = HH, total height =
  *  (1+torso+legs)*HH, so the head fraction is 1/(1+torso+legs). 35% needs
@@ -582,7 +582,13 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   if (mode === "sit") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.1 * T.a + 6 * u), sh(side)[1] + 0.4 * HH], [tcx + side * (1.2 * T.a + 10 * u), torsoBot + 0.04 * HH]], front: false });
   else if (mode === "fall") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.15 * T.a + 12 * u), sh(side)[1] - 0.25 * HH], [tcx + side * (1.3 * T.a + 24 * u), sh(side)[1] - 0.68 * HH]], front: false });
   else {
-    arms.push({ pts: prop === "shako" ? hang(-1, 0) : hang(-1, -sw), front: false });
+    // "point" (S5 neighbours mocking Cheval, screen-left): the LEFT arm
+    // stretches straight out toward Cheval, finger extended — drawn in FRONT
+    // of the torso so the point reads over the body.
+    if (prop === "point") {
+      const S = sh(-1), Hd: P2 = [tcx - 1.95 * T.a, S[1] - 0.1 * HH];
+      arms.push({ pts: [S, [(S[0] + Hd[0]) / 2, S[1] - 0.14 * HH], Hd], front: true });
+    } else arms.push({ pts: prop === "shako" ? hang(-1, 0) : hang(-1, -sw), front: false });
     if (rifle) {
       const G = lerp2(R0, R1, 0.1);
       arms.push({ pts: [sh(1), [tcx + 1.12 * T.a + 5 * u, sh(1)[1] + 0.45 * HH], G], front: false });
@@ -739,6 +745,11 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
 
 export type SideOpts = {
   phase?: number; expr?: Expr; mode?: "march" | "stand" | "swing" | "push"; blink?: boolean | number; stomp?: number; pose?: number;
+  /** push mode: the hammer held in the near hand (S7 night) — drawn INSIDE the
+   *  character texture at the hand, so it can never hide behind the body plane
+   *  or the lamp halo (v2 BUG: the separate hammerFx billboard sat behind the
+   *  torso silhouette and the head never read). Number = strike 0..1. */
+  prop?: ["hammer", number];
   /** step length as a multiple of 0.8 m (370 units): matches 1.6 m/s at 2 steps/s; scale by the view's foreshortening */
   stride?: number; light?: number; seed?: number;
   /** push mode: where the hands land at pose 1, in final canvas units (e.g. the swing kid's back) */
@@ -758,7 +769,7 @@ const SWING_HIP = 733;
 /** side view facing screen-right; march footfalls land at phase 0 (near foot) and 0.5 (far foot), like the front view.
  *  The stance foot is planted: it slides back at exactly the walking speed while the hip rises and falls over it. */
 export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
-  const { phase = 0, expr = "neutral", mode = "march", blink = false, stomp = 1, pose = 0, stride = 1, light = DEF_LIGHT, seed = 1 } = opts;
+  const { phase = 0, expr = "neutral", mode = "march", blink = false, stomp = 1, pose = 0, stride = 1, light = DEF_LIGHT, seed = 1, prop = null } = opts;
   const Bd = BUILD[o.build ?? "adult"], skin = o.skin ?? SKIN, two = Math.PI * 2, lid = lidOf(blink);
   const H: Blob = { ...headBlob(seed, Bd.a, 1), asym: 0.12, rot: rad(3 + 3 * (rnd(seed, 7) - 0.5)) };
   const W = 2 * H.a, HH = 2 * H.b, u = W / 100, sole = 975, ankY = sole - 4 * u;
@@ -851,6 +862,24 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
     p.band([lerp2(B0, B1, 0.6), B1], "#8d949c", 2.4 * u, 1.2 * u, "round");
   }
   p.stroke(curve(near[0], near[1], near[2]), 5.2 * u, armCol); p.dot(near[2][0], near[2][1], 5.5 * u);
+  // ---- hammer prop (S7 night): at the near hand, handle continuing the arm,
+  // head swung by `strike` (0 = raised, 1 = contact) so the 20 f cycle reads
+  // frame to frame. Head long axis = handle + 90 deg, tilted by the strike.
+  if (mode === "push" && prop && prop[0] === "hammer") {
+    const Hd = near[2], dv: P2 = [Hd[0] - near[1][0], Hd[1] - near[1][1]];
+    const dl = Math.hypot(dv[0], dv[1]) || 1; dv[0] /= dl; dv[1] /= dl;
+    const k = clamp(prop[1], 0, 1);
+    const hx0 = Hd[0] - dv[0] * 22 * u, hy0 = Hd[1] - dv[1] * 22 * u;
+    const hx1 = Hd[0] + dv[0] * 95 * u, hy1 = Hd[1] + dv[1] * 95 * u;
+    p.stroke([[hx0, hy0], [hx1, hy1]], 11 * u, INK);
+    p.stroke([[hx0, hy0], [hx1, hy1]], 7 * u, "#8a5a34");
+    const ang = Math.atan2(dv[1], dv[0]) + Math.PI / 2 + (0.6 - 1.1 * k);
+    const cx = Hd[0] + dv[0] * 112 * u, cy = Hd[1] + dv[1] * 112 * u;
+    const hw = 34 * u, hh2 = 16 * u, ca = Math.cos(ang), sa = Math.sin(ang);
+    const rot = (dx: number, dy: number): P2 => [cx + dx * ca - dy * sa, cy + dx * sa + dy * ca];
+    p.poly([rot(-hw, -hh2), rot(hw, -hh2), rot(hw, hh2), rot(-hw, hh2)], "#70767d", 3);
+    p.poly([rot(hw * 0.55, -hh2), rot(hw, -hh2), rot(hw, hh2), rot(hw * 0.55, hh2)], "#c9ccd2", 2);
+  }
   // ---- head ----
   const hx = 300 + 4 * u;
   hatBehind(p, o, H, hx, hc, light, thick, ow, true);

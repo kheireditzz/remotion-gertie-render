@@ -482,11 +482,17 @@ export class World {
       if (legR) legR.visible = f < 1180;
     }
     // ---- oil lamp: in Cheval's hand at night (S7 only), by the wall.
+    // v3: the 3D lamp prop is HIDDEN — lampFx (cast.ts) already draws the
+    // glowing lamp, and the prop's thin rod + dull (non-emissive) flame ball
+    // stuck out below the halo and read as a strange pole+ball rising from
+    // the bottom edge (S7 f1350-1400, also the S9 f1740 look-alike is the
+    // ostrich statue, fixed in build.ts). Nothing else uses lampProp
+    // (lampAt > 0 only in S7), so hiding it loses nothing.
     {
       const la = lampAt(f);
       const at = chevalAt(f);
-      this.lampProp.visible = la > 0.01;
-      this.lampProp.position.set(at.x + 0.7, 0, at.z + 0.4);
+      this.lampProp.visible = false;
+      void la; void at;
     }
     // ---- rain (none in this video — rainAt is always 0, streaks stay hidden) ----
     {
