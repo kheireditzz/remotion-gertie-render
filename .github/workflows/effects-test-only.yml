@@ -1,0 +1,45 @@
+# Render Effects Test 3 DETIK — @remotion/effects v4.0.548 — GitHub Actions
+# Komposisi EffectsTest (720x1280, 30fps, 90 frame = 3,00 dtk), render langsung
+# satu job (tanpa chunk — hanya 90 frame), tanpa audio, tanpa stitch.
+# Prasyarat di repo: package.json + package-lock.json (remotion 4.0.548 +
+# @remotion/effects 4.0.548), src/index-effects-test-only.tsx,
+# src/videos/effects-test/, public/effects-test/frame-a.jpg + frame-b.jpg
+# (public/ ikut ter-bundle; 2 JPG kecil, ~300 KB).
+# ENTRY KHUSUS: workflow ini render dari src/index-effects-test-only.tsx
+# (HANYA EffectsTest), BUKAN src/index.ts/Root.tsx.
+
+name: Render Effects Test Only 720p
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    name: Render effects-test 720p
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Render video
+        run: |
+          npx remotion render src/index-effects-test-only.tsx EffectsTest out/effects-test-720p.mp4 \
+            --codec=h264 --crf 16 --concurrency=2 \
+            --chromium-flags='{"enable-unsafe-swiftshader": true}' \
+            --timeout=180000
+
+      - name: Upload video jadi
+        uses: actions/upload-artifact@v4
+        with:
+          name: effects-test-720p
+          path: out/effects-test-720p.mp4
+          retention-days: 7
