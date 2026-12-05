@@ -22,6 +22,7 @@ import {
   PLAZA_CROWD, CROWD_NEAR, TOKYO_FAMILY, TOKYO_POD, NY_POD,
   travelerAt, copyAt, walkerAt, walkerPhase,
   scanOn, scanAt, vanishAt, BURST_FRAMES,
+  matU, flashU, wipeLy,
   SCANS, DESTROYS, GLITCHES, TWO, TRUTH, TAPS, STARS, TELL,
   lightAt,
 } from "./story";
@@ -269,18 +270,34 @@ const drawCoffee = (p: Pen) => {
   p.ell(150, 235, 52, 10, "#d8d2c4", 4); // saucer
 };
 /** blue scan beam inside a pod: a translucent column + bright scan line at
- *  height y = 2.0 - scanAt * 1.8 (descends atom by atom). */
+ *  height y = 2.0 - scanAt * 1.8 (descends atom by atom).
+ *  v3 (Kondo: teleport harus bagus FULL): line jauh lebih terang (inti putih
+ *  + glow biru tebal) + PARTIKEL JEJAK — titik-titik bercahaya tertinggal di
+ *  daerah yang sudah disapu garis, naik pelan lalu memudar. Garis memudar
+ *  16 f setelah scan selesai (dulu pop-off mendadak). */
 const scanFx = (f: number, out: Stage, px: number, pz: number) => {
   if (!scanOn(f)) return;
   const u = scanAt(f);
   const lineY = 2.0 - u * 1.8;
+  const end = f < 200 ? 124 : 654;
+  const fade = f > end ? 1 - smooth((f - end) / 16) : 1;
+  if (fade <= 0) return;
   out.fx.push({
     key: `scanbeam${Math.round(u * 20)}`, cw: 300, ch: 300,
     draw: (p) => {
-      p.ell(150, 150, 70, 130, "rgba(80,160,255,0.28)", 0);
+      p.ell(150, 150, 78, 132, `rgba(80,160,255,${(0.4 * fade).toFixed(2)})`, 0);
       const ly = 150 - (lineY - 1.0) * 90;
-      p.ell(150, ly, 66, 10, "rgba(160,220,255,0.95)", 0);
-      p.ell(150, ly, 40, 6, "#ffffff", 0);
+      // trail particles: dots left behind above the line (already scanned),
+      // brightest just above the line, rising slowly as the line descends.
+      for (let i = 0; i < 14; i++) {
+        const pxx = 60 + hh(i, 3) * 180, pyy = 30 + hh(i, 11) * 170 - u * 10;
+        const a = clamp01((ly - pyy) / 50) * 0.85 * fade;
+        if (a <= 0.02) continue;
+        p.dot(pxx, pyy, 3 + hh(i, 5) * 3.5, `rgba(190,225,255,${a.toFixed(2)})`);
+        if (i % 4 === 0) p.dot(pxx, pyy, 1.6, `rgba(255,255,255,${a.toFixed(2)})`);
+      }
+      p.ell(150, ly, 80, 16, `rgba(120,200,255,${(0.65 * fade).toFixed(2)})`, 0);
+      p.ell(150, ly, 66, 11, `rgba(255,255,255,${(0.95 * fade).toFixed(2)})`, 0);
     },
     x: px, y: 1.1, z: pz, w: 1.5, h: 2.2, soft: true,
   });
@@ -293,26 +310,30 @@ const scanFx = (f: number, out: Stage, px: number, pz: number) => {
  *  so on our 300 cards its center sat at the bottom-right corner and its
  *  ink-outlined thin triangles read as BLACK spokes crossing the character
  *  (v1 f680/f720). */
-const drawBurst = (p: Pen) => {
+const drawBurst = (p: Pen, a = 1) => {
   const c = 150;
+  p.g.save();
+  p.g.globalAlpha = a;
   for (let i = 0; i < 16; i++) {
-    const a = (i * Math.PI * 2) / 16 + 0.2;
+    const an = (i * Math.PI * 2) / 16 + 0.2;
     const r1 = 95 + (i % 2) * 35;
     p.poly([
-      [c + 14 * Math.cos(a - 0.10), c + 14 * Math.sin(a - 0.10)],
-      [c + r1 * Math.cos(a), c + r1 * Math.sin(a)],
-      [c + 14 * Math.cos(a + 0.10), c + 14 * Math.sin(a + 0.10)],
+      [c + 14 * Math.cos(an - 0.10), c + 14 * Math.sin(an - 0.10)],
+      [c + r1 * Math.cos(an), c + r1 * Math.sin(an)],
+      [c + 14 * Math.cos(an + 0.10), c + 14 * Math.sin(an + 0.10)],
     ], "#dff0ff", 0);
   }
   p.ell(c, c, 55, 55, "rgba(220,240,255,0.95)", 0);
   p.ell(c, c, 26, 26, "#ffffff", 0);
+  p.g.restore();
 };
 const burstFx = (f: number, out: Stage) => {
   for (const s of BURST_FRAMES) {
     const u = (f - s) / 10;
     if (u < 0 || u >= 1) continue;
-    const px = s === 150 ? TOKYO_POD[0] : NY_POD[0];
-    const pz = s === 150 ? TOKYO_POD[1] : NY_POD[1];
+    // v3: 150 + 792 = Tokyo pod, 739 + 1007 = NY pod.
+    const px = s === 150 || s === 792 ? TOKYO_POD[0] : NY_POD[0];
+    const pz = s === 150 || s === 792 ? TOKYO_POD[1] : NY_POD[1];
     const sc = u < 0.25 ? 0.55 + 0.45 * (u / 0.25) : 1 - (u - 0.25) / 0.75;
     out.fx.push({
       key: `burst${s}_${Math.round(u * 8)}`, cw: 300, ch: 300,
@@ -345,6 +366,82 @@ const vanishFx = (f: number, out: Stage) => {
     x: at.x, y: 1.2, z: at.z, w: 1.2 + v * 1.2, h: 1.2 + v * 1.2, soft: true,
   });
 };
+/** dissolve particles (v3, S4 f605-714): glowing dots spawn exactly where the
+ *  scan/wipe line just passed the body and rise + fade — the body turns into
+ *  light, top to bottom, instead of popping out. Canvas 300x300 on the
+ *  1.5x2.2 card: canvas line y = 5 + wipeLy*0.295. */
+const dissolveFx = (f: number, out: Stage) => {
+  if (f < 605 || f >= 714) return;
+  const ly = 5 + wipeLy(f) * 0.295;
+  out.fx.push({
+    key: `diss${Math.round(f / 2)}`, cw: 300, ch: 300,
+    draw: (p) => {
+      for (let i = 0; i < 20; i++) {
+        const pxx = 55 + hh(i, 3) * 190;
+        const py0 = 25 + hh(i, 11) * 250;
+        const past = ly - py0;
+        if (past <= 0) continue;
+        const a = clamp01(past / 40) * (1 - clamp01((past - 60) / 140)) * 0.95;
+        if (a <= 0.02) continue;
+        const rise = Math.min(26, past * 0.35);
+        const r = 3 + hh(i, 5) * 3.5;
+        p.dot(pxx, py0 - rise, r, `rgba(190,225,255,${a.toFixed(2)})`);
+        if (i % 4 === 0) p.dot(pxx, py0 - rise, r * 0.45, `rgba(255,255,255,${a.toFixed(2)})`);
+      }
+    },
+    x: NY_POD[0], y: 1.1, z: NY_POD[1], w: 1.5, h: 2.2, soft: true,
+  });
+};
+/** vanish flash (v3, f694-720, peak f704): hot white core + orange glow +
+ *  white-blue rays, exactly at the vanish point (demo v3 spark standard:
+ *  big, bright, exactly at the contact point). Masks the moment the body
+ *  is fully gone — no pop, no cut. */
+const vanishFlashFx = (f: number, out: Stage) => {
+  const a = flashU(f);
+  if (a <= 0) return;
+  out.fx.push({
+    key: `vflash${Math.round(a * 20)}`, cw: 300, ch: 300,
+    draw: (p) => {
+      p.ell(150, 150, 120, 120, `rgba(255,170,60,${(a * 0.7).toFixed(2)})`, 0);
+      p.ell(150, 150, 70, 70, `rgba(255,230,160,${(a * 0.85).toFixed(2)})`, 0);
+      drawBurst(p, a);
+      p.ell(150, 150, 30, 30, `rgba(255,255,255,${a.toFixed(2)})`, 0);
+    },
+    x: NY_POD[0], y: 1.2, z: NY_POD[1], w: 1.1 + a * 1.5, h: 1.1 + a * 1.5, soft: true,
+  });
+};
+/** materialize veil (v3): the copy solidifies under a fading glow veil while
+ *  a bright scan line ascends (bottom -> top), particles converge onto the
+ *  body, and thin white slices shimmer (glitch) as it firms up. */
+const matFx = (f: number, out: Stage, x: number, z: number) => {
+  const u = matU(f);
+  if (u < 0) return;
+  const veil = 1 - u;
+  const qf = Math.floor(f / 3);
+  out.fx.push({
+    key: `mat${Math.round(u * 20)}`, cw: 300, ch: 300,
+    draw: (p) => {
+      p.ell(150, 150, 140, 140, `rgba(190,225,255,${(veil * 0.5).toFixed(2)})`, 0);
+      p.ell(150, 150, 70, 70, `rgba(255,255,255,${(veil * 0.3).toFixed(2)})`, 0);
+      const ly = 280 - u * 260;
+      p.ell(150, ly, 80, 16, "rgba(120,200,255,0.6)", 0);
+      p.ell(150, ly, 66, 9, "rgba(255,255,255,0.95)", 0);
+      for (let i = 0; i < 12; i++) {
+        const sx = 150 + (hh(i, 17) - 0.5) * 230, sy = 150 + (hh(i, 23) - 0.5) * 230;
+        p.dot(150 + (sx - 150) * veil, 150 + (sy - 150) * veil, 3 + hh(i, 29) * 3,
+          `rgba(190,225,255,${(veil * 0.9).toFixed(2)})`);
+      }
+      for (let k = 0; k < 3; k++) {
+        if (hh(k, 31 + qf) > 0.5) {
+          const sy = 40 + hh(k, 21) * 220;
+          p.poly([[20, sy], [280, sy], [280, sy + 6], [20, sy + 6]],
+            `rgba(255,255,255,${(veil * 0.35).toFixed(2)})`, 0);
+        }
+      }
+    },
+    x, y: 1.1, z, w: 1.5, h: 2.2, soft: true,
+  });
+};
 /** phone + five stars (S9, "taps five stars on his phone"): the phone is a
  *  dark card in the copy's hand; stars appear one by one from f1537. */
 const starPts = (cx: number, cy: number, r: number): [number, number][] => {
@@ -360,13 +457,15 @@ const phoneFx = (f: number, out: Stage) => {
   if (f < 1492) return;
   const at = copyAt(f);
   const n = f < TAPS ? 0 : f < STARS + 12 ? 1 : f < STARS + 24 ? 3 : 5;
+  // v3-audit (skill 09/06): HP turun y 1.05 -> 0.90 — tadinya melayang setinggi
+  // pipi, tangan di 0.88. Bintang tetap di atas kepala (UI rating, bukan prop).
   out.fx.push({
     key: `phone${n}`, cw: 300, ch: 300,
     draw: (p) => {
       p.poly([[110, 90], [190, 90], [190, 230], [110, 230]], "#1a1a22", 5);
       p.poly([[120, 100], [180, 100], [180, 160], [120, 160]], "#3a6ab5", 0);
     },
-    x: at.x + 0.45, y: 1.05, z: at.z + 0.3, w: 0.55, h: 0.55, soft: false,
+    x: at.x + 0.45, y: 0.90, z: at.z + 0.3, w: 0.55, h: 0.55, soft: false,
   });
   if (n > 0) {
     out.fx.push({
@@ -388,14 +487,19 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
   const cp = copyAt(f);
   switch (id) {
     case 1: { // HOOK: traveler + coffee at the NY pod, then stepping out in Tokyo
-      traveler(cam, t, f, out, "smile", at.x, at.z);
-      // v2: coffee also in S1b (f<195) — he steps out of the Tokyo pod still
-      // holding it; v1 dropped it after the f96 cut (continuity).
+      // v3-audit (±4 dtk, kit §3.3): ekspresi ganti di cut teleport — smile (NY)
+      // -> relief (tiba di Tokyo, kagum). Satu ekspresi tidak ditahan >4 dtk.
+      traveler(cam, t, f, out, f < 96 ? "smile" : "relief", at.x, at.z);
+      // v3-audit (skill 09/06: prop harus menyentuh tangan): kartu kopi turun
+      // y 1.0 -> 0.85 — cangkir tadinya melayang setinggi dada, tangan di 0.88.
       if (f < 195) {
         out.fx.push({ key: "coffee", cw: 300, ch: 300, draw: drawCoffee,
-          x: at.x + 0.42, y: 1.0, z: at.z + 0.25, w: 0.4, h: 0.4, soft: false });
+          x: at.x + 0.42, y: 0.85, z: at.z + 0.25, w: 0.4, h: 0.4, soft: false });
       }
-      scanFx(f, out, at.x, at.z);
+      // v3: scan beam only BEFORE the jump cut (f<96); after the cut the
+      // Tokyo arrival materializes (veil + ascending line), no second scan.
+      if (f < 96) scanFx(f, out, at.x, at.z);
+      else matFx(f, out, at.x, at.z);
       burstFx(f, out);
       // a few onlookers behind the pod so the hook is not empty
       villager(cam, t, f, out, 0, -6, 2, "neutral");
@@ -416,14 +520,32 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       break;
     }
     case 4: { // MACRO scan: traveler inside NY pod, scan descends, then VANISHES
-      if (vanishAt(f) < 0.5) traveler(cam, t, f, out, "nervous", at.x, at.z);
+      // v3 DISSOLVE: the body is wiped away top->bottom following the scan
+      // line (clip in 600x1000 design space; wipeLy == scan line exactly),
+      // finishing f654-680 — the traveler is drawn only while any of him is
+      // left (f<680), so there is NO pop at the old vanishAt 0.5 gate.
+      if (f < 680) {
+        traveler(cam, t, f, out, "nervous", at.x, at.z);
+        if (f >= 605) {
+          const pl = out.places[out.places.length - 1];
+          const orig = pl.draw;
+          const ly = wipeLy(f);
+          pl.draw = (p) => p.clip([[0, ly], [600, ly], [600, 1000], [0, 1000]], () => orig(p));
+        }
+      }
       scanFx(f, out, NY_POD[0], NY_POD[1]);
+      dissolveFx(f, out);
+      vanishFlashFx(f, out);
       vanishFx(f, out);
       burstFx(f, out);
       break;
     }
     case 5: { // MEDIUM Tokyo: the copy steps out, grinning; family welcomes
-      traveler(cam, t, f, out, "grin", at.x, at.z);
+      // v3-audit (±4 dtk): grin -> sly di f880 ("feels the trip was perfect").
+      traveler(cam, t, f, out, f < 880 ? "grin" : "sly", at.x, at.z);
+      // v3 MATERIALIZE: copy firms up under the veil f792-830 (was: appeared
+      // instantly at the f792 cut with no materialize shown at all).
+      matFx(f, out, at.x, at.z);
       TOKYO_FAMILY.forEach(([x, z], k) => {
         const i = 2950 + k;
         out.places.push(person(cam, { i, o: FAMILY_O(k), okey: `fam${k}` }, x, 0, z, { side: false, mirror: false },
@@ -434,23 +556,28 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       break;
     }
     case 6: { // WIDE rainy night — GLITCH: copy in Tokyo + original still at NY
-      traveler(cam, t, f, out, "shock", at.x, at.z);
+      // v3-audit (±4 dtk): NY traveler shock -> nervous di f1100 (mulai sadar);
+      // salinan Tokyo tetap shock (dia belum tahu).
+      traveler(cam, t, f, out, f < 1100 ? "shock" : "nervous", at.x, at.z);
       traveler(cam, t, f, out, "shock", cp.x, cp.z, false, false, 2801);
       burstFx(f, out);
       PLAZA_CROWD.slice(0, 6).forEach(([x, z], k) => villager(cam, t, f, out, 30 + k, x, z, "shock"));
       break;
     }
     case 7: { // TWO-SHOT: two identical travelers face each other, both shocked
-      traveler(cam, t, f, out, "shock", at.x, at.z, true, false, 2800);
+      // v3-audit (±4 dtk): NY traveler shock -> nervous di f1228 ("same scar").
+      traveler(cam, t, f, out, f < 1228 ? "shock" : "nervous", at.x, at.z, true, false, 2800);
       traveler(cam, t, f, out, "shock", cp.x, cp.z, true, true, 2801);
       break;
     }
     case 8: { // CU: the NY man alone in the rain understands the truth
-      traveler(cam, t, f, out, "nervous", at.x, at.z);
+      // v3-audit (±4 dtk): nervous -> pained di f1350 (TRUTH — "he never left").
+      traveler(cam, t, f, out, f < 1350 ? "nervous" : "pained", at.x, at.z);
       break;
     }
     case 9: { // MEDIUM Tokyo: the copy grins, taps his phone, five stars
-      traveler(cam, t, f, out, "grin", at.x, at.z);
+      // v3-audit (±4 dtk): grin -> sly di f1588 (PERFECT2 — bangga memberi 5 bintang).
+      traveler(cam, t, f, out, f < 1588 ? "grin" : "sly", at.x, at.z);
       phoneFx(f, out);
       TOKYO_FAMILY.slice(0, 2).forEach(([x, z], k) => villager(cam, t, f, out, 40 + k, x, z, "grin"));
       break;

@@ -190,8 +190,32 @@ export const vanishAt = (f: number): number => {
   if (f >= 714) return 1;
   return smooth((f - DESTROYS) / 40);
 };
-/** teleport/print bursts (frames): arrive Tokyo f150, print copy f739, glitch f1007. */
-export const BURST_FRAMES = [150, 739, 1007];
+/** teleport/print bursts (frames): arrive Tokyo f150, print ignition f739,
+ *  materialize Tokyo f792 (v3), glitch f1007. */
+export const BURST_FRAMES = [150, 739, 792, 1007];
+/** materialize 0..1 (v3): S1b arrival f96-130 + S5 print f792-830; -1 = idle. */
+export const matU = (f: number): number => {
+  if (f >= 96 && f < 130) return smooth((f - 96) / 34);
+  if (f >= 792 && f < 830) return smooth((f - 792) / 38);
+  return -1;
+};
+/** vanish flash 0..1 (v3): builds f694-704, decays f704-720; peak f704 = the
+ *  flash point where the original is gone (zap SFX at 23.47 s = f704). */
+export const flashU = (f: number): number => {
+  if (f < 694 || f >= 720) return 0;
+  if (f < 704) return (f - 694) / 10;
+  return 1 - (f - 704) / 16;
+};
+/** dissolve wipe line, design units (0 = hair top, 975 = soles; design space
+ *  600x1000). v3: follows the scan line f605-654 (74 + scanU*833), then
+ *  finishes f654-680 (907 -> 1000) so the body is fully gone before the flash.
+ *  The traveler draw is clipped to y >= ly (body below the line survives). */
+export const wipeLy = (f: number): number => {
+  if (f < 605) return 0;
+  if (f < 654) return 74 + scanAt(f) * 833;
+  if (f < 680) return 907 + smooth((f - 654) / 26) * 93;
+  return 1000;
+};
 
 // ---------------- character positions ----------------
 const lerpKeys = (keys: [number, number][], f: number): number => {
