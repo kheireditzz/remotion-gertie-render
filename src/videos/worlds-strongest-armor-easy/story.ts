@@ -78,13 +78,13 @@ export const GATE_Z = 12;
 // subject, and filled the frame at 60-230%). Rows at z -3.2/-4.3/-5.4, |x|
 // small enough for the 9:16 frustum at each shot's camera.
 export const CROWD_S2: [number, number][] = [
-  [-0.9, -3.2], [0.9, -3.2], [-1.2, -4.3], [1.2, -4.3], [-0.9, -5.4], [0.9, -5.4],
+  [-0.7, -3.2], [0.7, -3.2], [-0.95, -4.3], [0.95, -4.3], [-0.9, -5.4], [0.9, -5.4],
 ];
 export const CROWD_S5: [number, number][] = [
-  [-0.9, -3.2], [0.9, -3.2], [-1.2, -4.3], [1.0, -4.3], [-0.9, -5.4], [0.9, -5.4],
+  [-0.7, -3.2], [0.7, -3.2], [-0.9, -4.3], [0.9, -4.3], [-0.9, -5.4], [0.9, -5.4],
 ];
 export const CROWD_S10: [number, number][] = [
-  [-1.2, -3.2], [1.2, -3.2], [-1.5, -4.3], [1.5, -4.3], [-0.9, -5.4], [0.9, -5.4],
+  [-0.9, -3.2], [0.9, -3.2], [-1.1, -4.3], [1.1, -4.3], [-0.9, -5.4], [0.9, -5.4],
 ];
 export const CROWD_S11: [number, number][] = [
   [-1.0, -1.2], [1.0, -1.2], [-1.3, -2.2], [1.3, -2.2], [-0.8, -3.2], [0.8, -3.2],
@@ -197,8 +197,10 @@ export const BOUNCES: BounceEv[] = [
   { launch: 1298, hit: 1310, end: 1322, kind: "fist" }, // S9 duel: blow 1
   { launch: 1322, hit: 1334, end: 1346, kind: "fist" }, // S9 duel: blow 2
 ];
-/** spark burst frames (contact flashes, 10 f each, like the template bursts). */
-export const BURST_FRAMES = [14, 44, 668, 701, 1310, 1334, 1366];
+/** spark burst frames (contact flashes, 10 f each, like the template bursts).
+ *  31 = cut marker: a small flash on the chest the moment the S1 cut lands,
+ *  so the sword->arrow cut reads in its first frame (v1: f31-35 identical). */
+export const BURST_FRAMES = [14, 31, 44, 668, 701, 1310, 1334, 1366];
 /** gate doors swing open f417-460 (S4, hunters march out), stay open. */
 export const gateDoorAt = (f: number): number => {
   if (f < 417) return 0;
@@ -300,7 +302,7 @@ export const huAt = (f: number): CharState => {
   const u = clamp01((f - 324) / 26);
   return { x: 0, y: 0, z: -4.0 - 2.3 * smooth(u), mode: f < 350 ? "walk" : "stand" };
 };
-export const teenAt = (_f: number): CharState => ({ x: 0.2, y: 0, z: -3, mode: "stand" });
+export const teenAt = (_f: number): CharState => ({ x: -0.7, y: 0, z: -3, mode: "stand" });
 export const kidAt = (i: number, _f: number): CharState =>
   i === 0 ? { x: -0.5, y: 0, z: -3.3, mode: "stand" } : { x: -1.0, y: 0, z: -2.8, mode: "stand" };
 /** S4 marching soldier i: file x ±1.2, starts at MARCH_START_Z[i], marches

@@ -289,11 +289,41 @@ const hu = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, x: numbe
       phase: walking ? ((f - 324) * 2.3 / 26 / 0.8) % 1 : 0, pose, hand: [540, 580] }));
   blob(out, x, 0, z);
 };
-/** the teenager, side view facing Chow (screen-left = mirror). */
-const teen = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, x: number, z: number) => {
+/** the teenager, side view facing Chow (screen-left = mirror). `so` overrides
+ *  the side pose — S6a passes a push pose (both hands on the staff, hand at
+ *  [328, 444] = the staff grip), so the staff is visibly HELD (v84 v2 fix:
+ *  v1 used mode "stand", arms at his sides, staff floating). */
+const teen = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, x: number, z: number, so: SideOpts = {}) => {
   out.places.push(person(cam, { i: 3104, o: TEEN_O, okey: "teen" }, x, 0, z, { side: true, mirror: true },
-    {}, { mode: "stand", expr, blink: lidAt(t, 3104, [TEEN / FPS]), phase: fq(f) / 66.7 + 5.55 }));
+    {}, { mode: "stand", expr, blink: lidAt(t, 3104, [TEEN / FPS]), phase: fq(f) / 66.7 + 5.55, ...so }));
   blob(out, x, 0, z);
+};
+/** Hu Lung's DAGGER (S3b): a short blade in his right hand while he lunges
+ *  at Minister Liu. v84 v2 fix: in v1 he stabbed with an EMPTY hand (f355,
+ *  f370) — no weapon anywhere. The dagger's hilt sits exactly on Hu's
+ *  push-mode hand (same pose lerp), the blade points at Liu's chest, and
+ *  the tip lands on the torso f356-362, then pulls out as the lunge relaxes. */
+const daggerFx = (f: number, out: Stage) => {
+  if (f < 348 || f >= 417) return;
+  const huS = huAt(f);
+  const pose = huLungeAt(f);
+  // Hu's push-mode hand, final canvas units -> world (not mirrored)
+  const hxC = 430 + (540 - 430) * pose, hyC = 608 + (580 - 608) * pose;
+  const hx = huS.x + (hxC - 300) * 0.00216, hy = 2.106 - hyC * 0.00216;
+  const tx = 0.95, ty = 0.68; // Minister Liu's chest
+  const dx = tx - hx, dy = ty - hy, len = Math.hypot(dx, dy) || 1;
+  const ux = dx / len, uy = dy / len, L = 0.46;
+  const cx = hx + (L / 2) * ux, cy = hy + (L / 2) * uy;
+  out.fx.push({
+    key: `dagger${Math.round(f / 2)}`, cw: 300, ch: 300,
+    draw: (p) => {
+      p.poly([[150, 26], [164, 60], [150, 190], [136, 60]], "#c9ccd2", 4);
+      p.poly([[128, 186], [172, 186], [172, 200], [128, 200]], "#c9a24e", 3);
+      p.poly([[138, 200], [162, 200], [162, 252], [138, 252]], "#5a3a22", 3);
+      p.dot(150, 258, 6, "#c9a24e");
+    },
+    x: cx, y: cy, z: huS.z - 0.6, w: 0.6, h: 0.6, rot: Math.atan2(ux, -uy), soft: false,
+  });
 };
 /** one grandchild, front-facing, arm raised to point at the target. */
 const kid = (cam: CamInfo, t: number, f: number, out: Stage, k: number, x: number, z: number) => {
@@ -337,7 +367,12 @@ const drawSpark = (p: Pen, a = 1) => {
   p.ell(c, c, 26, 26, "#ffffff", 0);
   p.g.restore();
 };
-/** contact spark bursts: one per BOUNCES hit + the finger strike (10 f). */
+/** contact spark bursts: one per BOUNCES hit + the finger strike (10 f).
+ *  CHEST ANCHOR (v84 v2 fix): the spark sits on the CHEST (y 0.70 — the torso
+ *  centre of a 1.37 m character: head 0.89-1.37, torso 0.48-0.89). In v1 it
+ *  sat at y 1.25 = FACE height, and at 1.55 m wide it covered Cheng's whole
+ *  face at every bounce (f14/f44/f668/f701/f1310). Now ~40% smaller (0.95 m
+ *  max) and below the chin, so the face stays visible at the hook beat. */
 const burstFx = (f: number, out: Stage) => {
   for (const s of BURST_FRAMES) {
     const u = (f - s) / 10;
@@ -349,7 +384,7 @@ const burstFx = (f: number, out: Stage) => {
     out.fx.push({
       key: `spark${s}_${Math.round(u * 8)}`, cw: 300, ch: 300,
       draw: (p) => drawSpark(p),
-      x: px, y: 1.25, z: pz + 0.36, w: 1.3 * sc + 0.25, h: 1.3 * sc + 0.25, soft: true,
+      x: px, y: 0.7, z: pz + 0.36, w: 0.8 * sc + 0.15, h: 0.8 * sc + 0.15, soft: true,
     });
     if (u < 0.5) {
       const ga = (0.85 * (1 - u / 0.5)).toFixed(2);
@@ -360,7 +395,7 @@ const burstFx = (f: number, out: Stage) => {
           p.ell(150, 150, 60, 60, `rgba(255,220,120,${ga})`, 0, 0, 360, 0);
           p.ell(150, 150, 28, 28, `rgba(255,255,255,${ga})`, 0, 0, 360, 0);
         },
-        x: px, y: 1.25, z: pz + 0.36, w: 0.9, h: 0.9, soft: true,
+        x: px, y: 0.7, z: pz + 0.36, w: 0.45, h: 0.45, soft: true,
       });
     }
     void ev;
@@ -395,23 +430,23 @@ const drawWeapon = (p: Pen, kind: "sword" | "arrow" | "spear" | "fist") => {
 };
 const bounceFx = (f: number, out: Stage) => {
   const ch = chengAt(f);
-  const chest: [number, number, number] = [ch.x, 1.25, ch.z + 0.36];
+  const chest: [number, number, number] = [ch.x, 0.7, ch.z + 0.36]; // v84 v2: chest centre (v1: 1.25 = face height)
   for (const b of BOUNCES) {
     if (f < b.launch || f >= b.end) continue;
     const cw = chowAt(f);
     // start: from the foreground, off to the side of the thrower; fists come
     // from Chow's own position (he lunges), blades from off-screen.
     const from: [number, number, number] = b.kind === "fist"
-      ? [cw.x + 0.3, 1.35, cw.z + 0.6]
+      ? [cw.x + 0.3, 0.9, cw.z + 0.6]
       : b.kind === "arrow"
-        ? [ch.x + 1.6, 1.9, ch.z + 2.6]
+        ? [ch.x + 0.2, 1.0, ch.z + 1.0] // v84 v2: near + in-frame at launch, so the f31 cut shows the arrow at once (v1: +1.6/+1.9/+2.6 = off-frame)
         : b.kind === "spear"
-          ? [ch.x - 1.7, 1.5, ch.z + 2.6]
-          : [ch.x - 1.6, 1.0, ch.z + 2.4];
+          ? [ch.x - 1.7, 0.95, ch.z + 2.6]
+          : [ch.x - 1.6, 0.85, ch.z + 2.4];
     const back: [number, number, number] = b.kind === "fist"
-      ? [cw.x + 0.3, 1.1, cw.z + 0.9]
+      ? [cw.x + 0.3, 0.85, cw.z + 0.9]
       : b.kind === "arrow"
-        ? [ch.x + 2.2, 1.2, ch.z + 3.0]
+        ? [ch.x + 2.2, 0.8, ch.z + 3.0]
         : b.kind === "spear"
           ? [ch.x - 2.3, 0.8, ch.z + 3.0]
           : [ch.x - 2.2, 0.5, ch.z + 2.8];
@@ -437,13 +472,40 @@ const bounceFx = (f: number, out: Stage) => {
     });
   }
 };
-/** breath-gate glow: a small pulsing gold dot on Cheng's chest — the one spot
- *  the armor could never cover. S9 from the strike (f1353) until he falls. */
+/** breath-gate glow: a small pulsing gold dot on the CHEST (y 0.70 — v84 v2
+ *  fix: v1 put it at y 1.25 = eye height, so the dot sat in Cheng's eye).
+ *  S7: the dot first appears on CHOW's chest while he raises the Iron Finger
+ *  (v1: invisible in all of S7, only S8 showed it). S9: on Cheng's chest
+ *  from the strike (f1353) until he falls — it fades out WITH the fall
+ *  (f1472-1490) instead of floating at the old chest height over the bush
+ *  (v1 artifact: gold star in the bushes, f1480-1520). */
 const gateFx = (f: number, out: Stage) => {
+  if (f >= 946 && f < 1092) {
+    const cw = chowAt(f);
+    const pulse = gatePulse(f);
+    const r = 0.05 + pulse * 0.05;
+    out.fx.push({
+      key: `gateS7_${Math.round(pulse * 10)}`, cw: 300, ch: 300,
+      draw: (p) => {
+        p.ell(150, 150, 70 + pulse * 30, 70 + pulse * 30, `rgba(255,210,58,${(0.35 + pulse * 0.3).toFixed(2)})`, 0);
+        p.ell(150, 150, 30, 30, "#ffd23a", 0);
+        p.ell(150, 150, 13, 13, "#ffffff", 0);
+      },
+      x: cw.x, y: 0.7, z: cw.z + 0.37, w: 0.28 + r, h: 0.28 + r, soft: true,
+    });
+    return;
+  }
   if (f < 1353 || f >= 1490) return;
   const ch = chengAt(f);
   const pulse = gatePulse(f);
   const r = 0.05 + pulse * 0.05;
+  const fade = f >= 1472 ? 1 - smooth((f - 1472) / 18) : 1;
+  if (fade <= 0.05) return;
+  // follow the tipping body: the chest point swings down/east as Cheng falls
+  // (v84 v2 fix #2: at f1480 the dot still sat at the OLD chest height while
+  // the body had already tipped 37 deg — the floating gold star in the bush)
+  const roll = -fallAt(f) * (Math.PI / 2);
+  const gx = ch.x - 0.7 * Math.sin(roll), gy = 0.7 * Math.cos(roll);
   out.fx.push({
     key: `gate${Math.round(pulse * 10)}`, cw: 300, ch: 300,
     draw: (p) => {
@@ -451,22 +513,35 @@ const gateFx = (f: number, out: Stage) => {
       p.ell(150, 150, 30, 30, "#ffd23a", 0);
       p.ell(150, 150, 13, 13, "#ffffff", 0);
     },
-    x: ch.x, y: 1.25, z: ch.z + 0.37, w: 0.28 + r, h: 0.28 + r, soft: true,
+    x: gx, y: gy, z: ch.z + 0.37, w: (0.28 + r) * fade, h: (0.28 + r) * fade, rot: roll, soft: true,
   });
 };
 /** armor crack: jagged dark lines spreading from the gate point across
- *  Cheng's chest, growing with crackAt (f1416-1461). */
+ *  Cheng's chest, growing with crackAt (f1416-1461). CHEST ANCHOR (v84 v2
+ *  fix): centre y 0.68, card 0.5 m, line reach capped at 0.19 m — the whole
+ *  crack stays on the dark robe (torso 0.48-0.89, chin 0.89). In v1 the card
+ *  sat at y 1.25 with 0.46 m reach, so the crack spread across Cheng's WHITE
+ *  FACE (f1430/f1440/f1460). It also fades out WITH the fall (f1472-1490)
+ *  and is gone once he is down: in v1 the card stayed floating at the old
+ *  chest height and read as a spider-crack in the left bush (f1480-1520). */
 const crackFx = (f: number, out: Stage) => {
   const u = crackAt(f);
   if (u <= 0) return;
+  const fade = f >= 1472 ? 1 - smooth((f - 1472) / 18) : 1;
+  if (fade <= 0.05 || f >= 1490) return;
   const ch = chengAt(f);
-  const n = Math.max(2, Math.floor(u * 8));
+  const n = Math.max(2, Math.floor(u * 6 * fade));
+  // follow the tipping body: the crack swings down/east with the chest as
+  // Cheng falls (v84 v2 fix #2: at f1480 the card still sat at the OLD chest
+  // height while the body had tipped 37 deg — the spider-crack in the bush)
+  const roll = -fallAt(f) * (Math.PI / 2);
+  const cx = ch.x - 0.68 * Math.sin(roll), cy = 0.68 * Math.cos(roll);
   out.fx.push({
-    key: `crack${Math.round(u * 12)}`, cw: 300, ch: 300,
+    key: `crack${Math.round(u * 12)}_${Math.round(fade * 6)}`, cw: 300, ch: 300,
     draw: (p) => {
       for (let i = 0; i < n; i++) {
-        const a = (i / 8) * Math.PI * 2 + 0.4;
-        const len = (30 + u * 95) * (0.7 + hh(i, 5) * 0.6);
+        const a = (i / 6) * Math.PI * 2 + 0.4;
+        const len = (25 + u * 65) * (0.7 + hh(i, 5) * 0.6) * fade;
         const pts: [number, number][] = [[150, 150]];
         for (let k = 1; k <= 4; k++) {
           const rr = (len * k) / 4;
@@ -476,8 +551,43 @@ const crackFx = (f: number, out: Stage) => {
         p.stroke(pts, 2.5, "#3a3a44");
       }
     },
-    x: ch.x, y: 1.25, z: ch.z + 0.38, w: 0.85, h: 0.85, soft: false,
+    x: cx, y: cy, z: ch.z + 0.38, w: 0.5, h: 0.5, rot: roll, soft: false,
   });
+};
+/** armor shards breaking OFF as the crack spreads (f1416+): small steel
+ *  plates tumble from Cheng's chest to the ground and stay there as debris
+ *  around his feet — the crack's consequence, carried into S10's shards. */
+const shardDraw = (p: Pen) => {
+  p.poly([[100, 60], [150, 100], [130, 150], [70, 140], [60, 90]], "#8d949c", 4);
+  p.line([[80, 90], [130, 120]], "#5a5a62", 3);
+  p.dot(100, 100, 5, "#c9a24e");
+};
+const shardsFallFx = (f: number, out: Stage) => {
+  if (f < 1416) return;
+  const ch = chengAt(f);
+  for (let i = 0; i < 5; i++) {
+    const age = f - (1416 + i * 7);
+    if (age < 0) continue;
+    // drift stops at landing (age 14) — v84 v2 fix: uncapped drift slid the
+    // shards off the left edge of the frame by f1460-1500
+    const driftAge = Math.min(age, 14);
+    const x = ch.x + (i - 2) * 0.16 + driftAge * 0.012 * (i % 2 ? 1 : -1);
+    const z = ch.z + 0.45 + i * 0.08;
+    if (age < 14) {
+      // tumbling through the air (billboard)
+      const y = Math.max(0.12, 0.68 - 0.0035 * age * age);
+      out.fx.push({
+        key: `fallshard${i}_${Math.round(age / 2)}`, cw: 200, ch: 200,
+        draw: shardDraw, x, y, z, w: 0.3, h: 0.3, rot: age * 0.35, soft: false,
+      });
+    } else {
+      // landed: flat on the ground (road top 0.12), stays for the rest of S9
+      out.fx.push({
+        key: `landshard${i}`, cw: 200, ch: 200,
+        draw: shardDraw, x, y: 0.15, z, w: 0.3, h: 0.3, flat: true, rot: i * 1.1, soft: false,
+      });
+    }
+  }
 };
 /** dust burst where Cheng falls (f1476-1492): brown-grey puffs, grows + fades. */
 const dustFx = (f: number, out: Stage) => {
@@ -499,42 +609,88 @@ const dustFx = (f: number, out: Stage) => {
     x: ch.x - 0.4, y: 0.55, z: ch.z + 0.5, w: 1.8 + u, h: 1.1 + u * 0.6, soft: true,
   });
 };
-/** armor shards on the ground (S10): grey steel plates where Cheng fell. */
+/** armor shards on the ground (S10): grey steel plates where Cheng fell.
+ *  v84 v2 fix: v1 buried them at y 0.03 — BELOW the plaza slab (top 0.06)
+ *  and the stone road (top 0.12) — and behind Chow (z -2..-3.9), so the
+ *  floor looked clean in every S10 frame. Now they sit ON the road
+ *  (y 0.15) IN FRONT of Chow (z -0.2..-1.5, toward the camera), in frame. */
 const shardsFx = (f: number, out: Stage) => {
   if (f < 1531) return;
   const spots: [number, number, number, number][] = [
-    [-1.9, -2.4, 0.4, 0.5], [-0.9, -3.6, 0.3, 1.9], [-1.5, -3.9, 0.5, 2.6],
-    [-0.6, -2.2, 0.35, 1.1], [-2.1, -3.3, 0.3, 3.8], [-1.2, -2.0, 0.45, 0.2],
+    [-0.8, -0.9, 0.5, 0.5], [0.6, -0.5, 0.55, 1.9], [-0.2, -0.2, 0.45, 2.6],
+    [0.9, -1.3, 0.5, 1.1], [0.1, -1.5, 0.6, 3.8], [-0.9, -0.6, 0.45, 0.2],
   ];
   for (let i = 0; i < spots.length; i++) {
     const [x, z, s, rot] = spots[i];
     out.fx.push({
       key: `shard${i}`, cw: 200, ch: 200,
-      draw: (p) => {
-        p.poly([[100, 60], [150, 100], [130, 150], [70, 140], [60, 90]], "#8d949c", 4);
-        p.line([[80, 90], [130, 120]], "#5a5a62", 3);
-        p.dot(100, 100, 5, "#c9a24e");
-      },
-      x, y: 0.03, z, w: s, h: s, flat: true, rot, soft: false,
+      draw: shardDraw,
+      x, y: 0.15, z, w: s, h: s, flat: true, rot, soft: false,
     });
   }
 };
-/** the teenager's wooden training staff (S6a): a long staff held at the
- *  teenager's hands, swinging down with staffAt (raised -> strike -> rest). */
+/** the teenager's wooden training staff (S6a), PARENTED TO HIS HANDS.
+ *  v84 v2 fix: in v1 the staff sat at a fixed spot mid-air (-0.55, 1.15),
+ *  held by nobody (both arms at the teen's sides) and never touching Chow.
+ *  Now the teen stands close (x -0.7) in a braced push pose, both hands on
+ *  the staff at H(f), and the staff ROTATES ABOUT THE HAND: planted vertical
+ *  (tip on the ground, f762-780) -> wound up high (f780-800) -> swung down
+ *  so the tip lands on Chow's chest front (-1.40, 0.70) at f800-812 (with a
+ *  contact spark) -> resting on Chow's shoulder (f812-854). Staff length
+ *  1.3 m (the drawn line spans 260/300 of the 1.5 m card); the hand grips
+ *  60% of the length from the tip; local +y maps to the tip->butt direction
+ *  d via rot = phi - 90 deg. */
+const STAFF_TIP: [number, number] = [-1.4, 0.7]; // Chow's chest front (strike target)
+const STAFF_LEN = 1.3;
+const STAFF_GRIP = 0.6;
+const staffPose = (f: number): { hx: number; hy: number; phi: number } => {
+  const hs: [number, number] = [-0.97, 0.75]; // rest grip (staff planted)
+  const hg: [number, number] = [-0.761, 1.148]; // strike grip (arm raised)
+  if (f < 780) return { hx: hs[0], hy: hs[1], phi: (80 * Math.PI) / 180 };
+  if (f < 800) {
+    const u = smooth((f - 780) / 20);
+    return {
+      hx: hs[0] + (hg[0] - hs[0]) * u, hy: hs[1] + (hg[1] - hs[1]) * u,
+      // 80 deg -> 315 deg (INCREASING: the tip sweeps right, up, then over
+      // to up-left — never through Chow's chest, which the decreasing path did)
+      phi: ((80 + 235 * u) * Math.PI) / 180,
+    };
+  }
+  if (f < 812) {
+    const u = smooth((f - 800) / 12);
+    return { hx: hg[0], hy: hg[1], phi: ((315 + 80 * u) * Math.PI) / 180 }; // 315 deg -> 395 deg (= 35 deg, strike)
+  }
+  const u = smooth((f - 812) / 28);
+  return { hx: hg[0], hy: hg[1], phi: ((395 - 10 * u) * Math.PI) / 180 }; // 395 deg -> 385 deg (= 25 deg, rest on Chow)
+};
 const staffFx = (f: number, out: Stage) => {
   if (f < 762 || f >= 854) return;
-  const k = staffAt(f);
-  const rot = -0.9 + k * 1.7; // raised (-0.9) -> struck down (+0.8)
+  const { hx, hy, phi } = staffPose(f);
+  const dx = Math.cos(phi), dy = Math.sin(phi);
+  // staff centre = hand + (0.5 - grip) * L * d (grip sits past the middle)
+  const cx = hx + (0.5 - STAFF_GRIP) * STAFF_LEN * dx;
+  const cy = hy + (0.5 - STAFF_GRIP) * STAFF_LEN * dy;
   out.fx.push({
-    key: `staff${Math.round(k * 12)}`, cw: 300, ch: 300,
+    key: `staff${Math.round(f / 2)}`, cw: 300, ch: 300,
     draw: (p) => {
-      p.line([[150, 20], [150, 280]], "#8a5a34", 10);
-      p.line([[150, 20], [150, 280]], "#a8744a", 5);
-      p.ell(150, 20, 9, 9, "#6a4526", 3);
-      p.ell(150, 280, 9, 9, "#6a4526", 3);
+      // thick enough to read at 6 m (v1: 7 mm line, nearly invisible)
+      p.line([[150, 20], [150, 280]], "#8a5a34", 30);
+      p.line([[150, 20], [150, 280]], "#a8744a", 16);
+      p.ell(150, 20, 14, 14, "#6a4526", 3);
+      p.ell(150, 280, 14, 14, "#6a4526", 3);
     },
-    x: -0.55, y: 1.15, z: -2.85, w: 0.22, h: 1.5, rot, soft: false,
+    x: cx, y: cy, z: -2.65, w: 0.35, h: 1.5, rot: phi - Math.PI / 2, soft: false,
   });
+  // contact spark where the staff meets Chow's chest (f800-812)
+  if (f >= 800 && f < 812) {
+    const u = (f - 800) / 12;
+    const sc = u < 0.3 ? 0.6 + 0.4 * (u / 0.3) : 1 - (u - 0.3) / 0.7;
+    out.fx.push({
+      key: `staffhit${Math.round(u * 6)}`, cw: 300, ch: 300,
+      draw: (p) => drawSpark(p, 0.9),
+      x: STAFF_TIP[0], y: STAFF_TIP[1], z: -2.65, w: 0.5 * sc + 0.1, h: 0.5 * sc + 0.1, soft: true,
+    });
+  }
 };
 /** the small target the grandchildren point at (S6b): concentric gold rings. */
 const targetFx = (f: number, out: Stage) => {
@@ -547,7 +703,7 @@ const targetFx = (f: number, out: Stage) => {
       p.ell(100, 100, 24, 24, "#f7f2e8", 4);
       p.ell(100, 100, 10, 10, "#ffd23a", 3);
     },
-    x: 1.35, y: 1.55, z: -3.1, w: 0.4, h: 0.4, soft: false,
+    x: 1.15, y: 1.45, z: -3.3, w: 0.35, h: 0.35, soft: false, // v84 v2: was (1.35, 1.55, -3.1) — half cut off at the right edge (f900); now fully in frame, clear of Chow's shako
   });
 };
 /** armor glint: a small white star shimmer on Cheng's chest (S2/S5 idle). */
@@ -561,7 +717,7 @@ const glintFx = (f: number, out: Stage) => {
       const s = 26 + g * 22;
       p.poly([[100, 100 - s], [108, 92], [100 + s, 100], [108, 108], [100, 100 + s], [92, 108], [100 - s, 100], [92, 92]], `rgba(255,255,255,${g.toFixed(2)})`, 0);
     },
-    x: ch.x + 0.1, y: 1.3, z: ch.z + 0.37, w: 0.35, h: 0.35, soft: true,
+    x: ch.x + 0.1, y: 0.7, z: ch.z + 0.37, w: 0.35, h: 0.35, soft: true, // v84 v2: chest (v1: 1.3 = face height)
   });
 };
 /** S8 MACRO cutaway: an armored torso (steel plates + rivets + gold trim) with
@@ -626,6 +782,7 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
         // Liu is stabbed f350-362, then slumps (mode "fall") f362+
         liu(cam, t, f, out, f < 362 ? "shock" : "pained", 1.0, -7.5, f >= 362);
         hu(cam, t, f, out, f < 350 ? "stern" : "sly", huAt(f).x, huAt(f).z);
+        daggerFx(f, out); // v84 v2: belati di tangan kanan Hu saat lunge (v1: tangan kosong)
         ACCUSERS.forEach(([x, z], k) => soldierChar(cam, t, f, out, 10 + k, x, z, "angry", true, k === 1));
       }
       break;
@@ -647,7 +804,11 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       if (f < 854) {
         // S6a: teenager strikes Chow with a wooden staff; Chow holds (Iron Armor)
         chowSide(cam, t, f, out, "neutral", -1.6, -3, false, { mode: "stand", phase: fq(f) / 66.7 + 2.22 });
-        teen(cam, t, f, out, "grin", 0.2, -3);
+        // v84 v2: teen stands CLOSE (x -0.7, was 0.2 — too far to reach) in a
+        // braced push pose, both hands on the staff; the arm rises f780-800
+        // as the staff winds up (same smooth lerp as staffPose)
+        const raiseU = f < 780 ? 0 : f < 800 ? smooth((f - 780) / 20) : 1;
+        teen(cam, t, f, out, "grin", -0.7, -3, { mode: "push", pose: raiseU, hand: [328, 444] });
         staffFx(f, out);
         // Chow's body glints as the staff hits (f800-812): Iron Armor holds
         if (f >= 800 && f < 830) {
@@ -657,12 +818,12 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
               p.ell(100, 100, 60, 60, "rgba(255,255,255,0.5)", 0);
               p.ell(100, 100, 30, 30, "rgba(255,255,255,0.8)", 0);
             },
-            x: -1.6, y: 1.2, z: -2.7, w: 0.5, h: 0.5, soft: true,
+            x: -1.4, y: 0.7, z: -2.65, w: 0.5, h: 0.5, soft: true, // v84 v2: Chow's chest (v1: 1.2 = face height)
           });
         }
       } else {
         // S6b: grandchildren teach the Iron Finger — Chow points one finger
-        chow(cam, t, f, out, "neutral", 0.8, -3, { wave: 1 });
+        chow(cam, t, f, out, "neutral", 0.65, -3, { wave: 1 }); // v84 v2: was 0.8 — target now clears his shako
         kid(cam, t, f, out, 0, -0.5, -3.3);
         kid(cam, t, f, out, 1, -1.0, -2.8); // v84: was (-1.4,-2.5), out of frame left
         targetFx(f, out);
@@ -671,6 +832,7 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
     }
     case 7: { // MEDIUM: Chow determined, Iron Finger raised ("Unluckily...")
       chow(cam, t, f, out, "stern", cw.x, cw.z, { wave: 1 });
+      gateFx(f, out); // v84 v2: dot emas breath-gate berdenyut di dada Chow selama S7 (v1: tidak ada)
       break;
     }
     case 8: { // MACRO cutaway: armored torso + breath gate pulsing
@@ -694,6 +856,7 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       burstFx(f, out);
       gateFx(f, out);
       crackFx(f, out);
+      shardsFallFx(f, out); // v84 v2: pecahan armor jatuh dari dada saat retak menyebar
       dustFx(f, out);
       break;
     }
@@ -720,4 +883,4 @@ void SWORD1; void ARROW; void EVERY; void BOUNCED; void STORY; void MING; void F
 void MASTERED; void SWORDS; void SPEARS; void NO_ONE; void LUCKILY; void TEEN; void GRAND; void IRON_FINGER;
 void UNLUCKILY; void ONLY; void SPOT; void SECRET; void BREATH; void GATE; void FINAL; void LAUGHED; void BLOW;
 void STRUCK; void ONE_FINGER; void ONE_SPOT; void CRACKED; void FELL; void CLEARED; void SAFE; void KEYHOLE;
-void WEAK; void TELL; void TRUST; void SUBSCRIBE; void gateDoorAt;
+void WEAK; void TELL; void TRUST; void SUBSCRIBE; void gateDoorAt; void staffAt;
