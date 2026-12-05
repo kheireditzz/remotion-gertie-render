@@ -175,11 +175,13 @@ export interface BusUserData {
  *
  * Detail bus nyata (yang membuat v1 dibaca "tembok kuning" karena absen):
  * atap melengkung + lis atap + pod AC, pintu depan 2 daun di belakang
- * kaca depan (sisi kamera), setir (tanpa dasbor — dasbor dihapus v3 karena
- *  berkedip di CU S1, lihat catatan di bawah), spion di lengan, lampu depan
- * bulat + grille + bemper, lampu peringatan kuning/merah, papan trayek,
- * lis hitam (rub strip) di rok, lengkung roda (arch trim) di atas tiap
- * roda, lampu penanda samping, lampu belakang merah.
+ * kaca depan (sisi kamera), setir v4 lengkap (ring + hub + 2 jari-jari +
+ * kolom, bundar utuh di tangan sopir — tanpa dasbor: dasbor dihapus v3
+ * karena berkedip di CU S1 dan diukur tidak BISA penuh di dalam frustum
+ * S1, lihat catatan di bawah), spion di lengan, lampu depan bulat + grille
+ * + bemper, lampu peringatan kuning/merah, papan trayek, lis hitam
+ * (rub strip) di rok, lengkung roda (arch trim) di atas tiap roda, lampu
+ * penanda samping, lampu belakang merah.
  */
 export function buildBus(bodyCol: string = BUS.bodyCol): THREE.Group {
   const g = new THREE.Group();
@@ -272,22 +274,54 @@ export function buildBus(bodyCol: string = BUS.bodyCol): THREE.Group {
     add(box(0.45, 0.12, 0.5, seatM), s.x, 0.62, 0); // dudukan (atas y 0,68)
     add(box(0.1, 0.42, 0.5, seatM), s.x - 0.24, 0.89, 0); // sandaran v2: 0,42 (atas 1,10 m, di bawah dagu penumpang)
   }
-  // ---- setir (sopir kursi 0, x 3,6): setir di depan tangan sopir ----
-  // v3 (6 Des ~02:38 WIB): DASBOR DIHAPUS — kotak dasbor (0,35×0,2×1,2 di
-  // (3,98, 0,95)) adalah segitiga hitam BERKEDIP di pojok kanan-bawah S1
-  // (muncul/hilang per 1-4 frame, f38-52 — terverifikasi di render GitHub
-  // v2 + still lokal f39/f46; hilang total saat dasbor disembunyikan).
-  // Penyebab: dasbor mengangkangi tepi frustum kamera CU S1 (z 1,35→1,10),
-  // bagiannya yang terlihat terpotong frustum dan berdenyut saat kamera
-  // push-in + bob bus. Dasbor tidak terlihat dari luar (tersembunyi di balik
-  // rok bus; hanya kelihatan di CU ekstrem S1) — menghapusnya tidak merusak
-  // tampilan bus di shot mana pun. Setir TETAP (sliver statis di tepi frame,
-  // tidak berkedip — terverifikasi).
-  const wheel = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.03, 8, 20), dark);
-  wheel.position.set(3.98, 1.12, 0);
-  wheel.rotation.y = Math.PI / 2 - 0.35;
+  // ---- setir v4.1 (Kondo 6 Des 03:04 WIB — setir HARUS lengkap + kelihatan) ----
+  // v4.0: setir di (3,76, 1,28) r=0,18 — TERLALU BESAR + MENUTUPI WAJAH sopir
+  // (still lokal f45: ring menutupi separuh kanan wajah; sama seperti cacat
+  // v2). GEOMETRI: di CU S1 celah antara dagu sopir (~1,31) dan bawah frame
+  // f131 (~1,04) hanya 0,27 m — setir utuh TIDAK MUAT tanpa ubah kamera.
+  // v4.1: setir r=0,16 di (3,70, 1,08) — tepat di depan dada/tangan sopir
+  // (tangan sopir di ~(3,77, 1,18), dekat rim), yaw 0,8 rad → apparent ratio
+  // ~0,70: setir terbaca BUNDAR utuh, puncak 1,27 di BAWAH dagu (margin 0,04),
+  // tidak menutupi wajah. Kamera S1 ikut dimundurkan (z 1,35→1,10 jadi
+  // 1,65→1,52, story.ts) supaya setir muat penuh: frame f131 [3,30..4,00] ×
+  // [0,87..2,13], setir x 3,59..3,81, y 0,90..1,27 — margin ≥0,02 m.
+  // Rakitan lengkap: ring + hub + 2 jari-jari + kolom setir (berakhir di
+  // (3,82, 0,94), penuh di dalam frustum → tidak berkedip; diverifikasi
+  // still f39/f43/f46/f49). Sopir tetap BESAR (61% frame di f131).
+  // DASBOR TETAP TIDAK DIPASANG — diukur: dasbor di posisi benar (x 3,8..4,15)
+  // jatuh di LUAR frame S1 pada kedalaman z≥0 (frame S1 terlalu sempit di
+  // kedalaman itu) — tidak BISA penuh di dalam frustum; memasangnya =
+  // flicker seperti v2. Dicatat jujur di PROGRESS.
+  const wheel = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.025, 8, 24), dark);
+  wheel.position.set(3.7, 1.08, 0);
+  wheel.rotation.y = 0.8;
   wheel.castShadow = true;
   g.add(wheel);
+  // hub + 2 jari-jari (di bidang setir; normal = (sin0,8, 0, cos0,8))
+  const wheelN = new THREE.Vector3(Math.sin(0.8), 0, Math.cos(0.8));
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.05, 12), dark);
+  hub.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), wheelN);
+  hub.position.set(3.7, 1.08, 0);
+  hub.castShadow = true;
+  g.add(hub);
+  const spokeDirV = new THREE.Vector3(0, 1, 0);
+  const spokeDirH = new THREE.Vector3().crossVectors(wheelN, spokeDirV).normalize();
+  for (const dir of [spokeDirV, spokeDirH]) {
+    const spoke = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.028, 0.018), dark);
+    spoke.position.set(3.7, 1.08, 0);
+    spoke.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), dir);
+    spoke.castShadow = true;
+    g.add(spoke);
+  }
+  // kolom setir: dari hub miring ke bawah-depan, berakhir di dalam frustum
+  const colFrom = new THREE.Vector3(3.7, 1.08, 0);
+  const colTo = new THREE.Vector3(3.82, 0.94, 0);
+  const colDir = new THREE.Vector3().subVectors(colTo, colFrom);
+  const col = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.026, colDir.length(), 8), dark);
+  col.position.copy(colFrom).addScaledVector(colDir, 0.5);
+  col.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), colDir.clone().normalize());
+  col.castShadow = true;
+  g.add(col);
   // ---- 4 roda bulat menempel tanah (pusat y = jari-jari), bisa diputar ----
   const wheels: { m: THREE.Group; r: number }[] = [];
   for (const [wx, wz] of [[-BUS.wheelX, -zS], [-BUS.wheelX, zS], [BUS.wheelX, -zS], [BUS.wheelX, zS]] as const) {

@@ -56,16 +56,20 @@ export const grassMats: THREE.MeshLambertMaterial[] = GRASS_BLADE_COLS.map((c, i
   return m;
 });
 
-/** satu rumpun rumput: 8-11 bilah, yaw / condong / tinggi (0,22-0,48 m) /
- *  lebar / warna acak, mengelompok dalam radius 0,26 m dengan tanah kosong
- *  di sekelilingnya (tanah kelihatan di sela rumpun). */
-export const addGrassTuft = (b: Batch, x: number, z: number, seed: number) => {
+/** satu rumpun rumput: 8-11 bilah, yaw / condong / tinggi / lebar / warna
+ *  acak, mengelompok dalam radius 0,26 m dengan tanah kosong di sekelilingnya
+ *  (tanah kelihatan di sela rumpun). v4 (Kondo 03:03 WIB, padatkan rumput):
+ *  tinggi bisa diatur lewat opts — bilah foreground dibuat LEBIH TINGGI
+ *  (0,35-0,65 m) supaya terbaca dari kamera wide yang jauh. */
+export interface TuftOpts { hMin?: number; hMax?: number; }
+export const addGrassTuft = (b: Batch, x: number, z: number, seed: number, opts?: TuftOpts) => {
   const r = rng(Math.abs(Math.floor(seed)) % 200000 + 7);
   const n = 8 + Math.floor(r() * 4);
+  const hMin = opts?.hMin ?? 0.22, hMax = opts?.hMax ?? 0.48;
   for (let k = 0; k < n; k++) {
     const a = r() * Math.PI * 2, d = r() * 0.26;
     const px = x + Math.cos(a) * d, pz = z + Math.sin(a) * d;
-    const h = 0.22 + r() * 0.26;
+    const h = hMin + r() * (hMax - hMin);
     const yaw = r() * Math.PI * 2;
     const tilt = 0.05 + r() * 0.14, tiltDir = r() * Math.PI * 2;
     const q = new THREE.Quaternion().setFromEuler(
@@ -74,6 +78,27 @@ export const addGrassTuft = (b: Batch, x: number, z: number, seed: number) => {
     const mat = grassMats[Math.floor(r() * grassMats.length)];
     b.add(bladeGeo(), mat, new THREE.Matrix4().compose(V(px, 0.02, pz), q, V(w, h, 1)));
   }
+};
+
+/** bunga liar kecil (v4 — variasi warna di antara rumput supaya foreground
+ *  tidak monoton hijau): batang tipis + kepala bulat kecil putih / kuning /
+ *  merah muda, tinggi 0,28-0,46 m. Digabung lewat Batch seperti rumput
+ *  (bukan mesh per bunga) supaya draw call tetap sedikit. */
+const FLOWER_HEAD_COLS = ["#ffffff", "#ffd94d", "#ff9ecf"];
+const flowerStemMat = twoTone(new THREE.MeshLambertMaterial({ color: "#4d7a35", side: THREE.DoubleSide }));
+const flowerHeadMats: THREE.MeshLambertMaterial[] = FLOWER_HEAD_COLS.map((c) =>
+  twoTone(new THREE.MeshLambertMaterial({ color: c })));
+export const addWildflower = (b: Batch, x: number, z: number, seed: number) => {
+  const r = rng(Math.abs(Math.floor(seed)) % 200000 + 11);
+  const h = 0.28 + r() * 0.18;
+  const tilt = (r() - 0.5) * 0.3;
+  const stemGeo = new THREE.BoxGeometry(0.02, h, 0.02).translate(0, h / 2, 0);
+  const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(tilt, 0, tilt * 0.7));
+  b.add(stemGeo, flowerStemMat, new THREE.Matrix4().compose(V(x, 0.02, z), q, V(1, 1, 1)));
+  const headGeo = new THREE.SphereGeometry(0.055, 6, 5);
+  const hx = x + Math.sin(tilt) * h, hz = z + Math.sin(tilt * 0.7) * h;
+  b.add(headGeo, flowerHeadMats[Math.floor(r() * flowerHeadMats.length)],
+    new THREE.Matrix4().compose(V(hx, h + 0.02, hz), new THREE.Quaternion(), V(1, 1, 1)));
 };
 
 /** perbarui uTime semua material rumput (dipanggil tiap frame dari world.update). */

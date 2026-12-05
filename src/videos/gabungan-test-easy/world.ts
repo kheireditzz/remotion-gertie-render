@@ -26,7 +26,7 @@ import { apply298 } from "./toon28";
 import { easyHouse } from "./assets/houses/houses";
 import { addVeg } from "./assets/nature/trees";
 import { groundSlab } from "./assets/streets/streets";
-import { addGrassTuft, updateGrassTime } from "./grass";
+import { addGrassTuft, addWildflower, updateGrassTime } from "./grass";
 import { rng } from "./assets/textures/paint";
 import { camAt, FPS, busXAt, busDistanceAt, shotAt, type V3 } from "./story";
 
@@ -202,14 +202,50 @@ export class World {
         const x = -20 + i * 6 + hh(i, 6) * 1.5;
         addVeg(b, "bush", x, 0, -6.2, 0.4 + hh(i, 8) * 0.3, i * 13 + 8);
       }
-      // ---- rumput ASLI per-bilah (grass.ts): halaman dekat + jauh, ~130 rumpun ----
-      for (let i = 0; i < 65; i++) {
+      // ---- rumput ASLI per-bilah (grass.ts) — v4 PADAT (Kondo 6 Des 03:03 WIB,
+      // "padatkan rumput"): ~600 rumpun + bunga liar + semak + petak tanah.
+      // Geometri frame S2 wide (kamera z ~19, eyeH 2,7, fov 55): bawah frame =
+      // tanah z 9,5..15 — di v3 zona ini HANYA slab dasar hijau polos (halaman
+      // berhenti di z=9,5) sehingga foreground ~35% frame kosong.
+      // Band foreground (z 9,5..15, x -8..24): PADAT + bilah TINGGI 0,35-0,65 m
+      // — hanya terlihat di S2 (di S3 kamera z~12: zona ini di bawah frame /
+      // di belakang kamera, jadi aman). Halaman dekat (z 5,8..9,2): 65→160
+      // rumpun + strip padat tepi trotoar (z 5,8..7,0) = foreground S3.
+      // Halaman jauh (z -9,2..-5,8): 65→130 rumpun (kedalaman di balik bus).
+      for (let i = 0; i < 250; i++) {
+        const x = -8 + r() * 32, z = 9.5 + r() * 5.5;
+        addGrassTuft(b, x, z, 10000 + i * 23, { hMin: 0.35, hMax: 0.65 });
+      }
+      for (let i = 0; i < 160; i++) {
         const x = -24 + r() * 78, z = 5.8 + r() * 3.4;
         addGrassTuft(b, x, z, 1000 + i * 17);
       }
-      for (let i = 0; i < 65; i++) {
+      for (let i = 0; i < 60; i++) {
+        const x = -8 + r() * 40, z = 5.8 + r() * 1.2;
+        addGrassTuft(b, x, z, 20000 + i * 29);
+      }
+      for (let i = 0; i < 130; i++) {
         const x = -24 + r() * 78, z = -9.2 + r() * 3.4;
         addGrassTuft(b, x, z, 5000 + i * 19);
+      }
+      // ---- bunga liar (putih/kuning/merah muda) di band foreground + halaman ----
+      for (let i = 0; i < 50; i++) {
+        const x = -8 + r() * 32, z = 9.5 + r() * 5.5;
+        addWildflower(b, x, z, 30000 + i * 31);
+      }
+      for (let i = 0; i < 25; i++) {
+        const x = -8 + r() * 40, z = 5.8 + r() * 3.4;
+        addWildflower(b, x, z, 40000 + i * 37);
+      }
+      // ---- semak foreground (z 12,5..14,5 — hanya terlihat di S2) + petak
+      // tanah di band foreground (tanah kelihatan di sela rumpun) ----
+      for (let i = 0; i < 8; i++) {
+        const x = -6 + i * 4.2 + hh(i, 4) * 1.5;
+        addVeg(b, "bush", x, 0, 12.5 + hh(i, 9) * 2, 0.5 + hh(i, 9) * 0.35, i * 17 + 5);
+      }
+      for (let i = 0; i < 8; i++) {
+        const dx = -6 + r() * 28, dz = 9.8 + r() * 4.6;
+        groundSlab(b, dx, dx + 1 + r() * 1.2, dz, dz + 0.8 + r() * 0.8, "#7a5c3e", "gDirt", 0.01);
       }
       // ---- lampu jalan: tiang + lengan + kepala (jauh z=-3,4 tiap 10 m;
       // dekat z=3,4 tiap 14 m — tiang dekat = foreground parallax, tipis) ----

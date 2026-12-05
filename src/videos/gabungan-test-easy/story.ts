@@ -41,20 +41,26 @@ export const shotAt = (f: number): number => (f < 132 ? 0 : f < 482 ? 1 : f < 73
 /** Awal/akhir frame tiap shot (untuk transisi ekspresi / aksi per shot). */
 export const SHOTS: [number, number][] = [[0, 131], [132, 481], [482, 731], [732, 899]];
 
-/** S1 — CU sopir: kamera 1,35→1,10 m dari sisi bus, fov 45 (badan atas sopir
- *  yang kelihatan ±0,55 m = 49%→60% tinggi frame), tatap pusat visual sopir
- *  (busX+3,65, y 1,5). Bus melaju, kamera tracking (pos.x = busX + 3,65). */
+/** S1 — CU sopir: kamera 1,65→1,52 m dari sisi bus, fov 45 (badan atas sopir
+ *  yang kelihatan ±0,55 m = 56%→61% tinggi frame), tatap pusat visual sopir
+ *  (busX+3,65, y 1,5). Bus melaju, kamera tracking (pos.x = busX + 3,65).
+ *  v4.1 (6 Des ~03:20 WIB): kamera DIMUNDURKAN dari z 1,35→1,10 (v3) karena
+ *  diukur setir utuh TIDAK MUAT di antara dagu sopir (~1,31) dan bawah frame
+ *  f131 (~1,04) — celah hanya 0,27 m. Dengan z 1,65→1,52, frame f131
+ *  [0,87..2,13] memberi ruang setir (y 0,90..1,27) penuh di dalam frame;
+ *  sopir tetap BESAR (56%→61%, hook 60-70% tercapai di akhir push-in). */
 const S1: CamMove = (u: number): CamKey => {
   const k = smootherstep(u);
   const bx = BUS_START_X + BUS_SPEED * (u * (SHOTS[0][1] / FPS));
   // v3 (6 Des ~01:55 WIB): CU WAJAH — v2 (tatap 3,45, z 2,5) menaruh sopir di
   // tepi kanan setengah tertutup pilar + frame dipenuhi rok/atap bus. Sekarang
   // tatap 3,65 (pusat visual sopir ≈ 3,7 — kartu bodySide menghadap +x, kepala
-  // ~0,1 m di kanan titik asal kursi), z 1,35→1,10: badan atas sopir yang
-  // kelihatan (±0,55 m) = 49%→60% tinggi frame — hook 60-70% tercapai di akhir
-  // push-in; setir (3,98) di luar frame kanan; jendela sopir mengisi frame.
+  // ~0,1 m di kanan titik asal kursi), z 1,65→1,52 (v4.1: dimundurkan supaya
+  // setir muat — lihat catatan di atas); setir di luar frame kanan pada v3
+  // sudah diperbaiki v4.1 (setir di (3,70, 1,08), penuh di dalam frame);
+  // jendela sopir mengisi frame.
   return {
-    pos: [bx + 3.65, 1.55, 1.35 - 0.25 * k],
+    pos: [bx + 3.65, 1.55, 1.65 - 0.13 * k],
     look: [bx + 3.65, 1.5, 0],
     fov: 45,
   };
