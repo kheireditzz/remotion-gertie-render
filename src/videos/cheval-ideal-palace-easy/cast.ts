@@ -17,7 +17,7 @@ import {
 import {
   FPS, D0, SHOTS, smooth, clamp01, V3,
   HOOK_END, TODAY, CTA,
-  TOURISTS, NEIGHBOURS, PALACE, ROAD_Z,
+  TOURISTS, NEIGHBOURS, ROAD_Z,
   chevalAt, chevalPhase, barrowAt,
   palaceGrowthAt, lampAt, dreamAt, stoneGlowAt,
   TRIP, STONE, CASTLE, Y1879, DREAM, DECISION, LUCKILY, UNLUCKILY, FOOL,
@@ -229,16 +229,22 @@ const blob = (out: Stage, x: number, y: number, z: number, sc = 1, k = 1) => {
 /** FERDINAND CHEVAL (young, 1879, age 43) — French postman: navy jacket with
  *  GOLD buttons, navy trousers, black boots, navy kepi (cap), THICK dark
  *  moustache. Max 3 colours + gold accent, character sheet. */
-const CHEVAL_O: Outfit = { jacket: "#1e2a5a", pants: "#232a3d", boots: "#1a1a20", hat: "cap", cap: "#1e2a5a", moustache: "#3a2418", skin: "#f5c9a0", buttons: "#e8c45a", belt: "#e8c45a" };
-/** CHEVAL OLD (1912, age 75) — same uniform, GREY moustache (age shows). */
-const CHEVAL_OLD_O: Outfit = { ...CHEVAL_O, moustache: "#c8c0b8" };
+const CHEVAL_O: Outfit = { jacket: "#1e2a5a", pants: "#232a3d", boots: "#1a1a20", hat: "cap", cap: "#1e2a5a", moustache: "#3a2418", goatee: true, skin: "#f5c9a0", buttons: "#e8c45a", belt: "#e8c45a" };
+/** CHEVAL OLD (1912, age 75) — same uniform, GREY moustache (age shows).
+ *  v1 BUG: grey #c8c0b8 was nearly invisible against skin #f5c9a0 and the
+ *  kit drew NO goatee at all — darkened to #8f867c + goatee added (toon.ts). */
+const CHEVAL_OLD_O: Outfit = { ...CHEVAL_O, moustache: "#8f867c" };
 /** villagers / tourists: townsfolk palette (1879 French village dress). */
 const VILLAGER_O = (k: number): Outfit => townsfolk(40 + k);
 
-/** Cheval, front-facing. `side` draws the profile (S6 wheelbarrow push).
- *  `old` switches to the grey-moustache outfit (S9-S11). `tilt` = forward
- *  lurch in degrees (the trip, S1). `prop` = hand prop (hammer in S7). */
-const cheval = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, x: number, z: number, side = false, mirror = false, old = false, tilt = 0, prop: FrontOpts["prop"] = null) => {
+/** Cheval, front-facing. `side` draws the profile (S6 wheelbarrow push,
+ *  S7 hammering). `old` switches to the grey-moustache outfit (S9-S11).
+ *  `tilt` = forward lurch in degrees (the trip, S1). `prop` = hand prop
+ *  (hammer in S7 — replaced by the animated hammer Fx, see case 7).
+ *  `sideOpts` = bodySide push mode (S4 bend-to-pick, S6 push, S7 strike):
+ *  mode "push" leans the body and reaches the arms to `hand` (canvas
+ *  units, 600x1000 design space) at `pose` 0..1. */
+const cheval = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, x: number, z: number, side = false, mirror = false, old = false, tilt = 0, prop: FrontOpts["prop"] = null, sideOpts?: { mode?: SideOpts["mode"]; pose?: number; hand?: [number, number] }) => {
   const i = old ? 3801 : 3800;
   const o = old ? CHEVAL_OLD_O : CHEVAL_O;
   const swaps = [HOOK_END / FPS, STONE / FPS, DREAM / FPS, DECISION / FPS, LUCKILY / FPS, UNLUCKILY / FPS, FOOL / FPS, WHEELBARROW / FPS, LAMP / FPS, GREW / FPS, Y1912 / FPS, BECAUSE / FPS, CTA / FPS];
@@ -246,7 +252,7 @@ const cheval = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, x: n
   const walking = at.mode === "walk";
   if (side) {
     out.places.push(person(cam, { i, o, okey: old ? "chevOldS" : "chevS" }, x, 0, z, { side: true, mirror },
-      { tilt }, { mode: walking ? "march" : "stand", expr, blink: lidAt(t, i, swaps), phase: walking ? chevalPhase(fq(f)) : fq(f) / 66.7 + 1.11 }));
+      { tilt }, { mode: sideOpts?.mode ?? (walking ? "march" : "stand"), expr, blink: lidAt(t, i, swaps), phase: walking ? chevalPhase(fq(f)) : fq(f) / 66.7 + 1.11, pose: sideOpts?.pose, hand: sideOpts?.hand }));
   } else {
     out.places.push(person(cam, { i, o, okey: old ? "chevOld" : "chev" }, x, 0, z, { side: false, mirror: false },
       { mode: walking ? "march" : "stand", expr, blink: lidAt(t, i, swaps), phase: walking ? chevalPhase(fq(f)) : fq(f) / 66.7 + 1.11, tilt, prop }, {}));
@@ -264,27 +270,42 @@ const villager = (cam: CamInfo, t: number, f: number, out: Stage, k: number, x: 
 
 // ---------------- fx cards ----------------
 /** the STRANGE STONE: an odd-shaped pebble with a warm glow — on the road in
- *  S1 (where Cheval trips), then in his hand in S3 (f404-542). */
+ *  S1 (where Cheval trips), then in his hand in S3 (f404-542), then lying
+ *  on the roadside in S4 (where he gathers them).
+ *  v1 BUG (BLOCKER): the stone read as 3 WHITE blobs with black outline
+ *  inside a pale glow dome — the cream fills (#d8cbb2 etc.) were too pale
+ *  and the glow too strong, and the stone vanished after f60 (glow died).
+ *  FIX: dark saturated tan fills (#a87f3e base — a real stone, not white),
+ *  thin 2 px outline, small dim glow (0.28/0.45 alpha). The stone is ALWAYS
+ *  drawn; the glow halo only appears when stoneGlowAt(f) > 0. */
 const stoneFx = (f: number, out: Stage, x: number, y: number, z: number, s = 1) => {
   const g = stoneGlowAt(f);
-  if (g <= 0.01) return;
-  const ga = (g * 0.55).toFixed(2);
+  const ga = (g * 0.28).toFixed(2);
   out.fx.push({
     key: `stone${Math.round(g * 10)}`, cw: 300, ch: 300,
     draw: (p) => {
-      p.ell(150, 150, 120, 120, `rgba(255,214,140,${ga})`, 0);
-      p.ell(150, 150, 70, 60, `rgba(255,230,170,${(g * 0.8).toFixed(2)})`, 0);
-      // odd-shaped stone: lumpy, not round — three merged blobs, cream/grey
-      p.ell(150, 165, 52, 44, "#d8cbb2", 6);
-      p.ell(118, 140, 30, 26, "#c9bda6", 5);
-      p.ell(182, 138, 28, 24, "#e2d6bd", 5);
-      p.ell(150, 120, 22, 18, "#b3a88f", 4);
+      if (g > 0.01) {
+        p.ell(150, 150, 95, 95, `rgba(255,205,120,${ga})`, 0);
+        p.ell(150, 150, 60, 50, `rgba(255,220,150,${(g * 0.45).toFixed(2)})`, 0);
+      }
+      // odd-shaped stone: lumpy, not round — three merged blobs, DARK TAN
+      // with thin ink, so it reads as a stone even under bloom.
+      p.ell(150, 165, 52, 44, "#a87f3e", 2);
+      p.ell(118, 140, 30, 26, "#8a6a30", 2);
+      p.ell(182, 138, 28, 24, "#c49a5a", 2);
+      p.ell(150, 120, 22, 18, "#6e5230", 2);
     },
     x, y, z, w: 0.55 * s, h: 0.55 * s, soft: true,
   });
 };
 /** dream shimmer: a ghostly palace silhouette glowing over the empty garden
- *  while Cheval remembers his dream (f590-700). */
+ *  while Cheval remembers his dream (f590-700).
+ *  v1 BUG: invisible in every S3 frame — it sat at the real palace spot
+ *  (0, 2.2, -9), which projects off the right edge of the S3 camera, and
+ *  the pale-gold fills vanished against the bright sky. FIX: moved into
+ *  the S3 frame (centre -5.9, 2.6, -6.5, over the garden, verified in the
+ *  projector), shrunk to 4.5x3.4 m, saturated gold (#ffc450) with ink
+ *  outlines + a soft glow behind, so it reads against houses and sky. */
 const dreamFx = (f: number, out: Stage) => {
   const d = dreamAt(f);
   if (d <= 0.01) return;
@@ -293,15 +314,16 @@ const dreamFx = (f: number, out: Stage) => {
     key: `dream${Math.round(d * 10)}`, cw: 600, ch: 400,
     draw: (p) => {
       p.g.save(); p.g.globalAlpha = Number(da);
-      // ghost palace: crenellated towers + arch, pale gold, no ink
-      p.poly([[90, 380], [90, 150], [130, 150], [130, 110], [170, 110], [170, 150], [210, 150], [210, 380]], "rgba(255,226,160,0.9)", 0);
-      p.poly([[240, 380], [240, 200], [270, 170], [300, 200], [300, 380]], "rgba(255,226,160,0.9)", 0);
-      p.poly([[330, 380], [330, 130], [380, 90], [430, 130], [430, 380]], "rgba(255,226,160,0.9)", 0);
-      p.poly([[460, 380], [460, 150], [500, 150], [500, 110], [540, 110], [540, 150], [580, 150], [580, 380]], "rgba(255,226,160,0.9)", 0);
-      p.ell(300, 330, 40, 55, "rgba(255,240,200,0.95)", 0);
+      p.ell(300, 220, 260, 160, "rgba(255,200,90,0.22)", 0);
+      // ghost palace: crenellated towers + arch, SATURATED gold + ink edge
+      p.poly([[90, 380], [90, 150], [130, 150], [130, 110], [170, 110], [170, 150], [210, 150], [210, 380]], "rgba(255,196,80,0.95)", 3);
+      p.poly([[240, 380], [240, 200], [270, 170], [300, 200], [300, 380]], "rgba(255,196,80,0.95)", 3);
+      p.poly([[330, 380], [330, 130], [380, 90], [430, 130], [430, 380]], "rgba(255,196,80,0.95)", 3);
+      p.poly([[460, 380], [460, 150], [500, 150], [500, 110], [540, 110], [540, 150], [580, 150], [580, 380]], "rgba(255,196,80,0.95)", 3);
+      p.ell(300, 330, 40, 55, "rgba(255,220,130,0.95)", 3);
       p.g.restore();
     },
-    x: PALACE[0], y: 2.2, z: PALACE[1], w: 7, h: 4.6, soft: true,
+    x: -5.9, y: 2.6, z: -6.5, w: 4.5, h: 3.4, soft: true,
   });
 };
 /** oil-lamp glow at night (S7): warm halo + flame by the wall. */
@@ -323,7 +345,11 @@ const lampFx = (f: number, out: Stage) => {
   });
 };
 /** the postcard that inspired him (S3, f590-700): cream card, "CARTE POSTALE"
- *  header + stamp, held up in his hand. */
+ *  header + stamp, held up in his hand.
+ *  v1 BUG: 0.55 m wide — a GIANT card clipped at the right edge ("CARTE
+ *  POSTA") and floating with no hand near it. FIX: real postcard size
+ *  (0.30 x 0.20 m), centred on his raised right hand (prop "paper" in
+ *  case 3 lifts the arm to the card), fully in frame. */
 const postcardFx = (f: number, out: Stage) => {
   if (f < 590 || f >= 700) return;
   const at = chevalAt(f);
@@ -338,10 +364,14 @@ const postcardFx = (f: number, out: Stage) => {
       p.g.save(); p.g.strokeStyle = "#2a2418"; p.g.lineWidth = 3;
       p.g.beginPath(); p.g.moveTo(50, 110); p.g.lineTo(210, 110); p.g.moveTo(50, 140); p.g.lineTo(180, 140); p.g.stroke(); p.g.restore();
     },
-    x: at.x + 0.42, y: 1.0, z: at.z + 0.3, w: 0.55, h: 0.37, soft: false,
+    x: at.x + 0.08, y: 0.78, z: at.z + 0.45, w: 0.30, h: 0.20, soft: false,
   });
 };
-/** mailbag (S2/S4/S6): brown leather satchel with brass clasp, at his hip. */
+/** mailbag (S2/S5/S6): brown leather satchel with brass clasp, at his hip.
+ *  v1 BUG (recurring): the bag FLOATED with a visible gap — no strap, and
+ *  offset x -0.38 put it clear of the body. FIX: shoulder strap drawn from
+ *  the bag's top corner up toward his shoulder + bag pulled tight to the
+ *  hip (x -0.26, y 0.82) so it overlaps the body. */
 const mailbagFx = (f: number, out: Stage) => {
   if (f >= 700 && f < 980) return; // S4: hands free to pick stones
   if (f >= 1300) return;
@@ -349,15 +379,19 @@ const mailbagFx = (f: number, out: Stage) => {
   out.fx.push({
     key: "mailbag", cw: 200, ch: 200,
     draw: (p) => {
+      // shoulder strap: bag top -> up-right toward his shoulder (overlaps body)
+      p.line([[112, 62], [178, 8]], "#5a3a20", 9);
       p.poly([[60, 60], [140, 60], [150, 150], [50, 150]], "#7a4a28", 5);
       p.poly([[55, 60], [145, 60], [145, 95], [55, 95]], "#8a5a34", 4);
       p.ell(100, 78, 12, 12, "#e8c45a", 3);
       p.line([[100, 20], [100, 60]], "#5a3a20", 8);
     },
-    x: at.x - 0.38, y: 0.95, z: at.z + 0.15, w: 0.42, h: 0.42, soft: false,
+    x: at.x - 0.26, y: 0.82, z: at.z + 0.18, w: 0.42, h: 0.42, soft: false,
   });
 };
-/** stone pile growing at the palace wall (S7 night): stones Cheval has laid. */
+/** stone pile growing at the palace wall (S7 night): stones Cheval has laid.
+ *  v1: sat at (-1.2, -4.6), 2 m from where he stood — now at the wall base
+ *  right where his hammer lands (0.45, -7.15), so the strike + dust read. */
 const pileFx = (f: number, out: Stage) => {
   if (f < 1300 || f >= 1440) return;
   const u = smooth((f - 1300) / 140);
@@ -367,10 +401,71 @@ const pileFx = (f: number, out: Stage) => {
       const n = 4 + Math.round(u * 8);
       for (let i = 0; i < n; i++) {
         const px = 40 + hh(i, 3) * 220, py = 150 - hh(i, 7) * 90 * u;
-        p.ell(px, py, 18 + hh(i, 5) * 12, 14 + hh(i, 11) * 8, ["#d8cbb2", "#c9bda6", "#b3a88f"][i % 3], 4);
+        p.ell(px, py, 18 + hh(i, 5) * 12, 14 + hh(i, 11) * 8, ["#a87f3e", "#8a6a30", "#c49a5a"][i % 3], 3);
       }
     },
-    x: -1.2, y: 0.35, z: -4.6, w: 1.4, h: 0.9, soft: false,
+    x: 0.45, y: 0.3, z: -7.15, w: 1.4, h: 0.9, soft: false,
+  });
+};
+/** wicker basket (S4): Cheval gathers stones into it — it fills up as the
+ *  shot runs (0 stones at f700, 6 by f980). v1 BUG: no basket was ever
+ *  visible in S4. Carried at his left side, stones piled above the rim. */
+const basketFx = (f: number, out: Stage) => {
+  if (f < 700 || f >= 980) return;
+  const at = chevalAt(f);
+  const n = Math.round(smooth((f - 700) / 280) * 6);
+  out.fx.push({
+    key: `basket${n}`, cw: 200, ch: 180,
+    draw: (p) => {
+      for (let i = 0; i < n; i++) {
+        const px = 55 + hh(i, 3) * 90, py = 62 - hh(i, 7) * 26;
+        p.ell(px, py, 16 + hh(i, 5) * 8, 12 + hh(i, 11) * 6, ["#a87f3e", "#8a6a30", "#c49a5a"][i % 3], 2);
+      }
+      p.poly([[45, 70], [155, 70], [140, 160], [60, 160]], "#a8763e", 4);
+      p.line([[48, 95], [152, 95]], "#7a5228", 4);
+      p.line([[46, 125], [154, 125]], "#7a5228", 4);
+      p.g.save(); p.g.strokeStyle = "#7a5228"; p.g.lineWidth = 5;
+      p.g.beginPath(); p.g.arc(100, 72, 42, Math.PI, 0); p.g.stroke(); p.g.restore();
+    },
+    x: at.x - 0.45, y: 0.3, z: at.z + 0.25, w: 0.5, h: 0.45, soft: false,
+  });
+};
+/** hammer (S7 night): a billboarded hammer at Cheval's hand, rotating with
+ *  the strike cycle (strike 0 = raised, 1 = contact). v1 BUG: the front-view
+ *  hammer prop sat static at 0.6 with an identical pose at f1350 vs f1400.
+ *  The arm now animates (push pose, case 7) and this hammer follows it. */
+const hammerFx = (f: number, out: Stage, strike: number) => {
+  if (f < 1300 || f >= 1440) return;
+  const at = chevalAt(f);
+  out.fx.push({
+    key: `hammer${Math.round(strike * 8)}`, cw: 120, ch: 160,
+    draw: (p) => {
+      p.g.save(); p.g.translate(60, 80); p.g.rotate(-0.7 + 1.1 * strike); p.g.translate(-60, -80);
+      p.poly([[54, 30], [66, 30], [66, 130], [54, 130]], "#8a5a34", 3);
+      p.poly([[28, 18], [92, 18], [92, 44], [28, 44]], "#7d848c", 3);
+      p.g.restore();
+      p.dot(60, 132, 7);
+    },
+    // hand: push-mode hand target [420,620] -> ~0.26 m along camera-right
+    // (0.5, 0, -0.87) from Cheval, 0.77 m up; hammer head sits just past it.
+    x: at.x + 0.16, y: 0.85, z: at.z - 0.28, w: 0.35, h: 0.45, soft: false, rot: 0,
+  });
+};
+/** dust puff at the hammer's contact point (S7): bursts right after each
+ *  strike (cycle u in [0.3, 0.7]) then fades — the impact must READ. */
+const strikeDustFx = (f: number, out: Stage, u: number) => {
+  if (f < 1300 || f >= 1440) return;
+  if (u < 0.3 || u >= 0.75) return;
+  const k = (u - 0.3) / 0.45, a = (0.7 * (1 - k)).toFixed(2), s = 0.22 + 0.3 * k;
+  out.fx.push({
+    key: `dust${Math.round(k * 8)}`, cw: 120, ch: 120,
+    draw: (p) => {
+      p.ell(60, 70, 34, 22, `rgba(214,196,160,${a})`, 0);
+      p.ell(38, 78, 20, 13, `rgba(214,196,160,${a})`, 0);
+      p.ell(84, 76, 22, 14, `rgba(214,196,160,${a})`, 0);
+      p.ell(60, 56, 16, 10, `rgba(255,220,140,${a})`, 0);
+    },
+    x: 0.3, y: 0.45, z: -7.1, w: s, h: s * 0.8, soft: true,
   });
 };
 
@@ -384,7 +479,10 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
     case 1: { // HOOK: Cheval TRIPS on the strange stone — shock, forward lurch
       const lurch = f < 20 ? 14 : f < 45 ? 8 : 0;
       cheval(cam, t, f, out, f < 45 ? "shock" : "nervous", at.x, at.z, false, false, false, lurch);
-      stoneFx(f, out, 0.35, 0.12, 5.45, 1.4);
+      // v1 BUG: stone at y 0.12, s 1.4 — half cut off at the bottom edge and
+      // gone by f60. Now y 0.38, s 0.85, z 5.25 (in front of his feet, fully
+      // in frame f28-124) + glow persists to f124 (story.ts stoneGlowAt).
+      stoneFx(f, out, 0.35, 0.38, 5.25, 0.85);
       break;
     }
     case 2: { // WIDE village: Cheval walks his mail route, bag at his hip
@@ -398,7 +496,9 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       break;
     }
     case 3: { // MEDIUM: examines the strange stone, pockets it, dream shimmer
-      cheval(cam, t, f, out, f < DREAM ? "nervous" : "smile", at.x, at.z);
+      // v1: arms hung at his sides while the postcard floated. From f590 the
+      // "paper" prop raises his right hand to the card (postcardFx sits on it).
+      cheval(cam, t, f, out, f < DREAM ? "nervous" : "smile", at.x, at.z, false, false, false, 0, f >= 590 ? "paper" : null);
       stoneFx(f, out, at.x + 0.35, 1.0, at.z + 0.3, 0.8);
       postcardFx(f, out);
       dreamFx(f, out);
@@ -407,31 +507,61 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       break;
     }
     case 4: { // MEDIUM: returns, finds more stones, decides — "Luckily"
-      cheval(cam, t, f, out, f < DECISION ? "neutral" : "smile", at.x, at.z, true, false);
-      // stones appear along the road where he walks (he gathers them)
-      stoneFx(f, out, at.x + 0.6, 0.1, at.z + 0.6, 0.9);
-      villager(cam, t, f, out, 6, -6.0, 6.5, "neutral");
-      villager(cam, t, f, out, 7, 6.5, 6.0, "grin");
-      villager(cam, t, f, out, 8, -3.0, 7.2, "neutral");
+      // v1 BUG: only walking, never bending; no stones, no basket visible;
+      // and the roadside villagers at z 6.0-7.2 stood BETWEEN camera and
+      // Cheval (one giant blue shirt blocked him f700-750). FIX: villagers
+      // moved to z 4.3-4.7 (BEHIND the road, never between camera and
+      // Cheval, fixed spots he walks past); roadside stones lie ahead of
+      // him; he BENDS to pick one up f780-860 (push pose, lean + arms down
+      // to the stone); the basket at his side fills up across the shot.
+      const bendU = f < 780 || f >= 860 ? 0 : f < 800 ? smooth((f - 780) / 20) : f < 840 ? 1 : 1 - smooth((f - 840) / 20);
+      if (bendU > 0) {
+        cheval(cam, t, f, out, "neutral", at.x, at.z, true, false, false, 0, null,
+          { mode: "push", pose: 0.55 + 0.45 * bendU, hand: [430, 780] });
+        stoneFx(f, out, at.x + 0.55, 0.18, at.z + 0.35, 0.7);
+      } else {
+        cheval(cam, t, f, out, f < DECISION ? "neutral" : "smile", at.x, at.z, true, false);
+      }
+      for (const sx of [-2.5, -1.2, 0.2, 1.5, 2.6, 3.6]) stoneFx(f, out, sx, 0.18, 5.7, 0.7);
+      basketFx(f, out);
+      villager(cam, t, f, out, 6, -2.6, 4.4, "neutral");
+      villager(cam, t, f, out, 7, -1.3, 4.6, "grin");
+      villager(cam, t, f, out, 8, 1.4, 4.3, "neutral");
+      villager(cam, t, f, out, 9, 3.9, 4.7, "grin");
       break;
     }
     case 5: { // DOUBT: neighbours laugh at Cheval + his wheelbarrow
       cheval(cam, t, f, out, "nervous", at.x, at.z);
       mailbagFx(f, out);
+      // v1 BUG: NEIGHBOURS at z 6.2-6.8 were outside the S5 frustum (only a
+      // face sliver at the left edge, gone by f1150). New NEIGHBOURS const
+      // (story.ts) puts the 3 of them right of Cheval, in frame, laughing.
+      // The two extra far villagers at z 6.6-6.8 are dropped (same bug).
       NEIGHBOURS.forEach(([x, z], k) => villager(cam, t, f, out, 10 + k, x, z, k === 1 ? "laugh" : "grin"));
-      villager(cam, t, f, out, 13, -4.5, 6.8, "laugh");
-      villager(cam, t, f, out, 14, 4.2, 6.6, "grin");
       break;
     }
     case 6: { // ESCALATION: pushes the wheelbarrow along the road (MAJU)
-      cheval(cam, t, f, out, "neutral", at.x, at.z, true, false);
+      // v1 BUG: march arms hung in the air while the handles crossed his
+      // chest — no grip. Push pose: arms reach forward to the handles
+      // (hand [325, 665] = handle height 0.67 m at his chest front).
+      cheval(cam, t, f, out, "neutral", at.x, at.z, true, false, false, 0, null,
+        { mode: "push", pose: 0.95, hand: [325, 665] });
       mailbagFx(f, out);
       villager(cam, t, f, out, 15, -6.5, 6.5, "neutral");
       villager(cam, t, f, out, 16, 6.8, 6.2, "neutral");
       break;
     }
     case 7: { // NIGHT: builds the first wall by oil-lamp light, hammer in hand
-      cheval(cam, t, f, out, "neutral", at.x, at.z, false, false, false, 0, ["hammer", 0.6]);
+      // v1 BUG: front-facing, hammer prop frozen at 0.6, pose IDENTICAL
+      // f1350 vs f1400. FIX: side profile facing the wall (camera now sits
+      // east, story.ts S7) + a 20 f strike cycle: push pose leans in, the
+      // hammer Fx swings (raised -> contact), dust bursts at the wall.
+      const u7 = ((f - 1300) % 20) / 20;
+      const strike = u7 < 0.3 ? (u7 / 0.3) * (u7 / 0.3) : 1 - (u7 - 0.3) / 0.7;
+      cheval(cam, t, f, out, "neutral", at.x, at.z, true, false, false, 0, null,
+        { mode: "push", pose: 0.55 + 0.45 * strike, hand: [420, 620] });
+      hammerFx(f, out, strike);
+      strikeDustFx(f, out, u7);
       lampFx(f, out);
       pileFx(f, out);
       break;
@@ -443,8 +573,9 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       break;
     }
     case 9: { // GOLDEN REVEAL: old Cheval stands proud before the finished palace
+      // v1 BUG: TOURISTS.slice(0,4) put 5 tourists here, one shot too early
+      // (shot-spec: Cheval alone). Removed — tourists first appear in S10.
       cheval(cam, t, f, out, "smile", at.x, at.z, false, false, true);
-      TOURISTS.slice(0, 4).forEach(([x, z], k) => villager(cam, t, f, out, 20 + k, x, z, "grin"));
       break;
     }
     case 10: { // TOURISTS: crowd in front of the palace, old Cheval among them

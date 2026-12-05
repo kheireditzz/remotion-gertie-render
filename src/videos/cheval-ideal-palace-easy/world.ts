@@ -470,9 +470,16 @@ export class World {
       this.wheelbarrow.position.set(bw.x, 0, bw.z);
       this.wheelbarrow.rotation.y = -Math.PI / 2;
       // wheel spins while pushed (S6): one turn per ~2 m of travel (r 0.32 m).
-      // children: 0 box, 1-2 handles, 3 wheel torus (axle along Z -> spin = rot.z).
-      const wh = this.wheelbarrow.children[3] as THREE.Mesh | undefined;
-      if (wh) wh.rotation.z = (bw.x * 3.1) % (Math.PI * 2);
+      // children: 0 box, 1-2 handles, 3 wheel GROUP (axle = local X, so the
+      // spin is rotation.x, negative = forward roll toward +x).
+      const wh = this.wheelbarrow.children[3] as THREE.Group | undefined;
+      if (wh) wh.rotation.x = -(bw.x * 3.1) % (Math.PI * 2);
+      // the two short legs only touch ground when PARKED (S5); while pushed
+      // (S6) they are lifted — v1 showed them as table legs under the box.
+      const legL = this.wheelbarrow.children[9] as THREE.Object3D | undefined;
+      const legR = this.wheelbarrow.children[10] as THREE.Object3D | undefined;
+      if (legL) legL.visible = f < 1180;
+      if (legR) legR.visible = f < 1180;
     }
     // ---- oil lamp: in Cheval's hand at night (S7 only), by the wall.
     {

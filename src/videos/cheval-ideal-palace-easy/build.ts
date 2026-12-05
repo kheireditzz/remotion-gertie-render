@@ -1953,6 +1953,9 @@ export const buildCheval = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): C
         const x = x0 + r() * (x1 - x0), z = z0 + r() * (z1 - z0);
         if (x > -32 && x < 32 && z > 3.5 && z < 7.5) continue; // road
         if (x > -9 && x < 9 && z > -14 && z < -3.5) continue; // garden paving
+        // S11 CU sight-line (v1: grass tufts hid old Cheval's feet): keep the
+        // strip x -1.2..1.2, z 1.2..4.6 clear so his feet read in the finale.
+        if (x > -1.2 && x < 1.2 && z > 1.2 && z < 4.6) continue; // S11 feet
         if (inTheWay(x - 0.3, x + 0.3, 0, 0.5, z - 0.3, z + 0.3)) continue;
         addGrassTuft(b, x, z, x * 131.7 + z * 57.3 + placed * 17.1);
         placed++;
@@ -2092,11 +2095,27 @@ export const buildCheval = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): C
     // two long handles to the back
     wheelbarrow.add(mk(boxGeo(V(-0.08, 0.62, 0.3), V(0.08, 0.72, 1.15), 1), woodOldM, -0.32, 0, 0));
     wheelbarrow.add(mk(boxGeo(V(-0.08, 0.62, 0.3), V(0.08, 0.72, 1.15), 1), woodOldM, 0.32, 0, 0));
-    // one big front wheel (spoked): torus in the XY plane, axle along Z —
-    // the barrow rolls along X, so the wheel plane must stay XY (no rotation).
-    const wheel = mk(new THREE.TorusGeometry(0.32, 0.07, 8, 18), woodM, 0, 0.32, -0.5);
+    // one big front wheel (spoked): a GROUP so the spin is visible — v1 BUG:
+    // a lone torus in the XY plane became EDGE-ON after the group's -90 deg
+    // Y rotation (and sat +1.4 m ahead, outside the S6 frame), so the barrow
+    // read as a table on two legs. The tyre now lies in the local ZY plane
+    // (rotation.y = 90 deg) -> world XY after the group rotation, i.e. facing
+    // the side camera; 4 spokes + iron hub make the spin readable. The group
+    // spins about its local X (the axle); world.ts sets rotation.x.
+    const wheel = new THREE.Group();
+    wheel.position.set(0, 0.32, -0.5);
+    const tyre = mk(new THREE.TorusGeometry(0.32, 0.075, 10, 20), ironM, 0, 0, 0);
+    tyre.rotation.y = Math.PI / 2;
+    wheel.add(tyre);
+    for (let i = 0; i < 4; i++) {
+      const sp = mk(new THREE.BoxGeometry(0.05, 0.56, 0.05), woodM, 0, 0, 0);
+      sp.rotation.x = (i * Math.PI) / 4;
+      wheel.add(sp);
+    }
+    const hub = mk(new THREE.CylinderGeometry(0.09, 0.09, 0.14, 10), ironM, 0, 0, 0);
+    hub.rotation.z = Math.PI / 2; // cylinder axis Y -> along X (the axle)
+    wheel.add(hub);
     wheelbarrow.add(wheel);
-    wheelbarrow.add(mk(new THREE.CylinderGeometry(0.09, 0.09, 0.12, 10), ironM, 0, 0.32, -0.5, 1, 1, 1, Math.PI / 2));
     // stones in the box (cream, irregular)
     const rr2 = rng(33);
     for (let i = 0; i < 5; i++) {

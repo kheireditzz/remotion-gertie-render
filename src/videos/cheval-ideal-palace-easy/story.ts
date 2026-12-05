@@ -54,12 +54,18 @@ export const easeOut = (u: number) => 1 - (1 - clamp01(u)) ** 4;
 export const PALACE: [number, number] = [0, -9]; // palace centre (x, z)
 export const ROAD_Z = 5; // Cheval's mail route
 export const CHEVAL_HOME: [number, number] = [0, 5];
-// tourists in front of the finished palace (S10)
+// tourists in front of the finished palace (S10) — all inside the S10
+// frustum (camera looks down the palace axis from x 3.2): x -0.35..3.25,
+// z 1.2..2.9, every tourist >= 0.67 m from Cheval (1.5, 1.5) so nobody
+// overlaps him (v1: only 4-5 visible, green man merged behind Cheval).
 export const TOURISTS: [number, number][] = [
-  [-3.4, 1.5], [-2.2, 2.6], [-1.0, 1.2], [0.4, 2.4], [1.8, 1.4], [3.0, 2.6], [-4.2, 3.0], [4.0, 1.0],
+  [-0.3, 2.5], [0.35, 1.2], [0.95, 2.7], [2.15, 1.3], [2.7, 2.6], [3.25, 1.6], [-0.35, 1.3], [1.6, 2.9],
 ];
-// village neighbours who laugh at Cheval (S5)
-export const NEIGHBOURS: [number, number][] = [[-2.6, 6.2], [-1.4, 6.8], [2.2, 6.4]];
+// village neighbours who laugh at Cheval (S5) — v1 put them at z 6.2-6.8,
+// outside the S5 frustum (only a face sliver at the left edge, gone by
+// f1150). Now a tight laughing cluster RIGHT of Cheval, same depth band
+// (z 4.3-4.6, x 0.45-1.15), inside the frame at every S5 frame.
+export const NEIGHBOURS: [number, number][] = [[0.45, 4.3], [0.85, 4.6], [1.15, 4.35]];
 
 // ---------------- story beats (frames at 30 fps, from words.json) ----------------
 export const TRIP = 13;        // "tripped"
@@ -168,9 +174,12 @@ export const dreamAt = (f: number): number => {
   return 1;
 };
 /** the strange stone glows on the road: bright at the trip (f13-60), then
- *  held in his hand (f404-542, S3) as a small glow. */
+ *  held in his hand (f404-542, S3) as a small glow. v1 BUG: the glow died
+ *  at f60, so the stone VANISHED for the rest of S1 — it now stays lit
+ *  (0.55) until the S1 cut at f124. */
 export const stoneGlowAt = (f: number): number => {
   if (f >= 13 && f < 60) return 1 - smooth((f - 13) / 47) * 0.4;
+  if (f >= 60 && f < 124) return 0.55;
   if (f >= 404 && f < 542) return 0.6;
   return 0;
 };
@@ -192,10 +201,10 @@ const CHEV_X: [number, number][] = [
   [0, 0], [124, 0], [125, -4.5], [430, 4.5], [431, 0], [700, 0],
   [701, -3], [980, 3], [981, 0], [1180, 0], [1181, -3], [1300, 3],
   [1301, 0], [1440, 0], [1441, 0], [1650, 0], [1651, 0], [1820, 0],
-  [1821, 1.5], [2010, 1.5], [2011, 0], [2187, 0],
+  [1821, 1.5], [2009, 1.5], [2010, 0.5], [2011, 0], [2187, 0],
 ];
 const CHEV_Z: [number, number][] = [
-  [0, 5], [1300, 5], [1301, -4.2], [1440, -4.2], [1441, -3.5], [1650, -3.5],
+  [0, 5], [1300, 5], [1301, -6.6], [1440, -6.6], [1441, -3.5], [1650, -3.5],
   [1651, 1.5], [2187, 1.5],
 ];
 export const chevalAt = (f: number): CharState => {
@@ -209,11 +218,17 @@ export const chevalPhase = (f: number): number => {
   const at = chevalAt(f);
   return ((at.x + 4.5) / 0.8) % 1;
 };
-/** wheelbarrow follows Cheval in S6 (pushed ahead of him, 0.9 m in front). */
+/** wheelbarrow follows Cheval in S6 (pushed ahead of him). v1 BUG: the
+ *  barrow centre was 0.9 m ahead, so the wheel (+0.5 m) sat at +1.4 m —
+ *  OUTSIDE the S6 frame (half-width only ~1.04 m), which is why the render
+ *  showed a table with legs and no wheel. Now 0.8 m ahead: wheel at +1.3 m
+ *  rel. Cheval, +0.85 m rel. the S6 look point — inside the frame. Parked
+ *  S5 barrow moved 1.6 -> 1.25 so the push-in does not shove it off the
+ *  right edge by f1150. */
 export const barrowAt = (f: number): { x: number; z: number; vis: boolean } => {
   const at = chevalAt(f);
   const vis = (f >= 1180 && f < 1300) || (f >= 980 && f < 1180);
-  const bx = f >= 1180 ? at.x + 0.9 : 1.6;
+  const bx = f >= 1180 ? at.x + 0.8 : 1.25;
   const bz = f >= 1180 ? at.z : 5;
   return { x: bx, z: bz, vis };
 };
@@ -288,8 +303,12 @@ const dolly = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot =>
   ({ pos: [look[0] + (pos[0] - look[0]) * k, look[1] + (pos[1] - look[1]) * k, look[2] + (pos[2] - look[2]) * k], look, ...rest });
 
 // S1 hook — LOW ANGLE CU: Cheval trips on the road, stone glows at his feet.
-// Cheval ~65% frame height (camera 4 m away, fov 42). Push-in + punch at "stone" f28.
-const S1 = (f: number) => dolly([0.7, 1.35, 9.2], [0, 1.15, 5], pushK(f, 0, 0.0018, 0.005), { fov: 42 });
+// v1 BUG: Cheval only ~47-48% of frame (harness assumed a 2.0 m figure, but
+// the drawn stickman is ~1.46 m tall) AND the push-in drifted the stone
+// below the frame edge by f100. Camera moved closer (z 9.2 -> 8.0) and the
+// push-in gentled (0.0018/0.005 -> 0.0003/0.0008): Cheval 61-64% all shot,
+// stone fully in frame f28-124 (verified by /tmp/cheval-proj.py).
+const S1 = (f: number) => dolly([0.7, 1.32, 8.0], [0, 1.12, 5], pushK(f, 0, 0.0003, 0.0008), { fov: 42 });
 // S2 wide — whole village + road, Cheval walks his route left->right.
 // Side tracking: camera glides with him (x follows chevalAt, smoothed).
 const S2 = (f: number) => {
@@ -298,7 +317,10 @@ const S2 = (f: number) => {
 };
 // S3 medium — Cheval examines the strange stone in his hand, dream shimmer behind.
 // Three-quarter, palace garden (empty plot) + dream glow in the background.
-const S3 = (f: number) => dolly([1.6, 1.6, 8.8], [-0.2, 1.2, 5], pushK(f, 430, 0.0012), { fov: 40 });
+// Camera a touch closer (z 8.8 -> 8.2) so the postcard + dream read. Push-in
+// gentled (0.0012 -> 0.0006): v1's push drifted his feet below the frame
+// edge by f560 (harness STRICT fail).
+const S3 = (f: number) => dolly([1.6, 1.6, 8.2], [-0.2, 1.2, 5], pushK(f, 430, 0.0006), { fov: 40 });
 // S4 medium — Cheval walks the road collecting stones, bends to pick them up.
 // Side tracking from the south side, low angle so the road leads to him.
 const S4 = (f: number) => {
@@ -306,30 +328,44 @@ const S4 = (f: number) => {
   return dolly([at.x - 0.5, 1.7, 9.6], [at.x + 0.3, 1.1, 5], pushK(f, 700, 0.0004), { fov: 44 });
 };
 // S5 two-shot doubt — neighbours laugh + point at Cheval with his wheelbarrow.
-// Eye-level, Cheval left, neighbours right, village behind.
-const S5 = (f: number) => dolly([-1.8, 1.8, 9.4], [0.2, 1.2, 5.2], pushK(f, 980, 0.001), { fov: 44 });
+// Eye-level, Cheval left, neighbours right, village behind. Push-in gentled
+// (0.001 -> 0.0004) so the parked barrow is not shoved off the right edge.
+const S5 = (f: number) => dolly([-1.8, 1.8, 9.4], [0.2, 1.2, 5.2], pushK(f, 980, 0.0004), { fov: 44 });
 // S6 side tracking — Cheval pushes the wheelbarrow along the road (MAJU).
 // Dead side-on (cos viewOf = 0) so the stride + the barrow read clearly.
+// v1 BUG: look x = Cheval x put the wheel (+1.4 m) outside the frame.
+// Look/pos shifted +0.45 m right: Cheval left-third, wheel in frame.
 const S6 = (f: number) => {
   const at = chevalAt(f);
-  return dolly([at.x, 1.6, 9.8], [at.x, 1.1, 5], pushK(f, 1180, 0.0004), { fov: 42 });
+  return dolly([at.x + 0.45, 1.6, 9.8], [at.x + 0.45, 1.1, 5], pushK(f, 1180, 0.0004), { fov: 42 });
 };
-// S7 night — Cheval builds the first wall by oil-lamp light. Low angle, lamp glow.
-// Palace tier1 (low wall) behind him at z -4.2..-9.
-const S7 = (f: number) => dolly([1.8, 1.5, 0.8], [-0.3, 1.1, -4.5], pushK(f, 1300, 0.001), { fov: 44 });
+// S7 night — Cheval builds the first wall by oil-lamp light. v1 BUG: camera
+// sat south of him while he faced it, hammer static. Now the camera sits
+// EAST of him (pos x 3.6, z -4.2) looking west-north at the wall face, so
+// his side profile faces the wall (screen-right = toward the wall, z -7.5);
+// he stands at the wall base (z -6.6, 0.9 m from the face). Look raised
+// (y 1.55) so the wall top reads instead of cropping.
+const S7 = (f: number) => dolly([3.6, 1.65, -4.2], [-0.6, 1.45, -6.9], pushK(f, 1300, 0.001), { fov: 44 });
 // S8 crane up — the palace GROWS: camera rises + pulls back as towers rise.
 // Signature move of this video (crane up = release/hero moment).
 const S8a = (f: number) => dolly([-4, 2.5, 13], [0, 2.2, -9], pushK(f, 1440, 0.0006), { fov: 56 });
 const S8b = (f: number) => dolly([-2.5, 5.0, 17], [0, 3.2, -9], pushK(f, 1440, 0.0006), { fov: 58 });
 // S9 golden reveal — finished palace, wide low angle, Cheval old stands proud.
 // Low angle makes the 10 m palace tower over the frame (hero shot).
-const S9 = (f: number) => dolly([-5, 2.0, 17], [0, 3.6, -9], pushK(f, 1650, 0.0005), { fov: 58 });
+// Pulled back (z 17 -> 19.5) so the left wing no longer crops at the edge.
+const S9 = (f: number) => dolly([-4.2, 2.2, 19.5], [-0.5, 3.6, -9], pushK(f, 1650, 0.0005), { fov: 58 });
 // S10 medium — tourists crowd in front of the palace, old Cheval among them.
-// Camera looks down the palace axis (look x +0.8, z -2.5) so the palace centre
+// Camera looks down the palace axis (look x +0.6, z -2.5) so the palace centre
 // sits in frame behind the crowd, not off to the right.
-const S10 = (f: number) => dolly([3.2, 2.2, 9.5], [0.8, 1.5, -2.5], pushK(f, 1820, 0.0008), { fov: 50 });
+// Pulled back (z 9.5 -> 11.0, look y 1.9) so the spire top stays in frame.
+const S10 = (f: number) => dolly([3.2, 2.4, 11.0], [0.6, 1.9, -2.5], pushK(f, 1820, 0.0008), { fov: 50 });
 // S11 finale golden — CU old Cheval faces the camera, palace behind, end card.
-const S11 = (f: number) => dolly([0.6, 1.6, 6.2], [0, 1.3, 1.5], pushK(f, 2010, 0.0012), { fov: 40 });
+// v1 BUG: Cheval only ~34% (camera 4.7 m away; drawn figure is 1.46 m, not
+// 2.0 m). Moved to ~3.5 m: Cheval 58-59%, head top just below the end-card
+// panel (bottom ~y531) with feet at the bottom edge — 60-70% is impossible
+// without the head sliding behind the end card, so 58-59% is the CU maximum
+// with the card untouched. Push-in nearly flat (0.0003) for the same reason.
+const S11 = (f: number) => dolly([0.4, 1.42, 5.0], [0, 1.27, 1.5], pushK(f, 2010, 0.0003), { fov: 40 });
 
 const CAMS: Record<number, Key[]> = {
   1: [{ f: 0, s: S1 }],
