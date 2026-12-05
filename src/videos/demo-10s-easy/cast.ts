@@ -577,15 +577,22 @@ const sparkFx = (f: number, out: Stage) => {
     // V2 FIX (parent 5 Des 2026 ~19:42 WIB): v1 spark started at size 0 on
     // the impact frame (invisible at the hit) and the second offset burst
     // floated up-right of the bar, reading as a disconnected star at the
-    // frame edge. Now ONE burst, EXACTLY at the contact point (ANVIL_X,
-    // 0.8, ANVIL_Z — verified on-screen at (566,747) macro-A f150), already
-    // 55% size on the impact frame, full at u=0.25, fading after. No offset
-    // second burst.
+    // frame edge. Now ONE burst, already 55% on the impact frame, full at
+    // u=0.25, fading after. No offset second burst.
+    // V3 FIX (verifikasi v2 5 Des 2026 ~20:00 WIB): the v2 burst at the bar
+    // centre (0.4,0.8,0.3) did NOT read — yellow "#ffd23a" rays ON the
+    // yellow-white glowing bar = zero contrast (the v1 offset burst only
+    // showed because it sat against the grey wall). Now the burst sits at
+    // the HAMMER's real strike point (bar's left end, x 0.22 — where the
+    // drawn hammer head lands in f183/f255/f279), 0.15 m ABOVE the bar so
+    // it reads against the dark anvil + grey wall, in near-WHITE "#fff8d0"
+    // (sparks are white-hot, not bar-yellow) and BIGGER (1.1 m). It still
+    // erupts FROM the contact point on every strike frame.
     const sc = u < 0.25 ? 0.55 + 0.45 * (u / 0.25) : 1 - (u - 0.25) / 0.75;
     out.fx.push({
       key: `spark${s}_${Math.round(u * 8)}`, cw: 300, ch: 300,
-      draw: (p) => fxBurst(p, 0.6, "#ffd23a", 12, 30, 150),
-      x: ANVIL_X, y: 0.8, z: ANVIL_Z, w: 0.9 * sc + 0.15, h: 0.9 * sc + 0.15, soft: true,
+      draw: (p) => fxBurst(p, 0.6, "#fff8d0", 12, 30, 150),
+      x: ANVIL_X - 0.18, y: 0.95, z: ANVIL_Z, w: 1.1 * sc + 0.2, h: 1.1 * sc + 0.2, soft: true,
     });
   }
 };
