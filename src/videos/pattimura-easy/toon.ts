@@ -69,7 +69,12 @@ export const townsfolk = (v = 0): Outfit => {
   // FIXED 5 Des 2026: male townsfolk wore a tall black TOPHAT and read as Dutch
   // soldiers at the secret Saniri oath and in the run — a Maluku villager/fighter
   // wears a cap, never a tophat. (Dutch keep their black shako.)
-  return v % 2 ? { ...o, hat: "bonnet", dress: ["#d9a441", "#c25a7a", "#5a8fc2"][v % 3] } : { ...o, hat: "cap" };
+  // BUGFIX 5 Des 2026 ~18:35 WIB: the cap had NO cap colour — hatOn does
+  // mul(o.cap!) which threw "Cannot read properties of undefined (reading
+  // 'slice')" on every frame with a male townsfolk, killing GitHub run
+  // 47513128708 (17/20 chunks). Earthy woven-cloth cap, varied by seed.
+  const caps = ["#6a4a2f", "#4a3a2a", "#5a4a3a", "#3a4a3f"];
+  return v % 2 ? { ...o, hat: "bonnet", dress: ["#d9a441", "#c25a7a", "#5a8fc2"][v % 3] } : { ...o, hat: "cap", cap: caps[v % 4] };
 };
 
 export class Pen {
@@ -399,7 +404,11 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
       const [x0, y0] = arc[arc.length - 1], [x1, y1] = arc[0];
       for (let i = 1; i < 6; i++) arc.push([x0 + ((x1 - x0) * i) / 6, y0 + ((y1 - y0) * i) / 6 + (i % 2 ? 4 * u : 0)]);
     }
-    const col = o.hat === "cap" ? o.cap! : o.hair!;
+    // BUGFIX 5 Des 2026 ~18:35 WIB: never trust the non-null assertion — an
+    // outfit with hat "cap"/"hair" but no colour crashed 17/20 GitHub chunks
+    // (run 47513128708). Fall back to cloth brown so one missing field can
+    // never kill a render again.
+    const col = (o.hat === "cap" ? o.cap : o.hair) ?? "#5a4a3a";
     p.shadedFill(arc, col, mul(col, SH_FELT), light, H.a, 0.35);
     p.poly(arc, null, ow);
     if (o.hat === "hair") {
