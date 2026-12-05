@@ -189,7 +189,7 @@ export function buildBus(bodyCol: string = BUS.bodyCol): THREE.Group {
   const dark = lam("busDark", () => ({ color: "#2a2a30" }));
   const chrome = lam("busChrome", () => ({ color: "#c8ccd2" }));
   const tyre = lam("busTyre", () => ({ color: "#141416" }));
-  const seatM = lam("busSeat", () => ({ color: "#5a4a6a" })); // v2: ungu muted (v1 #7a4a8a terlalu mencolok di balik penumpang)
+  const seatM = lam("busSeat", () => ({ color: "#6e4a7d" })); // v5.1: ungu lebih jenuh dari v2 #5a4a6a (di bawah cahaya siang v2 terbaca abu-abu seperti tembok, bukan jok) — masih di bawah v1 #7a4a8a yang terlalu mencolok
   const lightF = lam("busLightF", () => ({ color: "#ffe9a8" }));
   const lightR = lam("busLightR", () => ({ color: "#c02020" }));
   const amber = lam("busAmber", () => ({ color: "#ff9d00" }));
@@ -268,12 +268,37 @@ export function buildBus(bodyCol: string = BUS.bodyCol): THREE.Group {
     add(box(0.2, 0.08, 0.04, amber), 4.4, 0.62, s * (zS + 0.01));
     add(box(0.2, 0.08, 0.04, lightR), -4.4, 0.62, s * (zS + 0.01));
   }
-  // ---- interior: lantai + kursi (di bawah pita jendela — tidak menutupi kepala) ----
+  // ---- interior: lantai + kursi (v5.1: sandaran TINGGI + headrest sopir) ----
+  // v5 (Kondo 6 Des 03:55 WIB — "kok pada mobil gak ada kursi duduk fix"):
+  // sandaran v2 (atas 1,10 m, hanya 0,05 m masuk pita jendela) TIDAK KELIHATAN
+  // di render — di CU S1/S4 cuma kotak ungu kecil terlepas di pojok kiri bawah,
+  // sopir kelihatan duduk tanpa kursi. Sandaran v5: atas 1,30 m (setinggi bahu/
+  // leher penumpang — seperti kursi bus nyata), tipis 0,08 m, muka depan tepat
+  // di punggung penumpang (s.x-0,06) = KONTAK kelihatan, tidak ada celah dan
+  // tidak menutupi badan. Kedalaman 0,18 m supaya sudut depan tidak
+  // mengangkangi tepi frustum S1/S4 (margin terukur ≥0,02 m di f899).
+  // v5.1: sandaran v5.0 (atas 1,42 + headrest 1,42..1,58) DITOLAK still f45 —
+  // slab ungu-abu naik MELEBIHI kepala sopir, terbaca seperti tembok/pilar
+  // (bukan kursi). Perbaikan: sandaran turun ke 1,30 m (bahu, di bawah dagu
+  // 1,31) + headrest jadi bantalan KECIL terpisah (y 1,30..1,50 = setinggi
+  // kepala, tidak melebihi puncak kepala) yang sedikit lebih lebar (0,10 m)
+  // dari sandaran supaya terbaca sebagai headrest.
+  // Dudukan TETAP (atas 0,68) — di balik rok bus seperti bus nyata dilihat
+  // dari luar; yang kelihatan lewat jendela adalah sandaran + headrest.
   add(box(L - 0.1, 0.1, W - 0.2, dark), 0, 0.4, 0); // lantai
   for (const s of BUS_SEATS) {
     add(box(0.45, 0.12, 0.5, seatM), s.x, 0.62, 0); // dudukan (atas y 0,68)
-    add(box(0.1, 0.42, 0.5, seatM), s.x - 0.24, 0.89, 0); // sandaran v2: 0,42 (atas 1,10 m, di bawah dagu penumpang)
+    // sandaran v5.1: DUA bantalan (jahitan di y 1,15..1,17) supaya terbaca
+    // sebagai jok empuk, bukan tembok datar — y 0,68..1,30
+    add(box(0.08, 0.47, 0.18, seatM), s.x - 0.1, 0.915, 0); // bantalan bawah
+    add(box(0.08, 0.13, 0.18, seatM), s.x - 0.1, 1.235, 0); // bantalan atas
   }
+  // headrest sopir (kursi 0): bantalan kecil di atas sandaran, di belakang
+  // kepala sopir (kepala x ~3,58..3,80, puncak ~1,50) — TIDAK melebihi puncak
+  // kepala. Sedikit lebih lebar dari sandaran (0,10 vs 0,08) supaya terbaca
+  // sebagai headrest. Sepenuhnya di dalam frustum S1 (margin kiri ≥0,06 m
+  // di f131, terukur).
+  add(box(0.1, 0.2, 0.14, seatM), 3.5, 1.4, 0); // headrest sopir: y 1,30..1,50
   // ---- setir v4.1 (Kondo 6 Des 03:04 WIB — setir HARUS lengkap + kelihatan) ----
   // v4.0: setir di (3,76, 1,28) r=0,18 — TERLALU BESAR + MENUTUPI WAJAH sopir
   // (still lokal f45: ring menutupi separuh kanan wajah; sama seperti cacat
