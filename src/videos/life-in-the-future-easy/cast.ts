@@ -13,13 +13,13 @@
 // those distances. Wajah besar, ekspresi JELAS (kaget/senyum/takut).
 import * as THREE from "three";
 import {
-  Pen, bodyFront, bodySide, townsfolk, KID, fxNote, fxBurst, fxStars, fxShadow, fxContact,
+  Pen, bodyFront, bodySide, townsfolk, KID, fxNote, fxStars, fxShadow, fxContact,
   Outfit, Expr, FrontOpts, SideOpts, RIFLEMAN, OFFICER, mix,
 } from "./toon";
 import {
   FPS, D0, SHOTS, smooth, clamp01, V3,
   HOOK_END, TODAY, CTA,
-  PLAZA_CROWD, TOKYO_FAMILY, TOKYO_POD, NY_POD,
+  PLAZA_CROWD, CROWD_NEAR, TOKYO_FAMILY, TOKYO_POD, NY_POD,
   travelerAt, copyAt, walkerAt, walkerPhase,
   scanOn, scanAt, vanishAt, BURST_FRAMES,
   SCANS, DESTROYS, GLITCHES, TWO, TRUTH, TAPS, STARS, TELL,
@@ -287,7 +287,26 @@ const scanFx = (f: number, out: Stage, px: number, pz: number) => {
 };
 /** teleport / print / glitch burst (white-blue, 3 layers like demo v3 spark):
  *  big burst + hot core + flying embers. Frames: 150 (arrive Tokyo),
- *  739 (print/destroy), 1007 (glitch). */
+ *  739 (print/destroy), 1007 (glitch).
+ *  v2: custom drawBurst on the 300x300 card (center 150,150), rays with NO
+ *  ink outline (ol 0). fxBurst() assumes a 500x500 canvas (center 250,250),
+ *  so on our 300 cards its center sat at the bottom-right corner and its
+ *  ink-outlined thin triangles read as BLACK spokes crossing the character
+ *  (v1 f680/f720). */
+const drawBurst = (p: Pen) => {
+  const c = 150;
+  for (let i = 0; i < 16; i++) {
+    const a = (i * Math.PI * 2) / 16 + 0.2;
+    const r1 = 95 + (i % 2) * 35;
+    p.poly([
+      [c + 14 * Math.cos(a - 0.10), c + 14 * Math.sin(a - 0.10)],
+      [c + r1 * Math.cos(a), c + r1 * Math.sin(a)],
+      [c + 14 * Math.cos(a + 0.10), c + 14 * Math.sin(a + 0.10)],
+    ], "#dff0ff", 0);
+  }
+  p.ell(c, c, 55, 55, "rgba(220,240,255,0.95)", 0);
+  p.ell(c, c, 26, 26, "#ffffff", 0);
+};
 const burstFx = (f: number, out: Stage) => {
   for (const s of BURST_FRAMES) {
     const u = (f - s) / 10;
@@ -297,7 +316,7 @@ const burstFx = (f: number, out: Stage) => {
     const sc = u < 0.25 ? 0.55 + 0.45 * (u / 0.25) : 1 - (u - 0.25) / 0.75;
     out.fx.push({
       key: `burst${s}_${Math.round(u * 8)}`, cw: 300, ch: 300,
-      draw: (p) => fxBurst(p, 0.6, "#dff0ff", 20, 25, 160),
+      draw: (p) => drawBurst(p),
       x: px, y: 1.2, z: pz, w: 1.6 * sc + 0.3, h: 1.6 * sc + 0.3, soft: true,
     });
     if (u < 0.5) {
@@ -322,7 +341,7 @@ const vanishFx = (f: number, out: Stage) => {
   const at = travelerAt(f);
   out.fx.push({
     key: `vanish${Math.round(v * 10)}`, cw: 300, ch: 300,
-    draw: (p) => fxBurst(p, 0.6, "#eaf4ff", 16, 25, 150),
+    draw: (p) => drawBurst(p),
     x: at.x, y: 1.2, z: at.z, w: 1.2 + v * 1.2, h: 1.2 + v * 1.2, soft: true,
   });
 };
@@ -370,7 +389,9 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
   switch (id) {
     case 1: { // HOOK: traveler + coffee at the NY pod, then stepping out in Tokyo
       traveler(cam, t, f, out, "smile", at.x, at.z);
-      if (f < 96) {
+      // v2: coffee also in S1b (f<195) — he steps out of the Tokyo pod still
+      // holding it; v1 dropped it after the f96 cut (continuity).
+      if (f < 195) {
         out.fx.push({ key: "coffee", cw: 300, ch: 300, draw: drawCoffee,
           x: at.x + 0.42, y: 1.0, z: at.z + 0.25, w: 0.4, h: 0.4, soft: false });
       }
@@ -383,13 +404,15 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
     }
     case 2: { // WIDE plaza: traveler at Tokyo door + full crowd
       traveler(cam, t, f, out, "smile", at.x, at.z);
-      PLAZA_CROWD.forEach(([x, z], k) => villager(cam, t, f, out, k, x, z, k % 3 === 0 ? "grin" : "neutral"));
+      // v2: CROWD_NEAR (was PLAZA_CROWD — x -9..9 fell outside the 9:16
+      // frustum, v1 wide showed only 3 people, two half-cut).
+      CROWD_NEAR.forEach(([x, z], k) => villager(cam, t, f, out, k, x, z, k % 3 === 0 ? "grin" : "neutral"));
       break;
     }
     case 3: { // MEDIUM: crowds use the pods — 4 walkers walk IN (MAJU)
       traveler(cam, t, f, out, "neutral", at.x, at.z);
       for (let k = 0; k < 4; k++) walker(cam, t, f, out, k);
-      PLAZA_CROWD.slice(0, 8).forEach(([x, z], k) => villager(cam, t, f, out, 20 + k, x, z, "neutral"));
+      CROWD_NEAR.slice(0, 8).forEach(([x, z], k) => villager(cam, t, f, out, 20 + k, x, z, "neutral"));
       break;
     }
     case 4: { // MACRO scan: traveler inside NY pod, scan descends, then VANISHES
@@ -434,7 +457,9 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
     }
     case 10: { // FINALE golden: traveler faces the camera, asks the question
       traveler(cam, t, f, out, f < 1662 ? "neutral" : "smile", at.x, at.z);
-      PLAZA_CROWD.slice(0, 4).forEach(([x, z], k) => villager(cam, t, f, out, 50 + k, x, z, "neutral"));
+      // v2: CROWD_NEAR (was PLAZA_CROWD slice — all four stood outside the
+      // narrow frustum, v1 finale showed no crowd at all).
+      CROWD_NEAR.slice(0, 4).forEach(([x, z], k) => villager(cam, t, f, out, 50 + k, x, z, "neutral"));
       break;
     }
     default: break;

@@ -67,6 +67,13 @@ export const PLAZA_CROWD: [number, number][] = [
   [-7, 3], [-5, 5], [-1, 4], [1.5, 5], [5, 3.5], [7, 5], [-8.5, 1], [8.5, 1.5],
   [-4, 7], [4, 7.5], [-9, 6], [9, 6.5],
 ];
+// NARROW-FRAME crowd (S2/S3/S10 wides): 9:16 is too narrow for PLAZA_CROWD
+// (x -9..9 falls outside the frustum — v1 wides showed only 2-3 people).
+// These 12 stand x -3.2..3.4, z 1..6.5, so the wides actually look crowded.
+export const CROWD_NEAR: [number, number][] = [
+  [-2.8, 2.5], [-1.5, 4], [0.5, 3], [-0.5, 5.5], [2, 4.5], [3, 2],
+  [-3.2, 4.5], [1.8, 6], [2.8, 5.5], [-2, 6.5], [-0.2, 1.5], [3.4, 3.8],
+];
 // Tokyo family welcoming the copy (S5)
 export const TOKYO_FAMILY: [number, number][] = [[5.2, 0.5], [1.6, 1.2], [5.8, 2.2]];
 
@@ -211,17 +218,21 @@ export const travelerAt = (f: number): CharState => ({
 /** the COPY (second traveler): at the Tokyo door in S5/S9; at the NY pod door
  *  in S6/S7 (the glitch double); hidden elsewhere (cast only draws him S5-S9). */
 export const copyAt = (f: number): CharState => {
-  if (f >= 956 && f < 1293) return { x: -3.2, y: 0, z: -0.9, mode: "stand" };
+  // v2: -2.95 (was -3.2) — closer to the traveler so the S7 two-shot fits
+  // both men fully in the narrow 9:16 frame.
+  if (f >= 956 && f < 1293) return { x: -2.95, y: 0, z: -0.9, mode: "stand" };
   return { x: 3.2, y: 0, z: -0.6, mode: "stand" };
 };
 /** walkers entering the pods in S3 (MAJU along a path, not treadmill):
  *  W0/W1 -> NY pod, W2/W3 -> Tokyo pod. */
 export const walkerAt = (i: number, f: number): CharState => {
+  // v2: start x ±4.5/±5 (was ±6/±7) — walkers mid-path used to be outside
+  // the narrow 9:16 frustum, so S3 showed almost nobody walking.
   const paths: { x0: number; z0: number; x1: number; z1: number; f0: number; f1: number }[] = [
-    { x0: -6, z0: 2, x1: -3.2, z1: -0.6, f0: 400, f1: 500 },
-    { x0: -7, z0: 3.5, x1: -3.2, z1: -0.6, f0: 440, f1: 540 },
-    { x0: 6, z0: 2, x1: 3.2, z1: -0.6, f0: 410, f1: 510 },
-    { x0: 7, z0: 3.5, x1: 3.2, z1: -0.6, f0: 450, f1: 550 },
+    { x0: -4.5, z0: 2, x1: -3.2, z1: -0.6, f0: 400, f1: 500 },
+    { x0: -5, z0: 3.5, x1: -3.2, z1: -0.6, f0: 440, f1: 540 },
+    { x0: 4.5, z0: 2, x1: 3.2, z1: -0.6, f0: 410, f1: 510 },
+    { x0: 5, z0: 3.5, x1: 3.2, z1: -0.6, f0: 450, f1: 550 },
   ];
   const p = paths[i];
   const u = clamp01((f - p.f0) / (p.f1 - p.f0));
@@ -308,17 +319,29 @@ const S1a = (f: number) => dolly([-1.6, 1.7, 3.6], [-3.1, 1.25, -1.0], pushK(f, 
 // S1b cut f96 — traveler steps OUT of the Tokyo pod ("one second later").
 const S1b = (f: number) => dolly([4.8, 1.7, 3.6], [3.1, 1.25, -1.0], pushK(f, 96, 0.0015), { fov: 40 });
 // S2 wide — whole plaza, both pods, two skylines, crowd.
-const S2 = (f: number) => dolly([-9, 3.5, 12], [0, 1.5, -2], pushK(f, 195, 0.001), { fov: 52 });
+// v2: more frontal (was x -9 oblique — traveler hid behind the Tokyo pod post)
+// + fov 56 so the NEW YORK sign fits fully in frame.
+const S2 = (f: number) => dolly([-6.3, 3.8, 14.5], [0.3, 1.4, -2], pushK(f, 195, 0.0004), { fov: 58 });
 // S3 medium — crowd using the pods, walkers entering.
-const S3 = (f: number) => dolly([0, 2.4, 11], [0, 1.2, -1.5], pushK(f, 400, 0.0008), { fov: 56 });
+// v2: pulled back + fov 60 (was fov 56 at z 11 — the NY pod + walker W0 were
+// half-clipped at the left edge, NEW YORK sign cut).
+// v2c: rig shifted LEFT 1.0 + z 12.5 — looking right pushes the world LEFT in
+// frame (v2b had the direction backwards: look x +0.3 moved the sign further out).
+const S3 = (f: number) => dolly([-0.3, 2.4, 12.5], [-0.3, 1.2, -1.5], pushK(f, 400, 0.0004), { fov: 60 });
 // S4 macro scan — traveler inside the NY pod, scan line descends.
 const S4 = (f: number) => dolly([-0.6, 1.6, 2.6], [-3.2, 1.15, -1.5], pushK(f, 562, 0.001), { fov: 38 });
 // S5 medium Tokyo — copy steps out, grinning, family welcomes.
 const S5 = (f: number) => dolly([5.6, 1.7, 3.4], [3.2, 1.25, -1.0], pushK(f, 792, 0.0012), { fov: 40 });
 // S6 wide rainy night — glitch: copy in Tokyo + original still at NY pod.
-const S6 = (f: number) => dolly([-8, 3.2, 10], [0, 1.2, -1.5], pushK(f, 956, 0.001), { fov: 50, roll: 0.05 });
+// v2: shifted right + fov 54 (was fov 50 — NEW YORK sign cut, right-edge man half-clipped).
+// v2c: z 12.5 + fov 60 (was z 10.5 fov 54) — pull back + widen so BOTH the
+// NEW YORK sign (left) and the Tokyo pod (right) fit; translate alone could
+// not fit both. Slow creep 0.0004 kept (old 0.001 drifted the sign out).
+const S6 = (f: number) => dolly([-7.4, 3.2, 12.5], [0.6, 1.2, -1.5], pushK(f, 956, 0.0004), { fov: 60, roll: 0.05 });
 // S7 two-shot — two identical travelers face each other at the NY pod.
-const S7 = (f: number) => dolly([-2.6, 1.5, 3.4], [-2.6, 1.3, -0.8], pushK(f, 1147, 0.0015), { fov: 42 });
+// v2: pulled back to z 4.6 + fov 48 (was z 3.4 fov 42 — BOTH men were half-cut
+// at the left/right edges, faces sliced). Midpoint x -2.48 = between -2.0 and -2.95.
+const S7 = (f: number) => dolly([-2.48, 1.5, 4.6], [-2.48, 1.3, -0.8], pushK(f, 1147, 0.0015), { fov: 48 });
 // S8 CU — NY man alone in the rain, understands the truth.
 const S8 = (f: number) => dolly([-0.8, 1.6, 3.6], [-2.2, 1.35, -0.6], pushK(f, 1293, 0.0012), { fov: 40 });
 // S9 medium Tokyo — copy grins, taps phone, five stars.
