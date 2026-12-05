@@ -165,7 +165,8 @@ export interface BusUserData {
  * tanah (pusat roda y = jari-jari).
  *
  * JENDELA = LUBANG BENAR (bukan panel kaca buram): badan bus dibangun dari
- * panel — rok bawah (y 0,35..1,05) + atap (y 2,00..2,42 + tutup melengkung
+ * panel — rok bawah v6 (y 0,35..1,05, panel extrude dgn BUKAAN ARCH r 0,58 +
+ * kolong gelap) + atap (y 2,00..2,42 + tutup melengkung
  * 2,42..2,56) + PILAR antar jendela (8 jendela/sisi, lebar 0,95 m, pilar
  * 0,19 m) + kaca depan/belakang juga lubang berbingkai. Penumpang (kartu 2D
  * skala 0,55, z = 0 di tengah bus) TERLIHAT dari luar lewat lubang; tidak
@@ -179,14 +180,18 @@ export interface BusUserData {
  * kolom, bundar utuh di tangan sopir — tanpa dasbor: dasbor dihapus v3
  * karena berkedip di CU S1 dan diukur tidak BISA penuh di dalam frustum
  * S1, lihat catatan di bawah), spion di lengan, lampu depan bulat + grille
- * + bemper, lampu peringatan kuning/merah, papan trayek, lis hitam
- * (rub strip) di rok, lengkung roda (arch trim) di atas tiap roda, lampu
- * penanda samping, lampu belakang merah.
+ * + bemper HITAM v6 + strip kuning + mud flap, lampu peringatan kuning/merah,
+ * papan trayek, lis hitam (rub strip 3 lapis, tersegmentasi di arch) di rok,
+ * lengkung roda (arch trim r 0,62 di z=±1,30) di atas tiap roda, lampu
+ * penanda samping, lampu belakang merah. v6: rok bawah BUKAN kotak solid —
+ * panel extrude dgn bukaan arch + kolong gelap (sasis), kursi SATU bantalan
+ * rebah 6° + tepi atas membulat (bukan tumpukan balok).
  */
 export function buildBus(bodyCol: string = BUS.bodyCol): THREE.Group {
   const g = new THREE.Group();
   const body = lam("busBody" + bodyCol, () => ({ color: bodyCol }));
   const dark = lam("busDark", () => ({ color: "#2a2a30" }));
+  const underM = lam("busUnder", () => ({ color: "#4a4a52" })); // v6.1: kolong abu-abu gelap (bukan hitam pekat) — di CU S1/S4 kolong yang terlihat lewat arch jauh harus terbaca sebagai ruang (ban hitam di atas abu-abu + trim), bukan void hitam; dari luar (S2) tetap terbaca bayangan/kolong gelap seperti foto
   const chrome = lam("busChrome", () => ({ color: "#c8ccd2" }));
   const tyre = lam("busTyre", () => ({ color: "#141416" }));
   const seatM = lam("busSeat", () => ({ color: "#6e4a7d" })); // v5.1: ungu lebih jenuh dari v2 #5a4a6a (di bawah cahaya siang v2 terbaca abu-abu seperti tembok, bukan jok) — masih di bawah v1 #7a4a8a yang terlalu mencolok
@@ -202,15 +207,52 @@ export function buildBus(bodyCol: string = BUS.bodyCol): THREE.Group {
   };
   const box = (w: number, h: number, d: number, mat: THREE.Material) =>
     new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
-  // ---- rok bawah (di bawah pita jendela) + atap (di atas pita jendela) ----
-  add(box(L, 0.7, W, body), 0, 0.7, 0); // y 0,35..1,05
+  // ---- rok bawah v6 (Kondo 6 Des 04:40 WIB — "bawahnya datar"): BUKAN lagi
+  // kotak solid — dua panel samping dgn BUKAAN ARCH setengah lingkaran
+  // (ExtrudeGeometry, r 0,58, pusat = as roda) seperti foto bus asli
+  // (REFERENCES.md): ban atas MASUK ke dalam bukaan, kolong GELAP di baliknya.
+  const ARCH_R = 0.58; // jari-jari bukaan arch (foto: 1,31 × jari-jari ban)
+  const skirtShape = new THREE.Shape();
+  skirtShape.moveTo(x0, 0.35);
+  skirtShape.lineTo(-BUS.wheelX - ARCH_R, 0.35);
+  skirtShape.absarc(-BUS.wheelX, BUS.wheelR, ARCH_R, Math.PI, 0, true);
+  skirtShape.lineTo(BUS.wheelX - ARCH_R, 0.35);
+  skirtShape.absarc(BUS.wheelX, BUS.wheelR, ARCH_R, Math.PI, 0, true);
+  skirtShape.lineTo(x1, 0.35);
+  skirtShape.lineTo(x1, 1.05);
+  skirtShape.lineTo(x0, 1.05);
+  skirtShape.closePath();
+  const skirtGeo = new THREE.ExtrudeGeometry(skirtShape, { depth: 0.05, bevelEnabled: false });
+  const skirtF = new THREE.Mesh(skirtGeo, body);
+  skirtF.position.set(0, 0, zS - 0.05); // muka luar z=+1,20
+  skirtF.castShadow = true;
+  g.add(skirtF);
+  const skirtB = new THREE.Mesh(skirtGeo, body);
+  skirtB.rotation.y = Math.PI;
+  skirtB.position.set(0, 0, -(zS - 0.05)); // muka luar z=-1,20
+  skirtB.castShadow = true;
+  g.add(skirtB);
+  // panel penutup depan/belakang bawah (rok solid lama juga menutup muka ini)
+  add(box(0.05, 0.7, W - 0.04, body), x1 - 0.05, 0.7, 0); // muka depan y 0,35..1,05
+  add(box(0.05, 0.7, W - 0.04, body), x0 + 0.05, 0.7, 0); // muka belakang
+  // kolong gelap: sasis/chassis (pita gelap di bawah rok antar roda + rongga
+  // gelap di dalam tiap arch — seperti foto; menjorok 0,15 m dari tiap sisi)
+  add(box(L - 0.2, 0.7, W - 0.3, underM), 0, 0.6, 0); // y 0,25..0,95
   add(box(L, 0.42, W, body), 0, 2.21, 0); // y 2,00..2,42
   add(box(L - 0.15, 0.14, W - 0.35, body), 0, 2.49, 0); // tutup atap melengkung (y 2,42..2,56)
   add(box(L, 0.05, W + 0.04, dark), 0, 2.44, 0); // lis atap
   add(box(2.4, 0.16, 1.3, chrome), -0.5, 2.62, 0); // pod AC di atap
-  // ---- lis hitam (rub strip) di rok — garis horizontal khas bus sekolah ----
-  add(box(L, 0.08, W + 0.02, dark), 0, 1.0, 0);
-  add(box(L, 0.06, W + 0.02, dark), 0, 0.48, 0);
+  // ---- lis hitam (rub strip) di rok — 3 lapis seperti foto bus sekolah:
+  // tebal di bawah jendela + tipis tengah + tipis tepi bawah. v6:
+  // TERSEGMENTASI — berhenti di bukaan arch (strip penuh akan memotong
+  // melintasi roda). gap = setengah lebar bukaan arch pada y strip + margin.
+  const rubSeg = (y: number, h: number, gap: number) => {
+    const segs: [number, number][] = [[x0, -BUS.wheelX - gap], [-BUS.wheelX + gap, BUS.wheelX - gap], [BUS.wheelX + gap, x1]];
+    for (const [a, b] of segs) add(box(b - a, h, W + 0.02, dark), (a + b) / 2, y, 0);
+  };
+  rubSeg(0.98, 0.14, 0.3); // tebal bawah jendela (y 0,91..1,05)
+  rubSeg(0.7, 0.05, 0.55); // tengah
+  rubSeg(0.4, 0.05, 0.6); // tepi bawah
   // ---- pilar antar jendela, kedua sisi (pita jendela y 1,05..2,00 TERBUKA) ----
   // Sisi kamera (+z): 8 jendela sejajar kursi; zona pintu depan (x 4,15..4,80)
   // TIDAK berjendela — pintunya di sana. Sisi jauh (-z): panel penuh di zona
@@ -255,14 +297,18 @@ export function buildBus(bodyCol: string = BUS.bodyCol): THREE.Group {
     add(box(0.3, 0.05, 0.05, dark), x1 - 0.1, 1.62, s * 1.18); // lengan spion
     add(box(0.06, 0.3, 0.18, dark), x1 + 0.02, 1.6, s * 1.32); // spion
   }
-  add(box(0.12, 0.16, W + 0.1, chrome), x1 + 0.02, 0.42, 0); // bumper depan
+  // v6: bemper HITAM chunky + strip kuning (foto: bemper hitam tebal, strip
+  // kuning di tepi bawah) — chrome tipis v5 tidak seperti bus asli.
+  add(box(0.14, 0.22, W + 0.16, dark), x1 + 0.03, 0.4, 0); // bemper depan y 0,29..0,51
+  add(box(0.15, 0.04, W + 0.18, body), x1 + 0.03, 0.31, 0); // strip kuning bawah
   // ---- muka belakang (x = -4,8): kaca belakang = LUBANG berbingkai ----
   for (const s of [-1, 1] as const) {
     add(box(0.06, 0.95, 0.25, body), x0 + 0.03, 1.525, s * 1.02); // pilar belakang
     add(box(0.06, 0.2, 0.3, lightR), x0 - 0.02, 0.78, s * 0.75); // lampu belakang merah
     add(box(0.06, 0.1, 0.22, amber), x0 - 0.02, 0.98, s * 0.75); // lampu sein belakang
   }
-  add(box(0.1, 0.16, W + 0.1, chrome), x0 - 0.02, 0.42, 0); // bumper belakang
+  add(box(0.14, 0.22, W + 0.16, dark), x0 - 0.03, 0.4, 0); // bemper belakang y 0,29..0,51
+  add(box(0.15, 0.04, W + 0.18, body), x0 - 0.03, 0.31, 0); // strip kuning bawah
   // ---- lampu penanda samping (amber, di rok dekat ujung) ----
   for (const s of [-1, 1] as const) {
     add(box(0.2, 0.08, 0.04, amber), 4.4, 0.62, s * (zS + 0.01));
@@ -285,20 +331,43 @@ export function buildBus(bodyCol: string = BUS.bodyCol): THREE.Group {
   // dari sandaran supaya terbaca sebagai headrest.
   // Dudukan TETAP (atas 0,68) — di balik rok bus seperti bus nyata dilihat
   // dari luar; yang kelihatan lewat jendela adalah sandaran + headrest.
-  add(box(L - 0.1, 0.1, W - 0.2, dark), 0, 0.4, 0); // lantai
+  add(box(L - 0.1, 0.1, W - 0.2, underM), 0, 0.4, 0); // lantai (abu-abu gelap v6.2 — di CU S1/S4 lantai kabin yang terlihat lewat jendela harus terbaca sebagai lantai, bukan void hitam; dari luar tidak kelihatan karena di bawah pita jendela)
+  // v6 (Kondo 6 Des 04:40 WIB — kursi sopir v5 "masih kotak-kotak, tumpukan
+  // balok ungu"): sandaran SATU bantalan + rebah 6° + tepi atas MEMBULAT,
+  // mengikuti foto kursi bus asli (REFERENCES.md: sandaran tinggi, rebah,
+  // tepi atas membulat, jahitan). Posisi/ukuran TIDAK berubah dari v5.1
+  // (dudukan atas 0,68; sandaran atas ~1,29 di bawah dagu 1,31; muka depan
+  // di s.x-0,06 = kontak punggung — pelajaran v5.0: sandaran di atas dagu
+  // terbaca tembok). Grup diputar di alas supaya bawah tetap kontak.
+  const seatBack = (baseX: number, baseY: number, topY: number, w: number, t: number) => {
+    const grp = new THREE.Group();
+    grp.position.set(baseX, baseY, 0);
+    grp.rotation.z = 0.105; // rebah 6° (atas ke -x)
+    const h = topY - baseY - t / 2; // tinggi kotak (tutup bulat menambah t/2)
+    const back = new THREE.Mesh(new THREE.BoxGeometry(t, h, w), seatM);
+    back.position.set(0, h / 2, 0);
+    back.castShadow = true;
+    grp.add(back);
+    if (h > 0.3) {
+      const seam = new THREE.Mesh(new THREE.BoxGeometry(t + 0.005, 0.02, w + 0.005), dark);
+      seam.position.set(0, 0.48, 0); // jahitan di y dunia ~1,16
+      grp.add(seam);
+    }
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(t / 2, t / 2, w, 10), seatM);
+    cap.rotation.x = Math.PI / 2; // sumbu z — tepi atas membulat
+    cap.position.set(0, h, 0);
+    cap.castShadow = true;
+    grp.add(cap);
+    g.add(grp);
+  };
   for (const s of BUS_SEATS) {
     add(box(0.45, 0.12, 0.5, seatM), s.x, 0.62, 0); // dudukan (atas y 0,68)
-    // sandaran v5.1: DUA bantalan (jahitan di y 1,15..1,17) supaya terbaca
-    // sebagai jok empuk, bukan tembok datar — y 0,68..1,30
-    add(box(0.08, 0.47, 0.18, seatM), s.x - 0.1, 0.915, 0); // bantalan bawah
-    add(box(0.08, 0.13, 0.18, seatM), s.x - 0.1, 1.235, 0); // bantalan atas
+    seatBack(s.x - 0.1, 0.68, 1.29, 0.18, 0.08); // sandaran: y 0,68..~1,29
   }
   // headrest sopir (kursi 0): bantalan kecil di atas sandaran, di belakang
   // kepala sopir (kepala x ~3,58..3,80, puncak ~1,50) — TIDAK melebihi puncak
-  // kepala. Sedikit lebih lebar dari sandaran (0,10 vs 0,08) supaya terbaca
-  // sebagai headrest. Sepenuhnya di dalam frustum S1 (margin kiri ≥0,06 m
-  // di f131, terukur).
-  add(box(0.1, 0.2, 0.14, seatM), 3.5, 1.4, 0); // headrest sopir: y 1,30..1,50
+  // kepala. Ikut rebah + tepi atas membulat. Sepenuhnya di dalam frustum S1.
+  seatBack(3.5, 1.3, 1.5, 0.14, 0.1); // headrest sopir: y 1,30..1,50
   // ---- setir v4.1 (Kondo 6 Des 03:04 WIB — setir HARUS lengkap + kelihatan) ----
   // v4.0: setir di (3,76, 1,28) r=0,18 — TERLALU BESAR + MENUTUPI WAJAH sopir
   // (still lokal f45: ring menutupi separuh kanan wajah; sama seperti cacat
@@ -366,14 +435,18 @@ export function buildBus(bodyCol: string = BUS.bodyCol): THREE.Group {
     }
     g.add(wg);
     wheels.push({ m: wg, r: BUS.wheelR });
-    // lengkung roda (arch trim): setengah torus gelap di permukaan bodi,
-    // mengelilingi bagian atas roda — seperti bus nyata
-    const arch = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.05, 8, 20, Math.PI), dark);
-    arch.position.set(wx, BUS.wheelR, wz + (wz > 0 ? 0.01 : -0.01));
+    // v6: lengkung roda (arch trim / fender flare): setengah torus HITAM
+    // r 0,62 di z=±1,30 (sejajar muka luar ban 1,33) — menonjol dari panel
+    // seperti foto; v5 (r 0,56 di z=±1,21) terkubur di belakang muka ban.
+    const arch = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.05, 8, 20, Math.PI), dark);
+    arch.position.set(wx, BUS.wheelR, wz + (wz > 0 ? 0.1 : -0.1));
     // TANPA rotasi: torus sudah di bidang XY menghadap ±z (sisi bus), busur
     // 0..π = setengah atas roda — persis lengkung roda bus nyata.
     arch.castShadow = true;
     g.add(arch);
+    // v6: mud flap karet di belakang roda (foto wheel-arch-2: flap abu-abu
+    // menggantung hampir menyentuh tanah, di belakang ban).
+    add(box(0.04, 0.3, 0.2, dark), wx - 0.55, 0.19, wz); // y 0,04..0,34
   }
   g.traverse((o) => o.layers.set(NOINK));
   g.userData = { wheels, seats: BUS_SEATS } as BusUserData;
