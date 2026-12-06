@@ -123,9 +123,13 @@ export const buildPainkillers = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [
   // bloodstream
   const vesselM = lam("pkVessel", () => ({ color: "#a01828", side: THREE.BackSide }));
   const vesselDarkM = lam("pkVesselDark", () => ({ color: "#7a1220", side: THREE.BackSide }));
+  // v2r2: the tunnel mouth cap MUST be FrontSide — v2's cap reused the
+  // BackSide vesselDarkM, so from the camera (south of it) it was culled
+  // and the grey lab wall + floor showed straight through the mouth.
+  const mouthCapM = lam("pkMouthCap", () => ({ color: "#7a1220" }));
   const cellM = lam("pkCell", () => ({ color: "#d21f26" }));
   const cellDarkM = lam("pkCellDark", () => ({ color: "#a01820" }));
-  const lightEndM = lam("pkLightEnd", () => ({ color: "#fff2cc", emissive: "#ffdf8a", emissiveIntensity: 2.4 }));
+  const lightEndM = lam("pkLightEnd", () => ({ color: "#fff2cc", emissive: "#ffdf8a", emissiveIntensity: 1.0 }));
   // factory
   const factoryFloorM = lam("pkFactoryFloor", () => ({ color: "#c8c8c4" }));
   const factoryWallM = lam("pkFactoryWall", () => ({ color: "#b8c4cc" }));
@@ -149,11 +153,16 @@ export const buildPainkillers = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [
   // mind space
   const mindFloorM = lam("pkMindFloor", () => ({ color: "#141a2e" }));
   const mindWallM = lam("pkMindWall", () => ({ color: "#1a2040" }));
-  const pedestalM = lam("pkPedestal", () => ({ color: "#232a48" }));
+  const pedestalM = lam("pkPedestal", () => ({ color: "#3a4260" }));
   const ringGlowM = lam("pkRingGlow", () => ({ color: "#4a7ad8", emissive: "#3a6ad8", emissiveIntensity: 1.6 }));
   // stomach
   const stomachM = lam("pkStomach", () => ({ color: "#d8707a", side: THREE.BackSide }));
   const rugaeM = lam("pkRugae", () => ({ color: "#c85a68", side: THREE.BackSide }));
+  // v2: FrontSide versions — the stomach FLOOR disc (covers the grove dirt
+  // path + grass tufts inside the chamber) and the rugae fold rings near the
+  // north pole (BackSide materials render hollow on a torus/box from inside).
+  const stomachFloorM = lam("pkStomachFloor", () => ({ color: "#d8707a" }));
+  const rugaeFrontM = lam("pkRugaeFront", () => ({ color: "#c85a68" }));
   const shieldGoldM = lam("pkShieldGold", () => ({ color: "#e8c45a", emissive: "#c89a1a", emissiveIntensity: 0.5 }));
 
   // ---- local helpers ----
@@ -201,18 +210,34 @@ export const buildPainkillers = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [
       const g = new THREE.SphereGeometry(rad, 12, 9);
       b.add(g, i % 2 ? willowLeafM : leafM2, M(x + dx, dy, z + dz));
     });
-    // drooping strands: thin leaf curtains hanging from the canopy rim
+    // drooping strands: TAPERED FLAT RIBBONS of leafy green (not thin
+    // cylinders). v2 (PERBAIKAN v2): v1's thin cylinders (r 0.02) rendered as
+    // BLACK straight lines — the ink pass outlines a thin cylinder into a
+    // line, so the willow read as rain. Now each strand is a flattened
+    // tapered ribbon (0.11 m wide, leaf-green) with 3 small leaf blobs along
+    // it, so it reads as drooping leafy foliage in one still.
     for (let i = 0; i < strands; i++) {
       const a = (i / strands) * Math.PI * 2 + rr() * 0.4;
       const rad = 0.32 * h * (0.85 + rr() * 0.3);
       const sx = x + Math.cos(a) * rad, sz = z + Math.sin(a) * rad;
       const len = (0.42 + rr() * 0.18) * h;
       const top = 0.72 * h;
-      const geo = new THREE.CylinderGeometry(0.02, 0.012, len, 5);
+      const geo = new THREE.CylinderGeometry(0.055, 0.018, len, 6);
       geo.translate(0, -len / 2, 0);
       const tilt = 0.12 + rr() * 0.1;
       const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.sin(a) * tilt, 0, -Math.cos(a) * tilt));
-      b.add(geo, willowLeafM, new THREE.Matrix4().compose(V(sx, top, sz), q, V(1, 1, 1)));
+      // flatten in z (local) so the strand reads as a wide flat ribbon
+      const m4 = new THREE.Matrix4().compose(V(sx, top, sz), q, V(1, 1, 0.38));
+      b.add(geo, i % 2 ? willowLeafM : leafM2, m4);
+      // leaf blobs along the strand (flattened spheres, alternating greens)
+      for (let j = 0; j < 3; j++) {
+        const ly = top - len * (0.25 + j * 0.3);
+        const lx = sx + Math.sin(a) * tilt * (top - ly) * 0.4;
+        const lz = sz - Math.cos(a) * tilt * (top - ly) * 0.4;
+        const lg = new THREE.SphereGeometry(0.07, 8, 6);
+        b.add(lg, j % 2 ? leafM3 : willowLeafM,
+          new THREE.Matrix4().compose(V(lx, ly, lz), new THREE.Quaternion(), V(1, 1.7, 0.45)));
+      }
     }
   };
   const bush = (x: number, z: number, s: number) => {
@@ -371,8 +396,8 @@ export const buildPainkillers = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [
   // ================= WILLOW GROVE 1763 (x 14..26, z -8..6) =================
   b.add(boxGeo(V(14, -0.02, -8), V(26, 0.02, 6), 4), grassM);
   b.add(boxGeo(V(14, 0.02, -8), V(26, 0.04, 6), 4), grassDarkM);
-  // dirt path from the south to STONE's table
-  b.add(boxGeo(V(19, 0.04, 0.5), V(21, 0.06, 5.5)), dirtM);
+  // dirt path from the south to STONE's table (v2: moved west with STONE)
+  b.add(boxGeo(V(16.5, 0.04, 0.5), V(18.5, 0.06, 5.5)), dirtM);
   // pond (x 16..24, z -6..-2) + reeds + lily pads
   b.add(boxGeo(V(16, 0.04, -6), V(24, 0.06, -2)), pondM);
   b.add(boxGeo(V(17, 0.06, -5), V(23, 0.07, -3)), pondLightM);
@@ -400,7 +425,7 @@ export const buildPainkillers = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [
   for (let i = 0; i < 70; i++) {
     const gx = 14.5 + r() * 11, gz = -7.5 + r() * 13;
     if (gx > 16 && gx < 24 && gz > -6 && gz < -2) continue; // pond
-    if (gx > 19 && gx < 21 && gz > 0.5 && gz < 5.5) continue; // path
+    if (gx > 16.5 && gx < 18.5 && gz > 0.5 && gz < 5.5) continue; // path
     grassTuft(gx, gz, 1000 + i);
   }
   // rocks near the pond
@@ -414,18 +439,25 @@ export const buildPainkillers = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [
   }
   b.add(boxGeo(V(15, 0.5, 5.6), V(25, 0.58, 5.7)), woodDarkM);
   b.add(boxGeo(V(15, 0.25, 5.6), V(25, 0.32, 5.7)), woodDarkM);
-  // STONE's wooden chair + small writing table (20,1.5) + letter + ink
-  b.add(boxGeo(V(19.7, 0.45, 1.3), V(20.3, 0.5, 1.7)), woodM); // chair seat
-  b.add(boxGeo(V(19.7, 0.5, 1.65), V(20.3, 1.2, 1.72)), woodM); // chair back
-  for (const [lx, lz] of [[19.75, 1.35], [20.25, 1.35], [19.75, 1.65], [20.25, 1.65]] as const) {
+  // STONE's wooden chair + small writing table (17,0.2) + letter + ink.
+  // v2 (PERBAIKAN v2): STONE sits NORTH of the desk, facing SOUTH toward the
+  // camera — the desk (with the letter + ink) sits between him and the lens,
+  // so the "write" prop (quill in his reaching hand) reads as writing on the
+  // letter. v1 had him SOUTH of the desk, back to it. The whole setup also
+  // moved west (x 20 -> 17) so the chair sits OUTSIDE the stomach chamber
+  // (S12) — v1's chair at (20,1.5) stood inside the chamber and read as a
+  // "chair" blocking the middle COX machine in S12.
+  b.add(boxGeo(V(17.2, 0.45, 0.0), V(17.8, 0.5, 0.4)), woodM); // chair seat
+  b.add(boxGeo(V(17.2, 0.5, -0.05), V(17.8, 1.2, 0.02)), woodM); // chair back (north side)
+  for (const [lx, lz] of [[17.25, 0.05], [17.75, 0.05], [17.25, 0.35], [17.75, 0.35]] as const) {
     b.add(new THREE.CylinderGeometry(0.03, 0.03, 0.45, 6), woodDarkM, M(lx, 0.22, lz));
   }
-  b.add(boxGeo(V(19.5, 0.7, 0.5), V(20.5, 0.76, 1.0)), woodLightM); // writing table top
-  for (const [lx, lz] of [[19.55, 0.55], [20.45, 0.55], [19.55, 0.95], [20.45, 0.95]] as const) {
+  b.add(boxGeo(V(17.0, 0.7, 0.5), V(18.0, 0.76, 1.0)), woodLightM); // writing table top
+  for (const [lx, lz] of [[17.05, 0.55], [17.95, 0.55], [17.05, 0.95], [17.95, 0.95]] as const) {
     b.add(new THREE.CylinderGeometry(0.03, 0.03, 0.7, 6), woodDarkM, M(lx, 0.35, lz));
   }
-  b.add(boxGeo(V(19.75, 0.76, 0.65), V(20.25, 0.78, 0.95)), paperM); // the letter
-  b.add(new THREE.CylinderGeometry(0.05, 0.06, 0.12, 8), ironDarkM, M(20.4, 0.82, 0.6)); // ink bottle
+  b.add(boxGeo(V(17.25, 0.76, 0.65), V(17.75, 0.78, 0.95)), paperM); // the letter
+  b.add(new THREE.CylinderGeometry(0.05, 0.06, 0.12, 8), ironDarkM, M(17.9, 0.82, 0.6)); // ink bottle
 
   // ================= BAYER LAB 1899 (x -26..-14, z -8..6) =================
   b.add(boxGeo(V(-26, -0.02, -8), V(-14, 0.02, 6), 4), labFloorM);
@@ -482,25 +514,44 @@ export const buildPainkillers = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [
   const bloodGroup = new THREE.Group();
   {
     const bb = new Batch();
-    // vessel tunnel: radius 3.4, length 12 along z, centre (-20, 1.6, 18)
-    const tunnel = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.4, 12, 24, 1, true), vesselM);
+    // vessel tunnel: radius 3.4, length 16 along z, centre (-20, 1.6, 18).
+    // v2 (PERBAIKAN v2): v1 was 12 long (z 12..24) — the tracking camera
+    // (pill z + 3.0) started at z 25.4, OUTSIDE the tunnel, so the walls
+    // (BackSide) vanished and the grey lab wall + night sky leaked through
+    // the mouth. Now the tunnel spans z 10..26 and the camera stays inside
+    // it for the whole shot.
+    const tunnel = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.4, 16, 24, 1, true), vesselM);
     tunnel.rotation.x = Math.PI / 2;
     tunnel.position.set(-20, 1.6, 18);
     bloodGroup.add(tunnel);
     // wall ridges (torus rings inside the tunnel)
-    for (const rz of [14.5, 18, 21.5]) {
+    for (const rz of [13, 18, 21.5, 24.5]) {
       const ring = new THREE.Mesh(new THREE.TorusGeometry(3.35, 0.14, 8, 28), vesselDarkM);
       ring.position.set(-20, 1.6, rz);
       bloodGroup.add(ring);
     }
-    // bright light at the north end (emissive disc — bloom glows)
-    const end = new THREE.Mesh(new THREE.CircleGeometry(1.6, 24), lightEndM);
-    end.position.set(-20, 1.6, 12.1);
+    // dark red backdrop capping the north mouth (z 9.9) — v2: v1's open
+    // mouth showed the grey lab wall + a blue sky blob behind the pill.
+    // Now the mouth reads as a dark vessel wall with a small bright light.
+    // v2r2: v2's cap (r 3.4, BackSide vesselDarkM) was CULLED from the
+    // camera side, so the grey lab still showed through as a band AND the
+    // sky showed over the tunnel rim as a blue blob. Now: FrontSide
+    // mouthCapM, r 5.5 (tall enough to block the sky over the rim).
+    const mouthCap = new THREE.Mesh(new THREE.CircleGeometry(5.5, 28), mouthCapM);
+    mouthCap.position.set(-20, 1.6, 9.9);
+    bloodGroup.add(mouthCap);
+    // bright light at the north end (emissive disc — bloom glows).
+    // v2: r 1.6 -> 0.9, emissive 2.4 -> 1.5 — v1's disc bloomed into a giant
+    // white ball that swallowed the pill (f540/f600/f630).
+    // v2r2: r 0.9 -> 0.8, emissive 1.5 -> 1.0 — v2's disc still read as a
+    // big glowing ball behind the capsule.
+    const end = new THREE.Mesh(new THREE.CircleGeometry(0.8, 24), lightEndM);
+    end.position.set(-20, 1.6, 10.1);
     bloodGroup.add(end);
     // red blood cells (biconcave discs, MANY) floating in the tunnel
     const rr = rng(95);
-    for (let i = 0; i < 36; i++) {
-      const cx = -22.6 + rr() * 5.2, cy = 0.3 + rr() * 2.9, cz = 13 + rr() * 10;
+    for (let i = 0; i < 44; i++) {
+      const cx = -22.6 + rr() * 5.2, cy = 0.3 + rr() * 2.9, cz = 11 + rr() * 14;
       const cell = new THREE.Mesh(new THREE.SphereGeometry(0.35, 12, 8), i % 3 === 0 ? cellDarkM : cellM);
       cell.scale.set(1, 0.32, 1);
       cell.position.set(cx, cy, cz);
@@ -566,9 +617,13 @@ export const buildPainkillers = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [
     // side dark panels (hide the lab side walls at the frame edges)
     mb.add(boxGeo(V(-25.9, 0, -0.5), V(-25.8, 6, 6)), mindWallM);
     mb.add(boxGeo(V(-14.2, 0, -0.5), V(-14.1, 6, 6)), mindWallM);
-    // brain pedestal at (-20,1.0) + glowing floor ring
-    mb.add(new THREE.CylinderGeometry(0.7, 0.85, 1.0, 16), pedestalM, M(-20, 0.5, 1.0));
-    mb.add(new THREE.CylinderGeometry(0.75, 0.75, 0.08, 16), pedestalM, M(-20, 1.02, 1.0));
+    // brain pedestal at (-20,1.0) + glowing floor ring — v2r2: v2's pedestal
+    // (r 0.85, h 1.0, near-black #232a48) filled the bottom 45% of the S10
+    // frame as a black slab and hid the drawn brainstem/cerebellum. Now
+    // slimmer (r 0.55), shorter (top y 0.96 meets the smaller brain card's
+    // bottom edge) and lighter (#3a4260) so it reads as a display stand.
+    mb.add(new THREE.CylinderGeometry(0.45, 0.55, 0.9, 16), pedestalM, M(-20, 0.45, 1.0));
+    mb.add(new THREE.CylinderGeometry(0.5, 0.5, 0.08, 16), pedestalM, M(-20, 0.92, 1.0));
     const ring = new THREE.Mesh(new THREE.TorusGeometry(1.3, 0.05, 8, 32), ringGlowM);
     ring.rotation.x = Math.PI / 2;
     ring.position.set(-20, 0.08, 1.0);
@@ -587,28 +642,63 @@ export const buildPainkillers = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [
     const chamber = new THREE.Mesh(new THREE.SphereGeometry(4.5, 28, 20), stomachM);
     chamber.position.set(20, 0.5, 5);
     stomachGroup.add(chamber);
-    // rugae folds: 3 rings inside the chamber
+    // rugae folds: 3 rings inside the chamber (at the wall) + 2 smaller
+    // rings near the north pole (r 1.5 @ z 0.85, r 2.2 @ z 1.5) — v2: the big
+    // rings sit at the frame edges and never read as folds; the small rings
+    // arch OVER the shield/machines and read as stomach folds in one still.
+    // FrontSide material so the tubes read solid from inside the chamber.
     for (const rz of [1.5, 3, 4.5]) {
       const ring = new THREE.Mesh(new THREE.TorusGeometry(4.2, 0.28, 8, 28), rugaeM);
       ring.position.set(20, 0.5, rz);
       stomachGroup.add(ring);
     }
-    // small COX machines guarding the wall (3, at z 1.2)
-    for (const mx of [18, 20, 22]) {
-      const base = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.5, 0.4), machineM);
-      base.position.set(mx, 0.9, 1.2);
+    for (const [rr2, rz2, tb] of [[1.5, 0.85, 0.16], [2.2, 1.5, 0.18]] as const) {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(rr2, tb, 8, 28), rugaeFrontM);
+      ring.position.set(20, 0.5, rz2);
+      stomachGroup.add(ring);
+    }
+    // pink stomach FLOOR (v2): a flat disc at y 0.55, r 4.45 — it meets the
+    // chamber wall at the equator and covers the grove dirt path (orange) +
+    // grass tufts (tops ≤ 0.5) + rocks inside the chamber, so the S12 floor
+    // reads pink, not orange grove ground. The S12 machines sit ON it.
+    const stomachFloor = new THREE.Mesh(new THREE.CircleGeometry(4.45, 32), stomachFloorM);
+    stomachFloor.rotation.x = -Math.PI / 2;
+    stomachFloor.position.set(20, 0.55, 5);
+    stomachGroup.add(stomachFloor);
+    // floor folds (v2r2): v2's floor was a flat pink disc — the bottom 40%
+    // of the S12 frame was empty pink. Three low darker-pink ridges in the
+    // foreground break it up so it reads as stomach wall, not blank floor.
+    // v2r3: v2r2's centre fold (20, 2.6) read as a giant RED PILL at the
+    // bottom of the frame. Now two SMALL flat ridges at the bottom corners
+    // only — they break up the floor without competing with the white pill.
+    for (const [fx, fz, fs] of [[19.65, 3.1, 1.0], [20.35, 3.1, 1.0]] as const) {
+      const fold = new THREE.Mesh(new THREE.SphereGeometry(0.25, 12, 8), rugaeFrontM);
+      fold.scale.set(fs, 0.2, 0.5);
+      fold.position.set(fx, 0.58, fz);
+      stomachGroup.add(fold);
+    }
+    // small COX machines guarding the wall (3, at z 1.2) — v2: bases lowered
+    // to sit ON the pink floor (centre y 0.8, spans 0.55..1.05), widened to
+    // 0.65, + a top plate and a side piston each so they read as MACHINES
+    // (box + gear), not furniture. The gear Fx cards hang on the south face
+    // at z 1.47 (cast.ts).
+    // v2r2: v2's side machines at x 18/22 sat OUTSIDE the 2.1 m S12 frame, so
+    // only the middle gear ever showed. Now x 19.3/20.0/20.7 — all three fit.
+    for (const mx of [19.3, 20, 20.7]) {
+      const base = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.5, 0.45), machineM);
+      base.position.set(mx, 0.8, 1.2);
       stomachGroup.add(base);
+      const plate = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.06, 0.5), machineDarkM);
+      plate.position.set(mx, 1.08, 1.2);
+      stomachGroup.add(plate);
+      const piston = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.5, 0.12), steelM);
+      piston.position.set(mx - 0.42, 0.85, 1.25);
+      stomachGroup.add(piston);
       const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.06, 14), machineDarkM);
       disc.rotation.x = Math.PI / 2;
-      disc.position.set(mx, 1.15, 1.42); // south face — QA STILLS v1: z 1.0 was the hidden north face (camera is south)
+      disc.position.set(mx, 1.05, 1.42); // south face — QA STILLS v1: z 1.0 was the hidden north face (camera is south)
       stomachGroup.add(disc);
     }
-    // golden mucus shield on the wall (3D base layer — the Fx card in
-    // cast.ts draws the thinning edge; this is the wall-side gold wash)
-    const shield = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 0.08, 20), shieldGoldM);
-    shield.rotation.x = Math.PI / 2;
-    shield.position.set(20, 1.3, 0.75);
-    stomachGroup.add(shield);
   }
   stomachGroup.visible = false;
   root.add(stomachGroup);

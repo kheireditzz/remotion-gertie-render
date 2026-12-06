@@ -270,14 +270,14 @@ const SWAPS_HOFFMANN = [THEN1899_W / FPS, CABINET_W / FPS];
 /** MARCUS, BACK view always (v2 sitting rule: body faces the TV/counter/
  *  brain, head turns 3/4 only in face shots S1/S14). `talk` = 0 always —
  *  MARCUS does not speak in this video (visual reactions only). */
-const marcus = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, x: number, z: number, i = 2900, yOff = 0, bo?: Partial<BackOpts>) => {
+const marcus = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, x: number, z: number, i = 2900, yOff = 0, bo?: Partial<BackOpts>, scale = 1) => {
   const at = marcusAt(f);
   const sitting = at.mode === "sit";
   const bOpts: BackOpts = { mode: sitting ? "sit" : "stand", expr, blink: lidAt(t, i, SWAPS_MARCUS), phase: fq(f) / 66.7 + 1.11, talk: 0, ...bo };
   out.places.push(person(cam, { i, o: MARCUS_O, okey: "marcus" }, x, yOff, z, { side: false, mirror: false, back: true },
     { mode: sitting ? "sit" : "stand", expr, blink: lidAt(t, i, SWAPS_MARCUS), phase: fq(f) / 66.7 + 1.11, talk: 0 },
-    { mode: "stand", talk: 0 }, bOpts));
-  blob(out, x, yOff, z);
+    { mode: "stand", talk: 0 }, bOpts, scale));
+  blob(out, x, yOff, z, scale);
 };
 /** DR. AMARA, front-facing. `talk` = quantized lip-sync amount (0 = mouth closed). */
 const amara = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, x: number, z: number, i = 2950, yOff = 0) => {
@@ -337,21 +337,26 @@ const bunFx = (f: number, out: Stage, x: number, yOff: number, z: number) => {
   });
 };
 /** one white capsule pill, drawn into a 200x110 cell (ref 01: round white
- *  pill / capsule, plain, slightly domed). */
-const drawCapsule = (g: CanvasRenderingContext2D, cx: number, cy: number, w: number, h: number, c1 = "#f4f1ea", c2 = "#e0dcd2") => {
+ *  pill / capsule, plain, slightly domed). `hl` = highlight strength (0.7
+ *  default; pass 0.3 for a MATTE capsule — v2 S5: the hero pill must read
+ *  matte white, not glowing). */
+const drawCapsule = (g: CanvasRenderingContext2D, cx: number, cy: number, w: number, h: number, c1 = "#f4f1ea", c2 = "#e0dcd2", hl = 0.7) => {
   g.save();
   g.translate(cx, cy);
-  // left half + right half (two-tone capsule)
+  // left half + right half (two-tone capsule) — v2r2: the halves were two
+  // half-ellipses centred at ±w/4, leaving a w/2-wide TRANSPARENT GAP in the
+  // middle — the S5 hero pill + S12 dissolving pill read as hollow rings
+  // once the end-light bloom stopped filling the gap. Now both halves are
+  // cut from the SAME full ellipse (centre 0,0) so they meet at x=0.
   g.fillStyle = c1;
-  g.beginPath(); g.ellipse(-w / 4, 0, w / 4 + 2, h / 2, 0, Math.PI / 2, Math.PI * 1.5); g.fill();
-  g.beginPath(); g.ellipse(-w / 4, 0, w / 4 + 2, h / 2, 0, Math.PI / 2, Math.PI * 1.5); g.fill();
+  g.beginPath(); g.ellipse(0, 0, w / 2, h / 2, 0, Math.PI / 2, Math.PI * 1.5); g.fill();
   g.fillStyle = c2;
-  g.beginPath(); g.ellipse(w / 4, 0, w / 4 + 2, h / 2, 0, -Math.PI / 2, Math.PI / 2); g.fill();
+  g.beginPath(); g.ellipse(0, 0, w / 2, h / 2, 0, -Math.PI / 2, Math.PI / 2); g.fill();
   g.strokeStyle = "#241726"; g.lineWidth = 3;
   g.beginPath(); g.ellipse(0, 0, w / 2, h / 2, 0, 0, Math.PI * 2); g.stroke();
   g.beginPath(); g.moveTo(0, -h / 2); g.lineTo(0, h / 2); g.stroke();
   // highlight
-  g.fillStyle = "rgba(255,255,255,0.7)";
+  g.fillStyle = `rgba(255,255,255,${hl})`;
   g.beginPath(); g.ellipse(-w / 6, -h / 5, w / 6, h / 6, -0.4, 0, Math.PI * 2); g.fill();
   g.restore();
 };
@@ -470,67 +475,96 @@ const aspirinLabelFx = (f: number, out: Stage) => {
   });
 };
 /** the travelling capsule pill (S5): white capsule drifting north through
- *  the bloodstream (pillZAt), hero size, facing the camera. */
+ *  the bloodstream (pillZAt), hero size, facing the camera.
+ *  v2 (PERBAIKAN v2): v1's card was 0.55 x 0.3 m (capsule ~0.42 m long) — a
+ *  small outlined ellipse lost on top of the giant glowing end disc. Now the
+ *  card is 1.3 x 0.56 m (capsule ~1.02 m long = ~34% of frame height at the
+ *  pulled-back camera), drawn in MATTE whites (darker fills, faint
+ *  highlight) so it reads as a solid pill, not a glowing ball. The end disc
+ *  itself was shrunk in buildRandom.ts. */
 const pillFx = (f: number, out: Stage) => {
   const z = pillZAt(f);
   out.fx.push({
-    key: "capsule", cw: 220, ch: 120,
+    key: "capsule", cw: 280, ch: 120,
     draw: (p) => {
       const g = p.g;
       g.save();
-      drawCapsule(g, 110, 60, 170, 70);
+      drawCapsule(g, 140, 60, 220, 72, "#e9e4d6", "#d3ccbd", 0.3);
       g.restore();
     },
-    x: -20, y: 1.6, z, w: 0.55, h: 0.3, soft: false,
+    x: -20, y: 1.6, z, w: 1.3, h: 0.56, soft: false,
   });
 };
 /** the stubbed toe (S6a macro): a big foot + the coffee-table leg + a red
  *  impact star where they meet. The foot is MARCUS's — the Actor card is not
- *  used in the macro, the card IS the foot. */
-const toeFx = (f: number, out: Stage) => {
+ *  used in the macro, the card IS the foot.
+ *  v2 (PERBAIKAN v2): v1's card sat at y 0.12 (bottom y -0.13, BELOW the rug
+ *  top y 0.06) and the low sofa camera swallowed it behind the rug horizon —
+ *  the foot never showed. Now the card is raised (default centre y 0.32,
+ *  bottom y 0.04, just above the rug) and enlarged (w 1.0), the drawn table
+ *  leg is widened (canvas x 390-490 = 0.2 m, reads as a real table leg) and
+ *  the foot is drawn bigger (toes pressed against the leg). */
+const toeFx = (f: number, out: Stage, x = 0.15, y = 0.32, z = 0.9, w = 1.0, leg = true) => {
   void f;
+  const h = w * 0.56;
   out.fx.push({
     key: "toe", cw: 500, ch: 280,
     draw: (p) => {
       const g = p.g;
       g.save();
-      // table leg (brown, vertical, right side)
-      g.fillStyle = "#4a3220"; g.fillRect(400, 0, 60, 280);
-      g.strokeStyle = "#241726"; g.lineWidth = 4; g.strokeRect(400, 0, 60, 280);
+      if (leg) {
+        // table leg (brown, vertical, right side — WIDE, a real leg)
+        g.fillStyle = "#4a3220"; g.fillRect(390, 0, 100, 280);
+        g.strokeStyle = "#241726"; g.lineWidth = 4; g.strokeRect(390, 0, 100, 280);
+        // leg wood grain
+        g.strokeStyle = "#6a4a2a"; g.lineWidth = 3;
+        g.beginPath(); g.moveTo(415, 0); g.lineTo(415, 280); g.stroke();
+        g.beginPath(); g.moveTo(465, 0); g.lineTo(465, 280); g.stroke();
+      }
+      // ankle / lower leg rising from the heel — v2r2: v2's foot was a bare
+      // smooth blob that read as a pill/egg. The ankle makes it read as a FOOT.
+      g.fillStyle = "#f5c9a0";
+      g.fillRect(30, 0, 48, 155);
+      g.strokeStyle = "#241726"; g.lineWidth = 4;
+      g.beginPath(); g.moveTo(30, 0); g.lineTo(30, 140); g.stroke();
+      g.beginPath(); g.moveTo(78, 0); g.lineTo(78, 115); g.stroke();
       // foot (skin, from the left, toes pointing right at the leg)
       g.fillStyle = "#f5c9a0";
       g.beginPath();
-      g.moveTo(20, 150);
-      g.bezierCurveTo(120, 110, 260, 110, 360, 130);
-      g.bezierCurveTo(400, 138, 400, 190, 360, 200);
-      g.bezierCurveTo(260, 220, 120, 220, 30, 200);
+      g.moveTo(10, 150);
+      g.bezierCurveTo(110, 100, 250, 95, 350, 125);
+      g.bezierCurveTo(395, 135, 395, 195, 350, 205);
+      g.bezierCurveTo(250, 230, 110, 225, 20, 205);
       g.closePath(); g.fill();
       g.strokeStyle = "#241726"; g.lineWidth = 4; g.stroke();
+      // arch crease along the sole (anatomy — keeps the blob from reading as a pill)
+      g.strokeStyle = "#d8a878"; g.lineWidth = 3; g.lineCap = "round";
+      g.beginPath(); g.moveTo(95, 208); g.quadraticCurveTo(200, 190, 315, 200); g.stroke();
       // 5 toes pressed against the leg
       for (let i = 0; i < 5; i++) {
-        const ty = 128 + i * 16, tr = i === 0 ? 16 : 12;
+        const ty = 122 + i * 17, tr = i === 0 ? 17 : 13;
         g.fillStyle = "#f5c9a0";
-        g.beginPath(); g.ellipse(368, ty, 22, tr, 0, 0, Math.PI * 2); g.fill();
+        g.beginPath(); g.ellipse(360, ty, 24, tr, 0, 0, Math.PI * 2); g.fill();
         g.strokeStyle = "#241726"; g.lineWidth = 3;
-        g.beginPath(); g.ellipse(368, ty, 22, tr, 0, 0, Math.PI * 2); g.stroke();
+        g.beginPath(); g.ellipse(360, ty, 24, tr, 0, 0, Math.PI * 2); g.stroke();
         // toenail
         g.fillStyle = "#f4efe2";
-        g.beginPath(); g.ellipse(384, ty, 8, tr * 0.55, 0, 0, Math.PI * 2); g.fill();
+        g.beginPath(); g.ellipse(378, ty, 9, tr * 0.55, 0, 0, Math.PI * 2); g.fill();
       }
       // red impact star at the contact point
       g.fillStyle = "#ff2a1a";
-      g.save(); g.translate(400, 165);
+      g.save(); g.translate(392, 163);
       for (let i = 0; i < 8; i++) {
         g.rotate(Math.PI / 4);
         g.beginPath(); g.moveTo(0, 0); g.lineTo(10, -14); g.lineTo(22, -2); g.lineTo(10, 4); g.closePath(); g.fill();
       }
       g.restore();
       g.fillStyle = "#ff2a1a";
-      g.beginPath(); g.arc(400, 165, 14, 0, Math.PI * 2); g.fill();
-      g.strokeStyle = "#8a1a10"; g.lineWidth = 3; g.beginPath(); g.arc(400, 165, 14, 0, Math.PI * 2); g.stroke();
+      g.beginPath(); g.arc(392, 163, 14, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = "#8a1a10"; g.lineWidth = 3; g.beginPath(); g.arc(392, 163, 14, 0, Math.PI * 2); g.stroke();
       g.restore();
     },
-    x: 0.15, y: 0.12, z: 0.9, w: 0.9, h: 0.5, soft: false,
+    x, y, z, w, h, soft: false,
   });
 };
 /** a throbbing yellow nerve (S6): wavy line + nodes, pulsing with sirenAt. */
@@ -718,7 +752,12 @@ const ibuPillFx = (f: number, out: Stage) => {
 };
 /** the big glowing brain (S10, ref 06): pink-beige folded cerebrum +
  *  reddish cerebellum at the back-bottom + pale brainstem below; soft glow
- *  pulsing with brainPulseAt. */
+ *  pulsing with brainPulseAt.
+ *  v2 (PERBAIKAN v2): v1's card (w 2.4) sat behind a 1.7 m-away MARCUS who
+ *  filled the frame — the brain never showed (only a pale crescent + a red
+ *  blob). Now the card is 3.2 m wide (~70% of frame height at the S10
+ *  camera), the cerebrum is a deeper PINK (v1's pale beige read as a smooth
+ *  cream dome), and 8 sulci folds (was 5) make the gyri read in one still. */
 const brainFx = (f: number, out: Stage) => {
   const glow = brainPulseAt(f);
   out.fx.push({
@@ -744,8 +783,8 @@ const brainFx = (f: number, out: Stage) => {
       for (let i = 0; i < 4; i++) {
         g.beginPath(); g.moveTo(105, 250 + i * 10); g.quadraticCurveTo(150, 240 + i * 10, 195, 252 + i * 10); g.stroke();
       }
-      // cerebrum (pink-beige, folded — gyri/sulci)
-      g.fillStyle = "#e8b8a8";
+      // cerebrum (PINK, folded — gyri/sulci): deeper pink than v1's beige
+      g.fillStyle = "#e89a88";
       g.beginPath();
       g.moveTo(80, 240);
       g.bezierCurveTo(50, 140, 110, 50, 200, 45);
@@ -754,24 +793,34 @@ const brainFx = (f: number, out: Stage) => {
       g.bezierCurveTo(150, 252, 95, 252, 80, 240);
       g.closePath(); g.fill();
       g.strokeStyle = "#241726"; g.lineWidth = 5; g.stroke();
-      // sulci (dark folds)
-      g.strokeStyle = "#8a4a3a"; g.lineWidth = 4; g.lineCap = "round";
+      // sulci (dark folds) — 8 curves so the gyri read at a glance
+      g.strokeStyle = "#8a3a2a"; g.lineWidth = 4; g.lineCap = "round";
       g.beginPath(); g.moveTo(130, 90); g.quadraticCurveTo(180, 110, 170, 160); g.stroke();
       g.beginPath(); g.moveTo(220, 70); g.quadraticCurveTo(260, 100, 240, 150); g.stroke();
       g.beginPath(); g.moveTo(110, 150); g.quadraticCurveTo(150, 180, 140, 220); g.stroke();
       g.beginPath(); g.moveTo(260, 170); g.quadraticCurveTo(290, 200, 270, 230); g.stroke();
       g.beginPath(); g.moveTo(180, 200); g.quadraticCurveTo(210, 220, 200, 245); g.stroke();
+      g.beginPath(); g.moveTo(150, 60); g.quadraticCurveTo(190, 80, 185, 120); g.stroke();
+      g.beginPath(); g.moveTo(280, 100); g.quadraticCurveTo(310, 130, 295, 175); g.stroke();
+      g.beginPath(); g.moveTo(95, 110); g.quadraticCurveTo(120, 140, 115, 180); g.stroke();
+      // soft pink highlight on the upper gyri (light from above)
+      g.fillStyle = "rgba(255,200,180,0.5)";
+      g.beginPath(); g.ellipse(200, 75, 70, 22, -0.15, 0, Math.PI * 2); g.fill();
       g.restore();
     },
-    x: -20, y: 2.0, z: 1.0, w: 2.4, h: 2.04, soft: false,
+    x: -20, y: 1.8, z: 1.0, w: 2.4, h: 2.04, soft: false, // v2r2: was w 3.2 (145% of the S10 frame) — now 82% of frame so the brain + orbit pill + "?"s all fit, and the pedestal top meets the card's bottom edge; v2r3: w 1.9 (S10 camera pulled back in to dist 4.5, see story.ts); S10-fix r2: w 2.4 — r1 (w 1.9) read but only ~40% of frame height; w 2.4 ≈ 49% height, drawn cerebrum ~76% of frame width, still inside the frame
   });
 };
 /** floating question marks (S10): 3 big "?" around the brain — the 70-year
- *  mystery as SYMBOLS (not captions). They bob gently. */
+ *  mystery as SYMBOLS (not captions). They bob gently.
+ *  v2 (PERBAIKAN v2): v1's side "?"s sat at x -21.9/-18.1 (±1.9 m off-axis =
+ *  ~23°, OUTSIDE the 9:16 frame) and at z 0.6-0.8 (BEHIND the brain card),
+ *  so only the top one ever showed. Now all three sit within ±1.1 m of the
+ *  axis and at z 1.3 (IN FRONT of the brain card), above the brain's top. */
 const questionFx = (f: number, out: Stage) => {
   const bob = Math.sin(f * 0.08) * 0.05;
   const spots: [number, number, number][] = [
-    [-21.9, 2.9 + bob, 0.8], [-18.1, 3.1 - bob, 0.8], [-20, 3.5 + bob, 0.6],
+    [-20.8, 3.15 + bob, 1.3], [-19.2, 3.25 - bob, 1.3], [-20, 3.45 + bob, 1.3],
   ];
   spots.forEach(([x, y, z], i) => {
     out.fx.push({
@@ -789,10 +838,16 @@ const questionFx = (f: number, out: Stage) => {
     });
   });
 };
-/** the paracetamol pill orbiting the brain (S10): one slow orbit (orbitAt). */
+/** the paracetamol pill orbiting the brain (S10): one slow orbit (orbitAt).
+ *  v2 (PERBAIKAN v2): v1's pill (w 0.35) hid behind the brain card for half
+ *  its orbit and read as a red dot. Now w 0.7 (clearly a pill, not a dot).
+ *  v2r2: v2's orbit (x radius 2.0, z radius 1.4) put the pill at x -21.97 at
+ *  f1380 — outside the 9:16 frame, so it never showed. Now rx 1.2 / rz 0.85
+ *  (inside the pulled-back frame) and orbitAt's phase puts the pill at the
+ *  FRONT of its orbit, centred, at f1380. */
 const orbitPillFx = (f: number, out: Stage) => {
   const a = orbitAt(f);
-  const x = -20 + 1.7 * Math.cos(a), y = 2.1 + 0.35 * Math.sin(2 * a), z = 1.0 + 1.1 * Math.sin(a);
+  const x = -20 + 0.9 * Math.cos(a), y = 2.1 + 0.35 * Math.sin(2 * a), z = 1.0 + 0.85 * Math.sin(a); // S10-fix r5: rx 1.2→0.9 — r3/r4 showed the pill HALF-CUT by the frame edges at the orbit's side extremes (frame half-width ≈ 1.1 m at the pill's depth); rx 0.9 keeps it fully inside at every front-side angle
   out.fx.push({
     key: "orbitpill", cw: 140, ch: 140,
     draw: (p) => {
@@ -801,12 +856,25 @@ const orbitPillFx = (f: number, out: Stage) => {
       drawRoundPill(g, 70, 70, 52);
       g.restore();
     },
-    x, y, z, w: 0.35, h: 0.35, soft: false,
+    x, y, z, w: 0.45, h: 0.45, soft: false, // S10-fix r2: was w 0.7 — r1 read as a giant white BALL covering the brain's top centre; 0.45 ≈ 10% of frame height, clearly a scored tablet orbiting, not a moon
   });
 };
 /** the opioid socket (S11, one card): spine column + glowing endorphin
  *  socket + the dark opioid key sliding in + the yellow signal line dimming
- *  (signalAt) — the metaphor must READ, not just be said. */
+ *  (signalAt) — the metaphor must READ, not just be said.
+ *  v2 (PERBAIKAN v2): v1's spine was a FLAT WHITE PLATE (read as a radiator)
+ *  and the socket a FILLED BLUE DISC with a dark pupil (read as an EYEBALL),
+ *  and the 2.2 m card overflowed the 1.23 m frame so the key was a sliver at
+ *  the right edge. Now: the card is 1.9 m wide (fits the pulled-back S11
+ *  frame), the spine is a CURVED column of ROUND stacked vertebrae
+ *  (white-blue discs, not a plate), the socket is a GLOWING RING with a
+ *  KEYHOLE (no filled disc — the pink brain shows through it, so it reads as
+ *  a socket ON the brain surface, not an eye), and the dark key slides in
+ *  from the right, its tip reaching the keyhole. The brain (brainFx) fills the
+ *  background behind this card (stage case 11).
+ *  v2r2: v2's thin BLUE ring + dark key centred ON it read as an eyeball.
+ *  Now the ring is thick AMBER, the keyhole bigger, and the key enters from
+ *  the right with a bow at its tail — a KEY in a socket, not a pupil. */
 const socketFx = (f: number, out: Stage) => {
   const sig = signalAt(f);
   const keyK = f < 1480 ? 0 : f < 1520 ? smooth((f - 1480) / 40) : 1;
@@ -815,48 +883,84 @@ const socketFx = (f: number, out: Stage) => {
     draw: (p) => {
       const g = p.g;
       g.save();
-      // spine column (white-blue, vertebra discs) on the left
-      g.fillStyle = "#dfe8f2";
-      g.fillRect(52, 20, 56, 300);
-      g.strokeStyle = "#241726"; g.lineWidth = 4; g.strokeRect(52, 20, 56, 300);
+      // spine column: a CURVED stack of ROUND vertebrae (white-blue discs)
+      // on the left — the spinal cord runs behind them
+      g.strokeStyle = "#7a8aa0"; g.lineWidth = 5; g.lineCap = "round";
+      g.beginPath();
+      for (let i = 0; i <= 10; i++) {
+        const vy = 30 + i * 28, vx = 80 + 8 * Math.sin(i * 0.8);
+        if (i === 0) g.moveTo(vx, vy); else g.lineTo(vx, vy);
+      }
+      g.stroke();
       for (let i = 0; i < 6; i++) {
+        const vy = 40 + i * 48, vx = 80 + 8 * Math.sin(i * 0.8 + 0.4);
         g.fillStyle = i % 2 ? "#b8c8d8" : "#e8f0f8";
-        g.fillRect(52, 30 + i * 48, 56, 40);
-        g.strokeStyle = "#241726"; g.lineWidth = 2; g.strokeRect(52, 30 + i * 48, 56, 40);
+        g.beginPath(); g.ellipse(vx, vy, 24, 20, 0, 0, Math.PI * 2); g.fill();
+        g.strokeStyle = "#241726"; g.lineWidth = 3;
+        g.beginPath(); g.ellipse(vx, vy, 24, 20, 0, 0, Math.PI * 2); g.stroke();
+        // vertebra centre dot (the disc's nucleus)
+        g.fillStyle = "#8aa0b8";
+        g.beginPath(); g.arc(vx, vy, 6, 0, Math.PI * 2); g.fill();
       }
       // signal line (yellow) from the spine to the socket — dims as the key enters
-      g.strokeStyle = `rgba(255,220,80,${0.3 + 0.7 * sig})`; g.lineWidth = 8; g.lineCap = "round";
-      g.beginPath(); g.moveTo(108, 170); g.lineTo(250, 170); g.stroke();
+      g.strokeStyle = `rgba(255,220,80,${0.3 + 0.7 * sig})`; g.lineWidth = 9; g.lineCap = "round";
+      g.beginPath(); g.moveTo(108, 170); g.lineTo(248, 170); g.stroke();
       g.strokeStyle = "#241726"; g.lineWidth = 2;
-      g.beginPath(); g.moveTo(108, 170); g.lineTo(250, 170); g.stroke();
-      // the endorphin socket (blue glowing ring) on the brain surface
-      const gr = g.createRadialGradient(280, 170, 4, 280, 170, 80);
-      gr.addColorStop(0, `rgba(90,160,255,${0.3 + 0.6 * sig})`);
-      gr.addColorStop(1, "rgba(90,160,255,0)");
-      g.fillStyle = gr; g.fillRect(190, 80, 180, 180);
-      g.fillStyle = "#2a4a7a"; g.beginPath(); g.arc(280, 170, 44, 0, Math.PI * 2); g.fill();
-      g.strokeStyle = "#7ab8e8"; g.lineWidth = 6; g.beginPath(); g.arc(280, 170, 44, 0, Math.PI * 2); g.stroke();
-      g.fillStyle = "#0a1a30"; g.beginPath(); g.arc(280, 170, 26, 0, Math.PI * 2); g.fill();
-      // the opioid key (dark capsule) sliding into the socket
-      const kx = 370 - 90 * keyK;
+      g.beginPath(); g.moveTo(108, 170); g.lineTo(248, 170); g.stroke();
+      // signal pulses travelling along the line (fade with the signal)
+      for (let i = 0; i < 3; i++) {
+        const px = 130 + i * 55;
+        g.fillStyle = `rgba(255,220,80,${0.25 + 0.75 * sig})`;
+        g.beginPath(); g.arc(px, 170, 7, 0, Math.PI * 2); g.fill();
+      }
+      // the endorphin socket: a GLOWING RING with a KEYHOLE — NOT a filled
+      // disc, so the pink brain behind shows through and it reads as a socket
+      // ON the brain surface, never as an eyeball
+      const gr = g.createRadialGradient(280, 170, 4, 280, 170, 85);
+      gr.addColorStop(0, `rgba(245,185,66,${0.35 + 0.6 * sig})`);
+      gr.addColorStop(1, "rgba(245,185,66,0)");
+      g.fillStyle = gr; g.fillRect(185, 75, 190, 190);
+      g.strokeStyle = "#f5b942"; g.lineWidth = 14;
+      g.beginPath(); g.arc(280, 170, 42, 0, Math.PI * 2); g.stroke();
+      g.strokeStyle = "#ffe08a"; g.lineWidth = 3;
+      g.beginPath(); g.arc(280, 170, 33, 0, Math.PI * 2); g.stroke();
+      // keyhole: dark round hole + slot below it
+      g.fillStyle = "#0a1a30";
+      g.beginPath(); g.arc(280, 160, 18, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.moveTo(270, 168); g.lineTo(290, 168); g.lineTo(280, 198); g.closePath(); g.fill();
+      // the opioid key (dark capsule) sliding into the socket — its TIP
+      // reaches the keyhole, its body + bow stay to the right of the ring
+      const kx = 410 - 90 * keyK;
       g.save();
       g.translate(kx, 170); g.rotate(-0.3 * (1 - keyK)); g.translate(-kx, -170);
       drawCapsule(g, kx, 170, 110, 44, "#3a3a48", "#1a1a22");
+      // key bow (a ring at the key's tail — reads as a KEY, not a pupil)
+      g.fillStyle = "#3a3a48";
+      g.beginPath(); g.arc(kx + 62, 170, 14, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = "#1a1a22"; g.lineWidth = 3;
+      g.beginPath(); g.arc(kx + 62, 170, 14, 0, Math.PI * 2); g.stroke();
+      g.fillStyle = "#0a1a30";
+      g.beginPath(); g.arc(kx + 62, 170, 5, 0, Math.PI * 2); g.fill();
       g.restore();
       // "hush" waves when the signal dims
       if (sig < 0.6) {
-        g.strokeStyle = `rgba(122,184,232,${0.8 - sig})`; g.lineWidth = 4;
+        g.strokeStyle = `rgba(245,185,66,${0.8 - sig})`; g.lineWidth = 4;
         for (let i = 0; i < 3; i++) {
           g.beginPath(); g.arc(280, 170, 56 + i * 14, -0.6, 0.6); g.stroke();
         }
       }
       g.restore();
     },
-    x: -20, y: 1.7, z: 0.9, w: 2.2, h: 1.87, soft: false,
+    x: -20, y: 1.7, z: 1.25, w: 1.9, h: 1.6, soft: false,
   });
 };
 /** the golden mucus shield (S12): a gold layer on the stomach wall that
- *  THINS visibly (shieldAt: 1.0 → 0.45) while the narration says so. */
+ *  THINS visibly (shieldAt: 1.0 → 0.45) while the narration says so.
+ *  v2 (PERBAIKAN v2): v1's band was 60+180*th px tall on a 2.6 m card — a
+ *  huge plain gold DOME filling the frame (plus the 3D gold disc behind it,
+ *  removed in buildRandom.ts). Now the band is thinner (30+100*th px on a
+ *  2.2 m card), with WAVY top/bottom edges + mucus DRIPS so it reads as a
+ *  gold LAYER on the pink wall, and it visibly thins as shieldAt falls. */
 const shieldFx = (f: number, out: Stage) => {
   const th = shieldAt(f);
   out.fx.push({
@@ -864,23 +968,34 @@ const shieldFx = (f: number, out: Stage) => {
     draw: (p) => {
       const g = p.g;
       g.save();
-      // gold shield: a thick translucent band across the wall
-      const h = 60 + 180 * th;
+      // gold shield: a thin mucus layer with wavy edges + drips
+      const h = 30 + 100 * th;
+      const top = (y: number) => 150 - h / 2 + 8 * Math.sin((y / 400) * Math.PI * 4);
+      const bot = (y: number) => 150 + h / 2 + 8 * Math.sin((y / 400) * Math.PI * 4 + 1.2);
       const gr = g.createLinearGradient(0, 150 - h / 2, 0, 150 + h / 2);
       gr.addColorStop(0, "rgba(232,196,90,0.95)");
       gr.addColorStop(0.5, "rgba(255,220,130,0.9)");
       gr.addColorStop(1, "rgba(200,154,26,0.95)");
       g.fillStyle = gr;
       g.beginPath();
-      g.moveTo(20, 150 - h / 2);
-      g.quadraticCurveTo(200, 150 - h / 2 - 30, 380, 150 - h / 2);
-      g.lineTo(380, 150 + h / 2);
-      g.quadraticCurveTo(200, 150 + h / 2 + 30, 20, 150 + h / 2);
+      g.moveTo(20, top(20));
+      for (let xx = 20; xx <= 380; xx += 20) g.lineTo(xx, top(xx));
+      g.lineTo(380, bot(380));
+      for (let xx = 380; xx >= 20; xx -= 20) g.lineTo(xx, bot(xx));
       g.closePath(); g.fill();
       g.strokeStyle = "#8a6a10"; g.lineWidth = 4; g.stroke();
-      // shine + thin cracks when thin
+      // shine along the top edge
       g.fillStyle = "rgba(255,255,255,0.5)";
-      g.fillRect(40, 150 - h / 2 + 8, 320, 10);
+      g.fillRect(40, 150 - h / 2 + 6, 320, 8);
+      // mucus drips hanging from the bottom edge
+      g.fillStyle = "rgba(232,196,90,0.95)";
+      for (const [dx, dl] of [[90, 22], [200, 30], [310, 20]] as const) {
+        g.beginPath();
+        g.moveTo(dx - 8, bot(dx)); g.lineTo(dx + 8, bot(dx));
+        g.lineTo(dx + 5, bot(dx) + dl); g.quadraticCurveTo(dx, bot(dx) + dl + 8, dx - 5, bot(dx) + dl);
+        g.closePath(); g.fill();
+      }
+      // thin cracks when thin
       if (th < 0.7) {
         g.strokeStyle = "#7a5a10"; g.lineWidth = 3;
         g.beginPath(); g.moveTo(120, 150 - h / 2); g.lineTo(140, 150 + h / 2); g.stroke();
@@ -888,10 +1003,20 @@ const shieldFx = (f: number, out: Stage) => {
       }
       g.restore();
     },
-    x: 20, y: 1.3, z: 0.9, w: 2.6, h: 1.95, soft: false,
+    x: 20, y: 1.4, z: 0.95, w: 2.2, h: 1.65, soft: false,
   });
 };
-/** dissolving pill + bubbles (S12): the pill melts in the stomach, bubbles rise. */
+/** dissolving pill + bubbles (S12): the pill melts in the stomach, bubbles rise.
+ *  v2 (PERBAIKAN v2): v1's card sat at (20.6, 0.7, 2.2) — its right half fell
+ *  outside the frame, so the pill read as a small ellipse cut off at the
+ *  right edge. Now the card is CENTRED (20, 0.8, 2.0) and the pill is drawn
+ *  bigger (170x68), so it dissolves in the middle of the frame with bubbles
+ *  rising around it.
+ *  v2r2: v2's pill still read as a small FAINT oval (alpha 1-0.6k = 0.71 at
+ *  f1670, only 22% of frame width, low at 58% height). Now the card is
+ *  bigger (w 1.2) + centred higher (y 0.95, z 1.8), the pill drawn 200x76
+ *  (36% of frame width), fading slower (alpha 1-0.35k) so it stays solid
+ *  while it shrinks, and 10 bubbles instead of 7. */
 const dissolveFx = (f: number, out: Stage) => {
   const k = f < 1594 ? 0 : smooth((f - 1594) / 151); // pill shrinks as it dissolves
   out.fx.push({
@@ -900,19 +1025,19 @@ const dissolveFx = (f: number, out: Stage) => {
       const g = p.g;
       g.save();
       // bubbles rising
-      for (let i = 0; i < 7; i++) {
-        const bx = 60 + i * 30, by = 200 - ((f * 2 + i * 40) % 160);
+      for (let i = 0; i < 10; i++) {
+        const bx = 30 + i * 27, by = 200 - ((f * 2 + i * 40) % 160);
         g.fillStyle = "rgba(255,240,220,0.65)";
         g.beginPath(); g.arc(bx, by, 7 + (i % 3) * 3, 0, Math.PI * 2); g.fill();
         g.strokeStyle = "rgba(255,255,255,0.9)"; g.lineWidth = 2;
         g.beginPath(); g.arc(bx, by, 7 + (i % 3) * 3, 0, Math.PI * 2); g.stroke();
       }
       // the pill, shrinking + fading as it dissolves
-      g.globalAlpha = 1 - 0.6 * k;
-      drawCapsule(g, 150, 180, 150 * (1 - 0.4 * k), 60 * (1 - 0.4 * k));
+      g.globalAlpha = 1 - 0.35 * k;
+      drawCapsule(g, 150, 180, 200 * (1 - 0.3 * k), 76 * (1 - 0.3 * k));
       g.restore();
     },
-    x: 20.6, y: 0.7, z: 2.2, w: 1.0, h: 0.8, soft: true,
+    x: 20, y: 0.95, z: 1.8, w: 1.2, h: 0.9, soft: true,
   });
 };
 /** the small alarm bell (S13): rings (wobbles) until the record scratch at
@@ -1120,16 +1245,36 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
     }
     case 6: { // MACRO CU — toe stubs the table leg (impact star), sirens
       // flash, nerves throb; cut at f760 to MARCUS seated, sirens at his foot.
+      // v2 (PERBAIKAN v2): S6a — the toe card is raised (y 0.32) + 4 sirens
+      // around it (MANY, flashing) + 2 nerves (above + below the foot); the
+      // camera now stands off at dist 3.0 (story.ts), so the foot + leg +
+      // sirens + nerves all read instead of the rug. S6b — NO toe card (the
+      // Actor's own feet are the foot); 4 sirens + a wide nerve cluster on
+      // the floor IN FRONT of the sofa (z 1.5-1.8), where MARCUS no longer
+      // occludes them (v1's sirens at z 0.8-1.0 hid behind his body).
       if (f < 760) {
         toeFx(f, out);
-        nerveFx(f, out, 0.15, 0.45, 0.85, 1.0);
-        sirenFx(f, out, -0.5, 0.35, 1.0);
-        sirenFx(f, out, 0.7, 0.4, 0.8);
+        nerveFx(f, out, 0.15, 0.62, 0.85, 1.2);
+        // v2r2: v2's 4 sirens sat at the frame's edges (x -0.55/0.85, outside
+        // the 1.2 m frame, so only slivers showed) and the lower nerve hid
+        // behind the rug horizon. Now 4 sirens in a row on the floor IN FRONT
+        // of the foot (z 1.5, y 0.17 so their poles stand on the floor), and
+        // only the upper nerve stays.
+        // v2r3: v2r2's sirens (z 1.5) were HIDDEN BEHIND the sofa base (y 0.2-
+        // 0.45, z 2.05-2.95) from the low S6a camera (y 0.95) — the sight line
+        // to them crossed the base top at z 2.18. The camera is now raised
+        // (story.ts S6a elev 22°) so it sees over the base to the floor.
+        sirenFx(f, out, -0.2, 0.17, 1.5);
+        sirenFx(f, out, 0.0, 0.17, 1.5);
+        sirenFx(f, out, 0.2, 0.17, 1.5);
+        sirenFx(f, out, 0.35, 0.17, 1.5);
       } else {
         if (marcusHere) marcus(cam, t, f, out, "shock", mk.x, mk.z, 2900, mk.y, { look: 0 });
-        toeFx(f, out);
-        nerveFx(f, out, 0.15, 0.45, 0.85, 1.0);
-        sirenFx(f, out, -0.5, 0.35, 1.0);
+        nerveFx(f, out, 0.1, 0.55, 1.6, 1.6);
+        sirenFx(f, out, -0.8, 0.32, 1.6);
+        sirenFx(f, out, -0.3, 0.35, 1.5);
+        sirenFx(f, out, 0.3, 0.32, 1.7);
+        sirenFx(f, out, 0.8, 0.35, 1.6);
       }
       break;
     }
@@ -1171,27 +1316,45 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
     }
     case 10: { // LOW ANGLE mind space — big glowing brain + 3 question
       // marks + paracetamol pill orbiting; MARCUS (back view) watching.
+      // v2r2: v2's MARCUS (-19.35,1.8, scale 0.5) sat at the frame's bottom-
+      // right corner, half cut off. Now (-19.6,1.5) scale 0.6 — ~30% of frame
+      // height, inside the frame, still small against the brain.
+      // FIX (7 Des, agen S10 lanjutan): brainFx/questionFx/orbitPillFx were
+      // NEVER called here — defined but never pushed to out.fx, so world.ts
+      // never rendered them in ANY frame of S10 (round-2 rewrite of this
+      // case dropped the calls; round 1 had them and the brain read). All
+      // three Fx vanishing at once while Actor MARCUS + 3D meshes rendered
+      // is exactly this bug — NOT frustum, NOT the lab wall, NOT billboard
+      // (the same brainFx renders fine in S11, case 11).
       brainFx(f, out);
       questionFx(f, out);
       orbitPillFx(f, out);
-      if (marcusHere) marcus(cam, t, f, out, "neutral", mk.x, mk.z, 2900, mk.y, { look: 0 });
+      if (marcusHere) marcus(cam, t, f, out, "neutral", -19.6, 1.5, 2900, 0, { look: 0 }, 0.55);
       break;
     }
     case 11: { // CLOSE-UP mind space — spine + glowing endorphin socket;
       // the dark opioid key slides in, the signal dims (signalAt).
+      // v2 (PERBAIKAN v2): the big brain fills the background behind the
+      // socket card, so the frame is no longer 70% empty dark void.
+      brainFx(f, out);
       socketFx(f, out);
       break;
     }
     case 12: { // MEDIUM stomach — golden mucus shield THINNING (shieldAt),
       // small COX gears guarding the wall, pill dissolving + bubbles.
+      // v2 (PERBAIKAN v2): gear cards enlarged (w 0.55) + lowered to y 1.05
+      // to sit on the lowered machine discs (buildRandom.ts: bases now rest
+      // on the pink floor disc at y 0.55).
       shieldFx(f, out);
       dissolveFx(f, out);
       // gear cards at z 1.47 — IN FRONT of the stomach-machine discs (front
       // face 1.45). QA STILLS v1: z 1.0 was the hidden north face (camera is
       // south, so the discs + cards must sit on the south face, z > 1.4).
-      gearFx(f, out, 18, 1.15, 1.47, 10, 0.4);
-      gearFx(f, out, 20, 1.15, 1.47, 11, 0.4);
-      gearFx(f, out, 22, 1.15, 1.47, 12, 0.4);
+      // v2r2: v2's side gears at x 18/22 sat outside the S12 frame — only the
+      // middle gear showed. Now x 19.3/20.0/20.7 (all three fit), w 0.5.
+      gearFx(f, out, 19.3, 1.05, 1.47, 10, 0.5);
+      gearFx(f, out, 20, 1.05, 1.47, 11, 0.5);
+      gearFx(f, out, 20.7, 1.05, 1.47, 12, 0.5);
       break;
     }
     case 13: { // MEDIUM 3/4 living room — LUCKILY/UNLUCKILY: MARCUS relieved

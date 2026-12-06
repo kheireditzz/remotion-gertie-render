@@ -167,7 +167,7 @@ export const MARCUS_HOME: [number, number] = [0, 2.5];   // MARCUS + sofa (livin
 export const SOFA_POS: [number, number] = [0, 2.5];      // brown sofa (faces north, to the TV)
 export const COFFEE_POS: [number, number] = [0, 0.5];    // round wood coffee table
 export const TV_POS: [number, number] = [0, -7.9];       // TV on the north wall
-export const STONE_HOME: [number, number] = [20, 1.5];   // Edward Stone (willow grove)
+export const STONE_HOME: [number, number] = [17.5, 0.2];   // Edward Stone (willow grove) — v2: NORTH of his writing desk (faces south/camera, quill over the letter); x 17.5 keeps his chair OUT of the stomach chamber (S12) and inside the S3 frame; v2r2: moved +0.5 east so he sits ~11° off the S3 camera axis (was 15°+ off, at the frame edge)
 export const WILLOW_POS: [number, number] = [20, -2];    // big weeping willow
 export const POND_POS: [number, number] = [20, -4];      // pond under the willow
 export const HOFFMANN_HOME: [number, number] = [-19, -2]; // Felix Hoffmann (Bayer lab)
@@ -306,10 +306,13 @@ export const brainPulseAt = (f: number): number => {
   if (f < 1302 || f >= 1469) return 0.4;
   return 0.55 + 0.45 * Math.sin((f - 1302) * 0.21);
 };
-/** paracetamol pill orbit angle (S10): one slow orbit around the brain. */
+/** paracetamol pill orbit angle (S10): one slow orbit around the brain.
+ *  v2r2: phase -1.4 rad — at the QA frame f1380 the pill sits at the FRONT
+ *  of its orbit (z 1.85, in front of the brain card, centred) instead of at
+ *  its westernmost point (x -21.97, outside the 9:16 frame), where v2 put it. */
 export const orbitAt = (f: number): number => {
   if (f < 1302) return 0;
-  return ((f - 1302) / 165) * Math.PI * 2;
+  return ((f - 1302) / 165) * Math.PI * 2 - 1.4;
 };
 /** S5 pill drift: z 22 → 14 (north, toward the light) across f507-660. */
 export const pillZAt = (f: number): number => {
@@ -403,7 +406,9 @@ export const marcusVisible = (f: number): boolean =>
 export const amaraAt = (f: number): CharState => ({ x: 0, y: 0, z: -5, mode: "stand" });
 export const amaraVisible = (f: number): boolean => f >= 1026 && f < 1136;
 // EDWARD STONE: only S3, seated on a wooden chair writing his letter.
-export const stoneAt = (f: number): CharState => ({ x: 20, y: 0, z: 1.5, mode: "sit" });
+// v2: sits NORTH of the desk at (17.5,0.2) — facing the camera (south), quill
+// over the letter; the desk sits between him and the camera.
+export const stoneAt = (f: number): CharState => ({ x: 17.5, y: 0, z: 0.2, mode: "sit" });
 export const stoneVisible = (f: number): boolean => f >= 237 && f < 353;
 // FELIX HOFFMANN: only S4 (second half), standing at the lab bench.
 export const hoffmannAt = (f: number): CharState => ({ x: -19, y: 0, z: -2, mode: "stand" });
@@ -444,7 +449,8 @@ export const ANVIL_X = -1.2; export const ANVIL_Z = -0.8;
 export const CROWD_N = 3;
 export const crowdAt_pos = (i: number): [number, number] => {
   const P: [number, number][] = [
-    [17, 0.5], [23, 2.5], // grove onlookers (S3)
+    [18.5, -1], // grove onlooker (S3) — between STONE and the willow, watching
+    [19.2, -0.5], // grove onlooker (S3) — right of STONE, watching him write (v2r2: was (19,2), 17° off-axis = outside the S3 frame)
     [-2.5, -1.5],          // pharmacy customer waiting (S8)
   ];
   return P[i % P.length];
@@ -555,10 +561,17 @@ const S1 = toCamFn(lowAngle([0, 0, 2.5], 1.8, 0.9, { azDeg: 135, lookY: 1.0, fov
 // glass of water in hand, blister pack on the coffee table, wall clock on
 // the north wall. elev 6° so the empty foreground rug stays out of frame.
 const S2 = toCamFn(pushIn3d([0, 0, 2.5], 5.8, 4.8, 5.0, { azDeg: -25, elevDeg: 6, lookY: 1.1, fov: 50 }), 88, 149);
-// S3 — WIDE/MEDIUM grove push-in from the south-west (az -25): the big
-// willow at (20,-2) drooping over the pond, STONE at (20,1.5) writing at his
-// small table; cottage + fence + 6 willows behind.
-const S3 = toCamFn(pushIn3d([20, 0, -2], 6.5, 5.2, 6.2, { azDeg: -25, elevDeg: 12, lookY: 1.0, fov: 50 }), 237, 116);
+// S3 — WIDE grove from due SOUTH (az 0): STONE at (17,0.2) writing at his
+// desk, the big willow at (20,-2) behind him, pond + onlookers.
+// v2 (PERBAIKAN v2): v1 aimed at the willow (20,-2) from az -25 — STONE at
+// (20,1.5) sat ~30° off-axis, OUTSIDE the 9:16 frame (±14.7°) for the whole
+// glide. Now the target (18.3,0,-0.9) sits between STONE and the willow, so
+// both read (STONE ~11° left, willow canopy ~12° right at f300).
+// v2r2: v2's dist 8.0->7.0 put the camera at z 6.4-7.4 — AMONG the grove's
+// south trees (18,5.5), whose canopy (1 m away) filled 70% of the frame as a
+// green blob and hid STONE. Now dist 5.6->4.9 (camera z 3.9-4.6, NORTH of
+// those trees) and STONE moved to (17.5,0.2) so he stays ~11° off-axis.
+const S3 = toCamFn(pushIn3d([18.3, 0, -0.9], 5.6, 4.9, 6.2, { azDeg: 0, elevDeg: 10, lookY: 1.0, fov: 50 }), 237, 116);
 // S4 — MEDIUM CU on the hero aspirin bottle (dist 3.2 -> 2.4, fov 44), then
 // HARD CUT at f430 to a medium of HOFFMANN at the bench lifting the bottle.
 const S4a = toCamFn(pushIn3d([-19, 0, -3.5], 3.2, 2.4, 2.0, { azDeg: 0, elevDeg: 5, lookY: 1.0, fov: 44 }), 353, 77);
@@ -567,11 +580,29 @@ const S4b = toCamFn(pushIn3d([-19, 0, -2.5], 4.5, 3.8, 3.0, { azDeg: -15, elevDe
 // bloodstream tunnel (pillZAt: z 22 -> 14). The target moves with the pill,
 // so the pill stays centred while the red cells stream past (parallax).
 // pushIn3d's target fn receives t = u * dur (frames here), matching pillZAt.
-const S5 = toCamFn(pushIn3d((t: number) => [-20, 0, pillZAt(507 + t)], 3.0, 2.6, 153, { azDeg: 0, elevDeg: 5, lookY: 1.0, fov: 50 }), 507, 153);
-// S6 — MACRO CU on the toe + table leg (dist 2.2, fov 44, lookY 0.25), then
-// HARD CUT at f760 to a medium of MARCUS seated with sirens around his foot.
-const S6a = toCamFn(pushIn3d([0.15, 0, 0.9], 2.2, 1.8, 2.0, { azDeg: 0, elevDeg: 8, lookY: 0.25, fov: 44 }), 663, 97);
-const S6b = toCamFn(pushIn3d([0, 0, 1.5], 3.6, 3.0, 2.5, { azDeg: -15, elevDeg: 10, lookY: 0.6, fov: 48 }), 760, 93);
+// v2 (PERBAIKAN v2): v1 lookY 1.0 put the pill (y 1.6) high in frame and the
+// camera (dist 3.0) sat OUTSIDE the tunnel mouth at the shot start (pill
+// z 22 + 3.0 = 25.4 > tunnel end 24) — the tunnel walls vanished (BackSide),
+// the grey lab wall + night sky leaked through the mouth, and the big
+// emissive end disc (r 1.6) bloomed into a giant ball swallowing the pill.
+// Now: lookY 1.6 (pill centred), dist 3.4->3.0 (pulled back), tunnel
+// extended to z 10..26 (buildRandom.ts) so the camera stays inside it.
+const S5 = toCamFn(pushIn3d((t: number) => [-20, 0, pillZAt(507 + t)], 3.4, 3.0, 153, { azDeg: 0, elevDeg: 5, lookY: 1.6, fov: 50 }), 507, 153);
+// S6 — MACRO CU on the toe + table leg, then HARD CUT at f760 to a medium
+// of MARCUS seated with sirens around his foot.
+// v2 (PERBAIKAN v2): v1 S6a sat ON the sofa (cam z 2.69, y 0.5) looking north
+// over the coffee table — the table top filled the frame as a dark disc, the
+// rug filled the bottom 2/3, and the toe card (centre y 0.12, bottom y -0.13
+// BELOW the rug top y 0.06) was swallowed by the rug horizon; the foot never
+// showed. Now: the toe card is raised (centre y 0.32) and the camera stands
+// off at dist 3.0->2.6, elev 14°, clearing the sofa backrest, so the foot +
+// the drawn table leg + sirens + nerves all read. S6b: camera pulled back
+// (dist 4.2->3.6) and the sirens/nerve moved to the floor IN FRONT of the
+// sofa (z 1.5-1.8) where MARCUS no longer occludes them.
+// v2r3: S6a elev 14°->22° — v2r2's floor sirens (z 1.5) hid behind the sofa
+// base (y 0.45) from the low camera; the raised camera sees over the base.
+const S6a = toCamFn(pushIn3d([0.15, 0, 0.9], 3.0, 2.6, 2.0, { azDeg: -10, elevDeg: 22, lookY: 0.35, fov: 44 }), 663, 97);
+const S6b = toCamFn(pushIn3d([0, 0, 1.8], 4.2, 3.6, 2.5, { azDeg: -12, elevDeg: 12, lookY: 0.7, fov: 48 }), 760, 93);
 // S7 — MEDIUM WIDE factory push-in from the south (az 0): the row of 4 COX
 // machines + conveyor + red sirens; the ibuprofen pill slides in and jams
 // gear 2 at f950 (cast.ts gearFx + jamPillFx). QA STILLS v1: dist 6.5 was too
@@ -590,14 +621,41 @@ const S8 = toCamFn(pushIn3d([0, 0, -5], 2.9, 2.5, 3.3, { azDeg: -5, elevDeg: 4, 
 const S9 = toCamFn(pushIn3d([20.75, 0, 18], 5.2, 4.6, 5.0, { azDeg: 0, elevDeg: 8, lookY: 1.2, fov: 52 }), 1136, 166);
 // S10 — LOW ANGLE mind space: the big glowing brain on its pedestal
 // (-20,1.0), question marks floating, paracetamol pill orbiting; MARCUS
-// (back view) watching from (-20,3.8) in the foreground.
-const S10 = toCamFn(lowAngle([-20, 0, 1.0], 4.5, 0.8, { azDeg: 0, lookY: 1.6, fov: 50, creep: 0.05 }), 1302, 167);
+// (back view) watching from the front-right edge, SMALL (~30% of frame).
+// v2 (PERBAIKAN v2): v1 MARCUS stood at (-20,3.8), 1.7 m from the camera —
+// he filled ~135% of frame height and hid the brain entirely, the side "?"s
+// sat outside the 9:16 frame, and the orbit pill hid behind the brain.
+// Now: MARCUS is placed at (-19.6,1.5) at scale 0.6 (cast.ts case 10), the
+// brain card is smaller (w 2.1, cast.ts brainFx) so it no longer overflows
+// the frame, the "?"s moved inside the frame (z 1.3, in front of the brain),
+// and the orbit pill is smaller-radius with a phase shift (story.ts orbitAt)
+// so it crosses IN FRONT of the brain, centred, at the QA frame f1380.
+// v2r2: v2's brain card (w 3.2) was 145% of the 2.2 m frame so it filled the
+// whole width, the pedestal (r 0.85, h 1.0) filled the bottom 45% as a black
+// slab, and the orbit pill sat at x -21.97 (outside the frame) at f1380.
+// v2r3: v2r2's dist 5.0 put the camera at z 5.88 — INSIDE the lab's south
+// wall box (z 5.7-6.0) — and all S10 Fx cards (brain, "?"s, orbit pill)
+// vanished from the still while the 3D pedestal + MARCUS still rendered.
+// Now dist 4.5 (camera z 5.38, clear of the wall) + brain w 1.9.
+const S10 = toCamFn(lowAngle([-20, 0, 1.0], 4.5, 0.8, { azDeg: 0, lookY: 1.7, fov: 50, creep: 0.05 }), 1302, 167);
 // S11 — CLOSE-UP mind space: spine column + glowing endorphin socket on the
 // brain; the dark opioid key slides into the socket (cast.ts socketFx).
-const S11 = toCamFn(pushIn3d([-20, 0, 1.0], 3.0, 2.4, 2.2, { azDeg: 10, elevDeg: 5, lookY: 1.8, fov: 44 }), 1469, 125);
+// v2 (PERBAIKAN v2): v1 dist 3.0->2.4 gave a 1.23 m-wide frame for a 2.2 m
+// card — only a middle slice showed (spine at the left edge, socket cut off
+// at the right, key a dark sliver) and 70% of the frame was empty dark
+// backdrop. Now: dist 4.6->4.0 (frame ~2.05 m wide), the socket card is
+// redrawn smaller (w 1.9) with a curved round-vertebra spine + a glowing
+// RING socket with a keyhole (no filled disc — v1 read as an eyeball), and
+// the big brain (brainFx) fills the background behind it.
+const S11 = toCamFn(pushIn3d([-20, 0, 1.0], 4.6, 4.0, 2.2, { azDeg: 10, elevDeg: 5, lookY: 1.7, fov: 46 }), 1469, 125);
 // S12 — MEDIUM stomach interior: the pink wall + golden mucus shield
 // (thinning, shieldAt) + small COX machines + dissolving pill.
-const S12 = toCamFn(pushIn3d([20, 0, 1.5], 4.5, 3.8, 4.0, { azDeg: 0, elevDeg: 6, lookY: 1.0, fov: 48 }), 1594, 154);
+// v2r2: v2's camera (dist 4.5->3.8, elev 6, lookY 1.0) showed 40% empty pink
+// floor at the bottom, only the middle COX machine (the side machines at
+// x 18/22 sat outside the 2.1 m frame), and the dissolving pill read as a
+// small faint oval at 58% height. Now: dist 4.2->3.6, elev 10, lookY 1.3
+// (less floor, machines + pill bigger), side machines moved in to x 19.3/20.7.
+const S12 = toCamFn(pushIn3d([20, 0, 1.5], 4.2, 3.6, 4.0, { azDeg: 0, elevDeg: 10, lookY: 1.3, fov: 48 }), 1594, 154);
 // S13 — MEDIUM 3/4 living room: MARCUS on the sofa, relieved, then pointing
 // at his bandaged toe in the foreground; dist 5.0 -> 4.4, az -20.
 const S13 = toCamFn(pushIn3d([0, 0, 2.5], 5.0, 4.4, 4.5, { azDeg: -20, elevDeg: 8, lookY: 1.0, fov: 50 }), 1748, 152);
