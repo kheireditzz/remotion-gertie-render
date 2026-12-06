@@ -113,6 +113,7 @@ import { TeukuUmarEasy } from "./videos/teuku-umar-easy/TeukuUmarEasy";
 import { ManjhiEasy } from "./videos/manjhi-easy/ManjhiEasy";
 import { SlowEddieEasy } from "./videos/slow-eddie-easy/SlowEddieEasy";
 import { SelfHealingConcreteEasy } from "./videos/self-healing-concrete-easy/SelfHealingConcreteEasy";
+import { WouldYouTakeThisChallengeEasy } from "./videos/would-you-take-this-challenge-easy/WouldYouTakeThisChallengeEasy";
 import { BurglarFurnitureEasy } from "./videos/burglar-furniture-easy/BurglarFurnitureEasy";
 import { AnatolyEasy } from "./videos/anatoly-easy/AnatolyEasy";
 import { ChainsawPantsEasy } from "./videos/chainsaw-pants-easy/ChainsawPantsEasy";
@@ -139,6 +140,7 @@ import { FPS as TUFPS, TOTAL as TUTOTAL } from "./videos/teuku-umar-easy/story";
 import { FPS as MJFPS, TOTAL as MJTOTAL } from "./videos/manjhi-easy/story";
 import { FPS as EDFPS, TOTAL as EDTOTAL } from "./videos/slow-eddie-easy/story";
 import { FPS as SHCFPS, TOTAL as SHCTOTAL } from "./videos/self-healing-concrete-easy/story";
+import { FPS as WYTFPS, TOTAL as WYTTOTAL } from "./videos/would-you-take-this-challenge-easy/story";
 import { FPS as BGFPS, TOTAL as BGTOTAL } from "./videos/burglar-furniture-easy/story";
 import { FPS as ANFPS, TOTAL as ANTOTAL } from "./videos/anatoly-easy/story";
 import { FPS as CPFPS, TOTAL as CPTOTAL } from "./videos/chainsaw-pants-easy/story";
@@ -176,6 +178,8 @@ import { VirginiaHallLong } from "./videos/virginia-hall-long/VirginiaHallLong";
 import { FPS as VIRGINIAFPS, TOTAL as VIRGINIATOTAL } from "./videos/virginia-hall-long/story";
 import { ZamperiniLong } from "./videos/zamperini-long/ZamperiniLong";
 import { FPS as ZAMPERINIFPS, TOTAL as ZAMPERINITOTAL } from "./videos/zamperini-long/story";
+import { AlcatrazEscapeLong } from "./videos/alcatraz-escape-long/AlcatrazEscapeLong";
+import { FPS as ALCATRAZFPS, TOTAL as ALCATRAZTOTAL } from "./videos/alcatraz-escape-long/story";
 import { KrakatoaEasy } from "./videos/krakatoa-easy/KrakatoaEasy";
 import { VioletJessopEasy } from "./videos/violet-jessop-easy/VioletJessopEasy";
 import { FPS as VIOLETTEFPS, TOTAL as VIOLETTE_TOTAL } from "./videos/violet-jessop-easy/story";
@@ -184,6 +188,8 @@ import { AronRalstonEasy } from "./videos/aron-ralston-easy/AronRalstonEasy";
 import { FPS as ARFPS, TOTAL as ARTOTAL } from "./videos/aron-ralston-easy/story";
 import { JoeSimpsonEasy } from "./videos/joe-simpson-easy/JoeSimpsonEasy";
 import { FPS as JSFPS, TOTAL as JSTOTAL } from "./videos/joe-simpson-easy/story";
+import { KnightLoopholeEasy } from "./videos/knight-loophole-easy/KnightLoopholeEasy";
+import { FPS as KLFPS, TOTAL as KLTOTAL } from "./videos/knight-loophole-easy/story";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -591,6 +597,16 @@ export const RemotionRoot: React.FC = () => {
         width={1920}
         height={1080}
       />
+      {/* AlcatrazEscapeLong: "The Three Men Who Escaped Alcatraz" (Long 8, True Toon Tales; 1920x1080, 30 fps, 7653 frames = 255.10 s, voice 255.085 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Frank Morris + John & Clarence Anglin, 11 June 1962 — spoons, raincoats, fake heads, a raft blown up with a concertina. Kualitas Referensi: Video Es Puter. HARUS BENER-BENER MIRIP ASLI (sel Alcatraz, kepala palsu, rakit jas hujan olive drab, Teluk San Francisco + Golden Gate). */}
+      <Composition
+        id="AlcatrazEscapeLong"
+        component={AlcatrazEscapeLong}
+        durationInFrames={ALCATRAZTOTAL}
+        fps={ALCATRAZFPS}
+        width={1920}
+        height={1080}
+      />
       {/* ParradoEasy: "They Crashed in the Andes. He Walked Out to Save Them." (Video 45, True Toon Tales; 720x1280, 30 fps, 2498 frames = 83.3 s).
           EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Nando Parrado 1972 — Uruguayan Air Force Flight 571 in the Andes, 45 aboard, 16 survivors, 72 days in the snow, the 10-day walk out with Roberto Canessa, Sergio Catalán, the orange rescue helicopter, golden lift-off callback. Kualitas Referensi: Video Es Puter. HARUS BENER-BENER MIRIP ASLI. */}
       <Composition
@@ -660,6 +676,16 @@ export const RemotionRoot: React.FC = () => {
         component={SelfHealingConcreteEasy}
         durationInFrames={SHCTOTAL}
         fps={SHCFPS}
+        width={720}
+        height={1280}
+      />
+      {/* WouldYouTakeThisChallengeEasy: "He accepted five million dollars to spend fifty days locked in a white room with a beautiful stranger." (Video 77, Global, True Toon Tales; 720x1280, 30 fps, 2060 frames = 68.66 s).
+          EASY-RENDER version: no DOF/bloom, MSAA 0, shadow map 1024. Our version of Ricks Clips "Would You Take This Challenge?" — same beats/shots/framing, our stickman characters, our white-room set, our voice (Miles 135). $5M, 50 days, one locked white room; a bug named Jimmy, a crayon, a mystery woman — and nobody won the money. Voice Miles 135. Subtitle Inggris kata-per-kata. */}
+      <Composition
+        id="WouldYouTakeThisChallengeEasy"
+        component={WouldYouTakeThisChallengeEasy}
+        durationInFrames={WYTTOTAL}
+        fps={WYTFPS}
         width={720}
         height={1280}
       />
@@ -1068,6 +1094,16 @@ export const RemotionRoot: React.FC = () => {
         component={AronRalstonEasy}
         durationInFrames={ARTOTAL}
         fps={ARFPS}
+        width={720}
+        height={1280}
+      />
+      {/* KnightLoopholeEasy: "This Knight Found the Ultimate Loophole." (Video 96, True Toon Tales; 720x1280, 30 fps, 2096 frames = 69.88 s).
+          EASY-RENDER version: ACES + MSAA 4 + GTAO + shadow map 4096. Sir Aldred at Westminster 1511 — the 1466 rules, the sawn lance, the shatter, the prize taken. Kualitas Referensi: Video Es Puter. */}
+      <Composition
+        id="KnightLoopholeEasy"
+        component={KnightLoopholeEasy}
+        durationInFrames={KLTOTAL}
+        fps={KLFPS}
         width={720}
         height={1280}
       />
