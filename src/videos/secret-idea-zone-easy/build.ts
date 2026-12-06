@@ -2088,7 +2088,7 @@ export const buildIdeaZone = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []):
       new THREE.Matrix4().makeTranslation(px, 0.08, pz));
   }
   b.add(new THREE.CylinderGeometry(0.22, 0.17, 0.4, 10), ironM,
-    new THREE.Matrix4().makeTranslation(1.35, 0.2, -1.2));
+    new THREE.Matrix4().makeTranslation(-1.5, 0.2, -2.2)); // v2: was (1.35,-1.2) — ALEX stands there in S10
   // desk lamp (warm, on the desk) + mug + pen cup
   b.add(new THREE.CylinderGeometry(0.09, 0.12, 0.05, 10), ironM,
     new THREE.Matrix4().makeTranslation(-0.65, 0.85, -2.4));
@@ -2099,10 +2099,13 @@ export const buildIdeaZone = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []):
   b.add(new THREE.CylinderGeometry(0.06, 0.06, 0.14, 8), woodDark,
     new THREE.Matrix4().makeTranslation(0.68, 0.89, -2.35));
   // chair: seat y=0.45 + backrest + 4 legs (KURSI WAJIB KELIHATAN + KONTAK)
+  // v2: backrest top 1.45 -> 0.95 — the 1.45 m back hid seated ALEX entirely
+  // from the S2/S7 cameras (v1 f150/f1100); 0.95 stays above his shoulders
+  // when seen from the new 3/4 angles, so the chair still reads.
   {
     const m = new THREE.Matrix4().makeTranslation(0, 0, -0.9);
     b.add(boxGeo(V(-0.32, 0.45, -0.32), V(0.32, 0.53, 0.32)), chairM, m);
-    b.add(boxGeo(V(-0.32, 0.53, 0.28), V(0.32, 1.45, 0.38)), chairM, m); // backrest (south side)
+    b.add(boxGeo(V(-0.32, 0.53, 0.28), V(0.32, 0.95, 0.38)), chairM, m); // backrest (south side)
     for (const [lx, lz] of [[-0.28, -0.28], [0.28, -0.28], [-0.28, 0.28], [0.28, 0.28]] as const)
       b.add(boxGeo(V(lx - 0.04, 0, lz - 0.04), V(lx + 0.04, 0.45, lz + 0.04)), woodDark, m);
   }
@@ -2157,8 +2160,9 @@ export const buildIdeaZone = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []):
   b.add(boxGeo(V(12.2, 0, -5.6), V(12.7, 0.45, -5.1)), woodDark);
   b.add(new THREE.CylinderGeometry(0.22, 0.26, 0.16, 10), goldM,
     new THREE.Matrix4().makeTranslation(12.45, 0.55, -5.35));
-  // towel over the tub rim + stone columns (2) + a clay pot
-  b.add(boxGeo(V(8.9, 0.7, -6.2), V(9.5, 0.78, -5.9)), paperM);
+  // towel over the tub rim — v2: DELETED (the white board floated at the tub
+  // edge in v1 f424/f500, reading as a floating artefact).
+  // stone columns (2) + a clay pot
   for (const cx of [7.2, 12.8] as const) {
     b.add(new THREE.CylinderGeometry(0.28, 0.32, 3.6, 12), stoneM,
       new THREE.Matrix4().makeTranslation(cx, 1.8, -9.6));
@@ -2180,7 +2184,11 @@ export const buildIdeaZone = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []):
   {
     const m = new THREE.Matrix4().makeTranslation(-10, 0, -7.8);
     b.add(boxGeo(V(-0.32, 0.45, -0.32), V(0.32, 0.53, 0.32)), chairM, m);
-    b.add(boxGeo(V(-0.32, 0.53, 0.28), V(0.32, 1.45, 0.38)), chairM, m);
+    // v2: backrest top 1.45 -> 0.75 — the OTS camera sits behind Kekulé, so
+    // the 1.45 m back stood between the lens and his head (v1: head NDC y
+    // -1.68, fully below frame); 0.75 clears the sightline to his head while
+    // his lower torso stays naturally hidden behind the chair back.
+    b.add(boxGeo(V(-0.32, 0.53, 0.28), V(0.32, 0.75, 0.38)), chairM, m);
     for (const [lx, lz] of [[-0.28, -0.28], [0.28, -0.28], [-0.28, 0.28], [0.28, 0.28]] as const)
       b.add(boxGeo(V(lx - 0.04, 0, lz - 0.04), V(lx + 0.04, 0.45, lz + 0.04)), woodDark, m);
   }
@@ -2251,9 +2259,11 @@ export const buildIdeaZone = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []):
   water.castShadow = false; water.receiveShadow = true;
   root.add(water);
   // moon disc in the night-room window (pale, emissive-looking)
-  const moon = new THREE.Mesh(new THREE.CircleGeometry(0.55, 20),
+  // v2: r 0.55 -> 0.45, moved west + down (-10, 3.1) -> (-10.8, 2.6) so it
+  // sits clear of the (smaller) dream bubble instead of behind the snake ring.
+  const moon = new THREE.Mesh(new THREE.CircleGeometry(0.45, 20),
     new THREE.MeshBasicMaterial({ color: "#f4f0dc" }));
-  moon.position.set(-10, 3.1, -11.9);
+  moon.position.set(-10.8, 2.6, -11.9);
   root.add(moon);
   // candle on the night desk: wax + flame (flame flickers in world.ts)
   const candle = new THREE.Group();

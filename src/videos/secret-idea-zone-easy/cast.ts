@@ -340,7 +340,8 @@ const drawBrainShape = (p: Pen, cx: number, cy: number, w: number, h: number, gl
   }
   g.restore();
 };
-/** giant brain on the stage (S6): 3.4 x 2.6 m card, glow follows the DMN nodes. */
+/** giant brain on the stage (S6): 1.9 x 1.45 m card (v2: was 3.4 x 2.6 — 141%
+ *  of frame width, cut at the right edge), glow follows the DMN nodes. */
 const brainFx = (f: number, out: Stage) => {
   if (f < 891 || f >= 1032) return;
   const glow = Math.max(dmnNodeAt(0, f), dmnNodeAt(1, f), dmnNodeAt(2, f));
@@ -360,7 +361,7 @@ const brainFx = (f: number, out: Stage) => {
       p.poly([[160, 236], [180, 236], [176, 258], [164, 258]], "#e86a96", 3);
       g.restore();
     },
-    x: BRAIN[0], y: 2.1, z: BRAIN[1], w: 3.4, h: 2.6, soft: false,
+    x: BRAIN[0], y: 1.53, z: BRAIN[1], w: 1.9, h: 1.45, soft: false,
   });
 };
 /** DMN nodes + connecting lines over the giant brain (S6): 3 purple nodes
@@ -392,10 +393,12 @@ const dmnFx = (f: number, out: Stage) => {
         g.restore();
       }
     },
-    x: BRAIN[0], y: 2.1, z: BRAIN[1] + 0.12, w: 3.4, h: 2.6, soft: true,
+    x: BRAIN[0], y: 1.53, z: BRAIN[1] + 0.12, w: 1.9, h: 1.45, soft: true,
   });
 };
-/** mini brain on the desk (S7 dim grey, nodes out; S10 driven by the switch). */
+/** mini brain on the desk (S7 dim grey, nodes out; S10 driven by the switch).
+ *  v2: moved west (x 0.7 -> -0.45) so it no longer stacks behind ALEX's head
+ *  in S10 and stays in frame in S7. */
 const miniBrainFx = (f: number, out: Stage) => {
   if (f < 1032 || f >= 1690 || (f >= 1198 && f < 1549)) return;
   const isS10 = f >= 1549;
@@ -411,7 +414,7 @@ const miniBrainFx = (f: number, out: Stage) => {
         p.ell(138, 62, 10, 10, "#7a5ac9", 3);
       }
     },
-    x: 0.7, y: 1.2, z: -2.0, w: 0.95, h: 0.76, soft: false,
+    x: -0.55, y: 1.2, z: -2.0, w: 0.95, h: 0.76, soft: false,
   });
 };
 /** the idea lightbulb (ref: lightbulb-pexels.jpg): classic pear bulb, warm
@@ -527,11 +530,14 @@ const dreamFx = (f: number, out: Stage) => {
       g.beginPath(); g.moveTo(hx + 16, hy + 6); g.lineTo(hx + 26, hy + 12); g.stroke();
       g.restore();
     },
-    x: -10, y: 2.4, z: -9.3, w: 2.6, h: 2.0, soft: false,
+    x: -10, y: 2.0, z: -9.3, w: 1.4, h: 1.05, soft: false,
   });
 };
 /** S8 network above ALEX's head: purple nodes + red links + memory icons
- *  (cake, family, bike — the script's words) floating up. */
+ *  (cake, family, bike — the script's words) floating up.
+ *  v2: the family + bike icons are DELETED (they sat on the shower wall's top
+ *  edge and read as lollipops/bike floating on a wire); only the cake stays,
+ *  moved up off the line. */
 const networkFx = (f: number, out: Stage) => {
   if (f < 1198 || f >= 1384) return;
   const n = networkOnAt(f);
@@ -550,23 +556,12 @@ const networkFx = (f: number, out: Stage) => {
         p.ell(nx, ny, 22, 22, "rgba(122,90,201,0.5)", 0);
         p.ell(nx, ny, 11, 11, "#7a5ac9", 3);
       }
-      // memory icons rise slowly with n
+      // memory icons rise slowly with n — v2: cake only (family + bike
+      // deleted: they read as lollipops on the shower wall's top edge).
       const rise = n * 12;
-      // birthday cake
-      p.poly([[52, 200 - rise], [102, 200 - rise], [102, 232 - rise], [52, 232 - rise]], "#f2a0c0", 4);
-      for (let i = 0; i < 3; i++) p.dot(64 + i * 18, 194 - rise, 4, "#ff9f1c");
-      // family: three small stick figures
-      for (let i = 0; i < 3; i++) {
-        const fx0 = 160 + i * 30, fy = 205 - rise + (i === 1 ? 8 : 0);
-        p.ell(fx0, fy, 9, 9, "#f5c9a0", 3);
-        g.strokeStyle = "#1a1a20"; g.lineWidth = 4; g.lineCap = "round";
-        g.beginPath(); g.moveTo(fx0, fy + 9); g.lineTo(fx0, fy + 28); g.stroke();
-      }
-      // bike: two wheels + frame
-      g.strokeStyle = "#2f6fd0"; g.lineWidth = 5;
-      g.beginPath(); g.arc(272, 222 - rise, 16, 0, Math.PI * 2); g.stroke();
-      g.beginPath(); g.arc(312, 222 - rise, 16, 0, Math.PI * 2); g.stroke();
-      g.beginPath(); g.moveTo(272, 222 - rise); g.lineTo(288, 198 - rise); g.lineTo(312, 222 - rise); g.stroke();
+      // birthday cake (moved up off the wall line: canvas y 168-200)
+      p.poly([[52, 168 - rise], [102, 168 - rise], [102, 200 - rise], [52, 200 - rise]], "#f2a0c0", 4);
+      for (let i = 0; i < 3; i++) p.dot(64 + i * 18, 162 - rise, 4, "#ff9f1c");
       g.restore();
     },
     x: SHOWER[0], y: 2.9, z: SHOWER[1], w: 2.4, h: 1.75, soft: true,
@@ -574,7 +569,8 @@ const networkFx = (f: number, out: Stage) => {
 };
 /** S9 library interior (cutaway inside the brain): shelves + glowing books.
  *  The librarian shelves books with shelveAt: 3 books travel from the pile
- *  (left) to their shelf slots. Gyri arcs frame the edges (inside-brain). */
+ *  (left) to their shelf slots. v2: the pink gyri arcs at the edges are
+ *  DELETED (they read as an unclear pink arc at the frame's left edge). */
 const libraryFx = (f: number, out: Stage) => {
   if (f < 1384 || f >= 1549) return;
   const s = shelveAt(f);
@@ -582,13 +578,9 @@ const libraryFx = (f: number, out: Stage) => {
     key: `lib${Math.round(s * 10)}`, cw: 420, ch: 300,
     draw: (p) => {
       const g = p.g;
-      // interior wall: warm plaster + gyri arcs at the edges
+      // interior wall: warm plaster (v2: no gyri arcs — they read as a
+      // stray pink arc at the frame edge)
       p.poly([[0, 0], [420, 0], [420, 300], [0, 300]], "#e8d8b8", 0);
-      g.save();
-      g.strokeStyle = "#d14d7e"; g.lineWidth = 8; g.lineCap = "round";
-      g.beginPath(); g.arc(20, 40, 34, 0.4, Math.PI * 1.4); g.stroke();
-      g.beginPath(); g.arc(400, 260, 34, Math.PI * 1.1, Math.PI * 2.1); g.stroke();
-      g.restore();
       // 3 shelves with books
       for (let r = 0; r < 3; r++) {
         const sy = 60 + r * 78;
@@ -673,7 +665,7 @@ const switchFx = (f: number, out: Stage) => {
       }
       g.restore();
     },
-    x: SWITCH_POS[0], y: 1.35, z: SWITCH_POS[1], w: 1.7, h: 1.4, soft: false,
+    x: SWITCH_POS[0], y: 1.26, z: SWITCH_POS[1], w: 1.05, h: 0.95, soft: false,
   });
 };
 /** S4 splash at "Eureka!" (f569-600): droplets burst out of the tub. */
@@ -756,7 +748,7 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
   switch (id) {
     case 1: { // HOOK: ALEX shocked under the shower + idea bulb glowing + drops
       alex(cam, t, f, out, "shock", al.x, al.z);
-      bulbFx(f, out, -10.6, 2.9, 2.8, 0.85);
+      bulbFx(f, out, -10.2, 2.45, 2.8, 0.75);
       dropsFx(f, out);
       break;
     }
@@ -794,7 +786,7 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
     }
     case 8: { // SANTAI MENYALAKAN: ALEX relaxed in the shower, network lights up
       alex(cam, t, f, out, "relief", al.x, al.z);
-      bulbFx(f, out, -10.4, 2.9, 2.8, 1.0);
+      bulbFx(f, out, -10.0, 2.9, 2.8, 0.8);
       networkFx(f, out);
       dropsFx(f, out);
       break;

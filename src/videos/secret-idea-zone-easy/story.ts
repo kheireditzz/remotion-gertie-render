@@ -99,7 +99,7 @@ export const KEKULE_SEAT: [number, number] = [-10, -7.8]; // Kekulé sits south 
 export const STAGE: [number, number] = [10, 6];       // Zone F brain stage
 export const BRAIN: [number, number] = [10, 5.4];     // giant brain (on the stage, north edge)
 export const LIBRARY: [number, number] = [10, 5.0];   // S9 library interior card
-export const SWITCH_POS: [number, number] = [0.9, -2.0]; // S10 big switch (on the desk)
+export const SWITCH_POS: [number, number] = [0.35, -2.0]; // S10 big switch (on the desk, west of ALEX so the lever is not hidden behind his head — v2)
 // garden walkers (S3/S11 background crowd, 4 people strolling the path)
 export const PARK_WALKERS: [number, number][] = [
   [-2, 13.6], [4, 10.8], [-8, 11.4], [6, 13.2],
@@ -249,15 +249,15 @@ export const alexWalk = (f: number): CharState => ({
   x: alexWalkX(f), y: 0, z: PATH_Z, mode: "walk",
 });
 const ALEX_X: [number, number][] = [
-  [0, SHOWER[0]], [83, SHOWER[0]], [84, CHAIR[0]], [237, CHAIR[0]],
-  [424, CHAIR[0]], [636, CHAIR[0]], [891, 7.4], [1032, 7.4], [1033, CHAIR[0]],
-  [1198, CHAIR[0]], [1199, SHOWER[0]], [1384, SHOWER[0]], [1549, 0.85],
-  [1690, 0.85], [1907, 0.85],
+  [0, SHOWER[0]], [82, SHOWER[0]], [83, CHAIR[0]], [237, CHAIR[0]],
+  [424, CHAIR[0]], [636, CHAIR[0]], [891, 7.4], [1031, 7.4], [1032, CHAIR[0]],
+  [1197, CHAIR[0]], [1198, SHOWER[0]], [1384, SHOWER[0]], [1549, 1.35],
+  [1690, 1.35], [1907, 1.35],
 ];
 const ALEX_Z: [number, number][] = [
-  [0, SHOWER[1]], [83, SHOWER[1]], [84, CHAIR[1]], [237, CHAIR[1]],
-  [424, CHAIR[1]], [636, CHAIR[1]], [891, 6.8], [1032, 6.8], [1033, CHAIR[1]],
-  [1198, CHAIR[1]], [1199, SHOWER[1]], [1384, SHOWER[1]], [1549, -1.3],
+  [0, SHOWER[1]], [82, SHOWER[1]], [83, CHAIR[1]], [237, CHAIR[1]],
+  [424, CHAIR[1]], [636, CHAIR[1]], [891, 6.8], [1031, 6.8], [1032, CHAIR[1]],
+  [1197, CHAIR[1]], [1198, SHOWER[1]], [1384, SHOWER[1]], [1549, -1.3],
   [1690, -1.3], [1907, -1.3],
 ];
 export const alexAt = (f: number): CharState => {
@@ -383,39 +383,59 @@ const run = (keys: Key[], f: number) => {
 // dist 3.3 m, fov 50, look 1.4 m — ALEX fills ~70% of frame height.
 const S1 = toCamFn(lowAngle([-9.9, 0.5, 3.0], 3.3, 0.9, { azDeg: 0, lookY: 0.9, fov: 50, creep: 0.05 }), 0, 83);
 // S2 — EYE-LEVEL MEDIUM push-in on ALEX sitting at the desk (chair visible).
-const S2 = toCamFn(pushIn3d([0, 0.3, -1.2], 4.6, 3.8, 5.13, { azDeg: 0, elevDeg: 3, lookY: 1.0, fov: 46 }), 83, 154);
+// v2: az -60° (from the WEST, 3/4) — the chair backrest (south side) is no
+// longer between the lens and ALEX; verified by /tmp/s89check/calib.ts.
+const S2 = toCamFn(pushIn3d([0, 0.3, -1.2], 4.4, 3.6, 5.13, { azDeg: -60, elevDeg: 6, lookY: 1.0, fov: 46 }), 83, 154);
 // S3 — SIDE TRACKING along the garden path (camera north side, looking south
 // so the houses/trees/sky are the background; ALEX walks +x, screen-left,
 // so the side card is mirrored). Camera speed = ALEX speed (1.3 m/s).
 const S3 = toCamFn(trackingSide((t: number) => [-6 + 1.3 * t, 0, PATH_Z], 1.3, 6.23,
   { dir: "x", side: "left", sideDist: 3.6, eyeH: 1.6, lookY: 1.0, fov: 46 }), 237, 187);
 // S4 — HIGH ANGLE over the round tub, then tilt-up reveal to standing Archimedes.
-const S4a = toCamFn(highAngle([10, 1.0, -7], 7, 4.6, { azDeg: 0, lookY: 0.7, fov: 55, creep: 0.03 }), 424, 136);
-const S4b = toCamFn(pushIn3d([10, 0.3, -7], 5.2, 4.2, 2.53, { azDeg: 0, elevDeg: 10, lookY: 1.2, fov: 46 }), 560, 76);
+// v2: closer from the start (Archimedes was ~5% of frame at f424-500); S4b
+// starts at f500 so the close-up arrives sooner.
+const S4a = toCamFn(highAngle([10, 1.0, -7], 5.4, 3.6, { azDeg: 0, lookY: 0.6, fov: 55, creep: 0.03 }), 424, 136);
+const S4b = toCamFn(pushIn3d([10, 0.3, -7], 4.6, 3.8, 4.53, { azDeg: 0, elevDeg: 10, lookY: 1.2, fov: 46 }), 500, 136);
 // S5 — OTS: over Kekulé's shoulder (he sits at -10,-7.8, head bowed) to the
-// desk + the dream bubble above it (bubble at -10, 2.4, -9.3). Target y=0:
+// desk + the dream bubble above it (bubble at -10, 2.0, -9.3). Target y=0:
 // ots() puts the lens at target.y + eyeH, so a target at the bubble's height
 // (y 2.4) would lift the lens to 4.1 m and push Kekulé out of frame.
-const S5 = toCamFn(ots([-10, 0, -9.2], "right", { shoulderPos: [-10, 1.6, -7.8], behind: 1.2, eyeH: 1.7, lookY: 1.6, fov: 46, creep: 0.04 }), 636, 255);
-// S6 — ORBIT 60° around the giant brain on the stage (az 20°→80°).
-const S6 = toCamFn(orbit3d([10, 1.5, 6], 4.2, 2.2, 60, 4.7, { startAzDeg: 20, lookY: 0.3, fov: 50 }), 891, 141);
+// v2: behind 1.2 -> 2.4 (pull back) + lookY 1.6 -> 1.0 (aim between Kekulé's
+// head and the bubble) — v1 had his head NDC y -1.68, fully below the frame.
+const S5 = toCamFn(ots([-10, 0, -9.2], "right", { shoulderPos: [-10, 1.6, -7.8], behind: 2.4, eyeH: 1.7, lookY: 1.0, fov: 46, creep: 0.04 }), 636, 255);
+// S6 — ORBIT 30° around the giant brain on the stage (az 20°→50°).
+// v2: orbit centred ON the brain (10, 1.3, 5.4 — was the stage centre
+// (10, 1.5, 6)), radius 4.2 -> 5.2, arc 60° -> 30° — v1 brain was 141% of
+// frame width, cut at the right edge.
+const S6 = toCamFn(orbit3d([10, 1.3, 5.4], 5.2, 2.2, 30, 4.7, { startAzDeg: 20, lookY: 0.25, fov: 50 }), 891, 141);
 // S7 — CLOSE-UP push-in on ALEX frowning at the desk (tunnel vision).
-const S7 = toCamFn(pushIn3d([0, 0.3, -1.2], 3.6, 2.9, 5.53, { azDeg: 0, elevDeg: 2, lookY: 1.0, fov: 42 }), 1032, 166);
+// v2: az +45° (from the EAST — opposite side from S2, and the mini brain
+// west of ALEX stays in frame), elev 10°, closer; verified by calib.ts.
+const S7 = toCamFn(pushIn3d([0, 0.3, -1.2], 3.1, 2.6, 5.53, { azDeg: 45, elevDeg: 10, lookY: 1.0, fov: 44 }), 1032, 166);
 // S8 — CRANE DOWN into the shower (arrival/release): from above to eye-level.
 const S8 = toCamFn(craneDown([-9.5, 0.5, 3.0], 4.3, 1.7, 6.2, { dist: 4.2, azDeg: 10, lookY: 1.0, fov: 50 }), 1198, 186);
 // S9 — THREE-QUARTER push-in into the brain library (cutaway).
-const S9 = toCamFn(pushIn3d([10, 0.8, 6], 5.0, 4.2, 5.5, { azDeg: 40, elevDeg: 4, lookY: 1.0, fov: 46 }), 1384, 165);
+// v2: lookY 1.0 -> 0.5 (the librarian was 16° below centre, small at the
+// bottom over empty floor), closer (5.0/4.2 -> 4.4/3.8).
+const S9 = toCamFn(pushIn3d([10, 0.8, 6], 4.4, 3.8, 5.5, { azDeg: 40, elevDeg: 4, lookY: 0.5, fov: 46 }), 1384, 165);
 // S10 — MEDIUM push-in on ALEX + the big switch on the desk.
-const S10 = toCamFn(pushIn3d([0.4, 0.6, -1.7], 4.6, 3.9, 4.7, { azDeg: -8, elevDeg: 3, lookY: 0.9, fov: 46 }), 1549, 141);
+// v2: az +30° (from the southeast), farther back (5.6/4.8) so the switch
+// (moved west to x 0.35) + ALEX (moved east to x 1.35) + mini brain (west)
+// all fit with the lever clear of ALEX's head; verified by calib.ts.
+const S10 = toCamFn(pushIn3d([0.4, 0.6, -1.8], 5.6, 4.8, 4.7, { azDeg: 30, elevDeg: 6, lookY: 1.0, fov: 48 }), 1549, 141);
 // S11 — CRANE UP golden hour: follows walking ALEX, rising from medium to wide.
-const S11 = toCamFn(craneUp((t: number) => [-4 + 1.1 * t, 0.3, PATH_Z], 1.7, 4.2, 7.23,
-  { dist: 5.0, azDeg: 0, lookY: 1.0, fov: 48 }), 1690, 217);
+// v2: az 180° (camera on the NORTH side, z=7.4 — v1 sat at z=17 against the
+// house at (-1, 18.5), whose wall filled the foreground at f1690, and a tall
+// south tree covered half of ALEX at f1900; all tall trees are south of the
+// path, so the north side is clear), lower rise (h1 4.2 -> 3.6).
+const S11 = toCamFn(craneUp((t: number) => [-4 + 1.1 * t, 0.3, PATH_Z], 1.7, 3.6, 7.23,
+  { dist: 4.6, azDeg: 180, lookY: 1.0, fov: 48 }), 1690, 217);
 
 const CAMS: Record<number, Key[]> = {
   1: [{ f: 0, s: S1 }],
   2: [{ f: 83, s: S2 }],
   3: [{ f: 237, s: S3 }],
-  4: [{ f: 424, s: S4a }, { f: 560, dur: 30, s: S4b }],
+  4: [{ f: 424, s: S4a }, { f: 500, dur: 30, s: S4b }],
   5: [{ f: 636, s: S5 }],
   6: [{ f: 891, s: S6 }],
   7: [{ f: 1032, s: S7 }],
