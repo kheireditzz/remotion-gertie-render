@@ -190,6 +190,8 @@ import { JoeSimpsonEasy } from "./videos/joe-simpson-easy/JoeSimpsonEasy";
 import { FPS as JSFPS, TOTAL as JSTOTAL } from "./videos/joe-simpson-easy/story";
 import { KnightLoopholeEasy } from "./videos/knight-loophole-easy/KnightLoopholeEasy";
 import { FPS as KLFPS, TOTAL as KLTOTAL } from "./videos/knight-loophole-easy/story";
+import { AncientJarEasy } from "./videos/ancient-jar-easy/AncientJarEasy";
+import { FPS as AJFPS, TOTAL as AJTOTAL } from "./videos/ancient-jar-easy/story";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -1104,6 +1106,16 @@ export const RemotionRoot: React.FC = () => {
         component={KnightLoopholeEasy}
         durationInFrames={KLTOTAL}
         fps={KLFPS}
+        width={720}
+        height={1280}
+      />
+      {/* AncientJarEasy: "The Ancient Jar That Warned an Empire." (Video 98, True Toon Tales; 720x1280, 30 fps, 2121 frames = 70.68 s).
+          EASY-RENDER version: ACES + MSAA 4 + GTAO + shadow map 4096. Zhang Heng's seismoscope, Luoyang 132 M — 8 dragons, the falling ball, the messenger from Longxi, the pendulum inside. Kualitas Referensi: Video Es Puter. */}
+      <Composition
+        id="AncientJarEasy"
+        component={AncientJarEasy}
+        durationInFrames={AJTOTAL}
+        fps={AJFPS}
         width={720}
         height={1280}
       />
