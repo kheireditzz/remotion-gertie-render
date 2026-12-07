@@ -114,9 +114,11 @@ jobs:
           done
           echo "Chunk yang dijahit:"; cat concat.txt
           ffmpeg -y -v error -f concat -safe 0 -i concat.txt -c copy "tommy-3d-video.mp4"
-          # Voice line mulai f120 = 4,0 dtk (komposisi: <Audio startFrom={120} />)
+          # Voice line mulai f120 = 4,0 dtk (komposisi: <Audio startFrom={120} />).
+          # TANPA -shortest: audio hanya 2,05 dtk — -shortest akan MEMOTONG
+          # video 8 dtk jadi 6,05 dtk (kehilangan finale menunjuk f182-240).
           ffmpeg -y -v error -i "tommy-3d-video.mp4" -itsoffset 4 -i "audio-tommy-3d/voice.mp3" \
-            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -shortest "tommy-3d-motion-1080p.mp4"
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac "tommy-3d-motion-1080p.mp4"
           ffprobe -v error -show_entries stream=codec_name,width,height -show_entries format=duration -of default=noprint_wrappers=1 "tommy-3d-motion-1080p.mp4"
           ls -lh "tommy-3d-motion-1080p.mp4"
 

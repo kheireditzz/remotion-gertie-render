@@ -52,11 +52,13 @@ const poseAt = (f: number): TommyPose => {
   // kedip berkala
   p.blink = Math.max(bump(f, 78, 2), bump(f, 108, 2), bump(f, 150, 2), bump(f, 210, 2));
   // --- f0-60: JALAN ke arah kamera (2 langkah/detik) ---
+  // Jarak jalan dibatasi 0,2 -> 1,4 m: kamera harus bisa menjaga jarak
+  // (lihat camAt — kamera mengikuti rootZ, bukan posisi absolut).
   const ph = 2 * Math.PI * 2.0 * t;
   const walkBlend = 1 - smooth((f - 60) / 12);
   if (f < 72) {
     const w = walkBlend;
-    p.rootZ = lerp(0.2, 2.0, smooth(f / 60));
+    p.rootZ = lerp(0.2, 1.4, smooth(f / 60));
     p.rootY = 0.03 * Math.abs(Math.cos(ph)) * w;
     p.spinePitch = 0.06 * w;
     p.hipL = 0.55 * Math.sin(ph) * w;
@@ -71,7 +73,7 @@ const poseAt = (f: number): TommyPose => {
     p.elbowR = -0.3 * w + -0.18 * (1 - w);
     p.rootRoll = 0.02 * Math.sin(ph) * w;
   } else {
-    p.rootZ = 2.0;
+    p.rootZ = 1.4;
   }
   // --- f72-120: BERHENTI, menoleh kiri-kanan, goyang berat ---
   if (f >= 72 && f < 120) {
@@ -107,14 +109,16 @@ const poseAt = (f: number): TommyPose => {
   return p;
 };
 
-type CamKey = { f: number; pos: [number, number, number]; look: [number, number, number] };
+type CamKey = { f: number; dist: number; x: number; y: number; lookY: number };
 const MOTION_CAM: CamKey[] = [
-  { f: 0, pos: [0.6, 1.05, 4.0], look: [0, 1.0, 0.6] },
-  { f: 60, pos: [0.5, 1.0, 3.4], look: [0, 1.0, 1.6] },
-  { f: 120, pos: [0.4, 1.05, 3.2], look: [0, 1.1, 2.0] },
-  { f: 182, pos: [0.2, 1.1, 3.4], look: [0, 1.15, 2.0] },
-  { f: 240, pos: [0, 1.3, 4.3], look: [0, 1.05, 1.6] },
+  { f: 0, dist: 3.6, x: 0.6, y: 1.05, lookY: 1.0 },
+  { f: 60, dist: 3.4, x: 0.5, y: 1.0, lookY: 1.0 },
+  { f: 120, dist: 3.4, x: 0.4, y: 1.05, lookY: 1.1 },
+  { f: 182, dist: 3.6, x: 0.2, y: 1.1, lookY: 1.15 },
+  { f: 240, dist: 4.2, x: 0, y: 1.3, lookY: 1.05 },
 ];
+// Posisi z karakter = rootZ pose (0,2 -> 1,4 selama f0-60, lalu 1,4).
+const charZAt = (f: number): number => (f < 72 ? lerp(0.2, 1.4, smooth(f / 60)) : 1.4);
 const camAt = (f: number): { pos: [number, number, number]; look: [number, number, number] } => {
   let a = MOTION_CAM[0];
   let b = MOTION_CAM[MOTION_CAM.length - 1];
@@ -126,9 +130,11 @@ const camAt = (f: number): { pos: [number, number, number]; look: [number, numbe
     }
   }
   const t = smooth((f - a.f) / Math.max(1, b.f - a.f));
+  const cz = charZAt(f);
+  const dist = lerp(a.dist, b.dist, t);
   return {
-    pos: [lerp(a.pos[0], b.pos[0], t), lerp(a.pos[1], b.pos[1], t), lerp(a.pos[2], b.pos[2], t)],
-    look: [lerp(a.look[0], b.look[0], t), lerp(a.look[1], b.look[1], t), lerp(a.look[2], b.look[2], t)],
+    pos: [lerp(a.x, b.x, t), lerp(a.y, b.y, t), cz + dist],
+    look: [0, lerp(a.lookY, b.lookY, t), cz],
   };
 };
 
