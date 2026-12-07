@@ -23,7 +23,8 @@ import { TONE, CHAR, untone } from "./shade";
 import { NOINK } from "./ink";
 import { Pool, Actor, Fx, stage } from "./cast";
 import { FPS, SHOTS, camAt, V3, smooth, clamp01, ShotDef, lightAt,
-  fogAt, flashAt, candleAt, smokeAt, snowAt, ballAt, artyAt, BALL_HOME } from "./story";
+  fogAt, flashAt, candleAt, smokeAt, snowAt, ballAt, artyAt, BALL_HOME,
+  shakeAt, floatEnv } from "./story"; // shakeAt + floatEnv: ONETAKE (Kondo 8 Des ~02:12 WIB)
 
 const discTex = () => ctex("sunDisc", 128, 128, (g) => {
   const gr = g.createRadialGradient(64, 64, 58, 64, 64, 64); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(1, "rgba(255,255,255,0)");
@@ -246,14 +247,17 @@ export class World {
     // MICRO-VIBRATION (kit stickman 2.5D): ±1.8 px deterministic handheld drift
     // — padanan handheld mikro ±0,004 gaya kamera template (dua sinus beda
     // frekuensi, sangat halus, kamera terasa hidup tapi tidak goyang).
+    // ONETAKE: float dua-sinus WAJIB NOL di rest (floatEnv) + shake saat
+    // benturan (shakeAt, decay + seed, amplitudo px dibagi zoom via pxW).
     {
       const pxW = 2 * dist * Math.tan((c.fov * Math.PI / 180) / 2) / 1280;
-      const amp = 1.8 * pxW;
+      const amp = 1.8 * pxW * floatEnv(f);
       const nx = Math.sin(f * 0.11) * 0.6 + Math.sin(f * 0.023 + 1.7) * 0.4;
       const ny = Math.sin(f * 0.09 + 2.1) * 0.6 + Math.sin(f * 0.031 + 0.4) * 0.4;
+      const sh = shakeAt(f);
       const rgt = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
       const upv = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 1);
-      cam.position.addScaledVector(rgt, nx * amp).addScaledVector(upv, ny * amp);
+      cam.position.addScaledVector(rgt, nx * amp + sh.x * pxW).addScaledVector(upv, ny * amp + sh.y * pxW);
       cam.updateMatrixWorld();
     }
     cam.layers.enable(NOINK);
@@ -363,7 +367,7 @@ export class World {
       flm.visible = id === 9 && a > 0.02;
       if (flm.visible) {
         const s2 = 0.5 + a * 0.9;
-        flm.scale.set(s2, s2 * 0.6, s2 * 0.4);
+        flm.scale.set(s2, s2 * 0.8, s2 * 0.6); // v2: kilatan lebih bulat (dulu 0,6/0,4 = elips putih pipih)
       }
     }
     // ---- asap artileri S9: kolom asap naik pelan di atas tiap kilatan ----
@@ -373,9 +377,9 @@ export class World {
       if (!puff.visible) return;
       const ph = ((f * 0.006 + i * 0.13) % 1);
       puff.position.set([-4, 0, 4][i % 3] + Math.sin(f * 0.02 + i) * 0.5, 3.0 + ph * 5, -16 - ph * 1.5);
-      puff.scale.setScalar(0.6 + ph * 1.0);
+      puff.scale.setScalar(0.5 + ph * 0.7); // v2.1: asap lebih kecil (dulu 0,6+ph*1,0 — terbaca balon abu-abu)
     });
-    this.set.smokeMat.opacity = 0.45 * smoke;
+    this.set.smokeMat.opacity = 0.25 * smoke; // v2.1: asap lebih tipis (dulu 0,45 — piringan abu-abu datar mendominasi langit S9)
     // ---- snow: butir salju jatuh pelan di semua shot luar ruangan ----
     {
       const amt = snowAt(f);

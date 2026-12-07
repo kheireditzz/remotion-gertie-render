@@ -709,7 +709,7 @@ export type Arms = [P2[], P2[]];
  *  around a pivot in front of the shoulder, matching the 3D crank arm (Video 18, Nancy Johnson).
  *  Tunguska additions: "paper" (a broadsheet newspaper held up to read), "notebook" (a
  *  scientist's field notebook held open), "chest" (a hand pressed to his own shirt — heat). */
-export type Prop = null | "icecream" | "shako" | "paper" | "notebook" | "chest" | "write" | "magnifier" | ["hammer", number] | ["knife", number] | ["crank", number];
+export type Prop = null | "icecream" | "shako" | "paper" | "notebook" | "chest" | "write" | "magnifier" | "shake" | ["hammer", number] | ["knife", number] | ["crank", number];
 
 /** HEAD 35% (kit stickman 2.5D, 5 Des 2026): head height = HH, total height =
  *  (1+torso+legs)*HH, so the head fraction is 1/(1+torso+legs). 35% needs
@@ -883,6 +883,16 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       // S1 hook still (both arms hanging). The reach exists only in sit mode.
       const S = sh(1);
       arms.push({ pts: [S, [tcx + 1.1 * T.a + 6 * u, S[1] - 0.12 * HH], [tcx + 1.55 * T.a + 16 * u, S[1] - 0.28 * HH]], front: true });
+    } else if (prop === "shake") {
+      // JABAT TANGAN S5 (8 Des, gate6b): lengan sisi -1 terulur horizontal
+      // setinggi dada ke arah lawan, tangan bertemu tangan lawan di celah
+      // terbuka. Sisi -1 adalah sisi DALAM untuk keduanya (Tommy tidak mirror
+      // + Fritz mirror — lihat cast.ts). "write" SALAH dipakai di sini:
+      // lengan KANAN-nya menunjuk KE LUAR (menjauhi lawan), jadi jabat tangan
+      // hanya dua lengan gantung yang bersentuhan di pinggang — tidak terbaca
+      // di frame penuh (v1, gate5, gate6b). "shake" memperbaikinya di akar.
+      const S = sh(-1);
+      arms.push({ pts: [S, [tcx - 1.1 * T.a - 6 * u, S[1] + 0.12 * HH], [tcx - 1.35 * T.a - 12 * u, S[1] + 0.25 * HH]], front: true });
     } else if (prop === "chest") {
       // clutching his own shirt (heat): the hand presses flat on the chest
       const S = sh(1);

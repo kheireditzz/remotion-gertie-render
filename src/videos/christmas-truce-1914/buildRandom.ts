@@ -200,7 +200,7 @@ export const buildChristmas = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [])
     ];
     for (const [cx, cy, cz] of candlePos) {
       tree.add(cyl(candleWaxM, 0.035, 0.035, 0.22, cx, cy, cz, 8));
-      const flame = cone(flameM, 0.045, 0.13, cx, cy + 0.16, cz, 8);
+      const flame = cone(flameM, 0.07, 0.2, cx, cy + 0.2, cz, 8); // v2: api 1,5x lebih besar (r 0,045->0,07, h 0,13->0,20) — di jarak 12 m harus terbaca menyala + bloom, bukan titik oranye
       flame.castShadow = false;
       tree.add(flame);
       candleFlames.push(flame);

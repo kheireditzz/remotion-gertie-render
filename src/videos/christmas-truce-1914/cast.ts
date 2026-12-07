@@ -281,9 +281,10 @@ const tommy = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, x: nu
   const phase = fq(f) / 66.7 + 1.11; // napas 0,45 Hz (stand breathes)
   const fo: FrontOpts = {
     mode: "stand", expr, blink: lidAt(t, 2900, SWAPS_TOMMY), phase, talk,
-    // wave = lengan terangkat melambai; "write" = lengan kanan terulur ke
-    // samping (jabat tangan S5 — tangan bertemu tangan Fritz di tengah).
-    ...(action === "shake" ? { prop: "write" as const } : {}),
+    // wave = lengan terangkat melambai; "shake" = jabat tangan S5 (prop baru,
+    // lengan dalam ke arah lawan, tangan bertemu di dada — BUKAN "write" yang
+    // lengannya menunjuk ke luar; lihat toon.ts).
+    ...(action === "shake" ? { prop: "shake" as const } : {}),
     ...(action === "wave" ? { wave: 0.4 + 0.4 * Math.sin(f * 0.35) } : {}),
   };
   const so: SideOpts = { mode: "stand", talk };
@@ -315,7 +316,7 @@ const fritz = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, x: nu
   const phase = fq(f) / 66.7 + 3.33;
   const fo: FrontOpts = {
     mode: "stand", expr, blink: lidAt(t, 2902, SWAPS_FRITZ), phase, talk,
-    ...(action === "shake" ? { prop: "write" as const } : {}),
+    ...(action === "shake" ? { prop: "shake" as const } : {}),
     ...(action === "wave" ? { wave: 0.4 + 0.4 * Math.sin(f * 0.35 + 2) } : {}),
   };
   const so: SideOpts = { mode: "stand", talk };

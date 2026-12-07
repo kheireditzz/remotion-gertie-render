@@ -44,11 +44,36 @@ export const DEFAULT_FOV = 38;
 export const DEFAULT_ROLL = 0;
 
 export const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
-/** smootherstep — SATU-SATUNYA easing gerakan kamera (jangan linear).
- *  Sama dengan glide() di story.ts. */
+/** smootherstep — easing glide lembut (Drive). SATU-SATUNYA easing gerakan
+ *  kamera untuk glide (SKILL §6 onetake: smootherstep tetap untuk glide
+ *  lembut). Sama dengan glide() di story.ts. */
 export const smootherstep = (u: number) => {
   const x = clamp01(u);
   return x * x * x * (x * (6 * x - 15) + 10);
+};
+// ---- ONETAKE (Kondo 8 Des ~02:12 WIB): kurva pakai tabel t80, bukan satu
+// smootherstep untuk semua. Tiap gerakan tulis curve: di ANGLE_PLAN.
+/** sineInOut — follow/chase: kamera mengikuti subjek, mulai+berhenti halus. */
+export const sineInOut = (u: number) => {
+  const x = clamp01(u);
+  return 0.5 - 0.5 * Math.cos(Math.PI * x);
+};
+/** cubicInOut — kaki kamera yang mulai+berhenti diam. */
+export const cubicInOut = (u: number) => {
+  const x = clamp01(u);
+  return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+};
+/** expoInOut — whip: cepat di tengah, diam di ujung. */
+export const expoInOut = (u: number) => {
+  const x = clamp01(u);
+  if (x === 0) return 0;
+  if (x === 1) return 1;
+  return x < 0.5 ? Math.pow(2, 20 * x - 10) / 2 : (2 - Math.pow(2, -20 * x + 10)) / 2;
+};
+/** expoOut — snap/impact (t80 0,23): hampir seluruh gerakan di awal. */
+export const expoOut = (u: number) => {
+  const x = clamp01(u);
+  return x === 1 ? 1 : 1 - Math.pow(2, -10 * x);
 };
 export const deg2rad = (d: number) => (d * Math.PI) / 180;
 
@@ -167,6 +192,10 @@ export const trackingSide = (
     eyeH?: number;
     lookY?: number;
     fov?: number;
+    /** ONETAKE chase: tatap ~0,1 dtk (≈3 frame) DI DEPAN subjek (sineInOut).
+     *  Posisi kamera ikut subjek saat ini; tatapan mendahului — kamera
+     *  "mengejar", bukan menempel. Default 0 (tatap pas di subjek). */
+    lookAhead?: number;
   } = {},
 ): CamMove => {
   const dir = opts.dir ?? "x";
@@ -174,6 +203,7 @@ export const trackingSide = (
   const eyeH = opts.eyeH ?? 1.6;
   const lookY = opts.lookY ?? 1.0;
   const fov = opts.fov ?? DEFAULT_FOV;
+  const lookAhead = opts.lookAhead ?? 0;
   // vektor gerak + vektor samping (tegak lurus, di bidang tanah)
   const move: CamVec =
     dir === "x" ? [1, 0, 0] : dir === "-x" ? [-1, 0, 0] : dir === "z" ? [0, 0, 1] : [0, 0, -1];
@@ -191,9 +221,16 @@ export const trackingSide = (
           start!.y,
           start!.z + move[2] * speed * t,
         );
+    const cl = isFn
+      ? targetAt(target, t + lookAhead)
+      : new Vector3(
+          start!.x + move[0] * speed * (t + lookAhead),
+          start!.y,
+          start!.z + move[2] * speed * (t + lookAhead),
+        );
     return {
       pos: [c.x + side[0] * sideDist, c.y + eyeH, c.z + side[2] * sideDist],
-      look: [c.x, c.y + lookY, c.z],
+      look: [cl.x, cl.y + lookY, cl.z],
       fov,
     };
   };
