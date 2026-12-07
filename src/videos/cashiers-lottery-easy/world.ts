@@ -267,7 +267,7 @@ export class World {
     const focus = V(...c.look), dist = cam.position.distanceTo(focus);
     // MICRO-VIBRATION (kit stickman 2.5D): ±1.8 px deterministic handheld drift
     {
-      const pxW = 2 * dist * Math.tan((c.fov * Math.PI / 180) / 2) / 1280;
+      const pxW = 2 * dist * Math.tan((c.fov * Math.PI / 180) / 2) / 1920; // UPGRADE 1080p: /1280 -> /1920 (tetap ±1,8 px)
       const amp = 1.8 * pxW;
       const nx = Math.sin(f * 0.11) * 0.6 + Math.sin(f * 0.023 + 1.7) * 0.4;
       const ny = Math.sin(f * 0.09 + 2.1) * 0.6 + Math.sin(f * 0.031 + 0.4) * 0.4;
