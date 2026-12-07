@@ -20,7 +20,7 @@
 // then a plain fade out.
 import React, { useMemo } from "react";
 import type { PerspectiveCamera } from "three";
-import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
 import { EffectComposer, N8AO, DepthOfField, Bloom } from "@react-three/postprocessing";
@@ -80,14 +80,21 @@ const Inner: React.FC<{ id: number }> = ({ id }) => {
   );
 };
 
-const ShotView: React.FC<{ id: number; alpha: number }> = ({ id, alpha }) => (
+// UPGRADE 1080p (Kondo 8 Des 2026): ukuran canvas mengikuti komposisi
+// (useVideoConfig — pola terverifikasi Video 97) — 720x1280 lewat entry 720p
+// lama, 1080x1920 lewat entry 1080p-only. JANGAN hardcode lagi: hardcode 720
+// akan merusak render 1080p, hardcode 1080 akan merusak entry 720p.
+const ShotView: React.FC<{ id: number; alpha: number }> = ({ id, alpha }) => {
+  const { width, height } = useVideoConfig();
+  return (
   <AbsoluteFill style={{ opacity: alpha }}>
-    <ThreeCanvas width={720} height={1280} shadows gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }}
+    <ThreeCanvas width={width} height={height} shadows gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }}
       camera={{ fov: 40, near: 0.2, far: 1500 }}>
       <Inner id={id} />
     </ThreeCanvas>
   </AbsoluteFill>
-);
+  );
+};
 
 export const WinningTicketsEasy: React.FC = () => {
   const f = useCurrentFrame();

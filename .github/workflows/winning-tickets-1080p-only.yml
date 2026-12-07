@@ -1,0 +1,128 @@
+# Render Video 102 He Could Spot Winning Tickets (Ricks Clips #135) — UPGRADE 1080p
+# Mohan Srivastava, Toronto 2003, metode singleton tiket gosok — GitHub Actions
+# Komposisi WinningTicketsEasy (1080x1920, 30fps, 2038 frame = 67,93 dtk), dipecah jadi
+# 34 chunk ~60 frame yang jalan bersamaan, lalu satu job stitch menjahit chunk +
+# memasang audio mix.wav. Output SUDAH 1080p — tidak perlu downscale.
+# UPGRADE 1080p (Kondo 8 Des 2026: semua video harus 1080p; CRF 17).
+# Workflow 720p lama (winning-tickets-easy.yml) TIDAK diubah dan JANGAN pernah
+# di-trigger lagi (run 720p 47900343172 sudah dibatalkan).
+# Chunk 60 frame (bukan 98 seperti 720p): render 1080p = 2,25x piksel 720p,
+# jadi chunk lebih kecil supaya tiap job aman (pola Christmas Truce 1080p, terverifikasi).
+# PELAJARAN dari render Niagara: runner ubuntu-latest TIDAK punya ffmpeg di PATH
+# (exit 127 di job stitch). Karena itu job stitch WAJIB install ffmpeg dulu.
+# Aritmetika chunk: ceil(2038/60) = 34 chunk (matrix 0-33).
+# Chunk terakhir 33: START = 33*60 = 1980, END = min(1980+59, 2038-1) = 2037.
+# ENTRY KHUSUS: workflow ini render dari src/index-winning-tickets-1080p-only.tsx
+# (HANYA WinningTicketsEasy, 1080x1920), BUKAN src/index.ts/Root.tsx — Root.tsx
+# meng-import folder yang belum tentu ada di repo GitHub, sehingga bundle dari
+# Root.tsx bisa GAGAL.
+# Prasyarat di repo (root = proyek remotion-cartoon):
+#   - package.json + package-lock.json (three 0.187.0), src/index-winning-tickets-1080p-only.tsx,
+#     src/videos/winning-tickets-easy/ (komposisi mandiri), public/
+#   - audio-winning-tickets/mix.wav (audio lengkap, 67,93 dtk — mono 16-bit 48kHz mix-repo.wav,
+#     didorong sebagai mix.wav di repo sesuai konvensi)
+# Cara pakai: taruh file ini di .github/workflows/winning-tickets-1080p-only.yml di repo,
+# lalu jalankan dari tab Actions > Run workflow.
+
+name: Render Winning Tickets Only 1080p
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    name: Render winning-tickets-1080p chunk ${{ matrix.chunk }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]
+      fail-fast: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Hitung frame chunk
+        id: frames
+        run: |
+          COMP=WinningTicketsEasy; TOTAL=2038
+          CHUNK=${{ matrix.chunk }}
+          START=$((CHUNK * 60))
+          END=$((START + 59))
+          if [ "$END" -ge "$TOTAL" ]; then END=$((TOTAL - 1)); fi
+          echo "comp=$COMP" >> "$GITHUB_OUTPUT"
+          echo "total=$TOTAL" >> "$GITHUB_OUTPUT"
+          echo "start=$START" >> "$GITHUB_OUTPUT"
+          echo "end=$END" >> "$GITHUB_OUTPUT"
+          if [ "$START" -ge "$TOTAL" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "Chunk $CHUNK: kosong (START $START >= TOTAL $TOTAL), skip"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            echo "Chunk $CHUNK: frame $START-$END ($COMP)"
+          fi
+
+      - name: Render chunk
+        if: steps.frames.outputs.skip != 'true'
+        run: |
+          npx remotion render src/index-winning-tickets-1080p-only.tsx ${{ steps.frames.outputs.comp }} out/chunk-${{ matrix.chunk }}.mp4 \
+            --codec=h264 --crf 17 --concurrency=2 \
+            --frames=${{ steps.frames.outputs.start }}-${{ steps.frames.outputs.end }} \
+            --chromium-flags='{"enable-unsafe-swiftshader": true}' \
+            --timeout=180000
+
+      - name: Upload chunk
+        if: steps.frames.outputs.skip != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: winning-tickets-1080p-chunk-${{ matrix.chunk }}
+          path: out/chunk-${{ matrix.chunk }}.mp4
+          retention-days: 1
+
+  stitch:
+    name: Jahit winning-tickets 1080p
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          ffmpeg -version | head -1
+
+      - name: Download chunk
+        uses: actions/download-artifact@v4
+        with:
+          pattern: winning-tickets-1080p-chunk-*
+          path: chunks
+
+      - name: Jahit video + mux audio
+        run: |
+          : > concat.txt
+          for i in $(seq 0 33); do
+            f="chunks/winning-tickets-1080p-chunk-$i/chunk-$i.mp4"
+            [ -f "$f" ] && echo "file '$f'" >> concat.txt
+          done
+          echo "Chunk yang dijahit:"; cat concat.txt
+          ffmpeg -y -v error -f concat -safe 0 -i concat.txt -c copy "winning-tickets-video.mp4"
+          ffmpeg -y -v error -i "winning-tickets-video.mp4" -i "audio-winning-tickets/mix.wav" \
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac "winning-tickets-1080p.mp4"
+          ffprobe -v error -show_entries stream=codec_name,width,height -show_entries format=duration -of default=noprint_wrappers=1 "winning-tickets-1080p.mp4"
+          ls -lh "winning-tickets-1080p.mp4"
+
+      - name: Upload video jadi
+        uses: actions/upload-artifact@v4
+        with:
+          name: winning-tickets-1080p
+          path: winning-tickets-1080p.mp4
+          retention-days: 7
