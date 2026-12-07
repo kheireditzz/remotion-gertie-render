@@ -545,12 +545,24 @@ const S4 = toCamFn(pushIn3d([0, 0, 1.8], 5.6, 5.2, 3.2, { azDeg: -25, elevDeg: 5
 const S5 = toCamFn(pushIn3d([-6.7, 0, 2.6], 6.5, 5.8, 5.0, { azDeg: -30, elevDeg: 10, lookY: 0.6, fov: 48 }), 487, 163);
 // S6 — CROSS-SECTION on Gutsmuth at (-10,-6): earth block cut open,
 // GUTSMUTH sitting in his coffin eating soup, pipe to the surface.
-// ROOT FIX (8 Des 2026): lookY 0.4 -> -0.4 — the old look point sat 2 m
-// ABOVE Gutsmuth (y -1.6); the camera now aims at his seated centre
-// (head ~-0.5, soup bowl ~-0.85). Verified numerically: Gutsmuth head at
-// horiz 0.0deg / vert -1.0deg (dead centre), soup bowl -0.9deg / -5.0deg,
-// pipe bowl -8deg / +13deg — all inside the 14.1deg x 24deg frame.
-const S6 = toCamFn(pushIn3d([-10, 0, -6], 6.2, 5.6, 5.0, { azDeg: 35, elevDeg: 8, lookY: -0.4, fov: 48 }), 650, 182);
+// ROOT FIX RONDE 2 (8 Des 2026, terbukti still nyata):
+// (1) Kamera ronde 1 TERLALU RENDAH (y ~0,46 m, elev 8°) — garis pandang
+// ke Gutsmuth (y -1,6, di BAWAH tanah) harus menembus bidang rumput y=0,
+// jadi yang terlihat hanya permukaan rumput. Kamera kini TINGGI + CURAM
+// (elev 47°) supaya garis pandang melewati bibir selatan lubang.
+// (2) Alas rumput 500x500 m (buildRandom.ts) MENUTUP lubang dari atas —
+// interior tersegel dari kamera mana pun. Alas kini 4 ubin dengan LUBANG
+// tepat di atas footprint lubang (x -11.6..-8.4, z -7..-5), dua lapis.
+// (3) 2 palang hitam di still v2 ternyata REL PAGAR: sudut rel di
+// fenceRun() 90 derajat salah (atan2(dx,dz)), rel pagar barat membentang
+// timur-barat di z=-5 tepat di atas lubang. Sudah diperbaiki di akar.
+// Cek numerik ronde 1 ("kepala di tengah frame") SALAH karena tidak
+// pernah menguji OKLUSI oleh bidang tanah — angka tanpa still tidak sah.
+// (4) Iterasi still r3: Gutsmuth ~30% frame, sup + pipa jelas di f700/
+// f750 — tapi di f800 pipa keluar tepi atas karena push-in terlalu jauh.
+// Perbaikan: push-in dipendekkan (4.4->4.15) + lookY -1.0->-0.85 supaya
+// pipa tetap di frame sampai akhir shot.
+const S6 = toCamFn(pushIn3d([-10, 0, -6], 4.4, 4.15, 5.0, { azDeg: 35, elevDeg: 47, lookY: -0.85, fov: 48 }), 650, 182);
 // S7 — VESTER ladder at (6,2): RAKA climbs out of the coffin (y -0.6 ->
 // 0.9); TOMMY watches. Camera south-west, looking north-east.
 const S7 = toCamFn(pushIn3d([6, 0, 2], 5.2, 4.6, 5.0, { azDeg: -20, elevDeg: 8, lookY: 1.0, fov: 48 }), 832, 173);
@@ -569,9 +581,13 @@ const S11 = toCamFn(pushIn3d([0, 0, 0], 5.4, 5.0, 4.0, { azDeg: 20, elevDeg: 6, 
 // S12 — GOLDEN CU: RAKA rings a hand bell, TOMMY SHADOW-BOXES (boxing
 // analogy); warm dusk light, gravestones behind.
 const S12 = toCamFn(pushIn3d([0.6, 0, 1.5], 5.0, 4.6, 3.8, { azDeg: 15, elevDeg: 5, lookY: 1.2, fov: 46 }), 1523, 117);
-// S13 — GOLDEN HUT DOOR (az -60): the sexton's hut door at (12,-10); RAKA
+// S13 — GOLDEN HUT DOOR (az -55): the sexton's hut door at (12,-10); RAKA
 // pulls the string, TOMMY at the door, SEXTON answers from inside.
-const S13 = toCamFn(pushIn3d([11, 0, -10], 5.0, 4.4, 5.0, { azDeg: -60, elevDeg: 6, lookY: 1.2, fov: 48 }), 1640, 204);
+// FIX RONDE 2 (8 Des 2026, cacat pra-ada v1/v2 — terbukti still f1830:
+// kepala Raka terpotong tepi kanan, setengah wajah keluar frame karena
+// push-in): kamera ditarik mundur (dist 5.0->4.4 jadi 5.5->4.9) + az
+// -60->-55 supaya Raka utuh sampai akhir shot. Pintu tetap dominan.
+const S13 = toCamFn(pushIn3d([11, 0, -10], 5.5, 4.9, 5.0, { azDeg: -55, elevDeg: 6, lookY: 1.2, fov: 48 }), 1640, 204);
 // S14 — FINALE slow push-in CU to RAKA + TOMMY at the hero grave, camera on
 // the grave->tower line (az -65): the two of them fill the frame, the bell
 // SILENT on its pole behind, golden hour; fade out f2069-2081.

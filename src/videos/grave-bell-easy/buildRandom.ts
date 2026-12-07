@@ -113,8 +113,24 @@ export const buildSlotMachines = (root: THREE.Object3D, kit: Kit, rays: Ray[] = 
   };
 
   // ================= GROUND + PATH =================
-  b.add(boxGeo(V(-250, -0.25, -250), V(250, 0, 250)), grassM);
-  b.add(boxGeo(V(-250, -0.12, -250), V(250, -0.08, 250)), grassDarkM); // subtle depth variation (not coplanar)
+  // RONDE 2 ROOT FIX (8 Des 2026): the old single 500x500 m slab SEALED
+  // the Gutsmuth pit — its top face at y=0 capped the whole cross-section,
+  // so from ANY above-ground camera the pit read as flat grass (proven by
+  // a steep 50-degree still: rim + pipe visible, pit interior still flat
+  // green). The ground is now 4 tiles leaving a rectangular HOLE exactly
+  // over the pit footprint (x -11.6..-8.4, z -7..-5), for BOTH layers
+  // (the dark layer at y -0.12..-0.08 would otherwise cap it 8 cm down).
+  // Tiles only meet edge-to-edge (no overlap), so no z-fighting on the
+  // top faces; the slab edge faces around the hole read as the cut edge
+  // of the ground. Nothing else frames this hole: only S6 looks at it.
+  b.add(boxGeo(V(-250, -0.25, -250), V(-11.6, 0, 250)), grassM); // west of the pit
+  b.add(boxGeo(V(-8.4, -0.25, -250), V(250, 0, 250)), grassM); // east of the pit
+  b.add(boxGeo(V(-11.6, -0.25, -250), V(-8.4, 0, -7)), grassM); // north strip
+  b.add(boxGeo(V(-11.6, -0.25, -5), V(-8.4, 0, 250)), grassM); // south strip
+  b.add(boxGeo(V(-250, -0.12, -250), V(-11.6, -0.08, 250)), grassDarkM); // west (dark layer)
+  b.add(boxGeo(V(-8.4, -0.12, -250), V(250, -0.08, 250)), grassDarkM); // east (dark layer)
+  b.add(boxGeo(V(-11.6, -0.12, -250), V(-8.4, -0.08, -7)), grassDarkM); // north strip (dark layer)
+  b.add(boxGeo(V(-11.6, -0.12, -5), V(-8.4, -0.08, 250)), grassDarkM); // south strip (dark layer)
   // gravel path: gate (0,14) -> hero grave (0,0) -> church (0,-28)
   b.add(boxGeo(V(-1.1, 0.02, -28), V(1.1, 0.06, 14)), pathM);
   b.add(boxGeo(V(-0.7, 0.06, -28), V(0.7, 0.09, 14)), pathDarkM);
@@ -509,12 +525,20 @@ export const buildSlotMachines = (root: THREE.Object3D, kit: Kit, rays: Ray[] = 
       }
       // two horizontal rails
       const mid = [(x0 + x1) / 2, (z0 + z1) / 2] as const;
-      const ang = Math.atan2(x1 - x0, z1 - z0);
+      const ang = Math.atan2(-(z1 - z0), x1 - x0);
       for (const y of [0.4, 0.9]) {
         b.add(boxGeo(V(-len / 2, -0.02, -0.02), V(len / 2, 0.02, 0.02)), ironDarkM,
           new THREE.Matrix4().makeRotationY(ang).setPosition(mid[0], y, mid[1]));
       }
     };
+    // ROOT FIX RONDE 2 (8 Des 2026): sudut rel pagar 90 derajat SALAH —
+    // `atan2(dx, dz)` memutar rel yang dibangun sepanjang sumbu X menjadi
+    // tegak lurus arah pagar: rel pagar BARAT (mestinya N-S di x=-20) malah
+    // membentang TIMUR-BARAT di z=-5 (x -39..-1), TEPAT di atas bibir
+    // selatan lubang Gutsmuth — itulah 2 palang hitam yang melintasi wajah
+    // Gutsmuth di semua still S6 v2 (terbukti: still tanpa pagar = palang
+    // hilang). Rumus benar: rel sepanjang X harus diputar sebesar
+    // atan2(-dz, dx) supaya +X sejajar arah lari pagar.
     fenceRun(-20, -24, 20, -24); // north (behind the church)
     fenceRun(-20, 14, -1.6, 14); // south west of the gate
     fenceRun(1.6, 14, 20, 14); // south east of the gate
