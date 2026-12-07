@@ -360,10 +360,20 @@ export class World {
       flm.scale.set(1, Math.max(0.4, flick) * (0.5 + 0.5 * fa), 1);
     });
     this.set.furnaceFire.forEach((ff, i) => {
-      (ff.material as THREE.MeshBasicMaterial).color.setHex(0xff6f00);
+      // FIX BLOOM (7 Des 2026): setHex(0xff6f00) lum linear 0,33 — di
+      // bawah threshold Bloom 1,0. HDR (2.6, 0.85, 0.03) lum ~1,16
+      // (iterasi 3). Nilai HARUS sama dengan buildRandom.ts (ini menimpa
+      // tiap frame).
+      (ff.material as THREE.MeshBasicMaterial).color.setRGB(2.6, 0.85, 0.03);
       void i;
     });
-    (this.set.embers.material as THREE.MeshBasicMaterial).color.setHex(fa > 0.3 ? 0xff5a00 : 0x883311);
+    // FIX BLOOM (7 Des 2026): bara panas HDR (2.6, 0.85, 0.03) lum ~1,16
+    // (iterasi 3); bara redup (fa <= 0,3, api mengecil) tetap LDR gelap
+    // 0x883311.
+    {
+      const em = this.set.embers.material as THREE.MeshBasicMaterial;
+      if (fa > 0.3) em.color.setRGB(2.6, 0.85, 0.03); else em.color.setHex(0x883311);
+    }
     if (boilerShot) {
       this.fireLight.position.set(-30, 2.4, -4);
       this.fireLight.intensity = 28 * fa * (0.85 + 0.15 * Math.sin(f * 0.9));
@@ -381,7 +391,12 @@ export class World {
       const flick = 0.85 + 0.3 * Math.sin(f * 0.7 + i * 2.1) + 0.12 * Math.sin(f * 1.9 + i);
       flm.scale.set(0.5 + 0.5 * burn, Math.max(0.3, flick) * (0.4 + 0.6 * burn), 0.5 + 0.5 * burn);
     });
-    (this.set.deckEmbers.material as THREE.MeshBasicMaterial).color.setHex(burn > 0.3 ? 0xff5a00 : 0x883311);
+    // FIX BLOOM (7 Des 2026): bara panas HDR (2.6, 0.85, 0.03) lum ~1,16
+    // (iterasi 3); bara redup (burn <= 0,3) tetap LDR gelap 0x883311.
+    {
+      const dem = this.set.deckEmbers.material as THREE.MeshBasicMaterial;
+      if (burn > 0.3) dem.color.setRGB(2.6, 0.85, 0.03); else dem.color.setHex(0x883311);
+    }
     // ---- furnitur S5: kursi/meja jatuh masuk api (lintasan + gravitasi) ----
     this.set.furniture.forEach((fu, k) => {
       const fall = chairFallAt(f, k);

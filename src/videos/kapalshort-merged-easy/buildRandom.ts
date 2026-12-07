@@ -77,8 +77,20 @@ export const buildKapalshort = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []
   const hullRedM = lam("ksHullRed", () => ({ color: "#B71C1C" }));
   // FIX (7 Des): lam() = MeshLambertMaterial — roughness/metalness BUKAN
   // propertinya, three.js memperingatkan tiap frame. Dihapus dari semua lam().
-  const bulbRedM = lam("ksBulbRed", () => ({ color: "#D32F2F" }));
-  const bulbPurpleM = lam("ksBulbPurple", () => ({ color: "#7B1FA2" }));
+  // FIX BLOOM (7 Des 2026): warna bulb LDR (#D32F2F lum linear 0,23 /
+  // #7B1FA2 lum 0,11) TIDAK PERNAH lolos Bloom threshold 1,0 — bulb
+  // adalah satu-satunya sumber cahaya di frame S1/S2, jadi S1/S2 tidak
+  // bisa bloom tanpa ini. Albedo HDR: lit-cap (ndl~1, day) lum ~1,1-1,2
+  // (mask Bloom = 1, halo merah/ungu), sisi kamera tetap merah/ungu
+  // dalam (shade x0,36). ITERASI 2: G/B HARUS dekat 0 — ACES_IN
+  // membocorkan R ke G (koef 0,076), jadi albedo (2.6, 0.30, 0.26)
+  // v1 jadi SALMON PINK (ACES 255,163,128), bukan merah. Sekarang
+  // (3.2, 0.08, 0.06): cap (255,127,62) oranye-merah, shade (249,10,5)
+  // merah murni. Efek samping: badan bulb lebih terang dari v7 (tetap
+  // MERAH, bukan pink) — harga supaya bloom kelihatan; diverifikasi
+  // di still S1/S2.
+  const bulbRedM = lam("ksBulbRed", () => ({ color: new THREE.Color(3.2, 0.08, 0.06) }));
+  const bulbPurpleM = lam("ksBulbPurple", () => ({ color: new THREE.Color(2.4, 0.06, 3.6) }));
   const steelM = lam("ksSteel", () => ({ color: "#78909C" }));
   const darkSteelM = lam("ksDarkSteel", () => ({ color: "#37474F" }));
   const woodM = lam("ksWood", () => ({ color: "#8D6E63" }));
@@ -211,13 +223,23 @@ export const buildKapalshort = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []
       g.add(box(darkSteelM, 2.6, 2.4, 1.4, fx, 1.2, -6.5));
       g.add(box(steelM, 2.7, 0.3, 1.5, fx, 2.55, -6.5));
       // pintu api (terbuka, oranye menyala)
+      // FIX BLOOM (7 Des 2026): #FF6F00 lum linear 0,33 — di bawah
+      // threshold Bloom 1,0, api tungku tidak pernah bloom. HDR
+      // (2.6, 0.85, 0.03) lum ~1,16 (iterasi 3: v2 (2.6,1.05,0.05)
+      // jadi krem pucat — G diturunkan). world.ts menimpa warna ini tiap
+      // frame — nilai di sana HARUS sama (lihat FIX BLOOM di world.ts).
       const fire = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.0),
-        new THREE.MeshBasicMaterial({ color: "#FF6F00" }));
+        new THREE.MeshBasicMaterial({ color: new THREE.Color(2.6, 0.85, 0.03) }));
       fire.position.set(fx, 0.9, -5.75); g.add(fire);
       furnaceFire.push(fire);
       // lidah api (cone oranye, skala berkedip 2 sinus di world.ts)
+      // FIX BLOOM (7 Des 2026): #FFB300 lum 0,55 -> HDR (2.6, 0.85, 0.03)
+      // lum ~1,16. ITERASI 2: v1 (2.8, 1.9, 0.1) jadi KUNING PUCAT
+      // (ACES 242,225,118) — G terlalu tinggi; api harus oranye, bukan
+      // putih-kuning. ITERASI 3: (2.6,1.05,0.05) masih krem (254,243,187)
+      // — G diturunkan lagi + intensity day diturunkan.
       const flame = new THREE.Mesh(new THREE.ConeGeometry(0.55, 1.4, 10),
-        new THREE.MeshBasicMaterial({ color: "#FFB300" }));
+        new THREE.MeshBasicMaterial({ color: new THREE.Color(2.6, 0.85, 0.03) }));
       flame.position.set(fx, 1.0, -5.5); g.add(flame);
       furnaceFlames.push(flame);
       // cerobong kecil di atas tungku
@@ -272,8 +294,11 @@ export const buildKapalshort = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []
   const smokePuffs: THREE.Mesh[] = [];
   const smokeMat = new THREE.MeshBasicMaterial({ color: "#3A3A3A", transparent: true, opacity: 0.85 });
   const deckFire = new THREE.Group();
+  // FIX BLOOM (7 Des 2026): #FF5A00 lum 0,30 -> HDR (2.6, 0.85, 0.03)
+  // lum ~1,16 (iterasi 3, sama dengan api). world.ts menimpa warna ini
+  // tiap frame (burn > 0,3) — nilai di sana HARUS sama.
   const deckEmbers = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.25, 1.6),
-    new THREE.MeshBasicMaterial({ color: "#FF5A00" }));
+    new THREE.MeshBasicMaterial({ color: new THREE.Color(2.6, 0.85, 0.03) }));
   {
     const g = deckGroup;
     // dek kayu papan + sambungan
@@ -345,8 +370,11 @@ export const buildKapalshort = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []
       deckFire.add(box(lam("ksStone", () => ({ color: "#8D8D8D" })), 0.35, 0.25, 0.3, Math.cos(a) * 0.9, 0.12, Math.sin(a) * 0.9));
     }
     for (let k = 0; k < 3; k++) {
+      // FIX BLOOM (7 Des 2026): #FFB300/#FF6F00 lum 0,55/0,33 -> HDR
+      // (2.6, 0.85, 0.03) lum ~1,16 (iterasi 3: v2 (2.6,1.05,0.05)
+      // masih krem — G diturunkan lagi).
       const fl = new THREE.Mesh(new THREE.ConeGeometry(0.5, 1.3, 10),
-        new THREE.MeshBasicMaterial({ color: k === 0 ? "#FFB300" : "#FF6F00" }));
+        new THREE.MeshBasicMaterial({ color: new THREE.Color(2.6, 0.85, 0.03) }));
       fl.position.set((k - 1) * 0.4, 0.7, (k % 2) * 0.3 - 0.15);
       deckFire.add(fl); deckFlames.push(fl);
     }
@@ -470,7 +498,13 @@ export const buildKapalshort = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []
     // bulb MERAH di depan bawah haluan — MeshBasicMaterial (bukan Lambert):
     // di bawah air cahaya "silver" membuat Lambert #D32F2F jadi PINK (v2);
     // basic #D32F2F selalu merah — warna cerita harus terbaca.
-    const uwBulb = sph(new THREE.MeshBasicMaterial({ color: "#D32F2F" }), 1.4, 24, -1.2, 33, 1, 0.85, 1.45);
+    // FIX BLOOM (7 Des 2026): #D32F2F lum linear 0,16 — tidak pernah
+    // lolos threshold Bloom 1,0, jadi S9 tidak bisa bloom. HDR
+    // (6.0, 0.08, 0.05) lum ~1,34. ITERASI 2: v1 (4.0, 0.45, 0.40) jadi
+    // PINK PUCAT (ACES 255,166,141); v2 (5.5,0.15,0.12) masih krem-pink
+    // (254,228,203) — G/B diturunkan lagi + intensity silver diturunkan
+    // supaya bulb tetap MERAH, bukan krem.
+    const uwBulb = sph(new THREE.MeshBasicMaterial({ color: new THREE.Color(6.0, 0.08, 0.05) }), 1.4, 24, -1.2, 33, 1, 0.85, 1.45);
     g.add(uwBulb);
     // GELOMBANG HALUAN (crest, naik) — gundukan biru-putih
     crest = sph(lam("ksCrest", () => ({ color: "#4FC3F7" })), 1.6, 22.5, 0.6, 33, 1.4, 0.7, 1.1);
@@ -538,8 +572,11 @@ export const buildKapalshort = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []
   // ---- api tungku (kelompok + bara, world.ts mengatur intensitas) ----
   const fire = new THREE.Group();
   fire.position.set(-30, 1.2, -6);
+  // FIX BLOOM (7 Des 2026): #FF5A00 lum 0,30 -> HDR (2.6, 0.85, 0.03)
+  // lum ~1,16 (iterasi 3). world.ts menimpa warna ini tiap frame
+  // (fa > 0,3) — nilai di sana HARUS sama.
   const embers = new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.3, 0.8),
-    new THREE.MeshBasicMaterial({ color: "#FF5A00" }));
+    new THREE.MeshBasicMaterial({ color: new THREE.Color(2.6, 0.85, 0.03) }));
   embers.position.set(0, -0.4, 0);
   fire.add(embers);
   root.add(fire);
