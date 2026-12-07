@@ -24,7 +24,7 @@ import { LIGHTS, LOOK, LightPreset } from "./lights";
 import { TONE, CHAR, twoTone, untone } from "./shade";
 import { NOINK } from "./ink";
 import { Pool, Actor, Fx, stage } from "./cast";
-import { FPS, SHOTS, camAt, V3, smooth, clamp01, ShotDef, lightAt,
+import { FPS, SHOTS, camAt, V3, smooth, clamp01, ShotDef, dawnBlendAt,
   fogAt, rainAt, gateOpenAt, flagDropAt, fireAt, flashAt, lanternAt,
   ballWestAt, jawWestAt, cutBallAt, cutJawAt, pendulumAt, rodWestAt,
   jarTrembleAt, horseAt, truckAt, rippleAt, dustAt } from "./story";
@@ -258,9 +258,9 @@ export class World {
     this.envKey = lightKey;
   }
 
-  update(id: number, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Scene) {
+  update(id: number, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Scene, gf: number) {
     const t = f / FPS, s = SHOTS[id - 1];
-    const light = lightAt(f);
+    const light = s.light; // cahaya per-SHOT (bukan lightAt(f): frame layer bisa beku di luar range shotnya saat dissolve; di dalam range shot, s.light == lightAt(f))
     const tau = s.tau(t);
     const L = LIGHTS[light];
     // ---- camera ----
@@ -303,6 +303,24 @@ export class World {
     TONE.uLambert.value = L.lambert; TONE.uSideK.value = L.sideK; TONE.uTerm.value = L.term; TONE.uBounce.value.set(...LOOK[light].bounce); TONE.uSat.value = LOOK[light].sat;
     CHAR.uCharTint.value.set(...L.charTint); CHAR.uCharShade.value = L.charShade; CHAR.uGrad.value = L.charGrad;
     CHAR.uBodyGrad.value = L.bodyGrad; CHAR.uSideTint.value.set(...L.sideTint);
+    // DAWN BLEND (v2 flash fix, story.ts dawnBlendAt): selama dissolve
+    // malam->siang (f986-1061) KEDUA layer memakai tone yang SAMA — campuran
+    // night->day dari frame GLOBAL gf — karena uniform TONE/CHAR dishare
+    // semua material: bila tiap layer memakai tonenya sendiri, layer yang
+    // update-nya terakhir menang untuk KEDUA canvas, dan dissolve berakhir
+    // dengan lompatan. Di luar jendela, dawn = 0 (tone shot, tak berubah).
+    const dawn = dawnBlendAt(gf);
+    if (dawn > 0) {
+      const A = LIGHTS.night, B = LIGHTS.day, KA = LOOK.night, KB = LOOK.day;
+      const l3 = (a: [number, number, number], b: [number, number, number]): [number, number, number] =>
+        [a[0] + (b[0] - a[0]) * dawn, a[1] + (b[1] - a[1]) * dawn, a[2] + (b[2] - a[2]) * dawn];
+      TONE.uLitCol.value.set(...l3(A.lit, B.lit)); TONE.uShadeCol.value.set(...l3(A.shade, B.shade)); TONE.uShadeLift.value.set(...l3(A.lift, B.lift));
+      TONE.uLambert.value = A.lambert + (B.lambert - A.lambert) * dawn; TONE.uSideK.value = A.sideK + (B.sideK - A.sideK) * dawn; TONE.uTerm.value = A.term + (B.term - A.term) * dawn;
+      TONE.uBounce.value.set(...l3(KA.bounce, KB.bounce)); TONE.uSat.value = KA.sat + (KB.sat - KA.sat) * dawn;
+      CHAR.uCharTint.value.set(...l3(A.charTint, B.charTint)); CHAR.uCharShade.value = A.charShade + (B.charShade - A.charShade) * dawn;
+      CHAR.uGrad.value = A.charGrad + (B.charGrad - A.charGrad) * dawn; CHAR.uBodyGrad.value = A.bodyGrad + (B.bodyGrad - A.bodyGrad) * dawn;
+      CHAR.uSideTint.value.set(...l3(A.sideTint, B.sideTint));
+    }
     // ---- sky, fog, sun disc + halo, clouds ----
     const golden = light === "golden";
     const night = light === "night";

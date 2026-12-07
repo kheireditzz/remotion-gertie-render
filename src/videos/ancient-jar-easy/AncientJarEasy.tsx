@@ -32,8 +32,8 @@ import { TOTAL, FLASHES, flashAt, SHOTS, layersAt, camAt, lightAt, fadeAt } from
 
 export const ANCIENT_JAR_EASY_FRAMES = TOTAL;
 
-const Inner: React.FC<{ id: number }> = ({ id }) => {
-  const f = useCurrentFrame();
+const Inner: React.FC<{ id: number; frame: number }> = ({ id, frame }) => {
+  const gf = useCurrentFrame(); // frame GLOBAL (untuk dawn blend) — beda dari `frame` (frame layer, bisa beku saat dissolve)
   const { camera, scene, gl } = useThree();
   const world = useMemo(() => new World(), []);
   const fx = useMemo(() => ({
@@ -68,10 +68,10 @@ const Inner: React.FC<{ id: number }> = ({ id }) => {
     );
   }, [fx, id]);
   const cam = camera as PerspectiveCamera;
-  world.update(id, f, cam, scene);
-  world.applySkyEnvironment(gl, scene, lightAt(f)); // per-frame light (day/night/golden); cached by key, regenerates only on change
+  world.update(id, frame, cam, scene, gf);
+  world.applySkyEnvironment(gl, scene, SHOTS[id - 1].light); // cahaya per-SHOT (bukan lightAt(frame): frame layer bisa beku di luar range shotnya saat dissolve); cached by key, regenerates only on change
   noInkFallback(world.root);
-  gradeFor(fx.grade, lightAt(f));
+  gradeFor(fx.grade, SHOTS[id - 1].light); // grade per-SHOT (lapisan dissolve tetap memakai gradenya sendiri — GradeEffect milik tiap Inner, tidak dishare)
   return (
     <>
       <primitive object={world.root} dispose={null} />
@@ -80,11 +80,11 @@ const Inner: React.FC<{ id: number }> = ({ id }) => {
   );
 };
 
-const ShotView: React.FC<{ id: number; alpha: number }> = ({ id, alpha }) => (
+const ShotView: React.FC<{ id: number; alpha: number; frame: number }> = ({ id, alpha, frame }) => (
   <AbsoluteFill style={{ opacity: alpha }}>
     <ThreeCanvas width={1080} height={1920} shadows gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }}
       camera={{ fov: 40, near: 0.2, far: 1500 }}>
-      <Inner id={id} />
+      <Inner id={id} frame={frame} />
     </ThreeCanvas>
   </AbsoluteFill>
 );
@@ -96,7 +96,7 @@ export const AncientJarEasy: React.FC = () => {
   void FLASHES; // flash start frames live in story.ts (FLASHES) — flashAt(f) reads them
   return (
     <AbsoluteFill style={{ background: "#cfe3f2" }}>
-      {layersAt(f).map((l, i) => <ShotView key={i ? "over" : "base"} id={l.id} alpha={l.alpha} />)}
+      {layersAt(f).map((l, i) => <ShotView key={i ? "over" : "base"} id={l.id} alpha={l.alpha} frame={l.frame} />)}
       {flash > 0 && <AbsoluteFill style={{ background: "#ffffff", opacity: flash }} />}
       {fade > 0 && <AbsoluteFill style={{ background: "#000000", opacity: fade }} />}
     </AbsoluteFill>

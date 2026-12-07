@@ -155,7 +155,10 @@ export class GradeEffect extends Effect {
 //   day: mid knot .60 for median Y' ~.57, darks pressed (.1 -> .085), a hint of violet in shadows.
 //   golden: stronger S (darks .1 -> .09, mids .5 -> .54), blue-violet shadow tint, orange highlight tint, heavier vignette.
 export const GRADE_DAY2: GradeParams = {
-  ky: [0, 0.1, 0.28, 0.6, 0.835, 0.945, 1],
+  // v2 FLASH FIX (8 Des 2026): knot highlight diturunkan — lantai/dinding
+  // pucat + langit yang tercuci putih (S2/S4/S9/S12/S16 mean 171-194) turun
+  // ~8-10% tanpa menggelapkan shot gelap (S1/S6/S11) secara berarti.
+  ky: [0, 0.095, 0.26, 0.55, 0.76, 0.89, 1],
   sat: [1.0, 1.05, 1.0],
   tintS: [0.0, 0.003], tintM: [0, 0], tintH: [0.006, 0], // FIX: was [0.01,0.002] violet shadow tint -> warm-neutral
   vig: [0.12, 0.45],
@@ -168,7 +171,10 @@ export const GRADE_GOLDEN2: GradeParams = {
 };
 export const GRADE_NIGHT2: GradeParams = {
   // D.B. Cooper night: darker S-curve, cool blue shadow tint, heavier vignette
-  ky: [0, 0.08, 0.22, 0.5, 0.75, 0.9, 1],
+  // v2 FLASH FIX (8 Des 2026): mid/high knot dinaikkan — S8 malam (mean 76)
+  // terlalu jauh dari siang (171) sehingga cut malam→siang terbaca flash
+  // (+95); malam tetap terbaca malam, tapi ujung dissolve tidak lagi gelap.
+  ky: [0, 0.09, 0.26, 0.58, 0.82, 0.93, 1],
   sat: [1.0, 1.05, 1.0],
   tintS: [0.02, 0.01], tintM: [0, 0], tintH: [0, 0],
   vig: [0.18, 0.4],

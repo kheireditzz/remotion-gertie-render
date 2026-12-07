@@ -91,8 +91,9 @@ export const buildHanPalace = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [])
   const waterM = lam("ajWater", () => ({ color: "#7ab8d8" }));
   const lanternM = lam("ajLantern", () => ({ color: "#c0353a", emissive: "#ff7a1a", emissiveIntensity: 0.6 }));
   const lanternGlowM = lam("ajLanternGlow", () => ({ color: "#ffd98a", emissive: "#ffcf7a", emissiveIntensity: 2.0 }));
-  const dustM = lam("ajDust", () => ({ color: "#c8b898", transparent: true, opacity: 0.3 }));
+  const dustM = lam("ajDust", () => ({ color: "#a8906a", transparent: true, opacity: 0.2 })); // v2 FLASH FIX: was #c8b898 opacity 0.3 — gumpalan debu putih besar menutupi reruntuhan + memutihkan S12
   const throneM = lam("ajThrone", () => ({ color: "#8a1f2b" }));
+  const longxiDirtM = lam("ajLongxiDirt", () => ({ color: "#7e6f4e" })); // v2 FLASH FIX: tanah kering cokelat di bawah reruntuhan (lihat GROUND); v2b: #8a7a58 -> #7e6f4e — S12 masih 166,9 (margin tipis ke 170), digelapkan sedikit lagi untuk margin aman
 
   // ---- cylinder between two points (necks, rods, poles) ----
   const strut = (p1: [number, number, number], p2: [number, number, number], rad: number, mat: THREE.Material) => {
@@ -121,6 +122,12 @@ export const buildHanPalace = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [])
   b.add(boxGeo(V(-40, 0.0, 8), V(0, 0.05, 10)), dirtM); // west road (messenger)
   b.add(boxGeo(V(-40, 0.0, 32), V(40, 0.05, 34.5)), dirtM); // road outside the gate (truck)
   b.add(boxGeo(V(-2, 0.06, 9), V(2, 0.1, 30)), stoneDarkM); // stone path hall -> gate
+  // LONGXI DRY EARTH (v2 FLASH FIX, 8 Des 2026): kota reruntuhan berdiri di
+  // tanah kering cokelat berdebu (sesuai ref reruntuhan 05-*), BUKAN rumput
+  // hijau pucat — rumput di bawah Longxi-lah yang mencuci S12 sampai mean
+  // ~194. Patch 0.06 m di atas rumput (aturan anti-flicker), hanya kelihatan
+  // dari kamera high-wide S12 di ujung barat (x -98..-44, z -46..-4).
+  b.add(boxGeo(V(-98, 0.0, -46), V(-44, 0.06, -4)), longxiDirtM);
 
   // ---- grass blades (HARUS BANYAK — gerbang still 1): thin tapered blades,
   // ~350 of them along the courtyard edges, road sides, gate and Longxi.

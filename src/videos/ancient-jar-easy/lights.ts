@@ -18,7 +18,7 @@ export const LIGHTS: Record<"day" | "golden" | "night" | "silver", LightPreset> 
     lit: [1.58, 1.5, 1.33], shade: [0.36, 0.31, 0.28], lift: [0.07, 0.06, 0.05], lambert: 0.35, sideK: 0.84, term: 0.2,
     charTint: [1.0, 0.94, 0.92], charShade: 0.86, charGrad: 0.07, bodyGrad: 0.2, sideTint: [0.92, 0.90, 0.96],
     blob: [0.62, 0.58, 0.58], actorShadow: false,
-    top: "#3e7fd2", hor: "#b8d0ec", skyCurve: [0.0, 0.5, 0.6], fog: "#b8d0ec", fogNear: 25, fogFar: 420, sunDisc: "#ffcf9e",
+    top: "#3e7fd2", hor: "#a9c2e8", skyCurve: [0.0, 0.5, 0.6], fog: "#a9c2e8", fogNear: 25, fogFar: 420, sunDisc: "#ffcf9e",
     sunCol: "#fff0d6", sunI: 2.6, sky: "#9cc0e8", ground: "#6a7a5a", hemiI: 1.1,
     bias: -0.00025, normalBias: 0.015,
   },
@@ -74,8 +74,10 @@ export type WorldLook = {
 };
 export const LOOK: Record<"day" | "golden" | "night" | "silver", WorldLook> = {
   day: {
-    // depth.md 2.2: horizon #b8d0ec just above the skyline, upper sky #5e93d9 at ~20 deg, top #3e7fd2
-    sky: { c: ["#b8d0ec", "#a8c4e8", "#7ba7dd", "#5e93d9", "#3e7fd2"], e: [0, 3, 8, 16, 40] },
+    // depth.md 2.2: horizon #a9c2e8 just above the skyline, upper sky #5e93d9 at ~20 deg, top #3e7fd2
+    // v2 FLASH FIX (8 Des 2026): horizon #b8d0ec -> #a9c2e8 (dan stop ke-2 #a8c4e8 -> #97b4e0):
+    // horizon lama terlalu pucat — di shot wide/high (S2/S9/S12) langit atas nyaris putih.
+    sky: { c: ["#a9c2e8", "#97b4e0", "#7ba7dd", "#5e93d9", "#3e7fd2"], e: [0, 3, 8, 16, 40] },
     water: { near: "#22a7b6", mid: "#167fb2", far: "#1a5596", crest: "#7ddfe8", trough: "#0e4a80", glint: "#ffffff", shade: [0.5, 0.56, 0.72] },
     cloud: { lit: "#fbf8f1", mid: "#e1e5f3", shade: "#c3cbe9" }, // clouds only show over the ocean (shots 7-8)
     bounce: [0, 0, 0],

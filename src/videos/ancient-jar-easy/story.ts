@@ -546,7 +546,8 @@ export const SHOTS: ShotDef[] = [
   { id: 16, a: 1858, b: 1969, light: "day", crowd: "aftermath", tau: (t) => t },
   { id: 17, a: 1969, b: TOTAL, light: "golden", crowd: "finale", tau: (t) => t },
 ];
-/** HARD CUT semua (gaya referensi Ricks Clips): tanpa dissolve. */
+/** HARD CUT semua kecuali 4 dissolve DISSOLVES di bawah (v2 flash fix).
+ *  XFADE lama (kosong) dipertahankan sebagai kompat impor. */
 export const XFADE: Record<number, number> = {};
 
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
@@ -554,7 +555,49 @@ export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? S
  *  mechanism (S1-S7, S9-S16); "night" for the watch (S8); "golden" for the
  *  sunrise callback + CTA (S17). */
 export const lightAt = (f: number): Light => (f >= 946 && f < 1026 ? "night" : f >= 1969 ? "golden" : "day");
-export const layersAt = (f: number): { id: number; alpha: number }[] => [{ id: shotAt(f).id, alpha: 1 }];
+/** DISSOLVE v2 — PERBAIKAN FLASH PUTIH (8 Des 2026, laporan Kondo: t=34→35
+ *  +94 dan t=46–49 mean ~192). Empat cut gelap→terang yang lonjakannya >40
+ *  diukur dari frame persis (v1 1080p): S1→S2 f127 (+49), S6→S7 f804 (+44),
+ *  S8→S9 f1026 (+95, malam→siang), S11→S12 f1354 (+52, ke Longxi yang
+ *  tercuci putih). Tiap dissolve: layer BAWAH = shot baru (alpha 1,
+ *  dibekukan di frame cut selama f<cut, lalu hidup), layer ATAS = shot lama
+ *  (alpha 1→0, hidup sampai cut lalu dibekukan di cut-1) — supaya kamera /
+ *  animasi tidak pernah keluar dari range shotnya. Batas shot, durasi, TOTAL,
+ *  audio, dan .ass TIDAK berubah — hanya gambar yang dicampur di jendela
+ *  dissolve. S8→S9 paling panjang (75 f, 2,5 dtk): dissolve malam→pagi =
+ *  waktu berlalu (jaga malam → utusan datang pagi). Tiga lainnya post-cut
+ *  (mulai tepat di cut) supaya ekor shot sebelumnya — terutama hook S1 —
+ *  tetap utuh. */
+export type LayerDef = { id: number; alpha: number; frame: number };
+export const DISSOLVES: { cut: number; from: number; to: number; dur: number; start: number }[] = [
+  { cut: 127, from: 1, to: 2, dur: 24, start: 127 },      // S1 hook -> S2 (post-cut)
+  { cut: 804, from: 6, to: 7, dur: 24, start: 804 },      // S6 macro -> S7 (post-cut)
+  { cut: 1026, from: 8, to: 9, dur: 75, start: 986 },     // S8 malam -> S9 siang (straddle)
+  { cut: 1354, from: 11, to: 12, dur: 18, start: 1354 },  // S11 CU -> S12 Longxi (post-cut)
+];
+export const layersAt = (f: number): LayerDef[] => {
+  for (const d of DISSOLVES) {
+    if (f >= d.start && f < d.start + d.dur) {
+      const u = (f - d.start) / d.dur;
+      return [
+        { id: d.to, alpha: 1, frame: Math.max(f, d.cut) },
+        { id: d.from, alpha: 1 - u, frame: Math.min(f, d.cut - 1) },
+      ];
+    }
+  }
+  return [{ id: shotAt(f).id, alpha: 1, frame: f }];
+};
+/** DAWN BLEND (v2 flash fix): selama dissolve malam→siang (f986–1061) kedua
+ *  layer HARUS memakai tone yang sama — campuran night→day, LINEAR dari
+ *  frame GLOBAL — karena uniform TONE/CHAR di shade.ts dishare semua
+ *  material (Object.assign(sh.uniforms, TONE)): bila tiap layer memakai
+ *  tonenya sendiri, layer yang update-nya terakhir menang untuk KEDUA
+ *  canvas, dan dissolve berakhir dengan lompatan. Di luar jendela = 0
+ *  (tiap layer memakai tone shotnya sendiri). */
+export const dawnBlendAt = (f: number): number => {
+  if (f < 986 || f >= 1061) return 0;
+  return (f - 986) / 75;
+};
 
 // ---------------- angle plan (camera3d — GAYA KAMERA BARU full aktif) ----------------
 export const BEATS: Beat[] = [
