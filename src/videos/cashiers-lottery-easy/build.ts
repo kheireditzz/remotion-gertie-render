@@ -1427,7 +1427,7 @@ const grassBladeMats: THREE.MeshLambertMaterial[] = GRASS_BLADE_COLS.map((c, i) 
 });
 /** one grass tuft: 8-11 blades, random yaw / lean / height (0,22-0,48 m) /
  *  width / colour, clumped in a 0,26 m radius with bare soil around it */
-const addGrassTuft = (b: Batch, x: number, z: number, seed: number) => {
+export const addGrassTuft = (b: Batch, x: number, z: number, seed: number) => {
   const r = rng(Math.abs(Math.floor(seed)) % 200000 + 7);
   const n = 8 + Math.floor(r() * 4);
   for (let k = 0; k < n; k++) {

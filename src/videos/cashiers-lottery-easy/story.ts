@@ -320,8 +320,8 @@ export const crowdCard = (i: number): string => (i % 3 === 0 ? "CUP" : i % 3 ===
 export const STREET_N = 8;
 export const streetAt_pos = (i: number): [number, number] => {
   const P: [number, number][] = [
-    [-24, 4.2], [-22, 3.6], [-18, 4.4], [-16, 3.8],
-    [-23, 4.0], [-17, 4.3], [-21, -2.0], [-15, -2.2],
+    [-24, 4.2], [-22, 3.6], [-18, 0.5], [-16, 3.8],
+    [-23, 4.0], [-15.5, 0.5], [-21, -2.0], [-15, -2.2],
   ];
   return P[i % P.length];
 };
@@ -382,22 +382,22 @@ export const BEATS: Beat[] = [
 export const ANGLE_PLAN_AUTO: AngleChoice[] = anglePlan(BEATS);
 export const ANGLE_PLAN: { id: number; angle: string; move: string; note: string }[] = [
   { id: 1, angle: "low CU", move: "lowAngle (az 195)", note: "hook — RAKA BESAR 60-70%+, pegang TIKET SCRATCH di depan dada, wajah kaget/senyum; rak dagangan + pelanggan di belakang" },
-  { id: 2, angle: "medium 3/4", move: "pushIn3d (az 15)", note: "debat 1 — TOMMY ragu ('Nobody is that lucky, Raka'), RAKA di sampingnya; lorong toko" },
+  { id: 2, angle: "medium 3/4", move: "pushIn3d (az 0)", note: "debat 1 — TOMMY ragu ('Nobody is that lucky, Raka'), RAKA di sampingnya; kamera dari selatan di tengah pasangan (tiket Raka + Tommy utuh di frame); rug + keranjang di lantai depan" },
   { id: 3, angle: "wide", move: "pushIn3d (az 0, elev 12)", note: "2014 — toko penuh: 10 pelanggan di rak/konter, RAKA+TOMMY kecil di konter" },
   { id: 4, angle: "medium", move: "pushIn3d (az -10)", note: "200 orang — pelanggan ramai di rak utara (punggung ke kamera), RAKA menunjuk mereka" },
   { id: 5, angle: "medium 3/4 two-shot", move: "pushIn3d (az -10)", note: "6 dari 10 kasir — KASIR di balik konter + RAKA/TOMMY; terminal lotre + rak scratch-off" },
-  { id: 6, angle: "low medium", move: "lowAngle (az 0)", note: "debat 2 — RAKA di papan tulis, angka '252 WINS' muncul (mathAt 1); TOMMY di kanan" },
+  { id: 6, angle: "low medium", move: "lowAngle (az 0)", note: "debat 2 — RAKA di papan tulis, angka '252 WINS' muncul (mathAt 1); TOMMY di kanan; rumput bilah + alas tanah di sekitar papan" },
   { id: 7, angle: "medium 3/4", move: "pushIn3d (az 20)", note: "debat 2 — TOMMY skeptis ('Maybe he just plays a lot'), RAKA menunjuk papan" },
   { id: 8, angle: "high angle medium", move: "highAngle", note: "matematika — papan tulis dari atas, '$719,000' + hitungan (mathAt 2), RAKA menunjuk" },
   { id: 9, angle: "push-in medium", move: "pushIn3d (az 0)", note: "1 in 20 TRILLION — papan penuh (mathAt 3), RAKA kecil di bawah papan" },
   { id: 10, angle: "macro", move: "pushIn3d (az 0)", note: "Thakker 226 — macro TIKET di telapak tangan RAKA (tiket LEBIH BESAR dari tangan)" },
-  { id: 11, angle: "medium", move: "pushIn3d (az 15)", note: "luckily/unluckily — RAKA di konter, KASIR tersenyum; ekspresi berubah di 'Unluckily'" },
-  { id: 12, angle: "macro", move: "pushIn3d (az -45)", note: "mekanisme — macro TERMINAL (dari barat daya): layar warna-warni + garis scan hijau (scanAt), tangan RAKA + tiket" },
-  { id: 13, angle: "CU", move: "pushIn3d (az -45)", note: "kantongi tiket — CU tangan KASIR (kemeja hijau, tanpa wajah dominan) mengantongi tiket (pocketAt)" },
+  { id: 11, angle: "medium", move: "pushIn3d (az -60, elev 10)", note: "luckily/unluckily — kamera dari barat (target Raka): konter di BELAKANG Raka, kepala+bahu+tangan Raka utuh; TOMMY utuh di kiri; KASIR mengintip di kanan terminal; paket tiket berlabel di konter" },
+  { id: 12, angle: "macro", move: "pushIn3d (az -72, elev 10)", note: "mekanisme — macro TERMINAL dari barat-depan: layar tombol dominan, kabinet di belakang layar; garis scan hijau (scanAt), tangan RAKA + tiket; lampu scanner menempel di atas terminal" },
+  { id: 13, angle: "CU", move: "pushIn3d (az -45, elev 25)", note: "kantongi tiket — kamera menunduk ke ATAS konter: tangan KASIR + tiket + uang utuh di permukaan konter, barat-daya terminal (pocketAt)" },
   { id: 14, angle: "tracking side", move: "trackingSide (dir +x)", note: "debat 3 — RAKA BERJALAN masuk ke papan tulis (walk-in f1467-1497), TOMMY mengikutinya; kamera tracking samping" },
   { id: 15, angle: "low medium", move: "lowAngle (az 0)", note: "rubah — RAKA di papan tulis + kartu RUBAH kecil (fox/chickens), TOMMY di kanan" },
-  { id: 16, angle: "medium 3/4", move: "pushIn3d (az -15)", note: "self-check — RAKA profil di mesin SELF-CHECK merah (layar menghadap timur), layar menyala hijau (selfcheckAt)" },
-  { id: 17, angle: "high angle wide -> slow push-in CU", move: "highAngle lalu pushIn3d (az -8)", note: "finale — jalan Florida golden hour dari atas, RAKA+TOMMY kecil di trotoar -> push-in CU RAKA dari belakang, CTA VOICE, fade out" },
+  { id: 16, angle: "medium 3/4", move: "pushIn3d (az 45)", note: "self-check — kamera dari DALAM toko, tenggara mesin: RAKA profil di mesin SELF-CHECK merah, layar 'DID YOU WIN?' terbaca di samping Raka, menyala hijau (selfcheckAt)" },
+  { id: 17, angle: "high angle wide -> slow push-in CU", move: "highAngle (az 110) lalu pushIn3d (az 65)", note: "finale — jalan Florida golden hour, high-angle dari timur-laut (kanopi keluar frame) -> push-in dari celah tenggara (az 65, lensa di utara gedung selatan), Raka+Tommy di frame, mobil merah sisi-kiri, CTA VOICE, fade out" },
 ];
 
 // ---------------- camera ----------------
@@ -425,9 +425,13 @@ const run = (keys: Key[], f: number) => {
 // RAKA (1.37 m) fills ~67% of frame height. Ticket in his right hand at
 // chest height, shelves + customers behind him (north).
 const S1 = toCamFn(lowAngle([0, 0, 5], 2.3, 0.7, { azDeg: 195, lookY: 1.1, fov: 48, creep: 0.08 }), 0, 101);
-// S2 — MEDIUM 3/4 push-in: TOMMY (1.6,5) + RAKA (0,5), camera south-east
-// (az 15), TOMMY doubting, RAKA beside him holding the ticket.
-const S2 = toCamFn(pushIn3d([0.8, 0, 5], 5.2, 4.4, 3.4, { azDeg: 15, elevDeg: 6, lookY: 1.1, fov: 50 }), 101, 102);
+// S2 — MEDIUM 3/4 push-in: TOMMY (1.6,5) + RAKA (0,5), camera DUE SOUTH
+// (az 0, dist 6.0->5.2, target (0.6,5)) centred between the pair so RAKA's
+// ticket (-0.42,5.05) sits ~10 deg off-axis (v1 az 15 cut it off at the
+// left edge) AND Tommy stays fully in frame (v2-r1 target (0.4,5) left
+// Tommy half-cut at the right edge). Rug + baskets (buildRandom) fill
+// the lower frame so the floor is not empty tile.
+const S2 = toCamFn(pushIn3d([0.6, 0, 5], 6.0, 5.2, 3.4, { azDeg: 0, elevDeg: 6, lookY: 1.1, fov: 50 }), 101, 102);
 // S3 — WIDE store from the aisle: camera high in the aisle (z 11.2, y 3.8)
 // looking north; 10 customers at the shelves/counter, RAKA+TOMMY small at
 // the counter east.
@@ -453,18 +457,34 @@ const S9 = toCamFn(pushIn3d([20, 0, -2], 4.2, 3.4, 3.9, { azDeg: 0, elevDeg: 5, 
 // S10 — MACRO ticket in RAKA's palm at the counter (hand + ticket only;
 // RAKA's body stays out of the macro frame).
 const S10 = toCamFn(pushIn3d([7.7, 0, 3.2], 1.3, 1.15, 3.6, { azDeg: 0, elevDeg: 5, lookY: 1.05, fov: 44 }), 1025, 149);
-// S11 — MEDIUM counter: RAKA + smiling CLERK; expression changes at
-// "Unluckily" (grin -> nervous).
-const S11 = toCamFn(pushIn3d([8.5, 0, 3.2], 4.2, 3.6, 3.9, { azDeg: 15, elevDeg: 5, lookY: 1.05, fov: 48 }), 1174, 89);
-// S12 — MACRO terminal: camera 1.2 m from the terminal face on the counter,
-// from the south-west (az -45: the screen faces west, RAKA stands west of
-// it — az -90 would put the lens inside RAKA); colourful game buttons +
-// green scan line (scanAt), RAKA's hand + ticket.
-const S12 = toCamFn(pushIn3d([8.7, 0, 3.2], 1.2, 1.05, 4.1, { azDeg: -45, elevDeg: 3, lookY: 1.25, fov: 44 }), 1263, 94);
-// S13 — CU clerk's hand pocketing the ticket: close-up on the counter edge
-// (8.7,1.0,3.2) from the south-west (az -45); the hand takes the ticket
-// into the apron pocket. RAKA's body stays out of the macro frame.
-const S13 = toCamFn(pushIn3d([8.7, 0, 3.2], 1.35, 1.15, 3.6, { azDeg: -45, elevDeg: 0, lookY: 0.95, fov: 40 }), 1357, 118);
+// S11 — MEDIUM counter, camera from the WEST-SOUTH-WEST (az -60, elev 10,
+// dist 5.4->4.6, target RAKA (7.6,3.2)): v1 (az 15, from the south-east)
+// put the counter body BETWEEN lens and RAKA, hiding all but half his
+// head. From the west the counter is BEHIND Raka, so his head + shoulders
+// + hands are whole above it; TOMMY (6.2,3.2) sits ~10 deg off Raka's line
+// (fully in frame); CLERK peeks out right of the terminal (the terminal
+// no longer covers him from this angle); ticket packs (now at z 3.9) read
+// on the counter. v2-r1 (az -70, target 8.3) left Tommy half-cut at the
+// left edge — target moved onto Raka + az -60 fixes it.
+const S11 = toCamFn(pushIn3d([7.6, 0, 3.2], 5.4, 4.6, 3.9, { azDeg: -60, elevDeg: 10, lookY: 1.15, fov: 48 }), 1174, 89);
+// S12 — MACRO terminal: v1 (az -45, dist 1.2, lookY 1.25) sat so close to
+// the cabinet's south face that the dark cabinet filled half the frame
+// and the cream counter-top slab cut diagonally across it. v2 comes more
+// front-on to the west-facing screen (az -72, dist 1.7->1.45, elev 10,
+// lookY 1.3 = screen centre): the button card fills the frame, the
+// cabinet sits BEHIND the screen plane, and the sight line clears Raka's
+// head (line y 1.46 at Raka, head top ~1.37).
+const S12 = toCamFn(pushIn3d([8.45, 0, 3.2], 1.7, 1.45, 4.1, { azDeg: -72, elevDeg: 10, lookY: 1.3, fov: 44 }), 1263, 94);
+// S13 — CU clerk's hand pocketing the ticket: v1 camera sat BELOW the
+// counter top (y 0.95 < top 1.12), so the counter body sliced the money
+// card in half; v2-r1 (elev 25) still failed because the clerk-hand card
+// itself was BURIED inside the terminal cabinet + counter body
+// ((8.7,1.05,3.2) is inside both solids) and the money card was sliced
+// by the counter-top slab edge (x 8.35). v2-r2 moves BOTH cards onto the
+// counter top, south-west of the terminal — hand (8.3,1.35,4.15), money
+// (8.25,1.25,3.7), both clear of the slab edge and the cabinet — and the
+// camera targets their cluster (8.3,3.9) from above (elev 25).
+const S13 = toCamFn(pushIn3d([8.3, 0, 3.9], 1.7, 1.5, 3.6, { azDeg: -45, elevDeg: 25, lookY: 1.3, fov: 40 }), 1357, 118);
 // S14 — TRACKING SIDE: RAKA walks in to the board (15.5,0.5)->(19,-1) at
 // ~1.0 m/s over the whole shot (f1475-1583); camera south of him (z +3.2)
 // moves at the same speed. TOMMY
@@ -475,15 +495,32 @@ const S14 = toCamFn(trackingSide((t: number) => [15.5 + 1.0 * t, 0, 0.5 - 0.42 *
 // S15 — LOW MEDIUM board: RAKA + fox card on the board (fox/chickens),
 // TOMMY right, both facing the camera-ish.
 const S15 = toCamFn(lowAngle([20, 0, -1], 4.6, 0.9, { azDeg: 0, lookY: 1.15, fov: 50, creep: 0.05 }), 1583, 72);
-// S16 — MEDIUM 3/4 self-check: RAKA (-7.3,9.0, profile west) at the red
-// machine (-8.5,9.0, screen faces east), screen glowing green (selfcheckAt).
-const S16 = toCamFn(pushIn3d([-7.9, 0, 9.0], 4.6, 3.8, 4.3, { azDeg: -15, elevDeg: 5, lookY: 1.15, fov: 48 }), 1655, 143);
-// S17a — HIGH ANGLE WIDE over the Florida street (-20,0): storefront +
-// gas canopy + palms + cars + pedestrians; RAKA+TOMMY small on the sidewalk.
-// S17b — HARD CUT at f1936 to SLOW PUSH-IN CU to RAKA from BEHIND on the
-// sidewalk (-20,3.5), golden light; CTA VOICE; fade out f2034-2046.
-const S17a = toCamFn(highAngle([-20, 0, 3.5], 8.0, 12.0, { azDeg: 180, lookY: 0, fov: 55, creep: 0.03 }), 1798, 138);
-const S17b = toCamFn(pushIn3d([-20, 0, 3.5], 3.2, 2.5, 4.8, { azDeg: -8, elevDeg: 3, lookY: 1.25, fov: 46 }), 1936, 110);
+// S16 — MEDIUM 3/4 self-check: v1 (az -15, dist 4.6) put the lens at
+// (-9.1,1.4,13.4) — OUTSIDE the store (front wall z=12), staring at the
+// wall: 4.77 s of beige. v2 shoots from INSIDE the store, south-east of
+// the machine (az 45, dist 3.8->3.2, target (-7.9,9.0)): lens
+// (-5.2,1.55,11.7) inside the walls, sight line to the red machine +
+// Raka clear (no prop between; ticket case is west of the machine,
+// display counter is far east). Raka sits ~10 deg off the screen centre,
+// so the "DID YOU WIN?" card reads beside him, not behind him.
+const S16 = toCamFn(pushIn3d([-7.9, 0, 9.0], 3.8, 3.2, 4.3, { azDeg: 45, elevDeg: 6, lookY: 1.15, fov: 48 }), 1655, 143);
+// S17a — HIGH ANGLE over the Florida street: v1 (dist 8, height 12,
+// az 180, from the north) looked straight down at the gas-canopy roof —
+// the cream slab filled the frame and the characters were microscopic.
+// v2 is a low oblique high-angle from the EAST (az 85, dist 4.8,
+// height 4.2, fov 58): Raka ~25% of frame height, Tommy beside him, the
+// canopy reads as a roofline at the top (sight line passes UNDER it),
+// red car at the left frame edge, pumps + lamps as street furniture.
+// S17b — HARD CUT at f1936 to SLOW PUSH-IN to RAKA+TOMMY: v1 (az -8,
+// from the south) put the lens INSIDE the south building (z 5..7.5,
+// x -20.5..-16.7) — its cream wall cut 25% of the frame and Tommy fell
+// outside the narrow horizontal FOV. v2 shoots from the SOUTH-EAST on
+// the sidewalk (az 67, dist 3.4->2.8, elev 12, target (-19.5,3.5)):
+// lens (-16.4,1.8,4.8) is NORTH of the south buildings (z<5), both
+// characters inside the FOV (Raka ~4 deg, Tommy ~10 deg off-axis), red
+// car side-on at the left edge, no wall in frame.
+const S17a = toCamFn(highAngle([-19.5, 0, 3.5], 4.8, 4.2, { azDeg: 85, lookY: 0.9, fov: 58, creep: 0.03 }), 1798, 138);
+const S17b = toCamFn(pushIn3d([-19.5, 0, 3.5], 3.4, 2.8, 4.8, { azDeg: 67, elevDeg: 12, lookY: 1.1, fov: 50 }), 1936, 110);
 
 const CAMS: Record<number, Key[]> = {
   1: [{ f: 0, s: S1 }],

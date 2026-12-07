@@ -521,7 +521,10 @@ const rakaHandFx = (f: number, out: Stage) => {
 /** the CLERK's hand (S13): green-shirt sleeve + hand taking the ticket
  *  down into the apron pocket (pocketAt 0..1 slides the ticket down and
  *  the hand follows it). Only the hand + sleeve show — the clerk's face
- *  never dominates this shot. */
+ *  never dominates this shot. v2-r2: the card sits ON the counter top,
+ *  south-west of the terminal (8.3,1.35,4.15) — v2-r1 put it at
+ *  (8.7,1.05,3.2), which is INSIDE the terminal cabinet + counter body,
+ *  so it was never visible. */
 const clerkHandFx = (f: number, out: Stage) => {
   const k = pocketAt(f);
   const q = Math.round(k * 6);
@@ -550,7 +553,7 @@ const clerkHandFx = (f: number, out: Stage) => {
       g.strokeStyle = "#241726"; g.lineWidth = 3; g.strokeRect(70, 210, 180, 50);
       g.restore();
     },
-    x: 8.7, y: 1.05, z: 3.2, w: 0.42, h: 0.34, soft: false,
+    x: 8.3, y: 1.35, z: 4.15, w: 0.42, h: 0.34, soft: false,
   });
 };
 /** a stack of dollar bills (S13: the clerk cashes the ticket; S17: Raka
@@ -867,7 +870,7 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
     case 13: { // CU clerk's hand pocketing the ticket (pocketAt): the
       // ticket slides into the apron pocket; money appears on the counter.
       clerkHandFx(f, out);
-      moneyFx(f, out, 8.35, 1.12, 3.55, 0.3);
+      moneyFx(f, out, 8.25, 1.25, 3.7, 0.3);
       break;
     }
     case 14: { // TRACKING SIDE — RAKA WALKS into the board zone (walk

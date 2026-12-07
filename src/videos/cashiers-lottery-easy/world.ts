@@ -343,16 +343,20 @@ export class World {
     this.fireLight.position.set(8.7, 2.0, 3.2);
     this.fireLight.intensity = 36 * fa * (0.85 + 0.15 * Math.sin(f * 0.9));
     // ---- ticket bundles on the counter (buildRandom): small stack in
-    // counter shots (S5/S11/S13), big stack only in S5 (counter showcase);
-    // hidden in macro shots (S10/S12) and elsewhere. ----
-    this.set.ballSmall.visible = id === 5 || id === 11 || id === 13;
+    // counter shots (S5/S11), big stack only in S5 (counter showcase);
+    // hidden in macro shots (S10/S12/S13) and elsewhere — v2-r2: the
+    // S13 macro must be clean (hand + money only), the packs would crowd it.
+    this.set.ballSmall.visible = id === 5 || id === 11;
     this.set.ballBig.visible = id === 5;
     this.set.flames.forEach((flm, i) => {
       flm.visible = fa > 0.3;
       const flick = 0.85 + 0.3 * Math.sin(f * 0.7 + i * 2.1) + 0.12 * Math.sin(f * 1.9 + i);
       flm.scale.set(1, Math.max(0.4, flick) * (0.5 + 0.5 * fa), 1);
     });
-    (this.set.embers.material as THREE.MeshBasicMaterial).color.setHex(fa > 0.3 ? 0xff5a00 : 0x883311);
+    // scanner light strip: green when the scanner glows (fa>0.3), dim
+    // green when off — v2-r2: was orange (0xff5a00), which read as a
+    // floating "orange tray" above the terminal in S11/S12.
+    (this.set.embers.material as THREE.MeshBasicMaterial).color.setHex(fa > 0.3 ? 0x2aff7a : 0x1a5a30);
     // ---- rain (unused — rainAt is always 0 in this video) ----
     {
       const amt = rainAt(f);

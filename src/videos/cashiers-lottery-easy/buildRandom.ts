@@ -22,7 +22,7 @@
 // HARUS BANYAK: 10 customers (cast.ts) + palms + grass tufts + clouds
 // (world.ts) + merchandise on every shelf — no empty areas.
 import * as THREE from "three";
-import { Batch, V, lam, boxGeo, Kit, Ray } from "./build";
+import { Batch, V, lam, boxGeo, addGrassTuft, Kit, Ray } from "./build";
 import { rng } from "./paint";
 
 export type SlotSet = {
@@ -112,6 +112,8 @@ export const buildCashiers = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []):
   const posterYellowM = lam("clPosterYellow", () => ({ color: "#f2c230" }));
   const cashGreenM = lam("clCashGreen", () => ({ color: "#5a9a4a" }));
   const cashDarkM = lam("clCashDark", () => ({ color: "#3a7a3a" }));
+  const rugM = lam("clRug", () => ({ color: "#8a2a30" }));
+  const dirtM = lam("clDirt", () => ({ color: "#8a7a5a" }));
   const ticketRedM = lam("clTicketRed", () => ({ color: "#d21f26" }));
   const ticketYellowM = lam("clTicketYellow", () => ({ color: "#f2c230" }));
   const ceilLightM = lam("clCeilLight", () => ({ color: "#ffffff", emissive: "#ffffff", emissiveIntensity: 1.4 }));
@@ -172,6 +174,23 @@ export const buildCashiers = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []):
     b.add(boxGeo(V(3.35 + i * 0.35, 1.07, 11.1), V(3.62 + i * 0.35, 1.2, 11.4)),
       [ticketRedM, ticketYellowM, goodsGreenM][i]);
   }
+  // ---- AISLE FOREGROUND (S2 fix, v1: lantai putih kosong setengah frame):
+  // red runner rug + 2 shopping baskets with groceries between the S2
+  // camera (z ~11) and Raka/Tommy (z 5) — lower-frame foreground. v2-r1
+  // put the rug too close to the lens (z 6.8..8.4) so it read as a solid
+  // red band across the whole bottom of the frame; v2-r2 moves it under
+  // the characters' feet (z 5.6..6.8, green inner panel as border) and
+  // the baskets to either side of it (x -0.3 / 1.3, z 6.4..6.6), inside
+  // the S2 FOV. Also visible as foreground in the S3 wide.
+  b.add(boxGeo(V(-0.5, 0.07, 5.6), V(2.0, 0.09, 6.8)), rugM);
+  b.add(boxGeo(V(-0.3, 0.09, 5.8), V(1.8, 0.11, 6.6)), goodsGreenM);
+  const basket3d = (x: number, z: number) => {
+    b.add(boxGeo(V(x - 0.2, 0.09, z - 0.15), V(x + 0.2, 0.37, z + 0.15)), goodsRedM);
+    b.add(new THREE.SphereGeometry(0.11, 10, 8), goodsGreenM, M(x - 0.08, 0.42, z));
+    b.add(new THREE.SphereGeometry(0.1, 10, 8), goodsOrangeM, M(x + 0.09, 0.4, z + 0.02));
+    b.add(boxGeo(V(x - 0.16, 0.37, z - 0.02), V(x + 0.16, 0.4, z + 0.02)), ironDarkM);
+  };
+  basket3d(1.3, 6.4); basket3d(-0.3, 6.6);
   // pendant lamps hanging over the store floor
   for (const [lx, lz] of [[-4, 2], [0, 3], [4, 2], [-4, 8], [4, 8]] as const) {
     b.add(new THREE.CylinderGeometry(0.015, 0.015, 1.2, 6), ironDarkM, M(lx, 4.4, lz));
@@ -194,16 +213,30 @@ export const buildCashiers = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []):
   const ballBig = new THREE.Group();
   const packGeo = new THREE.BoxGeometry(0.28, 0.06, 0.2);
   const packMats = [ticketRedM, ticketYellowM, goodsGreenM, goodsBlueM];
+  // white label on the west face of every pack (v1: plain colour slabs
+  // read as blank gift boxes in S11) + thin red band across the top.
+  const labelGeo = new THREE.BoxGeometry(0.02, 0.035, 0.12);
+  const bandGeo = new THREE.BoxGeometry(0.29, 0.012, 0.05);
+  const addPackLabel = (grp: THREE.Group, x: number, y: number, z: number) => {
+    const lb = new THREE.Mesh(labelGeo, goodsWhiteM);
+    lb.position.set(x - 0.145, y + 0.005, z);
+    grp.add(lb);
+    const bd = new THREE.Mesh(bandGeo, ticketRedM);
+    bd.position.set(x, y + 0.032, z);
+    grp.add(bd);
+  };
   for (let i = 0; i < 4; i++) {
     const m = new THREE.Mesh(packGeo, packMats[i % 4]);
-    m.position.set(8.7, 1.15 + i * 0.065, 4.4);
+    m.position.set(8.7, 1.15 + i * 0.065, 3.9);
     ballSmall.add(m);
+    addPackLabel(ballSmall, 8.7, 1.15 + i * 0.065, 3.9);
   }
   for (let layer = 0; layer < 3; layer++) {
     for (let i = 0; i < 4 - layer; i++) {
       const m = new THREE.Mesh(packGeo, packMats[(i + layer) % 4]);
       m.position.set(8.6 + i * 0.05, 1.15 + layer * 0.065, 1.9 + layer * 0.05);
       ballBig.add(m);
+      if (layer === 0) addPackLabel(ballBig, 8.6 + i * 0.05, 1.15, 1.9);
     }
   }
   root.add(ballSmall, ballBig);
@@ -212,7 +245,7 @@ export const buildCashiers = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []):
     b.add(boxGeo(V(9.7, sy, 1.0), V(9.95, sy + 0.06, 5.5)), shelfM);
   }
   for (let i = 0; i < 9; i++) {
-    const pz = 1.4 + (i % 5) * 0.75, py = 1.86 + Math.floor(i / 5) * 0.8;
+    const pz = 1.4 + (i % 5) * 0.75, py = 1.83 + Math.floor(i / 5) * 0.8;
     b.add(boxGeo(V(9.72, py, pz - 0.2), V(9.93, py + 0.3, pz + 0.2)),
       [ticketRedM, ticketYellowM, goodsGreenM, goodsBlueM, goodsOrangeM][i % 5]);
   }
@@ -276,7 +309,10 @@ export const buildCashiers = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []):
   // ---- scanner glow bulbs above the terminal (world.ts "fire" interface:
   // this video's warm light is the terminal scanner glow, not a campfire).
   // Positioned at the terminal (8.7, 2.0, 3.2); world.ts moves the point
-  // light here and scales intensity by neonAt(f). ----
+  // light here and scales intensity by neonAt(f). v2-r2: the bulbs + strip
+  // are MOUNTED on a dark scanner bar (8.5..9.0, y 1.55..1.62) sitting on
+  // the cabinet top — v2-r1 floated them at y 1.88..1.92, 0.37 m above the
+  // terminal, reading as a "floating green ball + orange tray" in S11/S12.
   const fire = new THREE.Group();
   fire.visible = false;
   root.add(fire);
@@ -285,16 +321,19 @@ export const buildCashiers = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []):
   const flames: THREE.Mesh[] = [];
   for (let i = 0; i < 3; i++) {
     const flm = new THREE.Mesh(flameGeo, flameMat);
-    flm.position.set(8.45 + i * 0.25, 1.92, 3.2);
+    flm.position.set(8.6 + i * 0.15, 1.66, 3.2);
     flm.layers.set(0);
     fire.add(flm);
     flames.push(flm);
   }
   const embers = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.05, 0.12),
     new THREE.MeshBasicMaterial({ color: "#2aff7a" }));
-  embers.position.set(8.7, 1.88, 3.2);
+  embers.position.set(8.7, 1.585, 3.1);
   embers.layers.set(0);
   fire.add(embers);
+  // dark mounting bar for the scanner glow (always visible — it is part
+  // of the terminal; only the glow bulbs/strip toggle with the fire group)
+  b.add(boxGeo(V(8.5, 1.55, 3.12), V(9.0, 1.62, 3.28)), scannerM);
 
   // ================= FLORIDA STREET (x -26..-14, z -8..6) =================
   b.add(boxGeo(V(-26, -0.02, -8), V(-14, 0.02, 6), 4), asphaltM);
@@ -328,7 +367,10 @@ export const buildCashiers = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []):
     }
   }
   // GAS CANOPY (ref: kanopi biru-putih) + 2 PUMPS
-  for (const [px, pz] of [[-24, 1], [-18, 1], [-24, 4], [-18, 4]] as const) {
+  // v2-r2: the south-east pillar moved (-18,4) -> (-17,4), to the canopy's
+  // east edge — at (-18,4) it stood 1.4 m in front of the S17b lens and
+  // split the frame as a 25%-wide dark bar (and crossed S17a as well).
+  for (const [px, pz] of [[-24, 1], [-18, 1], [-24, 4], [-17, 4]] as const) {
     b.add(new THREE.CylinderGeometry(0.12, 0.12, 3.4, 8), ironM, M(px, 1.7, pz));
   }
   b.add(boxGeo(V(-25, 3.4, 0.5), V(-17, 3.7, 4.5)), canopyBlueM);
@@ -406,6 +448,21 @@ export const buildCashiers = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []):
   // ================= MATH BOARD (x 14..26, z -8..6) =================
   b.add(boxGeo(V(14, -0.02, -8), V(26, 0.02, 6), 4), grassM1); // grass ground
   b.add(boxGeo(V(14, 0.02, 2.5), V(26, 0.04, 6), 4), sidewalkM); // path
+  // BOARD FIX v2 (v1: flat green lawn + board shadow like a dark stain):
+  // worn dirt patch under the easel (the shadow now falls on varied
+  // ground, not a flat green sheet) + REAL grass-blade tufts
+  // (build.ts addGrassTuft) all around the board front. Tufts keep clear
+  // of the characters (19,-1)/(21,-1), the easel legs and the bench.
+  b.add(boxGeo(V(18, 0.02, -3.6), V(22, 0.04, 0.6)), dirtM);
+  for (const [gx, gz] of [
+    [15.5, -2.5], [16.5, -0.5], [17.5, 1.5], [18.5, -2.5], [18.5, 0.5],
+    [19.5, 1.5], [20.5, -2.5], [20.5, 0.5], [21.5, 1.5], [22.5, -2.5],
+    [22.5, 0.5], [23.5, -0.5], [24.5, 1.5], [15.5, 0.5], [16.5, 2.0],
+    [17.5, -4.5], [19.5, -4.5], [22.5, -4.5], [24.5, -4.5], [15.0, -4.5],
+    [23.5, 2.0], [21.5, -2.5], [18.5, -4.5], [25.0, -0.5],
+  ] as const) {
+    addGrassTuft(b, gx, gz, gx * 131.7 + gz * 57.3 + 11);
+  }
   // chalkboard on an easel at (20,-3), facing south (front face z=-2.94).
   // The NUMBERS are the boardFx card (cast.ts) at z=-2.8, staged by mathAt.
   b.add(boxGeo(V(18.7, 0.7, -3.06), V(21.3, 2.3, -2.94)), boardM); // board
