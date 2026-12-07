@@ -119,7 +119,7 @@ export const buildSlotMachines = (root: THREE.Object3D, kit: Kit, rays: Ray[] = 
   b.add(boxGeo(V(-1.1, 0.02, -28), V(1.1, 0.06, 14)), pathM);
   b.add(boxGeo(V(-0.7, 0.06, -28), V(0.7, 0.09, 14)), pathDarkM);
   // side paths to the sets
-  b.add(boxGeo(V(-10.5, 0.02, -6.6), V(-5.5, 0.06, -5.4)), pathM); // to Gutsmuth
+  b.add(boxGeo(V(-8.4, 0.02, -6.6), V(-5.5, 0.06, -5.4)), pathM); // to Gutsmuth (ends at the block's east wall — must NOT bridge the open pit)
   b.add(boxGeo(V(3.5, 0.02, -4.6), V(6.5, 0.06, -3.4)), pathM); // to Karnice
   b.add(boxGeo(V(11.5, 0.02, -10.6), V(12.5, 0.06, -3.4)), pathM); // to the hut
   // blade grass tufts (HARUS BANYAK, rapi): thin crossed blades scattered,
@@ -301,11 +301,24 @@ export const buildSlotMachines = (root: THREE.Object3D, kit: Kit, rays: Ray[] = 
     // earth block cut open (front face removed): the coffin sits inside at
     // y -1.6, GUTSMUTH (cast.ts, mode "sit") eats soup in it; a pipe rises
     // to the surface with a soup bowl + beer mug on top.
-    b.add(boxGeo(V(-11.6, -2.2, -7.0), V(-8.4, 0.02, -5.0)), earthM); // block base
+    // ROOT FIX (Video 101 S6, 8 Des 2026): the old "block base" was a SOLID
+    // box — boxGeo closes all 5 faces, so the "front face removed" comment
+    // was false and the coffin + GUTSMUTH sat INSIDE solid earth, invisible
+    // from every angle (verified numerically: sightlines to Gutsmuth cross
+    // the front plane inside the solid face). Rebuilt as a genuinely hollow
+    // cross-section: floor + back + west + east walls, SOUTH face (+z) fully
+    // open so the camera looks INTO the cut. Floor top (-1.75) meets the
+    // coffin bottom exactly, so nothing floats.
+    b.add(boxGeo(V(-11.6, -2.2, -7.0), V(-8.4, -1.75, -5.0)), earthDarkM); // floor
+    b.add(boxGeo(V(-11.6, -2.2, -7.0), V(-8.4, 0.02, -6.9)), earthM); // back wall (north)
     b.add(boxGeo(V(-11.6, -2.2, -7.0), V(-11.5, 0.02, -5.0)), earthDarkM); // west wall
     b.add(boxGeo(V(-8.5, -2.2, -7.0), V(-8.4, 0.02, -5.0)), earthDarkM); // east wall
-    b.add(boxGeo(V(-11.6, -2.2, -7.05), V(-8.4, -2.1, -5.0)), earthDarkM); // back wall
-    b.add(boxGeo(V(-11.6, -2.2, -7.0), V(-8.4, -1.9, -6.95)), earthLightM); // top rim
+    // top rim frame (proud of the grass) so the cut reads as a solid earth
+    // mass with a rectangular opening — NOT a flat wooden platform. South
+    // side has NO rim: that is the open cut face.
+    b.add(boxGeo(V(-11.6, 0.02, -7.0), V(-8.4, 0.14, -6.75)), earthLightM); // rim north
+    b.add(boxGeo(V(-11.6, 0.02, -7.0), V(-11.35, 0.14, -5.0)), earthLightM); // rim west
+    b.add(boxGeo(V(-8.65, 0.02, -7.0), V(-8.4, 0.14, -5.0)), earthLightM); // rim east
     // coffin inside the block (lid off, leaning on the block edge)
     b.add(boxGeo(V(-11.0, -1.75, -6.5), V(-9.0, -1.45, -5.5)), coffinM);
     b.add(boxGeo(V(-11.05, -1.45, -6.55), V(-8.95, -1.38, -5.45)), coffinTrimM);
@@ -313,13 +326,15 @@ export const buildSlotMachines = (root: THREE.Object3D, kit: Kit, rays: Ray[] = 
     strut([-10.9, -1.5, -5.8], [-10.9, 0.9, -5.8], 0.06, brassDarkM);
     b.add(new THREE.CylinderGeometry(0.16, 0.12, 0.12, 10), bowlM, M(-10.9, 0.95, -5.8));
     b.add(new THREE.CylinderGeometry(0.11, 0.11, 0.05, 10), soupM, M(-10.9, 1.0, -5.8));
-    b.add(new THREE.CylinderGeometry(0.07, 0.07, 0.22, 10), woodLightM, M(-10.5, 0.15, -5.8)); // beer mug
-    b.add(new THREE.CylinderGeometry(0.09, 0.09, 0.03, 10), woodDarkM, M(-10.5, 0.27, -5.8));
-    // sausages on a plate beside the pipe
-    b.add(new THREE.CylinderGeometry(0.14, 0.14, 0.03, 10), bowlM, M(-10.2, 0.06, -6.4));
+    // beer mug on the WEST rim (was floating over the open pit on the old
+    // solid block top — the top face is gone now, so it needs the rim).
+    b.add(new THREE.CylinderGeometry(0.07, 0.07, 0.22, 10), woodLightM, M(-11.47, 0.25, -5.8)); // beer mug
+    b.add(new THREE.CylinderGeometry(0.09, 0.09, 0.03, 10), woodDarkM, M(-11.47, 0.37, -5.8));
+    // sausages on a plate beside the pipe — on the NORTH rim (same reason).
+    b.add(new THREE.CylinderGeometry(0.14, 0.14, 0.03, 10), bowlM, M(-10.2, 0.15, -6.87));
     for (let i = 0; i < 3; i++) {
       b.add(new THREE.CylinderGeometry(0.03, 0.03, 0.22, 6), soupM,
-        new THREE.Matrix4().makeRotationZ(Math.PI / 2).setPosition(-10.25 + i * 0.07, 0.09, -6.4));
+        new THREE.Matrix4().makeRotationZ(Math.PI / 2).setPosition(-10.25 + i * 0.07, 0.18, -6.87));
     }
   }
 

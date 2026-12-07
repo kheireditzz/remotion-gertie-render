@@ -344,17 +344,21 @@ const lerpKeys = (keys: [number, number][], f: number): number => {
 export type CharState = { x: number; y: number; z: number; mode: string };
 // TOMMY: POSITION CHANGES ONLY EXACTLY AT SHOT CUTS (lesson Video 88 v1).
 // S1 hook: not visible. S2 path (1.0,2.6) -> S3/S4 two-shot (0.8,1.8) ->
-// S5 cutaway (-4.6,3.2) -> S6 Gutsmuth (-8.6,-4.6) -> S7 Vester (7.4,3.2) ->
+// S5 cutaway (-4.6,3.2) -> S6 OFF-CAMERA (-3.5,1.5, behind the S6 camera:
+//   the 3.2 m cross-section fills the narrow 9:16 frame; no ground spot at
+//   the frame edge fits a 2.25 m presenter without cutting his head —
+//   verified numerically, 8 Des 2026; S6 has no TOMMY dialogue, so he can
+//   sit this shot out) -> S7 Vester (7.4,3.2) ->
 // S8 Karnice (5.4,-2.8) -> S9/S10 two-shot + night watch (0.8,1.8) ->
 // S11 same -> S12 golden boxer (1.2,1.5) -> S13 hut door (10.6,-9.0) ->
 // S14 finale two-shot (0.8,1.8).
 const TOMMY_X: [number, number][] = [
-  [0, 0.8], [80, 0.8], [81, 1.0], [262, 1.0], [263, 0.8], [486, 0.8], [487, -4.6], [649, -4.6], [650, -8.6], [831, -8.6],
+  [0, 0.8], [80, 0.8], [81, 1.0], [262, 1.0], [263, 0.8], [486, 0.8], [487, -4.6], [649, -4.6], [650, -3.5], [831, -3.5],
   [832, 7.4], [1004, 7.4], [1005, 5.4], [1142, 5.4], [1143, 0.8], [1522, 0.8], [1523, 1.2], [1639, 1.2], [1640, 10.6],
   [1843, 10.6], [1844, 0.8], [2081, 0.8],
 ];
 const TOMMY_Z: [number, number][] = [
-  [0, 1.8], [80, 1.8], [81, 2.6], [262, 2.6], [263, 1.8], [486, 1.8], [487, 3.2], [649, 3.2], [650, -4.6], [831, -4.6],
+  [0, 1.8], [80, 1.8], [81, 2.6], [262, 2.6], [263, 1.8], [486, 1.8], [487, 3.2], [649, 3.2], [650, 1.5], [831, 1.5],
   [832, 3.2], [1004, 3.2], [1005, -2.8], [1142, -2.8], [1143, 1.8], [1522, 1.8], [1523, 1.5], [1639, 1.5], [1640, -9.0],
   [1843, -9.0], [1844, 1.8], [2081, 1.8],
 ];
@@ -541,7 +545,12 @@ const S4 = toCamFn(pushIn3d([0, 0, 1.8], 5.6, 5.2, 3.2, { azDeg: -25, elevDeg: 5
 const S5 = toCamFn(pushIn3d([-6.7, 0, 2.6], 6.5, 5.8, 5.0, { azDeg: -30, elevDeg: 10, lookY: 0.6, fov: 48 }), 487, 163);
 // S6 — CROSS-SECTION on Gutsmuth at (-10,-6): earth block cut open,
 // GUTSMUTH sitting in his coffin eating soup, pipe to the surface.
-const S6 = toCamFn(pushIn3d([-10, 0, -6], 6.2, 5.6, 5.0, { azDeg: 35, elevDeg: 8, lookY: 0.4, fov: 48 }), 650, 182);
+// ROOT FIX (8 Des 2026): lookY 0.4 -> -0.4 — the old look point sat 2 m
+// ABOVE Gutsmuth (y -1.6); the camera now aims at his seated centre
+// (head ~-0.5, soup bowl ~-0.85). Verified numerically: Gutsmuth head at
+// horiz 0.0deg / vert -1.0deg (dead centre), soup bowl -0.9deg / -5.0deg,
+// pipe bowl -8deg / +13deg — all inside the 14.1deg x 24deg frame.
+const S6 = toCamFn(pushIn3d([-10, 0, -6], 6.2, 5.6, 5.0, { azDeg: 35, elevDeg: 8, lookY: -0.4, fov: 48 }), 650, 182);
 // S7 — VESTER ladder at (6,2): RAKA climbs out of the coffin (y -0.6 ->
 // 0.9); TOMMY watches. Camera south-west, looking north-east.
 const S7 = toCamFn(pushIn3d([6, 0, 2], 5.2, 4.6, 5.0, { azDeg: -20, elevDeg: 8, lookY: 1.0, fov: 48 }), 832, 173);
