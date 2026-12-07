@@ -1,0 +1,128 @@
+# Render Tommy 3D Motion Test (BUKTI KARAKTER — TIDAK DI-UPLOAD) — Tommy 3D volumetrik
+# (jalan ke arah kamera → menoleh → melambai + bicara "Hello, I'm Tommy — and
+# this is our story!" (lip-sync, Weary Suitcase) → menunjuk ke penonton).
+# Komposisi Tommy3DMotion (1080x1920, 30fps, 240 frame = 8 dtk), dipecah jadi
+# 4 chunk 60 frame yang jalan bersamaan, lalu satu job stitch menjahit chunk +
+# memasang voice line (tommy-line.mp3, 2,05 dtk, mulai f120 = 4,0 dtk).
+# Output SUDAH 1080p — MANDAT 8 Des 01:19 WIB: semua video 1080p, TIDAK ADA 720p.
+# Chunk dirender --muted (tanpa audio) supaya stitch yang memasang audio
+# (pola Christmas/KapalShort: audio eksternal di-mux di stitch, bukan di chunk).
+# PELAJARAN dari render Niagara: runner ubuntu-latest TIDAK punya ffmpeg di PATH
+# (exit 127 di job stitch). Karena itu job stitch WAJIB install ffmpeg dulu.
+# Aritmetika chunk: ceil(240/60) = 4 chunk (matrix 0-3).
+# Chunk terakhir 3: START = 3*60 = 180, END = min(180+59, 240-1) = 239.
+# ENTRY KHUSUS: workflow ini render dari src/index-tommy-3d-only.tsx
+# (HANYA Tommy3DStills + Tommy3DMotion), BUKAN src/index.ts/Root.tsx — Root.tsx
+# meng-import folder yang belum tentu ada di repo GitHub, sehingga bundle dari
+# Root.tsx bisa GAGAL.
+# Prasyarat di repo (root = proyek remotion-cartoon):
+#   - package.json + package-lock.json (three 0.187.0), src/index-tommy-3d-only.tsx,
+#     src/videos/character-tommy-3d/ (rig + komposisi mandiri),
+#     public/tommy-3d-voice.mp3 (voice line, dipakai <Audio> di komposisi)
+#   - audio-tommy-3d/voice.mp3 (voice line yang sama, untuk mux di stitch)
+# Cara pakai: taruh file ini di .github/workflows/tommy-3d-motion-only.yml di repo,
+# lalu jalankan dari tab Actions > Run workflow.
+
+name: Render Tommy 3D Motion Only 1080p
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    name: Render tommy-3d chunk ${{ matrix.chunk }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        chunk: [0, 1, 2, 3]
+      fail-fast: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Hitung frame chunk
+        id: frames
+        run: |
+          COMP=Tommy3DMotion; TOTAL=240
+          CHUNK=${{ matrix.chunk }}
+          START=$((CHUNK * 60))
+          END=$((START + 59))
+          if [ "$END" -ge "$TOTAL" ]; then END=$((TOTAL - 1)); fi
+          echo "comp=$COMP" >> "$GITHUB_OUTPUT"
+          echo "total=$TOTAL" >> "$GITHUB_OUTPUT"
+          echo "start=$START" >> "$GITHUB_OUTPUT"
+          echo "end=$END" >> "$GITHUB_OUTPUT"
+          if [ "$START" -ge "$TOTAL" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "Chunk $CHUNK: kosong (START $START >= TOTAL $TOTAL), skip"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            echo "Chunk $CHUNK: frame $START-$END ($COMP)"
+          fi
+
+      - name: Render chunk
+        if: steps.frames.outputs.skip != 'true'
+        run: |
+          npx remotion render src/index-tommy-3d-only.tsx ${{ steps.frames.outputs.comp }} out/chunk-${{ matrix.chunk }}.mp4 \
+            --codec=h264 --crf 17 --concurrency=2 --muted \
+            --frames=${{ steps.frames.outputs.start }}-${{ steps.frames.outputs.end }} \
+            --chromium-flags='{"enable-unsafe-swiftshader": true}' \
+            --timeout=180000
+
+      - name: Upload chunk
+        if: steps.frames.outputs.skip != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: tommy-3d-chunk-${{ matrix.chunk }}
+          path: out/chunk-${{ matrix.chunk }}.mp4
+          retention-days: 1
+
+  stitch:
+    name: Jahit tommy-3d 1080p
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          ffmpeg -version | head -1
+
+      - name: Download chunk
+        uses: actions/download-artifact@v4
+        with:
+          pattern: tommy-3d-chunk-*
+          path: chunks
+
+      - name: Jahit video + mux audio
+        run: |
+          : > concat.txt
+          for i in $(seq 0 3); do
+            f="chunks/tommy-3d-chunk-$i/chunk-$i.mp4"
+            [ -f "$f" ] && echo "file '$f'" >> concat.txt
+          done
+          echo "Chunk yang dijahit:"; cat concat.txt
+          ffmpeg -y -v error -f concat -safe 0 -i concat.txt -c copy "tommy-3d-video.mp4"
+          # Voice line mulai f120 = 4,0 dtk (komposisi: <Audio startFrom={120} />)
+          ffmpeg -y -v error -i "tommy-3d-video.mp4" -itsoffset 4 -i "audio-tommy-3d/voice.mp3" \
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -shortest "tommy-3d-motion-1080p.mp4"
+          ffprobe -v error -show_entries stream=codec_name,width,height -show_entries format=duration -of default=noprint_wrappers=1 "tommy-3d-motion-1080p.mp4"
+          ls -lh "tommy-3d-motion-1080p.mp4"
+
+      - name: Upload video jadi
+        uses: actions/upload-artifact@v4
+        with:
+          name: tommy-3d-motion-1080p
+          path: tommy-3d-motion-1080p.mp4
+          retention-days: 7
