@@ -55,9 +55,11 @@
 //   gate at z 30 (arch + towers), road west (x -40..0, z 9) for the messenger.
 // - LONGXI RUINS (-70,-25): 8 collapsed mud-brick houses, rubble, dust, people
 //   fleeing (no blood). Hills far west (x -95..-60).
-// - TABLE + GLASS OF WATER (4.5,3.5) for the S15 analogy; truck passes on the
-//   road outside the gate (z 33) in S15. Lanterns (4 posts around the jar) glow
-//   at night (S8). Sunrise golden in S17 (east = +x).
+// - TABLE + GLASS OF WATER (4.5,3.5) for the S15 analogy; the truck passes
+//   on the courtyard road in front of the hall (z 13, v2 — was z 33 outside
+//   the gate, invisible behind the gate doors from the glass camera).
+//   Lanterns (4 posts around the jar) glow at night (S8). Sunrise golden
+//   in S17 (east = +x).
 //
 // 17 SHOT (17 narration segments = 17 shots, storyboard 1:1):
 // S1 hook f0-127: LOW ANGLE CU — RAKA BIG (60-70%+) holding a BRONZE BALL up to
@@ -88,8 +90,9 @@
 // S11 f1225-1354: CLOSE-UP TOMMY — TOMMY dialog (lip-sync, briggs): his face
 //   changes from doubt to wonder; the scroll in his hand; RAKA smiles behind.
 // S12 f1354-1472: HIGH WIDE — PAYOFF: ruined Longxi (collapsed houses, dust,
-//   people fleeing — no blood); HARD CUT at f1410 to the jar in the hall: the
-//   ball sits in the toad's mouth, the west dragon empty.
+//   people fleeing — no blood) for the WHOLE shot. v2: S12b (hard cut at
+//   f1410 to the jar) DELETED — it threw the ruins away for the payoff's
+//   last 2 s.
 // S13 f1472-1583: MEDIUM TWO-SHOT — LUCKILY/UNLUCKY: TOMMY + RAKA shake hands
 //   (symbolic: hands reach out, sparkle between them — no contact handshake
 //   rig); the messenger rides away west in the background (help is slow).
@@ -98,11 +101,13 @@
 //   west rod, the dragon's jaw snaps open, the ball drops (the action MUST
 //   be seen).
 // S15 f1748-1858: MACRO — ANALOGY: a glass of water on a wooden table; a truck
-//   passes outside (shadow + tremble); the water ripples (clear rings); HARD
-//   CUT at f1810 to the jar trembling slightly.
+//   passes on the courtyard road behind the glass (visible in frame); the
+//   water ripples (clear rings) for the WHOLE shot. v2: S15b (hard cut at
+//   f1810 to the jar) DELETED — it abandoned the glass and the truck.
 // S16 f1858-1969: MEDIUM — AFTERMATH: a court historian writes the quake's
-//   direction on a scroll; the jar stands proud in the hall; RAKA + TOMMY
-//   stand beside it, proud.
+//   direction on a scroll at his desk (4.5,-1.0) beside the jar; RAKA +
+//   TOMMY stand beside him, proud, whole in frame. v2: desk + historian
+//   moved from (5,-5.5) so the jar no longer covers the historian.
 // S17 f1969-2121: SLOW PUSH-IN — CALLBACK: RAKA from BEHIND (full back, head
 //   not turned) gazing at the jar + golden sunrise; TOMMY beside him; CTA
 //   VOICE over this scene (no UI); fade out f2109-2121.
@@ -162,7 +167,7 @@ export const JAR_POS: [number, number] = [0, 0];       // the giant bronze jar (
 export const RAKA_HOME: [number, number] = [0.9, 1.6]; // RAKA (Zhang Heng) beside the jar, east side
 export const TOMMY_HOME: [number, number] = [-1.6, 1.8]; // TOMMY (sceptical minister) beside the jar, west side
 export const THRONE_POS: [number, number] = [0, -10.5]; // emperor's throne (north end of the hall)
-export const HISTORIAN_POS: [number, number] = [5, -5.5]; // court historian's desk (S16)
+export const HISTORIAN_POS: [number, number] = [5.7, -0.6]; // court historian (S16) — stands at the desk's SE corner, IN THE OPEN east of the desk (desk top at (4.5,-1.0)); v2b: was (4.5,-1.9) directly BEHIND the desk — from the low S16 camera the 1.2 m-deep desk top hid his whole torso (only head + thin legs visible in stills f1870/f1910), so the writing action did not read. Now beside the desk, full body visible, write arm reaches screen-left toward the scroll.
 export const MESSENGER_KNEEL: [number, number] = [-0.2, 3.4]; // kneeling messenger (S10)
 export const GATE_POS: [number, number] = [0, 30];     // city gate (south)
 export const TABLE_POS: [number, number] = [4.5, 3.5]; // wooden table + glass of water (S15)
@@ -270,7 +275,7 @@ export const emberAt = (_f: number): number => 0;
 export const islandAt = (_i: number, _f: number): number => 0;
 /** WEST BALL — S6 drop (f700-716): in the west dragon's mouth (y 1.72) until
  *  f700, falls to the west toad's mouth (y 0.42) with a small bounce, stays
- *  there for the rest of the video (S12b cutaway shows it in the toad). */
+ *  there for the rest of the video (visible in the toad from S6 on). */
 export const ballWestAt = (f: number): number => {
   if (f < 700) return 1.72;
   if (f < 716) { const u = (f - 700) / 16; return 1.72 - 1.3 * u * u; }
@@ -309,8 +314,9 @@ export const rodWestAt = (f: number): number => {
   if (f < 1660) return 0;
   return 0.3 * smooth((f - 1660) / 12);
 };
-/** JAR TREMBLE — S6 the jar shudders when the ball drops (f700-730); S15b the
- *  jar trembles slightly as the truck passes (f1810-1855). Small rotation. */
+/** JAR TREMBLE — S6 the jar shudders when the ball drops (f700-730); the
+ *  f1810-1855 branch is the old S15b cutaway (DELETED v2 — the jar is no
+ *  longer shown in S15, so the branch is inert; kept so S6 stays untouched). */
 export const jarTrembleAt = (f: number): number => {
   if (f >= 700 && f < 730) return 0.012 * Math.sin((f - 700) * 1.1) * (1 - (f - 700) / 30);
   if (f >= 1810 && f < 1855) return 0.008 * Math.sin((f - 1810) * 0.9);
@@ -330,11 +336,14 @@ export const horseAt = (f: number): { x: number; z: number; phase: number } | nu
   }
   return null;
 };
-/** TRUCK (S15, f1748-1855): passes on the road outside the gate (z 33),
- *  west -> east. Null outside S15. */
+/** TRUCK (S15, f1748-1855): passes on the courtyard road in front of the
+ *  hall (z 13 — world.ts), west -> east, LINEAR so it lingers in frame
+ *  (~36 frames crossing behind the glass instead of rushing through the
+ *  middle). v2: was z 33 outside the gate (hidden behind the gate doors)
+ *  with a smoothstep that rushed it past the glass. Null outside S15. */
 export const truckAt = (f: number): number | null => {
   if (f < 1748 || f >= 1858) return null;
-  return -24 + 48 * smooth((f - 1748) / 107);
+  return -14 + 28 * ((f - 1748) / 110);
 };
 /** WATER RIPPLES (S15, f1748-1855): expanding rings in the glass, one ring
  *  every 20 f. Returns the ring radius 0..1. */
@@ -347,8 +356,9 @@ export const lanternAt = (f: number): number => (f >= 946 && f < 1026 ? 1 : 0.45
 /** lantern glow (the "fire" interface): warm lanterns burn all video. */
 export const fireAt = (f: number): number => 0.5 + 0.5 * lanternAt(f);
 export const neonAt = fireAt;
-/** RUIN DUST (S12): dust hangs over ruined Longxi. */
-export const dustAt = (f: number): number => (f >= 1354 && f < 1410 ? 1 : 0);
+/** RUIN DUST (S12): dust hangs over ruined Longxi for the WHOLE shot
+ *  (v2: was f < 1410, died with the deleted S12b cutaway). */
+export const dustAt = (f: number): number => (f >= 1354 && f < 1472 ? 1 : 0);
 /** lip-sync 4.2 Hz: 0 when nobody talks; 0..1 mouth-open amount while RAKA
  *  (seg 2 f326-454, seg 9 f1111-1222, Twenty) or TOMMY (seg 3 f457-569, seg 6
  *  f804-943, seg 10 f1225-1351, briggs) speaks. */
@@ -410,31 +420,41 @@ export type CharState = { x: number; y: number; z: number; mode: string };
 // (lesson Video 88 v1). S1 hook (0.9,1.6) -> S2 point (1.2,2.2) -> S3/S4
 // debate (1.0,1.8) -> S5 centre (0,2.5) -> S6/S7 by the jar (0.9,1.6) ->
 // S8 night watch (0.9,1.6) -> S9 at the gate (-6,8) -> S10/S11 debate
-// (1.0,2.0) -> S13 handshake (0.8,1.8) -> S16 proud (1.2,2.0) -> S17 back
-// view (0.9,1.8).
+// (1.0,2.0) -> S13 handshake (0.8,1.8) -> S16 proud EAST of the jar beside
+// the historian's desk (3.2,0.2) -> S17 back view (0.9,1.8). v2: S16 moved
+// from (1.2,2.0) so Raka + Tommy + historian cluster in one frame.
 const RAKA_X: [number, number][] = [
-  [0, 0.9], [126, 0.9], [127, 1.2], [325, 1.2], [326, 1.0], [456, 1.0], [457, 0.8], [571, 0.8], [572, 0], [686, 0], [687, 0.9], [945, 0.9], [946, 0.9], [1025, 0.9], [1026, -6], [1110, -6], [1111, 1.0], [1224, 1.0], [1225, 1.5], [1353, 1.5], [1354, 0.9], [1471, 0.9], [1472, 0.8], [1582, 0.8], [1583, 0.9], [1857, 0.9], [1858, 1.2], [1968, 1.2], [1969, 0.9], [2121, 0.9],
+  [0, 0.9], [126, 0.9], [127, 1.2], [325, 1.2], [326, 1.0], [456, 1.0], [457, 0.8], [571, 0.8], [572, 0], [686, 0], [687, 0.9], [945, 0.9], [946, 0.9], [1025, 0.9], [1026, -6], [1110, -6], [1111, 1.0], [1224, 1.0], [1225, 1.5], [1353, 1.5], [1354, 0.9], [1471, 0.9], [1472, 0.8], [1582, 0.8], [1583, 0.9], [1857, 0.9], [1858, 3.2], [1968, 3.2], [1969, 0.9], [2121, 0.9],
 ];
 const RAKA_Z: [number, number][] = [
-  [0, 1.6], [126, 1.6], [127, 2.2], [325, 2.2], [326, 1.8], [456, 1.8], [457, 2.0], [571, 2.0], [572, 2.5], [686, 2.5], [687, 1.6], [945, 1.6], [946, 1.6], [1025, 1.6], [1026, 8], [1110, 8], [1111, 2.0], [1224, 2.0], [1225, 2.5], [1353, 2.5], [1354, 1.6], [1471, 1.6], [1472, 1.8], [1582, 1.8], [1583, 1.6], [1857, 1.6], [1858, 2.0], [1968, 2.0], [1969, 1.8], [2121, 1.8],
+  [0, 1.6], [126, 1.6], [127, 2.2], [325, 2.2], [326, 1.8], [456, 1.8], [457, 2.0], [571, 2.0], [572, 2.5], [686, 2.5], [687, 1.6], [945, 1.6], [946, 1.6], [1025, 1.6], [1026, 8], [1110, 8], [1111, 2.0], [1224, 2.0], [1225, 2.5], [1353, 2.5], [1354, 1.6], [1471, 1.6], [1472, 1.8], [1582, 1.8], [1583, 1.6], [1857, 1.6], [1858, 0.2], [1968, 0.2], [1969, 1.8], [2121, 1.8],
 ];
 export const rakaAt = (f: number): CharState => ({
   x: lerpKeys(RAKA_X, f), y: 0, z: lerpKeys(RAKA_Z, f), mode: "stand",
 });
 // TOMMY: stands beside the jar, west side. Same cut-only rule.
 const TOMMY_X: [number, number][] = [
-  [0, -1.6], [126, -1.6], [127, -1.8], [325, -1.8], [326, -1.4], [456, -1.4], [457, -1.6], [571, -1.6], [572, -2.2], [686, -2.2], [687, -1.6], [945, -1.6], [946, -1.6], [1025, -1.6], [1026, -5], [1110, -5], [1111, -1.2], [1224, -1.2], [1225, -0.5], [1353, -0.5], [1354, -1.6], [1471, -1.6], [1472, -0.8], [1582, -0.8], [1583, -1.6], [1857, -1.6], [1858, -1.2], [1968, -1.2], [1969, -0.9], [2121, -0.9],
+  [0, -1.6], [126, -1.6], [127, -1.8], [325, -1.8], [326, -1.4], [456, -1.4], [457, -1.6], [571, -1.6], [572, -2.2], [686, -2.2], [687, -1.6], [945, -1.6], [946, -1.6], [1025, -1.6], [1026, -5], [1110, -5], [1111, -1.2], [1224, -1.2], [1225, -0.5], [1353, -0.5], [1354, -1.6], [1471, -1.6], [1472, -0.8], [1582, -0.8], [1583, -1.6], [1857, -1.6], [1858, 1.8], [1968, 1.8], [1969, -0.9], [2121, -0.9],
 ];
 const TOMMY_Z: [number, number][] = [
-  [0, 1.8], [126, 1.8], [127, 2.2], [325, 2.2], [326, 1.8], [456, 1.8], [457, 1.8], [571, 1.8], [572, 2.2], [686, 2.2], [687, 1.8], [945, 1.8], [946, 1.8], [1025, 1.8], [1026, 8], [1110, 8], [1111, 2.2], [1224, 2.2], [1225, 2.0], [1353, 2.0], [1354, 1.8], [1471, 1.8], [1472, 1.8], [1582, 1.8], [1583, 1.8], [1857, 1.8], [1858, 2.0], [1968, 2.0], [1969, 1.8], [2121, 1.8],
+  [0, 1.8], [126, 1.8], [127, 2.2], [325, 2.2], [326, 1.8], [456, 1.8], [457, 1.8], [571, 1.8], [572, 2.2], [686, 2.2], [687, 1.8], [945, 1.8], [946, 1.8], [1025, 1.8], [1026, 8], [1110, 8], [1111, 2.2], [1224, 2.2], [1225, 2.0], [1353, 2.0], [1354, 1.8], [1471, 1.8], [1472, 1.8], [1582, 1.8], [1583, 1.8], [1857, 1.8], [1858, 0.6], [1968, 0.6], [1969, 1.8], [2121, 1.8],
 ];
 export const tommyAt = (f: number): CharState => ({
   x: lerpKeys(TOMMY_X, f), y: 0, z: lerpKeys(TOMMY_Z, f), mode: "stand",
 });
 // EMPEROR: seated on the throne (0,-10.5), S5 only (back to camera).
-export const emperorAt = (_f: number): CharState => ({ x: 0, y: 0, z: -10.5, mode: "sit" });
-// HISTORIAN: at his desk (5,-5.5), S16 only, writing.
-export const historianAt = (_f: number): CharState => ({ x: 5, y: 0, z: -5.5, mode: "stand" });
+// v2: was (0,-10.5) — DEAD CENTRE inside the throne-back box (z -11..-10.2,
+// top y 1.5), so the seated crown (~1.34 m) was FULLY hidden behind the
+// backrest from any south camera (verify s5a zoom: throne back + finial
+// only, no emperor). Now (0,-9.3): at the dais front edge, hips at dais
+// height, full seated figure visible in front of the throne.
+export const emperorAt = (_f: number): CharState => ({ x: 0, y: 0, z: -9.3, mode: "sit" });
+// HISTORIAN: stands at the desk's SE corner (5.7,-0.6 — desk centre (4.5,-1.0)),
+// S16 only, writing. v2b: was (4.5,-1.9) directly BEHIND the desk — the desk
+// top hid his torso from the low camera (stills f1870/f1910: head only).
+// Now in the open east of the desk; his stand-"write" arm reaches screen-left
+// toward the scroll. v2: was (5,-5.5) at the throne wall — the jar covered him.
+export const historianAt = (_f: number): CharState => ({ x: 5.7, y: 0, z: -0.6, mode: "stand" });
 // MESSENGER: S9 on the horse (pos from horseAt), S10 kneeling at (-0.2,3.4),
 // S13 riding away west (pos from horseAt).
 export const messengerAt = (f: number): CharState => {
@@ -479,11 +499,14 @@ export const ANVIL_X = -1.2; export const ANVIL_Z = -0.8;
 export const bartyFallen = (_f: number): boolean => false;
 // court: 12 HAN OFFICIALS in a semicircle behind the jar (north side, toward
 // the throne) — all whole, all doing something (pointing, laughing, whispering).
+// v2 TIGHTENED (was x +-8, z -1..-7): the 9:16 frame at any sane FOV cannot
+// hold officials at x +-8 / z -1 — they fell outside the frame in S5 v1.
+// New span x +-5.5, z -2..-7 fits the S5 wide (az 0, fov 70, dist 16).
 export const CROWD_N = 12;
 export const crowdAt_pos = (i: number): [number, number] => {
   const P: [number, number][] = [
-    [-4, -3], [-2.5, -4.5], [2.5, -4.5], [4, -3], [-6, -1], [6, -1],
-    [-8, -5], [8, -5], [-3.5, -7], [3.5, -7], [-6.5, -6.5], [6.5, -6.5],
+    [-3.5, -3.5], [-2.5, -4.5], [2.5, -4.5], [3.5, -3.5], [-4.5, -2], [4.5, -2],
+    [-5.5, -5], [5.5, -5], [-3.5, -7], [3.5, -7], [-4.5, -7], [4.5, -7],
   ];
   return P[i % P.length];
 };
@@ -556,21 +579,21 @@ export const BEATS: Beat[] = [
 export const ANGLE_PLAN_AUTO: AngleChoice[] = anglePlan(BEATS);
 export const ANGLE_PLAN: { id: number; angle: string; move: string; note: string }[] = [
   { id: 1, angle: "low", move: "lowAngle", note: "hook — RAKA BIG (60-70%+) holding the bronze ball up to the west dragon's mouth, jar + dragon + toad behind" },
-  { id: 2, angle: "medium 3/4", move: "pushIn3d (az -15)", note: "jar whole — RAKA points at the jar, TOMMY + court officials behind, hall + pillars" },
+  { id: 2, angle: "medium 3/4", move: "pushIn3d (az -25, dist 8.5->8.0, fov 54)", note: "jar whole — RAKA points at the jar (whole in frame, v2), TOMMY + court officials behind, hall + pillars" },
   { id: 3, angle: "medium two-shot", move: "pushIn3d (az -25)", note: "debate 1 — RAKA dialog (lip-sync) points west, TOMMY arms crossed, jar between them" },
   { id: 4, angle: "medium", move: "pushIn3d (az 20)", note: "debate 1b — TOMMY dialog (lip-sync) points at the jar, shakes his head; RAKA bows his head" },
-  { id: 5, angle: "wide hall", move: "pushIn3d (az -35)", note: "court laughs — whole hall, officials many + whole, emperor on the throne (back to camera), RAKA small in the middle" },
+  { id: 5, angle: "wide hall", move: "pushIn3d (az 0, dist 16->15, fov 70)", note: "court laughs — whole hall from due south (v2, no pillar in the way), officials many + whole, emperor on the throne (back to camera), RAKA small in the middle" },
   { id: 6, angle: "macro", move: "pushIn3d (az -55, dist 3.0->2.6, lookY 1.05)", note: "ball drop — west dragon jaw opens, bronze ball falls into the toad's mouth, jar trembles" },
   { id: 7, angle: "medium", move: "pushIn3d (az -10)", note: "debate 2 — TOMMY dialog (lip-sync) waves his hand dismissing; RAKA holds the fallen ball" },
   { id: 8, angle: "medium night", move: "pushIn3d (az 30)", note: "night watch — RAKA alone beside the jar, lanterns burning, starry sky" },
   { id: 9, angle: "wide tracking", move: "pushIn3d (az -75)", note: "messenger gallops in from the west — horse running, dust, city gate; RAKA + TOMMY at the gate" },
   { id: 10, angle: "medium two-shot", move: "pushIn3d (az 18)", note: "debate 3a — RAKA dialog (lip-sync) points west; messenger kneels with the scroll; TOMMY reads" },
   { id: 11, angle: "close-up", move: "pushIn3d (az 12)", note: "proof — TOMMY dialog (lip-sync) CU, doubt turns to wonder; scroll in hand; RAKA smiles behind" },
-  { id: 12, angle: "high wide + macro cutaway", move: "highAngle, cut to jar CU", note: "payoff — ruined Longxi from high above (collapsed houses, dust, people fleeing); cut to the jar: ball in the toad, west dragon empty" },
+  { id: 12, angle: "high wide (whole shot, no cutaway)", move: "highAngle, extended to 118 f", note: "payoff — ruined Longxi from high above (collapsed houses, dust, people fleeing); v2: NO cut to the jar, ruins stay to the end" },
   { id: 13, angle: "medium two-shot", move: "pushIn3d (az -30)", note: "handshake — TOMMY + RAKA reach out (sparkle between hands); messenger rides away west in the background" },
   { id: 14, angle: "cutaway macro (high)", move: "pushIn3d (az -5, dist 4.2->3.8, through the shell gap)", note: "mechanism — sectioned jar: pendulum swings, hits the west rod, jaw snaps open, ball drops" },
-  { id: 15, angle: "macro + jar cutaway", move: "pushIn3d, cut to jar", note: "analogy — glass of water on the table, truck passes outside, water ripples; cut to the jar trembling" },
-  { id: 16, angle: "medium", move: "pushIn3d (az -20)", note: "aftermath — historian writes the quake's direction; jar stands proud; RAKA + TOMMY proud beside it" },
+  { id: 15, angle: "macro (whole shot, no cutaway)", move: "pushIn3d (az 180, elev 22)", note: "analogy — glass of water on the table (camera north, looking south so the truck crosses behind it), water ripples clear all shot; v2: NO cut to the jar" },
+  { id: 16, angle: "medium", move: "pushIn3d (az -20, dist 8.5->8.0, fov 54)", note: "aftermath — historian writes the quake's direction at his desk (4.5,-1.0, v2); jar at the left edge, not covering; RAKA + TOMMY proud beside it, whole" },
   { id: 17, angle: "slow push-in CU", move: "pushIn3d (az -65)", note: "finale — RAKA from behind (full back) gazing at the jar + golden sunrise, TOMMY beside him, CTA voice, no UI" },
 ];
 
@@ -601,19 +624,27 @@ const run = (keys: Key[], f: number) => {
 // az 15 (lesson Video 92: az 30 puts props across the character; az 0 hides
 // the held object behind the torso).
 const S1 = toCamFn(lowAngle([0.9, 0, 1.6], 2.3, 0.7, { azDeg: 15, lookY: 1.15, fov: 48, creep: 0.08 }), 0, 127);
-// S2 — MEDIUM 3/4 from the south-west (az -15): the whole jar (8 dragons +
-// 8 toads), RAKA pointing at it, TOMMY + court officials behind.
-const S2 = toCamFn(pushIn3d([0.5, 0, 1.0], 5.2, 4.6, 4.9, { azDeg: -15, elevDeg: 6, lookY: 1.15, fov: 48 }), 127, 199);
+// S2 — MEDIUM 3/4 from the south-west (az -25, dist 8.5->8.0, fov 54):
+// the whole jar (8 dragons + 8 toads), RAKA pointing at it, TOMMY + court
+// officials behind. v2: was az -15 dist 5.2->4.6 — Raka's centre sat at
+// ndcX +0.91 so his right half fell outside the frame (verify x240); the
+// wider + further WSW angle puts Raka whole (+0.5..+0.7), the whole jar
+// (-0.9..+0.3) and TOMMY whole at the left edge.
+const S2 = toCamFn(pushIn3d([0.3, 0, 1.0], 8.5, 8.0, 4.9, { azDeg: -25, elevDeg: 6, lookY: 1.15, fov: 54 }), 127, 199);
 // S3 — MEDIUM TWO-SHOT (az -25): RAKA dialog (lip-sync) points west, TOMMY
 // arms crossed, sceptical; the jar stands between them.
 const S3 = toCamFn(pushIn3d([0, 0, 1.8], 4.6, 4.2, 3.2, { azDeg: -25, elevDeg: 5, lookY: 1.2, fov: 46 }), 326, 131);
 // S4 — MEDIUM on TOMMY (az 20, the mirror of S3 — not consecutive in angle,
 // so the reverse still reads): TOMMY dialog (lip-sync), points at the jar.
 const S4 = toCamFn(pushIn3d([-1.6, 0, 1.8], 3.8, 3.4, 2.9, { azDeg: 20, elevDeg: 5, lookY: 1.2, fov: 46 }), 457, 115);
-// S5 — WIDE HALL (az -35, elev 10): the whole court laughing — officials
-// many + whole in a semicircle, emperor on the throne (back to camera),
-// RAKA small in the middle holding the jar.
-const S5 = toCamFn(pushIn3d([0, 0, -4], 12, 11, 5.6, { azDeg: -35, elevDeg: 10, lookY: 1.5, fov: 52 }), 572, 115);
+// S5 — WIDE HALL from due south (az 0, dist 16->15, fov 70), camera in the
+// courtyard looking into the open hall front: the whole court laughing —
+// officials many + whole in a tightened semicircle, emperor on the throne
+// (back to camera), RAKA small in the middle holding the jar. v2: was
+// az -35 dist 12->11 — the camera sat 1.9 m from the (-6,4) pillar, which
+// blocked ~45% of the left frame for the whole shot (verify f630/x580).
+// az 0 puts the nearest pillar 9.5 m away and far outside the frame.
+const S5 = toCamFn(pushIn3d([0, 0, -4.5], 16, 15, 5.6, { azDeg: 0, elevDeg: 8, lookY: 1.5, fov: 70 }), 572, 115);
 // S6 — MACRO on the west dragon + toad (dist 3.0->2.6, fov 44, lookY 1.05):
 // the jaw opens and the bronze ball falls into the toad's mouth; the jar
 // trembles. BUGFIX (still gate f710): dist was 1.8 + lookY 1.2, so the
@@ -636,11 +667,13 @@ const S10 = toCamFn(pushIn3d([0, 0, 2.4], 4.8, 4.4, 3.0, { azDeg: 18, elevDeg: 5
 // S11 — CLOSE-UP TOMMY (dist 2.8, fov 46): TOMMY dialog (lip-sync), his face
 // changes from doubt to wonder; the scroll in his hand; RAKA smiles behind.
 const S11 = toCamFn(pushIn3d([-0.5, 0, 2.0], 2.8, 2.4, 4.1, { azDeg: 12, elevDeg: 3, lookY: 1.2, fov: 46 }), 1225, 129);
-// S12 — HIGH WIDE over ruined Longxi (camera high above the town, looking
-// down at the collapsed houses + dust + fleeing people); HARD CUT at f1410
-// to the jar CU in the hall (ball in the toad's mouth, west dragon empty).
-const S12a = toCamFn(highAngle([-70, 0, -25], 40, 18, { azDeg: -90, lookY: 0, fov: 55, creep: 0.03 }), 1354, 56);
-const S12b = toCamFn(pushIn3d([0, 0, 0], 3.2, 2.8, 2.0, { azDeg: -60, elevDeg: 10, lookY: 0.8, fov: 46 }), 1410, 62);
+// S12 — HIGH WIDE over ruined Longxi for the WHOLE shot (camera high above
+// the town, looking down at the collapsed houses + dust + fleeing people).
+// v2: S12b (hard cut at f1410 to a jar belly CU) DELETED — it threw the
+// ruins away for the last 2 s of the payoff and the final frame was only
+// bronze belly + toad (verify f1410). S12a extended 56 -> 118 frames;
+// dustAt + the S12 refugees in cast.ts extended to match.
+const S12a = toCamFn(highAngle([-70, 0, -25], 40, 18, { azDeg: -90, lookY: 0, fov: 55, creep: 0.03 }), 1354, 118);
 // S13 — MEDIUM TWO-SHOT (az -30): TOMMY + RAKA reach out (sparkle between
 // their hands); the messenger rides away west in the background.
 const S13 = toCamFn(pushIn3d([0, 0, 1.8], 4.6, 4.2, 3.0, { azDeg: -30, elevDeg: 5, lookY: 1.2, fov: 46 }), 1472, 111);
@@ -650,14 +683,25 @@ const S13 = toCamFn(pushIn3d([0, 0, 1.8], 4.6, 4.2, 3.0, { azDeg: -30, elevDeg: 
 // ball drops. BUGFIX (still gate f1660): az was -45 + dist 2.2, so the
 // camera stared at the shell wall — flat tan + empty floor, no mechanism.
 const S14 = toCamFn(pushIn3d([0, 0, 0], 4.2, 3.8, 4.5, { azDeg: -5, elevDeg: 8, lookY: 1.15, fov: 44 }), 1583, 165);
-// S15 — MACRO on the glass of water (dist 1.9, fov 44): the truck passes
-// outside (shadow + tremble), the water ripples; HARD CUT at f1810 to the
-// jar trembling slightly.
-const S15a = toCamFn(pushIn3d([4.5, 0, 3.5], 1.9, 1.7, 2.2, { azDeg: 0, elevDeg: 10, lookY: 0.7, fov: 44 }), 1748, 62);
-const S15b = toCamFn(pushIn3d([0, 0, 0], 3.4, 3.0, 2.0, { azDeg: 25, elevDeg: 6, lookY: 1.0, fov: 46 }), 1810, 48);
-// S16 — MEDIUM (az -20): the historian writes the quake's direction on a
-// scroll at his desk; the jar stands proud; RAKA + TOMMY proud beside it.
-const S16 = toCamFn(pushIn3d([2, 0, -2], 6.0, 5.4, 3.5, { azDeg: -20, elevDeg: 6, lookY: 1.2, fov: 48 }), 1858, 111);
+// S15 — MACRO on the glass of water for the WHOLE shot, camera NORTH of the
+// table looking SOUTH (az 180, elev 22 — the old elev 10 looked along the
+// water surface so the ripple rings read as one faint line, verify x1760;
+// at 22 deg the rings read as clear ellipses) with the truck crossing the
+// courtyard road (z 13) behind the glass, in the top of the frame.
+// v2: S15b (hard cut at f1810 to a jar belly CU) DELETED — it abandoned the
+// glass 2 s in, so the ripples were barely seen and the truck never
+// appeared (verify x1840: jar belly only). S15a extended 62 -> 110 frames.
+const S15a = toCamFn(pushIn3d([4.2, 0, 3.5], 1.9, 1.6, 2.2, { azDeg: 180, elevDeg: 22, lookY: 1.0, fov: 44 }), 1748, 110);
+// S16 — MEDIUM from the south-west (az -20, dist 8.5->8.0, fov 54): the
+// historian writes the quake's direction on his scroll at his desk (now
+// (4.5,-1.0), historian behind it at (4.5,-1.9)); the jar stands at the
+// left edge (east half in frame, not covering anyone); RAKA (3.2,0.2) +
+// TOMMY (1.8,0.6) stand proud east of the jar, whole in frame. v2: was
+// az -20 dist 6.0 target (2,-2) with the desk at (5,-5.5) — the jar (4 m
+// from the lens) filled the frame, the historian read tiny behind it, and
+// Raka's head was cut at the right edge (verify x1870). az -20 also keeps
+// the (3,3) lantern post off Raka, at the right side as foreground.
+const S16 = toCamFn(pushIn3d([3.4, 0, 0.3], 8.5, 8.0, 3.5, { azDeg: -20, elevDeg: 5, lookY: 1.15, fov: 58 }), 1858, 111); // v2b: target x 2.6->3.4 + fov 54->58 — historian now at (5.7,-0.6) needs room at frame right (proj: head +0.62, R edge +0.72 at end; pillar (6,-2) clears his face, only touches his left shoulder edge); Tommy L edge -0.79, Raka -0.09, jar sliver at left edge as v2
 // S17 — FINALE slow push-in CU to RAKA from BEHIND (0.9,1.8), camera on the
 // RAKA->jar line (az -65): his back + quiff fill the frame, the jar + golden
 // sunrise beyond him; TOMMY beside him; fade out f2109-2121.
@@ -675,10 +719,10 @@ const CAMS: Record<number, Key[]> = {
   9: [{ f: 1026, s: S9 }],
   10: [{ f: 1111, s: S10 }],
   11: [{ f: 1225, s: S11 }],
-  12: [{ f: 1354, s: S12a }, { f: 1410, cut: true, s: S12b }],
+  12: [{ f: 1354, s: S12a }],
   13: [{ f: 1472, s: S13 }],
   14: [{ f: 1583, s: S14 }],
-  15: [{ f: 1748, s: S15a }, { f: 1810, cut: true, s: S15b }],
+  15: [{ f: 1748, s: S15a }],
   16: [{ f: 1858, s: S16 }],
   17: [{ f: 1969, s: S17 }],
 };

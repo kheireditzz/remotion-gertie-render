@@ -15,8 +15,8 @@
 // - LONGXI RUINS (-70,-25): 8 collapsed mud-brick houses (tilted walls, fallen
 //   roofs, rubble — refs 05-collapsed-mudbrick-houses.png,
 //   05-earthquake-rubble-natgeo.jpg), dust clouds, hills far west.
-// - TABLE + GLASS OF WATER (4.5,3.5) for the S15 analogy; truck on the road
-//   outside the gate (z 33) in S15; 4 lantern posts around the jar (night S8).
+// - TABLE + GLASS OF WATER (4.5,3.5) for the S15 analogy; truck on the
+//   courtyard road in front of the hall (z 13) in S15; 4 lantern posts around the jar (night S8).
 // Anti-flicker: floor/wall planes sit 0.05-0.1 m above the ground plane,
 // never coplanar; camera safety: no tall prop within 5 m of any camera path
 // (cameras stay south/west of their subjects, looking north/east).
@@ -205,12 +205,16 @@ export const buildHanPalace = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [])
   b.add(boxGeo(V(-0.9, 0.85, -10.2), V(0.9, 1.05, -9.9)), throneM); // throne seat
   for (const sx of [-1, 1]) b.add(boxGeo(V(sx * 0.9, 0.85, -10.6), V(sx * 1.1, 1.35, -10.0)), goldM); // arms
   b.add(new THREE.SphereGeometry(0.16, 10, 8), goldM, T(0, 1.65, -10.6)); // finial
-  // historian desk (5,-5.5): table + rolled scroll + flat sheet
-  b.add(boxGeo(V(4.2, 0.08, -6.1), V(5.8, 0.16, -4.9)), woodM);
-  for (const [lx, lz] of [[4.35, -5.95], [5.65, -5.95], [4.35, -5.05], [5.65, -5.05]] as const)
+  // historian desk (4.5,-1.0) — beside the jar, east side: table + rolled
+  // scroll + flat sheet ON TOP at waist height (y 0.85-1.02) so the historian
+  // standing behind it (4.5,-1.9) reads as writing. v2: was (5,-5.5) at the
+  // throne wall with the top slab at ankle height (y 0.08-0.16) — the scroll
+  // sat on the floor and the jar covered the historian from the S16 camera.
+  b.add(boxGeo(V(3.7, 0.85, -1.6), V(5.3, 0.93, -0.4)), woodM);
+  for (const [lx, lz] of [[3.85, -1.45], [5.15, -1.45], [3.85, -0.55], [5.15, -0.55]] as const)
     b.add(boxGeo(V(lx, 0.08, lz), V(lx + 0.12, 0.85, lz + 0.12)), woodDarkM);
-  b.add(new THREE.CylinderGeometry(0.09, 0.09, 1.1, 10).rotateZ(Math.PI / 2), woodDarkM, T(5, 0.28, -5.5)); // rolled scroll
-  b.add(boxGeo(V(4.6, 0.16, -5.3), V(5.4, 0.2, -4.9)), plasterM); // flat sheet
+  b.add(new THREE.CylinderGeometry(0.09, 0.09, 1.1, 10).rotateZ(Math.PI / 2), woodDarkM, T(4.5, 1.02, -1.0)); // rolled scroll
+  b.add(boxGeo(V(4.1, 0.93, -1.3), V(4.9, 0.97, -0.9)), plasterM); // flat sheet
 
   // ---- lantern posts (4, around the jar) ----
   const fire = new THREE.Group();

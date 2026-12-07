@@ -1,5 +1,6 @@
 // "The Ancient Jar That Warned an Empire" —
-// EASY-RENDER version (AncientJarEasy, 720x1280, 30 fps, 2121 frames).
+// EASY-RENDER version (AncientJarEasy, 1080x1920, 30 fps, 2121 frames).
+// UPGRADE 1080p (Kondo 8 Des 2026: semua video 1080p; ThreeCanvas 720x1280 -> 1080x1920).
 // Simplified from Apollo13Short: no Kenney kit loading.
 // FILM LOOK (Kondo 5 Des 2026): subtle DepthOfField (subject sharp, background
 // soft — focus = the camera look point, worldFocusRange 3 m) + Bloom
@@ -81,7 +82,7 @@ const Inner: React.FC<{ id: number }> = ({ id }) => {
 
 const ShotView: React.FC<{ id: number; alpha: number }> = ({ id, alpha }) => (
   <AbsoluteFill style={{ opacity: alpha }}>
-    <ThreeCanvas width={720} height={1280} shadows gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }}
+    <ThreeCanvas width={1080} height={1920} shadows gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }}
       camera={{ fov: 40, near: 0.2, far: 1500 }}>
       <Inner id={id} />
     </ThreeCanvas>

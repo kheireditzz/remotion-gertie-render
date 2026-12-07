@@ -119,7 +119,7 @@ export class Actor {
     this.dmat = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: blank, alphaTest: 0.5, side: THREE.DoubleSide });
     this.mesh = new THREE.Mesh(geo, this.mat);
     this.mesh.customDepthMaterial = this.dmat;
-    this.mesh.onBeforeRender = (r) => { const rt = r.getRenderTarget(); CARD_K.uPx.value = (rt ? rt.height : r.domElement.height) / 1280; };
+    this.mesh.onBeforeRender = (r) => { const rt = r.getRenderTarget(); CARD_K.uPx.value = (rt ? rt.height : r.domElement.height) / 1920; } // UPGRADE 1080p: /1280 -> /1920 (uPx = height/1920)
     this.mesh.castShadow = false; this.mesh.receiveShadow = true; this.mesh.visible = false;
     this.mesh.rotation.order = "YXZ"; this.mesh.renderOrder = 1; this.mesh.layers.set(NOINK);
     parent.add(this.mesh);
@@ -569,16 +569,14 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       if (rakaHere) raka(cam, t, f, out, "smile", rk.x, rk.z, 2900, rk.y);
       break;
     }
-    case 12: { // HIGH WIDE — PAYOFF: ruined Longxi (f1354-1410): 8 refugees
-      // flee east (march mode), dust hangs over the ruins; HARD CUT at
-      // f1410 to the jar CU in the hall (ball in the toad — 3D, no cast).
-      if (f < 1410) {
-        for (let k = 0; k < 8; k++) {
-          const [x, z] = crowdLongxiAt_pos(k);
-          longxiMember(cam, f, out, k, x, z, k % 2 ? "shock" : "nervous");
-        }
-        dustFx(f, out, -70, 2, -25, true);
+    case 12: { // HIGH WIDE — PAYOFF: ruined Longxi for the WHOLE shot:
+      // 8 refugees flee east (march mode), dust hangs over the ruins.
+      // v2: S12b cutaway DELETED — refugees + dust run f1354-1472.
+      for (let k = 0; k < 8; k++) {
+        const [x, z] = crowdLongxiAt_pos(k);
+        longxiMember(cam, f, out, k, x, z, k % 2 ? "shock" : "nervous");
       }
+      dustFx(f, out, -70, 2, -25, true);
       break;
     }
     case 13: { // MEDIUM TWO-SHOT — LUCKILY/UNLUCKY: TOMMY + RAKA reach out
@@ -595,10 +593,10 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       // animates pendulum -> rod -> jaw -> ball). No characters.
       break;
     }
-    case 15: { // MACRO — ANALOGY: the glass of water on the table (f1748-
-      // 1810): the water ripples (rings); HARD CUT at f1810 to the jar
-      // trembling slightly (3D, no cast).
-      if (f < 1810) rippleFx(f, out, 4.2, 0.95, 3.5);
+    case 15: { // MACRO — ANALOGY: the glass of water on the table for the
+      // WHOLE shot (f1748-1858): the water ripples (rings). v2: S15b cutaway
+      // DELETED — rippleFx runs the whole shot, not just to f1810.
+      rippleFx(f, out, 4.2, 0.95, 3.5);
       break;
     }
     case 16: { // MEDIUM — AFTERMATH: the historian writes the quake's

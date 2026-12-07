@@ -7,8 +7,8 @@
 // the jaw + falls the ball); the mechanism replays in the S14 cutaway
 // (pendulum swings -> west rod tilts -> cut jaw opens -> cut ball drops). The
 // messenger's horse GALLOPS in S9 and rides away in S13 (horseAt). The truck
-// passes in S15 (truckAt); the water ripples (rippleAt). The jar TREMBLES in S6
-// and S15b (jarTrembleAt).
+// passes in S15 (truckAt, courtyard road z 13, v2); the water ripples (rippleAt). The jar TREMBLES in S6
+// (jarTrembleAt; the old S15b branch is inert since v2).
 // TEMPLATE UPGRADE (5 Des 2026, standar wajib — pola terverifikasi Video 75):
 // ACES tone mapping + MSAA 4 + GTAO (N8AO) + shadow map 4096 + PMREM environment
 // from the sky.
@@ -270,7 +270,7 @@ export class World {
     const focus = V(...c.look), dist = cam.position.distanceTo(focus);
     // MICRO-VIBRATION (kit stickman 2.5D): ±1.8 px deterministic handheld drift
     {
-      const pxW = 2 * dist * Math.tan((c.fov * Math.PI / 180) / 2) / 1280;
+      const pxW = 2 * dist * Math.tan((c.fov * Math.PI / 180) / 2) / 1920; // UPGRADE 1080p: /1280 -> /1920 (tetap ±1,8 px)
       const amp = 1.8 * pxW;
       const nx = Math.sin(f * 0.11) * 0.6 + Math.sin(f * 0.023 + 1.7) * 0.4;
       const ny = Math.sin(f * 0.09 + 2.1) * 0.6 + Math.sin(f * 0.031 + 0.4) * 0.4;
@@ -353,7 +353,7 @@ export class World {
     this.set.lanternGlow.forEach((g) => {
       (g.material as THREE.MeshBasicMaterial).opacity = 0.06 + 0.22 * la;
     });
-    // ---- the bronze jar: tremble (S6 + S15b), west ball + jaw (S6) ----
+    // ---- the bronze jar: tremble (S6), west ball + jaw (S6) ----
     this.set.jarGroup.rotation.z = jarTrembleAt(f);
     this.set.ballWest.position.y = ballWestAt(f);
     this.set.jawWest.rotation.z = -jawWestAt(f) * 0.5;
@@ -377,14 +377,14 @@ export class World {
         leg.rotation.x = Math.sin(h.phase + (i < 2 ? 0 : Math.PI)) * 0.5;
       });
     }
-    // ---- truck (S15, road outside the gate) ----
+    // ---- truck (S15, courtyard road in front of the hall, z 13) ----
     const tx = truckAt(f);
     this.set.truck.visible = tx !== null;
-    if (tx !== null) this.set.truck.position.set(tx, 0, 33);
-    // ---- water ripples (S15, glass on the table) ----
+    if (tx !== null) this.set.truck.position.set(tx, 0, 13);
+    // ---- water ripples (S15, glass on the table — whole shot, v2) ----
     const rip = rippleAt(f);
     this.set.waterRings.forEach((ring, i) => {
-      ring.visible = rip > 0 && f < 1810;
+      ring.visible = rip > 0 && f < 1858;
       const s = 0.4 + rip + i * 0.3;
       ring.scale.set(s, s, 1);
     });
