@@ -570,16 +570,19 @@ export const S9B_CAM = toCamFn((u: number) => {
  *  lalu pull-back pelan + crane-up kecil ke end frame tombol berkilau. */
 export const S9C_CAM = toCamFn((u: number) => {
   const f = 1863 + u * (1994 - 1863);
-  // FIX: terbang pulang 37f terlalu cepat (34 m dalam 1,2 dtk = streak/
-  // teleport) + start (33,2, 3,3, 5,5) TIDAK nyambung dengan akhir S9b
-  // baru (34, 5,5, -6). Terbang 70f dengan busur di atas tembok, start
-  // PERSIS di akhir S9b (34, 5,5, -6) — take kontinu, tanpa lompatan.
+  // FIX VERIFIKASI v1 (lonjakan luminance +60 di t=62, frame r-62.2):
+  // start LAMA (34, 5,5, -6) berada DI BAWAH puncak tembok (6,5 m) —
+  // garis pandang ke alun-alun menembus tembok, jadi ~1,2 dtk pertama S9c
+  // hanya tembok bata datar memenuhi frame. Start BARU (34, 10,5, -6):
+  // garis pandang melewati puncak tembok (y≈6,9 di bidang tembok).
+  // Batas S9b->S9c adalah HARD CUT (gap f1859-1862), jadi lompatan posisi
+  // 5 m di cut TIDAK terlihat penonton — yang terlihat adalah tembok.
   const flyU = smooth((f - 1863) / 70);
   const pullU = smooth((f - 1933) / 61);
   const arcY = 4 * Math.sin(Math.PI * flyU); // busur di atas tembok
   const pos: V3 = [
     34 + (0 - 34) * flyU,
-    5.5 + (2.6 - 5.5) * flyU + arcY + (4.5 - 2.6) * pullU,
+    10.5 + (2.6 - 10.5) * flyU + arcY + (4.5 - 2.6) * pullU,
     -6 + (8.5 - -6) * flyU + (11 - 8.5) * pullU,
   ];
   // FIX QA still f1900: look ikut lerp 34->0 membuat kamera menatap lurus
@@ -634,7 +637,7 @@ export const ANGLE_PLAN: { shot: number; angle: string; move: string; curve: str
   { shot: 8, angle: "push-in", move: "medium two-shot dari timur + push-in pelan (Raka menunjuk goresan ke-48)", curve: "sineInOut", target: [0.2, 1.1, 0.45], start: [4.6, 2.9, 0.45], end: [3.4, 2.5, 0.45], fov: 42, inFrame: "Raka menunjuk + goresan ke-48 berkilau di kaca; tombol di tengah", carry: "Goresan + jari (carrier)", concept: "Satu goresan baru" },
   { shot: 9, angle: "three-quarter", move: "push-in ke ibu + Raka", curve: "sineInOut", target: [1.0, 1.1, 2.6], start: [1.0, 2.2, 8.6], end: [1.0, 1.9, 6.6], fov: 42, inFrame: "Ibu + Raka utuh; kerumunan di belakang tidak menutupi", carry: "Ibu + Raka (carrier)", concept: "Dua kepala beradu di depan kaca" },
   { shot: 10, angle: "wide", move: "fly-over 120f + busur tinggi ke cutaway Muscatine + push-in", curve: "morphRect; zoomThrough log zoom", target: [34, 0.8, 2.5], start: [0.6, 1.7, 2.6], end: [34, 5.5, -6], fov: 42, inFrame: "Kancing pearl 4-lubang terbaca; kerang + sungai; jalan bata Muscatine", carry: "Tombol pearl (carrier, morph)", concept: "Tombol membesar jadi dunia nyata" },
-  { shot: 11, angle: "crane", move: "fly-back 70f + busur + pull-back pelan + crane-up kecil", curve: "sineInOut + settle spring", target: [0, 1.2, 1.5], start: [34, 5.5, -6], end: [0, 4.5, 11], fov: 45, inFrame: "Raka + Tommy besar; tombol di tengah; kerumunan utuh", carry: "Tombol (carrier akhir)", concept: "Kota dibangun lagi, kali ini dengan benar" },
+  { shot: 11, angle: "crane", move: "fly-back 70f + busur + pull-back pelan + crane-up kecil", curve: "sineInOut + settle spring", target: [0, 1.2, 1.5], start: [34, 10.5, -6], end: [0, 4.5, 11], fov: 45, inFrame: "Raka + Tommy besar; tombol di tengah; kerumunan utuh", carry: "Tombol (carrier akhir)", concept: "Kota dibangun lagi, kali ini dengan benar" },
 ];
 export const BEATS: Beat[] = [
   { id: 1, kind: "hook" }, { id: 2, kind: "establishing" }, { id: 3, kind: "emosi" },

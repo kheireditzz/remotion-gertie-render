@@ -215,7 +215,20 @@ export class World {
     const fl = flashAt(f);
     this.hemi.intensity = L.hemiI + fl * 1.2;
     this.sun.intensity = L.sunI + fl * 1.5;
-    TONE.uLitCol.value.set(...L.lit); TONE.uShadeCol.value.set(...L.shade); TONE.uShadeLift.value.set(...L.lift);
+    TONE.uLitCol.value.set(...L.lit);
+    // S9b (f1641-1862) BOOST: set Muscatine gelap (mean ~90) karena fasad
+    // menghadap utara membelakangi matahari golden + sungai gelap — cut
+    // S9b->S9c melonjak +65 (90 -> 155). Angkat sisi bayangan + lift HANYA
+    // selama S9b agar set naik ke ~115-125 (lonjakan cut <40). Sampai f1862
+    // (bukan 1858) supaya 4 frame GAP f1859-1862 ikut terangkat — kalau
+    // tidak, gap gelap 90 di antara S9b 115 dan S9c 155 jadi kedip 0,13 dtk.
+    // Point light TIDAK mempan (shader twoTone mengabaikan point light —
+    // dicoba, cutLight 25 tidak mengubah mean), jadi lever-nya shade/lift.
+    // Langit/awan/karakter tidak kena (uniform terpisah); kota di S9c
+    // tidak kena (boost 0 di f>=1863).
+    const cutB = f >= 1641 && f <= 1862 ? 1 : 0;
+    TONE.uShadeCol.value.set(L.shade[0] + 0.08 * cutB, L.shade[1] + 0.08 * cutB, L.shade[2] + 0.08 * cutB);
+    TONE.uShadeLift.value.set(L.lift[0] + 0.03 * cutB, L.lift[1] + 0.03 * cutB, L.lift[2] + 0.03 * cutB);
     TONE.uLambert.value = L.lambert; TONE.uSideK.value = L.sideK; TONE.uTerm.value = L.term; TONE.uBounce.value.set(...LOOK[light].bounce); TONE.uSat.value = LOOK[light].sat;
     CHAR.uCharTint.value.set(...L.charTint); CHAR.uCharShade.value = L.charShade; CHAR.uGrad.value = L.charGrad;
     CHAR.uBodyGrad.value = L.bodyGrad; CHAR.uSideTint.value.set(...L.sideTint);
