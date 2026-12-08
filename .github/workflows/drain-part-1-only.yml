@@ -116,13 +116,13 @@ jobs:
           echo "Chunk yang dijahit:"; cat concat.txt
           ffmpeg -y -v error -f concat -safe 0 -i concat.txt -c copy "drain-part-1-video.mp4"
           ffmpeg -y -v error -i "drain-part-1-video.mp4" -i "audio-drain-part-1/mix.wav" \
-            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac "drain-part-1-1080p.mp4"
-          ffprobe -v error -show_entries stream=codec_name,width,height -show_entries format=duration -of default=noprint_wrappers=1 "drain-part-1-1080p.mp4"
-          ls -lh "drain-part-1-1080p.mp4"
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac "drain-part-1-1080p-v2.mp4"
+          ffprobe -v error -show_entries stream=codec_name,width,height -show_entries format=duration -of default=noprint_wrappers=1 "drain-part-1-1080p-v2.mp4"
+          ls -lh "drain-part-1-1080p-v2.mp4"
 
       - name: Upload video jadi
         uses: actions/upload-artifact@v4
         with:
-          name: drain-part-1-1080p
-          path: drain-part-1-1080p.mp4
+          name: drain-part-1-1080p-v2
+          path: drain-part-1-1080p-v2.mp4
           retention-days: 7

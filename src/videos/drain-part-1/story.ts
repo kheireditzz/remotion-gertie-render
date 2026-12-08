@@ -295,19 +295,25 @@ const lerpKeys = (keys: Key[]) => (f: number): V3 => {
 };
 /** Raka: S1 hook | S2 menunjuk got | S3 di beranda | S4 debat | S5 duduk gambar
  *  | S6 jalan mengarungi (jeda tiap tarikan) | S7 tarik | S8 berdiri | S9 tarik
- *  | S10 menatap. Kecepatan jalan ~1,4 m/s (stride 0,7 m x 2 langkah/dtk). */
+ *  | S10 menatap. KECEPATAN JALAN v2 (Kondo 8 Des ~06:11 WIB "larinya cepat
+ *  banget"): jarak antar-titik tarikan DIRATAKAN supaya kecepatan tanah
+ *  0,75-1,27 m/s (puncak smoothstep ~1,9 m/s) — jalan mengarungi yang
+ *  realistis, BUKAN lari; fase langkah di cast.ts dihitung dari JARAK
+ *  tempuh (kaki menapak tepat). Jeda tarikan = posisi konstan. */
 const RAKA_KEYS: Key[] = [
   { f: 0, p: [0, 0, 0] }, { f: 101, p: [0, 0, 0] },
   { f: 109, p: [2, 0, 0] }, { f: 218, p: [2, 0, 0] },
-  { f: 229, p: [-5.5, 0, -3.8] }, { f: 406, p: [-5.5, 0, -3.8] },
+  { f: 229, p: [-5.5, 0.06, -3.8] }, { f: 406, p: [-5.5, 0.06, -3.8] },
   { f: 414, p: [0.5, 0, 1.8] }, { f: 644, p: [0.5, 0, 1.8] },
   { f: 652, p: [0, 0.15, 2.55] }, { f: 761, p: [0, 0.15, 2.55] },
-  // S6: jalan dari x -3 ke 0,5, jeda saat tarik sepatu/bola/layang (f816-840,
+  // S6: jalan dari x -3 ke 0, jeda saat tarik sepatu/bola/layang (f816-840,
   // 849-872, 884-907) — planted feet: posisi konstan saat jeda.
+  // Jarak antar-jeda diratakan (1,25 / 0,30 / 0,35 / 1,10 m) supaya tidak
+  // ada segmen yang terpaksa lari (v1: 0,75 m dalam 12 f = 1,88 m/s).
   { f: 766, p: [-3, 0, 1.2] }, { f: 816, p: [-1.75, 0, 1.2] },
-  { f: 840, p: [-1.75, 0, 1.2] }, { f: 849, p: [-1.25, 0, 1.2] },
-  { f: 872, p: [-1.25, 0, 1.2] }, { f: 884, p: [-0.5, 0, 1.2] },
-  { f: 907, p: [-0.5, 0, 1.2] }, { f: 933, p: [0.5, 0, 1.2] },
+  { f: 840, p: [-1.75, 0, 1.2] }, { f: 849, p: [-1.45, 0, 1.2] },
+  { f: 872, p: [-1.45, 0, 1.2] }, { f: 884, p: [-1.1, 0, 1.2] },
+  { f: 907, p: [-1.1, 0, 1.2] }, { f: 933, p: [0, 0, 1.2] },
   { f: 1000, p: [0.5, 0, 1.2] },
   { f: 1100, p: [0.5, 0, 1.2] },
   { f: 1108, p: [0, 0, 0] }, { f: 1334, p: [0, 0, 0] },
@@ -318,24 +324,26 @@ export const rakaAt = (f: number): V3 => lerpKeys(RAKA_KEYS)(f);
 const TOMMY_KEYS: Key[] = [
   { f: 0, p: [0, 0, 0] },
   { f: 109, p: [3.5, 0, 0.8] }, { f: 218, p: [3.5, 0, 0.8] },
-  { f: 229, p: [-6.5, 0, -3.8] }, { f: 406, p: [-6.5, 0, -3.8] },
+  { f: 229, p: [-6.5, 0.06, -3.8] }, { f: 406, p: [-6.5, 0.06, -3.8] },
   { f: 414, p: [-0.4, 0, 1.8] }, { f: 644, p: [-0.4, 0, 1.8] },
   { f: 652, p: [0.9, 0, 2.7] }, { f: 761, p: [0.9, 0, 2.7] },
   // S6: Tommy mengikuti Raka dari trotoar selatan (jarak 2 m di belakang).
+  // Jarak antar-jeda sama seperti Raka (1,25 / 0,30 / 0,35 / 1,10 m) —
+  // kecepatan sama, kaki menapak (fase dari jarak tempuh, cast.ts).
   { f: 766, p: [-5, 0, 4.2] }, { f: 816, p: [-3.75, 0, 4.2] },
-  { f: 840, p: [-3.75, 0, 4.2] }, { f: 849, p: [-3.25, 0, 4.2] },
-  { f: 872, p: [-3.25, 0, 4.2] }, { f: 884, p: [-2.5, 0, 4.2] },
-  { f: 907, p: [-2.5, 0, 4.2] }, { f: 933, p: [-1.5, 0, 4.2] },
+  { f: 840, p: [-3.75, 0, 4.2] }, { f: 849, p: [-3.45, 0, 4.2] },
+  { f: 872, p: [-3.45, 0, 4.2] }, { f: 884, p: [-3.1, 0, 4.2] },
+  { f: 907, p: [-3.1, 0, 4.2] }, { f: 933, p: [-2, 0, 4.2] },
   { f: 1000, p: [-1.5, 0, 4.2] },
   { f: 1100, p: [-1.5, 0, 4.2] },
-  { f: 1108, p: [-2, 0, -5.5] }, { f: 1334, p: [-2, 0, -5.5] },
+  { f: 1108, p: [-2, 0.06, -5.5] }, { f: 1334, p: [-2, 0.06, -5.5] },
   { f: 1341, p: [2.6, 0, 3.0] }, { f: 1535, p: [2.6, 0, 3.0] },
   { f: 1540, p: [2.5, 0, 0.5] }, { f: 1767, p: [2.5, 0, 0.5] },
 ];
 export const tommyAt = (f: number): V3 => lerpKeys(TOMMY_KEYS)(f);
 const HARTONO_KEYS: Key[] = [
-  { f: 0, p: [-6, 0, -5.2] },
-  { f: 229, p: [-6, 0, -5.2] }, { f: 406, p: [-6, 0, -5.2] },
+  { f: 0, p: [-6, 0.06, -5.2] },
+  { f: 229, p: [-6, 0.06, -5.2] }, { f: 406, p: [-6, 0.06, -5.2] },
   { f: 1540, p: [-0.8, 0, -1.2] }, { f: 1767, p: [-0.8, 0, -1.2] },
 ];
 export const hartonoAt = (f: number): V3 => lerpKeys(HARTONO_KEYS)(f);
@@ -365,14 +373,17 @@ const itemPos = (f: number, appearF: number, rest: [number, number, number]): It
   // naik dari air di titik tarikan (x 0,5, z 2,6), lalu diletakkan ke posisi istirahat
   const rise = smooth(d / 12);
   const settle = smooth(Math.max(0, d - 12) / 20);
-  const y = -0.3 + 0.8 * rise - 0.36 * settle;
+  // ANTI-MELAYANG (Kondo 8 Des ~06:12 WIB): y akhir = rest[1] (benda
+  // MENAPAK: sepatu/bola di jalan di bawah air banjir, layang di permukaan
+  // air) — v1 selalu 0,14 = melayang 2 cm di atas air.
+  const y = -0.3 + 0.8 * rise - (0.5 - rest[1]) * settle;
   const x = 0.5 + (rest[0] - 0.5) * settle;
   const z = 2.6 + (rest[2] - 2.6) * settle;
   return { visible: true, x, y, z, rot: settle * 0.4 };
 };
-export const shoeAt = (f: number): ItemState => itemPos(f, SHOE_F, [0.7, 0.14, 2.0]); // rest terpisah dari bola (1,2,1,6) — sebelumnya tertutup bola di S7–S10
-export const ballAt = (f: number): ItemState => itemPos(f, BALL_F, [1.2, 0.2, 1.6]);
-export const kiteAt = (f: number): ItemState => itemPos(f, KITE_F, [1.4, 0.14, 1.8]);
+export const shoeAt = (f: number): ItemState => itemPos(f, SHOE_F, [0.7, 0.02, 2.0]); // rest terpisah dari bola (1,2,1,6) — sebelumnya tertutup bola di S7–S10
+export const ballAt = (f: number): ItemState => itemPos(f, BALL_F, [1.2, 0.02, 1.6]);
+export const kiteAt = (f: number): ItemState => itemPos(f, KITE_F, [1.4, 0.12, 1.8]);
 // ---------------- banner (S9 naik dari got, S10 menatap) ----------------
 export type BannerState = { visible: boolean; y: number; sway: number };
 export const bannerAt = (f: number): BannerState => {

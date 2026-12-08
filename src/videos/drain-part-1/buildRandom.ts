@@ -14,7 +14,7 @@
 // - PETA GOT (kertas di tanah, MAP_HOME), JARING SEROK, BENDA TARIKAN
 //   (sepatu / bola / layang-layang), SPANDUK KUNING "HARTONO FOR
 //   NEIGHBORHOOD HEAD" (naik dari got di S9 — teks diegetik, terbaca, tidak
-//   mirror), WARGA (10 figur latar di beranda, utuh, menghadap jalan).
+//   mirror), WARGA v2 = kartu stickman 2.98D di cast.ts (bukan figur 3D).
 // Anti-flicker: bidang lantai/dinding berjarak 0,05-0,1 m, tidak koplanar.
 // BLOOM: sumber cahaya HARUS HDR (warna > 1,0) — lampu beranda
 // (2.0,1.1,0.35), kilat ditangani world.ts (boost sun + hemi).
@@ -30,7 +30,6 @@ export type DrainSet = {
   shoeGroup: THREE.Group; ballGroup: THREE.Group; kiteGroup: THREE.Group;
   bannerGroup: THREE.Group; bannerCloth: THREE.Mesh;
   lampCores: THREE.Mesh[]; lampGroups: THREE.Group[];
-  wargaGroup: THREE.Group; warga: THREE.Group[];
   treesGroup: THREE.Group; wiresGroup: THREE.Group;
   floodMat: THREE.MeshBasicMaterial; drainWaterMat: THREE.MeshBasicMaterial;
 };
@@ -205,8 +204,7 @@ export const buildDrain = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): Dr
   const propsGroup = new THREE.Group();
   const treesGroup = new THREE.Group();
   const wiresGroup = new THREE.Group();
-  const wargaGroup = new THREE.Group();
-  root.add(streetGroup, housesGroup, drainGroup, waterGroup, propsGroup, treesGroup, wiresGroup, wargaGroup);
+  root.add(streetGroup, housesGroup, drainGroup, waterGroup, propsGroup, treesGroup, wiresGroup);
 
   // ================= JALAN + TROTOAR =================
   {
@@ -305,6 +303,9 @@ export const buildDrain = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): Dr
     // beranda: pelat + 2 tiang + atap kecil + lampu HDR (di sisi jalan)
     const porchZ = fz + (faceSouth ? 0.9 : -0.9);
     g.add(box(concreteM, w * 0.8, 0.14, 1.8, 0, 0.22, porchZ));
+    // ANTI-MELAYANG (Kondo 8 Des ~06:12 WIB): fondasi di bawah pelat beranda
+    // (pelat bawah y 0,15, trotoar y 0,06 — v1 ada celah 9 cm di bawah pelat).
+    g.add(box(concreteM, w * 0.8, 0.15, 1.8, 0, 0.075, porchZ));
     for (const px of [-w * 0.32, w * 0.32]) {
       g.add(cyl(woodDarkM, 0.07, 0.07, 2.4, px, 1.35, porchZ + (faceSouth ? 0.7 : -0.7), 8));
     }
@@ -391,13 +392,15 @@ export const buildDrain = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): Dr
   const mapGroup = new THREE.Group();
   const mapMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.675), paperM);
   mapMesh.rotation.x = -Math.PI / 2; mapMesh.rotation.z = 0.15;
-  mapMesh.position.set(0, 0.135, 0); mapMesh.receiveShadow = true;
+  // ANTI-MELAYANG (Kondo 8 Des ~06:12 WIB): kertas di permukaan air banjir
+  // (y 0,12) — v1 di 0,135 = melayang 1,5 cm di atas air.
+  mapMesh.position.set(0, 0.122, 0); mapMesh.receiveShadow = true;
   mapGroup.add(mapMesh);
   // Tebal kertas: peta adalah LEMBAR KERTAS NYATA (bukan kartu tempel) — ada
   // tepi 8 mm di bawah bidang gambar, terlihat dari samping saat close-up.
   const mapEdge = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.675, 0.008), paperEdgeM);
   mapEdge.rotation.x = -Math.PI / 2; mapEdge.rotation.z = 0.15;
-  mapEdge.position.set(0, 0.128, 0); mapEdge.castShadow = true; mapEdge.receiveShadow = true;
+  mapEdge.position.set(0, 0.116, 0); mapEdge.castShadow = true; mapEdge.receiveShadow = true;
   mapGroup.add(mapEdge);
   // batu penahan kertas (4 sudut)
   for (const [dx, dz] of [[-0.4, -0.28], [0.4, -0.28], [-0.4, 0.28], [0.4, 0.28]] as [number, number][]) {
@@ -472,42 +475,25 @@ export const buildDrain = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): Dr
   bannerClothBack.castShadow = true;
   bannerGroup.add(bannerClothBack);
   // tiang bambu di kedua ujung spanduk (ikut naik; Raka memegang tiang timur)
-  bannerGroup.add(cyl(poleM, 0.03, 0.03, 1.0, -0.95, 0, 0, 8));
-  bannerGroup.add(cyl(poleM, 0.03, 0.03, 1.0, 0.95, 0, 0, 8));
+  // ANTI-MELAYANG (Kondo 8 Des ~06:12 WIB): tiang 1,5 m, tengah y -0,25 —
+  // ujung bawah -1,0 (relatif grup) = -0,25 absolut saat spanduk tegak =
+  // MASUK ke dalam got (lantai -0,45, air 0,05), bukan melayang 25 cm
+  // di atas jalan seperti v1 (tiang 1,0 m, ujung bawah 0,25).
+  bannerGroup.add(cyl(poleM, 0.03, 0.03, 1.5, -0.95, -0.25, 0, 8));
+  bannerGroup.add(cyl(poleM, 0.03, 0.03, 1.5, 0.95, -0.25, 0, 8));
   bannerGroup.position.set(0.5, -0.5, 2.7);
   propsGroup.add(bannerGroup);
 
-  // ================= WARGA (10 figur latar di beranda — utuh, menghadap jalan) =================
-  const warga: THREE.Group[] = [];
-  const shirtCols = ["#7a6a8a", "#8a6a5a", "#5a7a6a", "#a89a5a", "#6a8a9a", "#9a5a6a", "#7a8a5a", "#8a7a9a", "#5a6a8a", "#b08a5a"];
-  const wargaPos: [number, number][] = [
-    [-12, -5.5], [-9, -5.5], [-3, -5.5], [0, -5.5], [6, -5.5], [10, -5.5],
-    [-10, 5.5], [-4, 5.5], [2, 5.5], [8, 5.5],
-  ];
-  wargaPos.forEach(([x, z], i) => {
-    const g = new THREE.Group();
-    const shirtM = lam(`drWarga${i}`, () => ({ color: shirtCols[i % shirtCols.length] }));
-    const skinM = lam(`drWargaSkin${i}`, () => ({ color: i % 2 ? "#FFE0BD" : "#E8B88A" }));
-    const pantsM = lam(`drWargaPants${i}`, () => ({ color: "#3a3630" }));
-    // badan + kepala + topi/rambut — figur utuh, bukan potongan
-    g.add(cyl(shirtM, 0.16, 0.19, 0.75, 0, 0.75, 0, 10));
-    g.add(sph(skinM, 0.16, 0, 1.32, 0));
-    g.add(sph(lam(`drWargaHair${i}`, () => ({ color: "#241a12" })), 0.165, 0, 1.38, 0, 1, 0.6, 1));
-    g.add(cyl(pantsM, 0.08, 0.09, 0.4, -0.08, 0.2, 0, 8));
-    g.add(cyl(pantsM, 0.08, 0.09, 0.4, 0.08, 0.2, 0, 8));
-    // lengan
-    g.add(cyl(shirtM, 0.05, 0.05, 0.5, -0.22, 0.85, 0, 8));
-    g.add(cyl(shirtM, 0.05, 0.05, 0.5, 0.22, 0.85, 0, 8));
-    g.position.set(x, 0.15, z);
-    g.rotation.y = z < 0 ? 0 : Math.PI; // menghadap jalan
-    warga.push(g);
-    wargaGroup.add(g);
-  });
-
+  // ================= WARGA — DIHAPUS v2 (Kondo 8 Des ~06:11 WIB) =================
+  // v1: 10 figur 3D (silinder + bola) di beranda — BUKAN stickman 2.98D
+  // (Kondo: "kok orang lain bukan 2,98d stickman") DAN melayang 9 cm di
+  // atas trotoar (grup y 0,15, kaki di y lokal 0, trotoar y 0,06).
+  // v2: warga = kartu stickman 2.98D via wargaCrowd() di cast.ts (10 posisi
+  // DECK_CREW, kostum warna-warni, blob kontak, sol di y 0,06 = trotoar).
   return {
     streetGroup, housesGroup, drainGroup, waterGroup, propsGroup,
     mapMesh, mapGroup, netGroup, netHoop, shoeGroup, ballGroup, kiteGroup,
-    bannerGroup, bannerCloth, lampCores, lampGroups, wargaGroup, warga,
+    bannerGroup, bannerCloth, lampCores, lampGroups,
     treesGroup, wiresGroup, floodMat: floodM, drainWaterMat: drainWaterM,
   };
 };

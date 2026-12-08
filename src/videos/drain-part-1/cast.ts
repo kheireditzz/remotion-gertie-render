@@ -45,7 +45,7 @@ import {
   RAKA_W1_END, RAKA_S3A_W, TOMMY_S3_W, TOMMY_S3_END,
   RAKA_S3B_W, RAKA_S3B_END, TOMMY_S5_W, RAKA_S5_W, RAKA_S5_END,
   TOMMY_S6_W, RAKA_S6_W, RAKA_S6_END, RAKA_S7_W, RAKA_S7_END,
-  SUBSCRIBE,
+  SUBSCRIBE, DECK_CREW,
   tommyAt, rakaAt, hartonoAt,
   tommyExpr, rakaExpr, hartonoExpr,
   talkAt, tommyTalking, rakaTalking,
@@ -287,8 +287,9 @@ const RAKA_O: Outfit = {
  *  (kaki telanjang di atas sol) + kumis tipis #3a2a22 + rambut pendek
  *  beruban #1f1a16. Kulit #f2c69c (sedikit lebih gelap dari Tommy/Raka). */
 const HARTONO_O: Outfit = HARTONO_MAIN;
-/** WARGA (latar, di beranda — world.ts render 3D; cast.ts hanya bila perlu):
- *  varian baju warna-warni, skala 0,95. */
+/** WARGA (latar, di beranda — v2, Kondo 8 Des ~06:11 WIB: SEMUA orang
+ *  harus stickman 2.98D; figur 3D di buildRandom.ts DIHAPUS): varian baju
+ *  warna-warni, skala 0,95, sol di trotoar (yOff 0,06). */
 const WARGA_VARIANTS: Outfit[] = [
   { jacket: "#7a6a8a", pants: "#3a3630", boots: "#2a2320", skin: "#FFE0BD", hat: "hair", hair: "#241a12" },
   { jacket: "#8a6a5a", pants: "#3a3630", boots: "#2a2320", skin: "#E8B88A", hat: "hair", hair: "#3a2a22" },
@@ -347,14 +348,37 @@ const hartono = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, x: 
 };
 /** RAKA / TOMMY berjalan mengarungi banjir S6 (side view, march, posisi
  *  berpindah — lihat story.rakaAt/tommyAt; kaki menapak: posisi konstan
- *  saat jeda tarikan, jadi mode march hanya saat posisi BERPINDAH). */
+ *  saat jeda tarikan, jadi mode march hanya saat posisi BERPINDAH).
+ *  FASE DARI JARAK TEMPUH (v2, Kondo 8 Des ~06:11 WIB "larinya cepat
+ *  banget"): fase = jarak kumulatif sejak f766 / panjang 1 siklus langkah
+ *  (2 langkah x 0,7 m x skala kartu) — kecepatan kaki = kecepatan badan:
+ *  kaki menapak TEPAT, tidak lari di tempat (v1: fase waktu 1 siklus/30 f
+ *  = 2 langkah/dtk vs tanah 0,75 m/s = kaki 87% terlalu cepat), tidak
+ *  terseret (v1: segmen 1,88 m/s vs kaki 1,4 m/s). Jeda = fase beku, kaki
+ *  lanjut dari pose yang sama (tidak ada lompat pose).
+ *  MIRROR (v2, Kondo 8 Des ~06:13 WIB "jangan ada yg mundur"): kamera S6
+ *  di sisi UTARA (trackingSide side "left" -> z target-6, menghadap
+ *  selatan): kanan-layar = -x. Kartu side menghadap kanan-kanvas = -x
+ *  tanpa mirror = MEMBELAKANGI arah gerak (+x) = jalan mundur (moonwalk,
+ *  terbukti di frame v1 f800: jaring di kiri Raka, wajah ke kanan, gerak
+ *  ke kiri). Dengan mirror, kartu menghadap +x = arah gerak. */
+const WALK_START = 766;
+/** panjang 1 siklus langkah di dunia (m): 2 langkah x ayunan kaki
+ *  (370 unit x stride 0,875) x SU 0,00216 m/unit — tanpa skala kartu. */
+const STEP_CYCLE_M = 2 * 370 * 0.875 * 0.00216; // = 1,3986 m
+const walkDist = (at: (f: number) => [number, number, number], f: number): number => {
+  let d = 0;
+  for (let k = WALK_START + 1; k <= f; k++) d += Math.abs(at(k)[0] - at(k - 1)[0]) + Math.abs(at(k)[2] - at(k - 1)[2]);
+  return d;
+};
 const walker = (cam: CamInfo, t: number, f: number, out: Stage, o: Outfit, okey: string, toon: "tommy" | "raka", i: number, expr: Expr, x: number, z: number, xPrev: number, yOff = 0, scale = 1) => {
   const moving = Math.abs(x - xPrev) > 0.001;
   const talk = okey === "tommy" && tommyTalking(f) ? talkQ(f) : okey === "raka" && rakaTalking(f) ? talkQ(f) : 0;
-  const phase = ((f - 766) / 30) * 1.0; // 2 langkah/detik
+  const atFn = okey === "raka" ? rakaAt : tommyAt;
+  const phase = walkDist(atFn, f) / (STEP_CYCLE_M * scale);
   const fo: FrontOpts = { mode: moving ? "march" : "stand", expr, blink: lidAt(t, i), phase, talk };
   const so: SideOpts = { mode: moving ? "march" : "stand", expr, blink: lidAt(t, i), phase, talk, stride: 0.875 };
-  out.places.push(person(cam, { i, o, okey, toon }, x, yOff, z, { side: true, mirror: false }, fo, so, undefined, scale));
+  out.places.push(person(cam, { i, o, okey, toon }, x, yOff, z, { side: true, mirror: true }, fo, so, undefined, scale));
   blob(out, x, yOff, z, 1);
 };
 /** Raka duduk menggambar peta S5: mode "sit" di tepi got, wajah ke kamera
@@ -372,8 +396,9 @@ const sitter = (cam: CamInfo, t: number, f: number, out: Stage, okey: "raka" | "
   out.places.push(person(cam, { i, o, okey: `${okey}-sit`, toon }, x, yOff, z, { side: false, mirror: false, back: false }, fo, so, bo, okey === "raka" ? 0.97 : 1));
   blob(out, x, yOff, z, 1);
 };
-/** satu warga di beranda (bila dipanggil dari cast — world.ts sudah render
- *  warga 3D; helper ini cadangan untuk shot yang butuh warga kartu 2D). */
+/** satu warga di beranda (v2: SATU-SATUNYA warga — figur 3D dihapus;
+ *  dipanggil stage() untuk semua shot, frustum culling menyaring yang
+ *  di luar frame). Kartu stickman 2.98D sama seperti Raka/Tommy. */
 const wargaCrowd = (cam: CamInfo, f: number, out: Stage, k: number, x: number, z: number, expr: Expr, yOff = 0, scale = 0.95) => {
   const i = 3000 + k;
   const o = WARGA_VARIANTS[k % WARGA_VARIANTS.length];
@@ -453,7 +478,9 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       // jeda tiap tarikan (planted feet: diam saat menarik), TOMMY mengikuti
       // dari trotoar; riak air di kaki keduanya.
       walker(cam, t, f, out, RAKA_O, "raka", "raka", 2901, rakExpr, rak[0], rak[2], rakaAt(Math.max(766, f - 1))[0], rak[1], 0.97);
-      walker(cam, t, f, out, TOMMY_O, "tommy", "tommy", 2900, tomExpr, tom[0], tom[2], tommyAt(Math.max(766, f - 1))[0], tom[1], 1);
+      // Tommy di trotoar selatan (permukaan y 0,06): yOff +0,06 supaya sol
+      // menapak trotoar, bukan tenggelam 6 cm (v1: yOff 0).
+      walker(cam, t, f, out, TOMMY_O, "tommy", "tommy", 2900, tomExpr, tom[0], tom[2], tommyAt(Math.max(766, f - 1))[0], tom[1] + 0.06, 1);
       rippleFx(f, out, rak[0], rak[1], rak[2], 1);
       rippleFx(f, out, tom[0], tom[1], tom[2], 2);
       break;
@@ -488,6 +515,15 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       break;
     }
     default: break;
+  }
+  // WARGA 2.98D (v2, Kondo 8 Des ~06:11 WIB "kok orang lain bukan 2,98d
+  // stickman"): SEMUA orang harus stickman 2.98D — figur 3D silinder/bola
+  // di buildRandom.ts DIHAPUS (mereka juga MELAYANG 9 cm di atas trotoar:
+  // grup y 0,15, kaki di y lokal 0). Warga kartu di SEMUA shot (10 posisi
+  // DECK_CREW); frustum culling di world.ts menyembunyikan yang di luar
+  // frame — komposisi tiap shot sama seperti v1, hanya gayanya stickman.
+  for (let k = 0; k < DECK_CREW.length; k++) {
+    wargaCrowd(cam, f, out, k, DECK_CREW[k][0], DECK_CREW[k][1], "neutral", 0.06);
   }
   void cast; // castFor() sudah divalidasi (throw bila id tidak dikenal) —
   // pemanggilan di atas memakai posisi yang sama dengan CAST story.ts.
