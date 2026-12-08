@@ -746,3 +746,157 @@ export const chainHD = () => ctex("chainHD", 256, 1024, (g) => {
   }
 });
 
+
+// ================= CHRISTMAS v3 (8 Des 2026) — tekstur ASLI 100% =================
+// Kain karung (burlap): anyaman kasar + jahitan + noda lumpur — karung pasir
+// 3D (bukan panel datar). Peta militer WWI: perkamen + kontur + jalan +
+// sungai + garis depan merah + nama kota — peta meja S7. Kulit bola era
+// 1914: panel + jahitan. Jarum cemara: dahan berjarum. Kanvas tenda:
+// jahitan + noda. Kertas perintah: teks terbaca. Asap lembut: tepi ber-noise.
+// Tali recoil meriam: lilitan diagonal.
+
+/** Kain karung goni: anyaman horizontal/vertikal kasar + jahitan tepi + noda. */
+export const burlap = () => ctex("burlap", 256, 256, (g, r) => {
+  g.fillStyle = "#8A7D5C"; g.fillRect(0, 0, 256, 256);
+  for (let y = 0; y < 256; y += 4) { g.fillStyle = y % 8 ? "rgba(0,0,0,0.08)" : "rgba(255,255,255,0.07)"; g.fillRect(0, y, 256, 2); }
+  for (let x = 0; x < 256; x += 4) { g.fillStyle = x % 8 ? "rgba(0,0,0,0.06)" : "rgba(255,255,255,0.05)"; g.fillRect(x, 0, 2, 256); }
+  for (let i = 0; i < 260; i++) { g.fillStyle = pick(r, ["rgba(90,70,40,0.25)", "rgba(120,100,60,0.25)", "rgba(60,50,30,0.3)"]); g.beginPath(); g.ellipse(r() * 256, r() * 256, 3 + r() * 12, 2 + r() * 8, r() * 3, 0, 7); g.fill(); }
+  g.strokeStyle = "#5D4A2A"; g.lineWidth = 3; g.setLineDash([8, 5]);
+  g.beginPath(); g.moveTo(8, 20); g.lineTo(248, 20); g.stroke();
+  g.beginPath(); g.moveTo(8, 236); g.lineTo(248, 236); g.stroke();
+  g.setLineDash([]);
+});
+
+/** Peta staf militer WWI (tampak atas): perkamen + garis kontur cokelat +
+ *  jalan hitam + sungai biru + garis depan MERAH tebal berpanah + nama kota
+ *  + grid + kompas. Teks harus terbaca di close-up S7. */
+export const mapMilitary = () => ctex("mapMilitary", 1024, 576, (g, r) => {
+  g.fillStyle = "#F2E8C9"; g.fillRect(0, 0, 1024, 576);
+  for (let i = 0; i < 400; i++) { g.fillStyle = "rgba(160,130,80,0.10)"; g.beginPath(); g.ellipse(r() * 1024, r() * 576, 4 + r() * 20, 3 + r() * 12, r() * 3, 0, 7); g.fill(); }
+  g.strokeStyle = "rgba(120,90,40,0.35)"; g.lineWidth = 1.5;
+  for (let y = 0; y < 576; y += 48) { g.beginPath(); g.moveTo(0, y); g.lineTo(1024, y + (r() - 0.5) * 20); g.stroke(); }
+  for (let x = 0; x < 1024; x += 64) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x + (r() - 0.5) * 20, 576); g.stroke(); }
+  // garis kontur cokelat (bukit)
+  g.strokeStyle = "#8D6E3F"; g.lineWidth = 2;
+  for (const [cx, cy, rr] of [[220, 140, 90], [800, 420, 110], [520, 120, 70]] as const) {
+    for (let k = 1; k <= 3; k++) { g.beginPath(); g.ellipse(cx, cy, rr * k * 0.45, rr * k * 0.3, 0.4, 0, Math.PI * 2); g.stroke(); }
+  }
+  // sungai biru
+  g.strokeStyle = "#5B8DB8"; g.lineWidth = 9; g.lineCap = "round";
+  g.beginPath(); g.moveTo(60, 520); g.bezierCurveTo(300, 430, 500, 500, 760, 380); g.bezierCurveTo(880, 320, 950, 300, 1024, 260); g.stroke();
+  // jalan hitam
+  g.strokeStyle = "#3E2723"; g.lineWidth = 5;
+  g.beginPath(); g.moveTo(120, 80); g.bezierCurveTo(350, 200, 600, 180, 900, 420); g.stroke();
+  g.beginPath(); g.moveTo(300, 576); g.bezierCurveTo(380, 400, 500, 320, 700, 120); g.stroke();
+  g.setLineDash([14, 10]); g.lineWidth = 4;
+  g.beginPath(); g.moveTo(60, 300); g.lineTo(980, 180); g.stroke();
+  g.setLineDash([]);
+  // GARIS DEPAN MERAH (tebal, berpanah) — diagonal tengah peta
+  g.strokeStyle = "#C62828"; g.lineWidth = 10; g.lineCap = "round";
+  g.beginPath(); g.moveTo(80, 420); g.bezierCurveTo(350, 330, 650, 300, 960, 220); g.stroke();
+  g.fillStyle = "#C62828";
+  for (const [ax, ay, ang] of [[300, 372, 0.5], [600, 305, 0.4], [850, 240, 0.35]] as const) {
+    g.save(); g.translate(ax, ay); g.rotate(ang);
+    g.beginPath(); g.moveTo(0, -14); g.lineTo(26, 0); g.lineTo(0, 14); g.closePath(); g.fill(); g.restore();
+  }
+  // kota + label
+  g.fillStyle = "#212121";
+  for (const [x, y] of [[180, 120], [430, 250], [720, 380], [880, 150]] as const) { g.beginPath(); g.arc(x, y, 6, 0, 7); g.fill(); g.strokeStyle = "#212121"; g.lineWidth = 2; g.beginPath(); g.arc(x, y, 11, 0, 7); g.stroke(); }
+  g.font = "bold 34px Georgia, serif"; g.fillStyle = "#212121";
+  g.fillText("YPRES", 200, 110); g.fillText("ARMENTIÈRES", 450, 240); g.fillText("LILLE", 740, 370); g.fillText("MESSINES", 820, 195);
+  g.font = "bold 26px Georgia, serif"; g.fillStyle = "#C62828";
+  g.fillText("FRONT LINE — DEC 1914", 330, 470);
+  // kompas
+  g.save(); g.translate(940, 500); g.strokeStyle = "#212121"; g.lineWidth = 2;
+  g.beginPath(); g.arc(0, 0, 26, 0, 7); g.stroke();
+  g.beginPath(); g.moveTo(0, -26); g.lineTo(7, 0); g.lineTo(0, 26); g.lineTo(-7, 0); g.closePath(); g.fillStyle = "#C62828"; g.fill();
+  g.font = "bold 22px Georgia, serif"; g.fillStyle = "#212121"; g.fillText("N", -8, -32); g.restore();
+  // tepi peta (lipatan)
+  g.strokeStyle = "rgba(90,60,20,0.6)"; g.lineWidth = 4; g.strokeRect(4, 4, 1016, 568);
+});
+
+/** Bola kulit era 1914: panel-panel cokelat + jahitan gelap + tali. */
+export const ballLeather = () => ctex("ballLeather", 512, 256, (g, r) => {
+  g.fillStyle = "#7B5E3A"; g.fillRect(0, 0, 512, 256);
+  const cols = ["#7B5E3A", "#6D4C2F", "#8D6E4A", "#5D4037"];
+  for (let y = 0; y < 2; y++) for (let x = 0; x < 4; x++) {
+    g.fillStyle = cols[(x + y * 2) % 4];
+    g.fillRect(x * 128 + 2, y * 128 + 2, 124, 124);
+    g.fillStyle = "rgba(255,255,255,0.10)"; g.fillRect(x * 128 + 2, y * 128 + 2, 124, 10);
+  }
+  g.strokeStyle = "#3E2723"; g.lineWidth = 4;
+  for (let x = 0; x <= 4; x++) { g.beginPath(); g.moveTo(x * 128, 0); g.lineTo(x * 128, 256); g.stroke(); }
+  for (let y = 0; y <= 2; y++) { g.beginPath(); g.moveTo(0, y * 128); g.lineTo(512, y * 128); g.stroke(); }
+  // jahitan (garis putus-putus di tiap sambungan)
+  g.strokeStyle = "#2D1B0E"; g.lineWidth = 2; g.setLineDash([6, 6]);
+  for (let x = 0; x <= 4; x++) { g.beginPath(); g.moveTo(x * 128 + 6, 0); g.lineTo(x * 128 + 6, 256); g.stroke(); }
+  g.setLineDash([]);
+  // tali bola
+  g.fillStyle = "#D7CCC8"; g.fillRect(236, 118, 40, 14);
+  g.strokeStyle = "#5D4037"; g.lineWidth = 2; g.strokeRect(236, 118, 40, 14);
+  for (let i = 0; i < 300; i++) { g.fillStyle = "rgba(0,0,0,0.08)"; g.fillRect(r() * 512, r() * 256, 3, 2); }
+});
+
+/** Jarum cemara: hijau gelap + ribuan goresan jarum terang/gelap. */
+export const firNeedles = () => ctex("firNeedles", 256, 256, (g, r) => {
+  g.fillStyle = "#1B4D1E"; g.fillRect(0, 0, 256, 256);
+  g.lineCap = "round";
+  for (let i = 0; i < 2200; i++) {
+    const x = r() * 256, y = r() * 256, l = 6 + r() * 12, a = (r() - 0.5) * 1.2;
+    g.strokeStyle = pick(r, ["#2E7D32", "#1B5E20", "#388E3C", "#14401A", "#4CAF50"]);
+    g.lineWidth = 1.5;
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.sin(a) * l, y + Math.cos(a) * l * 0.4); g.stroke();
+  }
+  for (let i = 0; i < 40; i++) { g.fillStyle = "rgba(255,255,255,0.25)"; g.beginPath(); g.arc(r() * 256, r() * 256, 2 + r() * 4, 0, 7); g.fill(); }
+});
+
+/** Kanvas tenda: krem + jahitan vertikal + noda lumpur + tepi bawah gelap. */
+export const tentCanvas = () => ctex("tentCanvas", 512, 512, (g, r) => {
+  g.fillStyle = "#C9BFA5"; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 300; i++) { g.fillStyle = "rgba(120,100,60,0.12)"; g.beginPath(); g.ellipse(r() * 512, r() * 512, 4 + r() * 18, 3 + r() * 10, r() * 3, 0, 7); g.fill(); }
+  g.strokeStyle = "rgba(90,70,40,0.55)"; g.lineWidth = 3; g.setLineDash([10, 6]);
+  for (let x = 64; x < 512; x += 128) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 512); g.stroke(); }
+  g.setLineDash([]);
+  g.fillStyle = "rgba(90,70,40,0.25)"; g.fillRect(0, 460, 512, 52);
+  for (let i = 0; i < 60; i++) { g.fillStyle = "rgba(70,55,30,0.3)"; g.beginPath(); g.ellipse(r() * 512, 440 + r() * 72, 6 + r() * 20, 3 + r() * 8, 0, 0, 7); g.fill(); }
+});
+
+/** Kertas perintah S7: putih kekuningan + kop "ORDERS" + baris ketikan +
+ *  tanda tangan + stempel merah. Teks harus TERBACA di close-up. */
+export const paperOrder = () => ctex("paperOrder", 256, 342, (g) => {
+  g.fillStyle = "#F5F0DC"; g.fillRect(0, 0, 256, 342);
+  g.fillStyle = "rgba(0,0,0,0.06)"; g.fillRect(0, 0, 256, 342);
+  g.strokeStyle = "rgba(60,40,20,0.5)"; g.lineWidth = 2; g.strokeRect(10, 10, 236, 322);
+  g.fillStyle = "#1A1A1A"; g.textAlign = "center";
+  g.font = "bold 26px Georgia, serif"; g.fillText("ORDERS", 128, 48);
+  g.font = "16px Georgia, serif"; g.fillText("No. 47 — 24 DEC 1914", 128, 74);
+  g.strokeStyle = "#1A1A1A"; g.lineWidth = 1.5;
+  g.beginPath(); g.moveTo(30, 86); g.lineTo(226, 86); g.stroke();
+  g.textAlign = "left"; g.font = "17px Georgia, serif";
+  const lines = ["CEASE FIRE", "at midnight.", "No man shall", "fire upon the", "enemy trenches", "on Christmas Day.", "By order of", "the General."];
+  lines.forEach((ln, i) => g.fillText(ln, 28, 118 + i * 24));
+  g.font = "italic 20px Georgia, serif"; g.fillText("Gen. H. Smith", 28, 322);
+  g.save(); g.translate(196, 300); g.rotate(-0.25);
+  g.strokeStyle = "#C62828"; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, 30, 0, 7); g.stroke();
+  g.font = "bold 13px Georgia, serif"; g.fillStyle = "#C62828"; g.textAlign = "center"; g.fillText("SECRET", 0, 5); g.restore();
+});
+
+/** Asap lembut: radial gradient putih-abu dengan tepi ber-noise (bukan
+ *  bola polos) — dipakai kolom asap artileri + asap rokok S8. */
+export const smokeSoft = () => ctex("smokeSoft", 128, 128, (g, r) => {
+  const gr = g.createRadialGradient(64, 64, 4, 64, 64, 62);
+  gr.addColorStop(0, "rgba(255,255,255,0.85)"); gr.addColorStop(0.5, "rgba(235,235,235,0.5)"); gr.addColorStop(1, "rgba(235,235,235,0)");
+  g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+  g.globalCompositeOperation = "destination-out";
+  for (let i = 0; i < 26; i++) { g.fillStyle = "rgba(0,0,0,0.25)"; g.beginPath(); g.arc(20 + r() * 88, 20 + r() * 88, 6 + r() * 14, 0, 7); g.fill(); }
+  g.globalCompositeOperation = "source-over";
+});
+
+/** Tali lilit recoil meriam: garis diagonal berpilin cokelat muda. */
+export const ropeWrap = () => ctex("ropeWrap", 128, 128, (g) => {
+  g.fillStyle = "#C9A86A"; g.fillRect(0, 0, 128, 128);
+  g.strokeStyle = "#8D6E3F"; g.lineWidth = 5;
+  for (let x = -128; x < 256; x += 16) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x + 64, 128); g.stroke(); }
+  g.strokeStyle = "rgba(0,0,0,0.25)"; g.lineWidth = 2;
+  for (let x = -128; x < 256; x += 16) { g.beginPath(); g.moveTo(x + 8, 0); g.lineTo(x + 72, 128); g.stroke(); }
+});

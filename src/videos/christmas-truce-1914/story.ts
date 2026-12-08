@@ -447,19 +447,20 @@ export const diggers_pos = (i: number): [number, number] => {
   const P: [number, number][] = [[-2, 2], [-0.5, 2.5], [1, 2], [2, 2.5]];
   return P[i % P.length];
 };
-/** Pemain kickabout S6 (Inggris). */
+/** Pemain kickabout S6 (Inggris) — v3: ditarik ke dalam (±3 -> ±2,5) supaya
+ *  tidak terpotong tepi frame saat tracking. */
 export const kickBrit_pos = (i: number): [number, number] => {
-  const P: [number, number][] = [[-3, 0.5], [-2, -1], [2, 1], [3, -0.5]];
+  const P: [number, number][] = [[-2.5, 0.5], [-1.5, -1], [1.5, 1], [2.5, -0.5]];
   return P[i % P.length];
 };
-/** Pemain kickabout S6 (Jerman). */
+/** Pemain kickabout S6 (Jerman) — v3: sama, ±3 -> ±2,5. */
 export const kickGer_pos = (i: number): [number, number] => {
-  const P: [number, number][] = [[3, 0.5], [2, -1], [-2, 1], [-3, -0.5]];
+  const P: [number, number][] = [[2.5, 0.5], [1.5, -1], [-1.5, 1], [-2.5, -0.5]];
   return P[i % P.length];
 };
-/** Penonton bersorak S6 di tepi. */
+/** Penonton bersorak S6 di tepi — v3: ±5 -> ±4,2 (tidak terpotong tepi). */
 export const cheer_pos = (i: number): [number, number] => {
-  const P: [number, number][] = [[-5, 2], [5, 2], [-5, -2], [5, -2]];
+  const P: [number, number][] = [[-4.2, 2], [4.2, 2], [-4.2, -2], [4.2, -2]];
   return P[i % P.length];
 };
 /** Aide markas S7 (x -31 / -29 — ±1,0 m dari Jenderal, di dalam frame fov 46). */
@@ -618,13 +619,13 @@ export const CARRY: { boundary: string; carry: string; kind: string; score: numb
 export const ANGLE_PLAN: { id: number; angle: string; move: string; note: string; curve: string; inFrame: string }[] = [
   { id: 1, angle: "low CU", move: "lowAngle + PUSH-IN 18%", note: "hook — TOMMY BESAR 60-70% mendengarkan keheningan, kata 'SILENT!' f0, cahaya lilin jauh berkilau, FOV 38 | GERAK: push-in ke wajah 2,6->2,13 m (sesekali ke karakter)", curve: "smootherstep (glide lembut) — kaki kamera cubicInOut", inFrame: "wajah Tommy utuh (kepala tidak terpotong) + ekspresi 'SILENT!'" },
   { id: 2, angle: "medium wide (dua parit)", move: "pushIn3d (az -135, elev 10°)", note: "dua parit berhadapan + FRITZ melambai + TOMMY + RAKA menengok, dialog FRITZ lip-sync f307-366, FOV 50 | GERAK v2: dolly-in RENDAH 12->9 m masuk ke garis depan (jalan-jalan), elev 35->10", curve: "smootherstep (dolly-in)", inFrame: "Tommy + Raka + Fritz + dua parit + pohon Natal" },
-  { id: 3, angle: "OTS satu bahu", move: "ots + PUSH-IN 18%", note: "pohon Natal kecil berlilin (nyala hangat — bloom TIDAK wajib, aturan cahaya 8 Des 03:07) + Jerman menyanyi DI DEPAN parapet (badan penuh), Fritz (0,2,0), dialog TOMMY lip-sync f549-600, FOV 46 | GERAK v2: push-in OTS behind 4,2->3,4 m; bahu Tommy sliver tepi kiri saja", curve: "smootherstep (push-in OTS)", inFrame: "penyanyi + Fritz + pohon berlilin (bahu OTS boleh di tepi, penyanyi TIDAK boleh keluar)" },
+  { id: 3, angle: "OTS satu bahu", move: "ots + PUSH-IN 18%", note: "pohon Natal kecil berlilin (nyala hangat — bloom TIDAK wajib, aturan cahaya 8 Des 03:07) + Jerman menyanyi DI DEPAN parapet (badan penuh), penyanyi #2 memegang HARMONIKA 3D (ref 15), Fritz (0,2,0), dialog TOMMY lip-sync f549-600, FOV 46 | GERAK v2: push-in OTS behind 4,2->3,4 m; bahu Tommy sliver tepi kiri saja", curve: "smootherstep (push-in OTS)", inFrame: "penyanyi + Fritz + pohon berlilin (bahu OTS boleh di tepi, penyanyi TIDAK boleh keluar)" },
   { id: 4, angle: "side tracking", move: "trackingSide", note: "RAKA KELUAR DULUAN + TOMMY + FRITZ memanjat keluar parit dan BERJALAN maju (posisi berpindah), jejak kaki di salju, FOV 50 | GERAK v2.1: tracking 6,0 m jalan bareng Raka (jalan-jalan), eyeH 3,2 (kaki kelihatan)", curve: "sineInOut (follow — tatap 0,1 dtk di depan Raka)", inFrame: "Raka (lead, badan penuh setelah keluar) + pengikut di belakangnya" },
   { id: 5, angle: "medium three-quarter", move: "pushIn3d (az 165)", note: "jabat tangan TOMMY–FRITZ DI TENGAH frame (kontak, f850) + RAKA tukar hadiah + penggalian kubur, salib jadi LATAR di belakang, FOV 46 | GERAK v2.1: push-in 7,5->5 m dari SELATAN (menatap utara, satu sisi dengan S4/S6)", curve: "smootherstep (push-in)", inFrame: "jabat tangan (dua tangan bertemu) + wajah Tommy + Fritz + Raka" },
   { id: 6, angle: "side tracking", move: "trackingSide", note: "BOLA ditendang bolak-balik (ballAt), tentara berlari + 1 TERPELESET f1096, dialog TOMMY lip-sync f1128-1154, TANPA gawang/wasit/skor, FOV 50 | GERAK: tracking mengikuti bola", curve: "sineInOut (follow — tatap 0,1 dtk di depan bola)", inFrame: "bola + tentara berlari (bola TIDAK boleh keluar frame)" },
-  { id: 7, angle: "high (eye-level)", move: "highAngle + PUSH-IN 20%", note: "markas — GENERAL membanting meja (f1233, kertas beterbangan), peta + lentera + aide ±1,0 m, FOV 46 | GERAK v2: push-in ke wajah Jenderal (eye-level 2,0 m, dist 4,2 m) + shake di bantingan", curve: "smootherstep (push-in) + expoOut snap di bantingan f1233 (shake, t80 0,23)", inFrame: "wajah Jenderal + meja + lentera + 2 aide" },
-  { id: 8, angle: "orbit 75°", move: "orbit3d", note: "DEBAT: RAKA menyatakan fakta (lip-sync f1325-1404) -> TOMMY menantang (f1407-1444) -> RAKA bukti (f1447-1513), duduk di pagar kawat + rokok, FOV 46 | GERAK v2: orbit 75° mengitari trio (jalan-jalan), radius 3,2, tinggi 2,0", curve: "smootherstep (orbit 75°)", inFrame: "trio (Tommy + Raka + Fritz) — ketiganya TIDAK boleh keluar frame selama orbit" },
-  { id: 9, angle: "wide", move: "pushIn3d", note: "Natal 1915 — kilatan artileri 3x (f1733/1770/1836) + asap, parit SEPI perayaan, langit menyala, FOV 50 | GERAK v2.1: push-in 12->9 m ke garis depan (penjaga besar, ±1,2 m)", curve: "smootherstep (push-in)", inFrame: "3 kilatan + penjaga di parapet (penjaga TIDAK boleh keluar frame)" },
+  { id: 7, angle: "high (eye-level)", move: "highAngle + PUSH-IN 20%", note: "markas — GENERAL membanting meja (f1233, kertas perintah 3D beterbangan dari meja, teks TERBACA), peta MILITER asli + lentera + aide ±1,0 m + dressing HQ (papan peta, mantel, bedroll, kursi jatuh), FOV 46 | GERAK v3: push-in ke wajah Jenderal (eye-level 2,0 m, dist 3,9 m, lookY 1,35) + shake di bantingan", curve: "smootherstep (push-in) + expoOut snap di bantingan f1233 (shake, t80 0,23)", inFrame: "wajah Jenderal + meja + peta + lentera + 2 aide (tanpa area kosong lebar)" },
+  { id: 8, angle: "orbit 75°", move: "orbit3d", note: "DEBAT: RAKA menyatakan fakta (lip-sync f1325-1404) -> TOMMY menantang (f1407-1444) -> RAKA bukti (f1447-1513), duduk di pagar kawat + rokok 3D + asap 3D, FOV 46 | GERAK v3: orbit 75° mengitari trio (jalan-jalan), radius 3,8, target centroid trio [0,0,-0,9], tinggi 2,0", curve: "smootherstep (orbit 75°)", inFrame: "trio (Tommy + Raka + Fritz) — ketiganya TIDAK boleh keluar frame selama orbit" },
+  { id: 9, angle: "wide", move: "pushIn3d", note: "Natal 1915 — 3 MERIAM LAPANGAN 18-pounder 3D (ref 14) menembak di horizon (f1733/1770/1836): kilatan API 3D (kerucut + inti + percikan + cincin kejut) + kolom asap 3D + SHAKE kamera di tiap ledakan, parit SEPI perayaan, FOV 50 | GERAK v2.1: push-in 12->9 m ke garis depan (penjaga besar, ±1,2 m)", curve: "smootherstep (push-in) + shake di BOOM1/2/3", inFrame: "3 meriam + 3 kilatan api + penjaga di parapet (penjaga TIDAK boleh keluar frame)" },
   { id: 10, angle: "crane up", move: "craneUp + REST", note: "callback — salib + pohon + bola dalam satu frame, golden hour fajar, fade out f1987-2019, FOV 50 | GERAK: crane up 1,6->5,5 m (terbang kayak pesawat) lalu REST diam f1971-2019 (1,6 dtk)", curve: "smootherstep (crane) → settle spring ζ 0,7 → REST 100% diam", inFrame: "3 salib + 3 pohon + bola (ketiganya dalam satu frame)" },
 ];
 
@@ -698,21 +699,28 @@ const S6 = toCamFn(trackingSide((t: number) => {
   const b = ballAt(964 + t * FPS);
   return [b.x, 0, b.z] as V3;
 }, 1.45, 6.33, { dir: "x", sideDist: 6, side: "left", eyeH: 2.6, lookY: 0.6, fov: 50, lookAhead: 0.1 }), 964, 190);
-// S7 — HIGH ANGLE markas: kamera eye-level Jenderal (tinggi 2,0 m, dist 4,2 m),
-// az 0 (dari utara, sisi terbuka), lookY 1,5 (tatap WAJAH marah, bukan meja),
+// S7 — HIGH ANGLE markas: kamera eye-level Jenderal (tinggi 2,0 m, dist 3,9 m),
+// az 0 (dari utara, sisi terbuka), lookY 1,35 (tatap WAJAH marah, bukan meja),
 // fov 46. Jenderal di tengah meja + lentera kanan + 2 aide (±1,0 m).
 // GERAK v2: PUSH-IN ke Jenderal (creep 0,20 — makin dekat saat ia membanting
 // meja) — "sesekali ke karakternya"; dist 5,0 -> 4,2 + tinggi 3,2 -> 2,0:
 // meja jadi pita bawah (bukan 40% frame), lantai gelap menyusut.
-const S7 = toCamFn(highAngle([-30, 0, -14], 4.2, 2.0, { azDeg: 0, lookY: 1.5, fov: 46, creep: 0.2 }), 1163, 153);
-// S8 — ORBIT 75° mengelilingi trio duduk debat (0,0,0), radius 3,2, fov 46 —
-// signature move video ini (debat mendorong mekanisme).
+// v3: dist 4,2 -> 3,9 + lookY 1,5 -> 1,35 (rapatkan frame, isi area kosong)
+// + kertas perintah 3D (world.ts papers) + dressing HQ.
+const S7 = toCamFn(highAngle([-30, 0, -14], 3.9, 2.0, { azDeg: 0, lookY: 1.35, fov: 46, creep: 0.2 }), 1163, 153);
+// S8 — ORBIT 75° mengelilingi trio duduk debat (centroid trio [0,0,-0,9]),
+// radius 3,8, fov 46 — signature move video ini (debat mendorong mekanisme).
 // GERAK v2: ORBIT LEBIH LEBAR (60 -> 75°, startAz -10°) — "jalan-jalan"
 // mengitari trio; radius 3,5 -> 3,2 + tinggi 1,6 -> 2,0: trio lebih besar,
 // foreground tanah menyusut, jalur bersih dari pohon.
-const S8 = toCamFn(orbit3d([0, 0, 0], 3.2, 2.0, 75, 12.03, { startAzDeg: -10, lookY: 1.0, fov: 46 }), 1325, 361);
+// v3: target [0,0,0] -> [0,0,-0,9] (centroid trio: Tommy/Raka z -0,6, Fritz
+// z -1,5) + radius 3,2 -> 3,8 — Raka TIDAK terpotong tepi saat orbit
+// (setengah-FOV horizontal hanya ~13,4° di fov 46; di radius 3,2 trio ±0,6 m
+// sudah di tepi frame).
+const S8 = toCamFn(orbit3d([0, 0, -0.9], 3.8, 2.0, 75, 12.03, { startAzDeg: -10, lookY: 1.0, fov: 46 }), 1325, 361);
 // S9 — WIDE push-in (fov 50): garis depan Natal 1915, kilatan artileri di
-// horizon utara, parit sepi perayaan.
+// horizon selatan (meriam Inggris di belakang garis Inggris, z -16),
+// parit sepi perayaan.
 // GERAK v2.1: PUSH-IN ke garis depan (12 -> 9 m, 25%) + elev 7° — penjaga
 // Jerman ~40% frame (bukan kepala kecil di tepi), kilatan + langit dominan,
 // parapet menipis. Penjaga di ±1,2 m (bukan ±2,5 m) supaya tetap di frame
@@ -740,13 +748,17 @@ const CAMS: Record<number, Key[]> = {
 };
 
 // ---- ONETAKE (Kondo 8 Des ~02:12 WIB): shake saat benturan + rest sejati ----
-// SHAKE: satu benturan di video ini — Jenderal membanting meja (f1233).
+// SHAKE: bantingan meja Jenderal (f1233) + 3 ledakan artileri S9 (f1733 /
+// 1770 / 1836 — v3, Kondo 8 Des ~04:33: ledakan HARUS ada shake kamera +
+// SFX sinkron; aturan lama "artileri TIDAK digoyang" DICABUT).
 // Decay eksponensial (expoOut, t80 0,23), seed tetap (deterministik, tanpa
 // Math.random), amplitudo px dibagi zoom (di kedalaman, shake mengecil —
-// dihitung di world.ts dari pxW). Artileri S9 TIDAK digoyang (jauh di horizon
-// + aturan lama TANPA GETAR untuk ledakan).
+// dihitung di world.ts dari pxW).
 export const SHAKES: { f: number; ampPx: number; dur: number; seed: number }[] = [
   { f: 1233, ampPx: 4, dur: 7, seed: 7 },
+  { f: 1733, ampPx: 5, dur: 10, seed: 11 },
+  { f: 1770, ampPx: 5, dur: 10, seed: 12 },
+  { f: 1836, ampPx: 6, dur: 12, seed: 13 },
 ];
 const hash01 = (n: number, seed: number) => {
   const x = Math.sin(n * 127.1 + seed * 311.7) * 43758.5453;

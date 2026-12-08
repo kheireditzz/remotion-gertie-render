@@ -448,44 +448,6 @@ const giftFx = (f: number, out: Stage, x: number, yOff: number, z: number) => {
     x, y: yOff + 0.95, z: z + 0.25, w: 0.32, h: 0.32,
   });
 };
-/** Kertas beterbangan dari meja markas (S7, setelah bantingan f1233):
- *  4 lembar jatuh pelan + melayang — bukti kemarahan sang jenderal. */
-const paperFx = (f: number, out: Stage, x: number, y: number, z: number, k: number) => {
-  if (f < SLAM_W) return;
-  const dt = (f - SLAM_W) / 30; // detik sejak bantingan
-  const ph = Math.min(1, dt / 1.2);
-  out.fx.push({
-    key: `paper|${k}|${Math.floor(ph * 6)}`, cw: 120, ch: 160,
-    draw: (p) => {
-      const g = p.g;
-      g.fillStyle = "#FFFDE7";
-      g.beginPath(); g.roundRect(20, 20, 80, 110, 6); g.fill();
-      g.strokeStyle = "#241726"; g.lineWidth = 4;
-      g.beginPath(); g.roundRect(20, 20, 80, 110, 6); g.stroke();
-      g.strokeStyle = "#78909C"; g.lineWidth = 3;
-      for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(32, 48 + i * 20); g.lineTo(88, 48 + i * 20); g.stroke(); }
-    },
-    x: x + Math.sin(f * 0.08 + k * 2.1) * 0.4 * ph, y: y + 1.1 - ph * 0.9, z: z + (k - 1.5) * 0.35, w: 0.24, h: 0.32, rot: Math.sin(f * 0.06 + k) * 0.5,
-  });
-};
-/** Asap rokok tipis naik dari tangan Fritz (S8, duduk berbagi rokok):
- *  3 puff kecil berirama, memudar. */
-const smokeFx = (f: number, out: Stage, x: number, yOff: number, z: number) => {
-  for (let k = 0; k < 3; k++) {
-    const ph = ((f * 0.015 + k * 0.33) % 1);
-    out.fx.push({
-      key: `cigsmoke|${k}|${Math.floor(ph * 4)}`, cw: 100, ch: 160,
-      draw: (p) => {
-        const g = p.g;
-        g.fillStyle = "rgba(255,255,255,0.6)";
-        g.beginPath(); g.arc(50, 80, 16, 0, Math.PI * 2); g.fill();
-        g.fillStyle = "rgba(255,255,255,0.35)";
-        g.beginPath(); g.arc(50, 50, 10, 0, Math.PI * 2); g.fill();
-      },
-      x: x + 0.3 + Math.sin(f * 0.05 + k) * 0.05, y: yOff + 0.75 + ph * 0.6, z: z + 0.15, w: 0.16 + ph * 0.12, h: 0.26 + ph * 0.2, soft: true,
-    });
-  }
-};
 
 // ---------------- stage ----------------
 export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => {
@@ -622,9 +584,9 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       break;
     }
     case 7: { // HIGH ANGLE markas — GENERAL membanting meja (f1233, kertas
-      // beterbangan) + 2 aide; peta + lentera (world.ts).
+      // beterbangan 3D dari meja — world.ts papers, BUKAN kartu Fx) + 2 aide;
+      // peta + lentera (world.ts).
       if (genHere) general(cam, t, f, out, genExpr, gen.x, gen.z, gen.y, "slam", 1.05);
-      for (let k = 0; k < 4; k++) paperFx(f, out, gen.x, gen.y, gen.z, k);
       for (let k = 0; k < 2; k++) {
         const [x, z] = aides_pos(k);
         soldierCrowd(cam, f, out, k + 24, x, z, "nervous", "brit", 0, 0.95);
@@ -638,7 +600,7 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       sitter(cam, t, f, out, "raka", rakExpr, rak.x, rak.z, rak.y);
       sitter(cam, t, f, out, "tommy", tomExpr, tom.x, tom.z, tom.y);
       sitter(cam, t, f, out, "fritz", friExpr, fri.x, fri.z, fri.y);
-      smokeFx(f, out, fri.x, fri.y, fri.z);
+      // rokok 3D + asap 3D di tangan Fritz — world.ts (cigGroup/cigSmoke).
       for (let k = 0; k < 4; k++) {
         const [x, z] = sitters_pos(k);
         soldierCrowd(cam, f, out, k + 26, x, z, "smile", k % 2 ? "ger" : "brit", 0, 0.95);

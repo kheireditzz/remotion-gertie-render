@@ -17,30 +17,14 @@ import * as THREE from "three";
 import { V } from "./build";
 import { buildChristmas } from "./buildRandom";
 import type { ChristmasSet } from "./buildRandom";
-import { ctex } from "./paint";
 import { LIGHTS, LOOK, LightPreset } from "./lights";
 import { TONE, CHAR, untone } from "./shade";
 import { NOINK } from "./ink";
 import { Pool, Actor, Fx, stage } from "./cast";
 import { FPS, SHOTS, camAt, V3, smooth, clamp01, ShotDef, lightAt,
   fogAt, flashAt, candleAt, smokeAt, snowAt, ballAt, artyAt, BALL_HOME,
-  shakeAt, floatEnv } from "./story"; // shakeAt + floatEnv: ONETAKE (Kondo 8 Des ~02:12 WIB)
+  shakeAt, floatEnv, BOOM1, BOOM2, BOOM3 } from "./story"; // shakeAt + floatEnv: ONETAKE (Kondo 8 Des ~02:12 WIB)
 
-const discTex = () => ctex("sunDisc", 128, 128, (g) => {
-  const gr = g.createRadialGradient(64, 64, 58, 64, 64, 64); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(1, "rgba(255,255,255,0)");
-  g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
-});
-const haloTex = () => ctex("sunHalo", 256, 256, (g) => {
-  const im = g.createImageData(256, 256);
-  for (let y = 0; y < 256; y++) for (let x = 0; x < 256; x++) {
-    const u = Math.hypot(x - 127.5, y - 127.5) / 128;
-    const a = (0.55 * Math.exp(-((u / 0.25) ** 2)) + 0.35 * Math.exp(-((u / 0.6) ** 2))) * (1 - Math.min(1, Math.max(0, (u - 0.8) / 0.2)));
-    const i = (y * 256 + x) * 4; im.data[i] = im.data[i + 1] = im.data[i + 2] = 255; im.data[i + 3] = Math.round(255 * Math.min(1, a));
-  }
-  g.putImageData(im, 0, 0);
-});
-
-/** deterministic hash in [0, 1) */
 const hh = (i: number, k: number) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };
 
 /** all camera (pos, look) samples, every 3 f across all shots — computed once. */
@@ -66,10 +50,11 @@ export class World {
   private fireLight: THREE.PointLight;
   private sky: THREE.Mesh; private skyMat: THREE.ShaderMaterial;
   private fog = new THREE.Fog("#b8d0ec", 25, 600);
-  private sunDisc: THREE.Sprite; private sunHalo: THREE.Sprite;
+  private sunDisc: THREE.Mesh; private sunGlow1: THREE.Mesh; private sunGlow2: THREE.Mesh;
   private sunCache = new Map<string, THREE.Vector3>();
   private pmrem: THREE.PMREMGenerator | null = null; private envRT: THREE.WebGLRenderTarget | null = null; private envKey = "";
-  private clouds: THREE.Mesh[] = [];
+  private clouds: THREE.Group[] = [];
+  private cloudMat: THREE.MeshLambertMaterial; private cloudMat2: THREE.MeshLambertMaterial;
   private set: ChristmasSet;
   private shafts: THREE.Mesh[] = []; // god-ray cones (day + golden only, follow the camera look point)
   private dust: THREE.Points; private dustMat: THREE.PointsMaterial;
@@ -99,11 +84,18 @@ export class World {
     this.sky = new THREE.Mesh(new THREE.SphereGeometry(1100, 48, 24), this.skyMat);
     this.sky.renderOrder = -1; this.sky.frustumCulled = false; this.sky.layers.set(NOINK);
     R.add(this.sky);
-    this.sunDisc = new THREE.Sprite(new THREE.SpriteMaterial({ map: discTex(), color: new THREE.Color(6.0, 4.4, 2.4), fog: false, depthWrite: false }));
-    this.sunHalo = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTex(), color: new THREE.Color(1, 1, 1), fog: false, depthWrite: false, depthTest: true,
-      transparent: true, blending: THREE.AdditiveBlending }));
-    this.sunDisc.renderOrder = -0.5; this.sunHalo.renderOrder = 5;
-    for (const m of [this.sunDisc, this.sunHalo]) { m.frustumCulled = false; m.layers.set(NOINK); R.add(m); }
+    // v3: MATAHARI 3D ASLI — bola HDR + 2 cangkang glow aditif (bukan sprite
+    // oval putih polos). Bola r=1, diskalakan ke radius sudut per shot.
+    this.sunDisc = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 24),
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(3.0, 1.7, 0.6), fog: false })); // MATAHARI EMAS (dulu (6,4.4,2.4) = bola putih — bukti still)
+    this.sunGlow1 = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 24),
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(1, 1, 1), fog: false, transparent: true, opacity: 0.28, blending: THREE.AdditiveBlending, depthWrite: false }));
+    this.sunGlow2 = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 24),
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(1, 1, 1), fog: false, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false }));
+    for (const m of [this.sunDisc, this.sunGlow1, this.sunGlow2]) {
+      m.frustumCulled = false; m.layers.set(NOINK); R.add(m);
+    }
+    this.sunDisc.renderOrder = -0.5; this.sunGlow1.renderOrder = 5; this.sunGlow2.renderOrder = 5;
     this.hemi = new THREE.HemisphereLight("#cfe6ff", "#6c5c8c", 1.1);
     this.sun = new THREE.DirectionalLight("#fff0d6", 2.6);
     this.sun.castShadow = true;
@@ -115,25 +107,29 @@ export class World {
     this.fireLight = new THREE.PointLight("#ff7a1a", 0, 18, 1.8);
     this.fireLight.position.set(1, 1.6, 5.5);
     R.add(this.hemi, this.sun, this.sun.target, this.fill, this.fill.target, this.rim, this.rim.target, this.fireLight);
-    // ---- 10 big puff clouds, always visible (billboarded toward the camera) ----
-    const cloudTex = (() => {
-      const cv = document.createElement("canvas"); cv.width = 256; cv.height = 128;
-      const g = cv.getContext("2d")!;
-      const blob = (x: number, y: number, r: number) => {
-        const gr = g.createRadialGradient(x, y, 0, x, y, r);
-        gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.7, "rgba(255,255,255,0.9)"); gr.addColorStop(1, "rgba(255,255,255,0)");
-        g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
-      };
-      blob(128, 78, 55); blob(78, 88, 42); blob(180, 88, 42); blob(128, 55, 38);
-      const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
-    })();
+    // ---- v3: 10 awan 3D ASLI — tiap awan = gugus 6 bola pipih (bukan
+    // 10 bidang billboard bertekstur blob kartun). Bola disinari matahari
+    // (Lambert, fog:false) sehingga ber-volume + parallax alami.
+    this.cloudMat = new THREE.MeshLambertMaterial({ color: "#ffffff", fog: false, transparent: true });
+    this.cloudMat2 = new THREE.MeshLambertMaterial({ color: "#dfe6ee", fog: false, transparent: true });
     for (let i = 0; i < 10; i++) {
       const a = (i / 10) * Math.PI * 2 + 0.35, d = 500 + (i % 3) * 120;
-      const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: cloudTex, transparent: true, opacity: 0.95, depthWrite: false, fog: false }));
+      const grp = new THREE.Group();
+      grp.position.set(Math.cos(a) * d, 110 + (i % 3) * 30, Math.sin(a) * d);
       const w = 100 + (i % 4) * 20;
-      m.position.set(Math.cos(a) * d, 110 + (i % 3) * 30, Math.sin(a) * d); m.scale.set(w, w / 2, 1);
-      m.layers.set(NOINK);
-      this.clouds.push(m); R.add(m);
+      for (let k = 0; k < 6; k++) {
+        const off = (hh(i * 7 + k, 3) - 0.5) * w * 0.9;
+        const offY = (hh(i * 7 + k, 5) - 0.5) * w * 0.14;
+        const offZ = (hh(i * 7 + k, 11) - 0.5) * w * 0.3;
+        const pr = w * (0.16 + hh(i * 7 + k, 13) * 0.14);
+        const puff = new THREE.Mesh(new THREE.SphereGeometry(pr, 16, 12), k < 2 ? this.cloudMat2 : this.cloudMat);
+        puff.position.set(off, offY, offZ);
+        puff.scale.y = 0.45;
+        puff.layers.set(NOINK);
+        grp.add(puff);
+      }
+      grp.layers.set(NOINK);
+      this.clouds.push(grp); R.add(grp);
     }
 
     // ---- static world: garis depan 1914 (buildChristmas) ----
@@ -145,10 +141,10 @@ export class World {
       });
       this.set = buildChristmas(R, {}, rays);
     }
-    // ---- snow: 80 butir salju jatuh pelan (repurpose pola rain KapalShort) ----
+    // ---- snow: 80 butir salju jatuh pelan (v3: BOLA kecil, bukan kotak) ----
     this.snowMat = new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0, depthWrite: false });
     for (let i = 0; i < 80; i++) {
-      const flake = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 0.02), this.snowMat);
+      const flake = new THREE.Mesh(new THREE.SphereGeometry(0.035, 6, 5), this.snowMat);
       flake.layers.set(NOINK);
       this.snow.push(flake);
       R.add(flake);
@@ -300,22 +296,29 @@ export class World {
     this.fog.far = id === 1 ? 220 : L.fogFar;
     scene.fog = this.fog; scene.background = null;
     // sun disc: fajar emas S10 + bulan perak S8/S9 — TIDAK di day/night.
+    // v3: BOLA 3D + glow (bukan sprite). Warna inti dari preset (emas #ffcf9e
+    // / perak #e8ecff) dinaikkan ke HDR supaya bloom.
     const showSun = golden || silver;
-    this.sunDisc.visible = this.sunHalo.visible = showSun;
+    this.sunDisc.visible = this.sunGlow1.visible = this.sunGlow2.visible = showSun;
     if (showSun) {
       const discDeg = silver ? 1.2 : 1.7;
+      const r = 900 * Math.tan(THREE.MathUtils.degToRad(discDeg));
       this.sunDisc.position.copy(cam.position).addScaledVector(sunDir, 900);
-      this.sunDisc.scale.setScalar(2 * 900 * Math.tan(THREE.MathUtils.degToRad(discDeg)));
-      this.sunHalo.position.copy(this.sunDisc.position); this.sunHalo.scale.setScalar(2 * 900 * Math.tan(THREE.MathUtils.degToRad(24)));
-      (this.sunHalo.material as THREE.SpriteMaterial).color.set(L.sunDisc).multiplyScalar(1.3);
+      this.sunDisc.scale.setScalar(r);
+      this.sunGlow1.position.copy(this.sunDisc.position); this.sunGlow1.scale.setScalar(r * 4.5);
+      this.sunGlow2.position.copy(this.sunDisc.position); this.sunGlow2.scale.setScalar(r * 9.5);
+      (this.sunDisc.material as THREE.MeshBasicMaterial).color.set(L.sunDisc).multiplyScalar(2.5);
+      (this.sunGlow1.material as THREE.MeshBasicMaterial).color.set(L.sunDisc).multiplyScalar(1.3);
+      (this.sunGlow2.material as THREE.MeshBasicMaterial).color.set(L.sunDisc).multiplyScalar(1.1);
     }
+    // v3: awan 3D — warna + opasitas via 2 material bersama (bukan per-bidang).
+    const cloudTint = golden ? "#ffd2a8" : night ? "#7a86a8" : silver ? "#c8d4e8" : "#fbf8f1";
+    this.cloudMat.color.set(cloudTint);
+    this.cloudMat2.color.set(cloudTint).multiplyScalar(0.82);
+    this.cloudMat.opacity = this.cloudMat2.opacity = silver ? 0.85 : 1;
     for (let i = 0; i < this.clouds.length; i++) {
-      const m2 = this.clouds[i];
-      m2.lookAt(cam.position.x, m2.position.y, cam.position.z);
-      m2.visible = id !== 7; // tidak ada langit di dalam tenda markas
-      (m2.material as THREE.MeshBasicMaterial).color.set(
-        golden ? "#ffd2a8" : night ? "#7a86a8" : silver ? "#c8d4e8" : "#fbf8f1");
-      (m2.material as THREE.MeshBasicMaterial).opacity = silver ? 0.55 : 0.95;
+      const grp = this.clouds[i];
+      grp.visible = id !== 7; // tidak ada langit di dalam tenda markas
     }
     // ---- per-shot sets: tiap zona hanya terlihat di shot-nya sendiri ----
     // Parit (Inggris + Jerman): semua shot luar ruangan; markas S7 zona lain.
@@ -349,37 +352,88 @@ export class World {
       let fi = -1, fa = 0;
       for (let i = 0; i < 3; i++) { const a = artyAt(f, i); if (a > fa) { fa = a; fi = i; } }
       if (fi >= 0 && fa > 0.02) {
-        this.fireLight.position.set([-4, 0, 4][fi], 2.2, -16);
+        this.fireLight.position.set([-4, 0, 4][fi], 1.4, -14.6); // v3: di muzzle meriam (bukan z -16)
         this.fireLight.intensity = 70 * fa;
       } else this.fireLight.intensity = 0;
     } else {
       this.fireLight.intensity = 0;
+    }
+    // ---- harmonika S3: hanya di shot penyanyi Jerman ----
+    this.set.harmonica.visible = id === 3;
+    // ---- kertas perintah 3D S7: beterbangan dari meja saat bantingan ----
+    // v3: kertas BERVOLUME (bukan kartu 2D di dagu jenderal) — mulai dari
+    // meja (y 0,86), terbang ke arah kamera (+z) + ±x, jatuh ke lantai.
+    // TIDAK PERNAH naik ke wajah jenderal.
+    for (let p = 0; p < this.set.papers.length; p++) {
+      const sheet = this.set.papers[p];
+      const on = id === 7 && f >= 1233;
+      sheet.visible = on;
+      if (!on) continue;
+      const ph = Math.min(1, (f - 1233) / 45); // 1,5 dtk jatuh
+      const dir = p % 2 ? 1 : -1;
+      const spread = 0.5 + p * 0.35;
+      sheet.position.set(
+        -30 + dir * spread * ph + Math.sin(f * 0.3 + p * 2.1) * 0.12 * ph,
+        0.86 + Math.sin(ph * Math.PI) * 0.55 - ph * 0.85, // mendarat di lantai y 0,01 (dulu 0,26 = melayang)
+        -14 + (0.6 + p * 0.25) * ph);
+      sheet.rotation.set(Math.sin(ph * Math.PI) * (1.2 + p * 0.4), p * 0.8 + ph * 2.2, dir * Math.sin(ph * Math.PI) * 0.9); // mendarat DATAR (sin kembali 0)
+    }
+    // ---- rokok 3D S8: di tangan Fritz + asap naik dari bara ----
+    this.set.cigGroup.visible = id === 8;
+    for (let i = 0; i < this.set.cigSmoke.length; i++) {
+      const puff = this.set.cigSmoke[i];
+      puff.visible = id === 8;
+      if (!puff.visible) continue;
+      const ph = ((f * 0.012 + i * 0.17) % 1);
+      puff.position.set(0.3 + Math.sin(f * 0.05 + i * 1.7) * 0.06 + ph * 0.12, 0.82 + ph * 0.85, -1.38 - ph * 0.08);
+      puff.scale.setScalar(0.5 + ph * 1.6);
+      puff.quaternion.copy(cam.quaternion);
     }
     // ---- bola kulit: bergerak di S6 (ballAt), statis di S10 (callback) ----
     const b = ballAt(f);
     this.set.ball.visible = id === 6 || id === 10;
     if (id === 6) this.set.ball.position.set(b.x, 0, b.z);
     else if (id === 10) this.set.ball.position.set(BALL_HOME[0], 0, BALL_HOME[2]);
-    // ---- kilatan artileri S9: 3 kilatan HDR di horizon utara ----
+    // ---- kilatan artileri S9 v3: api 3D (kerucut + inti + percikan + cincin kejut) ----
     for (let i = 0; i < 3; i++) {
       const a = artyAt(f, i);
-      const flm = this.set.artyFlashes[i];
-      flm.visible = id === 9 && a > 0.02;
-      if (flm.visible) {
-        const s2 = 0.5 + a * 0.9;
-        flm.scale.set(s2, s2 * 0.8, s2 * 0.6); // v2: kilatan lebih bulat (dulu 0,6/0,4 = elips putih pipih)
-      }
+      const grp = this.set.artyFlashes[i];
+      grp.visible = id === 9 && a > 0.02;
+      if (!grp.visible) continue;
+      const ud = grp.userData as { outer: THREE.Mesh; core: THREE.Mesh; ring: THREE.Mesh; ringMat: THREE.MeshBasicMaterial; sparks: THREE.Mesh[] };
+      const s2 = 0.5 + a * 0.9;
+      ud.outer.scale.set(s2, s2, s2);
+      ud.core.scale.set(s2, s2, s2);
+      // percikan terbang keluar saat api padam (a 1 -> 0)
+      const mx = [-4, 0, 4][i];
+      ud.sparks.forEach((sp, k) => {
+        const ang = (k / 8) * Math.PI * 2 + i * 1.3;
+        const rad = 0.3 + (1 - a) * (1.2 + (k % 3) * 0.7);
+        sp.position.set(mx + Math.cos(ang) * rad, 1.4 + Math.sin(ang * 2) * rad * 0.6 + (1 - a) * 0.8, -14.6 + Math.sin(ang) * rad * 0.7);
+        sp.scale.setScalar(Math.max(0.15, a));
+        sp.visible = a > 0.05;
+      });
+      // cincin gelombang kejut: membesar + memudar saat api padam
+      ud.ring.visible = a > 0.02;
+      const rs = 0.5 + (1 - a) * 3;
+      ud.ring.scale.set(rs, rs, 1);
+      ud.ringMat.opacity = a * 0.7;
     }
-    // ---- asap artileri S9: kolom asap naik pelan di atas tiap kilatan ----
+    // ---- asap artileri S9 v3: kolom asap 3D dari tiap ledakan ----
+    // Tiap meriam: 4 kepul naik dari muzzle, umur = detik sejak BOOM-nya;
+    // kepul membesar + naik + hanyut saat menua, hilang setelah ~4 dtk.
     const smoke = smokeAt(f);
+    const BOOMS = [BOOM1, BOOM2, BOOM3];
     this.set.smokePuffs.forEach((puff, i) => {
-      puff.visible = id === 9 && smoke > 0.02;
+      const gi = i % 3, k = Math.floor(i / 3);
+      const age = (f - BOOMS[gi]) / FPS;
+      puff.visible = id === 9 && smoke > 0.02 && age >= 0 && age < 4;
       if (!puff.visible) return;
-      const ph = ((f * 0.006 + i * 0.13) % 1);
-      puff.position.set([-4, 0, 4][i % 3] + Math.sin(f * 0.02 + i) * 0.5, 3.0 + ph * 5, -16 - ph * 1.5);
-      puff.scale.setScalar(0.5 + ph * 0.7); // v2.1: asap lebih kecil (dulu 0,6+ph*1,0 — terbaca balon abu-abu)
+      puff.position.set([-4, 0, 4][gi] + Math.sin(f * 0.02 + i) * 0.4 + age * 0.5, 1.8 + age * (1.1 + k * 0.45), -14.6 - age * 0.7);
+      puff.scale.setScalar(0.6 + age * 0.45);
+      puff.quaternion.copy(cam.quaternion);
     });
-    this.set.smokeMat.opacity = 0.25 * smoke; // v2.1: asap lebih tipis (dulu 0,45 — piringan abu-abu datar mendominasi langit S9)
+    this.set.smokeMat.opacity = 0.28 * smoke;
     // ---- snow: butir salju jatuh pelan di semua shot luar ruangan ----
     {
       const amt = snowAt(f);
@@ -391,7 +445,6 @@ export class World {
         const sx = hh(i, 3) * 36 - 18, sz = hh(i, 7) * 36 - 18;
         const fall = ((f * 0.12 + hh(i, 11) * 14) % 14);
         flake.position.set(cam.position.x + sx, cam.position.y + 7 - fall, cam.position.z + sz);
-        flake.rotation.z = Math.sin(f * 0.05 + i) * 0.4;
       });
     }
     // ---- god rays + dust motes (day + golden, bukan di markas) ----
