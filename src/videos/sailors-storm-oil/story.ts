@@ -114,9 +114,9 @@ export const CAST: Record<number, CastMember[]> = {
     { who: "raka", action: "point", pos: [3.4, 0, 0.4], rotY: -0.3 },
     { who: "tommy", action: "cross", pos: [2.0, 0, 0.4], rotY: 0.3 },
   ],
-  4: [{ who: "franklin", action: "pour", pos: [60, 0, 36.5], rotY: 0 }],
+  4: [{ who: "franklin", action: "pour", pos: [64.7, 0, 40], rotY: 0 }],
   5: [
-    { who: "raka", action: "idle", pos: [1.5, 0, 1.9], rotY: 0 },
+    { who: "raka", action: "idle", pos: [2.5, 0, 1.9], rotY: 0 },
     { who: "tommy", action: "shock", pos: [-1.8, 0, 1.2], rotY: 0.3 },
     { who: "kapten", action: "order", pos: [3.5, 0, -1], rotY: -0.4 },
   ],
@@ -147,7 +147,7 @@ export const castFor = (id: number): (CastMember & { pos: V3; rotY: number })[] 
 // Kapal x -11..11 (haluan +x, buritan -x), dek z -3..3 | tiang utama x 0
 // (13 m), tiang depan x 7,5 (12 m), tiang belakang x -7,5 (11 m) | laut
 // 500x500 di y -2,2, ombak vertex sinus | alur halus di belakang kapal
-// (x -26..-11, z -3,5..3,5) | kolam Inggris S4 di (60, 0, 40), r 3,5 |
+// (x -26..-11, z -3,5..3,5) | kolam Inggris S4 di (60, 0, 40), r 4,5 |
 // sekoci S7b di (6, -2,1, 9) | makro air S6 di (3, -2,06, 5,8).
 export const DECK_X: [number, number] = [-11, 11];
 export const DECK_Z: [number, number] = [-3, 3];
@@ -157,10 +157,10 @@ export const MAST_MAIN: V3 = [0, 0, 0];
 export const MAST_FORE: V3 = [7.5, 0, 0];
 export const MAST_MIZZEN: V3 = [-7.5, 0, 0];
 export const HELM_POS: V3 = [-9.5, 0, 0];
-export const POND: { x: number; z: number; r: number } = { x: 60, z: 40, r: 3.5 };
+export const POND: { x: number; z: number; r: number } = { x: 60, z: 40, r: 4.5 };
 export const LIFEBOAT_POS: V3 = [6, -2.1, 9];
 export const SHEEN_MACRO: V3 = [3, -2.06, 5.8];
-export const POUR_RAIL: V3 = [1.5, 0, 1.9];
+export const POUR_RAIL: V3 = [2.5, 0, 1.9];
 // C1 (Video 108 ronde 2): alur halus kini PERSEGI BEROTASI 45°, pusat
 // (-24, 14), 18x10 m (ujung timur-laut di belakang kapal jauh, ujung
 // barat-daya menjauh) — geometri hidup di buildRandom.ts (wakeMesh) +
@@ -307,22 +307,24 @@ const lerpKeys = (keys: Key[]) => (f: number): V3 => {
   return keys[keys.length - 1].p;
 };
 /** Raka: S1 hook | S2 menonton | S3 debat | S4 di kapal (off-frame) |
- *  S5 JALAN ke pagar (diagonal -3,0,8 -> 1,5,1,9; 4,63 m / 147 f =
- *  0,94 m/s — jalan pelaut realistis, BUKAN lari; kaki menapak: fase
+ *  S5 JALAN ke pagar (diagonal -2,5,0,8 -> 2,5,1,9; 5,1 m / 147 f =
+ *  1,04 m/s — jalan pelaut realistis, BUKAN lari; kaki menapak: fase
  *  langkah di cast.ts dihitung dari JARAK tempuh) lalu TUANG f1100-1224 |
  *  S6 di pagar (off-frame makro) | S7a/c/d di dek.
- *  PERBAIKAN (Video 108): tuang BERHENTI 0,95 m dari pagar (z 1,9, bukan
- *  2,4) supaya rel jatuh di DADA, bukan di leher (terbukti f1100); S3 +
- *  S7 duo digeser ke TIMUR (x +2) supaya tiang utama (x 0) tidak membelah
- *  duo (terbukti f500 + f1650). */
+ *  PERBAIKAN v2 (cacat 8): tuang di x 2,5 (TIMUR tiang utama) — dari
+ *  kamera tuang tenggara, rigging tiang utama jatuh di KIRI Raka, bukan
+ *  melintasi wajah (terbukti s5-f1100: strut rigging hitam menembus
+ *  kepala). Berhenti 0,95 m dari pagar (z 1,9) supaya rel jatuh di DADA,
+ *  bukan di leher; S3 + S7 duo digeser ke TIMUR (x +2) supaya tiang
+ *  utama (x 0) tidak membelah duo. */
 const RAKA_KEYS: Key[] = [
   { f: 0, p: [2.5, 0, 0.3] }, { f: 113, p: [2.5, 0, 0.3] },
   { f: 120, p: [2, 0, 1] }, { f: 348, p: [2, 0, 1] },
   { f: 355, p: [3.4, 0, 0.4] }, { f: 697, p: [3.4, 0, 0.4] },
   { f: 704, p: [2.5, 0, 0.3] }, { f: 951, p: [2.5, 0, 0.3] },
-  { f: 958, p: [-3, 0, 0.8] }, { f: 1105, p: [1.5, 0, 1.9] },
-  { f: 1224, p: [1.5, 0, 1.9] },
-  { f: 1231, p: [1.5, 0, 1.9] }, { f: 1579, p: [1.5, 0, 1.9] },
+  { f: 958, p: [-2.5, 0, 0.8] }, { f: 1105, p: [2.5, 0, 1.9] },
+  { f: 1224, p: [2.5, 0, 1.9] },
+  { f: 1231, p: [2.5, 0, 1.9] }, { f: 1579, p: [2.5, 0, 1.9] },
   { f: 1586, p: [2.6, 0, 0.5] }, { f: 1743, p: [2.6, 0, 0.5] },
   { f: 1748, p: [2.6, 0, 0.5] }, { f: 1968, p: [2.6, 0, 0.5] },
   { f: 1973, p: [2.45, 0, 0.5] }, { f: 2088, p: [2.45, 0, 0.5] },
@@ -346,7 +348,7 @@ const FRANKLIN_KEYS: Key[] = [
   { f: 0, p: [-8.7, 1.05, -1.8] },
   { f: 120, p: [-8.7, 1.05, -1.8] }, { f: 348, p: [-8.7, 1.05, -1.8] },
   { f: 355, p: [-8.7, 1.05, -1.8] }, { f: 697, p: [-8.7, 1.05, -1.8] },
-  { f: 704, p: [60, 0, 36.5] }, { f: 951, p: [60, 0, 36.5] },
+  { f: 704, p: [64.7, 0, 40] }, { f: 951, p: [64.7, 0, 40] },
   { f: 958, p: [-9.5, 1.05, 0] }, { f: 2167, p: [-9.5, 1.05, 0] },
 ];
 export const franklinAt = (f: number): V3 => lerpKeys(FRANKLIN_KEYS)(f);
@@ -406,13 +408,15 @@ export const crowdPos = (i: number): [number, number] => {
   return [xs[i % xs.length], zs[i % zs.length]];
 };
 export const porchPos = (i: number): [number, number] => crowdPos(i);
-/** Awak di pita TENGAH dek (|z| ≤ 1,2) — JAUH dari pagar (z ±2,85) supaya
- *  rel tidak memotong badan mereka (v1: awak di z ±2,2 dekat pagar, rel
- *  memotong leher/dada, terbukti f500 + f1900). Tidak ada yang di jalur
- *  jalan S5 (diagonal -3,0,8 -> 1,5,1,9) atau di garis pandang S3. */
+/** Awak di pita SELATAN dek (0,7 ≤ z ≤ 1,7) — DI DEPAN bidang layar
+ *  (z=0,22) dari semua kamera selatan, jadi kepala mereka TIDAK PERNAH
+ *  tersembunyi di balik layar (cacat 7 v1: awak di z negatif → kepala
+ *  terpotong/tepi layar di t=3, 37, 41, 62, 65). Jauh dari pagar
+ *  (z ±2,85) supaya rel tidak memotong badan. Tidak ada yang di jalur
+ *  jalan S5 (diagonal -2,5,0,8 -> 2,5,1,9) atau di garis pandang S3. */
 export const DECK_CREW: [number, number][] = [
-  [-6, -0.9], [-4, 1.0], [-2, -1.1], [4, -1.0], [6, 1.0], [8, -0.9],
-  [-8, 1.1], [5.5, -0.9], [-1, -1.1], [9.5, 0.9],
+  [-6, 0.9], [-4, 1.5], [-2, 0.7], [4, 1.6], [6, 0.9], [8, 1.5],
+  [-8, 1.6], [5.5, 0.7], [-1, 1.5], [9.5, 1.2],
 ];
 // Awak latar: pita tengah |z| <= 1,2 (jauh dari pagar supaya rel tidak
 // memotong badan awak; tidak di jalur jalan S5, tidak di garis pandang S3
@@ -449,6 +453,10 @@ export type ShotDef = {
   n: number; a: number; b: number; light: "storm" | "calm";
   crowd?: "hook" | "ship" | "debate" | "pond" | "pour" | "macro" | "calm" | "lifeboat" | "callback" | "cta";
   onetake?: { carry: string; inFrame: string; concept: string };
+  /** Posisi cakram matahari (az/el relatif arah pandang kamera) — HANYA
+   *  posisi cakram visual; arah cahaya tetap ikut preset light (az 135)
+   *  supaya subjek tidak backlit gelap. Dipakai S7d (matahari di frame). */
+  sunDiscAz?: number; sunDiscEl?: number;
 };
 export const SHOTS: ShotDef[] = [
   { n: 1, a: 0, b: 113, light: "storm", crowd: "hook",
@@ -488,6 +496,16 @@ export const SHOTS: ShotDef[] = [
       inFrame: "Kedua wajah + senyum Raka",
       concept: "Sup atau sains? Dua wajah, satu jawaban" } },
   { n: 10, a: 2093, b: 2167, light: "calm", crowd: "cta",
+    // v2d: sunDiscAz 205 -> -11, el 5 -> 10 — AKAR v2c (terbukti s7d-f2100
+    // v2c: tetap tanpa matahari): az di shotSun RELATIF terhadap arah
+    // pandang kamera (az 0 = lurus ke depan, + = ke kanan), BUKAN azimut
+    // dunia — az 205 = 25° di BELAKANG kamera, mustahil terlihat. v2b
+    // az 8 (8° ke kanan, ~20% tinggi) juga tidak terlihat karena
+    // TERTUTUP LAYAR (layar mengisi 0-44% tinggi frame di S7d wide).
+    // Sekarang az -11 (11° ke KIRI, x ~7%) + el 10 (~8% tinggi) =
+    // celah langit kiri atas (awan sunset, di luar tepi kiri layar
+    // utama) + cakram kecil (60 m, world.ts) supaya muat di celah.
+    sunDiscAz: -11, sunDiscEl: 10,
     onetake: { carry: "Kapal + laut tenang — berlayar ke matahari, lalu diam",
       inFrame: "Kapal utuh + matahari + laut tenang",
       concept: "Kapal berlayar tenang ke matahari — lalu kamera diam, cerita selesai" } },
@@ -523,7 +541,23 @@ export const CAMERA_CONCEPT = "Satu kamera terus menunggangi kapal — tidak per
 export const S1_HIGH = (u: number) => ({
   pos: [4, 3, 8.5] as V3, look: [1, 1.2, 0] as V3, fov: 44,
 });
-export const S1_CU = lowAngle([2.5, 0, 0.3], 4.1, 1.8, { azDeg: 0, lookY: 1.15, fov: 38, creep: 0.12 });
+/** S1 HOOK — CU MURNI sepanjang shot (PERBAIKAN v2, cacat 1): v1 reveal
+ *  CU->HIGH mulai f30 membuat Raka menyusut ke ~25% di t=3 (terbukti
+ *  f-hook-2s + hook-f60: Raka terukur 33-34%, bukan 64%). Sekarang CU
+ *  ditahan 113 frame penuh (slow push-in saja, creep 10%): dist 3,6 m
+ *  (terukur empiris: Raka ~65-70% frame pada fov 38), lensa 1,3 m,
+ *  tatap 1,5 m. Garis tepi bawah layar (kaki layar y 1,3) DINAIIKKAN
+ *  jadi y 2,3 (tier terbawah tiang utama/ depan naik 1 m, buildRandom)
+ *  supaya garisnya jatuh DI ATAS kepala Raka, bukan melintasi wajah
+ *  (v2a: lensa 1,3 m -> garis di mulut/dagu; v2b: lensa 0,9 m -> Raka
+ *  mengecil + pita gelap baru di frame, terbukti s1-f15 v2b).
+ *  Kepala besar di tengah, kaleng di pinggul, mulut terbuka (lip-sync).
+ *  v2c: lensa DINAIKKAN 1,3 -> 1,6 m — pagar (puncak 1,08 m) dari lensa
+ *  1,3 m menutupi kaki Raka di bawah 0,55 m (terbukti v2c s1-f15:
+ *  Raka hanya 47% frame); dari 1,6 m kamera melihat MELEWATI pagar,
+ *  Raka terlihat 0-1,95 m = ~68% frame (dalam spec 60-70%), kaki layar
+ *  (y 2,3) tetap di ~17% frame, di atas kepala (32%), wajah bersih. */
+export const S1_CU = lowAngle([2.5, 0, 0.3], 3.6, 1.6, { azDeg: 0, lookY: 1.5, fov: 38, creep: 0.10 });
 // S2: crane turun dari bird's-eye ~9 m ke medium Franklin di buritan.
 // Kamera dari sisi UTARA (z negatif): -x (arah alur) = kanan-layar, jadi
 // tangan Franklin (prop "write", ke kanan-layar) menunjuk ke alur halus.
@@ -532,7 +566,7 @@ export const S1_CU = lowAngle([2.5, 0, 0.3], 4.1, 1.8, { azDeg: 0, lookY: 1.15, 
 // 8° off-axis, 11 m, ~10% frame, terbukti f200). Kapal kedua di (-19,7):
 // di dalam frame sepanjang S2 (9-12° off-axis) + di luar alur halus.
 export const S2_HIGH = { pos: [0, 7.5, -9] as V3, look: [-13, -1, 0] as V3, fov: 50 };
-export const S2_LOW = { pos: [-6.5, 2.0, -4.2] as V3, look: [-8.7, 1.0, -1.8] as V3, fov: 50 };
+export const S2_LOW = { pos: [-6.0, 2.3, -3.4] as V3, look: [-8.7, 1.2, -1.8] as V3, fov: 50 };
 export const S3_CAM = orbit3d([2.7, 0, 0.4], 5.2, 2.4, 30, 11.4, { startAzDeg: -25, lookY: 1.1, fov: 48 });
 // S3: orbit two-shot debat (PERBAIKAN cacat 3): duo digeser ke timur
 // (pusat [2,7,0,4]) supaya tiang utama (x 0) tidak membelah duo; kamera
@@ -540,8 +574,18 @@ export const S3_CAM = orbit3d([2.7, 0, 0.4], 5.2, 2.4, 30, 11.4, { startAzDeg: -
 // frame, rel jatuh di tulang kering (0,2 m), bukan di leher/wajah (v1:
 // orbit [0,0,0.5] r 5,5 h 1,8 — rel di leher + awak membelakangi kamera
 // di tengah debat + Raka kecil di kanan, terbukti f500).
-export const S4_HIGH = { pos: [60, 2.6, 31] as V3, look: [60, 1, 36.5] as V3, fov: 42 };
-export const S4_LOW = { pos: [60, 2.0, 33.8] as V3, look: [60, 0.3, 38.4] as V3, fov: 40 };
+// S4 v2b: Franklin berdiri di TIMUR kolam (x 64,7, kolam r 4,5 berpusat
+// 60,40): 0,2 m rumput antara kaki dan tepi air — cukup untuk terbaca
+// berdiri di rumput (bukan di kolam), dan sendok (mangkuk di x 64,1)
+// 0,4 m di atas air. v2a x 65: sendok hanya 0,1 m di atas air, di tepi.
+// ALASAN posisi timur: kamera S4 dari selatan menatap utara ->
+// kanan-layar = -x (BARAT); tangan "write" + sendok terulur ke
+// kanan-layar = ke BARAT = ke arah kolam HANYA bila Franklin di timur
+// kolam. v2a Franklin di barat (x 55): sendok terulur ke barat, MENJAUH
+// dari kolam (terbukti s4-f850). Kamera LOW menatap sendok + Franklin
+// (medium), HIGH wide rumput + kolam + semak.
+export const S4_HIGH = { pos: [63, 3.5, 31.5] as V3, look: [64.2, 0.6, 39] as V3, fov: 44 };
+export const S4_LOW = { pos: [64.7, 2.0, 34.8] as V3, look: [64.1, 0.9, 40] as V3, fov: 40 };
 // S5: tracking samping mengikuti Raka ke pagar (f958-1080), lalu whip ke
 // posisi tuang + pull-back ke wide kapal (f1080-1224). Kamera di sisi
 // SELATAN (z+, side "right", sideDist 3,0, eyeH 2,5, lookY 1,6): DEKAT +
@@ -556,12 +600,18 @@ export const S5_TRACK = trackingSide(
   (t: number) => { const p = rakaAt(958 + t * FPS); return [p[0], 0, p[2]] as V3; },
   1.4, 4.07, { dir: "x", sideDist: 3.0, side: "right", eyeH: 2.5, lookY: 1.6, fov: 46, lookAhead: 0.1 },
 );
-// TUANG (PERBAIKAN cacat 5 + s-1100): kamera rendah-dekat dari tenggara
-// [4,1.8,5] — Raka ~45% frame, rel di DADA (Raka berhenti 0,95 m dari
-// pagar), kaleng di pinggul jelas di bawah dagu, aliran terlihat melewati
-// pagar (v1 [6.5,2.2,3.5]: kaleng menutupi wajah + rel di leher + 40%
-// lambung, terbukti f1100-1102).
-export const S5_POUR = { pos: [4.0, 1.8, 5.0] as V3, look: [1.5, 1.1, 2.2] as V3, fov: 44 };
+// TUANG v2 (cacat 8): kamera dari TENGGARA [5,5,2,2,4,2] menatap Raka
+// di [2,5,1,9] — tiang utama (x 0) + riggingnya jatuh di KIRI Raka,
+// bukan melintasi wajah (v1 [4,1,8,5]: strut rigging hitam menembus
+// kepala, terbukti s5-f1100). Lalu TILT-DOWN + NAIK f1105-1165: kamera
+// naik ke 3,5 m sambil tatapan turun ke [2,5,0,2,3,0] — dari lensa
+// rendah TIDAK MUNGKIN melihat kepala Raka + percikan sekaligus (rentang
+// vertikal 58° > fov 44°); dari 3,5 m, kepala di tepi atas + pinggang +
+// aliran + percikan di tepi bawah SEMUA masuk frame (v2a: tilt dari
+// 2,2 m ke [2,5,0,1,3,3] -> Raka keluar frame seluruhnya, hanya lambung
+// + laut, terbukti s5-f1150). Baru pull-back ke wide.
+export const S5_POUR = { pos: [5.5, 2.2, 4.2] as V3, look: [2.5, 1.3, 1.9] as V3, fov: 44 };
+export const S5_POUR_TILT = { pos: [5.5, 3.5, 4.2] as V3, look: [2.5, 0.2, 2.6] as V3, fov: 44 }; // v2c: look z 3,0 -> 2,6 (ke arah Raka): v2b Raka terpotong tepi kanan saat tilt (terbukti s5-f1150)
 export const S5_WIDE = { pos: [7, 3.5, 11] as V3, look: [0.5, 0.8, 0] as V3, fov: 46 };
 // S6: zoom-through dari CU air (makro, kamera di atas air, JAUH dari lambung)
 // ke wide laut tenang di sekitar kapal. Makro v1 (3,-0,9,7,2) terlalu dekat
@@ -578,35 +628,34 @@ export const S5_WIDE = { pos: [7, 3.5, 11] as V3, look: [0.5, 0.8, 0] as V3, fov
 // pendek/tipis/redup/miring. Patch kini di tengah frame dikelilingi air,
 // leading edge terlihat.
 export const S6_MACRO = { pos: [3, 2.5, 8] as V3, look: [3, -2.05, 5.8] as V3, fov: 40 };
-export const S6_MACRO_CLOSE = { pos: [3, 1.0, 6.5] as V3, look: [3, -2.05, 5.8] as V3, fov: 40 };
+export const S6_MACRO_CLOSE = { pos: [3, 1.5, 7.2] as V3, look: [3, -2.05, 5.8] as V3, fov: 40 }; // v2d: [3,1,0,6,5] -> [3,1,5,7,2] (mundur + naik): v2c patch mengisi SELURUH frame (tanpa konteks) -> sekarang patch ~75% frame, laut kasar biru terlihat di tepi (kontras: air berminyak tenang vs laut bergelombang = inti mekanisme)
 export const S6_WIDE = { pos: [0, 3.5, 15] as V3, look: [0, 0, 0] as V3, fov: 46 };
 // S7a: pull-back pelan medium -> wide dek + laut tenang.
 export const S7A_CAM = pushIn3d([2, 0, 0.5], 5, 8.5, 5.23, { azDeg: 15, elevDeg: 15, lookY: 1.0, fov: 45 });
-// S7b: fly-over drone di atas sekoci -> kapal. TOP v1 (6,4,13): sekoci
-// 5,2 m memenuhi frame dan terpotong tepi -> terbaca seperti platform
-// datar, bukan perahu (terbukti still S7b f1760). v2 (6,7,18): sekoci
-// utuh tapi interior tidak terlihat (solid pisang). Sekarang (6,8.5,17):
-// sudut turun ~53° supaya interior sekoci BERONGGA (lantai + bangku)
-// terlihat, perahu ~86% lebar frame, papan + kaleng jelas.
+// S7b v2 (cacat 3): TOP tetap di atas sekoci (interior berongga +
+// papan "STORM OIL" terbaca), SHIP ditarik JAUH + TINGGI [4,10,18]
+// menatap [4,-1,5] — sekoci TETAP di frame bawah (bukan terpotong di
+// pojok, terbukti s7b-f1860) sementara dek + duo masuk frame atas.
+// v1 SHIP [0,5,15]: kapal 22 m memenuhi frame, sekoci keluar frame,
+// t=65 tanpa subjek.
 export const S7B_TOP = { pos: [6, 8.5, 17] as V3, look: [6, -2, 9] as V3, fov: 45 };
-export const S7B_SHIP = { pos: [0, 5, 15] as V3, look: [0, 0, 0] as V3, fov: 46 };
+export const S7B_SHIP = { pos: [4, 10, 18] as V3, look: [4, -1, 5] as V3, fov: 46 };
 // S7c: push-in lambat medium -> CU dua wajah.
 export const S7C_CAM = pushIn3d([2, 0, 0.5], 5, 3.6, 3.83, { azDeg: 0, elevDeg: 15, lookY: 1.0, fov: 40 });
-// S7d: crane naik pelan + REST DIAM f2137-2167.
-export const S7D_CRANE = craneUp([2, 0, 0], 2.5, 4.0, 1.47, { dist: 16, azDeg: 25, lookY: 1.0, fov: 45 });
+// S7d v2 (cacat 4): crane NAIK + JAUH — dist 27 m (v1: 16 m, kapal 22 m
+// memenuhi frame, duo ~12%, tanpa matahari, terbukti s7d-f2100; v2a:
+// 24 m, buritan masih terpotong di tepi kiri), tinggi 3 -> 7 m,
+// fov 44: kapal utuh + laut + langit + matahari di frame. Matahari via
+// sunDiscAz/sunDiscEl di SHOTS (cakram saja;
+ // cahaya tetap dari az 135 supaya dek tidak backlit gelap).
+export const S7D_CRANE = craneUp([2, 0, 0], 3.0, 7.0, 1.47, { dist: 30, azDeg: 25, lookY: 1.0, fov: 44 }); // v2c: dist 27 -> 30 — v2b buritan terpotong tepi kiri (lebar frame di 27 m = 21,8 m < kapal 24 m); 30 m -> 24,2 m, kapal utuh
 
 export const S1_CAM = toCamFn((u: number) => {
-  // HOOK-FIRST (pelajaran Drain gate f50: fly-down bikin Raka cuma 20%
-  // frame di f50 — hook gagal). CU besar f0-30 (Raka ~64%, wajah + kaleng
-  // terbaca dalam 1 dtk), lalu reveal ke wide dek f30-113 (badai + barel +
-  // tiang di belakang). Raka tetap di frame (carry).
-  const g = smooth((u * 113 - 30) / 83);
-  const c = S1_CU(u); const h = S1_HIGH(u);
-  return {
-    pos: [c.pos[0] + (h.pos[0] - c.pos[0]) * g, c.pos[1] + (h.pos[1] - c.pos[1]) * g, c.pos[2] + (h.pos[2] - c.pos[2]) * g] as V3,
-    look: [c.look[0] + (h.look[0] - c.look[0]) * g, c.look[1] + (h.look[1] - c.look[1]) * g, c.look[2] + (h.look[2] - c.look[2]) * g] as V3,
-    fov: c.fov + (h.fov - c.fov) * g,
-  };
+  // HOOK v2: CU MURNI ditahan 113 frame penuh (slow push-in creep 10%).
+  // Reveal ke HIGH DICABUT — v1 reveal mulai f30 membuat Raka menyusut
+  // ke ~25-34% di t=2-3 (terbukti hook-f60 + f-hook-2s). Raka ~65%
+  // sepanjang hook, wajah + kaleng terbaca dalam 1 detik.
+  return S1_CU(u);
 }, 0, 113);
 export const S2_CAM = toCamFn((u: number) => {
   // Ease DIPERCEPAT (cacat 4): g = 1-(1-u)^1,6 — Franklin sudah ~50% di
@@ -631,7 +680,8 @@ export const S4_CAM = toCamFn((u: number) => {
 }, 704, 247);
 export const S5_CAM = toCamFn((u: number) => {
   // f958-1080 tracking (u 0..0,457), f1080-1105 whip ke posisi tuang
-  // (u 0,457..0,55, expoInOut), f1105-1224 pull-back ke wide (u 0,55..1).
+  // (u 0,457..0,55, expoInOut), f1105-1165 TILT-DOWN tuang -> aliran +
+  // percikan + sheen (u 0,55..0,774), f1165-1224 pull-back ke wide.
   const f = 958 + u * 266;
   if (f < 1080) {
     const uu = clamp01((f - 958) / 122);
@@ -646,8 +696,17 @@ export const S5_CAM = toCamFn((u: number) => {
       fov: a.fov + (b.fov - a.fov) * g,
     };
   }
-  const g = smooth((f - 1105) / 119);
-  const a = S5_POUR, b = S5_WIDE;
+  if (f < 1165) {
+    const g = smooth((f - 1105) / 60);
+    const a = S5_POUR, b = S5_POUR_TILT;
+    return {
+      pos: [a.pos[0] + (b.pos[0] - a.pos[0]) * g, a.pos[1] + (b.pos[1] - a.pos[1]) * g, a.pos[2] + (b.pos[2] - a.pos[2]) * g] as V3,
+      look: [a.look[0] + (b.look[0] - a.look[0]) * g, a.look[1] + (b.look[1] - a.look[1]) * g, a.look[2] + (b.look[2] - a.look[2]) * g] as V3,
+      fov: a.fov + (b.fov - a.fov) * g,
+    };
+  }
+  const g = smooth((f - 1165) / 59);
+  const a = S5_POUR_TILT, b = S5_WIDE;
   return {
     pos: [a.pos[0] + (b.pos[0] - a.pos[0]) * g, a.pos[1] + (b.pos[1] - a.pos[1]) * g, a.pos[2] + (b.pos[2] - a.pos[2]) * g] as V3,
     look: [a.look[0] + (b.look[0] - a.look[0]) * g, a.look[1] + (b.look[1] - a.look[1]) * g, a.look[2] + (b.look[2] - a.look[2]) * g] as V3,
@@ -709,16 +768,16 @@ export const camAt = (f: number): { pos: V3; look: V3; fov: number } => {
 export const keyEnd = (f: number): { pos: V3; look: V3; fov: number } => camAt(f);
 export const SHAKES: Record<number, number> = { 5: LIGHTNING_F };
 export const ANGLE_PLAN: { shot: number; angle: string; move: string; curve: string; target: V3; start: V3; end: V3; fov: number; inFrame: string; carry: string; concept: string }[] = [
-  { shot: 1, angle: "low", move: "close-up + crane-up reveal", curve: "sineInOut, hold CU f0-30 lalu glide", target: [2.5, 0.95, 0.3], start: [2.5, 1.0, 3.8], end: [4, 3, 8.5], fov: 38, inFrame: "Raka close-up 65% di f0 (hook), lalu dek + badai + barel terbuka di belakangnya", carry: "Raka + kaleng minyak — hook besar jadi jangkar tiap shot berikut", concept: "Wajah dulu, badai kemudian: pelaut membawa minyak ke tengah badai" },
-  { shot: 2, angle: "high", move: "crane-down (bird's-eye ~9 m → medium Franklin)", curve: "ease dipercepat 1-(1-u)^1,6 (Franklin ~50% di tengah crane)", target: [-8.7, 1, -1.8], start: [0, 7.5, -9], end: [-6.5, 2.0, -4.2], fov: 50, inFrame: "Franklin medium di buritan menunjuk alur halus + kapal kedua di kejauhan (kiri frame, sepanjang S2)", carry: "Kapal + laut (lokasi sama) — kamera turun dari langit ke buritan", concept: "Dari atas awan turun ke buritan: laut di belakang kapal anehnya tenang" },
+  { shot: 1, angle: "low", move: "close-up ditahan (slow push-in, tanpa reveal)", curve: "creep 10% sepanjang shot", target: [2.5, 1.5, 0.3], start: [2.5, 1.6, 3.9], end: [2.5, 1.6, 3.54], fov: 38, inFrame: "Raka close-up 65-70% sepanjang hook, wajah + kaleng terbaca dalam 1 dtk, kaki layar di atas kepala (bukan wajah)", carry: "Raka + kaleng minyak — hook besar jadi jangkar tiap shot berikut", concept: "Wajah dulu, badai kemudian: pelaut membawa minyak ke tengah badai" },
+  { shot: 2, angle: "high", move: "crane-down (bird's-eye ~9 m → medium Franklin)", curve: "ease dipercepat 1-(1-u)^1,6 (Franklin ~50% di tengah crane)", target: [-8.7, 1.2, -1.8], start: [0, 7.5, -9], end: [-6.0, 2.3, -3.4], fov: 50, inFrame: "Franklin medium di buritan menunjuk alur halus + kapal kedua di kejauhan (kiri frame, sepanjang S2)", carry: "Kapal + laut (lokasi sama) — kamera turun dari langit ke buritan", concept: "Dari atas awan turun ke buritan: laut di belakang kapal anehnya tenang" },
   { shot: 3, angle: "eye", move: "orbit 30°", curve: "sineInOut + lookAhead 0,1 dtk (chase)", target: [2.7, 1.1, 0.4], start: [0.5, 2.4, 5.11], end: [3.15, 2.4, 5.58], fov: 48, inFrame: "Raka + Tommy two-shot medium (duo 75% lebar frame), kaleng di pinggul Raka, rel di bawah kaki, tiang tidak membelah duo", carry: "Raka + Tommy (duo) dari S2 berjalan ke tengah dek untuk debat", concept: "Dua kepala beradu di dek yang bergoyang: minyak melawan badai?" },
-  { shot: 4, angle: "eye", move: "push-in + tilt down (medium Franklin → CU sendok + cermin air)", curve: "sineInOut", target: [60, 0.3, 38.4], start: [60, 2.6, 31], end: [60, 2.0, 33.8], fov: 40, inFrame: "Sendok + tangan Franklin + pantulan cermin kolam yang tenang", carry: "Kaleng/sendok minyak (prop sama) — cutaway kolam Inggris", concept: "Satu sendok teh, setengah acre tenang: bukti di kolam kecil" },
-  { shot: 5, angle: "eye", move: "tracking samping + whip ke pagar + pull-back wide", curve: "sineInOut (tracking) + expoInOut (whip) + sineInOut (pull-back)", target: [1.5, 1.1, 1.9], start: [-3, 2.5, 3.8], end: [7, 3.5, 11], fov: 46, inFrame: "Raka besar di frame (53%), kaleng di pinggul + aliran melewati pagar, rel di kaki, bawah frame dek (bukan lambung)", carry: "Raka + kaleng minyak + kapal — badai memuncak di tempat yang sama", concept: "Perintah kapten, satu tuangan: minyak melawan ombak yang pecah" },
+  { shot: 4, angle: "eye", move: "push-in + tilt down (medium Franklin → CU sendok + cermin air)", curve: "sineInOut", target: [64.1, 0.9, 40], start: [63, 3.5, 31.5], end: [64.7, 2.0, 34.8], fov: 40, inFrame: "Franklin di rumput timur kolam (0,2 m dari air) + sendok 0,4 m di atas cermin kolam + pantulan tenang", carry: "Kaleng/sendok minyak (prop sama) — cutaway kolam Inggris", concept: "Satu sendok teh, setengah acre tenang: bukti di kolam kecil" },
+  { shot: 5, angle: "eye", move: "tracking samping + whip ke pagar + tilt-down tuang + pull-back wide", curve: "sineInOut (tracking) + expoInOut (whip) + sineInOut (tilt + pull-back)", target: [2.5, 1.3, 1.9], start: [-2.5, 2.5, 3.8], end: [7, 3.5, 11], fov: 46, inFrame: "Raka besar di frame (53%), tuang di x 2,5 (rigging di kiri wajah) + aliran + percikan + sheen terlihat saat tilt-down, rel di dada", carry: "Raka + kaleng minyak + kapal — badai memuncak di tempat yang sama", concept: "Perintah kapten, satu tuangan: minyak melawan ombak yang pecah" },
   { shot: 6, angle: "high", move: "push-in makro (mendekat ke air) lalu pull-back wide laut", curve: "sineInOut (push-in) + sineInOut (pull-back)", target: [3, -2.05, 5.8], start: [3, 2.5, 8], end: [0, 3.5, 15], fov: 40, inFrame: "Makro push-in: hanya air + sheen tipis + garis angin lembut (tahan sampai f1400), baru pull-back ke wide laut", carry: "Permukaan air (subjek sama) — dari makro ke wide laut tenang", concept: "Sedekat molekul: lapisan tipis menyetrika riak, angin kehilangan cengkeraman" },
   { shot: 7, angle: "eye", move: "pull-back pelan (medium → wide dek + laut tenang)", curve: "sineInOut", target: [2, 1.0, 0.5], start: [3.25, 2.29, 5.17], end: [4.13, 3.20, 8.43], fov: 45, inFrame: "Duo di timur dek (tiang tidak membelah), laut tenang berkilau + langit cerah", carry: "Laut tenang + duo — badai pergi, minyak tinggal", concept: "Luckily / Unluckily: laut tenang, badai tetap badai" },
-  { shot: 8, angle: "high", move: "fly-over drone (atas sekoci → kapal)", curve: "cubicInOut", target: [6, -2, 9], start: [6, 8.5, 17], end: [0, 5, 15], fov: 45, inFrame: "Sekoci berongga (interior + bangku + lantai terlihat dari atas) + papan STORM OIL + kaleng di bangku + sheen tipis", carry: "Sekoci + kaleng minyak — hukum 1894 sampai 1998", concept: "Dari kapal ke sekoci: dua ribu tahun kepercayaan, ditulis jadi hukum" },
+  { shot: 8, angle: "high", move: "fly-over drone (atas sekoci → kapal, sekoci tetap di frame bawah)", curve: "cubicInOut", target: [6, -2, 9], start: [6, 8.5, 17], end: [4, 10, 18], fov: 46, inFrame: "Sekoci berongga (interior + bangku + lantai terlihat dari atas) + papan STORM OIL + kaleng di bangku + dek + duo di frame atas", carry: "Sekoci + kaleng minyak — hukum 1894 sampai 1998", concept: "Dari kapal ke sekoci: dua ribu tahun kepercayaan, ditulis jadi hukum" },
   { shot: 9, angle: "eye", move: "push-in lambat (medium → CU dua wajah)", curve: "sineInOut", target: [2, 1.0, 0.5], start: [2, 2.29, 5.33], end: [2, 1.93, 3.98], fov: 40, inFrame: "Kedua wajah + senyum Raka", carry: "Duo (wajah) — debat penutup sup vs sains", concept: "Sup atau sains? Dua wajah, satu jawaban" },
-  { shot: 10, angle: "high", move: "crane-up pelan + REST DIAM f2137-2167", curve: "sineInOut, lalu NOL (rest)", target: [2, 1.0, 0], start: [8.76, 2.5, 14.5], end: [8.76, 4.0, 14.5], fov: 45, inFrame: "Kapal utuh + matahari + laut tenang", carry: "Kapal + laut tenang — berlayar ke matahari, lalu diam", concept: "Kapal berlayar tenang ke matahari — lalu kamera diam, cerita selesai" },
+  { shot: 10, angle: "high", move: "crane-up pelan + REST DIAM f2137-2167", curve: "sineInOut, lalu NOL (rest)", target: [2, 1.0, 0], start: [14.7, 3.0, 27.2], end: [14.7, 7.0, 27.2], fov: 44, inFrame: "Kapal utuh (dist 30 m) + matahari kecil (sunDiscAz -11, el 10, celah langit kiri atas) + laut tenang", carry: "Kapal + laut tenang — berlayar ke matahari, lalu diam", concept: "Kapal berlayar tenang ke matahari — lalu kamera diam, cerita selesai" },
 ];
 export const BEATS: Beat[] = [
   { id: 1, kind: "hook" }, { id: 2, kind: "establishing" }, { id: 3, kind: "emosi" },

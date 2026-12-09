@@ -34,8 +34,13 @@ export type ShipSet = {
   oilCanGroup: THREE.Group; oilCanLifeboat: THREE.Group; spoonGroup: THREE.Group;
   pourStream: THREE.Mesh; pourSplash: THREE.Mesh;
   sheenPond: THREE.Mesh; sheenPour: THREE.Mesh; sheenMacro: THREE.Mesh; sheenCalm: THREE.Mesh;
+  /** Patch riak makro S6 (v2): bidang air bertekstur di (3,-1,98,5,8) +
+   *  materialnya (offset digeser world.ts supaya air bergerak). */
+  macroWater: THREE.Mesh; macroWaterMat: THREE.MeshStandardMaterial;
   windStreaks: THREE.Mesh[];
   foamPatches: THREE.Mesh[]; spray: THREE.Mesh[];
+  /** Ombak pecah di pagar S5 (v2): 6 gumpal buih di (x 1..4, z 2,95). */
+  crashSpray: THREE.Mesh[];
   farShipGroup: THREE.Group;
   boardMesh: THREE.Mesh;
   /** grup DALAM sekoci (posisi dunia 6,-2,1,9) — dipakai world.ts untuk
@@ -74,36 +79,40 @@ const strut = (mat: THREE.Material, a: [number, number, number], b: [number, num
   return m;
 };
 
-/** Layar kain krem (PERBAIKAN cacat 5c): kain sungguhan, BUKAN kertas
- *  grafik — v1 garis jahitan solid #ddd2b8 tiap 64/85 px terbaca grid
- *  putih polos (terbukti S1 f15/f100, S3 f500, S7a f1650). Sekarang:
- *  gradasi vertikal hangat (atas terang, bawah teduh) + tint per panel
- *  ±3-5% + 6 pita lipatan vertikal lembut (kain mengembang) + jahitan
- *  PUTUS-PUTUS alpha rendah (bukan garis solid) + highlight billow lembut
- *  di tengah. Tekstur 1024² (RepeatWrapping — gradasi dibuat halus supaya
- *  tiling tiap 1 m di jib/staysail tidak kentara). */
+/** Layar kain krem (foto 01 — tall ship badai): putih/krem membusung,
+ *  SEAM PANEL HORIZONTAL saja, lipatan lembut, lawan langit badai abu
+ *  gelap. PERBAIKAN v2 (cacat 5): garis PUTUS-PUTUS + grid vertikal
+ *  DIHAPUS TOTAL — v1: setLineDash([10,8]) tiap 128 px (= tiap 12,5 cm
+ *  di dunia, karena tekstur tiling 1 m) membentuk grid putus-putus di
+ *  seluruh layar + garis horizontal jatuh setinggi mata Raka (terbukti
+ *  hook-f60, s1-f15, v5-s-500, s7d-f2100). Sekarang: seam horizontal
+ *  SOLID lembut tiap 512 px (= 0,5 m, skala panel kain asli, ikut
+ *  ref 01), tint per pita horizontal ±3%, 4 lipatan vertikal gradien
+ *  lembut alpha 0,12. Tekstur 1024² (RepeatWrapping — gradasi dibuat
+ *  halus supaya tiling tiap 1 m di jib/staysail tidak kentara). */
 const sailTex = () => ctex("ssSail", 1024, 1024, (g) => {
   // gradasi vertikal hangat: kain diterangi matahari dari atas
   const gr = g.createLinearGradient(0, 0, 0, 1024);
   gr.addColorStop(0, "#f7f0dd"); gr.addColorStop(0.55, "#efe6cd"); gr.addColorStop(1, "#e6dac0");
   g.fillStyle = gr; g.fillRect(0, 0, 1024, 1024);
-  // variasi tint per panel kain (panel vertikal tiap 128 px, ±3-5%)
-  for (let x = 0, i = 0; x < 1024; x += 128, i++) {
+  // variasi tint per pita kain HORIZONTAL (tiap 512 px = 0,5 m, ±3%)
+  for (let y = 0, i = 0; y < 1024; y += 512, i++) {
     g.fillStyle = `rgba(120,95,50,${i % 2 === 0 ? 0.03 : 0.05})`;
-    g.fillRect(x, 0, 128, 1024);
+    g.fillRect(0, y, 1024, 512);
   }
-  // lipatan vertikal lembut (kain mengembang): pita sinus alpha ~0,08
-  for (let i = 0; i < 6; i++) {
-    const x0 = 90 + i * 160;
-    const lg = g.createLinearGradient(x0 - 40, 0, x0 + 40, 0);
-    lg.addColorStop(0, "rgba(90,70,40,0)"); lg.addColorStop(0.5, "rgba(90,70,40,0.08)"); lg.addColorStop(1, "rgba(90,70,40,0)");
-    g.fillStyle = lg; g.fillRect(x0 - 40, 0, 80, 1024);
+  // lipatan vertikal lembut (kain mengembang): pita gradien alpha ~0,12
+  for (let i = 0; i < 4; i++) {
+    const x0 = 130 + i * 250;
+    const lg = g.createLinearGradient(x0 - 60, 0, x0 + 60, 0);
+    lg.addColorStop(0, "rgba(90,70,40,0)"); lg.addColorStop(0.5, "rgba(90,70,40,0.12)"); lg.addColorStop(1, "rgba(90,70,40,0)");
+    g.fillStyle = lg; g.fillRect(x0 - 60, 0, 120, 1024);
   }
-  // jahitan: garis PUTUS-PUTUS sangat lembut (bukan grid solid)
-  g.strokeStyle = "rgba(120,100,60,0.22)"; g.lineWidth = 2; g.setLineDash([10, 8]);
-  for (let y = 128; y < 1024; y += 128) { g.beginPath(); g.moveTo(0, y); g.lineTo(1024, y); g.stroke(); }
-  for (let x = 128; x < 1024; x += 128) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 1024); g.stroke(); }
-  g.setLineDash([]);
+  // seam panel HORIZONTAL solid lembut (bukan putus-putus, bukan vertikal)
+  g.strokeStyle = "rgba(120,100,60,0.28)"; g.lineWidth = 3;
+  for (let y = 512; y < 1024; y += 512) { g.beginPath(); g.moveTo(0, y); g.lineTo(1024, y); g.stroke(); }
+  // bayangan lembut tepat di bawah tiap seam (lipatan kain)
+  g.strokeStyle = "rgba(90,70,40,0.10)"; g.lineWidth = 8;
+  for (let y = 512; y < 1024; y += 512) { g.beginPath(); g.moveTo(0, y + 6); g.lineTo(1024, y + 6); g.stroke(); }
   // highlight billow lembut di tengah (kain mengembang ke arah kamera)
   const bg = g.createRadialGradient(512, 512, 50, 512, 512, 480);
   bg.addColorStop(0, "rgba(255,250,235,0.18)"); bg.addColorStop(1, "rgba(255,250,235,0)");
@@ -173,6 +182,118 @@ const sheenTex = () => ctex("ssSheen", 512, 512, (g, r) => {
   const edge = g.createRadialGradient(256, 256, 180, 256, 256, 256);
   edge.addColorStop(0, "rgba(0,0,0,1)"); edge.addColorStop(0.85, "rgba(0,0,0,1)"); edge.addColorStop(1, "rgba(0,0,0,0)");
   g.fillStyle = edge; g.fillRect(0, 0, 512, 512);
+  g.globalCompositeOperation = "source-over";
+});
+/** Sheen MAKRO (foto 03, v2): film minyak marmer VIVID skala KECIL —
+ *  banyak blob kecil (10-60 px) + swirl rapat, leading edge pucat.
+ *  v1/v2: sheenTex blob raksasa (30-120 px, 16 buah) + swirl samar ->
+ *  di makro terbaca blur abstrak biru/ungu, bukan film minyak (terbukti
+ *  s6-f1350 + s6-f1440 + v5-s-1400). Tekstur ini HANYA untuk disc makro
+ *  (r 2,0) dengan opasitas tinggi; disc lain pakai sheenTex / sheenTexCalm. */
+const sheenTexMacro = () => ctex("ssSheenMacro", 512, 512, (g, r) => {
+  g.clearRect(0, 0, 512, 512);
+  // v2d: warna PASTEL + alpha rendah (0,30) + 26 blob — v2c: 60 blob
+  // jenuh alpha 0,70 (magenta/ungu/teal neon) -> di makro full-frame
+  // terbaca sup neon psikedelik, bukan film minyak tipis (terbukti
+  // s6-f1350 v2c). Film minyak nyata = warna interferensi PUCAT
+  // (emas pucat, pink pucat, biru pucat) di atas air biru — tint halus.
+  const cols = ["#e8d89a", "#e8b8d0", "#a8c8e8", "#b8e0c8", "#c8b8e8", "#e8c8a0"];
+  for (let i = 0; i < 26; i++) {
+    const x = 256 + (r() - 0.5) * 480, y = 256 + (r() - 0.5) * 480, rad = 10 + r() * 50;
+    const gr = g.createRadialGradient(x, y, 0, x, y, rad);
+    const c = cols[Math.floor(r() * cols.length)];
+    gr.addColorStop(0, c + "4d");
+    gr.addColorStop(1, c + "00");
+    g.fillStyle = gr;
+    g.beginPath(); g.arc(x, y, rad, 0, Math.PI * 2); g.fill();
+  }
+  // swirl marmer rapat (garis melengkung tipis, alpha 0,20)
+  g.strokeStyle = "rgba(255,245,220,0.20)"; g.lineWidth = 1.5;
+  for (let i = 0; i < 22; i++) {
+    g.beginPath();
+    const cx = 256 + (r() - 0.5) * 380, cy = 256 + (r() - 0.5) * 380;
+    g.arc(cx, cy, 15 + r() * 70, r() * Math.PI * 2, r() * Math.PI * 2 + 1.2 + r() * 2.2);
+    g.stroke();
+  }
+  // leading edge pucat: busur terang di tepi film
+  g.strokeStyle = "rgba(255,250,230,0.5)"; g.lineWidth = 4;
+  g.beginPath(); g.arc(256, 256, 225, Math.PI * 1.05, Math.PI * 1.75); g.stroke();
+  // tepi disc MEMUDAR (destination-in)
+  g.globalCompositeOperation = "destination-in";
+  const edge = g.createRadialGradient(256, 256, 180, 256, 256, 256);
+  edge.addColorStop(0, "rgba(0,0,0,1)"); edge.addColorStop(0.85, "rgba(0,0,0,1)"); edge.addColorStop(1, "rgba(0,0,0,0)");
+  g.fillStyle = edge; g.fillRect(0, 0, 512, 512);
+  g.globalCompositeOperation = "source-over";
+});
+/** Sheen TENANG (v2): kilau emas pucat SANGAT redup — v1: sheenTex pelangi
+ *  jenuh di disc calm r5 terbaca blob ungu di air tenang (terbukti
+ *  s7b-f1860 + s7d-f2100: noda ungu di bawah kapal). Hanya untuk disc calm. */
+const sheenTexCalm = () => ctex("ssSheenCalm", 512, 512, (g, r) => {
+  g.clearRect(0, 0, 512, 512);
+  for (let i = 0; i < 10; i++) {
+    const x = 256 + (r() - 0.5) * 360, y = 256 + (r() - 0.5) * 360, rad = 40 + r() * 80;
+    const gr = g.createRadialGradient(x, y, 0, x, y, rad);
+    gr.addColorStop(0, "rgba(216,184,58,0.35)");
+    gr.addColorStop(0.6, "rgba(240,230,200,0.15)");
+    gr.addColorStop(1, "rgba(240,230,200,0)");
+    g.fillStyle = gr;
+    g.beginPath(); g.arc(x, y, rad, 0, Math.PI * 2); g.fill();
+  }
+  g.globalCompositeOperation = "destination-in";
+  const edge = g.createRadialGradient(256, 256, 180, 256, 256, 256);
+  edge.addColorStop(0, "rgba(0,0,0,1)"); edge.addColorStop(0.85, "rgba(0,0,0,1)"); edge.addColorStop(1, "rgba(0,0,0,0)");
+  g.fillStyle = edge; g.fillRect(0, 0, 512, 512);
+  g.globalCompositeOperation = "source-over";
+});
+/** Riak makro (v2, cacat 2): permukaan air jarak dekat — BANYAK cincin
+ *  riak halus (garis 1-2 px) + busur wavelet + lekuk gelap, di atas dasar
+ *  biru gelap bergradasi. v1: laut vertex sinus panjang gelombang ~50 m
+ *  -> datar di skala makro + sheen blur -> void biru (terbukti s6-f1350).
+ *  Patch ini (r 2,3 di (3,-1,98,5,8)) memberi air STRUKTUR yang terbaca;
+ *  tepi memudar supaya menyatu dengan laut. */
+const macroRippleTex = () => ctex("ssMacroRipple", 1024, 1024, (g, r) => {
+  // v2e: dasar DITERANGKAN LAGI (#3a7a9e tengah, #1e4a6e tepi) — v2d
+  // dasar #16384e hampir hitam -> frame terbaca void gelap, bukan air
+  // (terbukti s6-f1350 v2d). Air badai harus terbaca BIRU seperti laut
+  // di shot lain (#2a6aa8).
+  const gr = g.createRadialGradient(512, 512, 50, 512, 512, 720);
+  gr.addColorStop(0, "#3a7a9e"); gr.addColorStop(0.55, "#2a6a8e"); gr.addColorStop(1, "#1e4a6e");
+  g.fillStyle = gr; g.fillRect(0, 0, 1024, 1024);
+  // bercak cahaya besar (pantul langit badai di air)
+  for (let i = 0; i < 8; i++) {
+    const x = 100 + r() * 800, y = 100 + r() * 800, rad = 90 + r() * 160;
+    const lg = g.createRadialGradient(x, y, 0, x, y, rad);
+    lg.addColorStop(0, "rgba(140,180,210,0.16)"); lg.addColorStop(1, "rgba(140,180,210,0)");
+    g.fillStyle = lg; g.beginPath(); g.arc(x, y, rad, 0, Math.PI * 2); g.fill();
+  }
+  // cincin riak halus (v2e: 64 -> 24, LEBIH BESAR + LEBIH REDUP — v2d
+  // 64 cincin kecil rapat alpha 0,25-0,5 terbaca coretan abstrak, bukan
+  // riak air (terbukti s6-f1350 v2d). Riak nyata = sedikit, besar, samar.)
+  for (let i = 0; i < 24; i++) {
+    const cx = 512 + (r() - 0.5) * 700, cy = 512 + (r() - 0.5) * 700;
+    const rad = 40 + r() * 280;
+    const a0 = r() * Math.PI * 2, a1 = a0 + 0.8 + r() * 2.4;
+    g.strokeStyle = `rgba(200,225,245,${0.15 + r() * 0.15})`; g.lineWidth = 1.5 + r() * 1.5;
+    g.beginPath(); g.arc(cx, cy, rad, a0, a1); g.stroke();
+  }
+  // wavelet pendek (v2e: 60 -> 30, alpha diturunkan)
+  for (let i = 0; i < 30; i++) {
+    const x = 60 + r() * 900, y = 60 + r() * 900, len = 12 + r() * 40, ang = r() * Math.PI;
+    g.strokeStyle = `rgba(210,230,250,${0.10 + r() * 0.15})`; g.lineWidth = 1.5;
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(ang) * len, y + Math.sin(ang) * len); g.stroke();
+  }
+  // lekuk gelap (palung riak)
+  for (let i = 0; i < 24; i++) {
+    const cx = 512 + (r() - 0.5) * 700, cy = 512 + (r() - 0.5) * 700;
+    const rad = 20 + r() * 160;
+    g.strokeStyle = `rgba(8,20,35,${0.2 + r() * 0.2})`; g.lineWidth = 2 + r() * 2;
+    g.beginPath(); g.arc(cx, cy, rad, r() * Math.PI * 2, r() * Math.PI * 2 + 1 + r() * 2); g.stroke();
+  }
+  // tepi patch MEMUDAR (destination-in)
+  g.globalCompositeOperation = "destination-in";
+  const edge = g.createRadialGradient(512, 512, 300, 512, 512, 512);
+  edge.addColorStop(0, "rgba(0,0,0,1)"); edge.addColorStop(0.75, "rgba(0,0,0,1)"); edge.addColorStop(1, "rgba(0,0,0,0)");
+  g.fillStyle = edge; g.fillRect(0, 0, 1024, 1024);
   g.globalCompositeOperation = "source-over";
 });
 /** Papan "STORM OIL" (diegetik, S7b): "STORM OIL" 900 150px ≈ 810px —
@@ -415,7 +536,17 @@ export const buildShip = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): Shi
     deck.rotation.x = -Math.PI / 2; deck.position.set(0, 0.18, 0); deck.receiveShadow = true;
     shipGroup.add(deck);
     // buritan terangkat (stern castle) + haluan terangkat (forecastle)
+    // v2: kastil diberi jendela + trim atap — v1 kotak cokelat polos
+    // terbaca peti datar (terbukti v5-s-200). Franklin berdiri di atasnya
+    // (y 1,05) — trim tipis 0,08 m tidak mengangkat kakinya.
     shipGroup.add(box(woodM, 2.5, 0.9, 4.4, -9.75, 0.6, 0));
+    shipGroup.add(box(woodDarkM, 2.6, 0.08, 4.5, -9.75, 1.08, 0)); // trim atap
+    for (const wx of [-10.5, -9.75, -9.0]) {
+      shipGroup.add(box(hullM, 0.35, 0.45, 0.03, wx, 0.65, 2.21)); // jendela selatan
+      shipGroup.add(box(hullM, 0.35, 0.45, 0.03, wx, 0.65, -2.21)); // jendela utara
+    }
+    shipGroup.add(box(hullM, 0.03, 0.45, 0.35, -11.02, 0.65, -0.8)); // jendela barat
+    shipGroup.add(box(hullM, 0.03, 0.45, 0.35, -11.02, 0.65, 0.8));
     shipGroup.add(box(woodM, 2, 0.5, 4.2, 9.8, 0.42, 0));
     // pagar dek (railing): tiang + rel atas di kedua sisi
     for (const z of [-2.85, 2.85]) {
@@ -455,8 +586,13 @@ export const buildShip = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): Shi
       shipGroup.add(sail);
     }
   };
-  buildMast(0, 13, [[11.5, 4.5, 2.8], [8.5, 6, 3.2], [5, 7, 3.6]]);
-  buildMast(7.5, 12, [[10.5, 4, 2.6], [7.5, 5.5, 3], [4.5, 6.5, 3.4]]);
+  // v2c (cacat 1): tier TERBAWAH tiang utama + depan DINAIKKAN 1 m
+  // (utama 5 -> 6, depan 4,5 -> 5,5) — kaki layar terbawah kini y 2,3 /
+  // 2,0 (bukan 1,3 / 1,0 = setinggi dagu/mulut Raka): garis kaki layar
+  // jatuh DI ATAS kepala Raka di hook + awak di bawah kaki layar jadi
+  // terlihat utuh di semua shot dek (bukan tersembunyi di balik layar).
+  buildMast(0, 13, [[11.5, 4.5, 2.8], [8.5, 6, 3.2], [6, 7, 3.6]]);
+  buildMast(7.5, 12, [[10.5, 4, 2.6], [7.5, 5.5, 3], [5.5, 6.5, 3.4]]);
   buildMast(-7.5, 11, [[9.5, 3.5, 2.4], [6.5, 5, 2.8]]);
   // jib segitiga di haluan + staysail antar tiang
   const jib = triSail([13.0, 2.0], [7.5, 11.5], [9.5, 0.6], sailM);
@@ -469,14 +605,18 @@ export const buildShip = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): Shi
   const flag = new THREE.Mesh(new THREE.ShapeGeometry(flagShape), flagM);
   flag.position.set(0, 16.6, 0); flag.castShadow = false;
   shipGroup.add(flag);
-  // rigging: tali-temali dari puncak tiang ke haluan/buritan/dek
+  // rigging: tali-temali dari puncak tiang ke haluan/buritan/dek.
+  // v2 (cacat 8): strut dek mendarat di x±4 (bukan ±1,5) — strut ke
+  // [±1,5, 0,2, ±2,3] melintasi wajah Raka saat tuang di x 1,5-2,5
+  // (terbukti s5-f1100: garis hitam menembus kepala). Di x±4 strut
+  // jatuh di luar jalur jalan + di luar garis pandang tuang/debat.
   for (const [x, y] of [[0, 16.9], [7.5, 15.6], [-7.5, 14.3]] as [number, number][]) {
     shipGroup.add(strut(rigM, [x, y, 0], [11, 0.9, 0], 0.02));
     shipGroup.add(strut(rigM, [x, y, 0], [-11, 0.6, 0], 0.02));
-    shipGroup.add(strut(rigM, [x, y, 0], [x + 1.5, 0.2, 2.3], 0.018));
-    shipGroup.add(strut(rigM, [x, y, 0], [x - 1.5, 0.2, 2.3], 0.018));
-    shipGroup.add(strut(rigM, [x, y, 0], [x + 1.5, 0.2, -2.3], 0.018));
-    shipGroup.add(strut(rigM, [x, y, 0], [x - 1.5, 0.2, -2.3], 0.018));
+    shipGroup.add(strut(rigM, [x, y, 0], [x + 4, 0.2, 2.3], 0.018));
+    shipGroup.add(strut(rigM, [x, y, 0], [x - 4, 0.2, 2.3], 0.018));
+    shipGroup.add(strut(rigM, [x, y, 0], [x + 4, 0.2, -2.3], 0.018));
+    shipGroup.add(strut(rigM, [x, y, 0], [x - 4, 0.2, -2.3], 0.018));
   }
 
   // ================= RODA KEMUDI (helm) di buritan =================
@@ -565,22 +705,37 @@ export const buildShip = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): Shi
     oceanGroup.add(s);
     spray.push(s);
   }
+  // OMBAK PECAH di pagar S5 (v2, cacat 8): 6 gumpal buih putih di tepi
+  // pagar dekat titik tuang (x 1..4, z 2,95) — air pecah melewati pagar
+  // saat badai (v1: laut pita biru datar, tanpa ombak pecah di dek,
+  // terbukti sc-t27). Digereakkan world.ts (hanya f958-1224). v2b: 0,55 m
+  // + menempel garis air (y -0,8..0) — v2a 0,9 m melayang di udara
+  // terbaca awan putih besar (terbukti s5-f1150).
+  const crashSpray: THREE.Mesh[] = [];
+  const crashMat = new THREE.MeshBasicMaterial({ map: foamTex(), color: "#ffffff", transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide });
+  for (let i = 0; i < 6; i++) {
+    const c = new THREE.Mesh(new THREE.PlaneGeometry(0.55, 0.55), crashMat);
+    c.position.set(1.0 + i * 0.6, -0.8 + (i % 3) * 0.4, 2.95);
+    oceanGroup.add(c);
+    crashSpray.push(c);
+  }
 
   // ================= KOLAM INGGRIS S4 (cutaway x 60, z 40) =================
   {
     const grassDisc = new THREE.Mesh(new THREE.CircleGeometry(8, 32), grassM);
     grassDisc.rotation.x = -Math.PI / 2; grassDisc.position.set(60, -0.02, 40); grassDisc.receiveShadow = true;
     pondGroup.add(grassDisc);
-    const pondMat = new THREE.MeshStandardMaterial({ map: pondTex(), roughness: 0.06, metalness: 0.25 });
-    const pond = new THREE.Mesh(new THREE.CircleGeometry(3.5, 40), pondMat);
+    const pondMat = new THREE.MeshStandardMaterial({ map: pondTex(), roughness: 0.05, metalness: 0.1, emissive: 0xffffff, emissiveMap: pondTex(), emissiveIntensity: 0.35 });
+    const pond = new THREE.Mesh(new THREE.CircleGeometry(4.5, 40), pondMat);
     pond.rotation.x = -Math.PI / 2; pond.position.set(60, 0.05, 40); pond.receiveShadow = true;
     pondGroup.add(pond);
     // batu di tepi kolam + 2 semak — batu DIPERKECIL (0,15-0,27 m) supaya
     // tidak ada satu batu raksasa mendominasi tepi kolam (v1: 0,22-0,38 m,
-    // satu batu besar di kiri bawah, terbukti f800).
+    // satu batu besar di kiri bawah, terbukti f800). v2: kolam r 3,5 -> 4,5
+    // (Franklin di barat kolam, sendok di atas air) — batu di r 4,7.
     for (let i = 0; i < 7; i++) {
       const a = (i / 7) * Math.PI * 2 + 0.4;
-      pondGroup.add(sph(stoneM, 0.15 + (i % 3) * 0.06, 60 + Math.cos(a) * 3.7, 0.12, 40 + Math.sin(a) * 3.7, 1, 0.6, 1));
+      pondGroup.add(sph(stoneM, 0.15 + (i % 3) * 0.06, 60 + Math.cos(a) * 4.7, 0.12, 40 + Math.sin(a) * 4.7, 1, 0.6, 1));
     }
     pondGroup.add(sph(bushM, 0.8, 56.5, 0.5, 36.5, 1, 0.8, 1));
     pondGroup.add(sph(bushM, 0.6, 63.5, 0.4, 43.5, 1, 0.75, 1));
@@ -616,59 +771,82 @@ export const buildShip = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): Shi
   propsGroup.add(oilCanGroup);
   const spoonGroup = spoon(silverM);
   propsGroup.add(spoonGroup);
-  // aliran minyak saat tuang (silinder tipis, diposisikan world.ts) —
-  // radius 0,035/0,05 supaya TERBACA di still (v1: 0,018/0,028 = 1 px,
-  // tidak terlihat, terbukti still S5 f1100-1101).
+  // aliran minyak saat tuang (silinder, diposisikan world.ts) — v2b:
+  // radius 0,03/0,045 + emas gelap #b8932a — v2a 0,055/0,075 #d8b83a
+  // terbaca TIANG kuning tebal, bukan aliran tipis (terbukti s5-f1150);
+  // v1 0,018/0,028 = 1 px, tidak terlihat.
   const pourStream = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.035, 0.05, 1, 8),
-    new THREE.MeshStandardMaterial({ color: "#a8842a", roughness: 0.15, metalness: 0.1, transparent: true, opacity: 0.95 }),
+    new THREE.CylinderGeometry(0.03, 0.045, 1, 8),
+    new THREE.MeshStandardMaterial({ color: "#b8932a", roughness: 0.15, metalness: 0.1, transparent: true, opacity: 0.9 }),
   );
   pourStream.visible = false;
   propsGroup.add(pourStream);
   const pourSplash = new THREE.Mesh(
-    new THREE.CircleGeometry(0.45, 16),
-    new THREE.MeshBasicMaterial({ color: "#c8a83a", transparent: true, opacity: 0.7, depthWrite: false }),
+    new THREE.CircleGeometry(0.65, 16),
+    new THREE.MeshBasicMaterial({ color: "#d8b83a", transparent: true, opacity: 0.75, depthWrite: false }),
   );
   pourSplash.rotation.x = -Math.PI / 2;
   pourSplash.visible = false;
   propsGroup.add(pourSplash);
-  // sheen discs (lapisan minyak berkilau) — skala + opasitas diatur world.ts
+  // sheen discs (lapisan minyak berkilau) — skala + opasitas diatur world.ts.
+  // v2: tiap disc pakai tekstur sendiri — makro = marmer vivid (sheenTexMacro),
+  // tenang = emas pucat redup (sheenTexCalm, bukan sup ungu), kolam/tuang =
+  // sheenTex. Makro di y -1,95 (DI ATAS patch riak -1,98); tuang di (2,5,4,5)
+  // mengikuti titik tuang baru Raka.
   const sheenMat = () => new THREE.MeshBasicMaterial({
     map: sheenTex(), transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide,
   });
-  const sheenPond = new THREE.Mesh(new THREE.CircleGeometry(3.2, 32), sheenMat());
+  const sheenMatMacro = () => new THREE.MeshBasicMaterial({
+    map: sheenTexMacro(), transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide,
+  });
+  const sheenMatCalm = () => new THREE.MeshBasicMaterial({
+    map: sheenTexCalm(), transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide,
+  });
+  const sheenPond = new THREE.Mesh(new THREE.CircleGeometry(4.2, 32), sheenMat());
   sheenPond.rotation.x = -Math.PI / 2; sheenPond.position.set(60, 0.08, 40);
   propsGroup.add(sheenPond);
   const sheenPour = new THREE.Mesh(new THREE.CircleGeometry(4, 32), sheenMat());
-  sheenPour.rotation.x = -Math.PI / 2; sheenPour.position.set(1.5, -2.08, 4.5);
+  sheenPour.rotation.x = -Math.PI / 2; sheenPour.position.set(2.5, -1.85, 4.5);
   propsGroup.add(sheenPour);
   // C3 (Video 108 ronde 2): r 3,5 -> 2,0 — v4 disc r 3,5 mengisi SELURUH
   // frame makro (tepi disc terproyeksi ±2400 px) -> sup pelangi abstrak.
   // r 2,0 + kamera S6 baru: patch mengisi ~paruh bawah frame, air + riak
-  // di ~paruh atas, tepi depan (leading edge) terlihat.
-  const sheenMacro = new THREE.Mesh(new THREE.CircleGeometry(2.0, 32), sheenMat());
-  sheenMacro.rotation.x = -Math.PI / 2; sheenMacro.position.set(3, -2.06, 5.8);
+  // di ~paruh atas, tepi depan (leading edge) terlihat. v2: tekstur marmer
+  // vivid + y -1,95 (di atas patch riak) + opasitas makro dinaikkan world.ts.
+  // v2c: sheen makro DINAIKKAN -1,95 -> -1,52 (0,03 m di atas disc riak).
+  const sheenMacro = new THREE.Mesh(new THREE.CircleGeometry(2.0, 32), sheenMatMacro());
+  sheenMacro.rotation.x = -Math.PI / 2; sheenMacro.position.set(3, -1.52, 5.8);
   propsGroup.add(sheenMacro);
   // sheen tenang S7: radius 5 m (bukan 12) — lapisan TIPIS di sekitar
   // lambung, bukan blob raksasa menutupi separuh frame (v1: r 12, opasitas
-  // sampai 0,75, terbukti f1900/f2100). Opasitas diatur world.ts (0,12+0,28v).
-  const sheenCalm = new THREE.Mesh(new THREE.CircleGeometry(5, 40), sheenMat());
+  // sampai 0,75, terbukti f1900/f2100). v2: tekstur emas pucat redup
+  // (sheenTexCalm) + opasitas diturunkan world.ts — bukan blob ungu.
+  const sheenCalm = new THREE.Mesh(new THREE.CircleGeometry(5, 40), sheenMatCalm());
   sheenCalm.rotation.x = -Math.PI / 2; sheenCalm.position.set(0, -2.12, 0);
   propsGroup.add(sheenCalm);
+  // PATCH RIAK MAKRO S6 (v2, cacat 2): bidang air bertekstur riak halus
+  // (macroRippleTex) r 2,3 di (3,-1,98,5,8) — 0,22 m DI ATAS laut (y -2,2,
+  // ombak teredam ±0,09 di sini) supaya tidak tenggelam; tepi memudar
+  // menyatu dengan laut. Memberi air STRUKTUR yang terbaca di makro.
+  const macroWaterMat = new THREE.MeshStandardMaterial({
+    map: macroRippleTex(), roughness: 0.22, metalness: 0.15, transparent: true,
+  });
+  // v2c: disc makro DINAIKKAN -1,98 -> -1,55 (0,55 m di atas puncak sisa
+  // laut setelah zona datar diperlebar — lihat world.ts waveY).
+  const macroWater = new THREE.Mesh(new THREE.CircleGeometry(2.3, 40), macroWaterMat);
+  macroWater.rotation.x = -Math.PI / 2; macroWater.position.set(3, -1.55, 5.8);
+  propsGroup.add(macroWater);
   // garis angin S6 (meluncur di atas air) — digerakkan world.ts.
-  // DIPENDEK (0,9 -> 0,55 m): v1 garis panjang terbaca coretan putih
-  // horizontal di makro (terbukti f1400).
-  // C3 (Video 108 ronde 2): 0,55x0,02 -> 0,3x0,015 + tiap garis DIMIRINGKAN
-  // ±15° (bukan horizontal sempurna) + opasitas 0,2 -> 0,11 (world.ts) —
-  // 2 bilah putih horizontal di tepi atas/kanan v4 adalah garis-garis ini
-  // (z 4,8/6,6 terproyeksi ke tepi frame); kini pendek/tipis/redup/miring
-  // -> terbaca riak air, bukan tepi mesh.
+  // v2: 0,5x0,02 m, opasitas dinaikkan (world.ts) — di atas patch riak +
+  // sheen marmer kini terbaca sebagai garis angin, bukan coretan di void
+  // (v1: garis samar 0,11 di atas biru datar, terbukti s6-f1350).
   const windStreaks: THREE.Mesh[] = [];
   const windMat = new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0, depthWrite: false });
   for (let i = 0; i < 8; i++) {
-    const w = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.015), windMat);
+    const w = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.02), windMat);
     w.rotation.set(-Math.PI / 2, 0, (i % 2 === 0 ? 1 : -1) * 0.26);
-    w.position.set(1 + (i % 4), -2.0, 4.8 + Math.floor(i / 4) * 1.8);
+    // v2c: garis angin ikut naik ke -1,50 (0,05 m di atas sheen).
+    w.position.set(1 + (i % 4), -1.50, 4.8 + Math.floor(i / 4) * 1.8);
     propsGroup.add(w);
     windStreaks.push(w);
   }
@@ -692,8 +870,8 @@ export const buildShip = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): Shi
     oceanMesh, oceanBase, wakeMesh,
     oilCanGroup, oilCanLifeboat, spoonGroup,
     pourStream, pourSplash,
-    sheenPond, sheenPour, sheenMacro, sheenCalm,
-    windStreaks, foamPatches, spray,
+    sheenPond, sheenPour, sheenMacro, sheenCalm, macroWater, macroWaterMat,
+    windStreaks, foamPatches, spray, crashSpray,
     farShipGroup, boardMesh, lifeboat,
     pondWaterMat: (pondGroup.children[1] as THREE.Mesh).material as THREE.MeshStandardMaterial,
   };

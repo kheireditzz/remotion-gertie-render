@@ -194,7 +194,30 @@ export class World {
     const dWake = Math.hypot(da, db);
     const wakeDamp = 0.1 + 0.9 * smooth(dWake / 4);
     const dSheen = Math.hypot(x - 3, z - 5.8);
-    const sheenDamp = 1 - 0.95 * macroSheenAt(f) * (1 - smooth(dSheen / 6));
+    // ZONA DATAR MINYAK (v2b, cacat 2): air di sekitar patch makro +
+    // titik tuang HARUS DATAR SELAMA S5/S6 — v2a: redaman hanya mengikuti
+    // macroSheenAt (0 di f1231, naik ke 1 di f1450) -> di f1231-1400 ombak
+    // badai ±0,8 m MENENGGELAMKAN patch riak + sheen secara intermiten
+    // (terbukti s6-f1350 = void biru, padahal s6-f1290 + s6-f1440
+    // menampilkan patchnya — fase ombak kebetulan lembah/puncak).
+    // Sekarang: zona datar penuh (0,98) di sekitar makro (r 3) selama S6
+    // + di sekitar titik tuang (r 4,5) selama S5 tuang — minyak
+    // meratakan riak, itu inti ceritanya.
+    // ZONA DATAR MINYAK (v2b, cacat 2) + v2c: radius pelebaran 3 -> 8 m
+    // (tuang 4,5 -> 8 m) — AKAR void S6 (terbukti s6-f1350 byte-identik
+    // dgn v1): mesh laut PlaneGeometry(500,500,72,72) -> spasi vertex
+    // 6,94 m, jadi zona r 3 m TIDAK mengandung SATU PUN vertex -> waveY
+    // di titik patch adalah INTERPOLASI vertex jauh yg tidak teredam
+    // (±0,8 m) -> permukaan laut menutupi disc makro (y -1,98) di
+    // sebagian fase ombak (f1290/f1440 kebetulan lembah). Zona r 8 m
+    // meredam ke-4 vertex sekitar patch (±0,07-0,11 m) dan patch
+    // DINAIKKAN ke -1,55 (0,55 m di atas puncak sisa) — aman.
+    const dPour = Math.hypot(x - 2.5, z - 4.5);
+    const oilFlat = Math.max(
+      f >= 1231 ? 1 - smooth(dSheen / 8) : 0,
+      f >= 1100 && f < 1231 ? 1 - smooth(dPour / 8) : 0,
+    );
+    const sheenDamp = (1 - 0.95 * macroSheenAt(f) * (1 - smooth(dSheen / 6))) * (1 - 0.98 * oilFlat);
     return amp * wakeDamp * sheenDamp * (
       Math.sin(x * 0.11 + phase) * 0.6 +
       Math.sin(z * 0.13 + phase * 1.3) * 0.35 +
@@ -210,12 +233,14 @@ export class World {
     mesh.quaternion.setFromUnitVectors(this.upV, this.tmpC.copy(b).sub(a).normalize());
   }
 
-  update(id: number, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Scene) {
+  update(id: number, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Scene, camF?: number) {
     const t = f / FPS, s = SHOTS[id - 1];
     const light = lightAt(f);
     const L = LIGHTS[light];
-    // ---- camera ----
-    const c = camAt(f);
+    // ---- camera ---- (camF: frame kamera — saat dissolve, shot yang
+    // memudar memakai kamera BEKU di key akhirnya (camF = b shot lama),
+    // sementara dunia (ombak, hujan, karakter) tetap beranimasi di f.)
+    const c = camAt(camF ?? f);
     cam.position.set(...c.pos); cam.up.set(0, 1, 0); cam.lookAt(...c.look); cam.rotateZ(0);
     cam.fov = c.fov; cam.near = 0.2; cam.far = 1500; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     const focus = V(...c.look), dist = cam.position.distanceTo(focus);
@@ -269,13 +294,26 @@ export class World {
     scene.fog = this.fog; scene.background = null;
     // badai: matahari TERTUTUP awan — tidak ada sun disc. Tenang: matahari
     // emas rendah (HDR, lolos bloom threshold 1,0).
+    // v2 (cacat 4): posisi cakram BISA di-override per shot via
+    // sunDiscAz/sunDiscEl (S7d: az 25, el 7 — matahari DI DALAM frame,
+    // di depan haluan) — arah CAHAYA tetap ikut preset (az 135) supaya
+    // dek tidak backlit gelap; hanya cakramnya yang dipindah.
     const isCalm = light === "calm";
     this.sunDisc.visible = isCalm; this.sunHalo.visible = isCalm;
     if (isCalm) {
-      this.sunDisc.position.copy(cam.position).addScaledVector(sunDir, 800);
-      this.sunDisc.scale.set(140, 140, 1);
+      const ss2 = s as ShotDef & { sunDiscAz?: number; sunDiscEl?: number };
+      const discDir = ss2.sunDiscAz != null
+        ? this.shotSun(id, s, { ...L, az: ss2.sunDiscAz, el: ss2.sunDiscEl ?? L.el })
+        : sunDir;
+      // v2e: skala cakram per shot — S7d (sunDiscAz diset) pakai 100 m
+      // (7°) + bokehScale 0,4 di shot 10 (Easy.tsx): v2d skala 60 m +
+      // bokeh 1,5 -> cakram di 800 m ter-blur DOF jadi hilang (terbukti
+      // s7d-f2100 v2d). Skala default 140 m tetap untuk shot tenang lain.
+      const discScale = ss2.sunDiscAz != null ? 100 : 140;
+      this.sunDisc.position.copy(cam.position).addScaledVector(discDir, 800);
+      this.sunDisc.scale.set(discScale, discScale, 1);
       this.sunHalo.position.copy(this.sunDisc.position);
-      this.sunHalo.scale.set(420, 420, 1);
+      this.sunHalo.scale.set(discScale * 3, discScale * 3, 1);
     }
     for (let i = 0; i < this.clouds.length; i++) {
       const m2 = this.clouds[i];
@@ -370,11 +408,13 @@ export class World {
           // moncong kaleng (offset lokal -0,09 / +0,36) setelah rotasi,
           // dari posisi kaleng (bukan dari tangan — kaleng digeser -right*0,10)
           const spout = this.tmpC.set(-0.09, 0.36, 0).applyQuaternion(canG.quaternion).add(canG.position);
-          const waterEnd = new THREE.Vector3(spout.x, -2.05, 3.4); // melewati pagar ke laut
+          // v2c: ujung aliran di permukaan minyak yang dinaikkan (y -1,90).
+  const waterEnd = new THREE.Vector3(spout.x, -1.90, 3.4); // melewati pagar ke laut
           this.setStrut(this.set.pourStream, spout, waterEnd);
           this.set.pourStream.visible = true;
           this.set.pourSplash.visible = true;
-          this.set.pourSplash.position.set(waterEnd.x, -2.04, waterEnd.z);
+          // v2c: splash naik -2,04 -> -1,90 (di atas puncak sisa zona datar).
+    this.set.pourSplash.position.set(waterEnd.x, -1.90, waterEnd.z);
           const sp = 0.8 + 0.2 * Math.sin(f * 0.5);
           this.set.pourSplash.scale.set(sp, sp, 1);
         } else {
@@ -397,22 +437,32 @@ export class World {
         // tangan kanan terulur (prop "write"): 0,30 m ke kanan layar,
         // 0,85 m di atas sol (sama seperti kaleng Raka).
         const hand = this.tmpB.set(fra[0] + right.x * 0.30, fra[1] + 0.85, fra[2] + right.z * 0.30);
-        // mangkuk sendok sedikit ke arah kolam (+z) dan lebih rendah dari tangan;
-        // gagang (0,16 m ke -z lokal) menjangkau kembali ke tangan.
-        spG.position.set(hand.x, hand.y - 0.05, hand.z + 0.12);
+        // v2b (cacat 9): sendok DIGENGGAM + DI ATAS KOLAM — mangkuk 0,30 m
+        // ke kanan-layar (-x, BARAT, ke arah kolam) dari tangan, gagang
+        // menunjuk KEMBALI ke tangan (yaw -90° + tilt urutan YXZ: gagang
+        // ke timur, mangkuk menukik ke barat/atas kolam saat menuang).
+        // Franklin di (65,40), kolam r 4,5 berpusat (60,40): mangkuk di
+        // x 64,4 = 0,1 m di atas air sisi timur kolam. v2a: Franklin di
+        // barat kolam + yaw +90° -> sendok menjauh dari kolam (terbukti
+        // s4-f850). v1: gagang menunjuk ke bawah -> sendok menggantung
+        // seperti bandul (terbukti v2-s-800).
+        spG.position.set(hand.x - 0.30, hand.y - 0.05, hand.z);
+        spG.rotation.order = "YXZ";
         // miring ke kolam; saat menuang, mangkuk menukik lebih dalam
-        spG.rotation.set(sp.pouring ? -0.9 : -0.4, 0, 0);
+        spG.rotation.set(sp.pouring ? 0.5 : 0.15, -Math.PI / 2, 0);
       }
     }
     // ---- sheen minyak (lapisan berkilau): skala + opasitas per fungsi story ----
-    // Opasitas TIPIS (0,12+0,28v — v1: 0,25+0,5v sampai 0,75 = blob pelangi
-    // raksasa menutupi frame, terbukti f1400/f1760/f1900/f2100).
-    const setSheen = (mesh: THREE.Mesh, v: number, gate: boolean) => {
+    // v2: opasitas PER DISC — makro filmnya harus TERBACA (0,22+0,38v,
+    // tekstur marmer vivid), tenang SANGAT redup (0,08+0,15v, emas pucat —
+    // v1: 0,12+0,28v pelangi jenuh = blob ungu di air tenang, terbukti
+    // s7d-f2100). Kolam/tuang tetap tipis (0,12+0,28v).
+    const setSheen = (mesh: THREE.Mesh, v: number, gate: boolean, base = 0.12, gain = 0.28) => {
       mesh.visible = gate && v > 0.02;
       if (!mesh.visible) return;
       const s = 0.15 + 0.85 * v;
       mesh.scale.set(s, s, 1);
-      (mesh.material as THREE.MeshBasicMaterial).opacity = 0.12 + 0.28 * v;
+      (mesh.material as THREE.MeshBasicMaterial).opacity = base + gain * v;
     };
     setSheen(this.set.sheenPond, pondSheenAt(f), f >= 704 && f < 951);
     // C3 (Video 108 ronde 2): pour sheen DIGATE f < 1231 — v5 pour (r 4,
@@ -422,8 +472,8 @@ export class World {
     // sheen (r 2, film tipis) di atas air biru; pour->macro serah-terima
     // di cut shot S5->S6 (f1231).
     setSheen(this.set.sheenPour, pourSheenAt(f), f >= 1100 && f < 1231);
-    setSheen(this.set.sheenMacro, macroSheenAt(f), f >= 1231 && f < 1586);
-    setSheen(this.set.sheenCalm, calmSheenAt(f), f >= 1586);
+    setSheen(this.set.sheenMacro, macroSheenAt(f), f >= 1231 && f < 1586, 0.12, 0.22); // v2d: opasitas 0,22+0,38v -> 0,12+0,22v (film tipis, bukan cat neon)
+    setSheen(this.set.sheenCalm, calmSheenAt(f), f >= 1586, 0.08, 0.15);
     // ---- garis angin S6 (meluncur di atas air makro, memudar f1400-1579) ----
     {
       const inMacro = f >= 1231 && f < 1586;
@@ -432,7 +482,21 @@ export class World {
         w.visible = inMacro;
         if (!inMacro) return;
         w.position.x = 1 + ((f * 0.02 + i * 0.7) % 4);
-        (w.material as THREE.MeshBasicMaterial).opacity = 0.11 * fade; // C3: 0,2 -> 0,11 (bilah putih -> riak halus)
+        (w.material as THREE.MeshBasicMaterial).opacity = 0.30 * fade; // v2: 0,11 -> 0,30 (garis angin TERBACA di atas patch riak + sheen marmer)
+      });
+    }
+    // ---- ombak pecah di pagar S5 (v2, cacat 8): buih putih berdenyut di
+    // tepi pagar dekat titik tuang, hanya selama S5 (f958-1224). ----
+    {
+      const inStorm = f >= 958 && f < 1224;
+      this.set.crashSpray.forEach((c, i) => {
+        c.visible = inStorm;
+        if (!inStorm) return;
+        const pulse = 0.6 + 0.4 * Math.sin(f * 0.35 + i * 1.7);
+        (c.material as THREE.MeshBasicMaterial).opacity = 0.4 * pulse;
+        const sc = 0.8 + 0.35 * Math.sin(f * 0.3 + i * 2.1);
+        c.scale.set(sc, sc, 1);
+        c.position.y = -0.8 + (i % 3) * 0.4 + 0.12 * Math.sin(f * 0.4 + i);
       });
     }
     // ---- cast + effects ----

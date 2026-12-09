@@ -41,7 +41,7 @@ import { TOTAL, FLASHES, flashAt, SHOTS, shotAt, camAt, lightAt, fadeAt } from "
 
 export const SAILORS_STORM_OIL_EASY_FRAMES = TOTAL;
 
-const Inner: React.FC<{ id: number }> = ({ id }) => {
+const Inner: React.FC<{ id: number; frozenCamAt?: number }> = ({ id, frozenCamAt }) => {
   const f = useCurrentFrame();
   const { camera, scene, gl } = useThree();
   const world = useMemo(() => new World(), []);
@@ -65,7 +65,12 @@ const Inner: React.FC<{ id: number }> = ({ id }) => {
     <EffectComposer multisampling={4}>
       <primitive object={fx.ink} dispose={null} />
       <N8AO quality="performance" intensity={1} aoRadius={2} distanceFalloff={1} />
-      <DepthOfField worldFocusDistance={fd} worldFocusRange={3} focalLength={0.05} bokehScale={1.5} />
+      <DepthOfField worldFocusDistance={fd} worldFocusRange={3} focalLength={0.05} bokehScale={id === 10 ? 0.4 : 1.5} />
+      {/* bokehScale shot 10 (S7d wide penutup) 1,5 -> 0,4: v2d cakram
+        matahari di 800 m ter-blur DOF jadi hilang (terbukti s7d-f2100
+        v2d: tanpa matahari meski az/el/scale sudah benar) — wide
+        establishing memang harus tajam semua (kapal + laut + matahari),
+        bukan background blur. Shot close-up tetap 1,5. */}
       <Bloom mipmapBlur intensity={bloomI} luminanceThreshold={1.0} luminanceSmoothing={0.1} />
       <primitive object={fx.tone} dispose={null} />
       <primitive object={fx.grade} dispose={null} />
@@ -73,7 +78,7 @@ const Inner: React.FC<{ id: number }> = ({ id }) => {
     );
   }, [fx, id]);
   const cam = camera as PerspectiveCamera;
-  world.update(id, f, cam, scene);
+  world.update(id, f, cam, scene, frozenCamAt);
   world.applySkyEnvironment(gl, scene, lightAt(f)); // per-frame light ("storm"|"calm"); cached by key, regenerates only on change
   noInkFallback(world.root);
   gradeFor(fx.grade, lightAt(f));
@@ -85,23 +90,38 @@ const Inner: React.FC<{ id: number }> = ({ id }) => {
   );
 };
 
-const ShotView: React.FC<{ id: number; alpha: number }> = ({ id, alpha }) => (
+const ShotView: React.FC<{ id: number; alpha: number; frozenCamAt?: number }> = ({ id, alpha, frozenCamAt }) => (
   <AbsoluteFill style={{ opacity: alpha }}>
     <ThreeCanvas width={1080} height={1920} shadows gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }}
       camera={{ fov: 40, near: 0.2, far: 1500 }}>
-      <Inner id={id} />
+      <Inner id={id} frozenCamAt={frozenCamAt} />
     </ThreeCanvas>
   </AbsoluteFill>
 );
+
+/** DISSOLVE 8 frame di tiap batas shot (v2, cacat 6): v1 hard cut di semua
+ *  batas -> lonjakan luminance >40 di 5 titik (t=4 -76, t=12 +51, t=32 +46,
+ *  t=41 -93, t=58 -63). Selama 8 frame pertama tiap shot, shot sebelumnya
+ *  dirender di bawah (kamera dibekukan di key akhirnya, dunia tetap
+ *  beranimasi) sambil memudar, shot baru memudar masuk. Carry visual +
+ *  luminance rata. */
+const XFADE_FRAMES = 8;
 
 export const SailorsStormOilEasy: React.FC = () => {
   const f = useCurrentFrame();
   const flash = flashAt(f);
   const fade = fadeAt(f);
   void FLASHES; // flash start frames live in story.ts (FLASHES) — flashAt(f) reads them
+  const id = shotAt(f);
+  const s = SHOTS[id - 1];
+  const inDissolve = id > 1 && f - s.a < XFADE_FRAMES;
+  const dissolveIn = inDissolve ? (f - s.a + 1) / XFADE_FRAMES : 1;
   return (
     <AbsoluteFill style={{ background: "#2a3038" }}>
-      <ShotView id={shotAt(f)} alpha={1} />
+      {inDissolve && (
+        <ShotView id={id - 1} alpha={1 - dissolveIn} frozenCamAt={SHOTS[id - 2].b} />
+      )}
+      <ShotView id={id} alpha={dissolveIn} />
       {flash > 0 && <AbsoluteFill style={{ background: "#ffffff", opacity: flash }} />}
       {fade > 0 && <AbsoluteFill style={{ background: "#000000", opacity: fade }} />}
     </AbsoluteFill>

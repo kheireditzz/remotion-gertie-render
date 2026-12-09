@@ -524,13 +524,22 @@ const hatBehind = (p: Pen, o: Outfit, H: Blob, cx: number, hc: number, light: nu
     // massa bergeser ke belakang kepala.
     const col = o.hair ?? "#e8e4dc";
     const W = 2 * H.a, HH = 2 * H.b;
-    // Massa rambut di belakang kepala — KECIL dan TINGGI (di belakang
-    // kepala, bukan di leher/dada): v1 elips 0,58W x 0,52HH di hc+0,30HH
-    // -> massa putih besar di leher/dada, terbaca seperti tudung/syal
-    // (terbukti still S4 f800). Sekarang: 0,45W x 0,30HH di hc+0,10HH.
-    const pts = ellPts(cx + (side ? -0.10 * W : 0), hc + 0.10 * HH, 0.45 * W, 0.30 * HH, 0, 360);
-    p.shadedFill(pts, col, mul(col, SH_FELT), light, 0.45 * W, 0.35);
-    p.poly(pts, null, ow * 0.85);
+    // Rambut panjang putih (foto 04): DUA TIRAI SEMPIT membingkai wajah
+    // dari rahang sampai bahu — BUKAN satu elips membungkus kepala, BUKAN
+    // pula dua bola di samping telinga. v2d: elips SEMPIT (0,13W) +
+    // PANJANG (0,38HH) berpusat RENDAH (cx±0,47W, hc+0,55HH): tepi dalam
+    // elips (0,34W) MENUMPANG tepi kepala, jadi yang terlihat hanya strip
+    // putih tipis di sisi rahang/leher (0,10-0,26W di luar kepala) dari
+    // pipi (hc+0,17HH) sampai bahu (hc+0,93HH) — terbaca rambut panjang
+    // yang jatuh di samping leher. v2c: 0,20W di hc+0,45HH -> massa putih
+    // besar setinggi pipi, masih terbaca earmuff (terbukti s2-f300).
+    // v2b: 0,30W di hc+0,30HH -> bola telinga. v2a: elips tunggal -> tudung.
+    const mk = (cx2: number) => {
+      const pts = ellPts(cx2 + (side ? -0.10 * W : 0), hc + 0.55 * HH, 0.13 * W, 0.38 * HH, 0, 360);
+      p.shadedFill(pts, col, mul(col, SH_FELT), light, 0.13 * W, 0.35);
+      p.poly(pts, null, ow * 0.85);
+    };
+    mk(cx - 0.47 * W); mk(cx + 0.47 * W);
     return;
   }
   if (o.hat !== "bonnet") return;
