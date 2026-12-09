@@ -11,9 +11,9 @@
 // utama channel. DEBAT: Raka menyatakan fakta -> Tommy meragukan ->
 // bukti memutuskan (alur halus, kolam Franklin, tuang minyak).
 // DIALOG (lip-sync 4,2 Hz via talkAt(), mulut "O" hanya saat bicara,
-// TERTUTUP bila tidak bicara): RAKA S1 f0-113, S3 f355-462 + f604-697,
-// S5 f1173-1224, S7 f2042-2088; TOMMY S3 f467-600, S5 f1107-1169,
-// S7 f1973-2037. FRANKLIN + KAPTEN tidak bicara.
+// TERTUTUP bila tidak bicara): RAKA S1 f0-113, S3 f345-452 + f594-687,
+// S5 f1163-1214, S7 f2032-2078; TOMMY S3 f457-590, S5 f1097-1159,
+// S7 f1962-2027. FRANKLIN + KAPTEN tidak bicara.
 // 2.98D TETAP — SEMUA orang (termasuk awak latar) stickman 2.98D; figur 3D
 // manusia DILARANG. Kartu 600x1000, sol y=975, tinggi ±2,25 m, billboard
 // yaw-only, contact blob di tiap titik kontak, idle (napas/kedip/head bob),
@@ -372,7 +372,7 @@ const kapten = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, x: n
  *  story.rakaAt; kaki menapak: posisi konstan saat jeda, jadi mode march
  *  hanya saat posisi BERPINDAH).
  *  FASE DARI JARAK TEMPUH (v2, Kondo 8 Des ~06:11 WIB "larinya cepat
- *  banget"): fase = jarak kumulatif sejak f958 / panjang 1 siklus langkah
+ *  banget"): fase = jarak kumulatif sejak f948 / panjang 1 siklus langkah
  *  (2 langkah x 0,7 m x skala kartu) — kecepatan kaki = kecepatan badan:
  *  kaki menapak TEPAT, tidak lari di tempat, tidak terseret.
  *  MIRROR (Kondo 8 Des ~06:13 WIB "jangan ada yg mundur"): kamera S5 di
@@ -380,7 +380,7 @@ const kapten = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, x: n
  *  kanan-layar = +x = arah jalan Raka -> mirror = FALSE (Raka jalan ke
  *  kanan layar). v2 sempat pakai kamera utara (mirror TRUE) tapi tiang
  *  utama tepat di depan lensa dan menutupi Raka (terbukti still S5 f1050). */
-const WALK_START = 958;
+const WALK_START = 948;
 /** panjang 1 siklus langkah di dunia (m): 2 langkah x ayunan kaki
  *  (370 unit x stride 0,875) x SU 0,00216 m/unit — tanpa skala kartu. */
 const STEP_CYCLE_M = 2 * 370 * 0.875 * 0.00216; // = 1,3986 m
@@ -442,8 +442,8 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       tommy(cam, t, f, out, tomExpr, tom[0], tom[2], tom[1] + DY, false, "idle", 1);
       break;
     }
-    case 3: { // ORBIT debat ronde 1 — RAKA menunjuk air (lip-sync f355-462
-      // + f604-697) vs TOMMY menyilang tangan (lip-sync f467-600).
+    case 3: { // ORBIT debat ronde 1 — RAKA menunjuk air (lip-sync f345-452
+      // + f594-687) vs TOMMY menyilang tangan (lip-sync f457-590).
       raka(cam, t, f, out, rakExpr, rak[0], rak[2], rak[1] + DY, false, "point", 0.97);
       tommy(cam, t, f, out, tomExpr, tom[0], tom[2], tom[1] + DY, false, "cross", 1);
       break;
@@ -455,17 +455,17 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
     }
     case 5: { // TRACKING + TUANG — RAKA berjalan ke pagar (side march,
       // mirror FALSE — kamera selatan, arah jalan +x = kanan layar),
-      // lalu menghadap kamera dan TUANG minyak f1100-1224; kaleng di
+      // lalu menghadap kamera dan TUANG minyak f1090-1214; kaleng di
       // tangan yang MENGGANTUNG (aksi "idle", pinggul, miring saat tuang)
       // — BUKAN di tangan terulur setinggi bahu (v1: kaleng menutupi
       // wajah + rel di leher, terbukti still f1100-1102).
       // TOMMY shock di belakang; KAPTEN di helm memberi perintah.
-      if (f < 1080) {
+      if (f < 1070) {
         // Kamera S5 di sisi SELATAN (trackingSide side "right", eyeH 2,5):
         // kanan-layar = +x = arah jalan Raka -> mirror = FALSE (Raka jalan
         // ke kanan layar). v2 sempat pakai kamera utara (mirror TRUE) tapi
         // tiang utama menutupi Raka (terbukti still f1050) -> kembali selatan.
-        walker(cam, t, f, out, RAKA_O, "raka", "raka", 2901, rakExpr, rak[0], rak[2], rakaAt(Math.max(958, f - 1))[0], rak[1] + DY, 0.97, false);
+        walker(cam, t, f, out, RAKA_O, "raka", "raka", 2901, rakExpr, rak[0], rak[2], rakaAt(Math.max(948, f - 1))[0], rak[1] + DY, 0.97, false);
       } else {
         raka(cam, t, f, out, rakExpr, rak[0], rak[2], rak[1] + DY, false, "idle", 0.97);
       }

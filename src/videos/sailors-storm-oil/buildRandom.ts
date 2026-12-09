@@ -708,7 +708,7 @@ export const buildShip = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): Shi
   // OMBAK PECAH di pagar S5 (v2, cacat 8): 6 gumpal buih putih di tepi
   // pagar dekat titik tuang (x 1..4, z 2,95) — air pecah melewati pagar
   // saat badai (v1: laut pita biru datar, tanpa ombak pecah di dek,
-  // terbukti sc-t27). Digereakkan world.ts (hanya f958-1224). v2b: 0,55 m
+  // terbukti sc-t27). Digereakkan world.ts (hanya f948-1214). v2b: 0,55 m
   // + menempel garis air (y -0,8..0) — v2a 0,9 m melayang di udara
   // terbaca awan putih besar (terbukti s5-f1150).
   const crashSpray: THREE.Mesh[] = [];

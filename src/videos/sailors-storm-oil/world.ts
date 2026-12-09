@@ -1,4 +1,4 @@
-// Sailors Storm Oil — EASY-RENDER world (SailorsStormOilEasy, 1080x1920, 30 fps, 2167 frames).
+// Sailors Storm Oil — EASY-RENDER world (SailorsStormOilEasy, 1080x1920, 30 fps, 2157 frames).
 // SATU kapal layar kayu 3 tiang 1757 di Atlantik dalam SATU dunia statis (buildShip):
 // dek papan + lambung gelap + 3 tiang + layar kain krem + rigging + barel/peti/tali +
 // roda kemudi di buritan + laut ombak 3D (vertex sinus, y -2,2) + buih + alur halus
@@ -6,7 +6,7 @@
 // TEMPLATE UPGRADE (5 Des 2026, standar wajib): ACES + MSAA 4 + GTAO (N8AO)
 // + shadow map 4096 + PMREM environment dari langit. Bloom thr 1,0.
 // Anti-flicker: bidang lantai/dinding berjarak 0,05-0,1 m, tidak koplanar.
-// Hujan deterministik, tanpa Math.random(). Kilat 1x S5 (f985) = boost sun + hemi +
+// Hujan deterministik, tanpa Math.random(). Kilat 1x S5 (f975) = boost sun + hemi +
 // overlay putih di Easy (flashAt).
 // BLOOM (pelajaran KapalShort 7 Des 2026): sumber cahaya HARUS HDR
 // (warna > 1,0) supaya lolos threshold bloom 1,0 — matahari tenang
@@ -196,7 +196,7 @@ export class World {
     const dSheen = Math.hypot(x - 3, z - 5.8);
     // ZONA DATAR MINYAK (v2b, cacat 2): air di sekitar patch makro +
     // titik tuang HARUS DATAR SELAMA S5/S6 — v2a: redaman hanya mengikuti
-    // macroSheenAt (0 di f1231, naik ke 1 di f1450) -> di f1231-1400 ombak
+    // macroSheenAt (0 di f1221, naik ke 1 di f1440) -> di f1221-1400 ombak
     // badai ±0,8 m MENENGGELAMKAN patch riak + sheen secara intermiten
     // (terbukti s6-f1350 = void biru, padahal s6-f1290 + s6-f1440
     // menampilkan patchnya — fase ombak kebetulan lembah/puncak).
@@ -214,8 +214,8 @@ export class World {
     // DINAIKKAN ke -1,55 (0,55 m di atas puncak sisa) — aman.
     const dPour = Math.hypot(x - 2.5, z - 4.5);
     const oilFlat = Math.max(
-      f >= 1231 ? 1 - smooth(dSheen / 8) : 0,
-      f >= 1100 && f < 1231 ? 1 - smooth(dPour / 8) : 0,
+      f >= 1221 ? 1 - smooth(dSheen / 8) : 0,
+      f >= 1090 && f < 1221 ? 1 - smooth(dPour / 8) : 0,
     );
     const sheenDamp = (1 - 0.95 * macroSheenAt(f) * (1 - smooth(dSheen / 6))) * (1 - 0.98 * oilFlat);
     return amp * wakeDamp * sheenDamp * (
@@ -274,7 +274,7 @@ export class World {
     this.rim.position.copy(focus).addScaledVector(this.v, 150); this.rim.target.position.copy(focus);
     this.rim.intensity = 0.5;
     this.rim.color.set(light === "storm" ? "#b9ccff" : "#ffd9a0"); // badai: rim dingin; tenang: rim hangat
-    // kilat S5 (f985, kata "harder"): boost sun + hemi
+    // kilat S5 (f975, kata "harder"): boost sun + hemi
     const fl = flashAt(f);
     this.hemi.intensity = L.hemiI + fl * 1.2;
     this.sun.intensity = L.sunI + fl * 1.5;
@@ -354,7 +354,7 @@ export class World {
     // ---- semprotan laut di haluan (badai saja) ----
     this.set.spray.forEach((s2, i) => {
       const prog = ((f * 0.08 + i * 0.37) % 1.5) / 1.5;
-      s2.visible = f < 1586;
+      s2.visible = f < 1578;
       s2.position.y = -1.4 + prog * 1.5;
       (s2.material as THREE.MeshBasicMaterial).opacity = 0.7 * (1 - prog);
     });
@@ -385,7 +385,7 @@ export class World {
         // dari sudut mana pun (v1: tangan terulur "write" (0,30/0,85) ->
         // kaleng setinggi wajah, menutupi wajah Raka, terbukti S1 f15 +
         // S5 f1100-1102).
-        // Saat BERJALAN (side view, f958-1080): kaleng dibawa di depan
+        // Saat BERJALAN (side view, f948-1070): kaleng dibawa di depan
         // badan (0,14 kanan, 0,35 atas) — dekat tangan yang mengayun
         // (~0,07/0,38), moncong 0,61 m di atas sol, jelas di bawah dagu
         // (v2: (0,12/0,65) -> moncong 0,83 m di atas sol, tepat setinggi
@@ -394,7 +394,7 @@ export class World {
         // still f1050 karena moncong 0,26 m DI ATAS gagang).
         // Pegangan cincin kaleng (offset lokal +0,10) HARUS tepat di tangan:
         // posisi kaleng = tangan - right*0,10.
-        const walking = f >= 958 && f < 1080;
+        const walking = f >= 948 && f < 1070;
         const hand = this.tmpB.set(
           rak[0] + right.x * (walking ? 0.14 : 0.24),
           rak[1] + 0.18 + (walking ? 0.35 : 0.38),
@@ -464,20 +464,20 @@ export class World {
       mesh.scale.set(s, s, 1);
       (mesh.material as THREE.MeshBasicMaterial).opacity = base + gain * v;
     };
-    setSheen(this.set.sheenPond, pondSheenAt(f), f >= 704 && f < 951);
-    // C3 (Video 108 ronde 2): pour sheen DIGATE f < 1231 — v5 pour (r 4,
+    setSheen(this.set.sheenPond, pondSheenAt(f), f >= 694 && f < 941);
+    // C3 (Video 108 ronde 2): pour sheen DIGATE f < 1221 — v5 pour (r 4,
     // di (1,5,4,5), opasitas 0,40) TETAP TAMPIL selama S6 makro dan
     // menutupi SELURUH frame makro (8 m vs frame ~2,3 m) di bawah macro
     // sheen -> sup pelangi ganda, air tak terlihat. Kini S6 hanya macro
     // sheen (r 2, film tipis) di atas air biru; pour->macro serah-terima
-    // di cut shot S5->S6 (f1231).
-    setSheen(this.set.sheenPour, pourSheenAt(f), f >= 1100 && f < 1231);
-    setSheen(this.set.sheenMacro, macroSheenAt(f), f >= 1231 && f < 1586, 0.12, 0.22); // v2d: opasitas 0,22+0,38v -> 0,12+0,22v (film tipis, bukan cat neon)
-    setSheen(this.set.sheenCalm, calmSheenAt(f), f >= 1586, 0.08, 0.15);
-    // ---- garis angin S6 (meluncur di atas air makro, memudar f1400-1579) ----
+    // di cut shot S5->S6 (f1221).
+    setSheen(this.set.sheenPour, pourSheenAt(f), f >= 1090 && f < 1221);
+    setSheen(this.set.sheenMacro, macroSheenAt(f), f >= 1221 && f < 1578, 0.12, 0.22); // v2d: opasitas 0,22+0,38v -> 0,12+0,22v (film tipis, bukan cat neon)
+    setSheen(this.set.sheenCalm, calmSheenAt(f), f >= 1578, 0.08, 0.15);
+    // ---- garis angin S6 (meluncur di atas air makro, memudar f1400-1569) ----
     {
-      const inMacro = f >= 1231 && f < 1586;
-      const fade = 1 - smooth((f - 1400) / 179);
+      const inMacro = f >= 1221 && f < 1578;
+      const fade = 1 - smooth((f - 1400) / 169);
       this.set.windStreaks.forEach((w, i) => {
         w.visible = inMacro;
         if (!inMacro) return;
@@ -486,9 +486,9 @@ export class World {
       });
     }
     // ---- ombak pecah di pagar S5 (v2, cacat 8): buih putih berdenyut di
-    // tepi pagar dekat titik tuang, hanya selama S5 (f958-1224). ----
+    // tepi pagar dekat titik tuang, hanya selama S5 (f948-1214). ----
     {
-      const inStorm = f >= 958 && f < 1224;
+      const inStorm = f >= 948 && f < 1214;
       this.set.crashSpray.forEach((c, i) => {
         c.visible = inStorm;
         if (!inStorm) return;

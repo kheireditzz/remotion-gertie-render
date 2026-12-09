@@ -1,5 +1,5 @@
 // Sailors Storm Oil — "WHY SAILORS CARRIED STORM OIL" (Video 108).
-// EASY-RENDER version (SailorsStormOilEasy, 1080x1920, 30 fps, 2167 frames).
+// EASY-RENDER version (SailorsStormOilEasy, 1080x1920, 30 fps, 2157 frames).
 // FILM LOOK (Kondo 5 Des 2026): subtle DepthOfField (subject sharp, background
 // soft — focus = the camera look point, worldFocusRange 3 m) + Bloom
 // (threshold 1.0 — only HDR sources glow; storm 0.3). Chain: InkPass -> GTAO

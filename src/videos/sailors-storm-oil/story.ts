@@ -1,14 +1,16 @@
 // Sailors Storm Oil — "WHY SAILORS CARRIED STORM OIL" (Video 108, True Toon Tales).
-// Ricks Clips #140 (versi kita — ORIGINAL). 1080x1920, 30 fps, TOTAL 2167
-// frame (72,238 dtk — dari audio / segments.json, 15 segmen).
+// Ricks Clips #140 (versi kita — ORIGINAL). 1080x1920, 30 fps, TOTAL 2157
+// frame (71,902 dtk — dari audio / segments.json, 15 segmen).
+// RETENSI v2 (9 Des 2026): S2 baru 27 kata, "smooth as glass" kata
+// f258-268 (~8,62 dtk); S3+ geser -0,237 dtk (~-7 frame) vs v1.
 // Batas scene AKTUAL dari voice-en/segments.json:
-//   S1 0.00-3.78 | S2 4.03-11.61 | S3 11.86-23.25 | S4 23.50-31.71
-//   S5 31.96-40.80 | S6 41.05-52.65 | S7 52.90-72.24.
-//   (S7a deadpan 52.90-58.13, S7b konsekuensi 58.28-65.62, S7c callback
-//   65.77-69.63, S7d CTA+fade 69.78-72.24.)
-// Dialog windows (segments.json): RAKA S1 f0-113, S3-1 f355-462, S3-2
-// f604-697, S5 f1173-1224, S7c f2042-2088; TOMMY S3 f467-600, S5 f1107-1169,
-// S7c f1973-2037. Lip-sync 4,2 Hz untuk SEMUA dialog. FRANKLIN + KAPTEN
+//   S1 0.00-3.78 | S2 4.03-11.28 | S3 11.53-22.91 | S4 23.16-31.37
+//   S5 31.62-40.47 | S6 40.72-52.31 | S7 52.56-71.90.
+//   (S7a deadpan 52.56-57.79, S7b konsekuensi 57.94-65.28, S7c callback
+//   65.43-69.30, S7d CTA+fade 69.45-71.90.)
+// Dialog windows (segments.json): RAKA S1 f0-113, S3-1 f345-452, S3-2
+// f594-687, S5 f1163-1214, S7c f2032-2078; TOMMY S3 f457-590, S5 f1097-1159,
+// S7c f1962-2027. Lip-sync 4,2 Hz untuk SEMUA dialog. FRANKLIN + KAPTEN
 // tidak bicara (hanya menunjuk / menuang / memberi perintah).
 // DUO WAJIB (Kondo 7 Des ~22:22 WIB): TOMMY + RAKA berdua di setiap video.
 // RAKA = pemeran utama (lead visual, kamera mengikutinya); TOMMY = karakter
@@ -45,7 +47,7 @@ import {
 import type { Beat, AngleChoice } from "./camera3d";
 
 export const FPS = 30;
-export const TOTAL = 2167; // 72,238 dtk x 30 fps (72,238*30 = 2167,14 -> 2167)
+export const TOTAL = 2157; // 71,902 dtk x 30 fps (71,902*30 = 2157,06 -> 2157)
 export const D0 = 0;
 export type V3 = [number, number, number];
 
@@ -176,27 +178,27 @@ export const SIGN_X = -11; export const ARSENAL_X = 11;
 // ---------------- story beats (frames at 30 fps, from segments.json) ----------------
 export const RAKA_S1_W = 0;       // S1 hook "Sailors carried barrels..." mulai
 export const RAKA_S1_END = 113;   // S1 selesai (3,781 dtk)
-export const RAKA_S3A_W = 355;    // S3 Raka-1 "The cooks dumped..." mulai
-export const RAKA_S3A_END = 462;
-export const TOMMY_S3_W = 467;    // S3 Tommy "Oil? Calming a storm?..." mulai
-export const TOMMY_S3_END = 600;
-export const RAKA_S3B_W = 604;    // S3 Raka-2 "Ask the captain, Tommy..." mulai
-export const RAKA_S3B_END = 697;
-export const TOMMY_S5_W = 1107;   // S5 Tommy "We're pouring dinner..." mulai
-export const TOMMY_S5_END = 1169;
-export const RAKA_S5_W = 1173;    // S5 Raka "Watch the water, Tommy..." mulai
-export const RAKA_S5_END = 1224;
-export const TOMMY_S7_W = 1973;   // S7c Tommy "So the sea listens to soup..." mulai
-export const TOMMY_S7_END = 2037;
-export const RAKA_S7_W = 2042;    // S7c Raka "It listens to science, Tommy." mulai
-export const RAKA_S7_END = 2088;
-export const LIGHTNING_F = 985;   // kata "harder" (32,84 dtk) — kilat 1x S5
-export const POUR_F = 1100;       // Raka mulai menuang kaleng ke laut (S5)
-export const SPOON_F = 830;       // Franklin menuang 1 sendok teh (S4, ~27,7 dtk)
-export const MUSIC_STOP = 1586;   // musik berhenti total (52,90 dtk) — deadpan S7
-export const CTA_W = 2093;        // "Subscribe," mulai (69,783 dtk)
-export const SUBSCRIBE = 2093;
-export const SHARE_LAST = 2167;   // kata terakhir "pour." (72,238 dtk)
+export const RAKA_S3A_W = 345;    // S3 Raka-1 "The cooks dumped..." mulai
+export const RAKA_S3A_END = 452;
+export const TOMMY_S3_W = 457;    // S3 Tommy "Oil? Calming a storm?..." mulai
+export const TOMMY_S3_END = 590;
+export const RAKA_S3B_W = 594;    // S3 Raka-2 "Ask the captain, Tommy..." mulai
+export const RAKA_S3B_END = 687;
+export const TOMMY_S5_W = 1097;   // S5 Tommy "We're pouring dinner..." mulai
+export const TOMMY_S5_END = 1159;
+export const RAKA_S5_W = 1163;    // S5 Raka "Watch the water, Tommy..." mulai
+export const RAKA_S5_END = 1214;
+export const TOMMY_S7_W = 1962;   // S7c Tommy "So the sea listens to soup..." mulai
+export const TOMMY_S7_END = 2027;
+export const RAKA_S7_W = 2032;    // S7c Raka "It listens to science, Tommy." mulai
+export const RAKA_S7_END = 2078;
+export const LIGHTNING_F = 975;   // kata "harder" (32,50 dtk) — kilat 1x S5
+export const POUR_F = 1090;       // Raka mulai menuang kaleng ke laut (S5)
+export const SPOON_F = 829;       // Franklin menuang 1 sendok teh (S4, ~27,66 dtk)
+export const MUSIC_STOP = 1578;   // musik berhenti total (kata "Luckily" 52,60 dtk) — deadpan S7
+export const CTA_W = 2084;        // "Subscribe," mulai (kata 69,48 dtk)
+export const SUBSCRIBE = 2084;
+export const SHARE_LAST = 2157;   // kata terakhir "pour." (71,902 dtk)
 // compat aliases
 export const RAKA_W1 = RAKA_S1_W; export const RAKA_W1_END = RAKA_S1_END;
 export const RAKA_S3A_W_ALIAS = RAKA_S3A_W; export const RAKA_S3A_END_ALIAS = RAKA_S3A_END;
@@ -212,7 +214,7 @@ export const CTA = SUBSCRIBE; export const TODAY = SHARE_LAST; export const DAY_
 
 // ---------------- animated world state ----------------
 export const FLASHES: number[] = [LIGHTNING_F];
-/** Kilat S5 (f985, kata "harder"): naik 2 f, padam 12 f — flash putih +
+/** Kilat S5 (f975, kata "harder"): naik 2 f, padam 12 f — flash putih +
  *  boost cahaya (world.ts). Satu kali saja. */
 export const flashAt = (f: number): number => {
   const d = f - LIGHTNING_F;
@@ -225,8 +227,8 @@ export const flashU = flashAt;
 export const fogAt = (_f: number): number => 0;
 export const gateOpenAt = (_f: number): number => 0;
 export const flagDropAt = (_f: number): number => 0;
-/** Hujan: 1 normal, 1,3 saat badai memuncak S5 (f958-1224), 0 saat tenang S7. */
-export const rainAt = (f: number): number => (f >= 1586 ? 0 : f >= 958 && f < 1224 ? 1.3 : 1);
+/** Hujan: 1 normal, 1,3 saat badai memuncak S5 (f948-1214), 0 saat tenang S7. */
+export const rainAt = (f: number): number => (f >= 1578 ? 0 : f >= 948 && f < 1214 ? 1.3 : 1);
 export const candleAt = (f: number): number => 0.85 + 0.15 * Math.sin(f * 0.35) + 0.05 * Math.sin(f * 1.3);
 export const fireAt = candleAt;
 export const furnaceAt = candleAt;
@@ -252,11 +254,11 @@ export const rakaTalking = (f: number): boolean => TALK_WINDOWS_RAKA.some(([a, b
 export const tommyTalking = (f: number): boolean => TALK_WINDOWS_TOMMY.some(([a, b]) => f >= a && f < b);
 export const franklinTalking = (_f: number): boolean => false; // Franklin TIDAK bicara
 export const kaptenTalking = (_f: number): boolean => false; // Kapten TIDAK bicara
-/** plain fade-out (S7d tail f2135-2167). */
+/** plain fade-out (S7d tail f2125-2157). */
 export const fadeAt = (f: number): number => {
-  if (f < 2135) return 0;
+  if (f < 2125) return 0;
   if (f >= TOTAL) return 1;
-  return smooth((f - 2135) / 32);
+  return smooth((f - 2125) / 32);
 };
 export const scanAt = (_f: number): number => 0;
 export const scanOn = (_f: number): boolean => false;
@@ -279,11 +281,11 @@ export const chairFallAt = (_f: number, _k: number): number => 0;
 export const duckAt = (_i: number, _f: number) => ({ x: 0, z: 0, bob: 0 });
 export const gullAt = (_i: number, _f: number) => ({ x: 0, y: 0, z: 0, sit: false });
 /** Tinggi ombak (m): badai 0,55 (S1-S6), tenang 0,08 (S7) — transisi halus
- *  f1586-1650 saat minyak meratakan laut. */
+ *  f1578-1642 saat minyak meratakan laut. */
 export const waveHeightAt = (f: number): number => {
-  if (f < 1586) return 0.55;
-  if (f >= 1650) return 0.08;
-  return 0.55 + (0.08 - 0.55) * smooth((f - 1586) / 64);
+  if (f < 1578) return 0.55;
+  if (f >= 1642) return 0.08;
+  return 0.55 + (0.08 - 0.55) * smooth((f - 1578) / 64);
 };
 export const crestAt = (_f: number) => ({ h: 0, x: 0 });
 export const troughAt = (_f: number) => ({ d: 0, x: 0 });
@@ -309,7 +311,7 @@ const lerpKeys = (keys: Key[]) => (f: number): V3 => {
 /** Raka: S1 hook | S2 menonton | S3 debat | S4 di kapal (off-frame) |
  *  S5 JALAN ke pagar (diagonal -2,5,0,8 -> 2,5,1,9; 5,1 m / 147 f =
  *  1,04 m/s — jalan pelaut realistis, BUKAN lari; kaki menapak: fase
- *  langkah di cast.ts dihitung dari JARAK tempuh) lalu TUANG f1100-1224 |
+ *  langkah di cast.ts dihitung dari JARAK tempuh) lalu TUANG f1090-1214 |
  *  S6 di pagar (off-frame makro) | S7a/c/d di dek.
  *  PERBAIKAN v2 (cacat 8): tuang di x 2,5 (TIMUR tiang utama) — dari
  *  kamera tuang tenggara, rigging tiang utama jatuh di KIRI Raka, bukan
@@ -319,43 +321,43 @@ const lerpKeys = (keys: Key[]) => (f: number): V3 => {
  *  utama (x 0) tidak membelah duo. */
 const RAKA_KEYS: Key[] = [
   { f: 0, p: [2.5, 0, 0.3] }, { f: 113, p: [2.5, 0, 0.3] },
-  { f: 120, p: [2, 0, 1] }, { f: 348, p: [2, 0, 1] },
-  { f: 355, p: [3.4, 0, 0.4] }, { f: 697, p: [3.4, 0, 0.4] },
-  { f: 704, p: [2.5, 0, 0.3] }, { f: 951, p: [2.5, 0, 0.3] },
-  { f: 958, p: [-2.5, 0, 0.8] }, { f: 1105, p: [2.5, 0, 1.9] },
-  { f: 1224, p: [2.5, 0, 1.9] },
-  { f: 1231, p: [2.5, 0, 1.9] }, { f: 1579, p: [2.5, 0, 1.9] },
-  { f: 1586, p: [2.6, 0, 0.5] }, { f: 1743, p: [2.6, 0, 0.5] },
-  { f: 1748, p: [2.6, 0, 0.5] }, { f: 1968, p: [2.6, 0, 0.5] },
-  { f: 1973, p: [2.45, 0, 0.5] }, { f: 2088, p: [2.45, 0, 0.5] },
-  { f: 2093, p: [2.6, 0, 0.5] }, { f: 2167, p: [2.6, 0, 0.5] },
+  { f: 121, p: [2, 0, 1] }, { f: 338, p: [2, 0, 1] },
+  { f: 345, p: [3.4, 0, 0.4] }, { f: 687, p: [3.4, 0, 0.4] },
+  { f: 694, p: [2.5, 0, 0.3] }, { f: 941, p: [2.5, 0, 0.3] },
+  { f: 948, p: [-2.5, 0, 0.8] }, { f: 1095, p: [2.5, 0, 1.9] },
+  { f: 1214, p: [2.5, 0, 1.9] },
+  { f: 1221, p: [2.5, 0, 1.9] }, { f: 1569, p: [2.5, 0, 1.9] },
+  { f: 1576, p: [2.6, 0, 0.5] }, { f: 1733, p: [2.6, 0, 0.5] },
+  { f: 1738, p: [2.6, 0, 0.5] }, { f: 1958, p: [2.6, 0, 0.5] },
+  { f: 1962, p: [2.45, 0, 0.5] }, { f: 2078, p: [2.45, 0, 0.5] },
+  { f: 2083, p: [2.6, 0, 0.5] }, { f: 2157, p: [2.6, 0, 0.5] },
 ];
 export const rakaAt = (f: number): V3 => lerpKeys(RAKA_KEYS)(f);
 const TOMMY_KEYS: Key[] = [
   { f: 0, p: [3, 0, 1.5] },
-  { f: 120, p: [3, 0, 1.5] }, { f: 348, p: [3, 0, 1.5] },
-  { f: 355, p: [2.0, 0, 0.4] }, { f: 697, p: [2.0, 0, 0.4] },
-  { f: 704, p: [3, 0, 1.5] }, { f: 951, p: [3, 0, 1.5] },
-  { f: 958, p: [-1.8, 0, 1.2] }, { f: 1224, p: [-1.8, 0, 1.2] },
-  { f: 1231, p: [-1.8, 0, 1.2] }, { f: 1579, p: [-1.8, 0, 1.2] },
-  { f: 1586, p: [1.4, 0, 0.5] }, { f: 1743, p: [1.4, 0, 0.5] },
-  { f: 1748, p: [1.4, 0, 0.5] }, { f: 1968, p: [1.4, 0, 0.5] },
-  { f: 1973, p: [1.55, 0, 0.5] }, { f: 2088, p: [1.55, 0, 0.5] },
-  { f: 2093, p: [1.4, 0, 0.5] }, { f: 2167, p: [1.4, 0, 0.5] },
+  { f: 121, p: [3, 0, 1.5] }, { f: 338, p: [3, 0, 1.5] },
+  { f: 345, p: [2.0, 0, 0.4] }, { f: 687, p: [2.0, 0, 0.4] },
+  { f: 694, p: [3, 0, 1.5] }, { f: 941, p: [3, 0, 1.5] },
+  { f: 948, p: [-1.8, 0, 1.2] }, { f: 1214, p: [-1.8, 0, 1.2] },
+  { f: 1221, p: [-1.8, 0, 1.2] }, { f: 1569, p: [-1.8, 0, 1.2] },
+  { f: 1576, p: [1.4, 0, 0.5] }, { f: 1733, p: [1.4, 0, 0.5] },
+  { f: 1738, p: [1.4, 0, 0.5] }, { f: 1958, p: [1.4, 0, 0.5] },
+  { f: 1962, p: [1.55, 0, 0.5] }, { f: 2078, p: [1.55, 0, 0.5] },
+  { f: 2083, p: [1.4, 0, 0.5] }, { f: 2157, p: [1.4, 0, 0.5] },
 ];
 export const tommyAt = (f: number): V3 => lerpKeys(TOMMY_KEYS)(f);
 const FRANKLIN_KEYS: Key[] = [
   { f: 0, p: [-8.7, 1.05, -1.8] },
-  { f: 120, p: [-8.7, 1.05, -1.8] }, { f: 348, p: [-8.7, 1.05, -1.8] },
-  { f: 355, p: [-8.7, 1.05, -1.8] }, { f: 697, p: [-8.7, 1.05, -1.8] },
-  { f: 704, p: [64.7, 0, 40] }, { f: 951, p: [64.7, 0, 40] },
-  { f: 958, p: [-9.5, 1.05, 0] }, { f: 2167, p: [-9.5, 1.05, 0] },
+  { f: 121, p: [-8.7, 1.05, -1.8] }, { f: 338, p: [-8.7, 1.05, -1.8] },
+  { f: 345, p: [-8.7, 1.05, -1.8] }, { f: 687, p: [-8.7, 1.05, -1.8] },
+  { f: 694, p: [64.7, 0, 40] }, { f: 941, p: [64.7, 0, 40] },
+  { f: 948, p: [-9.5, 1.05, 0] }, { f: 2157, p: [-9.5, 1.05, 0] },
 ];
 export const franklinAt = (f: number): V3 => lerpKeys(FRANKLIN_KEYS)(f);
 const KAPTEN_KEYS: Key[] = [
   { f: 0, p: [-9.5, 1.05, 0] },
-  { f: 958, p: [3.5, 0, -1] }, { f: 1224, p: [3.5, 0, -1] },
-  { f: 1231, p: [-9.5, 1.05, 0] }, { f: 2167, p: [-9.5, 1.05, 0] },
+  { f: 948, p: [3.5, 0, -1] }, { f: 1214, p: [3.5, 0, -1] },
+  { f: 1221, p: [-9.5, 1.05, 0] }, { f: 2157, p: [-9.5, 1.05, 0] },
 ];
 export const kaptenAt = (f: number): V3 => lerpKeys(KAPTEN_KEYS)(f);
 export const walkXAt = (f: number): number => rakaAt(f)[0];
@@ -364,37 +366,37 @@ export const walkXAt = (f: number): number => rakaAt(f)[0];
 export const rakaExpr = (f: number): string =>
   // S1 HOOK: "neutral" (mata dot TERBUKA, deadpan ala soldier Drive —
   // pelajaran Drain gate g0: "grin" = mata "happy" tertutup permanen).
-  f < 113 ? "neutral" : f < 348 ? "stern" : f < 697 ? "stern" : f < 951 ? "neutral"
-  : f < 1100 ? "stern" : f < 1224 ? "stern" : f < 1579 ? "neutral" : f < 1743 ? "neutral"
-  : f < 1968 ? "neutral" : f < 2088 ? "grin" : "neutral";
+  f < 113 ? "neutral" : f < 338 ? "stern" : f < 687 ? "stern" : f < 941 ? "neutral"
+  : f < 1090 ? "stern" : f < 1214 ? "stern" : f < 1569 ? "neutral" : f < 1733 ? "neutral"
+  : f < 1958 ? "neutral" : f < 2078 ? "grin" : "neutral";
 export const tommyExpr = (f: number): string =>
-  f < 348 ? "neutral" : f < 697 ? "stern" : f < 951 ? "neutral"
-  : f < 1107 ? "stern" : f < 1169 ? "shock" : f < 1224 ? "shock" : f < 1579 ? "stern"
-  : f < 1743 ? "neutral" : f < 1968 ? "neutral" : f < 2088 ? "grin" : "neutral";
+  f < 338 ? "neutral" : f < 687 ? "stern" : f < 941 ? "neutral"
+  : f < 1097 ? "stern" : f < 1159 ? "shock" : f < 1214 ? "shock" : f < 1569 ? "stern"
+  : f < 1733 ? "neutral" : f < 1958 ? "neutral" : f < 2078 ? "grin" : "neutral";
 export const franklinExpr = (f: number): string => "neutral";
 export const kaptenExpr = (f: number): string => "stern";
 
 // ---------------- oil can / spoon / sheen ----------------
 export type CanState = { visible: boolean; pouring: boolean; tilt: number };
 /** Kaleng minyak di tangan Raka: S1 (hook, dipegang tegak) + S5 (jalan
- *  ke pagar f958-1100, lalu TUANG f1100-1224, miring 70°). */
+ *  ke pagar f948-1090, lalu TUANG f1090-1214, miring 70°). */
 export const oilCanAt = (f: number): CanState => {
-  if (f < 958) return { visible: f < 113, pouring: false, tilt: 0 };
+  if (f < 948) return { visible: f < 113, pouring: false, tilt: 0 };
   if (f < POUR_F) return { visible: true, pouring: false, tilt: 0 };
-  if (f < 1224) return { visible: true, pouring: true, tilt: 1.2 };
+  if (f < 1214) return { visible: true, pouring: true, tilt: 1.2 };
   return { visible: false, pouring: false, tilt: 0 };
 };
-/** Sendok teh di tangan Franklin (S4): muncul f704, menuang f830-951. */
+/** Sendok teh di tangan Franklin (S4): muncul f694, menuang f829-941. */
 export const spoonAt = (f: number): { visible: boolean; pouring: boolean } => ({
-  visible: f >= 704 && f < 951, pouring: f >= SPOON_F && f < 951,
+  visible: f >= 694 && f < 941, pouring: f >= SPOON_F && f < 941,
 });
 /** Sheen minyak (lapisan berkilau) — 0..1 seberapa menyebar:
- *  S4 kolam (f830-951), S5 laut di bawah pagar (f1100-1224),
- *  S6 makro (f1231-1450), S7 laut tenang di sekitar kapal (f1586+). */
-export const pondSheenAt = (f: number): number => (f < SPOON_F ? 0 : f < 951 ? smooth((f - SPOON_F) / 90) : 1);
-export const pourSheenAt = (f: number): number => (f < POUR_F ? 0 : f < 1224 ? smooth((f - POUR_F) / 90) : 1);
-export const macroSheenAt = (f: number): number => (f < 1231 ? 0 : f < 1450 ? smooth((f - 1231) / 150) : 1);
-export const calmSheenAt = (f: number): number => (f < 1586 ? 0 : smooth((f - 1586) / 90));
+ *  S4 kolam (f829-941), S5 laut di bawah pagar (f1090-1214),
+ *  S6 makro (f1221-1440), S7 laut tenang di sekitar kapal (f1578+). */
+export const pondSheenAt = (f: number): number => (f < SPOON_F ? 0 : f < 941 ? smooth((f - SPOON_F) / 90) : 1);
+export const pourSheenAt = (f: number): number => (f < POUR_F ? 0 : f < 1214 ? smooth((f - POUR_F) / 90) : 1);
+export const macroSheenAt = (f: number): number => (f < 1221 ? 0 : f < 1440 ? smooth((f - 1221) / 150) : 1);
+export const calmSheenAt = (f: number): number => (f < 1578 ? 0 : smooth((f - 1578) / 90));
 // compat (pola Drain: itemAt)
 export const shoeAt = (_f: number) => ({ visible: false, x: 0, y: 0, z: 0, rot: 0 });
 export const ballAt = shoeAt;
@@ -435,7 +437,7 @@ export const shakeAt = (f: number): number => {
   return (1 - d / 14) * 0.8;
 };
 /** Onetake float envelope: 1 normal, smoothstep ke 0 dalam 12 f sebelum rest,
- *  0 selama rest (kamera DIAM TOTAL f2137-2167). */
+ *  0 selama rest (kamera DIAM TOTAL f2127-2157). */
 export const floatEnv = (f: number): number => {
   if (f >= REST.a) return 0;
   if (f >= REST.a - 12) {
@@ -444,9 +446,9 @@ export const floatEnv = (f: number): number => {
   }
   return 1;
 };
-/** Rest benar (Onetake): S7d kamera DIAM TOTAL f2137-2167 (30 f, 1 dtk),
- *  crane selesai f2137, lalu hold diam sambil kapal berlayar ke matahari. */
-export const REST = { a: 2137, b: 2167 };
+/** Rest benar (Onetake): S7d kamera DIAM TOTAL f2127-2157 (30 f, 1 dtk),
+ *  crane selesai f2127, lalu hold diam sambil kapal berlayar ke matahari. */
+export const REST = { a: 2127, b: 2157 };
 
 // ---------------- SHOTS ----------------
 export type ShotDef = {
@@ -463,39 +465,39 @@ export const SHOTS: ShotDef[] = [
     onetake: { carry: "Raka + kaleng minyak — hook besar jadi jangkar tiap shot berikut",
       inFrame: "Raka close-up 65%, wajah besar + kaleng minyak + badai di belakang",
       concept: "Wajah dulu, badai kemudian: pelaut membawa minyak ke tengah badai" } },
-  { n: 2, a: 120, b: 348, light: "storm", crowd: "ship",
+  { n: 2, a: 121, b: 338, light: "storm", crowd: "ship",
     onetake: { carry: "Kapal + laut (lokasi sama) — kamera turun dari langit ke buritan",
       inFrame: "Franklin di buritan menunjuk alur halus + 1 kapal lain di kejauhan",
       concept: "Dari atas awan turun ke buritan: laut di belakang kapal anehnya tenang" } },
-  { n: 3, a: 355, b: 697, light: "storm", crowd: "debate",
+  { n: 3, a: 345, b: 687, light: "storm", crowd: "debate",
     onetake: { carry: "Raka + Tommy (duo) dari S2 berjalan ke tengah dek untuk debat",
       inFrame: "Raka vs Tommy berhadapan, kaleng di tangan Raka, awak bekerja di belakang",
       concept: "Dua kepala beradu di dek yang bergoyang: minyak melawan badai?" } },
-  { n: 4, a: 704, b: 951, light: "storm", crowd: "pond",
+  { n: 4, a: 694, b: 941, light: "storm", crowd: "pond",
     onetake: { carry: "Kaleng/sendok minyak (prop sama) — cutaway kolam Inggris",
       inFrame: "Sendok + tangan Franklin + pantulan cermin kolam yang tenang",
       concept: "Satu sendok teh, setengah acre tenang: bukti di kolam kecil" } },
-  { n: 5, a: 958, b: 1224, light: "storm", crowd: "pour",
+  { n: 5, a: 948, b: 1214, light: "storm", crowd: "pour",
     onetake: { carry: "Raka + kaleng minyak + kapal — badai memuncak di tempat yang sama",
       inFrame: "Raka + Kapten + ombak pecah + kaleng dituang ke laut",
       concept: "Perintah kapten, satu tuangan: minyak melawan ombak yang pecah" } },
-  { n: 6, a: 1231, b: 1579, light: "storm", crowd: "macro",
+  { n: 6, a: 1221, b: 1569, light: "storm", crowd: "macro",
     onetake: { carry: "Permukaan air (subjek sama) — dari makro ke wide laut tenang",
       inFrame: "Riak + sheen minyak berkilau + garis angin meluncur di atasnya",
       concept: "Sedekat molekul: lapisan tipis menyetrika riak, angin kehilangan cengkeraman" } },
-  { n: 7, a: 1586, b: 1743, light: "calm", crowd: "calm",
+  { n: 7, a: 1576, b: 1733, light: "calm", crowd: "calm",
     onetake: { carry: "Laut tenang + duo — badai pergi, minyak tinggal",
       inFrame: "Duo + laut tenang berkilau + langit cerah",
       concept: "Luckily / Unluckily: laut tenang, badai tetap badai" } },
-  { n: 8, a: 1748, b: 1968, light: "calm", crowd: "lifeboat",
+  { n: 8, a: 1738, b: 1958, light: "calm", crowd: "lifeboat",
     onetake: { carry: "Sekoci + kaleng minyak — hukum 1894 sampai 1998",
       inFrame: "Sekoci + papan STORM OIL terbaca + kapal berlayar tenang",
       concept: "Dari kapal ke sekoci: dua ribu tahun kepercayaan, ditulis jadi hukum" } },
-  { n: 9, a: 1973, b: 2088, light: "calm", crowd: "callback",
+  { n: 9, a: 1962, b: 2078, light: "calm", crowd: "callback",
     onetake: { carry: "Duo (wajah) — debat penutup sup vs sains",
       inFrame: "Kedua wajah + senyum Raka",
       concept: "Sup atau sains? Dua wajah, satu jawaban" } },
-  { n: 10, a: 2093, b: 2167, light: "calm", crowd: "cta",
+  { n: 10, a: 2083, b: 2157, light: "calm", crowd: "cta",
     // v2d: sunDiscAz 205 -> -11, el 5 -> 10 — AKAR v2c (terbukti s7d-f2100
     // v2c: tetap tanpa matahari): az di shotSun RELATIF terhadap arah
     // pandang kamera (az 0 = lurus ke depan, + = ke kanan), BUKAN azimut
@@ -515,7 +517,7 @@ export const shotAt = (f: number): number => {
   for (let i = SHOTS.length - 1; i >= 0; i--) if (f >= SHOTS[i].a) return SHOTS[i].n;
   return 1;
 };
-export const lightAt = (f: number): "storm" | "calm" => (f < 1586 ? "storm" : "calm");
+export const lightAt = (f: number): "storm" | "calm" => (f < 1578 ? "storm" : "calm");
 export const layersAt = (f: number): number => {
   if (f < 0 || f >= TOTAL) return -1;
   return 0; // satu layer @remotion/effects per komposisi (Kondo 7 Des ~16:21 WIB)
@@ -536,7 +538,7 @@ export const CAMERA_CONCEPT = "Satu kamera terus menunggangi kapal — tidak per
 // ---------------- camera (Onetake: satu kamera terus per scene, carry tiap batas) ----------------
 // Kurva (t80): follow sineInOut, whip expoInOut, snap expoOut (t80 0,23),
 // settle spring. Chase 0,1 dtk (lookAhead 0,1 di tracking/orbit). Satu rest
-// benar f2137-2167. Variasi panjang shot: terpendek S7c 115 f, terpanjang
+// benar f2127-2157. Variasi panjang shot: terpendek S7c 116 f, terpanjang
 // S6 348 f (rasio 3x dalam satu video).
 export const S1_HIGH = (u: number) => ({
   pos: [4, 3, 8.5] as V3, look: [1, 1.2, 0] as V3, fov: 44,
@@ -586,8 +588,8 @@ export const S3_CAM = orbit3d([2.7, 0, 0.4], 5.2, 2.4, 30, 11.4, { startAzDeg: -
 // (medium), HIGH wide rumput + kolam + semak.
 export const S4_HIGH = { pos: [63, 3.5, 31.5] as V3, look: [64.2, 0.6, 39] as V3, fov: 44 };
 export const S4_LOW = { pos: [64.7, 2.0, 34.8] as V3, look: [64.1, 0.9, 40] as V3, fov: 40 };
-// S5: tracking samping mengikuti Raka ke pagar (f958-1080), lalu whip ke
-// posisi tuang + pull-back ke wide kapal (f1080-1224). Kamera di sisi
+// S5: tracking samping mengikuti Raka ke pagar (f948-1070), lalu whip ke
+// posisi tuang + pull-back ke wide kapal (f1070-1214). Kamera di sisi
 // SELATAN (z+, side "right", sideDist 3,0, eyeH 2,5, lookY 1,6): DEKAT +
 // RENDAH — pagar (1,08 m) jatuh di pergelangan kaki Raka (bukan di leher),
 // bawah frame = DEK (tepi dek di bawah frame bawah), bukan lambung kosong,
@@ -597,13 +599,13 @@ export const S4_LOW = { pos: [64.7, 2.0, 34.8] as V3, look: [64.1, 0.9, 40] as V
 // seluruhnya, terbukti f1050).
 // Kanan-layar = +x = arah jalan Raka -> walker mirror = FALSE.
 export const S5_TRACK = trackingSide(
-  (t: number) => { const p = rakaAt(958 + t * FPS); return [p[0], 0, p[2]] as V3; },
+  (t: number) => { const p = rakaAt(948 + t * FPS); return [p[0], 0, p[2]] as V3; },
   1.4, 4.07, { dir: "x", sideDist: 3.0, side: "right", eyeH: 2.5, lookY: 1.6, fov: 46, lookAhead: 0.1 },
 );
 // TUANG v2 (cacat 8): kamera dari TENGGARA [5,5,2,2,4,2] menatap Raka
 // di [2,5,1,9] — tiang utama (x 0) + riggingnya jatuh di KIRI Raka,
 // bukan melintasi wajah (v1 [4,1,8,5]: strut rigging hitam menembus
-// kepala, terbukti s5-f1100). Lalu TILT-DOWN + NAIK f1105-1165: kamera
+// kepala, terbukti s5-f1100). Lalu TILT-DOWN + NAIK f1095-1155: kamera
 // naik ke 3,5 m sambil tatapan turun ke [2,5,0,2,3,0] — dari lensa
 // rendah TIDAK MUNGKIN melihat kepala Raka + percikan sekaligus (rentang
 // vertikal 58° > fov 44°); dari 3,5 m, kepala di tepi atas + pinggang +
@@ -668,7 +670,7 @@ export const S2_CAM = toCamFn((u: number) => {
     look: [a.look[0] + (b.look[0] - a.look[0]) * g, a.look[1] + (b.look[1] - a.look[1]) * g, a.look[2] + (b.look[2] - a.look[2]) * g] as V3,
     fov: a.fov + (b.fov - a.fov) * g,
   };
-}, 120, 228);
+}, 121, 217);
 export const S4_CAM = toCamFn((u: number) => {
   const g = smooth(u);
   const a = S4_HIGH, b = S4_LOW;
@@ -677,18 +679,18 @@ export const S4_CAM = toCamFn((u: number) => {
     look: [a.look[0] + (b.look[0] - a.look[0]) * g, a.look[1] + (b.look[1] - a.look[1]) * g, a.look[2] + (b.look[2] - a.look[2]) * g] as V3,
     fov: a.fov + (b.fov - a.fov) * g,
   };
-}, 704, 247);
+}, 694, 247);
 export const S5_CAM = toCamFn((u: number) => {
-  // f958-1080 tracking (u 0..0,457), f1080-1105 whip ke posisi tuang
-  // (u 0,457..0,55, expoInOut), f1105-1165 TILT-DOWN tuang -> aliran +
-  // percikan + sheen (u 0,55..0,774), f1165-1224 pull-back ke wide.
-  const f = 958 + u * 266;
-  if (f < 1080) {
-    const uu = clamp01((f - 958) / 122);
+  // f948-1070 tracking (u 0..0,457), f1070-1095 whip ke posisi tuang
+  // (u 0,457..0,55, expoInOut), f1095-1155 TILT-DOWN tuang -> aliran +
+  // percikan + sheen (u 0,55..0,774), f1155-1214 pull-back ke wide.
+  const f = 948 + u * 266;
+  if (f < 1070) {
+    const uu = clamp01((f - 948) / 122);
     return S5_TRACK(uu);
   }
-  if (f < 1105) {
-    const g = 0.5 - 0.5 * Math.cos(Math.PI * clamp01((f - 1080) / 25));
+  if (f < 1095) {
+    const g = 0.5 - 0.5 * Math.cos(Math.PI * clamp01((f - 1070) / 25));
     const a = S5_TRACK(1), b = S5_POUR;
     return {
       pos: [a.pos[0] + (b.pos[0] - a.pos[0]) * g, a.pos[1] + (b.pos[1] - a.pos[1]) * g, a.pos[2] + (b.pos[2] - a.pos[2]) * g] as V3,
@@ -696,8 +698,8 @@ export const S5_CAM = toCamFn((u: number) => {
       fov: a.fov + (b.fov - a.fov) * g,
     };
   }
-  if (f < 1165) {
-    const g = smooth((f - 1105) / 60);
+  if (f < 1155) {
+    const g = smooth((f - 1095) / 60);
     const a = S5_POUR, b = S5_POUR_TILT;
     return {
       pos: [a.pos[0] + (b.pos[0] - a.pos[0]) * g, a.pos[1] + (b.pos[1] - a.pos[1]) * g, a.pos[2] + (b.pos[2] - a.pos[2]) * g] as V3,
@@ -705,14 +707,14 @@ export const S5_CAM = toCamFn((u: number) => {
       fov: a.fov + (b.fov - a.fov) * g,
     };
   }
-  const g = smooth((f - 1165) / 59);
+  const g = smooth((f - 1155) / 59);
   const a = S5_POUR_TILT, b = S5_WIDE;
   return {
     pos: [a.pos[0] + (b.pos[0] - a.pos[0]) * g, a.pos[1] + (b.pos[1] - a.pos[1]) * g, a.pos[2] + (b.pos[2] - a.pos[2]) * g] as V3,
     look: [a.look[0] + (b.look[0] - a.look[0]) * g, a.look[1] + (b.look[1] - a.look[1]) * g, a.look[2] + (b.look[2] - a.look[2]) * g] as V3,
     fov: a.fov + (b.fov - a.fov) * g,
   };
-}, 958, 266);
+}, 948, 266);
 export const S6_CAM = toCamFn((u: number) => {
   // zoom-through: PUSH-IN makro (u 0..0,5) lalu pull-back ke wide (u 0,5..1).
   // v2: g merayap 0 -> 0,25 selama makro (kamera mundur + naik, pandang
@@ -736,7 +738,7 @@ export const S6_CAM = toCamFn((u: number) => {
     look: [a.look[0] + (b.look[0] - a.look[0]) * g, a.look[1] + (b.look[1] - a.look[1]) * g, a.look[2] + (b.look[2] - a.look[2]) * g] as V3,
     fov: a.fov + (b.fov - a.fov) * g,
   };
-}, 1231, 348);
+}, 1221, 348);
 export const S7B_CAM = toCamFn((u: number) => {
   const g = smooth(u);
   const a = S7B_TOP, b = S7B_SHIP;
@@ -745,19 +747,19 @@ export const S7B_CAM = toCamFn((u: number) => {
     look: [a.look[0] + (b.look[0] - a.look[0]) * g, a.look[1] + (b.look[1] - a.look[1]) * g, a.look[2] + (b.look[2] - a.look[2]) * g] as V3,
     fov: a.fov + (b.fov - a.fov) * g,
   };
-}, 1748, 220);
-export const S7D_CAM = toCamFn((u: number) => S7D_CRANE(Math.min(1, (u * 74) / 44)), 2093, 74);
+}, 1738, 220);
+export const S7D_CAM = toCamFn((u: number) => S7D_CRANE(Math.min(1, (u * 74) / 44)), 2083, 74);
 export const CAMS: { a: number; b: number; cam: (f: number) => { pos: V3; look: V3; fov: number } }[] = [
   { a: 0, b: 113, cam: S1_CAM },
-  { a: 120, b: 348, cam: S2_CAM },
-  { a: 355, b: 697, cam: toCamFn(S3_CAM, 355, 342) },
-  { a: 704, b: 951, cam: S4_CAM },
-  { a: 958, b: 1224, cam: S5_CAM },
-  { a: 1231, b: 1579, cam: S6_CAM },
-  { a: 1586, b: 1743, cam: toCamFn(S7A_CAM, 1586, 157) },
-  { a: 1748, b: 1968, cam: S7B_CAM },
-  { a: 1973, b: 2088, cam: toCamFn(S7C_CAM, 1973, 115) },
-  { a: 2093, b: 2167, cam: S7D_CAM },
+  { a: 121, b: 338, cam: S2_CAM },
+  { a: 345, b: 687, cam: toCamFn(S3_CAM, 345, 342) },
+  { a: 694, b: 941, cam: S4_CAM },
+  { a: 948, b: 1214, cam: S5_CAM },
+  { a: 1221, b: 1569, cam: S6_CAM },
+  { a: 1576, b: 1733, cam: toCamFn(S7A_CAM, 1576, 157) },
+  { a: 1738, b: 1958, cam: S7B_CAM },
+  { a: 1962, b: 2078, cam: toCamFn(S7C_CAM, 1962, 116) },
+  { a: 2083, b: 2157, cam: S7D_CAM },
 ];
 export const camAt = (f: number): { pos: V3; look: V3; fov: number } => {
   for (const c of CAMS) if (f >= c.a && f <= c.b) return c.cam(f);
@@ -777,7 +779,7 @@ export const ANGLE_PLAN: { shot: number; angle: string; move: string; curve: str
   { shot: 7, angle: "eye", move: "pull-back pelan (medium → wide dek + laut tenang)", curve: "sineInOut", target: [2, 1.0, 0.5], start: [3.25, 2.29, 5.17], end: [4.13, 3.20, 8.43], fov: 45, inFrame: "Duo di timur dek (tiang tidak membelah), laut tenang berkilau + langit cerah", carry: "Laut tenang + duo — badai pergi, minyak tinggal", concept: "Luckily / Unluckily: laut tenang, badai tetap badai" },
   { shot: 8, angle: "high", move: "fly-over drone (atas sekoci → kapal, sekoci tetap di frame bawah)", curve: "cubicInOut", target: [6, -2, 9], start: [6, 8.5, 17], end: [4, 10, 18], fov: 46, inFrame: "Sekoci berongga (interior + bangku + lantai terlihat dari atas) + papan STORM OIL + kaleng di bangku + dek + duo di frame atas", carry: "Sekoci + kaleng minyak — hukum 1894 sampai 1998", concept: "Dari kapal ke sekoci: dua ribu tahun kepercayaan, ditulis jadi hukum" },
   { shot: 9, angle: "eye", move: "push-in lambat (medium → CU dua wajah)", curve: "sineInOut", target: [2, 1.0, 0.5], start: [2, 2.29, 5.33], end: [2, 1.93, 3.98], fov: 40, inFrame: "Kedua wajah + senyum Raka", carry: "Duo (wajah) — debat penutup sup vs sains", concept: "Sup atau sains? Dua wajah, satu jawaban" },
-  { shot: 10, angle: "high", move: "crane-up pelan + REST DIAM f2137-2167", curve: "sineInOut, lalu NOL (rest)", target: [2, 1.0, 0], start: [14.7, 3.0, 27.2], end: [14.7, 7.0, 27.2], fov: 44, inFrame: "Kapal utuh (dist 30 m) + matahari kecil (sunDiscAz -11, el 10, celah langit kiri atas) + laut tenang", carry: "Kapal + laut tenang — berlayar ke matahari, lalu diam", concept: "Kapal berlayar tenang ke matahari — lalu kamera diam, cerita selesai" },
+  { shot: 10, angle: "high", move: "crane-up pelan + REST DIAM f2127-2157", curve: "sineInOut, lalu NOL (rest)", target: [2, 1.0, 0], start: [14.7, 3.0, 27.2], end: [14.7, 7.0, 27.2], fov: 44, inFrame: "Kapal utuh (dist 30 m) + matahari kecil (sunDiscAz -11, el 10, celah langit kiri atas) + laut tenang", carry: "Kapal + laut tenang — berlayar ke matahari, lalu diam", concept: "Kapal berlayar tenang ke matahari — lalu kamera diam, cerita selesai" },
 ];
 export const BEATS: Beat[] = [
   { id: 1, kind: "hook" }, { id: 2, kind: "establishing" }, { id: 3, kind: "emosi" },

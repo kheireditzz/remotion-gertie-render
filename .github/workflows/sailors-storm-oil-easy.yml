@@ -2,23 +2,23 @@
 # (kapal layar 1757, Franklin + alur halus, debat Raka vs Tommy, kolam sendok teh,
 # badai + tuang minyak, mekanisme film satu molekul, deadpan Luckily/Unluckily,
 # sekoci STORM OIL, UU 1894 — TO BE CONTINUED? tidak, video tunggal + CTA suara)
-# Komposisi SailorsStormOilEasy (1080x1920, 30fps, 2167 frame = 72,24 dtk), dipecah jadi
-# 37 chunk ~60 frame yang jalan bersamaan, lalu satu job stitch menjahit chunk +
+# Komposisi SailorsStormOilEasy (1080x1920, 30fps, 2157 frame = 71,90 dtk), dipecah jadi
+# 36 chunk ~60 frame yang jalan bersamaan, lalu satu job stitch menjahit chunk +
 # memasang audio mix.wav STEREO. Output SUDAH 1080p — tidak perlu downscale.
 # JANGAN PERNAH 720p (Kondo 8 Des 2026, berulang).
 # Chunk 60 frame: render 1080p = 2,25x piksel 720p, jadi chunk lebih kecil
 # supaya tiap job aman.
 # PELAJARAN dari render Niagara: runner ubuntu-latest TIDAK punya ffmpeg di PATH
 # (exit 127 di job stitch). Karena itu job stitch WAJIB install ffmpeg dulu.
-# Aritmetika chunk: ceil(2167/60) = 37 chunk (matrix 0-36).
-# Chunk terakhir 36: START = 36*60 = 2160, END = min(2160+59, 2167-1) = 2166.
+# Aritmetika chunk: ceil(2157/60) = 36 chunk (matrix 0-35).
+# Chunk terakhir 35: START = 35*60 = 2100, END = min(2100+59, 2157-1) = 2156.
 # ENTRY KHUSUS: workflow ini render dari src/index-sailors-storm-oil-only.tsx
 # (HANYA SailorsStormOilEasy), BUKAN src/index.ts/Root.tsx — Root.tsx meng-import
 # folder yang belum tentu ada di repo GitHub, sehingga bundle dari Root.tsx bisa GAGAL.
 # Prasyarat di repo (root = proyek remotion-cartoon):
 #   - package.json + package-lock.json (three 0.187.0), src/index-sailors-storm-oil-only.tsx,
 #     src/videos/sailors-storm-oil/ (komposisi mandiri), public/
-#   - audio-sailors-storm-oil/mix.wav (audio lengkap STEREO, 72,24 dtk — mix.wav stereo
+#   - audio-sailors-storm-oil/mix.wav (audio lengkap STEREO, 71,90 dtk — mix.wav stereo
 #     dari folder proyek, JANGAN mix-repo.wav mono)
 # Cara pakai: taruh file ini di .github/workflows/sailors-storm-oil-easy.yml di repo,
 # lalu jalankan dari tab Actions > Run workflow.
@@ -35,7 +35,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36]
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]
       fail-fast: false
     steps:
       - name: Checkout
@@ -53,7 +53,7 @@ jobs:
       - name: Hitung frame chunk
         id: frames
         run: |
-          COMP=SailorsStormOilEasy; TOTAL=2167
+          COMP=SailorsStormOilEasy; TOTAL=2157
           CHUNK=${{ matrix.chunk }}
           START=$((CHUNK * 60))
           END=$((START + 59))
@@ -109,7 +109,7 @@ jobs:
       - name: Jahit video + mux audio
         run: |
           : > concat.txt
-          for i in $(seq 0 36); do
+          for i in $(seq 0 35); do
             f="chunks/sailors-storm-oil-chunk-$i/chunk-$i.mp4"
             [ -f "$f" ] && echo "file '$f'" >> concat.txt
           done
