@@ -1,4 +1,4 @@
-// Drain Part 2 — EASY-RENDER world (DrainPart2Easy, 1080x1920, 30 fps, 1976 frames).
+// Drain Part 2 — EASY-RENDER world (DrainPart2Easy, 1080x1920, 30 fps, 1874 frames, v2 retensi).
 // SATU gang perumahan Indonesia dalam SATU dunia statis (buildDrain):
 // jalan aspal + got beton terbuka (z 3,0) + rumah 2 baris + GENANGAN SURUT
 // tipis y 0,03 (Part 1: 0,12 sebetis) + gerimis ringan S1-S5 (fade ke 0 di S6,
@@ -28,7 +28,7 @@ import { Pool, Actor, Fx, stage } from "./cast";
 import { FPS, SHOTS, camAt, ShotDef, lightAt,
   flashAt, rainAt, shoeAt, ballAt, kiteAt, oldBannerAt, newBannerAt,
   mapFoldAt, grateLiftAt, flowAt, scrubAt, hammerTapAt, leavesVisibleAt,
-  shakeAt, floatEnv, rakaAt, tommyAt, hartonoAt, smooth } from "./story"; // shakeAt + floatEnv: ONETAKE (Kondo 8 Des ~02:12 WIB)
+  shakeAt, floatEnv, rakaAt, tommyAt, hartonoAt, smooth, RUSHED_F } from "./story"; // shakeAt + floatEnv: ONETAKE (Kondo 8 Des ~02:12 WIB)
 
 const discTex = () => ctex("sunDisc", 128, 128, (g) => {
   const gr = g.createRadialGradient(64, 64, 58, 64, 64, 64); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(1, "rgba(255,255,255,0)");
@@ -347,14 +347,14 @@ export class World {
     // ---- ember plastik (S6-S8): biru + hijau di tanah; merah di tangan Tommy
     // saat menyendok di S6, lalu kembali ke tanah S7-S8 ----
     {
-      const show = f >= 1208;
+      const show = f >= 1106;
       const tom = tommyAt(f);
       this.set.bucketGroups.forEach((b, i) => {
         b.visible = show;
         if (!show) return;
-        if (i === 1 && f < 1426) {
+        if (i === 1 && f < 1324) {
           // ember merah di tangan Tommy: menyendok (naik-turun, miring)
-          const scoop = Math.sin((f - 1208) * 0.25);
+          const scoop = Math.sin((f - 1106) * 0.25);
           b.position.set(tom[0] + 0.35, 0.45 + scoop * 0.12, tom[2] + 0.25);
           b.rotation.z = scoop * 0.3;
         } else {
@@ -365,7 +365,7 @@ export class World {
           // (2,2, 2,2) — foreground di antara Hartono & Raka, kaki keduanya
           // bebas; merah ke trotoar selatan (2,9, 3,8) — di belakang got,
           // tidak menutupi kaki siapa pun. S6 TIDAK berubah (posisi lama).
-          const s7 = f >= 1434;
+          const s7 = f >= 1331;
           const bx = s7 ? [-2.2, 2.9, 2.2][i] : [-2.2, 2.8, 3.6][i];
           const bz = s7 ? [2.6, 3.8, 2.2][i] : [2.6, 2.6, 2.2][i];
           b.position.set(bx, 0, bz);
@@ -374,15 +374,15 @@ export class World {
       });
     }
     // ---- sikat gosok (S6-S8): sikat genggam di tangan Raka (menggosok
-    // maju-mundur, sinkron kata "scrubbed" f1301) + sikat gagang panjang di
+    // maju-mundur, sinkron kata "scrubbed" f1199) + sikat gagang panjang di
     // tangan Tommy; S7-S8 keduanya tergeletak di tepi got ----
     {
-      const show = f >= 1208;
+      const show = f >= 1106;
       const rak = rakaAt(f), tom = tommyAt(f);
       this.set.brushHandGroup.visible = show;
       this.set.brushLongGroup.visible = show;
       if (show) {
-        if (f < 1426) {
+        if (f < 1324) {
           // S6: menggosok grate (gerakan maju-mundur ~2 Hz di atas grate x3)
           this.set.brushHandGroup.position.set(rak[0] + 0.3 + scrubAt(f), 0.32, rak[2] + 0.3);
           this.set.brushHandGroup.rotation.set(-0.6, 0, 0.2);
@@ -399,7 +399,7 @@ export class World {
     }
     // ---- palu cakar (S8): di tangan Hartono, 2 ketuk sinkron "nailed" ----
     {
-      const show = f >= 1691;
+      const show = f >= 1588;
       const har = hartonoAt(f);
       this.set.hammerGroup.visible = show;
       if (show) {
@@ -411,17 +411,17 @@ export class World {
     }
     // ---- tumpukan lumpur (S6-S8): tumbuh selama S6, penuh di S7-S8 ----
     {
-      const show = f >= 1208;
+      const show = f >= 1106;
       this.set.mudPileGroup.visible = show;
       if (show) {
-        const g = f >= 1426 ? 1 : 0.2 + 0.8 * smooth((f - 1208) / 218);
+        const g = f >= 1324 ? 1 : 0.2 + 0.8 * smooth((f - 1106) / 218);
         this.set.mudPileGroup.scale.set(g, g, g);
       }
     }
-    // ---- grate x3: diangkat Hartono di S7 (kata "lifted" f1454) ----
+    // ---- grate x3: diangkat Hartono di S7 (kata "lifted" f1352) ----
     {
       const gl = grateLiftAt(f);
-      if (f >= 1691) {
+      if (f >= 1588) {
         // S8: grate SUDAH diletakkan miring di tepi got (bersandar di bibir
         // got, y 0,35, rotX 0,9) — TIDAK melayang. (v1: lift=1,0 bertahan ke
         // S8 = grate miring melayang di y 0,71 di tengah frame S8.)
@@ -438,7 +438,7 @@ export class World {
         // tangan Hartono dan kepala TIDAK tertutup (RONDE 2b: pusat y 1,01
         // -> 0,85, tepi atas y 1,24 — JELAS di bawah dagu ~1,5; v2 tepi atas
         // y 1,40 masih menyentuh garis rambut di layar karena grate 0,5 m
-        // di belakang Hartono). Interpolasi ikut lift: f<1454 tetap (3, 0,16, 3,0)
+        // di belakang Hartono). Interpolasi ikut lift: f<1352 tetap (3, 0,16, 3,0)
         // datar di got — S1-S6 tidak berubah.
         const lx = gl.lift;
         this.set.grateLiftGroup.position.set(3 - 0.4 * lx, 0.16 + lx * 0.69, 3.0 - 0.1 * lx);
@@ -458,7 +458,7 @@ export class World {
             // streak "rush" di mulut got: tetap di tempat, goyang kecil
             streak.position.x = (ud.baseX as number) + Math.sin(f * 0.25 + i) * 0.06;
           } else {
-            const x = -11 + (((f - 1495) * 0.09 + i * 2.2) % 22);
+            const x = -11 + (((f - RUSHED_F) * 0.09 + i * 2.2) % 22);
             streak.position.x = x;
           }
           ((streak as THREE.Mesh).material as THREE.MeshBasicMaterial).opacity = 0.5 + 0.4 * fl2;
@@ -473,13 +473,13 @@ export class World {
       // permukaan cokelat lumpur saja tidak terbaca sebagai air deras.
       this.set.drainWaterMat.color.setHex(fl2 > 0 ? 0xcfe4ff : 0xffffff);
     }
-    // ---- daun beterbangan (S4 cutaway angin, f650-912) ----
+    // ---- daun beterbangan (S4 cutaway angin, f548-810) ----
     {
       const show = leavesVisibleAt(f);
       this.set.leavesGroup.visible = show;
       if (show) {
         this.set.leavesGroup.children.forEach((leaf, i) => {
-          const p = (((f - 650) / 140 + i / 12) % 1 + 1) % 1;
+          const p = (((f - 548) / 140 + i / 12) % 1 + 1) % 1;
           leaf.position.set(-5 + p * 13, 1.2 + (1 - p) * 1.6 + Math.sin(p * 8 + i) * 0.4, 0.5 + Math.sin(i * 2.3) * 1.8);
           leaf.rotation.set(0.5 * Math.sin(f * 0.1 + i), 0, f * 0.05 + i);
         });

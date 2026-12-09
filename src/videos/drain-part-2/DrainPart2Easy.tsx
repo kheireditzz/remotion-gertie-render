@@ -1,5 +1,5 @@
 // Drain Part 2 — "THE BANNER WAS HIS" (Video 104, Seri: The Flooded Alley).
-// EASY-RENDER version (DrainPart2Easy, 1080x1920, 30 fps, 1976 frames).
+// EASY-RENDER version (DrainPart2Easy, 1080x1920, 30 fps, 1874 frames, v2 retensi).
 // FILM LOOK (Kondo 5 Des 2026): subtle DepthOfField (subject sharp, background
 // soft — focus = the camera look point, worldFocusRange 3 m) + Bloom
 // (threshold 1.0 — only HDR sources glow; rain 0.3). Chain: InkPass -> GTAO

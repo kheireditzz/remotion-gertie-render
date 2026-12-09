@@ -1,12 +1,14 @@
 // Drain Part 2 — "THE BANNER WAS HIS" (Video 104, Seri: The Flooded Alley)
-// 1080x1920, 30 fps, TOTAL 1976 frame (65,88 dtk — dari audio / segments.json).
+// 1080x1920, 30 fps, TOTAL 1874 frame (62,47 dtk — dari audio / segments.json, v2 retensi).
 // Format gaya @kacaurus: cerita berseri sehari-hari, multi-part. Part 2 dari 2.
-// Batas scene AKTUAL dari voice-en/segments.json (17 segmen):
-//   S1 0.00-3.15 | S2 3.40-11.75 | S3 12.00-19.42 | S4 19.67-30.40
-//   S5 30.65-40.02 | S6 40.27-47.53 | S7 47.78-56.11 | S8 56.36-65.88.
+// Batas scene AKTUAL dari voice-en/segments.json (17 segmen) — v2 retensi:
+//   S1 0.00-3.15 | S2 3.40-8.34 | S3 8.59-16.00 | S4 16.25-26.99
+//   S5 27.24-36.60 | S6 36.85-44.12 | S7 44.37-52.70 | S8 52.95-62.47.
+//   v1: S1 0.00-3.15 | S2 3.40-11.75 | S3 12.00-19.42 | S4 19.67-30.40
+//   S5 30.65-40.02 | S6 40.27-47.53 | S7 47.78-56.11 | S8 56.36-65.88 (1976 f).
 // Dialog windows (segments.json, frame = round(detik*30)): RAKA S1 f0-95,
-// S3 f535-582, S5 f996-1096, S7 f1556-1587; TOMMY S3 f449-531, S5 f920-991,
-// S7 f1592-1683; HARTONO S3 f360-444, S4 f740-912, S5 f1100-1201, S8 f1835-1893.
+// S3 f433-480, S5 f893-994, S7 f1454-1485; TOMMY S3 f347-429, S5 f817-889,
+// S7 f1489-1581; HARTONO S3 f258-342, S4 f638-810, S5 f998-1098, S8 f1732-1791.
 // Lip-sync 4,2 Hz untuk SEMUA dialog. HARTONO BICARA di Part 2 (Genial Barrel).
 // DUO WAJIB (Kondo 7 Des ~22:22 WIB): TOMMY + RAKA berdua di setiap video.
 // RAKA = pemeran utama (lead visual, kamera mengikutinya); TOMMY = karakter
@@ -45,8 +47,8 @@
 // + air got mengalir deras S7 (garis alir + buih).
 // FOV: wide 50 / medium 45-50 / close-up 35-40.
 // BAHASA KAMERA: satu gerakan jelas + beralasan per shot, framing AWAL vs
-// AKHIR HARUS BEDA. Satu rest benar di akhir S8 (f1914-1944, kamera DIAM
-// TOTAL sebelum fade f1944-1976).
+// AKHIR HARUS BEDA. Satu rest benar di akhir S8 (f1812-1842, kamera DIAM
+// TOTAL sebelum fade f1842-1874).
 import {
   lowAngle, highAngle, pushIn3d, ots, toCamFn, trackingSide, orbit3d, craneUp,
   anglePlan,
@@ -54,7 +56,7 @@ import {
 import type { Beat, AngleChoice } from "./camera3d";
 
 export const FPS = 30;
-export const TOTAL = 1976; // 65,88 dtk x 30 fps (ceil 65,883*30); audio Part 2
+export const TOTAL = 1874; // 62,47 dtk x 30 fps (round 62,471*30); audio Part 2 v2
 export const D0 = 0;
 export type V3 = [number, number, number];
 
@@ -176,36 +178,36 @@ export const SIGN_X = -20; export const ARSENAL_X = 20;
 // Talk windows AKTUAL (segments.json — frame = round(detik*30)):
 export const RAKA_S1_W = 0;       // S1 hook "It's his banner!..." mulai
 export const RAKA_S1_END = 95;    // S1 selesai (3,15 dtk)
-export const HARTONO_S3_W = 360;  // S3 Hartono "That... that is mine." mulai
-export const HARTONO_S3_END = 444;
-export const TOMMY_S3_W = 449;    // S3 Tommy "Your banner, Hartono?..." mulai
-export const TOMMY_S3_END = 531;
-export const RAKA_S3_W = 535;     // S3 Raka "Wait, Tommy. Let him explain." mulai
-export const RAKA_S3_END = 582;
-export const HARTONO_S4_W = 740;  // S4 Hartono "The wind tore it off..." mulai
-export const HARTONO_S4_END = 912;
-export const TOMMY_S5_W = 920;    // S5 Tommy "So we flooded for a week..." mulai
-export const TOMMY_S5_END = 991;
-export const RAKA_S5_W = 996;     // S5 Raka "Tommy, he didn't throw it there." mulai
-export const RAKA_S5_END = 1096;
-export const HARTONO_S5_W = 1100; // S5 Hartono "You're right, Raka. I will fix it." mulai
-export const HARTONO_S5_END = 1201;
-export const RAKA_S7_W = 1556;    // S7 Raka "Look! It's flowing!" mulai
-export const RAKA_S7_END = 1587;
-export const TOMMY_S7_W = 1592;   // S7 Tommy "Okay, Raka. You were right." mulai
-export const TOMMY_S7_END = 1683;
-export const HARTONO_S8_W = 1835; // S8 Hartono "No more flying banners. I promise." mulai
-export const HARTONO_S8_END = 1893;
-// Kata kunci (words.json — sinkron aksi): scrubbed f1301-1315, lifted f1454-1460,
-// rushed f1495-1506, flowing f1574-1582, nailed f1802-1810, Unluckily f673-685.
-export const SCRUB_F = 1301;   // kata "scrubbed" — sikat menggosok (S6)
-export const LIFTED_F = 1454;  // kata "lifted" — grate diangkat (S7)
-export const RUSHED_F = 1495;  // kata "rushed" — air mulai mengalir deras (S7)
-export const NAILED_F = 1802;  // kata "nailed" — palu ketuk 1 (S8; ketuk 2 f1808)
-export const NAILED_F2 = 1808;
-export const CTA_W = 1897;     // "Subscribe, like, and share..." mulai (63,25 dtk)
+export const HARTONO_S3_W = 258;  // S3 Hartono "That... that is mine." mulai (8,59 dtk)
+export const HARTONO_S3_END = 342;
+export const TOMMY_S3_W = 347;    // S3 Tommy "Your banner, Hartono?..." mulai
+export const TOMMY_S3_END = 429;
+export const RAKA_S3_W = 433;     // S3 Raka "Wait, Tommy. Let him explain." mulai
+export const RAKA_S3_END = 480;
+export const HARTONO_S4_W = 638;  // S4 Hartono "The wind tore it off..." mulai
+export const HARTONO_S4_END = 810;
+export const TOMMY_S5_W = 817;    // S5 Tommy "So we flooded for a week..." mulai
+export const TOMMY_S5_END = 889;
+export const RAKA_S5_W = 893;     // S5 Raka "Tommy, he didn't throw it there." mulai
+export const RAKA_S5_END = 994;
+export const HARTONO_S5_W = 998; // S5 Hartono "You're right, Raka. I will fix it." mulai
+export const HARTONO_S5_END = 1098;
+export const RAKA_S7_W = 1454;    // S7 Raka "Look! It's flowing!" mulai
+export const RAKA_S7_END = 1485;
+export const TOMMY_S7_W = 1489;   // S7 Tommy "Okay, Raka. You were right." mulai
+export const TOMMY_S7_END = 1581;
+export const HARTONO_S8_W = 1732; // S8 Hartono "No more flying banners. I promise." mulai
+export const HARTONO_S8_END = 1791;
+// Kata kunci (words.json v2 — sinkron aksi): scrubbed f1199-1213, lifted f1352-1358,
+// rushed f1393-1403, flowing f1472-1479, nailed f1700-1708, Unluckily f571-582.
+export const SCRUB_F = 1199;   // kata "scrubbed" — sikat menggosok (S6)
+export const LIFTED_F = 1352;  // kata "lifted" — grate diangkat (S7)
+export const RUSHED_F = 1393;  // kata "rushed" — air mulai mengalir deras (S7)
+export const NAILED_F = 1700;  // kata "nailed" — palu ketuk 1 (S8; ketuk 2 f1706)
+export const NAILED_F2 = 1706;
+export const CTA_W = 1795;     // "Subscribe, like, and share..." mulai (59,84 dtk)
 export const SUBSCRIBE = CTA_W;
-export const SHARE_LAST = 1975; // kata terakhir "day." (65,62-65,80 dtk)
+export const SHARE_LAST = 1873; // kata terakhir "day." (62,20-62,38 dtk)
 // compat aliases (dipakai cast.ts pola lama)
 export const RAKA_W1_END = RAKA_S1_END;
 export const RAKA_S3A_W = RAKA_S3_W; export const RAKA_S3A_END = RAKA_S3_END;
@@ -225,12 +227,12 @@ export const flashU = flashAt;
 export const fogAt = (_f: number): number => 0;
 export const gateOpenAt = (_f: number): number => 0;
 export const flagDropAt = (_f: number): number => 0;
-/** Hujan: gerimis ringan (1,0) s.d. akhir S5 (f1201), lalu FADE ke 0 selama
- *  S6 (f1208-1426), 0 di S7-S8 (matahari pagi). */
+/** Hujan: gerimis ringan (1,0) s.d. akhir S5 (f1098), lalu FADE ke 0 selama
+ *  S6 (f1106-1324), 0 di S7-S8 (matahari pagi). */
 export const rainAt = (f: number): number => {
-  if (f <= 1201) return 1;
-  if (f >= 1426) return 0;
-  return 1 - (f - 1201) / 225;
+  if (f <= 1098) return 1;
+  if (f >= 1324) return 0;
+  return 1 - (f - 1098) / 226;
 };
 export const candleAt = (f: number): number => 0.85 + 0.15 * Math.sin(f * 0.35) + 0.05 * Math.sin(f * 1.3);
 export const fireAt = candleAt;
@@ -261,11 +263,11 @@ export const rakaTalking = (f: number): boolean => TALK_WINDOWS_RAKA.some(([a, b
 export const tommyTalking = (f: number): boolean => TALK_WINDOWS_TOMMY.some(([a, b]) => f >= a && f < b);
 /** Hartono BICARA di Part 2 (Part 1 hardcode false — jangan ulangi). */
 export const hartonoTalking = (f: number): boolean => TALK_WINDOWS_HARTONO.some(([a, b]) => f >= a && f < b);
-/** plain fade-out (S8 tail f1944-1976, 32 frame terakhir). */
+/** plain fade-out (S8 tail f1842-1874, 32 frame terakhir). */
 export const fadeAt = (f: number): number => {
-  if (f < 1944) return 0;
+  if (f < 1842) return 0;
   if (f >= TOTAL) return 1;
-  return smooth((f - 1944) / 32);
+  return smooth((f - 1842) / 32);
 };
 export const scanAt = (_f: number): number => 0;
 export const scanOn = (_f: number): boolean => false;
@@ -315,26 +317,29 @@ const lerpKeys = (keys: Key[]) => (f: number): V3 => {
  *  satu-satunya jalan panjang = Hartono S2 (di bawah). */
 const RAKA_KEYS: Key[] = [
   { f: 0, p: [0, 0, 0] }, { f: 95, p: [0, 0, 0] },
-  { f: 102, p: [1.5, 0, 0] }, { f: 353, p: [1.5, 0, 0] },
-  { f: 360, p: [-0.9, 0, 0.4] }, { f: 912, p: [-0.9, 0, 0.4] },
-  { f: 920, p: [-0.6, 0, 0.8] }, { f: 1201, p: [-0.6, 0, 0.8] },
-  { f: 1208, p: [2.5, 0, 2.4] }, { f: 1426, p: [2.5, 0, 2.4] },
-  { f: 1434, p: [1.8, 0, 2.0] }, { f: 1683, p: [1.8, 0, 2.0] },
-  { f: 1691, p: [-1.2, 0, 1.6] }, { f: 1976, p: [-1.2, 0, 1.6] },
+  { f: 102, p: [1.5, 0, 0] }, { f: 250, p: [1.5, 0, 0] },
+  { f: 258, p: [-0.9, 0, 0.4] }, { f: 810, p: [-0.9, 0, 0.4] },
+  { f: 817, p: [-0.6, 0, 0.8] }, { f: 1098, p: [-0.6, 0, 0.8] },
+  { f: 1106, p: [2.5, 0, 2.4] }, { f: 1324, p: [2.5, 0, 2.4] },
+  { f: 1331, p: [1.8, 0, 2.0] }, { f: 1581, p: [1.8, 0, 2.0] },
+  { f: 1588, p: [-1.2, 0, 1.6] }, { f: 1874, p: [-1.2, 0, 1.6] },
 ];
 export const rakaAt = (f: number): V3 => lerpKeys(RAKA_KEYS)(f);
 const TOMMY_KEYS: Key[] = [
-  { f: 0, p: [3.0, 0, 0.8] }, { f: 353, p: [3.0, 0, 0.8] },
-  { f: 360, p: [0.9, 0, 0.4] }, { f: 912, p: [0.9, 0, 0.4] },
-  { f: 920, p: [0.8, 0, 0.8] }, { f: 1201, p: [0.8, 0, 0.8] },
-  { f: 1208, p: [0.5, 0, 2.4] }, { f: 1426, p: [0.5, 0, 2.4] },
-  { f: 1434, p: [3.6, 0, 2.0] }, { f: 1683, p: [3.6, 0, 2.0] },
-  { f: 1691, p: [2.4, 0, 1.6] }, { f: 1976, p: [2.4, 0, 1.6] },
+  { f: 0, p: [3.0, 0, 0.8] }, { f: 250, p: [3.0, 0, 0.8] },
+  { f: 258, p: [0.9, 0, 0.4] }, { f: 810, p: [0.9, 0, 0.4] },
+  { f: 817, p: [0.8, 0, 0.8] }, { f: 1098, p: [0.8, 0, 0.8] },
+  { f: 1106, p: [0.5, 0, 2.4] }, { f: 1324, p: [0.5, 0, 2.4] },
+  { f: 1331, p: [3.6, 0, 2.0] }, { f: 1581, p: [3.6, 0, 2.0] },
+  { f: 1588, p: [2.4, 0, 1.6] }, { f: 1874, p: [2.4, 0, 1.6] },
 ];
 export const tommyAt = (f: number): V3 => lerpKeys(TOMMY_KEYS)(f);
-/** Hartono: S1-S2 di beranda (-6,0.06,-5.2), lalu BERJALAN PELAN ke trio
- *  f102-353 (8,34 m / 251 f = 1,0 m/s — jalan pelan normal, BUKAN lari;
+/** Hartono: di beranda (-6,0.06,-5.2) s.d. f25, lalu BERJALAN PELAN ke trio
+ *  f25-288 (8,34 m / 263 f = 0,95 m/s — jalan pelan normal, BUKAN lari;
  *  fase langkah di cast.ts dihitung dari JARAK tempuh, kaki menapak).
+ *  v2 retensi: jalan dimulai f25 (saat crane S1) supaya ia TIBA di trio di
+ *  ~1 dtk pertama S3, sambil mengucap "That... that is mine." — jalannya
+ *  divisualkan (narasi "walked slowly toward them" dihapus dari S2).
  *  S3-S4 trio [0,0,0.7] | S5 [-0.4,0,1.6] berjanji — di TENGAH-DEPAN trio
  *  (0,8 m di depan garis Raka-Tommy, di antara keduanya): v1 [0.1,0,1.8]
  *  = di belakang Tommy, wajah tertutup topi (GATE f1050 R1); v2 [-1.5,0,0.8]
@@ -344,13 +349,13 @@ export const tommyAt = (f: number): V3 => lerpKeys(TOMMY_KEYS)(f);
  *  S8 [1.6,0,2.4] memaku spanduk baru
  *  (di ujung timur spanduk — TIDAK menutupi teks tengah). */
 const HARTONO_KEYS: Key[] = [
-  { f: 0, p: [-6, 0.06, -5.2] }, { f: 102, p: [-6, 0.06, -5.2] },
-  { f: 353, p: [0, 0, 0.7] },
-  { f: 912, p: [0, 0, 0.7] },
-  { f: 920, p: [-0.4, 0, 1.6] }, { f: 1201, p: [-0.4, 0, 1.6] },
-  { f: 1208, p: [-1.5, 0, 2.4] }, { f: 1426, p: [-1.5, 0, 2.4] },
-  { f: 1434, p: [2.6, 0, 2.4] }, { f: 1683, p: [2.6, 0, 2.4] },
-  { f: 1691, p: [1.6, 0, 2.4] }, { f: 1976, p: [1.6, 0, 2.4] },
+  { f: 0, p: [-6, 0.06, -5.2] }, { f: 25, p: [-6, 0.06, -5.2] },
+  { f: 288, p: [0, 0, 0.7] },
+  { f: 810, p: [0, 0, 0.7] },
+  { f: 817, p: [-0.4, 0, 1.6] }, { f: 1098, p: [-0.4, 0, 1.6] },
+  { f: 1106, p: [-1.5, 0, 2.4] }, { f: 1324, p: [-1.5, 0, 2.4] },
+  { f: 1331, p: [2.6, 0, 2.4] }, { f: 1581, p: [2.6, 0, 2.4] },
+  { f: 1588, p: [1.6, 0, 2.4] }, { f: 1874, p: [1.6, 0, 2.4] },
 ];
 export const hartonoAt = (f: number): V3 => lerpKeys(HARTONO_KEYS)(f);
 export const walkXAt = (f: number): number => rakaAt(f)[0];
@@ -360,17 +365,17 @@ export const rakaExpr = (f: number): string =>
   // S1 HOOK = "neutral" (mata dot TERBUKA, deadpan ala soldier — pelajaran
   // Part 1 gate g0: "grin" = mata busur tertutup permanen = mengantuk).
   // S7 "grin" ("Look! It's flowing!"), S8 "smile" (tersenyum, bangga).
-  f < 95 ? "neutral" : f < 353 ? "neutral" : f < 912 ? "neutral" : f < 1201 ? "stern"
-  : f < 1426 ? "neutral" : f < 1556 ? "neutral" : f < 1683 ? "grin" : "smile";
+  f < 95 ? "neutral" : f < 250 ? "neutral" : f < 810 ? "neutral" : f < 1098 ? "stern"
+  : f < 1324 ? "neutral" : f < 1454 ? "neutral" : f < 1581 ? "grin" : "smile";
 export const tommyExpr = (f: number): string =>
   // S3+S5 "stern" (menuduh/menantang); S7 concede neutral -> grin di
   // f1592 (kata "Okay, Raka"); S8 "smile".
-  f < 360 ? "neutral" : f < 582 ? "stern" : f < 920 ? "neutral" : f < 991 ? "stern"
-  : f < 1592 ? "neutral" : f < 1683 ? "grin" : "smile";
+  f < 258 ? "neutral" : f < 480 ? "stern" : f < 817 ? "neutral" : f < 889 ? "stern"
+  : f < 1489 ? "neutral" : f < 1581 ? "grin" : "smile";
 export const hartonoExpr = (f: number): string =>
   // S2-S4 "nervous" (gugup + keringat di pelipis); S5 "stern" (determined,
   // berjanji); S6 "neutral" (bekerja); S7-S8 "grin" (lega + bangga).
-  f < 912 ? "nervous" : f < 1201 ? "stern" : f < 1426 ? "neutral" : "grin";
+  f < 810 ? "nervous" : f < 1098 ? "stern" : f < 1324 ? "neutral" : "grin";
 
 // ---------------- pulled items (kontinuitas Part 1 — terlihat sejak f0) ----------------
 export type ItemState = { visible: boolean; x: number; y: number; z: number; rot: number };
@@ -385,7 +390,7 @@ export const kiteAt = (_f: number): ItemState => ({ visible: true, x: 1.4, y: 0.
 // ---------------- banner lama (di tangan Raka S1-S5, disandarkan S6-S8) ----------------
 export type BannerState = { visible: boolean; x: number; y: number; z: number; rotX: number; rotZ: number; sway: number };
 export const oldBannerAt = (f: number): BannerState => {
-  if (f < 1208) {
+  if (f < 1106) {
     // Di tangan Raka, di SISI kanannya (bukan di depan wajah): pusat
     // (rak.x + 0,7, z + 0,35), miring rotZ +0,12 — wajah Raka
     // (x ±0,2, y 1,2-1,5) TIDAK tertutup kain: tepi atas kain di x wajah
@@ -407,7 +412,7 @@ export const oldBannerAt = (f: number): BannerState => {
     // (mulut bersih 24 cm di atas kain), teks "HARTO / FOR NEIGHBOR" tetap
     // terbaca sebagian. S3-S5 sama (y 0,45, di bawah dagu trio).
     const rak = rakaAt(f);
-    const shake = f >= 102 && f < 353; // S2: goyang lumpur
+    const shake = f >= 102 && f < 250; // S2: goyang lumpur
     const sway = shake ? Math.sin(f * 0.25) * 0.12 : Math.sin(f * 0.05) * 0.04;
     return {
       visible: true,
@@ -423,13 +428,13 @@ export const bannerAt = oldBannerAt; // compat: nama lama = spanduk lama
 // ---------------- banner baru (S8 — kain bersih, di atas got) ----------------
 export type NewBannerState = { visible: boolean; x: number; y: number; z: number };
 export const newBannerAt = (f: number): NewBannerState =>
-  f < 1691 ? { visible: false, x: 0.5, y: 2.0, z: 3.0 } : { visible: true, x: 0.5, y: 2.0, z: 3.0 };
+  f < 1588 ? { visible: false, x: 0.5, y: 2.0, z: 3.0 } : { visible: true, x: 0.5, y: 2.0, z: 3.0 };
 // ---------------- peta got (di tanah S1-S2, dilipat Raka di S6) ----------------
 export type MapState = { visible: boolean; foldU: number };
 export const mapFoldAt = (f: number): MapState => {
-  if (f < 1208) return { visible: true, foldU: 0 };
-  if (f >= 1223) return { visible: false, foldU: 1 }; // sudah dilipat + masuk saku
-  return { visible: true, foldU: smooth((f - 1208) / 15) }; // animasi lipat 15 frame
+  if (f < 1106) return { visible: true, foldU: 0 };
+  if (f >= 1121) return { visible: false, foldU: 1 }; // sudah dilipat + masuk saku
+  return { visible: true, foldU: smooth((f - 1106) / 15) }; // animasi lipat 15 frame
 };
 // ---------------- grate x3 (diangkat Hartono di S7, kata "lifted" f1454) ----------------
 export type GrateState = { lift: number };
@@ -441,8 +446,8 @@ export const grateLiftAt = (f: number): GrateState => ({
 export const flowAt = (f: number): number => (f < RUSHED_F ? 0 : smooth((f - RUSHED_F) / 25));
 // ---------------- sikat menggosok (S6 — gerakan maju-mundur, ~2 Hz) ----------------
 export const scrubAt = (f: number): number => {
-  if (f < 1208 || f >= 1426) return 0;
-  return Math.sin(((f - 1208) / 15) * Math.PI * 2) * 0.12;
+  if (f < 1106 || f >= 1324) return 0;
+  return Math.sin(((f - 1106) / 15) * Math.PI * 2) * 0.12;
 };
 // ---------------- palu memaku (S8 — 2 ketuk, kata "nailed" f1802 + f1808) ----------------
 export const hammerTapAt = (f: number): number => {
@@ -453,8 +458,8 @@ export const hammerTapAt = (f: number): number => {
   }
   return dip;
 };
-// ---------------- daun beterbangan (S4 cutaway angin, f650-912) ----------------
-export const leavesVisibleAt = (f: number): boolean => f >= 650 && f < 912;
+// ---------------- daun beterbangan (S4 cutaway angin, f548-810) ----------------
+export const leavesVisibleAt = (f: number): boolean => f >= 548 && f < 810;
 
 // ---------------- crowd (warga di beranda, nonton) ----------------
 export const crowdPos = (i: number): [number, number] => {
@@ -476,7 +481,7 @@ export const CROWD: [number, number][] = DECK_CREW;
 /** TIDAK ADA impact shake di Part 2 (tidak ada kilat, tidak ada benturan). */
 export const shakeAt = (_f: number): number => 0;
 /** Onetake float envelope: 1 normal, smoothstep ke 0 dalam 12 f sebelum rest,
- *  0 selama rest (kamera DIAM TOTAL f1914-1944). */
+ *  0 selama rest (kamera DIAM TOTAL f1812-1842). */
 export const floatEnv = (f: number): number => {
   if (f >= REST.a) return 0;
   if (f >= REST.a - 12) {
@@ -485,10 +490,10 @@ export const floatEnv = (f: number): number => {
   }
   return 1;
 };
-/** Rest benar (Onetake): akhir S8 kamera DIAM TOTAL f1914-1944 (30 f, 1 dtk),
- *  push-in selesai f1914, lalu hold diam sambil trio tersenyum + spanduk baru,
- *  baru fade polos f1944-1976. */
-export const REST = { a: 1914, b: 1944 };
+/** Rest benar (Onetake): akhir S8 kamera DIAM TOTAL f1812-1842 (30 f, 1 dtk),
+ *  push-in selesai f1812, lalu hold diam sambil trio tersenyum + spanduk baru,
+ *  baru fade polos f1842-1874. */
+export const REST = { a: 1812, b: 1842 };
 
 // ---------------- SHOTS ----------------
 export type ShotDef = {
@@ -501,31 +506,31 @@ export const SHOTS: ShotDef[] = [
     onetake: { carry: "Raka + spanduk berlumpur — bukti di tangan sejak frame pertama",
       inFrame: "Raka close-up 64%, spanduk berlumpur terbaca sebagian di tangan",
       concept: "Wajah dulu, bukti di tangan: spanduknya Hartono, tak terbantahkan" } },
-  { n: 2, a: 102, b: 353, light: "rain", crowd: "street",
+  { n: 2, a: 102, b: 250, light: "rain", crowd: "street",
     onetake: { carry: "Spanduk tetap di tangan Raka; Hartono masuk dari latar (beranda)",
       inFrame: "Raka menggoyang spanduk + Hartono berjalan mendekat di latar",
       concept: "Lumpur jatuh, kata-kata terbaca — dan pemiliknya datang sendiri" } },
-  { n: 3, a: 360, b: 582, light: "rain", crowd: "debate",
+  { n: 3, a: 258, b: 480, light: "rain", crowd: "debate",
     onetake: { carry: "Hartono tiba di tengah trio; spanduk tetap di tangan Raka",
       inFrame: "Tiga wajah terbaca: Hartono gugup, Tommy menuduh, Raka menengahi",
       concept: "Orbit mengelilingi debat — ketegangan dari tiga arah" } },
-  { n: 4, a: 590, b: 912, light: "rain", crowd: "debate",
+  { n: 4, a: 488, b: 810, light: "rain", crowd: "debate",
     onetake: { carry: "Hartono tetap di frame; kamera push-in ke wajahnya saat mengaku",
       inFrame: "Wajah Hartono mengaku + daun beterbangan (angin, bukan dibuang)",
       concept: "Push-in ke pengakuan; angin yang menerbangkan, bukan tangan" } },
-  { n: 5, a: 920, b: 1201, light: "rain", crowd: "debate",
+  { n: 5, a: 817, b: 1098, light: "rain", crowd: "debate",
     onetake: { carry: "Hartono tetap di frame; kamera pull-back ke two-shot Tommy vs Raka",
       inFrame: "Tommy menantang, Raka membela sebagian, Hartono mengepal tangan berjanji",
       concept: "Adu argumen bergerak; janji Hartono = titik balik cerita" } },
-  { n: 6, a: 1208, b: 1426, light: "rain", crowd: "pull",
+  { n: 6, a: 1106, b: 1324, light: "rain", crowd: "pull",
     onetake: { carry: "Ketiganya tetap di frame; kamera tracking ke got — ember + sikat masuk frame",
       inFrame: "Tangan + sikat menggosok + ember menyendok + lumpur menumpuk di tepi got",
       concept: "Montage kerja bersama; kamera ikut bekerja" } },
-  { n: 7, a: 1434, b: 1683, light: "morning", crowd: "pull",
+  { n: 7, a: 1331, b: 1581, light: "morning", crowd: "pull",
     onetake: { carry: "Got + grate tetap di frame; Hartono mengangkat grate terakhir",
       inFrame: "Grate terangkat + air mengalir deras + Raka menunjuk aliran",
       concept: "Push-in ke momen terpenting: air mengalir lagi" } },
-  { n: 8, a: 1691, b: 1976, light: "morning", crowd: "banner",
+  { n: 8, a: 1588, b: 1874, light: "morning", crowd: "banner",
     onetake: { carry: "Got + air mengalir tetap di frame; kamera crane naik, matahari pagi masuk, spanduk baru masuk frame",
       inFrame: "Spanduk baru UTUH 'KEEP OUR DRAIN CLEAN' + trio tersenyum + warga",
       concept: "Crane + push-in = penutup hangat; spanduk baru = callback visual Part 1" } },
@@ -535,7 +540,7 @@ export const shotAt = (f: number): number => {
   for (let i = SHOTS.length - 1; i >= 0; i--) if (f >= SHOTS[i].a) return SHOTS[i].n;
   return 1;
 };
-export const lightAt = (f: number): "rain" | "morning" => (f < 1434 ? "rain" : "morning");
+export const lightAt = (f: number): "rain" | "morning" => (f < 1331 ? "rain" : "morning");
 export const layersAt = (f: number): number => {
   if (f < 0 || f >= TOTAL) return -1;
   return 0; // satu layer @remotion/effects per komposisi (Kondo 7 Des ~16:21 WIB)
@@ -555,7 +560,7 @@ export const CAMERA_CONCEPT = "Satu kamera terus mengikuti spanduk — dari tang
 
 // ---------------- camera (Onetake: satu kamera terus per scene, carry tiap batas) ----------------
 // Kurva (t80): follow sineInOut, whip expoInOut, snap expoOut t80 0,23, settle spring.
-// Chase 0,1 dtk (lookAhead 0,1 di tracking/orbit). Satu rest benar f1914-1944.
+// Chase 0,1 dtk (lookAhead 0,1 di tracking/orbit). Satu rest benar f1812-1842.
 // Posisi kamera di bawah ini DIHITUNG dari sumbu pandang (pelajaran Part 1:
 // half-FOV horizontal 9:16 cuma ~13 derajat — karakter di luar ±1,1 m dari
 // sumbu di jarak 5 m jatuh di luar frame; tiap trio dicek sudut horizontalnya).
@@ -565,7 +570,7 @@ export const S1_HIGH = (u: number) => ({
 export const S1_CU = lowAngle([0, 0, 0], 3.5, 1.0, { azDeg: 0, lookY: 0.95, fov: 38, creep: 0.12 });
 // S2: target TENGAH antara Raka (1,5) dan Hartono yang tiba (0) — keduanya
 // dalam frame (Raka +5,6 derajat, Hartono -6 derajat dari sumbu di akhir shot).
-export const S2_CAM = pushIn3d([0.8, 0, 0.3], 6, 5, 8.37, { azDeg: -35, elevDeg: 12, lookY: 1.2, fov: 50 });
+export const S2_CAM = pushIn3d([0.8, 0, 0.3], 6, 5, 4.93, { azDeg: -35, elevDeg: 12, lookY: 1.2, fov: 50 });
 // S3: orbit 20 derajat mengelilingi trio (radius 5, fov 45 — trio ±0,9 m =
 // ±7,7 derajat dari sumbu, aman di dalam frame).
 export const S3_CAM = orbit3d([0, 0, 0.5], 5, 1.8, 20, 7.4, { startAzDeg: 35, lookY: 1.0, fov: 45 });
@@ -584,18 +589,18 @@ export const S6_CAM = trackingSide(
 );
 // S7: low push-in az 160 (kamera utara, menatap selatan ke got) — Raka
 // [1,8] +11,8 derajat, Tommy [3,6] -8,9 derajat dari sumbu (aman).
-export const S7_CAM = pushIn3d([2.6, 0.8, 2.6], 5.5, 4.5, 7.83, { azDeg: 160, elevDeg: 8, lookY: 1.0, fov: 45 });
+export const S7_CAM = pushIn3d([2.6, 0.8, 2.6], 5.5, 4.5, 8.33, { azDeg: 160, elevDeg: 8, lookY: 1.0, fov: 45 });
 // S8: wide high -> slow push-in ke spanduk baru (az -135, elev 25, dist
 // 12 -> 8). Kamera TINGGI (y 7,1 -> 5,4, di atas atap beranda y 2,6 —
 // pelajaran Part 1: dist CAP 6 hanya berlaku untuk kamera RENDAH; crane
 // tinggi ini melihat dari atas atap, garis pandang tidak menggores atap).
-// Push-in selesai f1914, lalu DIAM TOTAL f1914-1944 (rest benar).
-export const S8_PUSH = pushIn3d([0.5, 0.8, 3.0], 12, 8, 7.43, { azDeg: -135, elevDeg: 25, lookY: 1.2, fov: 50 });
+// Push-in selesai f1812, lalu DIAM TOTAL f1812-1842 (rest benar).
+export const S8_PUSH = pushIn3d([0.5, 0.8, 3.0], 12, 8, 7.47, { azDeg: -135, elevDeg: 25, lookY: 1.2, fov: 50 });
 export const S1_CAM = toCamFn((u: number) => {
   // HOOK-FIRST (gate still f50 Part 1: fly-down lama bikin Raka cuma 20%
   // frame di f50 — hook gagal). CU besar f0-25 (Raka ~64%, spanduk di tangan
   // terbaca dalam 1 dtk), lalu crane naik + mundur ke wide f25-95 (reveal
-  // gang + Hartono berjalan di latar). Raka tetap di frame (carry).
+  // gang; Hartono mulai berjalan dari beranda f25, terlihat sejak S2). Raka tetap di frame (carry).
   const g = smooth((u * 95 - 25) / 70);
   const c = S1_CU(u); const h = S1_HIGH(u);
   return {
@@ -604,16 +609,16 @@ export const S1_CAM = toCamFn((u: number) => {
     fov: c.fov + (h.fov - c.fov) * g,
   };
 }, 0, 95);
-export const S8_CAM = toCamFn((u: number) => S8_PUSH(Math.min(1, (u * 285) / 223)), 1691, 285);
+export const S8_CAM = toCamFn((u: number) => S8_PUSH(Math.min(1, (u * 286) / 224)), 1588, 286);
 export const CAMS: { a: number; b: number; cam: (f: number) => { pos: V3; look: V3; fov: number } }[] = [
   { a: 0, b: 95, cam: S1_CAM },
-  { a: 102, b: 353, cam: toCamFn(S2_CAM, 102, 251) },
-  { a: 360, b: 582, cam: toCamFn(S3_CAM, 360, 222) },
-  { a: 590, b: 912, cam: toCamFn(S4_CAM, 590, 322) },
-  { a: 920, b: 1201, cam: toCamFn(S5_CAM, 920, 281) },
-  { a: 1208, b: 1426, cam: toCamFn(S6_CAM, 1208, 218) },
-  { a: 1434, b: 1683, cam: toCamFn(S7_CAM, 1434, 249) },
-  { a: 1691, b: 1976, cam: S8_CAM },
+  { a: 102, b: 250, cam: toCamFn(S2_CAM, 102, 148) },
+  { a: 258, b: 480, cam: toCamFn(S3_CAM, 258, 222) },
+  { a: 488, b: 810, cam: toCamFn(S4_CAM, 488, 322) },
+  { a: 817, b: 1098, cam: toCamFn(S5_CAM, 817, 281) },
+  { a: 1106, b: 1324, cam: toCamFn(S6_CAM, 1106, 218) },
+  { a: 1331, b: 1581, cam: toCamFn(S7_CAM, 1331, 250) },
+  { a: 1588, b: 1874, cam: S8_CAM },
 ];
 export const camAt = (f: number): { pos: V3; look: V3; fov: number } => {
   for (const c of CAMS) if (f >= c.a && f <= c.b) return c.cam(f);
@@ -631,7 +636,7 @@ export const ANGLE_PLAN: { shot: number; angle: string; move: string; curve: str
   { shot: 5, angle: "eye", move: "push-in + tracking kecil mengikuti Raka", curve: "smootherstep", target: [0, 1.0, 1.0], start: [-3.11, 1.96, 5.44], end: [-2.54, 1.78, 4.64], fov: 45, inFrame: "Tommy menantang, Raka membela sebagian, Hartono mengepal tangan berjanji", carry: "Hartono tetap di frame; kamera pull-back ke two-shot Tommy vs Raka", concept: "Adu argumen bergerak; janji Hartono = titik balik cerita" },
   { shot: 6, angle: "eye", move: "tracking side + montage 3 beat", curve: "sineInOut + lookAhead 0,1 dtk (chase)", target: [0.5, 0.9, 2.4], start: [-1.5, 2.2, -3.6], end: [2.5, 2.2, -3.6], fov: 50, inFrame: "Tangan + sikat menggosok + ember menyendok + lumpur menumpuk di tepi got", carry: "Ketiganya tetap di frame; kamera tracking ke got — ember + sikat masuk frame", concept: "Montage kerja bersama; kamera ikut bekerja" },
   { shot: 7, angle: "low", move: "low push-in + crane naik sedikit", curve: "smootherstep", target: [2.6, 1.8, 2.6], start: [4.46, 2.57, -2.51], end: [4.12, 2.43, -1.59], fov: 45, inFrame: "Grate terangkat + air mengalir deras + Raka menunjuk aliran", carry: "Got + grate tetap di frame; Hartono mengangkat grate terakhir", concept: "Push-in ke momen terpenting: air mengalir lagi" },
-  { shot: 8, angle: "high", move: "wide high -> slow push-in + REST DIAM f1914-1944", curve: "smootherstep + hold (rest ≥1 dtk)", target: [0.5, 2.0, 3.0], start: [-7.19, 7.07, -4.69], end: [-4.62, 5.38, -2.12], fov: 50, inFrame: "Spanduk baru UTUH 'KEEP OUR DRAIN CLEAN' + trio tersenyum + warga", carry: "Got + air mengalir tetap di frame; kamera crane naik, matahari pagi masuk, spanduk baru masuk frame", concept: "Crane + push-in = penutup hangat; spanduk baru = callback visual Part 1" },
+  { shot: 8, angle: "high", move: "wide high -> slow push-in + REST DIAM f1812-1842", curve: "smootherstep + hold (rest ≥1 dtk)", target: [0.5, 2.0, 3.0], start: [-7.19, 7.07, -4.69], end: [-4.62, 5.38, -2.12], fov: 50, inFrame: "Spanduk baru UTUH 'KEEP OUR DRAIN CLEAN' + trio tersenyum + warga", carry: "Got + air mengalir tetap di frame; kamera crane naik, matahari pagi masuk, spanduk baru masuk frame", concept: "Crane + push-in = penutup hangat; spanduk baru = callback visual Part 1" },
 ];
 export const BEATS: Beat[] = [
   { id: 1, kind: "hook" }, { id: 2, kind: "establishing" }, { id: 3, kind: "emosi" },

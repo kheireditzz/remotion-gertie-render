@@ -2,23 +2,23 @@
 # (gang Indonesia sesudah hujan, Raka + Tommy + Pak Hartono, debat 2 ronde +
 # pengakuan Hartono, bersih-bersih got bertiga, air mengalir deras, spanduk
 # baru "KEEP OUR DRAIN CLEAN" dipaku — penutup seri Drain)
-# Komposisi DrainPart2Easy (1080x1920, 30fps, 1976 frame = 65,88 dtk), dipecah jadi
-# 33 chunk ~60 frame yang jalan bersamaan, lalu satu job stitch menjahit chunk +
+# Komposisi DrainPart2Easy (1080x1920, 30fps, 1874 frame = 62,47 dtk, v2 retensi), dipecah jadi
+# 32 chunk ~60 frame yang jalan bersamaan, lalu satu job stitch menjahit chunk +
 # memasang audio mix.wav. Output SUDAH 1080p — tidak perlu downscale.
 # JANGAN PERNAH 720p (Kondo 8 Des 2026, berulang).
 # Chunk 60 frame: render 1080p = 2,25x piksel 720p, jadi chunk lebih kecil
 # supaya tiap job aman.
 # PELAJARAN dari render Niagara: runner ubuntu-latest TIDAK punya ffmpeg di PATH
 # (exit 127 di job stitch). Karena itu job stitch WAJIB install ffmpeg dulu.
-# Aritmetika chunk: ceil(1976/60) = 33 chunk (matrix 0-32).
-# Chunk terakhir 32: START = 32*60 = 1920, END = min(1920+59, 1976-1) = 1975.
+# Aritmetika chunk: ceil(1874/60) = 32 chunk (matrix 0-31).
+# Chunk terakhir 31: START = 31*60 = 1860, END = min(1860+59, 1874-1) = 1873.
 # ENTRY KHUSUS: workflow ini render dari src/index-drain-part-2-only.tsx
 # (HANYA DrainPart1Easy), BUKAN src/index.ts/Root.tsx — Root.tsx meng-import
 # folder yang belum tentu ada di repo GitHub, sehingga bundle dari Root.tsx bisa GAGAL.
 # Prasyarat di repo (root = proyek remotion-cartoon):
 #   - package.json + package-lock.json (three 0.187.0), src/index-drain-part-2-only.tsx,
 #     src/videos/drain-part-2/ (komposisi mandiri), public/
-#   - audio-drain-part-2/mix.wav (audio lengkap, 65,88 dtk — STEREO mix.wav (pelajaran Drain v1/v2: mono mix-repo.wav bikin render mono -17,3 LUFS),
+#   - audio-drain-part-2/mix.wav (audio lengkap, 62,47 dtk — STEREO mix.wav (pelajaran Drain v1/v2: mono mix-repo.wav bikin render mono -17,3 LUFS),
 #     didorong sebagai mix.wav di repo sesuai konvensi)
 # Cara pakai: taruh file ini di .github/workflows/drain-part-2-only.yml di repo,
 # lalu jalankan dari tab Actions > Run workflow.
@@ -35,7 +35,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
       fail-fast: false
     steps:
       - name: Checkout
@@ -53,7 +53,7 @@ jobs:
       - name: Hitung frame chunk
         id: frames
         run: |
-          COMP=DrainPart2Easy; TOTAL=1976
+          COMP=DrainPart2Easy; TOTAL=1874
           CHUNK=${{ matrix.chunk }}
           START=$((CHUNK * 60))
           END=$((START + 59))
@@ -109,7 +109,7 @@ jobs:
       - name: Jahit video + mux audio
         run: |
           : > concat.txt
-          for i in $(seq 0 32); do
+          for i in $(seq 0 31); do
             f="chunks/drain-part-2-chunk-$i/chunk-$i.mp4"
             [ -f "$f" ] && echo "file '$f'" >> concat.txt
           done

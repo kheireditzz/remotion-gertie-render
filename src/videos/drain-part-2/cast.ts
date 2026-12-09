@@ -11,11 +11,12 @@
 // Tommy meragukan/menantang -> bukti memutuskan (pengakuan Hartono + air
 // mengalir lagi).
 // DIALOG (lip-sync 4,2 Hz via talkAt(), mulut "O" hanya saat bicara,
-// TERTUTUP bila tidak bicara): RAKA S1 f0-95, S3 f535-582, S5 f996-1096,
-// S7 f1556-1587; TOMMY S3 f449-531, S5 f920-991, S7 f1592-1683;
-// HARTONO S3 f360-444, S4 f740-912, S5 f1100-1201, S8 f1835-1893.
-// HARTONO BERJALAN S2 (f102-353, beranda -> trio, 8,34 m / 251 f = 1,0 m/s —
+// TERTUTUP bila tidak bicara) v2: RAKA S1 f0-95, S3 f433-480, S5 f893-994,
+// S7 f1454-1485; TOMMY S3 f347-429, S5 f817-889, S7 f1489-1581;
+// HARTONO S3 f258-342, S4 f638-810, S5 f998-1098, S8 f1732-1791.
+// HARTONO BERJALAN (f25-288, beranda -> trio, 8,34 m / 263 f = 0,95 m/s —
 // jalan pelan, BUKAN lari; fase langkah dari JARAK tempuh, kaki menapak;
+// v2: mulai f25 (crane S1), tiba di trio ~1 dtk pertama S3 sambil bicara;
 // kartu DEPAN (menghadap kamera/arah gerak diagonal) — TIDAK ADA moonwalk:
 // tidak ada karakter yang berjalan menyamping membelakangi arah gerak.
 // 2.98D TETAP — LEBIH BAGUS (Kondo 8 Des ~02:40 WIB): setiap draw karakter
@@ -27,7 +28,7 @@
 // gerakan, kaki menapak saat jalan (planted walking feet).
 // AKSI S6 (bersih-bersih): prop "write" (lengan kanan terulur, jari menutup
 // gagang — sikat/ember/palu 3D diposisikan world.ts di tangan). S8: palu di
-// tangan Hartono (2 ketuk sinkron kata "nailed" f1802 + f1808).
+// tangan Hartono (2 ketuk sinkron kata "nailed" f1700 + f1706).
 // Tanpa teks/label di kartu mana pun. Tanpa watermark.
 import * as THREE from "three";
 import {
@@ -318,7 +319,7 @@ const walkDistFrom = (at: (f: number) => [number, number, number], f: number, st
   for (let k = start + 1; k <= f; k++) d += Math.abs(at(k)[0] - at(k - 1)[0]) + Math.abs(at(k)[2] - at(k - 1)[2]);
   return d;
 };
-const HARTONO_WALK_START = 102; // Hartono mulai berjalan dari beranda di S2
+const HARTONO_WALK_START = 25; // v2: Hartono mulai berjalan dari beranda di f25 (crane S1)
 
 /** TOMMY — depan / punggung / samping. talk = lip-sync 4,2 Hz hanya saat
  *  dialog S3 + S5 + S7. */
@@ -404,19 +405,22 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       // HARTONO BERJALAN PELAN dari beranda ke trio (mode march depan,
       // fase dari jarak tempuh — kaki menapak, tidak moonwalk).
       raka(cam, t, f, out, rakExpr, rak[0], rak[2], rak[1], false, "point", 0.97);
-      const harMoving = Math.abs(har[0] - hartonoAt(Math.max(102, f - 1))[0]) > 0.001 || Math.abs(har[2] - hartonoAt(Math.max(102, f - 1))[2]) > 0.001;
+      const harMoving = Math.abs(har[0] - hartonoAt(Math.max(25, f - 1))[0]) > 0.001 || Math.abs(har[2] - hartonoAt(Math.max(25, f - 1))[2]) > 0.001;
       hartono(cam, t, f, out, harExpr, har[0], har[2], har[1], false, harMoving ? "walk" : "announce", 1);
       break;
     }
-    case 3: { // ORBIT debat ronde 1 — HARTONO mengaku (lip-sync f360-444,
-      // gugup + keringat) vs TOMMY menuduh (lip-sync f449-531) vs RAKA
-      // menengahi (lip-sync f535-582). Spanduk tetap di tangan Raka.
-      hartono(cam, t, f, out, harExpr, har[0], har[2], har[1], false, "announce", 1);
+    case 3: { // ORBIT debat ronde 1 — HARTONO mengaku (lip-sync f258-342,
+      // gugup + keringat) vs TOMMY menuduh (lip-sync f347-429) vs RAKA
+      // menengahi (lip-sync f433-480). Spanduk tetap di tangan Raka.
+      // v2: Hartono masih berjalan di ~1 dtk pertama S3 (tiba f288) —
+      // mode "walk" selama bergerak, "announce" setelah tiba.
+      const harMoving3 = Math.abs(har[0] - hartonoAt(Math.max(25, f - 1))[0]) > 0.001 || Math.abs(har[2] - hartonoAt(Math.max(25, f - 1))[2]) > 0.001;
+      hartono(cam, t, f, out, harExpr, har[0], har[2], har[1], false, harMoving3 ? "walk" : "announce", 1);
       raka(cam, t, f, out, rakExpr, rak[0], rak[2], rak[1], false, "listen", 0.97);
       tommy(cam, t, f, out, tomExpr, tom[0], tom[2], tom[1], false, "listen", 1);
       break;
     }
-    case 4: { // CU Hartono mengaku (lip-sync f740-912, narasi "Luckily...
+    case 4: { // CU Hartono mengaku (lip-sync f638-810, narasi "Luckily...
       // Unluckily..." sebelumnya) + daun beterbangan di world.ts (angin
       // merobek spanduk dari dinding — mekanisme, bukan dibuang).
       hartono(cam, t, f, out, harExpr, har[0], har[2], har[1], false, "explain", 1);
@@ -425,8 +429,8 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       break;
     }
     case 5: { // MEDIUM two-shot debat ronde 2 — TOMMY menantang (lip-sync
-      // f920-991, lengan menyilang) vs RAKA membela sebagian (lip-sync
-      // f996-1096) vs HARTONO berjanji (lip-sync f1100-1201, determined).
+      // f817-889, lengan menyilang) vs RAKA membela sebagian (lip-sync
+      // f893-994) vs HARTONO berjanji (lip-sync f998-1098, determined).
       raka(cam, t, f, out, rakExpr, rak[0], rak[2], rak[1], false, "defend", 0.97);
       tommy(cam, t, f, out, tomExpr, tom[0], tom[2], tom[1], false, "cross", 1);
       hartono(cam, t, f, out, harExpr, har[0], har[2], har[1], false, "promise", 1);
@@ -434,7 +438,7 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
     }
     case 6: { // TRACKING bersih-bersih — RAKA menggosok grate dengan sikat
       // (prop "write", sikat 3D di world.ts, gerakan maju-mundur sinkron
-      // kata "scrubbed" f1301) + TOMMY menyendok lumpur dengan ember +
+      // kata "scrubbed" f1199) + TOMMY menyendok lumpur dengan ember +
       // HARTONO mengangkat ember lumpur. Musik kembali (audio).
       raka(cam, t, f, out, rakExpr, rak[0], rak[2], rak[1], false, "scrub", 0.97);
       tommy(cam, t, f, out, tomExpr, tom[0], tom[2], tom[1], false, "scoop", 1);
@@ -442,9 +446,9 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       break;
     }
     case 7: { // LOW push-in payoff — HARTONO mengangkat grate terakhir
-      // (grate 3D terangkat di world.ts, kata "lifted" f1454) + air mengalir
-      // deras + RAKA menunjuk aliran (lip-sync f1556-1587 "Look! It's
-      // flowing!") + TOMMY mengakui (lip-sync f1592-1683).
+      // (grate 3D terangkat di world.ts, kata "lifted" f1352) + air mengalir
+      // deras + RAKA menunjuk aliran (lip-sync f1454-1485 "Look! It's
+      // flowing!") + TOMMY mengakui (lip-sync f1489-1581).
       // Aksi "lift" di-map ke prop toon "write" (lengan kanan ke samping
       // setinggi bahu) oleh wrapper hartono() di atas. Raka "point" (sama,
       // via wrapper raka()).
@@ -465,7 +469,7 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       break;
     }
     case 8: { // WIDE HIGH callback — HARTONO memaku spanduk baru (palu 3D
-      // di world.ts, 2 ketuk sinkron kata "nailed" f1802 + f1808) + RAKA /
+      // di world.ts, 2 ketuk sinkron kata "nailed" f1700 + f1706) + RAKA /
       // TOMMY tersenyum di samping + warga tersenyum/bertepuk di beranda.
       // CTA suara di atas shot ini, lalu fade polos.
       hartono(cam, t, f, out, harExpr, har[0], har[2], har[1], false, "nail", 1);
