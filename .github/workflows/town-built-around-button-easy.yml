@@ -1,8 +1,8 @@
 # Render Town Built Around a Button (Video 106) — "THE TOWN BUILT AROUND A BUTTON"
 # (True Toon Tales, Ricks Clips #138: Muscatine Iowa, kota tombol pearl, Raka +
 # Tommy taruhan $5, goresan ke-48, kota lenyap semalam, callback Muscatine)
-# Komposisi TownBuiltAroundButtonEasy (1080x1920, 30fps, 1994 frame = 66,48 dtk),
-# dipecah jadi 34 chunk ~60 frame yang jalan bersamaan, lalu satu job stitch
+# Komposisi TownBuiltAroundButtonEasy (1080x1920, 30fps, 2063 frame = 68,78 dtk, v2),
+# dipecah jadi 35 chunk ~60 frame yang jalan bersamaan, lalu satu job stitch
 # menjahit chunk + memasang audio mix.wav (STEREO — pelajaran Drain v1: mix mono
 # = gagal; mix.wav di repo HARUS stereo, cek channels=2 sebelum push).
 # Output SUDAH 1080p — tidak perlu downscale.
@@ -11,15 +11,15 @@
 # supaya tiap job aman.
 # PELAJARAN dari render Niagara: runner ubuntu-latest TIDAK punya ffmpeg di PATH
 # (exit 127 di job stitch). Karena itu job stitch WAJIB install ffmpeg dulu.
-# Aritmetika chunk: ceil(1994/60) = 34 chunk (matrix 0-33).
-# Chunk terakhir 33: START = 33*60 = 1980, END = min(1980+59, 1994-1) = 1993.
+# Aritmetika chunk: ceil(2063/60) = 35 chunk (matrix 0-34).
+# Chunk terakhir 34: START = 34*60 = 2040, END = min(2040+59, 2063-1) = 2062.
 # ENTRY KHUSUS: workflow ini render dari src/index-town-built-around-button-only.tsx
 # (HANYA TownBuiltAroundButtonEasy), BUKAN src/index.ts/Root.tsx — Root.tsx meng-import
 # folder yang belum tentu ada di repo GitHub, sehingga bundle dari Root.tsx bisa GAGAL.
 # Prasyarat di repo (root = proyek remotion-cartoon):
 #   - package.json + package-lock.json (three 0.187.0), src/index-town-built-around-button-only.tsx,
 #     src/videos/town-built-around-button/ (komposisi mandiri), public/
-#   - audio-town-built-around-button/mix.wav (audio lengkap STEREO, 66,48 dtk)
+#   - audio-town-built-around-button/mix.wav (audio lengkap STEREO, 68,78 dtk)
 # Cara pakai: taruh file ini di .github/workflows/town-built-around-button-easy.yml di repo,
 # lalu jalankan dari tab Actions > Run workflow.
 # Build ke STOK — JANGAN upload, JANGAN WA.
@@ -35,7 +35,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]
       fail-fast: false
     steps:
       - name: Checkout
@@ -53,7 +53,7 @@ jobs:
       - name: Hitung frame chunk
         id: frames
         run: |
-          COMP=TownBuiltAroundButtonEasy; TOTAL=1994
+          COMP=TownBuiltAroundButtonEasy; TOTAL=2063
           CHUNK=${{ matrix.chunk }}
           START=$((CHUNK * 60))
           END=$((START + 59))
@@ -109,7 +109,7 @@ jobs:
       - name: Jahit video + mux audio
         run: |
           : > concat.txt
-          for i in $(seq 0 33); do
+          for i in $(seq 0 34); do
             f="chunks/town-built-around-button-chunk-$i/chunk-$i.mp4"
             [ -f "$f" ] && echo "file '$f'" >> concat.txt
           done

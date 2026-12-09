@@ -13,8 +13,8 @@
 // Raka menyatakan fakta -> Tommy meragukan/menantang -> bukti memutuskan
 // (goresan 48, S8).
 // DIALOG (lip-sync 4,2 Hz via talkAt(), mulut "O" hanya saat bicara,
-// TERTUTUP bila tidak bicara): RAKA S3 f375-494 + f607-696, S4 f778-809;
-// TOMMY S3 f499-603, S4 f814-934; MOM S9a f1512-1636 (kutipan narasi).
+// TERTUTUP bila tidak bicara): RAKA S3 f290-382 + f496-584, S4 f847-879;
+// TOMMY S3 f387-491, S4 f883-1003; MOM S9a f1581-1706 (kutipan narasi).
 // 2.98D TETAP — LEBIH BAGUS (Kondo 8 Des ~02:40 WIB): setiap draw karakter
 // dibungkus apply298 v2 (toon.ts) dan pool key membawa `|298`; rim inner-only
 // (tanpa fringe pucat — pelajaran KapalShort), satu outline gelap bersih.
@@ -338,7 +338,7 @@ const raka = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, x: num
   blob(out, x, yOff, z, scale);
 };
 /** IBU RAKA — depan / punggung. Bicara HANYA lewat lip-sync selama kutipan
- *  S9a (f1512-1636, narasi Miles mengutip ucapannya: "Nobody touches this
+ *  S9a (f1581-1706, narasi Miles mengutip ucapannya: "Nobody touches this
  *  button..."). Di luar itu talk = 0. */
 const mom = (cam: CamInfo, t: number, f: number, out: Stage, expr: Expr, x: number, z: number, yOff = 0, back = false, action = "idle", scale = 1) => {
   const talk = momTalking(f) ? talkQ(f) : 0;
@@ -375,7 +375,7 @@ const walkDist = (at: (f: number) => [number, number, number], f: number, walkSt
   for (let k = walkStart + 1; k <= f; k++) d += Math.abs(at(k)[0] - at(k - 1)[0]) + Math.abs(at(k)[2] - at(k - 1)[2]);
   return d;
 };
-const walker = (cam: CamInfo, t: number, f: number, out: Stage, o: Outfit, okey: string, toon: "tommy" | "raka", i: number, expr: Expr, x: number, z: number, xPrev: number, yOff = 0, scale = 1, walkStart = 942, mirrorSide = true) => {
+const walker = (cam: CamInfo, t: number, f: number, out: Stage, o: Outfit, okey: string, toon: "tommy" | "raka", i: number, expr: Expr, x: number, z: number, xPrev: number, yOff = 0, scale = 1, walkStart = 1011, mirrorSide = true) => {
   const moving = Math.abs(x - xPrev) > 0.001;
   const talk = okey === "tommy" && tommyTalking(f) ? talkQ(f) : okey === "raka" && rakaTalking(f) ? talkQ(f) : 0;
   const atFn = okey === "raka" ? rakaAt : tommyAt;
@@ -388,7 +388,7 @@ const walker = (cam: CamInfo, t: number, f: number, out: Stage, o: Outfit, okey:
 /** RAKA berjalan PULANG S6 (back view — punggung ke kamera, jalan maju):
  *  kartu punggung + mode march, fase dari jarak tempuh (sama seperti walker).
  *  Kamera di belakang Raka = kartu punggung yang benar, BUKAN jalan mundur. */
-const walkerBack = (cam: CamInfo, t: number, f: number, out: Stage, o: Outfit, okey: string, toon: "tommy" | "raka", i: number, expr: Expr, x: number, z: number, xPrev: number, yOff = 0, scale = 1, walkStart = 1128) => {
+const walkerBack = (cam: CamInfo, t: number, f: number, out: Stage, o: Outfit, okey: string, toon: "tommy" | "raka", i: number, expr: Expr, x: number, z: number, xPrev: number, yOff = 0, scale = 1, walkStart = 1197) => {
   const moving = Math.abs(x - xPrev) > 0.001;
   const talk = 0;
   const atFn = okey === "raka" ? rakaAt : tommyAt;
@@ -487,7 +487,7 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       break;
     }
     case 3: { // TWO-SHOT debat ronde 1 — RAKA menghitung goresan (lip-sync
-      // f375-494 + f607-696) vs TOMMY mengejek (lip-sync f499-603);
+      // f290-382 + f496-584) vs TOMMY mengejek (lip-sync f387-491);
       // patung pendiri di tepi kiri frame (world.ts).
       raka(cam, t, f, out, rakExpr, rak[0], rak[2], rak[1], false, "point", 0.97);
       tommy(cam, t, f, out, tomExpr, tom[0], tom[2], tom[1], false, "cross", 1);
@@ -495,7 +495,7 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       break;
     }
     case 4: { // ORBIT lingkaran teman — taruhan $5: RAKA "Deal" (lip-sync
-      // f778-809) vs TOMMY "Five bucks says you chicken out" (f814-934);
+      // f847-879) vs TOMMY "Five bucks says you chicken out" (f883-1003);
       // 3 teman warga mengelilingi + uang $5 di tangan teman (world.ts).
       raka(cam, t, f, out, rakExpr, rak[0], rak[2], rak[1], false, "point", 0.97);
       tommy(cam, t, f, out, tomExpr, tom[0], tom[2], tom[1], false, "cross", 1);
@@ -506,15 +506,15 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       break;
     }
     case 5: { // MALAM: RAKA menyelinap ke podium (walker side, fase dari
-      // jarak tempuh — jalan pelan, BUKAN mundur); REST f995-1030 diam;
-      // kaca terangkat f1000-1030 + tekan f1032 (world.ts glassAt/pressAt).
+      // jarak tempuh — jalan pelan, BUKAN mundur); REST f1064-1099 diam;
+      // kaca terangkat f1069-1099 + tekan f1101 (world.ts glassAt/pressAt).
       // mirror=false: Raka bergerak ke (-x,-z), kartu side menghadap -x.
-      walker(cam, t, f, out, RAKA_O, "raka", "raka", 2901, rakExpr, rak[0], rak[2], rakaAt(Math.max(942, f - 1))[0], rak[1], 0.97, 942, false);
+      walker(cam, t, f, out, RAKA_O, "raka", "raka", 2901, rakExpr, rak[0], rak[2], rakaAt(Math.max(1011, f - 1))[0], rak[1], 0.97, 1011, false);
       break;
     }
     case 6: { // MALAM: RAKA berjalan pulang (walkerBack — punggung ke kamera,
       // jalan maju); kamera tilt-up ke glow yang JAUH lebih terang.
-      walkerBack(cam, t, f, out, RAKA_O, "raka", "raka", 2901, rakExpr, rak[0], rak[2], rakaAt(Math.max(1128, f - 1))[0], rak[1], 0.97, 1128);
+      walkerBack(cam, t, f, out, RAKA_O, "raka", "raka", 2901, rakExpr, rak[0], rak[2], rakaAt(Math.max(1197, f - 1))[0], rak[1], 0.97, 1197);
       break;
     }
     case 7: { // PAGI: RAKA duduk di rumput (bangun — "houses were gone"),
@@ -526,12 +526,12 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       break;
     }
     case 8: { // ECU kaca: RAKA berdiri menghitung goresan, jari menunjuk;
-      // goresan ke-48 berkilau sejak f1434 (world.ts scratch48At).
+      // goresan ke-48 berkilau sejak f1503 (world.ts scratch48At).
       raka(cam, t, f, out, rakExpr, rak[0], rak[2], rak[1], false, "point", 0.97);
       break;
     }
     case 9: { // S9a: IBU melangkah keluar kerumunan (jalan maju ke Raka,
-      // lip-sync kutipan f1512-1636) + RAKA + TOMMY di belakang.
+      // lip-sync kutipan f1581-1706) + RAKA + TOMMY di belakang.
       raka(cam, t, f, out, rakExpr, rak[0], rak[2], rak[1], false, "idle", 0.97);
       mom(cam, t, f, out, momExprV, momP[0], momP[2], momP[1], false, "step", 1);
       tommy(cam, t, f, out, tomExpr, tom[0], tom[2], tom[1], false, "idle", 1);

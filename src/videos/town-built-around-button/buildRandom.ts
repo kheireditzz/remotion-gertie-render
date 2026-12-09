@@ -112,16 +112,51 @@ const roofTex = () => ctex("btRoof", 512, 512, (g, r) => {
  *  tua tergores). Digambar di tekstur transparan pada bola kaca kedua. */
 const scratchTex = () => ctex("btScratch", 512, 512, (g, r) => {
   g.clearRect(0, 0, 512, 512);
-  // FIX QA still f1032: garis putih alpha 0,55 + opacity 0,9 terbaca seperti
+  // FIX QA still f1032 (v1): garis putih alpha 0,55 + opacity 0,9 terbaca seperti
   // kaca RETAK saat kubah dekat kamera. Goresan tua harus samar: alpha 0,32,
   // garis lebih pendek (6-20 px), supaya terbaca "tergores", bukan "pecah".
-  g.strokeStyle = "rgba(255,255,255,0.32)"; g.lineCap = "round";
+  // FIX QA still v2-f221 (v2, 9 Des 2026): alpha 0,32 x opacity 0,45 = 0,14
+  // efektif TIDAK TERBACA SAMA SEKALI di macro S2 (putih-di-putih). Naik ke
+  // alpha 0,50 + opacity 0,60 (= 0,30 efektif — masih di bawah 0,50 yang
+  // dulu terbaca "retak") + garis sedikit lebih panjang/tebal (10-28 px).
+  // FIX QA still v2b-f221 (v2c, 10 Des 2026, verifikasi mandiri): 0,30
+  // efektif MASIH hanya guratan samar di macro (beberapa streak putih tipis,
+  // tidak terbaca "47 goresan"). Naik lagi ke alpha 0,60 + opacity 0,70
+  // (= 0,42 efektif — masih di bawah 0,50 ambang "retak") + garis lebih
+  // panjang/tebal (14-36 px, lebar 2-4 px). Dibarengi kamera macro S2 yang
+  // lebih dekat (2,2 m) + fov 34 supaya goresan memenuhi frame.
+  // FIX QA still v2c-f221 (v2d, 10 Des 2026, verifikasi mandiri): macro
+  // v2c MASIH gagal — garis putih tipis di atas kaca pucat + latar terang
+  // (pohon/tembok di balik kubah) tidak terbaca sebagai goresan, hanya
+  // seperti noda pantulan. Akar: putih-di-putih, dan hanya ~7 garis yang
+  // masuk frame (47 garis tersebar di seluruh kubah, macro hanya melihat
+  // ~15% kelilingnya). Perbaikan: garis DUA NADA — halo gelap
+  // (rgba(35,45,65,0,55), lebar +2,5 px) di bawah inti putih, supaya tiap
+  // goresan terbaca di latar TERANG (halo gelap) maupun GELAP (inti putih);
+  // garis sedikit lebih panjang (16-40 px). Efektif tetap 0,42 — di bawah
+  // ambang "retak" 0,50.
+  // FIX QA still v2d-f221 (v2e, 10 Des 2026, verifikasi mandiri): dua-nada
+  // 0,42 efektif TETAP tidak terbaca (selisih piksel v2c→v2d maks 24/255).
+  // DEBUG magenta (opacity 1,0, garis magenta penuh): garis TER-RENDER
+  // jelas, panjang 100-300 px, di posisi yang benar — jadi masalahnya
+  // BUKAN geometri/tekstur, melainkan kontras: garis putih/gelap 0,42
+  // luntur oleh ACES + grade di atas kaca pucat. Perbaikan: naikkan ke
+  // halo 0,85 + inti 0,95 + opacity material 0,9 (efektif ~0,8). Garis
+  // dua-nada yang pendek (16-40 px), acak, dan berjumlah 47 tetap terbaca
+  // "tergores" (bukan retak — retak itu garis tunggal panjang); ambang
+  // 0,50 v1 berlaku untuk garis PUTIH saja, bukan dua-nada.
+  g.lineCap = "round";
   for (let i = 0; i < 47; i++) {
-    g.lineWidth = 1 + r() * 1.2;
+    const lw = 2 + r() * 2;
     const x = 60 + r() * 392, y = 300 + r() * 180; // dekat dasar kaca
-    const a = r() * Math.PI, len = 6 + r() * 14;
-    g.beginPath(); g.moveTo(x, y);
-    g.lineTo(x + Math.cos(a) * len, y + Math.sin(a) * len * 0.5); g.stroke();
+    const a = r() * Math.PI, len = 16 + r() * 24;
+    const x2 = x + Math.cos(a) * len, y2 = y + Math.sin(a) * len * 0.5;
+    g.strokeStyle = "rgba(35,45,65,0.85)";
+    g.lineWidth = lw + 2.5;
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x2, y2); g.stroke();
+    g.strokeStyle = "rgba(255,255,255,0.95)";
+    g.lineWidth = lw;
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x2, y2); g.stroke();
   }
 });
 /** Sungai Mississippi: biru kehijauan + riak + pantul langit. */
@@ -168,7 +203,7 @@ export const buildTown = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): Tow
     side: THREE.DoubleSide, depthWrite: false,
   });
   const scratchM = new THREE.MeshBasicMaterial({
-    map: scratchTex(), transparent: true, opacity: 0.45, depthWrite: false, side: THREE.DoubleSide,
+    map: scratchTex(), transparent: true, opacity: 0.9, depthWrite: false, side: THREE.DoubleSide,
   });
   // HDR light sources (bloom threshold 1,0)
   const lampM = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.0, 1.1, 0.35) });

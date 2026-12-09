@@ -1,5 +1,5 @@
 // Entry KHUSUS Town Built Around a Button — HANYA komposisi TownBuiltAroundButtonEasy
-// (1080x1920, 30fps, 1994 frame = 66,48 dtk). Dipakai oleh workflow GitHub
+// (1080x1920, 30fps, 2063 frame = 68,78 dtk, v2). Dipakai oleh workflow GitHub
 // town-built-around-button-easy.yml — BUKAN src/index.ts/Root.tsx (Root.tsx mengimpor
 // folder yang belum tentu ada di repo). JANGAN hapus file ini selama workflow
 // town-built-around-button-easy masih dipakai.
