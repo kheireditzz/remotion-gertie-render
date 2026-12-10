@@ -384,7 +384,7 @@ export const planeAt = (f: number): PlaneState => {
 export const gazeAt = (f: number): { visible: boolean; from: V3; to: V3 } => {
   if (f < 882 || f >= 1249) return { visible: false, from: [0, 0, 0], to: [0, 0, 0] };
   const r = rakaAt(f);
-  return { visible: true, from: [r[0], r[1] + 1.55, r[2]], to: TANGENT_POINT };
+  return { visible: true, from: [r[0], r[1] + 0.65, r[2]], to: TANGENT_POINT }; // mata di 1,45 m (0,8 + 0,65) — v1 +1,55 = 2,35 m, garis melayang di atas kepala
 };
 
 // ---------------- expressions per shot ----------------
@@ -603,16 +603,18 @@ export const S3A_CAM = toCamFn((u: number) => {
 }, 254, 121);
 export const S4_CAM = toCamFn((u: number) => S4_TRACK(u), 594, 280);
 export const S5_CAM = toCamFn((u: number) => {
-  // Tracking motor, kamera di SISI KANAN motor (sisi luar tikungan =
-  // arah guardrail) — garis tatapan terlihat dari samping (panjang),
-  // bukan end-on. Tatap = motor (selalu tengah frame); cincin di tepi.
+  // Tracking motor, kamera di SISI KANAN motor 15 m (sisi luar tikungan)
+  // — garis tatapan terlihat dari samping (panjang). Tatap = TITIK TENGAH
+  // motor-cincin (v1 tatap=motor: cincin di luar frame; v1 8 m: motor
+  // keluar frame). Keduanya muat di 9:16 dari 15 m.
   const f = 882 + u * 366;
   const b = bikeAt(f);
   const rx = Math.sin(b.yaw), rz = Math.cos(b.yaw); // sisi kanan motor
-  const h = 9 - 2 * smooth(u);
+  const tx = TANGENT_POINT[0], tz = TANGENT_POINT[2];
+  const h = 10 - 2 * smooth(u);
   return {
-    pos: [b.x + rx * 11, h, b.z + rz * 11] as V3,
-    look: [b.x, 0.8, b.z] as V3,
+    pos: [b.x + rx * 15, h, b.z + rz * 15] as V3,
+    look: [(b.x + tx) / 2, 0.6, (b.z + tz) / 2] as V3,
     fov: 50,
   };
 }, 882, 366);

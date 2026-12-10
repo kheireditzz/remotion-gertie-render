@@ -114,12 +114,19 @@ const meadowTex = () => ctex("icMeadow", 512, 512, (g, r) => {
 /** Batu berstrata horizontal (tebing) — ref 07 + standar rel kereta. */
 const strataTex = () => ctex("icStrata", 512, 512, (g, r) => {
   g.fillStyle = "#7a7268"; g.fillRect(0, 0, 512, 512);
-  const cols = ["#6a6258", "#8a7f72", "#5a5248", "#9a8f80", "#746a5e"];
-  for (let y = 0; y < 512; y += 18 + Math.floor(r() * 22)) {
+  const cols = ["#6a6258", "#8a7f72", "#5a5248", "#9a8f80", "#746a5e", "#7d6a55", "#5e5648"];
+  // lapis TIDAK teratur: lebar + offset acak, tepi bergelombang (bukan garis lurus sempurna)
+  let y = 0;
+  while (y < 512) {
+    const hgt = 10 + Math.floor(r() * 30);
     g.fillStyle = cols[Math.floor(r() * cols.length)];
-    g.fillRect(0, y, 512, 14 + r() * 20);
+    g.fillRect(0, y, 512, hgt);
     g.fillStyle = "rgba(30,25,20,0.35)";
-    g.fillRect(0, y, 512, 2);
+    g.beginPath(); g.moveTo(0, y + hgt);
+    for (let x = 0; x <= 512; x += 32) g.lineTo(x, y + hgt + (r() - 0.5) * 6);
+    g.lineTo(512, y + hgt + 3); g.lineTo(512, y + hgt - 3); g.lineTo(0, y + hgt - 3);
+    g.closePath(); g.fill();
+    y += hgt;
   }
   for (let i = 0; i < 300; i++) {
     g.fillStyle = r() > 0.5 ? "rgba(40,35,30,0.2)" : "rgba(200,190,175,0.12)";
@@ -461,7 +468,7 @@ export const buildMountainRoad = (root: THREE.Object3D, kit: Kit, rays: Ray[] = 
       [-16, 0, 9, 5], [-3, -9, 10, 5],
     ];
     for (const [cx, cz, h, w] of cliffPts) {
-      const rock = box(rockMat, w, h, 2.2, cx, h / 2 - 0.3, cz, r() * 1.0 - 0.5);
+      const rock = box(rockMat, w, h, 2.2 + r() * 1.6, cx, h / 2 - 0.3, cz + (r() - 0.5) * 2, r() * 1.6 - 0.8); // rotasi + depth acak — muka tebing tidak satu bidang datar
       terrainGroup.add(rock);
     }
     // bongkahan batu di kaki tebing + pinggir jalan
