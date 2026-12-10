@@ -115,7 +115,7 @@ jobs:
           done
           echo "Chunk yang dijahit:"; cat concat.txt
           ffmpeg -y -v error -f concat -safe 0 -i concat.txt -c copy "instinct-crash-video.mp4"
-          ffmpeg -y -v error -i "instinct-crash-video.mp4" -i "audio-pink-prison-cell/mix.wav" \
+          ffmpeg -y -v error -i "instinct-crash-video.mp4" -i "audio-instinct-crash/mix.wav" \
             -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac "instinct-crash-1080p.mp4"
           ffprobe -v error -show_entries stream=codec_name,width,height -show_entries format=duration -of default=noprint_wrappers=1 "instinct-crash-1080p.mp4"
           ls -lh "instinct-crash-1080p.mp4"
@@ -124,5 +124,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: instinct-crash-1080p
-          path: pink-prison-cell-1080p.mp4
+          path: instinct-crash-1080p.mp4
           retention-days: 7
