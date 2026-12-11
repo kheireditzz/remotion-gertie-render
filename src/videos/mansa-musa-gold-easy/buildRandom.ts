@@ -325,8 +325,8 @@ export function buildMansa(root: THREE.Object3D): MansaSet {
     harbour.add(sph(0.22, std("#ffe6b0", { emissive: "#9a6c14", roughness: 0.3 }), lx, 3.15, -4.4));
     harbour.add(cone(0.36, 0.34, std("#14663c"), lx, 3.48, -4.4, 12));
   }
-  const pileL = makeGoldPile(0.85); pileL.position.set(-1.02, 0, 0.95); harbour.add(pileL);
-  const pileR = makeGoldPile(0.75); pileR.position.set(1.05, 0, 0.85); pileR.rotation.y = 0.5; harbour.add(pileR);
+  const pileL = makeGoldPile(0.9); pileL.position.set(-0.88, 0, 0.45); harbour.add(pileL);
+  const pileR = makeGoldPile(0.8); pileR.position.set(0.9, 0, 0.4); pileR.rotation.y = 0.5; harbour.add(pileR);
   // karavan unta BESAR melintasi latar (ship)
   const ship = new THREE.Group();
   const blanketCols = ["#b03a2e", "#14663c", "#2a5a8a", "#c9862a", "#7a3a6a", "#8a2432"];
