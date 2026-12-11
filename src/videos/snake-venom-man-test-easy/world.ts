@@ -139,9 +139,10 @@ export class World {
     // default: prop hero sembunyi
     for (const g of [S.heroVial, S.labelVenom, S.labelMedicine, S.skull, S.redX, S.shieldY, S.cocktail, S.bloodVial,
       S.mamba.group, S.cobra.group, S.king.group, S.viper.group]) g.visible = false;
-    S.screenY.forEach((y) => { y.visible = id === 11; });
+    S.screenY.forEach((y, i) => { y.visible = id === 11; y.position.x = i === 0 ? -0.48 : 0.48; y.position.z = -2.15; });
     S.icon13.visible = id === 14; S.icon6.visible = id === 14;
-    S.pending.visible = id === 19;
+    S.icon13.position.set(-0.58, 2.02, -2.30); S.icon6.position.set(0.58, 2.02, -2.30);
+    S.pending.visible = id === 19; S.pending.position.set(-0.55, 1.98, -2.30);
     S.counter202.visible = id === 5; S.counter654.visible = id === 5;
     S.mapBoard.visible = id === 5; S.tankSign.visible = id === 5;
     S.vessel.visible = id === 3 || id === 13; S.vessel.position.y = 1.82;
@@ -166,12 +167,13 @@ export class World {
     }
     if (id === 11) S.screenY.forEach((y, i) => {
       y.scale.setScalar(Math.max(0.001, pop(f, a + 18 + i * 16)));
-      y.position.y = 2.25 + 0.04 * Math.sin(f * 0.08 + i * 2);
+      y.position.y = 1.92 + 0.04 * Math.sin(f * 0.08 + i * 2);
     });
     // kabinet: pintu menutup + terkunci S10, terbuka di shot lab lain
     S.cabinetDoor.rotation.y = id === 10 ? -1.85 * (1 - smooth(clamp01((f - a - 12) / 48))) : -1.85;
     // tikus melompat sehat S12/S14
     S.mice.forEach((m, i) => {
+      m.position.x = [0.78, 1.08, 0.92][i]; m.position.z = [-0.95, -1.10, -0.78][i];
       const baseY = 1.05;
       m.position.y = baseY + ((id === 12 || id === 14) ? Math.abs(Math.sin(f * 0.22 + i * 1.7)) * 0.10 : 0.012 * Math.sin(f * 0.09 + i));
     });
@@ -184,8 +186,8 @@ export class World {
     });
     // hujan jatuh + awan bergoyang + payung
     S.rain.position.y = -((f * 0.085) % 0.85);
-    S.clouds.forEach((cl, i) => { cl.position.y = 4.35 - Math.floor(i / 7) * 0.62 + 0.05 * Math.sin(f * 0.04 + i * 1.3); });
-    S.canopy.position.x = id === 18 ? 0.78 : id === 17 ? 0.38 : 0;
+    S.clouds.forEach((cl, i) => { const col = i % 7, row = Math.floor(i / 7); cl.position.set(-1.85 + col * 0.62, 3.30 - row * 0.48 + 0.04 * Math.sin(f * 0.04 + i * 1.3), -2.35 - row * 0.40); cl.scale.setScalar(0.78); });
+    S.canopy.position.x = id === 18 ? 0.30 : id === 17 ? 0.10 : 0; S.canopy.position.z = id === 17 || id === 18 ? 0.35 : 0;
     S.canopy.rotation.z = 0.02 * Math.sin(f * 0.06);
 
     const snakePose = (sn: typeof S.mamba, x: number, y: number, z: number, yaw: number, jawOpen = 0.55) => {
@@ -200,74 +202,77 @@ export class World {
     switch (id) {
       case 1: { // HOOK: vial besar foreground, mamba mulut hitam ke lengan Tim, gigitan kontak f62
         S.heroVial.visible = true;
-        S.heroVial.position.set(0.02, 0.30 + 0.03 * Math.sin(f * 0.08), 1.62); S.heroVial.scale.setScalar(0.66);
-        S.heroVial.rotation.y = -0.15;
+        // vial foreground TENGAH di antara Raka-Tim, label lurus ke kamera
+        // (rotY 0: rotasi lama membuat huruf label terpotong perspektif)
+        S.heroVial.position.set(0, 0.62 + 0.02 * Math.sin(f * 0.08), 1.48); S.heroVial.scale.setScalar(0.47);
+        S.heroVial.rotation.y = 0;
         const lunge = pulse(f, a + 50, 24);
-        snakePose(S.mamba, 1.02 - 0.28 * lunge, 0, 1.02, -0.75, 0.75); S.mamba.group.scale.setScalar(0.88);
+        // mamba UTUH kanan-bawah, mulut hitam mengarah ke lengan kanan Tim
+        snakePose(S.mamba, 0.38 + 0.03 * lunge, 0, 0.70 + 0.06 * lunge, 0.72, 0.75); S.mamba.group.scale.setScalar(0.46);
         break;
       }
       case 2: { // vial di meja + tengkorak pop
-        S.heroVial.visible = true; S.heroVial.position.set(0.12, 0.97, -0.62); S.heroVial.scale.setScalar(0.72);
+        S.heroVial.visible = true; S.heroVial.position.set(0, 0.62, 1.48); S.heroVial.scale.setScalar(0.47); S.heroVial.rotation.y = 0;
         S.skull.visible = true;
         const s = Math.max(0.001, pop(f, a + 34));
-        S.skull.scale.setScalar(s); S.skull.position.set(0.12, 1.95 + 0.05 * Math.sin(f * 0.1), -0.62);
+        S.skull.scale.setScalar(s * 0.85); S.skull.position.set(0, 1.52 + 0.04 * Math.sin(f * 0.1), 1.42);
         break;
       }
       case 3: { // titik bisa diblokir antibodi
         S.toxinDots.forEach((d, i) => {
-          d.position.x = -2.2 + i * 0.55 + 0.22 * Math.sin(f * 0.06 + i * 1.4);
+          d.position.x = -1.15 + i * 0.30 + 0.14 * Math.sin(f * 0.06 + i * 1.4);
           d.position.y = 2.15 - (i % 3) * 0.35 + 0.08 * Math.cos(f * 0.08 + i);
         });
         break;
       }
       case 4: { // Jacob + vial darah
-        S.bloodVial.visible = true; S.bloodVial.position.set(0.66, 1.02, 0.38);
+        S.bloodVial.visible = true; S.bloodVial.position.set(0, 0.66, 1.42); S.bloodVial.scale.setScalar(0.95); S.bloodVial.rotation.y = 0;
         break;
       }
       case 6: { // rak antivenom: hero vial di rak tengah
-        S.heroVial.visible = true; S.heroVial.position.set(0, 1.88, -4.28); S.heroVial.scale.setScalar(0.55);
+        S.heroVial.visible = true; S.heroVial.position.set(0, 0.62, 1.48); S.heroVial.scale.setScalar(0.47); S.heroVial.rotation.y = 0;
         break;
       }
       case 7: { // cobra di tangki belakang Tim goyah
-        snakePose(S.cobra, 0.15, 0.97, -3.35, 0.15, 0.6);
-        S.cobra.group.scale.setScalar(0.62);
+        snakePose(S.cobra, -0.82, 0.97, -1.15, 0.55, 0.6);
+        S.cobra.group.scale.setScalar(0.50);
         break;
       }
       case 8: { // dua gigitan cobra kontak lengan Tim lalu mundur; koma
         const bite = pulse(f, a + 42, 26) + 0.8 * pulse(f, a + 68, 22);
         const retreat = smooth(clamp01((f - a - 92) / 30));
-        snakePose(S.cobra, 1.45 - 0.45 * Math.min(1, bite) + 1.9 * retreat, 0, 0.25, -1.15, 0.8); if (f > a + 112) S.cobra.group.visible = false;
-        S.cobra.group.scale.setScalar(0.80);
+        snakePose(S.cobra, 1.05 - 0.38 * Math.min(1, bite) + 1.6 * retreat, 0, 0.55, -1.05, 0.8); if (f > a + 112) S.cobra.group.visible = false;
+        S.cobra.group.scale.setScalar(0.62);
         break;
       }
       case 9: { // X merah di atas vial
-        S.heroVial.visible = true; S.heroVial.position.set(0.25, 0.97, -0.55); S.heroVial.scale.setScalar(0.72);
+        S.heroVial.visible = true; S.heroVial.position.set(0, 0.62, 1.48); S.heroVial.scale.setScalar(0.47); S.heroVial.rotation.y = 0;
         S.redX.visible = true;
         const s = Math.max(0.001, pop(f, a + 30));
-        S.redX.scale.setScalar(s); S.redX.position.set(0.25, 1.62, -0.42);
+        S.redX.scale.setScalar(s * 0.62); S.redX.position.set(0, 1.02, 1.66);
         break;
       }
       case 10: { // vial masuk kabinet (terbang pelan ke kabinet lalu hilang saat pintu tutup)
         const k = smooth(clamp01((f - a - 8) / 44));
         S.heroVial.visible = k < 0.98;
-        S.heroVial.position.set(0.55 + (3.1 - 0.55) * k, 0.97 + 0.55 * Math.sin(k * Math.PI), -0.8 + (-2.55 + 0.8) * k);
-        S.heroVial.scale.setScalar(0.6);
+        S.heroVial.position.set(0 + 0.74 * k, 0.62 + 0.55 * Math.sin(k * Math.PI) + 0.55 * k, 1.48 - 2.0 * k);
+        S.heroVial.scale.setScalar(0.47); S.heroVial.rotation.y = 0;
         break;
       }
       case 12: { // tiga vial menyatu jadi koktail + tikus
         const k = smooth(clamp01((f - a - 14) / 40));
-        S.cocktail.visible = true; S.cocktail.position.set(-0.55, 0.97, -0.82);
-        S.cocktail.scale.setScalar(0.55 + 0.5 * k);
+        S.cocktail.visible = true; S.cocktail.position.set(0, 0.60, 1.42);
+        S.cocktail.scale.setScalar(0.45 + 0.45 * k); S.cocktail.rotation.y = 0;
         S.heroVial.visible = k < 0.95; S.bloodVial.visible = k < 0.95;
-        S.heroVial.position.set(-1.35 + 0.8 * k, 0.97 + 0.35 * Math.sin(k * Math.PI), -0.82);
-        S.heroVial.scale.setScalar(0.55);
-        S.bloodVial.position.set(0.25 - 0.8 * k, 0.97 + 0.35 * Math.sin(k * Math.PI), -0.82);
-        S.bloodVial.scale.setScalar(0.8);
+        S.heroVial.position.set(-0.62 + 0.62 * k, 0.62 + 0.30 * Math.sin(k * Math.PI), 1.42);
+        S.heroVial.scale.setScalar(0.45); S.heroVial.rotation.y = 0;
+        S.bloodVial.position.set(0.62 - 0.62 * k, 0.62 + 0.30 * Math.sin(k * Math.PI), 1.42);
+        S.bloodVial.scale.setScalar(0.85); S.bloodVial.rotation.y = 0;
         break;
       }
       case 13: { // kunci bisa mental dari perisai
         S.toxinKeys.forEach((key, i) => {
-          const baseX = [0.85, -1.9, 2.0][i];
+          const baseX = [0.48, -0.75, 0.88][i];
           key.position.x = baseX + (i === 0 ? 0.38 * Math.abs(Math.sin(f * 0.10)) : 0.15 * Math.sin(f * 0.07 + i));
           key.position.y = [1.5, 1.7, 1.25][i] + 0.10 * Math.sin(f * 0.09 + i * 2);
           key.rotation.z = 2.4 + 0.35 * Math.sin(f * 0.10 + i);
@@ -276,10 +281,10 @@ export class World {
       }
       case 15: { // mamba + king cobra recoil dari perisai Y
         S.shieldY.visible = true;
-        S.shieldY.position.set(0, 0.62 + 0.05 * Math.sin(f * 0.09), -0.55);
+        S.shieldY.position.set(0, 0.42 + 0.04 * Math.sin(f * 0.09), 1.18); S.shieldY.scale.setScalar(0.72);
         const rec = pulse(f, a + 44, 34);
-        snakePose(S.mamba, -1.62 - 0.30 * rec, 0, -0.45, 0.85, 0.7);
-        snakePose(S.king, 1.62 + 0.30 * rec, 0, -0.45, -0.85, 0.65);
+        snakePose(S.mamba, -0.52 - 0.10 * rec, 0, 0.72, 0.72, 0.7); S.mamba.group.scale.setScalar(0.50);
+        snakePose(S.king, 0.56 + 0.10 * rec, 0, 0.62, -0.72, 0.65); S.king.group.scale.setScalar(0.52);
         break;
       }
       case 16: { // neurotoksin lepas grip, saraf menyala
@@ -293,17 +298,17 @@ export class World {
       }
       case 18: { // viper menyelinap di bawah tepi payung
         const k = smooth(clamp01((f - a - 16) / 46));
-        snakePose(S.viper, 2.75 - 1.45 * k, 0, 1.18 - 0.25 * k, -1.25, 0.5);
+        snakePose(S.viper, 1.25 - 0.80 * k, 0, 1.05 - 0.20 * k, -1.15, 0.5); S.viper.group.scale.setScalar(0.52);
         break;
       }
       case 20: { // PAYOFF vial kembali, label VENOM -> MEDICINE
         S.heroVial.visible = true;
-        S.heroVial.position.set(-0.20, 0.42, 1.38); S.heroVial.scale.setScalar(0.88);
+        S.heroVial.position.set(0, 0.52, 1.42); S.heroVial.scale.setScalar(0.56); S.heroVial.rotation.y = 0;
         const flip = f >= a + 52;
         S.labelVenom.visible = !flip; S.labelMedicine.visible = flip;
         const s = Math.max(0.001, pop(f, flip ? a + 52 : a + 6));
         const lab = flip ? S.labelMedicine : S.labelVenom;
-        lab.scale.set(s * 0.82, s * 0.82, 1); lab.position.set(-0.20, 0.74, 1.72);
+        lab.scale.set(s * 0.66, s * 0.66, 1); lab.position.set(0, 0.82, 1.66);
         break;
       }
       default: break;

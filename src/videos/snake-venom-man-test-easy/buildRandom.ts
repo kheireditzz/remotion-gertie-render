@@ -37,8 +37,10 @@ export function textPlane(text: string, w: number, h: number, bg = "#ffffff", fg
   g.fillStyle = accent; g.fillRect(0, 0, cv.width, cv.height * 0.14);
   g.fillStyle = fg; g.textAlign = "center"; g.textBaseline = "middle";
   const lines = text.split("\n");
-  const fs = Math.min(cv.width / (Math.max(...lines.map((l) => l.length)) * 0.62), cv.height / (lines.length + (sub ? 1.4 : 0.6)));
+  let fs = Math.min(cv.width / (Math.max(...lines.map((l) => l.length)) * 0.62), cv.height / (lines.length + (sub ? 1.4 : 0.6)));
   g.font = `900 ${fs}px Arial, sans-serif`;
+  const widest = Math.max(...lines.map((l) => g.measureText(l).width));
+  if (widest > cv.width * 0.92) { fs *= (cv.width * 0.92) / widest; g.font = `900 ${fs}px Arial, sans-serif`; }
   lines.forEach((l, i) => g.fillText(l, cv.width / 2, cv.height * (sub ? 0.42 : 0.55) + (i - (lines.length - 1) / 2) * fs * 1.08));
   if (sub) { g.font = `700 ${fs * 0.42}px Arial, sans-serif`; g.fillStyle = accent; g.fillText(sub, cv.width / 2, cv.height * 0.82); }
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
@@ -53,7 +55,7 @@ function board(text: string, w: number, h: number, bg: string, fg: string, sub =
 }
 
 // ---------------- vial kaca tutup crimp label ANTIVENOM ----------------
-export function makeVial(h = 0.42, label = "ANTIVENOM", liquid = "#f2d060"): THREE.Group {
+export function makeVial(h = 0.42, label = "ANTIVENOM", liquid = "#f2d060", grip = false): THREE.Group {
   const grp = new THREE.Group(); const r = h * 0.30;
   const body = cyl(r, r * 1.04, h * 0.78, glass("#eaf6fb", 0.30), 0, h * 0.39, 0, 28); body.castShadow = false;
   const liq = cyl(r * 0.86, r * 0.9, h * 0.5, lam(liquid, { emissive: "#6a5208" }), 0, h * 0.27, 0, 24);
@@ -61,10 +63,27 @@ export function makeVial(h = 0.42, label = "ANTIVENOM", liquid = "#f2d060"): THR
   const cap = cyl(r * 0.72, r * 0.72, h * 0.14, lam("#c8ccd4", { emissive: "#333840" }), 0, h * 0.95, 0, 28);
   const rim = mesh(new THREE.TorusGeometry(r * 0.72, h * 0.022, 10, 28), lam("#9aa4ae"), 0, h * 0.89, 0);
   rim.rotation.x = Math.PI / 2;
-  const lab = textPlane(label, r * 1.55, h * 0.34, "#ffffff", "#1a2433", "VENOM LAB");
-  lab.position.set(0, h * 0.42, r * 1.02);
+  const lab = textPlane(label, r * 1.78, h * 0.36, "#ffffff", "#1a2433", "VENOM LAB");
+  lab.position.set(0, h * 0.42, r * 1.08);
   const base = cyl(r * 1.05, r * 1.1, h * 0.04, glass("#d8ecf4", 0.5), 0, h * 0.02, 0, 28);
   grp.add(body, liq, neck, cap, rim, lab, base);
+  if (grip) {
+    // tangan kartun menggenggam sisi kanan vial: telapak + 3 jari melingkungi
+    // tepi depan + ibu jari; bayangan kontak elips di bawah vial.
+    const skin = lam("#f5c9a0"); const skinD = lam("#e0a878");
+    const palm = sph(r * 0.52, skin, r * 1.02, h * 0.40, r * 0.30); palm.scale.set(0.72, 1.05, 0.95); grp.add(palm);
+    for (let i = 0; i < 3; i++) {
+      const fin = mesh(new THREE.CapsuleGeometry(r * 0.17, r * 0.62, 6, 12), i === 1 ? skinD : skin,
+        r * 0.78, h * (0.52 - i * 0.13), r * 0.92);
+      fin.rotation.z = Math.PI / 2 - 0.18; fin.rotation.y = -0.35; grp.add(fin);
+    }
+    const thumb = mesh(new THREE.CapsuleGeometry(r * 0.18, r * 0.55, 6, 12), skin, r * 0.55, h * 0.24, r * 0.98);
+    thumb.rotation.z = Math.PI / 2 + 0.55; grp.add(thumb);
+    const sh = mesh(new THREE.CircleGeometry(r * 1.65, 28),
+      new THREE.MeshBasicMaterial({ color: "#1a2433", transparent: true, opacity: 0.26, depthWrite: false }),
+      0, -h * 0.015, -r * 0.25);
+    sh.rotation.x = -Math.PI / 2; sh.scale.set(1, 0.62, 1); sh.castShadow = false; sh.receiveShadow = false; grp.add(sh);
+  }
   return grp;
 }
 
@@ -77,7 +96,7 @@ export function makeSnake(bodyCol: string, bellyCol: string, opts: { hood?: bool
   coil1.rotation.x = Math.PI / 2; coil1.scale.set(1, 1, 0.72);
   const coil2 = mesh(new THREE.TorusGeometry(0.30, 0.115, 14, 32), bodyM, 0.05, 0.30, -0.03);
   coil2.rotation.x = Math.PI / 2; coil2.scale.set(1, 1, 0.72);
-  const tail = tube([[0.42, 0.10, 0.1], [0.72, 0.07, 0.32], [0.95, 0.05, 0.18]], 0.055, bodyM);
+  const tail = tube([[0.42, 0.10, 0.1], [0.60, 0.07, 0.34], [0.50, 0.05, 0.54]], 0.055, bodyM);
   const neck = tube([[0.05, 0.32, -0.03], [0.02, 0.62, 0.02], [0, 0.92, 0.10], [0, 1.12, 0.22]], 0.105, bodyM);
   const throat = tube([[0.05, 0.36, 0.07], [0.02, 0.64, 0.12], [0, 0.92, 0.20], [0, 1.10, 0.31]], 0.082, bellyM);
   grp.add(coil1, coil2, tail, neck, throat);
@@ -95,14 +114,14 @@ export function makeSnake(bodyCol: string, bellyCol: string, opts: { hood?: bool
     grp.add(hood, hoodFront);
   }
   const head = new THREE.Group(); head.position.set(0, 1.16, 0.26);
-  const skull = sph(0.145, bodyM, 0, 0.03, 0); skull.scale.set(0.92, 0.72, 1.55);
-  const snout = sph(0.105, bodyM, 0, 0.015, 0.17); snout.scale.set(0.95, 0.66, 1.1);
-  const mouth = sph(0.115, lam("#0a0a0c"), 0, -0.045, 0.10); mouth.scale.set(0.88, 0.62, 1.35);
+  const skull = sph(0.145, bodyM, 0, 0.03, 0); skull.scale.set(1.02, 0.72, 1.55);
+  const snout = sph(0.105, bodyM, 0, 0.015, 0.17); snout.scale.set(0.80, 0.62, 1.1);
+  const mouth = sph(0.115, lam("#0a0a0c"), 0, -0.045, 0.10); mouth.scale.set(0.98, 0.72, 1.42);
   head.add(skull, snout, mouth);
   for (const sx of [-1, 1]) {
     const eye = sph(0.032, lam("#14100c"), sx * 0.085, 0.075, 0.10);
     const glint = sph(0.010, basic("#ffffff"), sx * 0.095, 0.09, 0.125);
-    const fang = mesh(new THREE.ConeGeometry(0.016, 0.11, 10), lam("#f7f2df"), sx * 0.055, -0.10, 0.20);
+    const fang = mesh(new THREE.ConeGeometry(0.018, 0.15, 10), lam("#f7f2df"), sx * 0.055, -0.12, 0.20);
     fang.rotation.x = Math.PI;
     head.add(eye, glint, fang);
   }
@@ -176,15 +195,15 @@ export function buildSnakeLab(root: THREE.Object3D): SnakeSet {
   const lab = new THREE.Group(); const hospital = new THREE.Group();
   const blood = new THREE.Group(); const umbrella = new THREE.Group();
   root.add(lab, hospital, blood, umbrella);
-  const wallM = lam("#eef2f4"); const floorM = lam("#cfd8de"); const steel = lam("#9aa4ae");
+  const wallM = lam("#f2e4cc"); const floorM = lam("#c9b498"); const steel = lam("#9aa4ae");
   const steelD = lam("#5a6672"); const teal = lam("#0a7a8a"); const white = lam("#f7f9fa");
 
   const floor = box(18, 0.1, 13, floorM, 0, -0.05, 0.5); floor.castShadow = false; lab.add(floor);
   for (let i = -4; i <= 4; i++) lab.add(box(0.035, 0.012, 13, lam("#aebac2"), i * 2, 0.006, 0.5));
   for (let i = -2; i <= 3; i++) lab.add(box(18, 0.012, 0.035, lam("#aebac2"), 0, 0.006, i * 2));
   lab.add(box(18, 5.6, 0.2, wallM, 0, 2.8, -4.7));
-  lab.add(box(0.2, 5.6, 13, lam("#e2eaf0"), -8.2, 2.8, 0.5));
-  lab.add(box(0.2, 5.6, 13, lam("#e2eaf0"), 8.2, 2.8, 0.5));
+  lab.add(box(0.2, 5.6, 13, lam("#ecdcc0"), -8.2, 2.8, 0.5));
+  lab.add(box(0.2, 5.6, 13, lam("#ecdcc0"), 8.2, 2.8, 0.5));
   const ceil = box(18, 0.15, 13, lam("#e8e4da"), 0, 5.6, 0.5); ceil.castShadow = false; lab.add(ceil);
   for (const wx of [-5.6, 5.6]) {
     const win = box(3.4, 2.2, 0.06, basic("#dff2ff"), wx, 3.4, -4.58); win.castShadow = false; lab.add(win);
@@ -202,10 +221,10 @@ export function buildSnakeLab(root: THREE.Object3D): SnakeSet {
 
   const bench = (x: number, z: number, w: number) => {
     const g = new THREE.Group();
-    g.add(box(w, 0.09, 1.05, lam("#dfe7ec"), 0, 0.92, 0));
-    g.add(box(w - 0.15, 0.72, 0.9, lam("#b9c6cf"), 0, 0.48, 0));
+    g.add(box(w, 0.09, 1.05, lam("#e8d8b8"), 0, 0.92, 0));
+    g.add(box(w - 0.15, 0.72, 0.9, lam("#a8b8a0"), 0, 0.48, 0));
     for (let i = 0; i < Math.floor(w / 0.85); i++)
-      g.add(box(0.62, 0.5, 0.03, lam("#8fa5b3"), -w / 2 + 0.55 + i * 0.85, 0.5, 0.47));
+      g.add(box(0.62, 0.5, 0.03, lam("#7a9a8a"), -w / 2 + 0.55 + i * 0.85, 0.5, 0.47));
     g.position.set(x, 0, z); lab.add(g); return g;
   };
   bench(0, -1.15, 5.6); bench(-4.6, -3.6, 4.6); bench(4.6, -3.6, 4.6); bench(-6.6, 0.8, 2.6); bench(6.6, 0.8, 2.6);
@@ -313,7 +332,7 @@ export function buildSnakeLab(root: THREE.Object3D): SnakeSet {
   mice[0].position.set(1.60, 1.05, -0.9); mice[1].position.set(2.20, 1.05, -1.05); mice[2].position.set(1.90, 1.05, -0.72);
   mice[1].rotation.y = -0.7; mice[2].rotation.y = 0.9;
   lab.add(mice[0], mice[1], mice[2]);
-  const heroVial = makeVial(0.95, "ANTIVENOM"); lab.add(heroVial);
+  const heroVial = makeVial(0.95, "ANTIVENOM", "#f2d060", true); lab.add(heroVial);
   const labelVenom = textPlane("VENOM", 0.52, 0.30, "#ffffff", "#b03030", "DANGER");
   const labelMedicine = textPlane("MEDICINE", 0.58, 0.30, "#e2f6e2", "#187a30", "ANTIVENOM", "#2aa84a");
   lab.add(labelVenom, labelMedicine);
@@ -329,7 +348,7 @@ export function buildSnakeLab(root: THREE.Object3D): SnakeSet {
   for (const rz of [0.78, -0.78]) { const bar = box(0.14, 1.05, 0.06, lam("#d81f2f", { emissive: "#5a0810" })); bar.rotation.z = rz; redX.add(bar); }
   lab.add(redX);
   const shieldY = makeAntibody(1.35); lab.add(shieldY);
-  const mamba = makeSnake("#8a7d5a", "#c9bd9a");
+  const mamba = makeSnake("#6f6248", "#b8a888");
   const cobra = makeSnake("#7a6a4a", "#e8dcc0", { hood: true, scale: 0.92 });
   const king = makeSnake("#6f7355", "#f0e6cc", { hood: true, scale: 1.12 });
   const viper = makeSnake("#9a7a52", "#e0cda8", { pattern: true, scale: 0.85 });
@@ -377,16 +396,16 @@ export function buildSnakeLab(root: THREE.Object3D): SnakeSet {
   hospital.add(box(0.9, 0.75, 0.55, lam("#c9d6de"), 2.3, 0.38, 0.6));
 
   // ===== CUTAWAY DARAH / SARAF =====
-  const backdrop = box(18, 7, 0.2, lam("#7a1a2c"), 0, 2.6, -3.4); backdrop.castShadow = false; blood.add(backdrop);
-  blood.add(box(18, 0.1, 13, lam("#8a2438"), 0, -0.05, 0.5));
+  const backdrop = box(18, 7, 0.2, lam("#d84a62", { emissive: "#5a1220" }), 0, 2.6, -3.4); backdrop.castShadow = false; blood.add(backdrop);
+  blood.add(box(18, 0.1, 13, lam("#c95a6e", { emissive: "#4a0e1a" }), 0, -0.05, 0.5));
   const vessel = new THREE.Group(); vessel.position.set(0, 1.55, -1.5); blood.add(vessel);
   const vWall = cyl(1.05, 1.05, 6.4, glass("#e86a7a", 0.30), 0, 0, 0, 36);
   vWall.rotation.z = Math.PI / 2; vWall.castShadow = false; vessel.add(vWall);
-  const vInner = cyl(0.88, 0.88, 6.35, lam("#a81c30", { emissive: "#3a060e" }), 0, 0, -0.12, 32);
+  const vInner = cyl(0.88, 0.88, 6.35, lam("#e85a6a", { emissive: "#7a1626" }), 0, 0, -0.12, 32);
   vInner.rotation.z = Math.PI / 2; vessel.add(vInner);
   for (let i = 0; i < 26; i++) {
     const a = i * 2.399, rr = 0.25 + (i % 5) * 0.14;
-    const cell = sph(0.13, lam("#d83a4a", { emissive: "#4a0a12" }), -2.9 + (i % 13) * 0.48, Math.cos(a) * rr, Math.sin(a) * rr * 0.6 + 0.25);
+    const cell = sph(0.13, lam("#f06a76", { emissive: "#8a1a2a" }), -2.9 + (i % 13) * 0.48, Math.cos(a) * rr, Math.sin(a) * rr * 0.6 + 0.25);
     cell.scale.set(1, 1, 0.45); vessel.add(cell);
   }
   const antibodies = [makeAntibody(1.25), makeAntibody(1.05, "#18b8a8", "#e86ab0"), makeAntibody(0.9, "#e8a820", "#2a7fd4")];
@@ -414,8 +433,8 @@ export function buildSnakeLab(root: THREE.Object3D): SnakeSet {
   nerveGlow.castShadow = false; nerve.add(nerveGlow);
 
   // ===== PAYUNG 19 BADAI =====
-  umbrella.add(box(20, 0.1, 14, lam("#5a7a68"), 0, -0.05, 0.5));
-  const skyPlane = box(24, 10, 0.2, lam("#7a94b8"), 0, 4.2, -6.5); skyPlane.castShadow = false; umbrella.add(skyPlane);
+  umbrella.add(box(20, 0.1, 14, lam("#7a9a84"), 0, -0.05, 0.5));
+  const skyPlane = box(24, 10, 0.2, lam("#a8c4de", { emissive: "#2a3a4a" }), 0, 4.2, -6.5); skyPlane.castShadow = false; umbrella.add(skyPlane);
   for (let i = 0; i < 7; i++) {
     const pud = cyl(0.55 + (i % 3) * 0.25, 0.55 + (i % 3) * 0.25, 0.02, lam("#9fc8e8", { emissive: "#2a4a6a" }),
       -4.5 + i * 1.5, 0.012, 0.9 - (i % 2) * 2.2, 24); pud.castShadow = false; umbrella.add(pud);
@@ -428,7 +447,7 @@ export function buildSnakeLab(root: THREE.Object3D): SnakeSet {
   const clouds: THREE.Group[] = [];
   for (let i = 0; i < 19; i++) {
     const cl = new THREE.Group();
-    const cm = lam(i % 2 ? "#5a6678" : "#6d7c92");
+    const cm = lam(i % 2 ? "#8a9ab2" : "#9db0c6");
     const c1 = sph(0.42, cm); c1.scale.set(1.35, 0.72, 0.9);
     const c2 = sph(0.32, cm, 0.38, 0.10, 0); c2.scale.set(1.2, 0.75, 0.9);
     const c3 = sph(0.30, cm, -0.38, 0.08, 0); c3.scale.set(1.2, 0.75, 0.9);
