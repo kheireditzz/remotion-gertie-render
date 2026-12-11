@@ -347,7 +347,7 @@ const DEF_LIGHT = rad(-120);
 
 // ---------------- faces ----------------
 export type Expr = "neutral" | "stern" | "grin" | "laugh" | "whistle" | "nervous" | "shock" | "relief" | "relief_open" | "dazed"
-  | "pained" | "smile" | "smile_closed" | "lick" | "sly" | "angry";
+  | "pained" | "smile" | "smile_closed" | "lick" | "sly" | "angry" | "sad" | "happy";
 type EyeK = "dot" | "small" | "lid" | "slit" | "happy" | "dash" | "squeeze" | "shock" | "shockHalf" | "spiral";
 type MouthK = "dash" | "frown" | "smirk" | "smile" | "smileWide" | "grin" | "laugh" | "o" | "O" | "wave" | "teeth" | "lick";
 /** eyes [back, front], brows [inner, outer] offsets in u (+ = down), mouth kind */
@@ -374,6 +374,12 @@ const FACE: Record<Expr, { eye: [EyeK, EyeK]; brow: [number, number]; mouth: Mou
   sly: { eye: ["lid", "lid"], brow: [-5, 2], mouth: "smirk" },
   smile_closed: { eye: ["happy", "happy"], brow: [0, -1], mouth: "smile" },
   lick: { eye: ["dot", "dot"], brow: [0, -1], mouth: "lick" },
+  /** VIDEO 120 FIX (run 1, 14/33 chunk gagal): "sad" + "happy" dipakai
+   *  story.ts (tommyExpr f1487-1724 "happy") tapi TIDAK ADA di FACE —
+   *  FACE[expr] = undefined → TypeError "Cannot read properties of
+   *  undefined (reading 'eye')". Ditambah di sini. */
+  sad: { eye: ["lid", "lid"], brow: [-3, 2], mouth: "frown" },
+  happy: { eye: ["happy", "happy"], brow: [-3, -3], mouth: "smileWide" },
 };
 const halfLid = (k: EyeK): EyeK => (k === "dot" || k === "small" ? "lid" : k === "lid" ? "slit" : k === "shock" ? "shockHalf" : k);
 const eyeKind = (k: EyeK, lid: number): EyeK =>

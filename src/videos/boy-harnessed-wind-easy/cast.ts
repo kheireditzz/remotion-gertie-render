@@ -382,7 +382,7 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
   // DY: tanah halaman desa y = 0 — sol karakter di 0.
   const DY = 0;
   const tom = tommyAt(f), rak = rakaAt(f), sch = schaussAt(f);
-  const tomExpr = tommyExpr(f) as Expr, rakExpr = rakaExpr(f) as Expr, schExpr = schaussExpr(f) as Expr;
+  const tomExpr = tommyExpr(f), rakExpr = rakaExpr(f), schExpr = schaussExpr(f);
   const cast = castFor(id);
   for (const m of cast) {
     const x = m.pos[0], z = m.pos[2], yOff = m.pos[1] + DY;

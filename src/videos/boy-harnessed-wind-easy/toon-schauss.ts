@@ -362,7 +362,7 @@ const DEF_LIGHT = rad(-120);
 
 // ---------------- faces ----------------
 export type Expr = "neutral" | "stern" | "grin" | "laugh" | "whistle" | "nervous" | "shock" | "relief" | "relief_open" | "dazed"
-  | "pained" | "smile" | "smile_closed" | "lick" | "sly" | "angry" | "warm";
+  | "pained" | "smile" | "smile_closed" | "lick" | "sly" | "angry" | "warm" | "sad" | "happy";
 type EyeK = "dot" | "small" | "lid" | "slit" | "happy" | "dash" | "squeeze" | "shock" | "shockHalf" | "spiral" | "narrow";
 type MouthK = "dash" | "frown" | "smirk" | "smile" | "smileWide" | "grin" | "laugh" | "o" | "O" | "wave" | "teeth" | "lick";
 /** eyes [back, front], brows [inner, outer] offsets in u (+ = down), mouth kind */
@@ -393,6 +393,12 @@ const FACE: Record<Expr, { eye: [EyeK, EyeK]; brow: [number, number]; mouth: Mou
    *  SIPIT ramah (elips horizontal "narrow", bukan dot bulat) + senyum
    *  lebar tertutup. Dipakai sebagai ekspresi dasar Hartono (S3 pengumuman). */
   warm: { eye: ["narrow", "narrow"], brow: [0, -1], mouth: "smile" },
+  /** VIDEO 120 FIX (run 1, 14/33 chunk gagal): "sad" + "happy" dipakai
+   *  story.ts (schaussExpr f1081-1284 "happy") tapi TIDAK ADA di FACE —
+   *  FACE[expr] = undefined → TypeError "Cannot read properties of
+   *  undefined (reading 'eye')" di frame 1081 (chunk 18). Ditambah di sini. */
+  sad: { eye: ["lid", "lid"], brow: [-3, 2], mouth: "frown" },
+  happy: { eye: ["happy", "happy"], brow: [-3, -3], mouth: "smileWide" },
 };
 const halfLid = (k: EyeK): EyeK => (k === "dot" || k === "small" ? "lid" : k === "lid" ? "slit" : k === "shock" ? "shockHalf" : k);
 const eyeKind = (k: EyeK, lid: number): EyeK =>

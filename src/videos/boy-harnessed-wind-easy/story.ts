@@ -55,6 +55,7 @@ import {
   macroSlider137, trackingSide137, craneUp137, otsPair137, sineInOut,
 } from "./moves137";
 import type { Beat, AngleChoice } from "./camera3d";
+import type { Expr } from "./toon-tommy";
 
 export const FPS = 30;
 export const TOTAL = 1945; // 64,834 dtk x 30 fps (64,834*30 = 1945,02 -> 1945)
@@ -381,19 +382,19 @@ export const kaptenAt = (_f: number): V3 => [1.6, 0, 1.0];
 export const walkXAt = (f: number): number => rakaAt(f)[0];
 
 // ---------------- expressions per shot ----------------
-export const rakaExpr = (f: number): string =>
+export const rakaExpr = (f: number): Expr =>
   f < 111 ? "neutral" : f < 317 ? "sad" : f < 624 ? "stern" : f < 843 ? "neutral"
   : f < 1080 ? "stern" : f < 1284 ? "stern" : f < 1487 ? "neutral" : f < 1724 ? "happy"
   : f < 1864 ? "grin" : "neutral";
-export const tommyExpr = (f: number): string =>
+export const tommyExpr = (f: number): Expr =>
   f < 317 ? "neutral" : f < 624 ? "stern" : f < 843 ? "neutral"
   : f < 1080 ? "neutral" : f < 1182 ? "shock" : f < 1284 ? "shock" : f < 1487 ? "stern"
   : f < 1724 ? "happy" : f < 1864 ? "grin" : "neutral";
-export const schaussExpr = (f: number): string => (f >= 1081 && f < 1284 ? "happy" : "neutral");
+export const schaussExpr = (f: number): Expr => (f >= 1081 && f < 1284 ? "happy" : "neutral");
 export const tetanggaExpr = schaussExpr;
 export const carverExpr = schaussExpr;
 export const franklinExpr = schaussExpr;
-export const kaptenExpr = (f: number): string => "stern";
+export const kaptenExpr = (f: number): Expr => "stern";
 
 // ---------------- props: buku / palu / lampu ----------------
 /** Buku "Using Energy" di tangan Raka (S4 perpustakaan, f631-843):
