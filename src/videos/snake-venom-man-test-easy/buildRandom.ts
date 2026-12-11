@@ -187,7 +187,7 @@ export type SnakeSet = {
   antibodies: THREE.Group[]; toxinKeys: THREE.Group[]; toxinDots: THREE.Mesh[];
   vessel: THREE.Group; nerve: THREE.Group; nerveGlow: THREE.Mesh;
   rain: THREE.Group; clouds: THREE.Group[]; canopy: THREE.Group;
-  monitorLine: THREE.Group; calendar: THREE.Mesh[]; pending: THREE.Group;
+  monitorLine: THREE.Group; calendar: THREE.Mesh[]; pending: THREE.Group; mon: THREE.Group; hSign: THREE.Group;
   bloodVial: THREE.Group; shelfGroup: THREE.Group; tankSign: THREE.Group;
 };
 
@@ -355,10 +355,10 @@ export function buildSnakeLab(root: THREE.Object3D): SnakeSet {
   lab.add(mamba.group, cobra.group, king.group, viper.group);
 
   // ===== RUMAH SAKIT ICU =====
-  hospital.add(box(18, 0.1, 13, lam("#d8e2e8"), 0, -0.05, 0.5));
-  hospital.add(box(18, 5.6, 0.2, lam("#e8f0f2"), 0, 2.8, -4.7));
-  hospital.add(box(0.2, 5.6, 13, lam("#dce8ec"), -8.2, 2.8, 0.5), box(0.2, 5.6, 13, lam("#dce8ec"), 8.2, 2.8, 0.5));
-  const hceil = box(18, 0.15, 13, lam("#e8e4da"), 0, 5.6, 0.5); hceil.castShadow = false; hospital.add(hceil);
+  hospital.add(box(18, 0.1, 13, lam("#b8a888"), 0, -0.05, 0.5));
+  hospital.add(box(18, 5.6, 0.2, lam("#e0cfa8", { emissive: "#3a2c14" }), 0, 2.8, -4.7));
+  hospital.add(box(0.2, 5.6, 13, lam("#d8c8a8"), -8.2, 2.8, 0.5), box(0.2, 5.6, 13, lam("#d8c8a8"), 8.2, 2.8, 0.5));
+  const hceil = box(18, 0.15, 13, lam("#d8cbb2"), 0, 5.6, 0.5); hceil.castShadow = false; hospital.add(hceil);
   for (const [lx, lz] of [[-3, -1], [3, -1], [0, 2.5]] as const) {
     const lamp = box(1.9, 0.07, 0.55, basic("#fff3d0"), lx, 5.05, lz); lamp.castShadow = false; hospital.add(lamp);
   }
@@ -480,7 +480,7 @@ export function buildSnakeLab(root: THREE.Object3D): SnakeSet {
   }
 
   return { lab, hospital, blood, umbrella, heroVial, labelVenom, labelMedicine, skull, redX,
-    counter202, counter654, mapBoard, tanks, cabinetDoor, screenY, cocktail, mice, icon13, icon6,
+    counter202, counter654, mapBoard, tanks, cabinetDoor, screenY, cocktail, mice, icon13, icon6, mon, hSign,
     shieldY, mamba, cobra, king, viper, antibodies, toxinKeys, toxinDots, vessel, nerve, nerveGlow,
     rain, clouds, canopy, monitorLine, calendar, pending, bloodVial, shelfGroup, tankSign };
 }

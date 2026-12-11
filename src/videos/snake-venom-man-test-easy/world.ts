@@ -178,16 +178,17 @@ export class World {
       m.position.y = baseY + ((id === 12 || id === 14) ? Math.abs(Math.sin(f * 0.22 + i * 1.7)) * 0.10 : 0.012 * Math.sin(f * 0.09 + i));
     });
     // monitor + kalender koma
-    S.monitorLine.position.x = -1.95 + 0.05 * Math.sin(f * 0.35);
+    S.mon.position.set(-1.18, 0, -1.55); S.mon.scale.setScalar(0.88); S.hSign.position.set(-1.30, 2.42, -3.20);
+    S.monitorLine.position.set(-1.18 + 0.04 * Math.sin(f * 0.35), 1.63, -1.47); S.monitorLine.scale.setScalar(0.88);
     S.monitorLine.scale.y = 1 + 0.18 * pulse(f, a + 60, 30);
     S.calendar.forEach((pg, i) => {
       const s = id === 8 ? Math.max(0.001, pop(f, a + 72 + i * 13)) : 1;
-      pg.scale.set(s, s, 1);
+      pg.scale.set(s * 0.82, s * 0.82, 1); pg.position.set(-0.28 + i * 0.46, 2.18, -3.20);
     });
     // hujan jatuh + awan bergoyang + payung
     S.rain.position.y = -((f * 0.085) % 0.85);
     S.clouds.forEach((cl, i) => { const col = i % 7, row = Math.floor(i / 7); cl.position.set(-1.85 + col * 0.62, 3.30 - row * 0.48 + 0.04 * Math.sin(f * 0.04 + i * 1.3), -2.35 - row * 0.40); cl.scale.setScalar(0.78); });
-    S.canopy.position.x = id === 18 ? 0.30 : id === 17 ? 0.10 : 0; S.canopy.position.z = id === 17 || id === 18 ? 0.35 : 0;
+    S.canopy.position.x = id === 18 ? 0.30 : id === 17 ? 0.10 : 0; S.canopy.position.z = id === 17 || id === 18 ? -0.18 : 0; S.rain.position.z = -2.30; // hujan di belakang karakter, tidak menimpa wajah
     S.canopy.rotation.z = 0.02 * Math.sin(f * 0.06);
 
     const snakePose = (sn: typeof S.mamba, x: number, y: number, z: number, yaw: number, jawOpen = 0.55) => {
@@ -241,8 +242,8 @@ export class World {
       case 8: { // dua gigitan cobra kontak lengan Tim lalu mundur; koma
         const bite = pulse(f, a + 42, 26) + 0.8 * pulse(f, a + 68, 22);
         const retreat = smooth(clamp01((f - a - 92) / 30));
-        snakePose(S.cobra, 1.05 - 0.38 * Math.min(1, bite) + 1.6 * retreat, 0, 0.55, -1.05, 0.8); if (f > a + 112) S.cobra.group.visible = false;
-        S.cobra.group.scale.setScalar(0.62);
+        snakePose(S.cobra, 0.88 - 0.30 * Math.min(1, bite) + 1.6 * retreat, 0, 0.72, -1.05, 0.8); if (f > a + 112) S.cobra.group.visible = false;
+        S.cobra.group.scale.setScalar(0.55);
         break;
       }
       case 9: { // X merah di atas vial
