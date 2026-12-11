@@ -68,14 +68,17 @@ export function ukFlag(w = 1.5, h = 1.0): THREE.Group {
   const g = new THREE.Group();
   g.add(box(w, h, 0.03, std("#1a2a6b", { roughness: 0.95 }), w / 2, 0, 0));
   const diag = Math.hypot(w, h) * 0.94, ang = Math.atan2(h, w);
-  for (const s of [1, -1]) {
-    const dw = box(diag, h * 0.17, 0.035, std("#ffffff"), w / 2, 0, 0.004); dw.rotation.z = s * ang; g.add(dw);
-    const dr = box(diag, h * 0.07, 0.04, std("#c02030"), w / 2, 0, 0.008); dr.rotation.z = s * ang; g.add(dr);
+  // dua sisi: bendera diputar PI saat dipasang, sisi belakang harus sama utuh
+  for (const zz of [1, -1]) {
+    for (const s of [1, -1]) {
+      const dw = box(diag, h * 0.17, 0.02, std("#ffffff"), w / 2, 0, zz * 0.02); dw.rotation.z = s * ang; g.add(dw);
+      const dr = box(diag, h * 0.07, 0.02, std("#c02030"), w / 2, 0, zz * 0.032); dr.rotation.z = s * ang; g.add(dr);
+    }
+    g.add(box(w, h * 0.34, 0.02, std("#ffffff"), w / 2, 0, zz * 0.042));
+    g.add(box(w * 0.2, h, 0.02, std("#ffffff"), w / 2, 0, zz * 0.042));
+    g.add(box(w, h * 0.2, 0.02, std("#c02030"), w / 2, 0, zz * 0.054));
+    g.add(box(w * 0.12, h, 0.02, std("#c02030"), w / 2, 0, zz * 0.054));
   }
-  g.add(box(w, h * 0.34, 0.04, std("#ffffff"), w / 2, 0, 0));
-  g.add(box(w * 0.2, h, 0.04, std("#ffffff"), w / 2, 0, 0));
-  g.add(box(w, h * 0.2, 0.05, std("#c02030"), w / 2, 0, 0));
-  g.add(box(w * 0.12, h, 0.05, std("#c02030"), w / 2, 0, 0));
   return g;
 }
 
