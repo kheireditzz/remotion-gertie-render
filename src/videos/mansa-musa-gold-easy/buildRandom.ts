@@ -325,8 +325,8 @@ export function buildMansa(root: THREE.Object3D): MansaSet {
     harbour.add(sph(0.22, std("#ffe6b0", { emissive: "#9a6c14", roughness: 0.3 }), lx, 3.15, -4.4));
     harbour.add(cone(0.36, 0.34, std("#14663c"), lx, 3.48, -4.4, 12));
   }
-  const pileL = makeGoldPile(1.15); pileL.position.set(-1.95, 0, -1.25); harbour.add(pileL);
-  const pileR = makeGoldPile(0.95); pileR.position.set(2.0, 0, -1.15); pileR.rotation.y = 0.5; harbour.add(pileR);
+  const pileL = makeGoldPile(0.85); pileL.position.set(-1.02, 0, 0.95); harbour.add(pileL);
+  const pileR = makeGoldPile(0.75); pileR.position.set(1.05, 0, 0.85); pileR.rotation.y = 0.5; harbour.add(pileR);
   // karavan unta BESAR melintasi latar (ship)
   const ship = new THREE.Group();
   const blanketCols = ["#b03a2e", "#14663c", "#2a5a8a", "#c9862a", "#7a3a6a", "#8a2432"];
@@ -372,8 +372,8 @@ export function buildMansa(root: THREE.Object3D): MansaSet {
   for (let i = 0; i < 9; i++)
     chest.add(sph(0.11, GOLD2(), -0.34 + (i % 5) * 0.17, 0.56 + Math.floor(i / 5) * 0.1, (i % 2 ? 0.12 : -0.1)));
   harbour.add(chest);
-  const heroBoard = board("TOO\nMUCH\nGOLD!", 1.5, 1.55, "#fff6da", "#3a2c08", "PRICE CRASHED", "#b8860b");
-  heroBoard.position.set(0.15, 2.55, -2.7); harbour.add(heroBoard);
+  const heroBoard = board("TOO\nMUCH\nGOLD!", 1.22, 1.28, "#fff6da", "#3a2c08", "PRICE CRASHED", "#b8860b");
+  heroBoard.position.set(0.12, 2.28, -2.7); harbour.add(heroBoard);
   const board1651 = board("1324", 1.5, 1.0, "#f6ecd4", "#3a2c18", "MANSA MUSA", "#14663c");
   board1651.position.set(-3.15, 1.8, -2.3); board1651.rotation.y = 0.3; harbour.add(board1651);
   const board1986 = board("25 → 22", 1.55, 1.0, "#fff6da", "#3a2c08", "GOLD PRICE", "#b8860b");

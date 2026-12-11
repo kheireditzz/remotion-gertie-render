@@ -23,10 +23,10 @@ export const lerp3 = (a: V3, b: V3, k: number): V3 =>
 
 export type CharDef = { name: string; scale: number };
 export const CHARACTERS: Record<string, CharDef> = {
-  raka: { name: "Raka (kapten/pencerita)", scale: 0.97 },
+  raka: { name: "Raka (pencerita)", scale: 0.97 },
   tommy: { name: "Tommy (skeptis)", scale: 1.0 },
   musa: { name: "Mansa Musa (kaisar Mali)", scale: 1.0 },
-  duncan: { name: "Roy Duncan (jas modern 1986)", scale: 0.99 },
+  merchant: { name: "Pedagang Kairo", scale: 0.99 },
 };
 export const charDef = (id: string): CharDef => {
   const c = CHARACTERS[id];
