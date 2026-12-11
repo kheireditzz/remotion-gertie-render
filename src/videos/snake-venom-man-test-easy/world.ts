@@ -209,7 +209,7 @@ export class World {
         S.heroVial.rotation.y = 0;
         const lunge = pulse(f, a + 50, 24);
         // mamba UTUH kanan-bawah, mulut hitam mengarah ke lengan kanan Tim
-        snakePose(S.mamba, 0.38 + 0.03 * lunge, 0, 0.70 + 0.06 * lunge, 0.72, 0.75); S.mamba.group.scale.setScalar(0.46);
+        snakePose(S.mamba, 0.32 + 0.03 * lunge, 0, 0.68 + 0.06 * lunge, 0.72, 0.75); S.mamba.group.scale.setScalar(0.43);
         break;
       }
       case 2: { // vial di meja + tengkorak pop
