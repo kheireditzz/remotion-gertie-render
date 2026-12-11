@@ -142,13 +142,14 @@ export class World {
     S.phoneRoll.rotation.z = id===24 ? 0.6*smooth(u) : 0.08*Math.sin(f*0.06);
     S.phoneRoll.scale.setScalar(id===24 ? 0.8*(1-0.55*smooth(u)) : 0.8);
     // hero torpedo ikut zona piano di shot opera (parent studio x=0)
-    S.heroTorpedo.position.x = id===5 ? 14.15 : 0.15;
-    S.heroTorpedo.position.z = id===5 ? -0.6 : 1.05;
+    S.heroTorpedo.visible = id<=2||id===5; S.heroRoll.visible = id<=2;
+    S.heroTorpedo.position.x = id===5 ? 14.1 : 0.28;
+    S.heroTorpedo.position.z = id===5 ? -0.5 : 1.12;
     // torpedoes: hero hook bob; sea torpedo veers when jammed (S3), straight S9/S11
-    S.heroTorpedo.position.y = 0.42 + 0.05*Math.sin(f*0.09);
+    S.heroTorpedo.position.y = 0.26 + 0.04*Math.sin(f*0.09);
     S.heroTorpedo.rotation.z = 0.04*Math.sin(f*0.07);
     const veer = id===3 ? Math.sin(u*Math.PI)*0.55 : 0;
-    S.seaTorpedo.position.set(28+0.2+ (id===10?0.4*smooth(u):0), 0.55+0.06*Math.sin(f*0.1), -1.9-veer);
+    S.seaTorpedo.position.set(28-0.85+ (id===10?0.4*smooth(u):0), 0.55+0.06*Math.sin(f*0.1), -1.45-veer);
     S.seaTorpedo.rotation.y = -veer*0.5;
     S.seaTorpedo.rotation.z = 0.03*Math.sin(f*0.08);
     // ships bob, sub surfaces slightly, sea waves
@@ -171,7 +172,7 @@ export class World {
       const ph=((f*0.022)+i/9)%1;
       const span = SHOTS[id-1].setup==="sea"?5.2:3.6;
       d.position.set(zx-span/2+ph*span, 1.65+Math.sin(ph*Math.PI*4+i)*0.38+0.25*Math.sin(ph*Math.PI), -1.35+0.3*Math.sin(ph*Math.PI*2));
-      const sc=0.75+0.55*Math.sin(ph*Math.PI); d.scale.setScalar(sc);
+      const sc=0.8+0.45*Math.sin(ph*Math.PI); d.scale.setScalar(sc);
     });
     void u;
   }

@@ -182,18 +182,6 @@ const person = (cam: CamInfo, who: Who, x: number, y: number, z: number,
       } else {
         if (view.back) bodyBack(p, who.o, b2); else if (view.side) bodySide(p, who.o, s2); else bodyFront(p, who.o, f2);
       }
-      if (who.gown && !view.side && !view.back) {
-        // Raka-as-Hedy: rambut gelombang Hollywood + gaun glam merah + kalung
-        const g = p.g; g.fillStyle = "#241a12"; g.strokeStyle = "#100a06"; g.lineWidth = 5;
-        for (const sx of [196, 404]) { g.beginPath(); g.ellipse(sx, 205, 42, 105, sx < 300 ? 0.18 : -0.18, 0, Math.PI * 2); g.fill(); g.stroke(); }
-        g.beginPath(); g.ellipse(300, 92, 118, 58, 0, Math.PI, Math.PI * 2); g.fill(); g.stroke();
-        g.strokeStyle = "#5a4632"; g.lineWidth = 6;
-        for (const sx of [205, 395]) for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(sx, 150 + i * 62, 26, 0.4, 2.6); g.stroke(); }
-        g.fillStyle = "#b02040"; g.strokeStyle = "#5e0f22"; g.lineWidth = 6;
-        g.beginPath(); g.moveTo(238, 430); g.lineTo(362, 430); g.lineTo(452, 905); g.lineTo(148, 905); g.closePath(); g.fill(); g.stroke();
-        g.fillStyle = "#d93a5e"; g.beginPath(); g.moveTo(262, 430); g.lineTo(330, 430); g.lineTo(392, 905); g.lineTo(300, 905); g.closePath(); g.fill();
-        g.fillStyle = "#ffd95a"; for (let i = 0; i < 7; i++) { g.beginPath(); g.arc(258 + i * 14, 392 + Math.sin(i / 6 * Math.PI) * 20, 7, 0, Math.PI * 2); g.fill(); }
-      }
       if (who.feather && !view.side && !view.back) {
         // bulu putih besar di topi lebar Admiral Tromp
         const g = p.g; g.fillStyle = "#f7f2df"; g.strokeStyle = "#1a1410"; g.lineWidth = 5;

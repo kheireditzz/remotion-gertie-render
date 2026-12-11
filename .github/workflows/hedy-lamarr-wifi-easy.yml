@@ -1,10 +1,10 @@
 # Render TEST hedy-lamarr-wifi — "202 SNAKE BITES! HE LIVED!" (Video 130)
-# Komposisi HedyLamarrWifiEasy (1080x1920, 30fps, 2295 frame = 76,5 dtk), dipecah jadi
-# 39 chunk ~60 frame yang jalan bersamaan, lalu satu job stitch menjahit chunk +
+# Komposisi HedyLamarrWifiEasy (1080x1920, 30fps, 2279 frame = 76,5 dtk), dipecah jadi
+# 38 chunk ~60 frame yang jalan bersamaan, lalu satu job stitch menjahit chunk +
 # memasang audio mix.wav STEREO. Output SUDAH 1080p — tidak perlu downscale.
 # Chunk 60 frame; stitch WAJIB install ffmpeg (runner tidak punya ffmpeg di PATH).
-# Aritmetika chunk: ceil(2295/60) = 39 chunk (matrix 0-38).
-# Chunk terakhir 38: START = 38*60 = 2280, END = min(2280+59, 2295-1) = 2294.
+# Aritmetika chunk: ceil(2279/60) = 38 chunk (matrix 0-37).
+# Chunk terakhir 37: START = 37*60 = 2220, END = min(2220+59, 2279-1) = 2278.
 # ENTRY KHUSUS: src/index-hedy-lamarr-wifi-only.tsx (HANYA HedyLamarrWifiEasy).
 # Prasyarat di repo: package.json, entry tsb, src/videos/hedy-lamarr-wifi-easy/,
 # audio-hedy-lamarr-wifi/mix.wav (stereo).
@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38]
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37]
       fail-fast: false
     steps:
       - name: Checkout
@@ -39,7 +39,7 @@ jobs:
       - name: Hitung frame chunk
         id: frames
         run: |
-          COMP=HedyLamarrWifiEasy; TOTAL=2295
+          COMP=HedyLamarrWifiEasy; TOTAL=2279
           CHUNK=${{ matrix.chunk }}
           START=$((CHUNK * 60))
           END=$((START + 59))
@@ -95,7 +95,7 @@ jobs:
       - name: Jahit video + mux audio
         run: |
           : > concat.txt
-          for i in $(seq 0 38); do
+          for i in $(seq 0 37); do
             f="chunks/hedy-lamarr-wifi-chunk-$i/chunk-$i.mp4"
             [ -f "$f" ] && echo "file '$f'" >> concat.txt
           done

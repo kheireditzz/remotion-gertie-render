@@ -23,7 +23,7 @@ function textPlane(text:string,w:number,h:number,bg="#fff8e8",fg="#1a2433",sub="
  return grp;
 }
 function torpedo(scale=1){
- const g=new THREE.Group();const steel=std("#5a6a72",{metalness:0.55,roughness:0.35}),dark=std("#33414a",{metalness:0.5,roughness:0.4}),red=std("#b03030");
+ const g=new THREE.Group();const steel=std("#7a8894",{metalness:0.55,roughness:0.35}),dark=std("#33414a",{metalness:0.5,roughness:0.4}),red=std("#b03030");
  const body=cyl(0.21,0.21,1.9,steel);body.rotation.z=Math.PI/2;g.add(body);
  const nose=sph(0.21,red,1.02,0,0);nose.scale.x=1.5;g.add(nose);
  const tail=cone(0.2,0.45,dark,-1.12,0,0);tail.rotation.z=Math.PI/2;g.add(tail);
@@ -74,7 +74,7 @@ function ship(scale=1){
  g.scale.setScalar(scale);return g;
 }
 export type HedySet={
- heroTorpedo:THREE.Group;seaTorpedo:THREE.Group;shipA:THREE.Group;shipB:THREE.Group;sub:THREE.Group;
+ heroTorpedo:THREE.Group;heroRoll:THREE.Group;seaTorpedo:THREE.Group;shipA:THREE.Group;shipB:THREE.Group;sub:THREE.Group;
  dots:THREE.Mesh[];keys:THREE.Mesh[];roll:PianoRoll;stamp:THREE.Group;patent:THREE.Group;
  boards:Record<string,THREE.Group>;rings:THREE.Mesh[];phoneRoll:THREE.Group;sat:THREE.Group;
  drawer:THREE.Group;purse:THREE.Group;check:THREE.Group;glow:THREE.Mesh[];sea:THREE.Mesh;waves:THREE.Mesh[];
@@ -86,8 +86,8 @@ export function buildHedy(root:THREE.Object3D):HedySet{
  // ---------- STUDIO x=0 ----------
  const studio=new THREE.Group();root.add(studio);
  studio.add(box(16,0.12,14,std("#8a6a4a"),0,-0.06,-2));
- studio.add(box(16,7,0.3,std("#3a4a6e"),0,3.5,-4.6));
- for(let i=0;i<9;i++)studio.add(box(0.16,7,0.1,std(i%2?"#46587e":"#32425f"),-5.6+i*1.4,3.5,-4.4));
+ studio.add(box(16,7,0.3,std("#6478ac"),0,3.5,-4.6));
+ for(let i=0;i<9;i++)studio.add(box(0.16,7,0.1,std(i%2?"#7488bc":"#5a6ea2"),-5.6+i*1.4,3.5,-4.4));
  const holly=textPlane("HOLLYWOOD",3.4,0.85,"#1c2a4a","#ffd95a","1940");holly.position.set(0,3.35,-4.35);studio.add(holly);boards.holly=holly;
  for(const sx of[-2.5,2.5]){ // studio lights
   const lg=new THREE.Group();lg.position.set(sx,0,-2.2);
@@ -104,16 +104,16 @@ export function buildHedy(root:THREE.Object3D):HedySet{
   for(let i=0;i<3;i++){const leg=cyl(0.035,0.035,1.15,std("#2e3440"),Math.sin(i*2.1)*0.3,0.45,Math.cos(i*2.1)*0.3);leg.rotation.z=Math.sin(i*2.1)*0.4;fc.add(leg);}
   studio.add(fc);
  }
- const bond=textPlane("BUY WAR BONDS",2.2,1.25,"#f2e2b8","#7a1f2b","$7,000,000 IN ONE NIGHT");bond.position.set(1.9,1.75,-3.2);bond.rotation.y=-0.18;studio.add(bond);boards.bond=bond;
+ const bond=textPlane("BUY WAR BONDS",2.0,1.1,"#f2e2b8","#7a1f2b","$7,000,000 IN ONE NIGHT");bond.position.set(0,2.5,-3.45);studio.add(bond);boards.bond=bond;
  const star=textPlane("★ MOVIE STAR ★",2.0,0.62,"#7a1f2b","#ffd95a");star.position.set(-2.0,1.9,-3.1);star.rotation.y=0.18;studio.add(star);boards.star=star;
  for(let i=0;i<14;i++){const a=i/14*Math.PI*2;studio.add(sph(0.07,std("#ffd95a",{emissive:"#aa7700",emissiveIntensity:1.4}),-2.0+Math.cos(a)*1.15,1.9+Math.sin(a)*0.5,-3.0));}
- const heroTorpedo=torpedo(0.92);heroTorpedo.position.set(0.15,0.42,1.05);heroTorpedo.rotation.y=-0.22;studio.add(heroTorpedo);
- const heroRoll=pianoRollProp();heroRoll.position.set(-0.78,1.28,0.62);heroRoll.rotation.z=0.15;studio.add(heroRoll);
+ const heroTorpedo=torpedo(0.66);heroTorpedo.position.set(0.28,0.26,1.12);heroTorpedo.rotation.y=-0.22;studio.add(heroTorpedo);
+ const heroRoll=pianoRollProp();heroRoll.position.set(-0.05,0.78,0.92);heroRoll.rotation.z=0.1;heroRoll.scale.setScalar(0.68);studio.add(heroRoll);
  // ---------- PIANO x=14 ----------
  const piano=new THREE.Group();piano.position.x=14;root.add(piano);
  piano.add(box(16,0.12,14,std("#7a5c3e"),0,-0.06,-2));
- piano.add(box(16,7,0.3,std("#5a4632"),0,3.5,-4.6));
- for(let i=0;i<7;i++)piano.add(box(1.1,1.5,0.08,std(i%2?"#6e563e":"#4e3c2a"),-4.5+i*1.5,2.9,-4.42));
+ piano.add(box(16,7,0.3,std("#9a7a5c"),0,3.5,-4.6));
+ for(let i=0;i<7;i++)piano.add(box(1.1,1.5,0.08,std(i%2?"#aa8a68":"#8f7050"),-4.5+i*1.5,2.9,-4.42));
  const p88=textPlane("88 FREQUENCIES",2.9,0.8,"#1c2a4a","#ffd95a","88 PIANO KEYS");p88.position.set(0,3.3,-4.3);piano.add(p88);boards.p88=p88;
  { // player piano center-back
   const pp=new THREE.Group();pp.position.set(0,0,-2.05);
@@ -126,10 +126,10 @@ export function buildHedy(root:THREE.Object3D):HedySet{
   piano.add(pp);
  }
  const roll=pianoRollProp();roll.position.set(0,2.15,-1.85);piano.add(roll);
- const r1=radio();r1.position.set(-1.85,0.62,-1.15);r1.rotation.y=0.25;piano.add(r1);
- const r2=radio();r2.position.set(1.85,0.62,-1.15);r2.rotation.y=-0.25;piano.add(r2);
- piano.add(box(1.15,0.62,0.8,std("#6a4a26"),-1.85,0.31,-1.15),box(1.15,0.62,0.8,std("#6a4a26"),1.85,0.31,-1.15));
- const patent=textPlane("SECRET COMMUNICATION SYSTEM",2.7,1.5,"#fff8e8","#1a2433","PATENT 2,292,387 • 1942");patent.position.set(0,1.85,-1.55);piano.add(patent);boards.patent=patent;
+ const r1=radio();r1.position.set(-1.32,0.62,-1.15);r1.rotation.y=0.25;piano.add(r1);
+ const r2=radio();r2.position.set(1.32,0.62,-1.15);r2.rotation.y=-0.25;piano.add(r2);
+ piano.add(box(1.15,0.62,0.8,std("#6a4a26"),-1.32,0.31,-1.15),box(1.15,0.62,0.8,std("#6a4a26"),1.32,0.31,-1.15));
+ const patent=textPlane("PATENT 2,292,387",2.05,1.15,"#fff8e8","#1a2433","SECRET COMMUNICATION SYSTEM • 1942");patent.position.set(0,2.2,-2.35);piano.add(patent);boards.patent=patent;
  const stamp=new THREE.Group();stamp.add(cyl(0.3,0.34,0.18,std("#7a1f2b"),0,0.09,0),cyl(0.09,0.13,0.4,std("#6a4a26"),0,0.38,0),sph(0.13,std("#54381f"),0,0.62,0));
  stamp.position.set(0.95,1.15,-1.2);piano.add(stamp);
  const drawer=new THREE.Group();drawer.position.set(1.7,0,-0.7);drawer.rotation.y=-0.3;
@@ -154,10 +154,10 @@ export function buildHedy(root:THREE.Object3D):HedySet{
  const sn=sph(0.42,std("#2e3a42"),1.65,0,0);sn.scale.x=1.4;sub.add(sn);seaG.add(sub);
  const seaTorpedo=torpedo(1.05);seaTorpedo.position.set(0.2,0.55,-1.9);seaG.add(seaTorpedo);
  for(let i=0;i<3;i++){const t2=torpedo(0.8);t2.position.set(-2.2+i*0.1,0.42+i*0.02,-1.5-i*0.55);seaG.add(t2);}
- const jam=textPlane("JAMMER",1.7,0.7,"#4a1414","#ff8a7a","STATIC!");jam.position.set(2.3,2.35,-3.4);jam.rotation.y=-0.2;seaG.add(jam);boards.jam=jam;
+ const jam=textPlane("JAMMER",1.5,0.65,"#4a1414","#ff8a7a","STATIC!");jam.position.set(1.55,2.5,-3.4);jam.rotation.y=-0.2;seaG.add(jam);boards.jam=jam;
  const y1962=textPlane("1962",1.8,0.9,"#1c2a4a","#ffd95a","CUBAN BLOCKADE");y1962.position.set(0,3.15,-5.2);seaG.add(y1962);boards.y1962=y1962;
  const check=textPlane("ROYALTIES",1.6,0.8,"#ffffff","#5a6a72","$0.00");check.position.set(-1.75,1.7,-2.2);check.rotation.y=0.25;check.rotation.z=-0.12;seaG.add(check);boards.check=check;
- for(let i=0;i<3;i++){const ring=tor(0.5+i*0.28,0.035,std("#ff5a4a",{emissive:"#aa1400",emissiveIntensity:1.6,transparent:true,opacity:0.85}),2.3,1.55,-3.2);seaG.add(ring);rings.push(ring);}
+ for(let i=0;i<3;i++){const ring=tor(0.5+i*0.28,0.035,std("#ff5a4a",{emissive:"#aa1400",emissiveIntensity:1.6,transparent:true,opacity:0.85}),1.55,1.6,-3.2);seaG.add(ring);rings.push(ring);}
  // ---------- MODERN x=42 ----------
  const mod=new THREE.Group();mod.position.x=42;root.add(mod);
  mod.add(box(16,0.12,14,std("#9ab8c9"),0,-0.06,-2));
@@ -190,6 +190,6 @@ export function buildHedy(root:THREE.Object3D):HedySet{
  for(let i=0;i<5;i++){const sm=box(0.42,0.85,0.07,std("#14181e",{metalness:0.5}),-2.6+i*1.3,0.45,-0.55);sm.rotation.x=-0.15;mod.add(sm);
   mod.add(box(0.35,0.72,0.03,std("#7fc4e8",{emissive:"#1a5a7a"}),-2.6+i*1.3,0.47,-0.5));}
  // hopping signal dots (world space, repositioned per shot)
- for(let i=0;i<9;i++){const d=sph(0.09,std("#ffd95a",{emissive:"#cc8800",emissiveIntensity:2.4}),0,-10,0);d.castShadow=false;root.add(d);dots.push(d);}
- return {heroTorpedo,seaTorpedo,shipA,shipB,sub,dots,keys,roll,stamp,patent:boards.patent,boards,rings,phoneRoll,sat,drawer,purse,check:boards.check,glow,sea,waves};
+ for(let i=0;i<9;i++){const d=sph(0.055,std("#ffd95a",{emissive:"#cc8800",emissiveIntensity:2.4}),0,-10,0);d.castShadow=false;root.add(d);dots.push(d);}
+ return {heroTorpedo,heroRoll,seaTorpedo,shipA,shipB,sub,dots,keys,roll,stamp,patent:boards.patent,boards,rings,phoneRoll,sat,drawer,purse,check:boards.check,glow,sea,waves};
 }
