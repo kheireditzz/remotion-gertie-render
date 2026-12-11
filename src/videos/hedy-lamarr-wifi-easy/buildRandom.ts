@@ -14,9 +14,9 @@ function textPlane(text:string,w:number,h:number,bg="#fff8e8",fg="#1a2433",sub="
  const g=cv.getContext("2d")!;g.fillStyle=bg;g.fillRect(0,0,cv.width,cv.height);
  g.strokeStyle="#8a6a3a";g.lineWidth=18;g.strokeRect(12,12,cv.width-24,cv.height-24);
  g.fillStyle=fg;g.textAlign="center";g.textBaseline="middle";
- const fs=Math.min(cv.height*(sub?0.42:0.55),900/Math.max(6,text.length)*1.9);
+ const fs=Math.min(cv.height*(sub?0.42:0.55),900/Math.max(6,text.length)*1.42);
  g.font=`900 ${fs}px Arial`;g.fillText(text,cv.width/2,cv.height*(sub?0.36:0.52));
- if(sub){g.font=`700 ${cv.height*0.2}px Arial`;g.fillStyle="#b03030";g.fillText(sub,cv.width/2,cv.height*0.74);}
+ if(sub){g.font=`700 ${Math.min(cv.height*0.2,900/Math.max(6,sub.length)*1.42)}px Arial`;g.fillStyle="#b03030";g.fillText(sub,cv.width/2,cv.height*0.74);}
  const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
  const grp=new THREE.Group();const p=mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:tex,roughness:0.85}));p.castShadow=false;grp.add(p);
  const fr=std("#6a4a26");grp.add(box(w+0.08,0.07,0.05,fr,0,h/2+0.02,-0.03),box(w+0.08,0.07,0.05,fr,0,-h/2-0.02,-0.03),box(0.07,h+0.08,0.05,fr,-w/2-0.02,0,-0.03),box(0.07,h+0.08,0.05,fr,w/2+0.02,0,-0.03));
@@ -129,7 +129,7 @@ export function buildHedy(root:THREE.Object3D):HedySet{
  const r1=radio();r1.position.set(-1.32,0.62,-1.15);r1.rotation.y=0.25;piano.add(r1);
  const r2=radio();r2.position.set(1.32,0.62,-1.15);r2.rotation.y=-0.25;piano.add(r2);
  piano.add(box(1.15,0.62,0.8,std("#6a4a26"),-1.32,0.31,-1.15),box(1.15,0.62,0.8,std("#6a4a26"),1.32,0.31,-1.15));
- const patent=textPlane("PATENT 2,292,387",2.05,1.15,"#fff8e8","#1a2433","SECRET COMMUNICATION SYSTEM • 1942");patent.position.set(0,2.2,-2.35);piano.add(patent);boards.patent=patent;
+ const patent=textPlane("PATENT 2,292,387",2.05,1.15,"#fff8e8","#1a2433","SECRET COMMUNICATION SYSTEM • 1942");patent.position.set(0,2.95,-2.6);piano.add(patent);boards.patent=patent;
  const stamp=new THREE.Group();stamp.add(cyl(0.3,0.34,0.18,std("#7a1f2b"),0,0.09,0),cyl(0.09,0.13,0.4,std("#6a4a26"),0,0.38,0),sph(0.13,std("#54381f"),0,0.62,0));
  stamp.position.set(0.95,1.15,-1.2);piano.add(stamp);
  const drawer=new THREE.Group();drawer.position.set(1.7,0,-0.7);drawer.rotation.y=-0.3;
@@ -154,10 +154,10 @@ export function buildHedy(root:THREE.Object3D):HedySet{
  const sn=sph(0.42,std("#2e3a42"),1.65,0,0);sn.scale.x=1.4;sub.add(sn);seaG.add(sub);
  const seaTorpedo=torpedo(1.05);seaTorpedo.position.set(0.2,0.55,-1.9);seaG.add(seaTorpedo);
  for(let i=0;i<3;i++){const t2=torpedo(0.8);t2.position.set(-2.2+i*0.1,0.42+i*0.02,-1.5-i*0.55);seaG.add(t2);}
- const jam=textPlane("JAMMER",1.5,0.65,"#4a1414","#ff8a7a","STATIC!");jam.position.set(1.55,2.5,-3.4);jam.rotation.y=-0.2;seaG.add(jam);boards.jam=jam;
+ const jam=textPlane("JAMMER",1.5,0.65,"#4a1414","#ff8a7a","STATIC!");jam.position.set(1.05,3.0,-3.4);jam.rotation.y=-0.2;seaG.add(jam);boards.jam=jam;
  const y1962=textPlane("1962",1.8,0.9,"#1c2a4a","#ffd95a","CUBAN BLOCKADE");y1962.position.set(0,3.15,-5.2);seaG.add(y1962);boards.y1962=y1962;
  const check=textPlane("ROYALTIES",1.6,0.8,"#ffffff","#5a6a72","$0.00");check.position.set(-1.75,1.7,-2.2);check.rotation.y=0.25;check.rotation.z=-0.12;seaG.add(check);boards.check=check;
- for(let i=0;i<3;i++){const ring=tor(0.5+i*0.28,0.035,std("#ff5a4a",{emissive:"#aa1400",emissiveIntensity:1.6,transparent:true,opacity:0.85}),1.55,1.6,-3.2);seaG.add(ring);rings.push(ring);}
+ for(let i=0;i<3;i++){const ring=tor(0.5+i*0.28,0.035,std("#ff5a4a",{emissive:"#aa1400",emissiveIntensity:1.6,transparent:true,opacity:0.85}),1.05,1.35,-3.2);seaG.add(ring);rings.push(ring);}
  // ---------- MODERN x=42 ----------
  const mod=new THREE.Group();mod.position.x=42;root.add(mod);
  mod.add(box(16,0.12,14,std("#9ab8c9"),0,-0.06,-2));
