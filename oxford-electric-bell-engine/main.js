@@ -206,13 +206,13 @@ const lab=new THREE.Group();scene.add(lab);
  // tanaman pot + kursi
  for(const px of[-7.6,7.6]){cyl(0.34,0.26,0.55,mat('#a5522e',0.9),px,0.28,1.6,lab,16);
    for(let i=0;i<6;i++){const leaf=sph(0.34,mat(i%2?'#4a7a38':'#5d9044',0.95),px+(rnd()-0.5)*0.55,0.95+rnd()*0.5,1.6+(rnd()-0.5)*0.55,lab);leaf.scale.y=0.75}}
- for(const chx of[-2.9,3.3]){box(0.62,0.08,0.58,M.midWood,chx,0.55,1.9,lab);box(0.62,0.85,0.08,M.midWood,chx,1.05,2.16,lab);
-   for(const dx of[-0.25,0.25])for(const dz of[-0.22,0.22])box(0.07,0.55,0.07,M.darkWood,chx+dx,0.27,1.9+dz)}
+ for(const chx of[-5.4,5.9]){box(0.62,0.08,0.58,M.midWood,chx,0.55,0.9,lab);box(0.62,0.85,0.08,M.midWood,chx,1.05,1.16,lab);
+   for(const dx of[-0.25,0.25])for(const dz of[-0.22,0.22])box(0.07,0.55,0.07,M.darkWood,chx+dx,0.27,0.9+dz)}
 }
 // kabut kelembapan (shot 16)
 const fogPuffs=[];
 for(let i=0;i<10;i++){const fm=new THREE.MeshStandardMaterial({color:'#d8e4ea',roughness:1,transparent:true,opacity:0});
- const p=sph(0.32+rnd()*0.3,fm,0.62+(rnd()-0.5)*1.8,1.5+rnd()*1.4,-1.95+(rnd()-0.5)*1.2,scene);p.castShadow=false;fogPuffs.push(p)}
+ const p=sph(0.16+rnd()*0.16,fm,0.62+(rnd()-0.5)*1.8,1.5+rnd()*1.4,-1.95+(rnd()-0.5)*1.2,scene);p.castShadow=false;fogPuffs.push(p)}
 
 // ---------- SET C: meja Walker 1840 (x=-30) ----------
 const deskRoom=new THREE.Group();deskRoom.position.x=-30;scene.add(deskRoom);
@@ -236,16 +236,16 @@ const appLight=new THREE.PointLight('#ffca7a',14,9,1.6);appLight.position.set(0.
 const APP2=APP.clone(true);APP2.position.set(-30.35,1.01,-2.7);APP2.scale.setScalar(0.82);scene.add(APP2);
 
 // ---------- camera + shots (22, satu per baris) ----------
-let focus=V(0,1,0),shadowR=10,bangAt=null,cardAt=null,EXP=1.5,ballAmp=1,showSigns=false,showCut=false,fogAmt=0;
+let focus=V(0,1,0),shadowR=10,bangAt=null,cardAt=null,EXP=1.56,ballAmp=1,showSigns=false,showCut=false,fogAmt=0;
 function look(p,tg,fov=45,roll=0){camera.position.copy(p);camera.up.set(0,1,0);camera.lookAt(tg);if(roll)camera.rotateZ(roll);camera.fov=fov;camera.aspect=WW/HH;camera.updateProjectionMatrix();focus=tg.clone()}
 const SHOTS=[];const shot=(li,fn)=>SHOTS.push({t0:li===0?0:L(li)-0.08,li,fn});
 function prog(t,li){const a=li===0?0:L(li)-0.08,b=li<21?L(li+1)-0.08:DUR;return clamp((t-a)/Math.max(0.1,b-a))}
 function camMove(t,li,pa,pb,ta,tb,fov=44,roll=0){const u=eio(prog(t,li));look(vl(pa,pb,u),vl(ta,tb,u),fov,roll)}
-function hideAll(){ALL.forEach(c=>c.root.visible=false);bangAt=null;cardAt=null;EXP=1.5;ballAmp=1;showSigns=false;showCut=false;fogAmt=0;screw.visible=false}
+function hideAll(){ALL.forEach(c=>c.root.visible=false);bangAt=null;cardAt=null;EXP=1.56;ballAmp=1;showSigns=false;showCut=false;fogAmt=0;screw.visible=false}
 function duo(x1,z1,x2,z2,ry1,ry2){place(keeper,x1,z1,ry1);place(student,x2,z2,ry2)}
 const APPP=V(0.62,1.7,-1.95);
 // 1 HOOK
-shot(0,t=>{hideAll();duo(-0.62,-0.3,1.85,-0.55,0.35,-0.55);idle(keeper,t);idle(student,t);pointAt(keeper,APPP);face(keeper,'grin');face(student,'calm');
+shot(0,t=>{hideAll();duo(-0.32,-0.3,1.85,-0.55,0.35,-0.55);idle(keeper,t);idle(student,t);pointAt(keeper,APPP);face(keeper,'grin');face(student,'calm');
  crowd.slice(0,3).forEach((c,i)=>{place(c,-2.7+i*0.3,-3.2-i*0.7,0.4);idle(c,t);face(c,'calm')});
  camMove(t,0,V(0.15,1.35,3.9),V(0.0,1.42,3.35),V(0.05,1.45,-1.2),V(0.05,1.48,-1.25),47);shadowR=11;cardAt=['SINCE 1840',295,128,'#ffe36b']});
 // 2 Student obeng
@@ -258,15 +258,15 @@ shot(2,t=>{hideAll();duo(-0.35,-0.25,1.25,-0.35,0.35,-0.55);idle(keeper,t);idle(
  screw.visible=true;screw.position.copy(hp).add(V(0.05,0.05,-0.1));screw.rotation.set(0,2.9,0.5);
  camMove(t,2,V(-2.1,1.6,3.6),V(-1.75,1.55,3.05),V(0.3,1.45,-1.1),V(0.32,1.45,-1.15),45,0.02);shadowR=10;cardAt=['DO NOT OPEN!',310,105,'#ff7a5c']});
 // 4 Walker 1840 meja
-shot(3,t=>{hideAll();EXP=1.58;place(keeper,-29.15,-1.15,0.4);idle(keeper,t);face(keeper,'grin');pointAt(keeper,V(-30.35,1.9,-2.7));
+shot(3,t=>{hideAll();EXP=1.58;place(keeper,-29.45,-1.15,0.4);idle(keeper,t);face(keeper,'grin');pointAt(keeper,V(-30.35,1.9,-2.7));
  crowd.slice(0,2).forEach((c,i)=>{place(c,-31.9+i*0.4,-1.5-i*0.6,0.7);idle(c,t);face(c,'calm')});
  camMove(t,3,V(-29.7,2.6,3.4),V(-29.85,2.15,2.4),V(-30.1,1.5,-2.2),V(-30.15,1.55,-2.3),48);shadowR=12;cardAt=['1840',300,140,'#ffe36b']});
 // 5 ECU dua lonceng
-shot(4,t=>{hideAll();EXP=1.42;place(student,1.95,-0.35,-0.55);idle(student,t);face(student,'wide');pointAt(student,V(0.62,1.3,-1.95),'Left');
+shot(4,t=>{hideAll();EXP=1.28;place(student,1.95,-0.35,-0.55);idle(student,t);face(student,'wide');pointAt(student,V(0.62,1.3,-1.95),'Left');
  place(keeper,-0.75,-0.5,0.4);idle(keeper,t);face(keeper,'calm');
  camMove(t,4,V(1.9,1.7,1.5),V(1.65,1.62,1.0),V(0.62,1.32,-1.95),V(0.62,1.3,-1.95),43);shadowR=8;bangAt=headC(student).add(V(0.3,0.5,0))});
 // 6 ECU bola 4mm
-shot(5,t=>{hideAll();EXP=1.42;place(keeper,-0.7,-0.45,0.4);idle(keeper,t);face(keeper,'grin');pointAt(keeper,V(0.62,1.3,-1.9));
+shot(5,t=>{hideAll();EXP=1.28;place(keeper,-0.7,-0.45,0.4);idle(keeper,t);face(keeper,'grin');pointAt(keeper,V(0.62,1.3,-1.9));
  camMove(t,5,V(0.62,1.55,1.15),V(0.62,1.48,0.65),V(0.62,1.32,-1.95),V(0.62,1.3,-1.95),41);shadowR=8;cardAt=['4 MM • 2x / SEC',320,92,'#ffe36b']});
 // 7 tilt lonceng->dry pile
 shot(6,t=>{hideAll();EXP=0.97;place(keeper,-0.85,-0.7,0.4);idle(keeper,t);face(keeper,'calm');
@@ -275,10 +275,10 @@ shot(6,t=>{hideAll();EXP=0.97;place(keeper,-0.85,-0.7,0.4);idle(keeper,t);face(k
 shot(7,t=>{hideAll();duo(-0.75,-0.55,1.7,-0.45,0.35,-0.55);idle(keeper,t);idle(student,t);face(student,'smug');face(keeper,'calm');pointAt(student,V(0.62,2.05,-1.95),'Left');
  camMove(t,7,V(0.2,1.6,4.1),V(0.1,1.55,3.55),V(0.35,1.55,-1.3),V(0.35,1.57,-1.35),46);shadowR=11;bangAt=headC(student).add(V(0.3,0.5,0))});
 // 9 charges attract/repel
-shot(8,t=>{hideAll();EXP=1.42;showSigns=true;place(keeper,-0.8,-0.5,0.4);idle(keeper,t);face(keeper,'grin');pointAt(keeper,V(0.62,1.35,-1.9));
+shot(8,t=>{hideAll();EXP=1.28;showSigns=true;place(keeper,-0.8,-0.5,0.4);idle(keeper,t);face(keeper,'grin');pointAt(keeper,V(0.62,1.35,-1.9));
  camMove(t,8,V(-0.7,1.7,1.1),V(0.0,1.62,0.8),V(0.62,1.42,-1.95),V(0.62,1.4,-1.95),43);shadowR=8});
 // 10 speck of charge
-shot(9,t=>{hideAll();EXP=1.42;place(student,1.9,-0.5,-0.55);idle(student,t);face(student,'wide');
+shot(9,t=>{hideAll();EXP=1.28;place(student,1.9,-0.5,-0.55);idle(student,t);face(student,'wide');
  camMove(t,9,V(0.62,1.6,1.0),V(0.62,1.52,0.55),V(0.62,1.38,-1.95),V(0.62,1.36,-1.95),41);shadowR=8;cardAt=['ONE SPECK',320,105,'#ffe36b']});
 // 11 drain almost nothing
 shot(10,t=>{hideAll();duo(-0.7,-0.5,1.65,-0.4,0.35,-0.55);idle(keeper,t);idle(student,t);face(student,'wide');face(keeper,'calm');
@@ -288,7 +288,7 @@ shot(11,t=>{hideAll();EXP=1.54;duo(-0.65,-0.2,1.6,-0.35,0.35,-0.55);idle(keeper,
  crowd.forEach((c,i)=>{place(c,-3.6+i*1.25,-3.4-(i%2)*0.8,0.15);idle(c,t);face(c,i%2?'grin':'wide')});
  camMove(t,11,V(0.2,1.95,5.0),V(0.2,2.5,6.2),V(0.3,1.65,-1.8),V(0.3,1.72,-2.1),49);shadowR=14;cardAt=['10 BILLION RINGS',295,105,'#ffe36b']});
 // 13 dua lapis kaca sunyi
-shot(12,t=>{hideAll();EXP=1.42;place(student,1.75,-0.55,-0.55);idle(student,t);face(student,'calm');
+shot(12,t=>{hideAll();EXP=1.28;place(student,1.75,-0.55,-0.55);idle(student,t);face(student,'calm');
  const hp=V(1.55,1.72,-0.95);arm(student,'Left',hp);
  place(keeper,-0.8,-0.6,0.4);idle(keeper,t);face(keeper,'calm');
  camMove(t,12,V(2.6,1.8,2.4),V(2.3,1.72,1.9),V(0.85,1.6,-1.7),V(0.82,1.58,-1.75),44);shadowR=9});
@@ -297,22 +297,22 @@ shot(13,t=>{hideAll();duo(-0.85,-0.75,1.05,-0.2,0.35,-0.55);idle(keeper,t);idle(
  const hp=Lw(student,0.42,1.78,0.1);arm(student,'Left',hp);
  camMove(t,13,V(2.3,1.6,3.3),V(2.0,1.55,2.8),V(0.35,1.48,-1.1),V(0.32,1.48,-1.15),44);shadowR=10;bangAt=headC(student).add(V(0.32,0.55,0));cardAt=['SILENCE?',320,110,'#bcd8f0']});
 // 15 watch the ball
-shot(14,t=>{hideAll();EXP=1.42;place(keeper,-0.65,-0.4,0.4);idle(keeper,t);face(keeper,'grin');pointAt(keeper,V(0.62,1.3,-1.9));
+shot(14,t=>{hideAll();EXP=1.28;place(keeper,-0.65,-0.4,0.4);idle(keeper,t);face(keeper,'grin');pointAt(keeper,V(0.62,1.3,-1.9));
  place(student,1.85,-0.5,-0.55);idle(student,t);face(student,'wide');
  camMove(t,14,V(-1.1,1.6,1.9),V(-0.6,1.52,1.3),V(0.5,1.36,-1.9),V(0.58,1.34,-1.95),43);shadowR=9});
 // 16 humidity pause-restart
-shot(15,t=>{hideAll();EXP=1.42;fogAmt=Math.sin(Math.PI*prog(t,15));ballAmp=1-0.85*Math.sin(Math.PI*prog(t,15));
+shot(15,t=>{hideAll();EXP=1.28;fogAmt=Math.sin(Math.PI*prog(t,15));ballAmp=1-0.85*Math.sin(Math.PI*prog(t,15));
  duo(-0.75,-0.5,1.7,-0.45,0.35,-0.55);idle(keeper,t);idle(student,t);face(student,'wide');face(keeper,'calm');
  camMove(t,15,V(0.15,1.75,4.2),V(0.1,1.7,3.7),V(0.35,1.6,-1.35),V(0.35,1.6,-1.4),46);shadowR=11;cardAt=['HUMIDITY PAUSE',315,92,'#bcd8f0']});
 // 17 perpetual motion?!
 shot(16,t=>{hideAll();duo(-0.7,-0.55,1.15,-0.3,0.35,-0.55);idle(keeper,t);idle(student,t);face(student,'shout');face(keeper,'calm');wave(student,t);
  camMove(t,16,V(2.4,1.65,3.7),V(2.1,1.6,3.15),V(0.3,1.5,-1.2),V(0.3,1.5,-1.25),45,0.025);shadowR=10;bangAt=headC(student).add(V(0.32,0.55,0));cardAt=['PERPETUAL?!',315,110,'#ff7a5c']});
 // 18 charge run out
-shot(17,t=>{hideAll();EXP=1.42;ballAmp=lerp(1,0.45,eio(prog(t,17)));place(keeper,-0.7,-0.45,0.4);idle(keeper,t);face(keeper,'calm');pointAt(keeper,V(0.85,2.0,-1.95));
+shot(17,t=>{hideAll();EXP=1.28;ballAmp=lerp(1,0.45,eio(prog(t,17)));place(keeper,-0.7,-0.45,0.4);idle(keeper,t);face(keeper,'calm');pointAt(keeper,V(0.85,2.0,-1.95));
  place(student,1.85,-0.55,-0.55);idle(student,t);face(student,'wide');
  camMove(t,17,V(1.9,1.95,1.6),V(1.65,1.9,1.1),V(0.7,1.85,-1.95),V(0.72,1.82,-1.95),43);shadowR=9});
 // 19 cutaway foil+paper probably
-shot(18,t=>{hideAll();EXP=1.42;showCut=true;place(keeper,-0.85,-0.6,0.4);idle(keeper,t);face(keeper,'calm');
+shot(18,t=>{hideAll();EXP=1.28;showCut=true;place(keeper,-0.85,-0.6,0.4);idle(keeper,t);face(keeper,'calm');
  camMove(t,18,V(1.95,2.15,1.35),V(1.7,2.08,0.9),V(0.8,2.0,-1.95),V(0.82,1.98,-1.95),43);shadowR=9;cardAt=['PROBABLY: FOIL + PAPER',330,78,'#ffe36b']});
 // 20 obeng turun
 shot(19,t=>{hideAll();duo(-0.65,-0.45,1.45,-0.35,0.35,-0.55);idle(keeper,t);idle(student,t);face(student,'calm');face(keeper,'calm');
@@ -356,7 +356,7 @@ function render(t){
  speckMesh.position.x=bx;speckMesh.visible=ballAmp>0.2;
  plusSign.visible=minusSign.visible=showSigns;
  cutGroup.visible=showCut;
- fogPuffs.forEach((p,j)=>{p.material.opacity=0.34*fogAmt;p.position.x+=Math.sin(t*0.7+j)*0.0006});
+ fogPuffs.forEach((p,j)=>{p.material.opacity=0.2*fogAmt;p.position.x+=Math.sin(t*0.7+j)*0.0006});
  const f=focus.clone();sun.target.position.copy(f);sun.position.copy(f).addScaledVector(SUNDIR,55);
  const sc=sun.shadow.camera;sc.left=sc.bottom=-shadowR;sc.right=sc.top=shadowR;sc.near=1;sc.far=130;sc.updateProjectionMatrix();
  renderer.toneMappingExposure=EXP;U.uTime.value=t;post.render();
