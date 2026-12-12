@@ -273,7 +273,7 @@ function render(t){
  let i=0;for(let k=0;k<SHOTS.length;k++)if(t>=SHOTS[k].t0)i=k;SHOTS[i].fn(t);
  const li=lineAt(t),sp=SPEAKER[li];
  if(talking(li,t)){if(sp==='mara'&&mara.root.visible)face(mara,'talk');if(sp==='ben'&&ben.root.visible)face(ben,'talk')}
- ALL.forEach(c=>{if(c.root.visible)SR.updateLimbs(c)});
+ ALL.forEach(c=>SR.updateLimbs(c));
  movers.forEach(f=>f(t));
  if(window.__soilballs)window.__soilballs.forEach(o=>{const u=((t*0.14+o.ph)%1);o.b.position.set(o.x0+u*1.2,4.2-u*4.0,-9.5+u*5.5);o.b.visible=(i===6)});
  if(window.__pet)window.__pet.material.opacity=0.78+0.22*Math.sin(t*3.2);
