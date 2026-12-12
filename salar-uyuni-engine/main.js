@@ -33,7 +33,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0005;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.95;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.42;U.uTeal.value=0.04;
+renderer.toneMappingExposure=0.90;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.42;U.uTeal.value=0.04;
 post.bloomPass.threshold=0.92;post.bloomPass.strength=0.3;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -70,11 +70,11 @@ const headC=c=>c.head.getWorldPosition(new THREE.Vector3());
 function canvasTex(w,h,draw,rx=1,ry=1){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=4;return t}
 let seed=186;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
 // hexagon salt crust texture (ref hexagons-dry.jpg: pale plates, raised crystal ridges)
-const texHex=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#cfc8ba';g.fillRect(0,0,w,h);
+const texHex=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#b5ac9a';g.fillRect(0,0,w,h);
  const R=64,dx=R*1.5,dy=R*Math.sqrt(3);
  for(let row=-1;row<6;row++)for(let col=-1;col<6;col++){const cx=col*dx,cy=row*dy+(col%2?dy/2:0);
   g.beginPath();for(let k=0;k<6;k++){const a=k*Math.PI/3;const px=cx+R*Math.cos(a),py=cy+R*Math.sin(a);k?g.lineTo(px,py):g.moveTo(px,py)}g.closePath();
-  g.fillStyle=['#d8d0c0','#ccc3b0','#e0d8c8','#c4bba6'][(row+col+12)%4];g.fill();
+  g.fillStyle=['#c2b9a4','#b3a98f','#cbc2ac','#a89d84'][(row+col+12)%4];g.fill();
   g.strokeStyle='rgba(245,242,235,.95)';g.lineWidth=7;g.stroke();
   g.strokeStyle='rgba(120,108,88,.55)';g.lineWidth=2;g.stroke();}
  for(let i=0;i<900;i++){g.fillStyle=['rgba(255,255,255,.7)','rgba(150,138,115,.5)'][i%2];g.fillRect(rnd()*w,rnd()*h,3,3)}},9,9);
@@ -91,7 +91,7 @@ const M={hex:mat('#ffffff',1,0,texHex),saltBlock:mat('#ffffff',0.95,0,texSaltBlo
  steel:mat('#5c646c',0.45,0.75),glass:new THREE.MeshStandardMaterial({color:'#9fc8d8',roughness:0.18,metalness:0.3,transparent:true,opacity:0.8}),
  winDark:mat('#22303c',0.35,0.4),snow:mat('#eef2f0',1),mud:mat('#5c4c38',1),wood:mat('#7a5230',0.92),wood2:mat('#96602f',0.9),
  leaf:mat('#2e5a3c',1),trunk:mat('#4a3826',1),pink:mat('#e86a92',0.8),mount:mat('#4a5a78',1),mount2:mat('#5c6a8a',1),
- gold:mat('#c9982e',0.4,0.8),solar:mat('#1c3a6e',0.35,0.6),
+ gold:mat('#a87c22',0.45,0.8),solar:mat('#1c3a6e',0.35,0.6),
  brine:new THREE.MeshStandardMaterial({color:'#1e9a8a',emissive:'#0a6a5e',emissiveIntensity:0.9,roughness:0.3}),
  lamp:new THREE.MeshStandardMaterial({color:'#ffca6a',emissive:'#ff9a2a',emissiveIntensity:1.7,roughness:0.4})};
 function mesh(geo,material,x=0,y=0,z=0,parent=scene){const m=new THREE.Mesh(geo,material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
@@ -102,8 +102,8 @@ const sph=(r,material,x,y,z,parent)=>mesh(new THREE.SphereGeometry(r,18,13),mate
  const sky=new THREE.Mesh(new THREE.SphereGeometry(180,24,16),new THREE.MeshBasicMaterial({map:skyTex,side:THREE.BackSide,fog:false}));sky.position.y=10;scene.add(sky);
  const sunBall=sph(3,new THREE.MeshBasicMaterial({color:'#ffe9b8',fog:false}),-48,26,-95,scene);sunBall.castShadow=false;}
 // clouds (reflected in mirror) + distant Andes ridge, shared backdrop per set
-function backdrop(parent){for(let i=0;i<9;i++){const cx=-26+i*6.5+(rnd()-0.5)*3,cy=8.5+rnd()*4.5,cz=-34-rnd()*16;
-  for(let k=0;k<4;k++){const s=sph(1.6+rnd()*1.6,mat('#f2ece0',1),cx+k*1.7-2.5,cy+(rnd()-0.5)*0.7,cz,parent);s.scale.y=0.42;s.castShadow=false}}
+function backdrop(parent){for(let i=0;i<9;i++){const cx=-26+i*6.5+(rnd()-0.5)*3,cy=11+rnd()*4.5,cz=-38-rnd()*16;
+  for(let k=0;k<4;k++){const s=sph(1.3+rnd()*1.2,new THREE.MeshBasicMaterial({color:'#f6f1e4',fog:false}),cx+k*1.5-2.2,cy+(rnd()-0.5)*0.6,cz,parent);s.scale.y=0.36;s.castShadow=false}}
  for(let i=0;i<7;i++){const m=mesh(new THREE.ConeGeometry(7+rnd()*5,3.2+rnd()*2.2,5),i%2?M.mount:M.mount2,-30+i*10,1.2,-30-rnd()*6,parent);m.castShadow=false}
  const isl=mesh(new THREE.ConeGeometry(4.5,1.1,7),M.mount2,9,0.3,-24,parent);isl.castShadow=false;}
 const ripples=[];
@@ -132,7 +132,7 @@ function suv(parent,x,z,ry=0,col='#e8e2d4'){const g=new THREE.Group();g.position
  box(0.06,0.3,0.5,M.white,1.99,0.55,0,g);return g}
 function saltPile(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);parent.add(g);
  const c=mesh(new THREE.ConeGeometry(0.85,1.15,14),M.snow,0,0.57,0,g);c.material=mat('#e3dac6',1);return g}
-function flamingo(parent,x,z,ry=0){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;parent.add(g);
+function flamingo(parent,x,z,ry=0){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;g.scale.setScalar(1.35);parent.add(g);
  const b=sph(0.34,M.pink,0,0.95,0,g);b.scale.set(1.35,0.85,0.8);
  cyl(0.045,0.055,0.75,M.pink,0.42,1.3,0,g,8).rotation.z=-0.5;
  sph(0.13,M.pink,0.62,1.62,0,g);
@@ -152,9 +152,9 @@ const setA=new THREE.Group();scene.add(setA);
  mirror.rotation.x=-Math.PI/2;mirror.position.set(0,0,-4);setA.add(mirror);
  const hexFilm=mesh(new THREE.CircleGeometry(34,48),new THREE.MeshStandardMaterial({map:texHex,transparent:true,opacity:0.16,roughness:0.4,depthWrite:false}),0,0.02,-4,setA);
  hexFilm.rotation.x=-Math.PI/2;hexFilm.castShadow=false;hexFilm.renderOrder=2;
- suv(setA,-4.6,-3.6,0.5);suv(setA,5.4,-5.2,-0.45,'#c8d4da');
- board("EARTH'S MIRROR",-3.7,2.8,-3.4,0.32,0.9,setA,'SALAR DE UYUNI');
- board('129 KM ACROSS',3.9,2.75,-3.5,-0.3,0.9,setA,'RAINY SEASON');
+ suv(setA,-4.1,-4.5,0.55);suv(setA,5.2,-5.4,-0.45,'#c8d4da');
+ board("EARTH'S MIRROR",-4.4,2.8,-3.8,0.32,0.9,setA,'SALAR DE UYUNI');
+ board('129 KM ACROSS',4.5,2.75,-3.9,-0.3,0.9,setA,'RAINY SEASON');
  saltPile(setA,-6.2,-1.6,0.9);saltPile(setA,6.6,-2.0,1.1);
  ripple(setA,-0.55,0.35);ripple(setA,0.85,-0.5,0.8);ripple(setA,1.6,-1.2,0.7);ripple(setA,-2.2,-0.8,1.2);ripple(setA,2.8,-2.2,1.4);
  flamingo(setA,-5.6,-6.5,0.6);flamingo(setA,6.2,-7.5,-0.7);
@@ -203,12 +203,12 @@ const setD=new THREE.Group();setD.position.x=80;scene.add(setD);
  hexFilm.rotation.x=-Math.PI/2;hexFilm.castShadow=false;hexFilm.renderOrder=2;
  gpsTripod(setD,-3.1,-2.5);gpsTripod(setD,3.4,-3.1);
  // big satellite on stand
- const sat=new THREE.Group();sat.position.set(0,3.1,-5.6);sat.rotation.z=0.18;setD.add(sat);
+ const sat=new THREE.Group();sat.position.set(0,3.9,-8.6);sat.scale.setScalar(0.55);sat.rotation.z=0.18;setD.add(sat);
  box(1.1,1.5,1.1,M.gold,0,0,0,sat);
  const dish=mesh(new THREE.SphereGeometry(0.85,20,12,0,Math.PI*2,0,1.05),M.white,0,-1.05,0.25,sat);dish.rotation.x=Math.PI;
  for(const sd of[-1,1]){box(2.3,0.08,1.05,M.solar,sd*1.85,0.25,0,sat);cyl(0.06,0.06,0.85,M.steel,sd*0.85,0.25,0,sat,8).rotation.z=Math.PI/2;
   for(let i=0;i<4;i++)box(0.04,0.1,1.05,M.metal,sd*(1.05+i*0.55),0.27,0,sat)}
- cyl(0.09,0.13,2.4,M.steel,0,1.15,-5.6,setD,10);
+ cyl(0.07,0.1,3.0,M.steel,0,1.5,-8.6,setD,10);
  board('CALIBRATION',-3.9,2.85,-3.6,0.3,0.9,setD,'NASA + ESA');
  board('< 1 METRE',4.0,2.8,-3.7,-0.3,0.9,setD,'ACROSS IT ALL');
  suv(setD,-6.0,-4.4,0.5,'#e8e2d4');
@@ -226,7 +226,7 @@ const ruler=new THREE.Group();scene.add(ruler);
  for(let i=0;i<10;i++)box(i%5===0?0.11:0.07,0.022,0.012,M.dark,0,-0.5+i*0.11,0.025,ruler);
  box(0.16,0.1,0.05,M.red,0,0.62,0,ruler);}
 const saltChunk=new THREE.Group();scene.add(saltChunk);
-{const c=mesh(new THREE.OctahedronGeometry(0.34),mat('#efe8d8',0.95),0,0,0,saltChunk);c.scale.set(1.25,0.85,0.9);
+{const c=mesh(new THREE.OctahedronGeometry(0.26),mat('#efe8d8',0.95),0,0,0,saltChunk);c.scale.set(1.25,0.85,0.9);
  const c2=mesh(new THREE.OctahedronGeometry(0.2),M.snow,0.24,0.14,0.1,saltChunk);c2.scale.y=0.8;
  const c3=mesh(new THREE.OctahedronGeometry(0.15),mat('#e0d4ba',0.95),-0.26,0.1,-0.06,saltChunk);}
 const clipboard=new THREE.Group();scene.add(clipboard);
@@ -250,14 +250,14 @@ function look(p,tg,fov=45,roll=0){camera.position.copy(p);camera.up.set(0,1,0);c
 const SHOTS=[];const shot=(li,fn)=>SHOTS.push({t0:li===0?0:L(li)-0.08,li,fn});
 function prog(t,li){const a=li===0?0:L(li)-0.08,b=li<33?L(li+1)-0.08:DUR;return clamp((t-a)/Math.max(0.1,b-a))}
 function camMove(t,li,pa,pb,ta,tb,fov=44,roll=0,fovB=null){const u=eio(prog(t,li));look(vl(pa,pb,u),vl(ta,tb,u),fovB===null?fov:fov+(fovB-fov)*u,roll)}
-function hideAll(){ALL.forEach(c=>c.root.visible=false);bangAt=null;cardAt=null;PROPS.forEach(p=>p.visible=false)}
+function hideAll(){ALL.forEach(c=>{c.root.visible=false;c.root.position.set(0,-60,0)});bangAt=null;cardAt=null;PROPS.forEach(p=>p.visible=false)}
 function duo(x1,z1,x2,z2,ry1,ry2){place(luna,x1,z1,ry1);place(dario,x2,z2,ry2)}
 function whipCam(t,li,pa,pb,ta,tb,roll=0.05){const u=prog(t,li);const w=u<0.35?0:u<0.63?ease((u-0.35)/0.28):1;
  const drift=V(Math.sin(u*Math.PI)*0.22,u*0.14,-u*0.3);
  look(vl(pa,pb,w).add(drift),vl(ta,tb,w).add(V(0,u*0.06,0)),44,w>0&&w<1?roll:0)}
 // 1 hero low hook on mirror
-shot(0,t=>{hideAll();duo(-0.55,0.35,0.65,-0.7,0.3,-0.5);idle(luna,t);idle(dario,t);face(luna,'grin');face(dario,'wide');
- holdProp(luna,dslr,0,1.28,0.55);holdProp(dario,clipboard,0.1,1.0,0.5);
+shot(0,t=>{hideAll();duo(-0.35,0.35,0.8,-0.7,0.3,-0.5);idle(luna,t);idle(dario,t);face(luna,'grin');face(dario,'wide');
+ holdProp(luna,dslr,0,1.1,0.6);holdProp(dario,clipboard,0.1,1.0,0.5);
  place(inti,1.6,-1.3,-0.45);idle(inti,t);face(inti,'grin');holdProp(inti,ruler,0,1.1,0.5);
  camMove(t,0,V(0.1,0.95,4.65),V(0.1,1.15,3.95),V(0.1,1.45,-1.8),V(0.12,1.5,-2.1),46);shadowR=11;cardAt=["EARTH'S BIGGEST MIRROR!",288,72,'#ffe36b']});
 // 2 OTS only salt
@@ -292,7 +292,7 @@ shot(7,t=>{hideAll();duo(-1.1,-0.5,1.05,-0.9,0.5,-0.7);idle(luna,t);idle(dario,t
  whipCam(t,7,V(-2.5,1.7,3.7),V(2.2,1.6,3.2),V(-1.0,1.58,-2.0),V(0.75,1.58,-2.1),-0.05);shadowR=10;bangAt=headC(dario).add(V(0.32,0.55,0));cardAt=['WHERE DOES THE SKY END?',288,72,'#ffffff']});
 // 9 hero horizon disappears
 shot(8,t=>{hideAll();duo(-0.6,0.45,0.8,-0.35,0.35,-0.55);idle(luna,t);idle(dario,t);face(luna,'grin');face(dario,'wide');
- holdProp(luna,dslr,0,1.28,0.55);pointAt(dario,V(0,1.2,-12),'Left');
+ holdProp(luna,dslr,0,1.1,0.6);pointAt(dario,V(0,1.2,-12),'Left');
  camMove(t,8,V(0,1.05,4.6),V(0,1.22,3.85),V(0.05,1.6,-2.3),V(0.08,1.65,-2.6),45);shadowR=11;cardAt=['THE HORIZON DISAPPEARS',288,74,'#7fe8d8']});
 // 10 crane dec-apr shallow lake
 shot(9,t=>{hideAll();duo(-1.5,0.7,1.3,0.2,0.35,-0.55);idle(luna,t);idle(dario,t);face(luna,'grin');face(dario,'wide');
@@ -305,7 +305,7 @@ shot(10,t=>{hideAll();duo(-1.15,-1.1,0.35,-0.2,0.5,-0.25);idle(luna,t);idle(dari
  holdProp(dario,ruler,0,0.95,0.55);holdProp(luna,clipboard);
  camMove(t,10,V(0.55,1.3,4.1),V(0.4,1.42,3.4),V(0.15,1.45,-1.7),V(0.1,1.5,-2.0),43);shadowR=9;cardAt=['A FEW CENTIMETRES?!',290,80,'#ffffff']});
 // 12 ECU snap perfect reflection
-shot(11,t=>{hideAll();place(luna,-0.65,-0.35,0.6);idle(luna,t);face(luna,'grin');holdProp(luna,dslr,0,1.3,0.58);
+shot(11,t=>{hideAll();place(luna,-0.65,-0.35,0.6);idle(luna,t);face(luna,'grin');holdProp(luna,dslr,0,1.1,0.6);
  place(dario,0.85,-1.1,-0.75);idle(dario,t);face(dario,'wide');
  camMove(t,11,V(1.1,1.95,3.95),V(0.82,1.86,3.05),V(-0.35,1.4,-1.9),V(-0.45,1.45,-2.2),40,0,31);shadowR=8;cardAt=['PERFECT REFLECTION',290,82,'#7fe8d8']});
 // 13 crane 129 km narrator
@@ -337,12 +337,12 @@ shot(17,t=>{hideAll();duo(38.6,0.6,41.3,0.05,0.4,-0.6);idle(luna,t);idle(dario,t
  camMove(t,17,V(40,4.2,7.4),V(40,2.4,5.4),V(40,1.9,-3.6),V(40,1.95,-4.1),50);shadowR=15;cardAt=['ANCIENT LAKES DRIED HERE',288,70,'#ffe36b']});
 // 19 hero hexagons set B narrator
 shot(18,t=>{hideAll();duo(-41.3,-0.5,-38.9,-1.1,0.5,-0.65);idle(luna,t);idle(dario,t);face(luna,'grin');face(dario,'wide');
- holdProp(luna,saltChunk,0,1.22,0.55);holdProp(dario,dslr,0,1.25,0.55);
+ holdProp(luna,saltChunk,0,1.22,0.55);holdProp(dario,dslr,0,1.1,0.6);
  place(inti,-37.6,-0.6,-0.5);idle(inti,t);face(inti,'calm');pointAt(inti,V(-36.2,0.4,-3.4));
  camMove(t,18,V(-40.1,1.08,4.65),V(-40.1,1.24,3.9),V(-40.05,1.6,-2.3),V(-40.05,1.65,-2.6),45);shadowR=11;cardAt=['HEXAGON SALT PATTERNS',288,74,'#7fe8d8']});
 // 20 OTS summer hexagons rain mirror
 shot(19,t=>{hideAll();duo(-41.15,-1.1,-39.65,-0.2,0.5,-0.25);idle(luna,t);idle(dario,t);face(dario,'grin');face(luna,'calm');
- holdProp(dario,dslr,0,1.28,0.55);holdProp(luna,saltChunk,0,1.15,0.52);
+ holdProp(dario,dslr,0,1.1,0.6);holdProp(luna,saltChunk,0,1.15,0.52);
  camMove(t,19,V(-39.45,1.35,4.1),V(-39.6,1.45,3.4),V(-39.85,1.5,-1.7),V(-39.9,1.55,-2.0),43);shadowR=9;cardAt=['HEXAGONS OR MIRROR?',290,80,'#ffffff']});
 // 21 hero flamingos set B
 shot(20,t=>{hideAll();duo(-40.65,0.3,-39.15,-0.5,0.45,-0.6);idle(luna,t);idle(dario,t);face(luna,'grin');face(dario,'wide');
@@ -397,12 +397,12 @@ shot(30,t=>{hideAll();duo(-1.2,-0.8,0.6,-0.15,0.5,-0.4);idle(luna,t);idle(dario,
  camMove(t,30,V(1.7,1.75,3.75),V(1.2,1.62,2.95),V(-0.3,1.55,-2.4),V(-0.4,1.58,-2.8),43);shadowR=10;cardAt=['3,600 METRES UP',292,86,'#ffe36b']});
 // 32 hero sky you can walk on
 shot(31,t=>{hideAll();duo(-1.2,-0.75,0.4,0.35,0.55,-0.2);idle(luna,t);idle(dario,t);face(dario,'grin');face(luna,'grin');
- holdProp(dario,dslr,0,1.28,0.55);holdProp(luna,ruler,0,1.12,0.52);
+ holdProp(dario,dslr,0,1.1,0.6);holdProp(luna,ruler,0,1.12,0.52);
  place(inti,1.7,-0.9,-0.45);idle(inti,t);face(inti,'grin');wave(inti,t);
  camMove(t,31,V(0.15,1.02,4.65),V(0.15,1.2,3.9),V(0.1,1.58,-2.25),V(0.12,1.62,-2.55),46);shadowR=11;cardAt=['A SKY YOU CAN WALK ON',288,76,'#ffe36b']});
 // 33 hero close mirror returns
-shot(32,t=>{hideAll();duo(-0.5,0.2,0.85,-0.7,0.3,-0.55);idle(luna,t);idle(dario,t);face(luna,'grin');face(dario,'grin');
- holdProp(luna,dslr,0,1.3,0.55);holdProp(dario,saltChunk,0,1.12,0.52);
+shot(32,t=>{hideAll();duo(-0.3,0.2,0.95,-0.7,0.3,-0.55);idle(luna,t);idle(dario,t);face(luna,'grin');face(dario,'grin');
+ holdProp(luna,dslr,0,1.1,0.6);holdProp(dario,saltChunk,0,1.12,0.52);
  place(inti,2.0,-1.0,-0.45);idle(inti,t);face(inti,'grin');wave(inti,t+0.3);
  camMove(t,32,V(0.2,1.02,3.6),V(0.05,1.18,2.95),V(0.05,1.66,-1.9),V(0.08,1.72,-2.15),45);shadowR=11;cardAt=['THE MIRROR RETURNS',290,84,'#7fe8d8']});
 // 34 pull-back payoff crowd on mirror
@@ -429,7 +429,7 @@ function render(t){
  let i=0;for(let k=0;k<SHOTS.length;k++)if(t>=SHOTS[k].t0)i=k;SHOTS[i].fn(t);
  const li=lineAt(t),sp=SPEAKER[li];
  if(talking(li,t)){if(sp==='luna'&&luna.root.visible)face(luna,'talk');if(sp==='dario'&&dario.root.visible)face(dario,'talk')}
- ALL.forEach(c=>{if(c.root.visible)SR.updateLimbs(c)});
+ ALL.forEach(c=>{c.root.updateMatrixWorld(true);SR.updateLimbs(c)});
  ripples.forEach(o=>{const u=((t*0.45+o.ph)%1);o.m.scale.setScalar(o.s*(0.6+u*1.5));o.m.material.opacity=0.5*(1-u)});
  brineGlows.forEach(g=>{g.material.emissiveIntensity=0.85+0.25*Math.sin(t*2.6)});
  const f=focus.clone();sun.target.position.copy(f);sun.position.copy(f).addScaledVector(SUNDIR,55);
