@@ -1,0 +1,26 @@
+name: Probe Kola Stills 184
+on:
+  workflow_dispatch:
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: kola-borehole-engine/package-lock.json
+      - name: Install + stills
+        working-directory: kola-borehole-engine
+        run: |
+          npm ci --no-audit --no-fund
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1200 node render.cjs out/still.mp4 540 960 30 0.5 4.0 6.5 9.0 12.1 14.6 18.3 21.4 24.0 26.5 28.6 30.6 33.1 36.3 38.7 41.6 44.8 47.2 49.7 52.1 54.3 57.2
+          ls -lh out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kola-borehole-stills
+          path: kola-borehole-engine/out/still-*.jpg
+          retention-days: 2

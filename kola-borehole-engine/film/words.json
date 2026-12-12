@@ -1,0 +1,837 @@
+[
+ {
+  "w": "Humans",
+  "start": 0.05,
+  "end": 0.35
+ },
+ {
+  "w": "drilled",
+  "start": 0.35,
+  "end": 1.13
+ },
+ {
+  "w": "twelve",
+  "start": 1.13,
+  "end": 1.3
+ },
+ {
+  "w": "kilometres",
+  "start": 1.3,
+  "end": 1.47
+ },
+ {
+  "w": "down,",
+  "start": 1.47,
+  "end": 1.79
+ },
+ {
+  "w": "then",
+  "start": 1.99,
+  "end": 2.11
+ },
+ {
+  "w": "rock",
+  "start": 2.11,
+  "end": 2.55
+ },
+ {
+  "w": "started",
+  "start": 2.55,
+  "end": 2.85
+ },
+ {
+  "w": "flowing.",
+  "start": 2.85,
+  "end": 3.11
+ },
+ {
+  "w": "Flowing?",
+  "start": 3.605,
+  "end": 3.905
+ },
+ {
+  "w": "Mira,",
+  "start": 4.165,
+  "end": 4.365
+ },
+ {
+  "w": "rock",
+  "start": 4.605,
+  "end": 4.785
+ },
+ {
+  "w": "is",
+  "start": 4.785,
+  "end": 5.025
+ },
+ {
+  "w": "not",
+  "start": 5.025,
+  "end": 5.265
+ },
+ {
+  "w": "soup.",
+  "start": 5.265,
+  "end": 5.605
+ },
+ {
+  "w": "Because",
+  "start": 6.102,
+  "end": 6.322
+ },
+ {
+  "w": "heat",
+  "start": 6.322,
+  "end": 6.682
+ },
+ {
+  "w": "and",
+  "start": 6.682,
+  "end": 6.842
+ },
+ {
+  "w": "pressure",
+  "start": 6.842,
+  "end": 7.142
+ },
+ {
+  "w": "made",
+  "start": 7.142,
+  "end": 7.342
+ },
+ {
+  "w": "it",
+  "start": 7.342,
+  "end": 7.422
+ },
+ {
+  "w": "creep",
+  "start": 7.422,
+  "end": 7.742
+ },
+ {
+  "w": "shut.",
+  "start": 7.742,
+  "end": 8.082
+ },
+ {
+  "w": "On",
+  "start": 8.566,
+  "end": 8.766
+ },
+ {
+  "w": "Russia's",
+  "start": 8.766,
+  "end": 8.926
+ },
+ {
+  "w": "Kola",
+  "start": 8.926,
+  "end": 9.086
+ },
+ {
+  "w": "Peninsula,",
+  "start": 9.086,
+  "end": 9.626
+ },
+ {
+  "w": "drilling",
+  "start": 9.886,
+  "end": 10.026
+ },
+ {
+  "w": "began",
+  "start": 10.026,
+  "end": 10.286
+ },
+ {
+  "w": "in",
+  "start": 10.286,
+  "end": 10.566
+ },
+ {
+  "w": "nineteen",
+  "start": 10.566,
+  "end": 10.766
+ },
+ {
+  "w": "seventy.",
+  "start": 10.766,
+  "end": 10.966
+ },
+ {
+  "w": "Just",
+  "start": 11.689,
+  "end": 11.849
+ },
+ {
+  "w": "keep",
+  "start": 11.849,
+  "end": 12.049
+ },
+ {
+  "w": "drilling!",
+  "start": 12.049,
+  "end": 12.749
+ },
+ {
+  "w": "Fifteen",
+  "start": 12.749,
+  "end": 12.929
+ },
+ {
+  "w": "kilometres,",
+  "start": 12.929,
+  "end": 13.109
+ },
+ {
+  "w": "easy!",
+  "start": 13.489,
+  "end": 13.689
+ },
+ {
+  "w": "By",
+  "start": 14.19,
+  "end": 14.33
+ },
+ {
+  "w": "nineteen",
+  "start": 14.33,
+  "end": 14.523
+ },
+ {
+  "w": "eighty-nine,",
+  "start": 14.523,
+  "end": 14.717
+ },
+ {
+  "w": "S-G-three",
+  "start": 14.717,
+  "end": 14.91
+ },
+ {
+  "w": "reached",
+  "start": 15.23,
+  "end": 16.45
+ },
+ {
+  "w": "twelve",
+  "start": 16.45,
+  "end": 16.623
+ },
+ {
+  "w": "point",
+  "start": 16.623,
+  "end": 16.797
+ },
+ {
+  "w": "two",
+  "start": 16.797,
+  "end": 16.97
+ },
+ {
+  "w": "six",
+  "start": 16.97,
+  "end": 17.14
+ },
+ {
+  "w": "kilometres.",
+  "start": 17.14,
+  "end": 17.31
+ },
+ {
+  "w": "Deeper",
+  "start": 17.907,
+  "end": 18.267
+ },
+ {
+  "w": "than",
+  "start": 18.267,
+  "end": 18.327
+ },
+ {
+  "w": "Everest",
+  "start": 18.327,
+  "end": 18.567
+ },
+ {
+  "w": "is",
+  "start": 18.567,
+  "end": 18.767
+ },
+ {
+  "w": "tall,",
+  "start": 18.767,
+  "end": 18.967
+ },
+ {
+  "w": "yet",
+  "start": 19.187,
+  "end": 19.287
+ },
+ {
+  "w": "only",
+  "start": 19.287,
+  "end": 20.087
+ },
+ {
+  "w": "twenty-three",
+  "start": 20.087,
+  "end": 20.247
+ },
+ {
+  "w": "centimetres",
+  "start": 20.247,
+  "end": 20.407
+ },
+ {
+  "w": "wide.",
+  "start": 20.407,
+  "end": 20.647
+ },
+ {
+  "w": "Twenty-three?",
+  "start": 21.02,
+  "end": 21.52
+ },
+ {
+  "w": "That",
+  "start": 21.52,
+  "end": 21.9
+ },
+ {
+  "w": "hole",
+  "start": 21.9,
+  "end": 22.08
+ },
+ {
+  "w": "is",
+  "start": 22.08,
+  "end": 22.24
+ },
+ {
+  "w": "dinner-plate",
+  "start": 22.24,
+  "end": 22.76
+ },
+ {
+  "w": "narrow!",
+  "start": 22.76,
+  "end": 23.0
+ },
+ {
+  "w": "Exactly.",
+  "start": 23.57,
+  "end": 23.89
+ },
+ {
+  "w": "No",
+  "start": 24.19,
+  "end": 24.31
+ },
+ {
+  "w": "person",
+  "start": 24.31,
+  "end": 24.61
+ },
+ {
+  "w": "could",
+  "start": 24.61,
+  "end": 24.81
+ },
+ {
+  "w": "ever",
+  "start": 24.81,
+  "end": 25.15
+ },
+ {
+  "w": "climb",
+  "start": 25.15,
+  "end": 25.39
+ },
+ {
+  "w": "inside.",
+  "start": 25.39,
+  "end": 25.61
+ },
+ {
+  "w": "They",
+  "start": 26.11,
+  "end": 26.23
+ },
+ {
+  "w": "expected",
+  "start": 26.23,
+  "end": 26.31
+ },
+ {
+  "w": "one",
+  "start": 26.31,
+  "end": 26.39
+ },
+ {
+  "w": "hundred",
+  "start": 26.39,
+  "end": 26.47
+ },
+ {
+  "w": "degrees",
+  "start": 26.47,
+  "end": 27.17
+ },
+ {
+  "w": "at",
+  "start": 27.17,
+  "end": 27.43
+ },
+ {
+  "w": "the",
+  "start": 27.43,
+  "end": 27.53
+ },
+ {
+  "w": "bottom.",
+  "start": 27.53,
+  "end": 27.81
+ },
+ {
+  "w": "And",
+  "start": 28.192,
+  "end": 28.532
+ },
+ {
+  "w": "found...",
+  "start": 28.532,
+  "end": 28.872
+ },
+ {
+  "w": "a",
+  "start": 28.872,
+  "end": 29.052
+ },
+ {
+  "w": "warm",
+  "start": 29.052,
+  "end": 29.372
+ },
+ {
+  "w": "basement?",
+  "start": 29.372,
+  "end": 29.732
+ },
+ {
+  "w": "One",
+  "start": 30.25,
+  "end": 30.397
+ },
+ {
+  "w": "hundred",
+  "start": 30.397,
+  "end": 30.543
+ },
+ {
+  "w": "eighty",
+  "start": 30.543,
+  "end": 30.69
+ },
+ {
+  "w": "degrees",
+  "start": 30.69,
+  "end": 31.03
+ },
+ {
+  "w": "Celsius.",
+  "start": 31.03,
+  "end": 31.41
+ },
+ {
+  "w": "Hotter",
+  "start": 31.71,
+  "end": 31.89
+ },
+ {
+  "w": "than",
+  "start": 31.89,
+  "end": 32.03
+ },
+ {
+  "w": "an",
+  "start": 32.03,
+  "end": 32.15
+ },
+ {
+  "w": "oven.",
+  "start": 32.15,
+  "end": 32.29
+ },
+ {
+  "w": "Under",
+  "start": 32.728,
+  "end": 32.928
+ },
+ {
+  "w": "immense",
+  "start": 32.928,
+  "end": 33.208
+ },
+ {
+  "w": "pressure,",
+  "start": 33.208,
+  "end": 33.608
+ },
+ {
+  "w": "solid",
+  "start": 33.828,
+  "end": 34.008
+ },
+ {
+  "w": "rock",
+  "start": 34.008,
+  "end": 34.208
+ },
+ {
+  "w": "deformed",
+  "start": 34.208,
+  "end": 34.688
+ },
+ {
+  "w": "like",
+  "start": 34.688,
+  "end": 34.868
+ },
+ {
+  "w": "warm",
+  "start": 34.868,
+  "end": 35.168
+ },
+ {
+  "w": "plastic.",
+  "start": 35.168,
+  "end": 35.428
+ },
+ {
+  "w": "So",
+  "start": 35.936,
+  "end": 36.076
+ },
+ {
+  "w": "the",
+  "start": 36.076,
+  "end": 36.376
+ },
+ {
+  "w": "hole",
+  "start": 36.376,
+  "end": 36.576
+ },
+ {
+  "w": "squeezed",
+  "start": 36.576,
+  "end": 37.096
+ },
+ {
+  "w": "itself",
+  "start": 37.096,
+  "end": 37.496
+ },
+ {
+  "w": "closed?",
+  "start": 37.496,
+  "end": 37.756
+ },
+ {
+  "w": "Yes.",
+  "start": 38.317,
+  "end": 38.577
+ },
+ {
+  "w": "Tools",
+  "start": 38.837,
+  "end": 39.127
+ },
+ {
+  "w": "stuck,",
+  "start": 39.127,
+  "end": 39.417
+ },
+ {
+  "w": "and",
+  "start": 39.417,
+  "end": 39.737
+ },
+ {
+  "w": "walls",
+  "start": 39.737,
+  "end": 40.057
+ },
+ {
+  "w": "crept",
+  "start": 40.057,
+  "end": 40.537
+ },
+ {
+  "w": "inward.",
+  "start": 40.537,
+  "end": 40.777
+ },
+ {
+  "w": "Drilling",
+  "start": 41.247,
+  "end": 41.507
+ },
+ {
+  "w": "stopped",
+  "start": 41.507,
+  "end": 41.707
+ },
+ {
+  "w": "in",
+  "start": 41.707,
+  "end": 41.927
+ },
+ {
+  "w": "the",
+  "start": 41.927,
+  "end": 42.067
+ },
+ {
+  "w": "early",
+  "start": 42.067,
+  "end": 42.307
+ },
+ {
+  "w": "nineteen",
+  "start": 42.307,
+  "end": 42.637
+ },
+ {
+  "w": "nineties.",
+  "start": 42.637,
+  "end": 42.967
+ },
+ {
+  "w": "Funding",
+  "start": 42.967,
+  "end": 43.387
+ },
+ {
+  "w": "vanished",
+  "start": 43.387,
+  "end": 43.787
+ },
+ {
+  "w": "too.",
+  "start": 43.787,
+  "end": 43.987
+ },
+ {
+  "w": "But",
+  "start": 44.422,
+  "end": 44.562
+ },
+ {
+  "w": "the",
+  "start": 44.562,
+  "end": 44.842
+ },
+ {
+  "w": "screaming",
+  "start": 44.842,
+  "end": 45.362
+ },
+ {
+  "w": "microphone",
+  "start": 45.362,
+  "end": 45.882
+ },
+ {
+  "w": "story?",
+  "start": 45.882,
+  "end": 46.342
+ },
+ {
+  "w": "A",
+  "start": 46.814,
+  "end": 46.894
+ },
+ {
+  "w": "famous",
+  "start": 46.894,
+  "end": 47.154
+ },
+ {
+  "w": "hoax.",
+  "start": 47.154,
+  "end": 47.454
+ },
+ {
+  "w": "No",
+  "start": 47.694,
+  "end": 47.814
+ },
+ {
+  "w": "screams",
+  "start": 47.814,
+  "end": 48.134
+ },
+ {
+  "w": "were",
+  "start": 48.134,
+  "end": 48.294
+ },
+ {
+  "w": "ever",
+  "start": 48.294,
+  "end": 48.574
+ },
+ {
+  "w": "recorded.",
+  "start": 48.574,
+  "end": 48.834
+ },
+ {
+  "w": "The",
+  "start": 49.295,
+  "end": 49.395
+ },
+ {
+  "w": "legend",
+  "start": 49.395,
+  "end": 49.535
+ },
+ {
+  "w": "spread,",
+  "start": 49.535,
+  "end": 49.775
+ },
+ {
+  "w": "but",
+  "start": 49.935,
+  "end": 50.055
+ },
+ {
+  "w": "the",
+  "start": 50.055,
+  "end": 50.235
+ },
+ {
+  "w": "borehole",
+  "start": 50.235,
+  "end": 50.515
+ },
+ {
+  "w": "held",
+  "start": 50.515,
+  "end": 50.735
+ },
+ {
+  "w": "no",
+  "start": 50.735,
+  "end": 50.995
+ },
+ {
+  "w": "chamber.",
+  "start": 50.995,
+  "end": 51.275
+ },
+ {
+  "w": "Then",
+  "start": 51.719,
+  "end": 51.939
+ },
+ {
+  "w": "what",
+  "start": 51.939,
+  "end": 52.339
+ },
+ {
+  "w": "remains",
+  "start": 52.339,
+  "end": 52.779
+ },
+ {
+  "w": "there",
+  "start": 52.779,
+  "end": 53.119
+ },
+ {
+  "w": "today?",
+  "start": 53.119,
+  "end": 53.459
+ },
+ {
+  "w": "A",
+  "start": 53.896,
+  "end": 54.016
+ },
+ {
+  "w": "metal",
+  "start": 54.016,
+  "end": 54.216
+ },
+ {
+  "w": "plate,",
+  "start": 54.216,
+  "end": 54.516
+ },
+ {
+  "w": "over",
+  "start": 54.516,
+  "end": 54.916
+ },
+ {
+  "w": "humanity's",
+  "start": 54.916,
+  "end": 55.436
+ },
+ {
+  "w": "deepest",
+  "start": 55.436,
+  "end": 55.736
+ },
+ {
+  "w": "vertical",
+  "start": 55.736,
+  "end": 56.136
+ },
+ {
+  "w": "hole.",
+  "start": 56.136,
+  "end": 56.356
+ },
+ {
+  "w": "Subscribe,",
+  "start": 56.816,
+  "end": 57.136
+ },
+ {
+  "w": "like,",
+  "start": 57.396,
+  "end": 57.516
+ },
+ {
+  "w": "and",
+  "start": 57.696,
+  "end": 57.756
+ },
+ {
+  "w": "share",
+  "start": 57.756,
+  "end": 57.976
+ },
+ {
+  "w": "the",
+  "start": 57.976,
+  "end": 58.216
+ },
+ {
+  "w": "flowing-rock",
+  "start": 58.216,
+  "end": 59.096
+ },
+ {
+  "w": "story.",
+  "start": 59.096,
+  "end": 59.336
+ }
+]
