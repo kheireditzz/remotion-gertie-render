@@ -305,7 +305,7 @@ function director(t, li){
   }
   updateBlobs();
 }
-function hideAll(){ALL.forEach(c=>c.root.visible=false);bangAt=null;cardAt=null;EXP=1.56;ballAmp=1;showSigns=false;showCut=false;fogAmt=0;screw.visible=false}
+function hideAll(){ALL.forEach(c=>c.root.visible=false);if(typeof screw!=='undefined')screw.visible=false;bangAt=null;cardAt=null;EXP=1.56;ballAmp=1;showSigns=false;showCut=false;fogAmt=0;screw.visible=false}
 function duo(x1,z1,x2,z2,ry1,ry2){place(keeper,x1,z1,ry1);place(student,x2,z2,ry2)}
 const APPP=V(0.62,1.7,-1.95);
 function aimScrew(hp,roll=0){screw.visible=true;screw.position.copy(hp);
@@ -317,11 +317,11 @@ shot(0,t=>{hideAll();duo(-0.32,-0.3,1.85,-0.55,0.35,-0.55);idle(keeper,t);idle(s
  camMove(t,0,V(0.15,1.35,3.9),V(0.0,1.42,3.35),V(0.05,1.45,-1.2),V(0.05,1.48,-1.25),47);shadowR=11;cardAt=['SINCE 1840',295,128,'#ffe36b']});
 // 2 Student obeng
 shot(1,t=>{hideAll();duo(-0.85,-1.15,1.05,-0.15,0.35,-0.55);idle(keeper,t);idle(student,t);face(student,'smug');face(keeper,'calm');
- const hp=V(0.45,1.55,-0.75);arm(student,'Left',hp);aimScrew(hp);
- camMove(t,1,V(2.3,1.6,3.4),V(2.0,1.55,2.9),V(0.35,1.45,-1.1),V(0.32,1.45,-1.15),45);shadowR=10;bangAt=headC(student).add(V(0.3,0.5,0))});
+ const hp=V(0.55,1.45,-0.35);arm(student,'Left',hp);aimScrew(hp);
+ camMove(t,1,V(1.6,1.6,3.6),V(1.35,1.55,3.1),V(0.45,1.4,-0.9),V(0.42,1.4,-0.95),45);shadowR=10;bangAt=headC(student).add(V(0.3,0.5,0))});
 // 3 Keeper tahan obeng (twist+because)
-shot(2,t=>{hideAll();duo(-0.35,-0.25,1.25,-0.35,0.35,-0.55);idle(keeper,t);idle(student,t);face(keeper,'shout');face(student,'wide');
- const hp=V(0.62,1.5,-0.8);arm(student,'Left',hp);arm(keeper,'Right',hp.clone().add(V(-0.08,0.1,0.08)));
+shot(2,t=>{hideAll();duo(-0.6,-0.1,1.0,-0.3,0.35,-0.55);idle(keeper,t);idle(student,t);face(keeper,'shout');face(student,'wide');
+ const hp=V(0.68,1.38,-0.65);arm(student,'Left',hp);arm(keeper,'Right',hp.clone().add(V(-0.18,0.06,0.06)));
  aimScrew(hp,0.4);
  camMove(t,2,V(-2.1,1.6,3.6),V(-1.75,1.55,3.05),V(0.3,1.45,-1.1),V(0.32,1.45,-1.15),45,0.02);shadowR=10;cardAt=['DO NOT OPEN!',310,105,'#ff7a5c']});
 // 4 Walker 1840 meja
@@ -382,8 +382,8 @@ shot(17,t=>{hideAll();EXP=1.28;ballAmp=lerp(1,0.45,eio(prog(t,17)));place(keeper
 shot(18,t=>{hideAll();EXP=1.28;showCut=true;place(keeper,-0.85,-0.6,0.4);idle(keeper,t);face(keeper,'calm');
  camMove(t,18,V(1.95,2.15,1.35),V(1.7,2.08,0.9),V(0.8,2.0,-1.95),V(0.82,1.98,-1.95),43);shadowR=9;cardAt=['PROBABLY: FOIL + PAPER',330,78,'#ffe36b']});
 // 20 obeng turun
-shot(19,t=>{hideAll();duo(-0.65,-0.45,1.45,-0.35,0.35,-0.55);idle(keeper,t);idle(student,t);face(student,'calm');face(keeper,'calm');
- const u=eio(prog(t,19)),hp=V(lerp(0.85,1.25,u),lerp(1.5,0.85,u),-0.75);arm(student,'Left',hp);
+shot(19,t=>{hideAll();duo(-0.65,-0.45,1.3,-0.35,0.35,-0.55);idle(keeper,t);idle(student,t);face(student,'calm');face(keeper,'calm');
+ const u=eio(prog(t,19)),hp=V(lerp(0.8,1.05,u),lerp(1.35,0.9,u),-0.6);arm(student,'Left',hp);
  aimScrew(hp,lerp(0.2,1.1,u));
  camMove(t,19,V(-2.1,1.6,3.8),V(-1.75,1.55,3.25),V(0.3,1.48,-1.15),V(0.32,1.48,-1.2),45);shadowR=10});
 // 21 hero callback
