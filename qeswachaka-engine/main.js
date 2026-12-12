@@ -34,7 +34,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0005;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=1.14;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.42;U.uTeal.value=0.04;
+renderer.toneMappingExposure=1.08;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.42;U.uTeal.value=0.04;
 post.bloomPass.threshold=0.92;post.bloomPass.strength=0.3;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -167,8 +167,8 @@ function canyon(parent,boards,variant){const g=new THREE.Group();parent.add(g);
  for(let i=0;i<12;i++){const x=-8.5+i*1.55+(rnd()-0.5)*0.8;if(Math.abs(x)<2.2)continue;
   const b=sph(0.34+rnd()*0.3,i%2?M.bush:M.bush2,x,0.32,-2.55+(rnd()-0.5)*0.7,g);b.scale.y=0.72}
  grassTufts(g,0,0.4,60);rocks(g,0,0.2,18);
- board(boards[0],-2.65,3.15,-2.9,0.32,0.78,g,boards[1]);
- board(boards[2],2.65,3.1,-2.9,-0.32,0.78,g,boards[3]);
+ board(boards[0],-2.2,3.05,-2.9,0.32,0.70,g,boards[1]);
+ board(boards[2],2.2,3.0,-2.9,-0.32,0.70,g,boards[3]);
  if(variant==='metal'){ // distant metal truss bridge (set B)
   const mg=new THREE.Group();mg.position.set(0,2.6,-12.5);g.add(mg);
   box(17,0.22,1.1,M.steel,0,0,0,mg);box(17,0.16,0.16,M.metal,0,1.15,0.5,mg);box(17,0.16,0.16,M.metal,0,1.15,-0.5,mg);
@@ -256,7 +256,7 @@ function makeShot(li){
   }
   const C=(x,y,z)=>V(off+x,y,z);
   if(kind==='hero')camMove(t,li,C(0.1,1.05,3.85),C(0.1,1.2,3.3),C(0.1,1.42,-2.0),C(0.12,1.46,-2.3),46);
-  else if(kind==='ots')camMove(t,li,C(1.25,1.5,3.5),C(0.95,1.42,2.95),C(-0.25,1.5,-2.2),C(-0.35,1.53,-2.6),43);
+  else if(kind==='ots')camMove(t,li,C(0.85,1.5,3.7),C(0.65,1.42,3.15),C(-0.05,1.5,-2.2),C(-0.12,1.53,-2.6),43);
   else if(kind==='ecu')camMove(t,li,C(0.95,1.85,3.6),C(0.72,1.78,2.85),C(-0.3,1.42,-2.0),C(-0.4,1.46,-2.3),42,0,34);
   else if(kind==='crane')camMove(t,li,C(0,3.15,5.5),C(0,2.05,4.35),C(0,1.6,-3.2),C(0,1.65,-3.6),50);
   else if(kind==='whip')whipCam(t,li,C(sp==='visitor'?0.55:-0.55,1.55,3.8),C(sp==='visitor'?-0.55:0.55,1.5,3.65),C(sp==='visitor'?0.12:-0.12,1.5,-2.0),C(sp==='visitor'?-0.1:0.1,1.5,-2.1),li%2?0.05:-0.05);
