@@ -171,8 +171,8 @@ const bubbles=[],algaeStrands=[],flowDrops=[];
 const setA=new THREE.Group();scene.add(setA);
 {backdrop(setA);ground(setA);platform(setA);stairs(setA,2.05,-1.15);stairs(setA,-2.35,-1.15);
  channelWater(setA);lavaWall(setA,-1);lavaWall(setA,1);
- board('SILFRA',-3.15,3.0,-2.7,0.32,0.8,setA,'THINGVELLIR, ICELAND');
- board('2 CONTINENTS',3.2,2.95,-2.8,-0.3,0.8,setA,'ONE CRACK');
+ board('SILFRA',-2.55,2.65,-1.5,0.4,0.72,setA,'THINGVELLIR, ICELAND');
+ board('2 CONTINENTS',2.6,2.6,-1.6,-0.4,0.72,setA,'ONE CRACK');
  // distant snorkelers floating in channel (heads+hoods above water)
  for(let i=0;i<4;i++){const hx=(i%2?0.9:-0.9)+(rnd()-0.5)*0.4,hz=-5.2-i*1.7;
   const hd=sph(0.21,M.dark,hx,0.14,hz,setA);hd.scale.y=0.9;
@@ -183,8 +183,8 @@ const setA=new THREE.Group();scene.add(setA);
 // SET B cathedral underwater x-40
 const setB=new THREE.Group();setB.position.x=-40;scene.add(setB);
 {const floor=mesh(new THREE.PlaneGeometry(16,20),M.sand,0,-1.95,-7,setB);floor.rotation.x=-Math.PI/2;floor.castShadow=false;
- const backB=mesh(new THREE.PlaneGeometry(22,14),new THREE.MeshBasicMaterial({color:'#0d4e6e'}),0,1.5,-14.5,setB);backB.castShadow=false;
- for(const sd of[-1,1]){const sideB=mesh(new THREE.PlaneGeometry(20,14),new THREE.MeshBasicMaterial({color:'#0a425e'}),sd*6.5,1.5,-7,setB);sideB.rotation.y=sd*-Math.PI/2;sideB.castShadow=false}
+ const backB=mesh(new THREE.PlaneGeometry(22,14),new THREE.MeshBasicMaterial({color:'#17688c'}),0,1.5,-14.5,setB);backB.castShadow=false;
+ for(const sd of[-1,1]){const sideB=mesh(new THREE.PlaneGeometry(20,14),new THREE.MeshBasicMaterial({color:'#125a7c'}),sd*6.5,1.5,-7,setB);sideB.rotation.y=sd*-Math.PI/2;sideB.castShadow=false}
  lavaWall(setB,-1,-15,-0.5,5.2);lavaWall(setB,1,-15,-0.5,5.2);
  const surf=channelWater(setB,2.75,5.4,-7.5,15);surf.material=M.water;
  const glow=mesh(new THREE.PlaneGeometry(5.2,15),new THREE.MeshBasicMaterial({color:'#bfe8f4',transparent:true,opacity:0.35}),0,2.72,-7.5,setB);
@@ -216,8 +216,8 @@ const setC=new THREE.Group();setC.position.x=40;scene.add(setC);
  for(let i=0;i<9;i++){const a=i/9*6.28;const r=mesh(new THREE.DodecahedronGeometry(0.32+rnd()*0.2),M.rock2,4.4+Math.cos(a)*1.85,0.16,-5.6+Math.sin(a)*1.85,setC);r.scale.y=0.65}
  // flow droplets glacier -> lava -> spring
  for(let i=0;i<16;i++){const d=sph(0.07,M.drop,0,0,0,setC);d.scale.y=1.6;d.castShadow=false;flowDrops.push({m:d,ph:i/16})}
- board('LANGJOKULL',-3.6,3.2,-4.2,0.3,0.85,setC,'50 KM AWAY');
- board('LAVA FILTER',3.7,3.15,-4.3,-0.3,0.85,setC,'30-100 YEARS');
+ board('LANGJOKULL',-2.9,2.95,-3.5,0.35,0.78,setC,'50 KM AWAY');
+ board('LAVA FILTER',2.95,2.9,-3.6,-0.35,0.78,setC,'30-100 YEARS');
  scatter(setC,22);
 }
 // SET D lagoon exit x+80
@@ -228,8 +228,8 @@ const setD=new THREE.Group();setD.position.x=80;scene.add(setD);
  for(let i=0;i<16;i++){const sd=i%2?1:-1;
   const a=cyl(0.02,0.05,0.6+rnd()*0.5,i%3?M.algae:M.algae2,sd*(1.6+rnd()*1.4),-0.25,-3-rnd()*7,setD,6);
   a.rotation.z=sd*0.3;algaeStrands.push({m:a,ph:rnd()*6})}
- board('SILFRA LAGOON',-3.2,3.0,-2.8,0.3,0.85,setD,'GUIDED ROUTE');
- board('PROTECT SILFRA',3.25,2.95,-2.9,-0.3,0.85,setD,'LEAVE NO TRACE');
+ board('SILFRA LAGOON',-2.55,2.65,-1.5,0.4,0.72,setD,'GUIDED ROUTE');
+ board('PROTECT SILFRA',2.6,2.6,-1.6,-0.4,0.72,setD,'LEAVE NO TRACE');
  scatter(setD,22);
 }
 // held props — mitten at prop sides (real grip)
@@ -274,7 +274,7 @@ const mug=new THREE.Group();scene.add(mug);
  for(let i=0;i<3;i++){const st=sph(0.05,M.white,-0.07+i*0.07,0.32+i*0.05,0,mug);st.scale.y=1.8;st.material=M.bubble}}
 const PROPS=[maskProp,finsProp,thermo,clipboard,bottle,mug];
 function holdProp(c,prop,dx=0,dy=1.0,dz=0.58,rz=0){prop.visible=true;
- prop.scale.setScalar(prop===maskProp?0.85:prop===finsProp?0.72:prop===thermo?0.8:prop===mug?0.85:0.9);
+ prop.scale.setScalar(prop===maskProp?0.72:prop===finsProp?0.72:prop===thermo?0.8:prop===mug?0.85:0.9);
  const P=Lw(c,dx,dy,dz);prop.position.copy(P);prop.rotation.set(0,c.root.rotation.y,rz);
  const hw=prop===maskProp?0.32:prop===finsProp?0.34:prop===thermo?0.14:prop===mug?0.24:prop===bottle?0.18:0.24;
  arm(c,'Left',P.clone().add(dirW(c,1,0,0).multiplyScalar(hw)),dirW(c,0.4,-1,0.4));
@@ -308,9 +308,9 @@ function makeShot(li){
   place(leo,off+(heroFirst?0.85:-0.35),heroFirst?-0.65:0.35,-0.45,under?Math.sin(t*1.7+1.4)*0.07-0.62:0);
   idle(freya,t);idle(leo,t);
   face(freya,sp==='freya'?'grin':'calm');face(leo,sp==='leo'?'shout':'wide');
-  const props=[maskProp,finsProp,maskProp,clipboard,maskProp,clipboard,clipboard,finsProp,maskProp,clipboard,maskProp,clipboard,clipboard,bottle,bottle,clipboard,bottle,bottle,maskProp,finsProp,maskProp,clipboard,thermo,thermo,maskProp,finsProp,maskProp,clipboard,bottle,bottle,maskProp,maskProp,mug,maskProp];
+  const props=[maskProp,clipboard,maskProp,clipboard,maskProp,clipboard,clipboard,clipboard,maskProp,clipboard,maskProp,clipboard,clipboard,bottle,bottle,clipboard,bottle,bottle,maskProp,clipboard,maskProp,clipboard,thermo,thermo,maskProp,clipboard,maskProp,clipboard,bottle,bottle,maskProp,maskProp,mug,maskProp];
   holdProp(freya,props[li],0,1.0,0.58);
-  if(li%3!==2)holdProp(leo,li%2?clipboard:finsProp,0,0.95,0.52);else wave(leo,t);
+  if(li%3!==2)holdProp(leo,li%2?clipboard:bottle,0,0.95,0.52);else wave(leo,t);
   if(under)for(const f of footFins){f.fin.visible=true;
    const base=f.c.root.position;f.fin.position.set(base.x+f.sd*0.24,base.y+0.06+Math.sin(t*3.2+f.sd)*0.05,base.z-0.1);
    f.fin.rotation.set(Math.sin(t*3.2+f.sd)*0.35,f.c.root.rotation.y,0)}
@@ -325,9 +325,9 @@ function makeShot(li){
   const C=(x,y,z)=>V(off+x,y,z);
   if(kind==='hero')camMove(t,li,C(0.05,0.95,4.05),C(0.05,1.12,3.45),C(0.05,1.5,-2.0),C(0.08,1.55,-2.3),46);
   else if(kind==='ots')camMove(t,li,C(1.25,1.55,3.9),C(0.92,1.45,3.15),C(-0.2,1.55,-2.2),C(-0.28,1.58,-2.6),43);
-  else if(kind==='ecu')camMove(t,li,C(0.55,1.8,3.9),C(0.32,1.7,3.1),C(-0.15,1.45,-2.0),C(-0.2,1.5,-2.3),42,0,34);
+  else if(kind==='ecu')camMove(t,li,C(0.45,1.75,4.1),C(0.22,1.66,3.55),C(-0.15,1.45,-2.0),C(-0.18,1.5,-2.3),42,0,37);
   else if(kind==='crane')camMove(t,li,C(0,3.7,6.4),C(0,2.25,4.9),C(0,1.7,-3.2),C(0,1.75,-3.6),50);
-  else if(kind==='whip')whipCam(t,li,C(-1.05,1.6,3.9),C(0.62,1.55,3.55),C(-0.2,1.55,-2.0),C(0.02,1.55,-2.1),li%2?0.05:-0.05);
+  else if(kind==='whip')whipCam(t,li,C(-1.25,1.6,3.9),C(-0.08,1.52,3.6),C(-0.25,1.55,-2.0),C(-0.08,1.55,-2.1),li%2?0.05:-0.05);
   else if(kind==='dolly')camMove(t,li,C(0,2.6,7.6),C(0,3.5,9.0),C(0.1,1.65,-3.2),C(0.1,1.6,-3.7),50,0.045,36);
   else camMove(t,li,C(0,2.3,6.9),C(0,3.7,9.2),C(0,1.85,-3.2),C(0,1.78,-4.0),50,0,37);
   shadowR=kind==='crane'||kind==='payoff'||kind==='dolly'?15:11;
