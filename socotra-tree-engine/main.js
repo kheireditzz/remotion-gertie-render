@@ -34,7 +34,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0005;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=1.0;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.42;U.uTeal.value=0.04;
+renderer.toneMappingExposure=0.92;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.42;U.uTeal.value=0.04;
 post.bloomPass.threshold=0.92;post.bloomPass.strength=0.3;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -78,9 +78,9 @@ const texRock=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#a88a64';g.fillRect(0,0,w
  for(let i=0;i<1600;i++){g.fillStyle=['rgba(230,214,182,.8)','rgba(110,86,58,.7)','rgba(70,54,36,.6)'][i%3];g.fillRect(rnd()*w,rnd()*h,4,3)}},10,10);
 // pale cracked bark (ref resin-trunk: grey flaking scales)
 const texBark=canvasTex(256,256,(g,w,h)=>{g.fillStyle='#b0a696';g.fillRect(0,0,w,h);
- for(let y=0;y<8;y++)for(let x=0;x<6;x++){g.fillStyle=['#c0b6a4','#a29884','#cdc2ae','#948a76'][(x+y)%4];
-  g.beginPath();g.ellipse(x*44+22,y*34+17,21,16,0.3,0,7);g.fill();g.strokeStyle='rgba(84,72,58,.8)';g.lineWidth=3;g.stroke();}
- for(let i=0;i<500;i++){g.fillStyle='rgba(90,76,60,.5)';g.fillRect(rnd()*w,rnd()*h,3,2)}},2,3);
+ for(let y=0;y<8;y++)for(let x=0;x<6;x++){g.fillStyle=['#b8ae9c','#aca08e','#bfb5a2','#a29682'][(x+y)%4];
+  g.beginPath();g.ellipse(x*44+22,y*34+17,21,16,0.3,0,7);g.fill();g.strokeStyle='rgba(96,84,68,.45)';g.lineWidth=2;g.stroke();}
+ for(let i=0;i<500;i++){g.fillStyle='rgba(90,76,60,.5)';g.fillRect(rnd()*w,rnd()*h,3,2)}},1,2);
 const texLeaf=canvasTex(256,256,(g,w,h)=>{g.fillStyle='#2c5230';g.fillRect(0,0,w,h);
  for(let i=0;i<900;i++){g.strokeStyle=['rgba(90,150,80,.9)','rgba(40,90,48,.9)','rgba(140,190,110,.7)'][i%3];g.lineWidth=2;
   const x=rnd()*w,y=rnd()*h,a=rnd()*6.28;g.beginPath();g.moveTo(x,y);g.lineTo(x+14*Math.cos(a),y+14*Math.sin(a));g.stroke()}},3,2);
@@ -120,11 +120,11 @@ function cylBetween(a,b,r,material,parent){const d=b.clone().sub(a),len=d.length
 function dragonTree(parent,x,z,s=1,hero=false){
  const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);g.rotation.y=rnd()*6.28;parent.add(g);
  const trunkH=hero?2.7:2.4;
- const trunk=cyl(0.30,0.46,trunkH,M.bark,0,trunkH/2,0,g,14);trunk.rotation.z=0.04;
+ const trunk=cyl(0.24,0.38,trunkH,M.bark,0,trunkH/2,0,g,14);trunk.rotation.z=0.04;
  for(let i=0;i<5;i++){const a=i/5*6.28;const root=mesh(new THREE.ConeGeometry(0.16,0.55,8),M.bark,Math.cos(a)*0.42,0.18,Math.sin(a)*0.42,g);root.rotation.z=Math.cos(a)*0.7;root.rotation.x=-Math.sin(a)*0.7}
  if(hero){ // natural crack with dark red resin (never wound on camera)
-  const crack=box(0.30,0.62,0.10,mat('#3a2c22',1),0.10,1.15,0.40,g);crack.rotation.z=0.15;
-  for(let i=0;i<6;i++){const d=sph(0.055+0.02*(i%3),M.resin,0.02+i*0.035,1.38-i*0.11,0.46,g);d.scale.y=1.5}}
+  const crack=box(0.24,0.55,0.10,mat('#3a2c22',1),0.08,1.15,0.33,g);crack.rotation.z=0.15;
+  for(let i=0;i<6;i++){const d=sph(0.05+0.018*(i%3),M.resin,0.0+i*0.03,1.36-i*0.10,0.39,g);d.scale.y=1.5}}
  const tips=[];
  function branch(from,dir,len,r,depth){
   const to=from.clone().add(dir.clone().multiplyScalar(len));
@@ -166,10 +166,10 @@ function scatter(parent,n=26){for(let i=0;i<n;i++){const x=-9+rnd()*18,z=-8+rnd(
   if(Math.abs(x)<2.4&&z>-2.5)continue;
   const sh=sph(0.30+rnd()*0.30,M.shrub,x,0.22,z,parent);sh.scale.y=0.55}
  for(let i=0;i<20;i++){const x=-8+rnd()*16,z=-6+rnd()*8;
-  const tuft=mesh(new THREE.ConeGeometry(0.13,0.42,7),M.leaf2,x,0.2,z,parent);tuft.rotation.z=(rnd()-0.5)*0.4}}
+  const tuft=mesh(new THREE.ConeGeometry(0.09,0.26,7),M.shrub,x,0.12,z,parent);tuft.rotation.z=(rnd()-0.5)*0.4}}
 const fogBanks=[],droplets=[];
 function fogBank(parent,x,y,z,s=1){const g=new THREE.Group();g.position.set(x,y,z);parent.add(g);
- for(let i=0;i<5;i++){const f=sph(0.9+rnd()*0.7,new THREE.MeshStandardMaterial({color:'#f2eee4',transparent:true,opacity:0.42,roughness:1,depthWrite:false}),i*1.1-2.2,(rnd()-0.5)*0.3,(rnd()-0.5)*0.8,g);
+ for(let i=0;i<5;i++){const f=sph(0.9+rnd()*0.7,new THREE.MeshStandardMaterial({color:'#f2eee4',transparent:true,opacity:0.20,roughness:1,depthWrite:false}),i*1.1-2.2,(rnd()-0.5)*0.3,(rnd()-0.5)*0.8,g);
   f.scale.set(1.5,0.42,1);f.castShadow=false;f.renderOrder=5}
  g.scale.setScalar(s);fogBanks.push({g,x,ph:rnd()*6});return g}
 function dripField(parent,cx,cz){for(let i=0;i<22;i++){const d=sph(0.035,M.water,cx+(rnd()-0.5)*3.4,2.6+rnd()*1.4,cz+(rnd()-0.5)*2.2,parent);
@@ -178,17 +178,17 @@ function ground(parent){const fl=mesh(new THREE.CircleGeometry(36,48),M.rock,0,-
 // SET A hero plateau x0
 const setA=new THREE.Group();scene.add(setA);
 {backdrop(setA);ground(setA);
- dragonTree(setA,0,-4.6,1.55,true);
+ dragonTree(setA,2.7,-6.8,1.25,true);dragonTree(setA,-3.2,-7.6,1.1,true);
  dragonTree(setA,-5.6,-6.4,1.15);dragonTree(setA,5.8,-6.8,1.25);dragonTree(setA,-8.6,-9.5,1.4);dragonTree(setA,8.8,-10,1.5);
  bottleTree(setA,-3.4,-3.2,0.9);bottleTree(setA,3.8,-2.8,0.75);bottleTree(setA,-6.8,-4.4,1.1);bottleTree(setA,7.0,-4.8,1.0);
- board('DRAGON BLOOD TREE',-4.5,2.75,-3.6,0.32,0.9,setA,'SOCOTRA, YEMEN');
- board('GROWS NOWHERE ELSE',4.6,2.7,-3.7,-0.3,0.9,setA,'ENDEMIC');
- scatter(setA,30);fogBank(setA,-2,3.4,-6.5,1.2);fogBank(setA,4,2.6,-5.2,0.9);dripField(setA,0,-4.4);
+ board('DRAGON BLOOD TREE',-3.7,2.6,-3.2,0.32,0.8,setA,'SOCOTRA, YEMEN');
+ board('GROWS NOWHERE ELSE',3.9,2.55,-3.3,-0.3,0.8,setA,'ENDEMIC');
+ scatter(setA,30);fogBank(setA,-3,4.2,-8.5,0.9);fogBank(setA,4.5,3.8,-8,0.7);dripField(setA,2.7,-6.6);
 }
 // SET B fog ridge + endemic count x-40
 const setB=new THREE.Group();setB.position.x=-40;scene.add(setB);
 {backdrop(setB);ground(setB);
- dragonTree(setB,-3.8,-5.2,1.45,true);dragonTree(setB,3.6,-5.8,1.3);dragonTree(setB,-8,-8.5,1.5);dragonTree(setB,8.2,-9,1.55);dragonTree(setB,0.4,-9.5,1.2);
+ dragonTree(setB,-3.9,-6.8,1.2,true);dragonTree(setB,3.8,-7.2,1.15,true);dragonTree(setB,-8,-8.5,1.5);dragonTree(setB,8.2,-9,1.55);dragonTree(setB,0.4,-9.5,1.2);
  bottleTree(setB,-6.2,-3.4,1.0);bottleTree(setB,6.4,-3.6,0.9);bottleTree(setB,1.8,-3.0,0.7);
  board('825 PLANT SPECIES',-4.4,2.8,-3.5,0.3,0.9,setB,'ON SOCOTRA');
  board('307 NOWHERE ELSE',4.5,2.75,-3.6,-0.3,0.9,setB,'37% ENDEMIC');
@@ -198,7 +198,7 @@ const setB=new THREE.Group();setB.position.x=-40;scene.add(setB);
  cyl(0.04,0.04,1.8,M.steel,0,2.28,0,fc,8).rotation.z=Math.PI/2;
  const net=mesh(new THREE.PlaneGeometry(1.65,1.7),new THREE.MeshStandardMaterial({color:'#cfd8dc',transparent:true,opacity:0.4,side:THREE.DoubleSide,roughness:0.6}),0,1.42,0,fc);net.castShadow=false;
  box(1.2,0.16,0.3,M.teal,0,0.45,0.1,fc);
- scatter(setB,28);fogBank(setB,0,3.0,-6.2,1.5);fogBank(setB,-5,2.2,-4.4,1.0);fogBank(setB,5,2.5,-4.8,1.1);dripField(setB,-3.8,-5.0);dripField(setB,3.6,-5.6);
+ scatter(setB,28);fogBank(setB,0,4.3,-8.5,1.1);fogBank(setB,-5.5,3.9,-8,0.8);fogBank(setB,5.5,4.0,-8.2,0.85);dripField(setB,-3.9,-6.6);dripField(setB,3.8,-7.0);
 }
 // SET C ancient resin stall x+40
 const setC=new THREE.Group();setC.position.x=40;scene.add(setC);
@@ -217,7 +217,7 @@ const setC=new THREE.Group();setC.position.x=40;scene.add(setC);
  box(0.9,0.6,0.7,M.wood,-2.9,0.3,0.4,stall);box(0.9,0.6,0.7,M.wood2,2.9,0.3,0.4,stall);
  board('DRAGON BLOOD',-4.6,2.8,-3.4,0.3,0.9,setC,'TRADED SINCE ANTIQUITY');
  board('DYE - VARNISH',4.6,2.75,-3.5,-0.3,0.9,setC,'TRADITIONAL MEDICINE');
- scatter(setC,26);fogBank(setC,-4,3.2,-7,1.0);
+ scatter(setC,26);fogBank(setC,-4.5,4.1,-8.5,0.8);
 }
 // SET D seedling nursery payoff x+80
 const setD=new THREE.Group();setD.position.x=80;scene.add(setD);
@@ -232,7 +232,7 @@ function seedling(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z
  for(let i=0;i<3;i++){const ring=mesh(new THREE.TorusGeometry(0.52,0.018,6,22),M.steel,0,0.18+i*0.38,0,g);ring.rotation.x=Math.PI/2}
  return g}
 {backdrop(setD);ground(setD);
- dragonTree(setD,0,-7.2,1.6,true);dragonTree(setD,-7,-8.5,1.4);dragonTree(setD,7.2,-8.8,1.5);
+ dragonTree(setD,2.9,-7.6,1.3,true);dragonTree(setD,-3.4,-8.0,1.15,true);dragonTree(setD,-7,-8.5,1.4);dragonTree(setD,7.2,-8.8,1.5);
  bottleTree(setD,-4.4,-4.2,0.9);bottleTree(setD,4.8,-4.4,1.0);
  seedling(setD,-2.6,-2.4,1.0);seedling(setD,-1.3,-2.9,0.85);seedling(setD,1.5,-2.7,0.95);seedling(setD,2.8,-2.3,0.8);seedling(setD,0.2,-3.4,1.1);
  for(let i=0;i<7;i++)cyl(0.05,0.06,1.15,M.wood,-4.5+i*1.5,0.57,-1.55,setD,8);
@@ -240,18 +240,17 @@ function seedling(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z
  cyl(0.02,0.02,9.2,M.steel,0,0.62,-1.55,setD,6).rotation.z=Math.PI/2;
  board('PROTECT SEEDLINGS',-4.5,2.8,-3.5,0.3,0.9,setD,'GOATS - DROUGHT - CYCLONES');
  board('VULNERABLE',4.6,2.75,-3.6,-0.3,0.9,setD,'IUCN RED LIST');
- scatter(setD,26);fogBank(setD,3,3.1,-6.4,1.1);dripField(setD,0,-7.0);
+ scatter(setD,26);fogBank(setD,3.5,4.2,-8.5,0.85);dripField(setD,2.9,-7.4);
 }
 // held props — mitten at prop sides (real grip)
 const vial=new THREE.Group();scene.add(vial);
 {cyl(0.13,0.15,0.52,M.glass,0,0,0,vial,16);
  cyl(0.105,0.125,0.34,M.resin,0,-0.07,0,vial,14);
  cyl(0.14,0.14,0.10,M.wood,0,0.31,0,vial,14);
- sph(0.07,M.resin,0.05,0.42,0,vial);
- box(0.16,0.2,0.02,M.cream,0,-0.02,0.145,vial);}
+ box(0.13,0.15,0.02,M.cream,0,-0.08,0.145,vial);}
 const magnifier=new THREE.Group();scene.add(magnifier);
 {const ring=mesh(new THREE.TorusGeometry(0.26,0.045,10,28),M.metal,0,0.14,0,magnifier);
- const lens=cyl(0.24,0.24,0.02,M.glass,0,0.14,0,magnifier,24);lens.rotation.x=Math.PI/2;
+ const lens=cyl(0.24,0.24,0.02,new THREE.MeshStandardMaterial({color:'#cfe8f2',transparent:true,opacity:0.22,roughness:0.1}),0,0.14,0,magnifier,24);lens.rotation.x=Math.PI/2;
  const handle=cyl(0.045,0.055,0.5,M.wood,0,-0.32,0,magnifier,10);}
 const umbrella=new THREE.Group();scene.add(umbrella);
 {const canopy=mesh(new THREE.ConeGeometry(0.85,0.42,12,1,true),new THREE.MeshStandardMaterial({color:'#c2182e',roughness:0.7,side:THREE.DoubleSide}),0,0.62,0,umbrella);
@@ -275,7 +274,7 @@ const seedPot=new THREE.Group();scene.add(seedPot);
  for(let i=0;i<7;i++){const a=i/7*6.28;const lf=mesh(new THREE.ConeGeometry(0.055,0.4,6),M.leaf2,Math.cos(a)*0.13,0.66,Math.sin(a)*0.13,seedPot);
   lf.rotation.z=Math.cos(a)*0.75;lf.rotation.x=-Math.sin(a)*0.75}}
 const PROPS=[vial,magnifier,umbrella,clipboard,fogNet,seedPot];
-function holdProp(c,prop,dx=0,dy=1.18,dz=0.58,rz=0){prop.visible=true;const P=Lw(c,dx,dy,dz);prop.position.copy(P);prop.rotation.set(0,c.root.rotation.y,rz);
+function holdProp(c,prop,dx=0,dy=1.0,dz=0.58,rz=0){prop.visible=true;prop.scale.setScalar(prop===vial?0.78:prop===magnifier?0.68:prop===seedPot?0.68:prop===umbrella?0.85:prop===fogNet?0.8:0.9);const P=Lw(c,dx,dy,dz);prop.position.copy(P);prop.rotation.set(0,c.root.rotation.y,rz);
  const hw=prop===vial?0.17:prop===magnifier?0.10:prop===umbrella?0.08:prop===fogNet?0.46:prop===seedPot?0.28:0.2;
  arm(c,'Left',P.clone().add(dirW(c,1,0,0).multiplyScalar(hw)),dirW(c,0.4,-1,0.4));
  arm(c,'Right',P.clone().add(dirW(c,-1,0,0).multiplyScalar(hw)),dirW(c,-0.4,-1,0.4))}
@@ -301,8 +300,8 @@ function makeShot(li){
   idle(layla,t);idle(omar,t);
   face(layla,sp==='layla'?'grin':'calm');face(omar,sp==='omar'?'shout':'wide');
   const props=[vial,magnifier,vial,clipboard,umbrella,umbrella,clipboard,magnifier,vial,clipboard,magnifier,clipboard,clipboard,umbrella,fogNet,fogNet,fogNet,vial,fogNet,umbrella,vial,clipboard,vial,vial,clipboard,magnifier,vial,clipboard,magnifier,seedPot,seedPot,seedPot,seedPot,vial];
-  holdProp(layla,props[li],0,1.18,0.58);
-  if(li%3!==2)holdProp(omar,li%2?clipboard:magnifier,0,1.05,0.52);else wave(omar,t);
+  if(props[li]===umbrella){holdProp(omar,umbrella,0,1.05,0.55);holdProp(layla,clipboard,0,1.0,0.55)}else holdProp(layla,props[li],0,1.0,0.58);
+  if(props[li]!==umbrella){if(li%3!==2)holdProp(omar,li%2?clipboard:magnifier,0,0.95,0.52);else wave(omar,t)}
   if(kind==='crane'||kind==='payoff'){
    place(salim,off+2.3,-0.6,-0.45);idle(salim,t);face(salim,'grin');holdProp(salim,seedPot,0,1.05,0.52);
    crowd.slice(0,3).forEach((c,i)=>{place(c,off-3.5+i*1.15,-0.4-i*0.3,0.35);idle(c,t);face(c,'calm')});
@@ -315,8 +314,8 @@ function makeShot(li){
   if(kind==='hero')camMove(t,li,C(0.1,0.98,4.65),C(0.1,1.16,3.92),C(0.1,1.5,-2.0),C(0.12,1.55,-2.3),46);
   else if(kind==='ots')camMove(t,li,C(1.55,1.55,3.9),C(1.15,1.45,3.05),C(-0.3,1.55,-2.2),C(-0.4,1.58,-2.6),43);
   else if(kind==='ecu')camMove(t,li,C(1.1,1.95,4.0),C(0.82,1.86,3.05),C(-0.35,1.45,-2.0),C(-0.45,1.5,-2.3),42,0,33);
-  else if(kind==='crane')camMove(t,li,C(0,4.35,7.5),C(0,2.45,5.5),C(0,1.85,-3.6),C(0,1.9,-4.1),50);
-  else if(kind==='whip')whipCam(t,li,C(-2.6,1.7,3.6),C(2.1,1.65,3.3),C(-1.0,1.58,-1.9),C(0.8,1.58,-2.0),li%2?0.05:-0.05);
+  else if(kind==='crane')camMove(t,li,C(0,3.7,6.4),C(0,2.25,4.9),C(0,1.7,-3.2),C(0,1.75,-3.6),50);
+  else if(kind==='whip')whipCam(t,li,C(-1.35,1.65,3.9),C(1.35,1.6,3.7),C(-0.35,1.55,-2.0),C(0.3,1.55,-2.1),li%2?0.05:-0.05);
   else if(kind==='dolly')camMove(t,li,C(0,2.6,7.6),C(0,3.5,9.0),C(0.1,1.65,-3.2),C(0.1,1.6,-3.7),50,0.045,36);
   else camMove(t,li,C(0,2.3,6.9),C(0,3.7,9.2),C(0,1.85,-3.2),C(0,1.78,-4.0),50,0,37);
   shadowR=kind==='crane'||kind==='payoff'||kind==='dolly'?15:11;
