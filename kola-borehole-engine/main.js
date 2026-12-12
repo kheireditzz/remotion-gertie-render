@@ -31,7 +31,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0005;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=1.05;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.42;U.uTeal.value=0.04;
+renderer.toneMappingExposure=0.88;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.42;U.uTeal.value=0.04;
 post.bloomPass.threshold=0.92;post.bloomPass.strength=0.3;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -79,7 +79,7 @@ const texGranite=canvasTex(256,256,(g,w,h)=>{g.fillStyle='#a8a49c';g.fillRect(0,
  for(let i=0;i<1600;i++){g.fillStyle=['#2c2c30','#e8e4da','#7a6a58','#c8c0b0','#4a4038'][i%5];g.fillRect(rnd()*w,rnd()*h,3+rnd()*5,3+rnd()*5)}},2,1);
 const texRock=canvasTex(512,512,(g,w,h)=>{const bands=['#8a7a62','#6e5f4c','#96866c','#5c5042','#84745c','#4e4438','#7a6a52','#3e362e'];
  bands.forEach((c,i)=>{g.fillStyle=c;g.fillRect(0,i*h/8,w,h/8)});
- for(let i=0;i<1800;i++){g.fillStyle=['rgba(230,220,195,.35)','rgba(30,26,20,.45)','rgba(160,130,95,.4)'][i%3];g.fillRect(rnd()*w,rnd()*h,3+rnd()*8,2+rnd()*4)}},3,2);
+ for(let i=0;i<1800;i++){g.fillStyle=['rgba(230,220,195,.35)','rgba(30,26,20,.45)','rgba(160,130,95,.4)'][i%3];g.fillRect(rnd()*w,rnd()*h,3+rnd()*8,2+rnd()*4)}},1,1);
 const mat=(c,r=0.85,m=0,map=null)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m,map});
 const M={tundra:mat('#ffffff',1,0,texTundra),concrete:mat('#ffffff',0.95,0,texConcrete),rust:mat('#ffffff',0.85,0.35,texRust),
  granite:mat('#ffffff',0.95,0,texGranite),rock:mat('#ffffff',1,0,texRock),
@@ -182,11 +182,11 @@ let mercury=null;
  for(let i=0;i<5;i++){const c=cyl(0.13,0.13,1.15,M.granite,-1.3+i*0.65,1.13,-1.9,lab,14);c.rotation.x=Math.PI/2;
   const cap=cyl(0.135,0.135,0.04,M.white,-1.3+i*0.65,1.13,-1.31,lab,14);cap.rotation.x=Math.PI/2}
  // termometer raksasa
- const th=new THREE.Group();th.position.set(3.15,0,-2.6);lab.add(th);
+ const th=new THREE.Group();th.position.set(2.25,0,-2.6);lab.add(th);
  box(0.72,3.3,0.22,M.white,0,1.85,0,th);box(0.82,3.45,0.14,M.wood,0,1.85,-0.09,th);
  mercury=cyl(0.09,0.09,2.15,M.red,0,1.55,0.16,th,12);sph(0.21,M.red,0,0.42,0.16,th);
  for(let i=0;i<6;i++)box(0.3,0.045,0.03,M.dark,0.24,0.75+i*0.48,0.15,th);
- board('180 C',3.15,3.95,-2.55,0,0.66,lab,'EXPECTED 100');
+ board('180 C',2.25,3.95,-2.55,0,0.66,lab,'EXPECTED 100');
  board('CORE SAMPLES',-3.7,2.9,-3.3,0.32,0.9,lab,'ANCIENT ROCK');
  crate(lab,4.6,-0.9,-0.3,0.9);barrel(lab,-4.0,-1.1,'#2a5a8e');pipeStack(lab,-5.4,-2.4,0.3);
  pine(lab,-7.4,-3.0,1.0);pine(lab,7.8,-3.2,1.05);
@@ -202,7 +202,7 @@ function capPlate(parent,x,z,s=1,y=0.12){const g=new THREE.Group();g.position.se
  return g}
 {ground(capSet);rigTower(capSet,-7.8,-7.6,0.8);
  lowBuilding(capSet,6.4,-5.6,-0.35,4.4,1.7,M.pale);lowBuilding(capSet,-5.4,-5.2,0.3,3.8,1.5);
- capPlate(capSet,0,-2.15,1.25);
+ lowBuilding(capSet,0.6,-6.2,0,5.2,2.0,M.concrete);rigTower(capSet,7.6,-7.8,0.85);capPlate(capSet,0,-2.15,1.05);
  const puddle=mesh(new THREE.CircleGeometry(2.1,28),new THREE.MeshStandardMaterial({color:'#4a5c60',roughness:0.15,metalness:0.35}),0,0.045,-2.15,capSet);puddle.rotation.x=-Math.PI/2;puddle.castShadow=false;
  for(let i=0;i<7;i++){const pl=box(1.5,0.07,0.34,M.wood,-2.4+i*0.8,0.08,-3.5+(i%3)*0.55,capSet);pl.rotation.y=(rnd()-0.5)*0.9}
  board('HOAX!',-3.8,2.85,-3.3,0.32,0.95,capSet,'NO SCREAMS');
@@ -213,9 +213,9 @@ function capPlate(parent,x,z,s=1,y=0.12){const g=new THREE.Group();g.position.se
 }
 // held props — mitten di sisi prop (grip nyata)
 const core=new THREE.Group();scene.add(core);
-{const c=cyl(0.16,0.16,1.05,M.granite,0,0,0,core,18);c.rotation.z=Math.PI/2;
- for(const sd of[-1,1]){const cap=cyl(0.165,0.165,0.05,M.white,sd*0.55,0,0,core,18);cap.rotation.z=Math.PI/2}
- const band=cyl(0.175,0.175,0.09,M.red,0.18,0,0,core,18);band.rotation.z=Math.PI/2;}
+{const c=cyl(0.13,0.13,0.68,M.granite,0,0,0,core,18);c.rotation.z=Math.PI/2;
+ for(const sd of[-1,1]){const cap=cyl(0.135,0.135,0.05,M.white,sd*0.36,0,0,core,18);cap.rotation.z=Math.PI/2}
+ const band=cyl(0.145,0.145,0.08,M.red,0.12,0,0,core,18);band.rotation.z=Math.PI/2;}
 const valve=new THREE.Group();scene.add(valve);
 {const rim=mesh(new THREE.TorusGeometry(0.34,0.05,10,28),M.red,0,0,0,valve);
  for(let i=0;i<3;i++){const sp=box(0.64,0.07,0.07,M.red,0,0,0,valve);sp.rotation.z=i*Math.PI/3}
@@ -223,21 +223,21 @@ const valve=new THREE.Group();scene.add(valve);
 const clipboard=new THREE.Group();scene.add(clipboard);
 box(0.36,0.5,0.04,M.wood2,0,0,0,clipboard);box(0.3,0.43,0.02,M.white,0,0,0.032,clipboard);box(0.15,0.06,0.05,M.metal,0,0.27,0.03,clipboard);
 for(let i=0;i<4;i++)box(0.23,0.03,0.012,M.dark,0,0.13-i*0.1,0.045,clipboard);
-const mic=new THREE.Group();scene.add(mic);
+const mic=new THREE.Group();mic.scale.setScalar(0.82);scene.add(mic);
 {cyl(0.045,0.055,0.62,M.dark,0,-0.18,0,mic,12);
  sph(0.19,mat('#3a3f46',1),0,0.28,0,mic);
  const ring=mesh(new THREE.TorusGeometry(0.19,0.03,8,24),M.red,0,0.28,0,mic);ring.rotation.x=Math.PI/2;
  box(0.34,0.2,0.04,M.red,0,-0.02,0.09,mic);}
 const plate=new THREE.Group();scene.add(plate);
-{cyl(0.42,0.45,0.13,M.rust,0,0,0,plate,26);
- for(let i=0;i<8;i++){const a=i/8*Math.PI*2;cyl(0.055,0.055,0.1,M.steel,Math.cos(a)*0.34,0.09,Math.sin(a)*0.34,plate,6)}}
-const drillBit=new THREE.Group();scene.add(drillBit);
+{cyl(0.33,0.36,0.11,M.rust,0,0,0,plate,26);
+ for(let i=0;i<8;i++){const a=i/8*Math.PI*2;cyl(0.055,0.055,0.1,M.steel,Math.cos(a)*0.26,0.08,Math.sin(a)*0.26,plate,6)}}
+const drillBit=new THREE.Group();drillBit.scale.setScalar(0.72);scene.add(drillBit);
 {const cone=mesh(new THREE.ConeGeometry(0.24,0.7,14),M.metal,0,-0.3,0,drillBit);cone.rotation.x=Math.PI;
  cyl(0.11,0.11,0.65,M.steel,0,0.32,0,drillBit,14);
  for(let i=0;i<4;i++){const tooth=box(0.1,0.16,0.1,M.dark,Math.cos(i*1.57)*0.2,-0.52,Math.sin(i*1.57)*0.2,drillBit)}}
 const PROPS=[core,valve,clipboard,mic,plate,drillBit];
 function holdProp(c,prop,dx=0,dy=1.18,dz=0.58,rz=0){prop.visible=true;const P=Lw(c,dx,dy,dz);prop.position.copy(P);prop.rotation.set(0,c.root.rotation.y,rz);
- const hw=prop===core?0.5:prop===valve?0.36:prop===plate?0.44:prop===mic?0.14:prop===drillBit?0.2:0.2;
+ const hw=prop===core?0.34:prop===valve?0.36:prop===plate?0.35:prop===mic?0.14:prop===drillBit?0.2:0.2;
  arm(c,'Left',P.clone().add(dirW(c,1,0,0).multiplyScalar(hw)),dirW(c,0.4,-1,0.4));
  arm(c,'Right',P.clone().add(dirW(c,-1,0,0).multiplyScalar(hw)),dirW(c,-0.4,-1,0.4))}
 let focus=V(0,1,0),shadowR=10,bangAt=null,cardAt=null;
@@ -245,16 +245,16 @@ function look(p,tg,fov=45,roll=0){camera.position.copy(p);camera.up.set(0,1,0);c
 const SHOTS=[];const shot=(li,fn)=>SHOTS.push({t0:li===0?0:L(li)-0.08,li,fn});
 function prog(t,li){const a=li===0?0:L(li)-0.08,b=li<21?L(li+1)-0.08:DUR;return clamp((t-a)/Math.max(0.1,b-a))}
 function camMove(t,li,pa,pb,ta,tb,fov=44,roll=0,fovB=null){const u=eio(prog(t,li));look(vl(pa,pb,u),vl(ta,tb,u),fovB===null?fov:fov+(fovB-fov)*u,roll)}
-function hideAll(){ALL.forEach(c=>c.root.visible=false);bangAt=null;cardAt=null;PROPS.forEach(p=>p.visible=false)}
+function hideAll(){ALL.forEach(c=>c.root.visible=false);bangAt=null;cardAt=null;PROPS.forEach(p=>p.visible=false);hemi.intensity=2.1}
 function duo(x1,z1,x2,z2,ry1,ry2){place(mira,x1,z1,ry1);place(lev,x2,z2,ry2)}
-function whipCam(t,li,pa,pb,ta,tb,roll=0.05){const u=prog(t,li);const w=u<0.35?0:u<0.63?ease((u-0.35)/0.28):1;
+function whipCam(t,li,pa,pb,ta,tb,roll=0.05){const u=prog(t,li);const w=ease(clamp(u*3.4));
  const drift=V(Math.sin(u*Math.PI)*0.22,u*0.14,-u*0.3);
  look(vl(pa,pb,w).add(drift),vl(ta,tb,w).add(V(0,u*0.06,0)),44,w>0&&w<1?roll:0)}
 // 1 hero low hook
-shot(0,t=>{hideAll();duo(-0.55,0.35,0.55,-0.7,0.3,-0.5);idle(mira,t);idle(lev,t);face(mira,'grin');face(lev,'wide');
+shot(0,t=>{hideAll();duo(-0.45,0.35,0.5,-0.7,0.3,-0.5);idle(mira,t);idle(lev,t);face(mira,'grin');face(lev,'wide');
  holdProp(mira,core,0,1.3,0.55);holdProp(lev,clipboard,0.1,1.0,0.5);
- place(pavel,1.45,-1.15,-0.45);idle(pavel,t);face(pavel,'grin');holdProp(pavel,valve,0,1.12,0.52);
- camMove(t,0,V(0.1,0.95,4.65),V(0.1,1.15,3.95),V(0.1,1.45,-1.8),V(0.12,1.5,-2.1),46);shadowR=11;cardAt=['12 KM DOWN!',292,96,'#ffe36b']});
+ place(pavel,1.3,-1.15,-0.45);idle(pavel,t);face(pavel,'grin');holdProp(pavel,valve,0,1.12,0.52);
+ camMove(t,0,V(0.1,0.95,4.95),V(0.1,1.15,4.2),V(0.1,1.45,-1.8),V(0.12,1.5,-2.1),46);shadowR=11;cardAt=['12 KM DOWN!',292,96,'#ffe36b']});
 // 2 OTS soup
 shot(1,t=>{hideAll();duo(-1.15,-1.15,0.35,-0.25,0.45,-0.25);idle(mira,t);idle(lev,t);face(lev,'smug');face(mira,'calm');
  holdProp(lev,clipboard,0,1.05,0.5);holdProp(mira,core,0,1.22,0.55);
@@ -268,7 +268,7 @@ shot(3,t=>{hideAll();duo(-1.5,0.85,1.35,0.35,0.3,-0.5);idle(mira,t);idle(lev,t);
  pointAt(mira,V(0,6.2,-6.4));holdProp(lev,clipboard);
  place(pavel,2.6,-0.3,-0.5);idle(pavel,t);face(pavel,'calm');holdProp(pavel,valve,0,1.1,0.52);
  crowd.slice(0,3).forEach((c,i)=>{place(c,-3.4+i*1.15,-0.15-i*0.3,0.35);idle(c,t);face(c,'calm')});
- camMove(t,3,V(0,4.4,7.6),V(0,2.5,5.6),V(0,1.9,-3.6),V(0,1.95,-4.1),50);shadowR=15;cardAt=['KOLA, 1970',300,96,'#ffe36b']});
+ camMove(t,3,V(0,3.9,6.4),V(0,2.3,4.9),V(0,1.9,-3.6),V(0,1.95,-4.1),50);shadowR=15;cardAt=['KOLA, 1970',300,96,'#ffe36b']});
 // 5 whip 15km easy
 shot(4,t=>{hideAll();duo(-1.05,0.2,1.1,-0.4,0.55,-0.8);idle(mira,t);idle(lev,t);face(lev,'shout');face(mira,'calm');wave(lev,t);
  whipCam(t,4,V(-2.6,1.7,3.6),V(2.1,1.65,3.3),V(-1.0,1.58,-1.9),V(0.8,1.58,-2.0));shadowR=10;bangAt=headC(lev).add(V(0.32,0.55,0));cardAt=['15 KM, EASY!',298,92,'#ffe36b']});
@@ -278,47 +278,47 @@ shot(5,t=>{hideAll();duo(-0.55,0.7,0.85,0.1,0.4,-0.6);idle(mira,t);idle(lev,t);f
  place(pavel,-2.3,-0.2,0.45);idle(pavel,t);face(pavel,'grin');holdProp(pavel,valve,0,1.1,0.52);
  camMove(t,5,V(0,1.08,4.75),V(0,1.26,3.95),V(0.05,1.6,-2.4),V(0.08,1.65,-2.7),46);shadowR=12;cardAt=['12.26 KM DEEP',294,92,'#7fe8d8']});
 // 7 OTS cutaway Everest/23cm (narrator)
-shot(6,t=>{hideAll();duo(-41.4,-0.45,-38.9,-1.15,0.55,-0.7);idle(mira,t);idle(lev,t);face(mira,'grin');face(lev,'wide');
+shot(6,t=>{hideAll();hemi.intensity=2.75;duo(-41.4,-0.45,-38.9,-1.15,0.55,-0.7);idle(mira,t);idle(lev,t);face(mira,'grin');face(lev,'wide');
  holdProp(lev,clipboard,0,1.02,0.48);pointAt(mira,V(-40,2.2,-3.9));
  camMove(t,6,V(-37.8,1.8,3.6),V(-38.4,1.65,2.7),V(-40.1,1.55,-2.7),V(-40.15,1.58,-3.1),43);shadowR=10;cardAt=['DEEPER THAN EVEREST',290,78,'#ffe36b']});
 // 8 hero low dinner-plate
-shot(7,t=>{hideAll();duo(-41.2,-0.55,-39.25,-1.2,0.5,-0.7);idle(mira,t);idle(lev,t);face(lev,'shout');face(mira,'calm');
+shot(7,t=>{hideAll();hemi.intensity=2.75;duo(-41.2,-0.55,-39.25,-1.2,0.5,-0.7);idle(mira,t);idle(lev,t);face(lev,'shout');face(mira,'calm');
  holdProp(lev,plate,0,1.15,0.55);
  camMove(t,7,V(-40.3,1.08,4.6),V(-40.3,1.24,3.85),V(-40.25,1.58,-2.2),V(-40.25,1.62,-2.5),45);shadowR=10;cardAt=['ONLY 23 CM WIDE!',292,86,'#ffffff']});
 // 9 ECU snap no person
-shot(8,t=>{hideAll();place(mira,-40.6,-0.1,0.6);idle(mira,t);face(mira,'grin');holdProp(mira,core,0,1.25,0.6);
+shot(8,t=>{hideAll();hemi.intensity=2.75;place(mira,-40.6,-0.1,0.6);idle(mira,t);face(mira,'grin');holdProp(mira,core,0,1.25,0.6);
  place(lev,-39.2,-0.95,-0.8);idle(lev,t);face(lev,'wide');
  camMove(t,8,V(-38.65,2.0,3.9),V(-39.0,1.9,3.0),V(-40.45,1.35,-1.7),V(-40.6,1.4,-2.0),40,0,31);shadowR=8;cardAt=['NO PERSON INSIDE',294,84,'#ffe36b']});
 // 10 crane expected 100 (lab)
 shot(9,t=>{hideAll();duo(38.5,0.6,41.2,0.05,0.4,-0.6);idle(mira,t);idle(lev,t);face(mira,'grin');face(lev,'wide');
- pointAt(mira,V(43.15,2.6,-2.6));holdProp(lev,clipboard);
+ pointAt(mira,V(42.25,2.6,-2.6));holdProp(lev,clipboard);
  place(pavel,42.5,-0.4,-0.5);idle(pavel,t);face(pavel,'calm');holdProp(pavel,core,0,1.2,0.55);
  crowd.slice(0,3).forEach((c,i)=>{place(c,36.6+i*1.15,-0.3-i*0.3,0.35);idle(c,t);face(c,'calm')});
- camMove(t,9,V(40,4.2,7.4),V(40,2.4,5.4),V(40,1.7,-3.4),V(40,1.75,-3.9),50);shadowR=15;cardAt=['EXPECTED: 100 C',294,88,'#7fe8d8']});
+ camMove(t,9,V(40,3.8,6.3),V(40,2.25,4.8),V(40,1.7,-3.4),V(40,1.75,-3.9),50);shadowR=15;cardAt=['EXPECTED: 100 C',294,88,'#7fe8d8']});
 // 11 whip warm basement
 shot(10,t=>{hideAll();duo(38.9,-0.5,41.05,-1.1,0.55,-0.7);idle(mira,t);idle(lev,t);face(lev,'smug');face(mira,'calm');wave(lev,t);
  whipCam(t,10,V(37.4,1.75,3.7),V(42.1,1.65,3.3),V(39.3,1.58,-2.1),V(40.2,1.58,-2.2),-0.05);shadowR=10;cardAt=['WARM BASEMENT?',294,86,'#ffffff']});
 // 12 ECU snap 180
-shot(11,t=>{hideAll();place(mira,39.4,-0.1,0.6);idle(mira,t);face(mira,'grin');pointAt(mira,V(43.15,2.8,-2.6));
+shot(11,t=>{hideAll();place(mira,39.4,-0.1,0.6);idle(mira,t);face(mira,'grin');pointAt(mira,V(42.25,2.8,-2.6));
  place(lev,40.85,-0.95,-0.8);idle(lev,t);face(lev,'wide');holdProp(lev,clipboard);
  camMove(t,11,V(41.4,1.95,3.85),V(41.05,1.86,2.95),V(39.55,1.35,-1.7),V(39.4,1.4,-2.0),40,0,31);shadowR=8;cardAt=['180 C! HOTTER THAN AN OVEN',286,66,'#ffe36b']});
 // 13 crane plastic rock cutaway (narrator)
-shot(12,t=>{hideAll();duo(-41.4,0.6,-39.0,0.05,0.45,-0.65);idle(mira,t);idle(lev,t);face(mira,'grin');face(lev,'wide');
+shot(12,t=>{hideAll();hemi.intensity=2.75;duo(-41.4,0.6,-39.0,0.05,0.45,-0.65);idle(mira,t);idle(lev,t);face(mira,'grin');face(lev,'wide');
  pointAt(mira,V(-40,1.2,-3.85));holdProp(lev,clipboard);
  place(pavel,-37.6,-0.4,-0.5);idle(pavel,t);face(pavel,'wide');holdProp(pavel,valve,0,1.1,0.52);
- camMove(t,12,V(-40,4.0,7.3),V(-40,2.35,5.3),V(-40,1.65,-3.5),V(-40,1.7,-4.0),50);shadowR=15;cardAt=['ROCK LIKE WARM PLASTIC',288,72,'#7fe8d8']});
+ camMove(t,12,V(-40,3.7,6.2),V(-40,2.2,4.7),V(-40,1.65,-3.5),V(-40,1.7,-4.0),50);shadowR=15;cardAt=['ROCK LIKE WARM PLASTIC',288,72,'#7fe8d8']});
 // 14 OTS squeezed
-shot(13,t=>{hideAll();duo(-41.15,-1.15,-39.65,-0.25,0.5,-0.25);idle(mira,t);idle(lev,t);face(lev,'wide');face(mira,'calm');wave(lev,t);
+shot(13,t=>{hideAll();hemi.intensity=2.75;duo(-41.15,-1.15,-39.65,-0.25,0.5,-0.25);idle(mira,t);idle(lev,t);face(lev,'wide');face(mira,'calm');wave(lev,t);
  camMove(t,13,V(-39.45,1.35,4.1),V(-39.6,1.45,3.4),V(-39.85,1.5,-1.7),V(-39.9,1.55,-2.0),43);shadowR=9;bangAt=headC(lev).add(V(0.35,0.5,0));cardAt=['SQUEEZED SHUT?',296,88,'#ffffff']});
 // 15 hero low tools stuck
-shot(14,t=>{hideAll();duo(-40.65,-0.45,-39.1,-1.1,0.5,-0.65);idle(mira,t);idle(lev,t);face(mira,'grin');face(lev,'wide');
+shot(14,t=>{hideAll();hemi.intensity=2.75;duo(-40.65,-0.45,-39.1,-1.1,0.5,-0.65);idle(mira,t);idle(lev,t);face(mira,'grin');face(lev,'wide');
  holdProp(mira,drillBit,0,1.22,0.55);holdProp(lev,clipboard);
  camMove(t,14,V(-39.9,1.08,4.65),V(-39.9,1.24,3.9),V(-39.85,1.6,-2.3),V(-39.85,1.65,-2.6),45);shadowR=10;cardAt=['TOOLS STUCK!',300,96,'#ffe36b']});
 // 16 dolly-zoom dutch stopped
 shot(15,t=>{hideAll();duo(-1.25,0.5,1.05,0.0,0.35,-0.55);idle(mira,t);idle(lev,t);face(mira,'calm');face(lev,'wide');
  holdProp(mira,core,0,1.2,0.58);pointAt(lev,V(0,6.2,-6.4),'Left');
  place(pavel,2.5,-0.4,-0.5);idle(pavel,t);face(pavel,'calm');holdProp(pavel,valve,0,1.1,0.52);
- camMove(t,15,V(0,2.9,7.9),V(0,3.9,9.4),V(0.1,1.7,-3.4),V(0.1,1.65,-3.9),50,0.045,36);shadowR=15;cardAt=['DRILLING STOPPED',292,84,'#7fe8d8']});
+ camMove(t,15,V(0,2.6,6.6),V(0,3.4,8.0),V(0.1,1.7,-3.4),V(0.1,1.65,-3.9),50,0.045,36);shadowR=15;cardAt=['DRILLING STOPPED',292,84,'#7fe8d8']});
 // 17 whip microphone
 shot(16,t=>{hideAll();duo(79.15,-0.45,80.75,-1.05,0.5,-0.7);idle(mira,t);idle(lev,t);face(lev,'smug');face(mira,'calm');
  holdProp(lev,mic,0,1.05,0.46);
@@ -331,7 +331,7 @@ shot(17,t=>{hideAll();duo(79.35,-0.45,80.9,-1.1,0.5,-0.65);idle(mira,t);idle(lev
 // 19 crane legend no chamber (narrator)
 shot(18,t=>{hideAll();duo(78.7,0.65,80.95,0.1,0.45,-0.65);idle(mira,t);idle(lev,t);face(mira,'grin');face(lev,'wide');
  holdProp(mira,core,0,1.2,0.55);holdProp(lev,clipboard);
- camMove(t,18,V(80,4.1,7.4),V(80,2.4,5.4),V(80,1.7,-3.6),V(80,1.75,-4.1),50);shadowR=15;cardAt=['NO CHAMBER. NO SCREAMS.',288,72,'#7fe8d8']});
+ camMove(t,18,V(80,3.7,6.2),V(80,2.25,4.8),V(80,1.7,-3.6),V(80,1.75,-4.1),50);shadowR=15;cardAt=['NO CHAMBER. NO SCREAMS.',288,72,'#7fe8d8']});
 // 20 OTS what remains
 shot(19,t=>{hideAll();duo(78.85,-1.1,80.35,-0.25,0.5,-0.25);idle(mira,t);idle(lev,t);face(lev,'grin');face(mira,'calm');
  holdProp(mira,plate,0,1.15,0.52);holdProp(lev,mic,0,1.05,0.46);
@@ -345,7 +345,7 @@ shot(20,t=>{hideAll();duo(79.5,-0.35,80.85,-1.25,0.3,-0.55);idle(mira,t);idle(le
 shot(21,t=>{hideAll();duo(79.15,0.5,80.95,0.0,0.2,-0.4);idle(mira,t);idle(lev,t);face(mira,'grin');face(lev,'grin');wave(mira,t);wave(lev,t);
  place(pavel,82.2,-0.35,-0.3);idle(pavel,t);face(pavel,'grin');wave(pavel,t+0.3);
  crowd.forEach((c,i)=>{place(c,76.1+i*1.25,-0.55-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');wave(c,t+i*0.22)});
- camMove(t,21,V(80,2.3,6.9),V(80,3.7,9.2),V(80,1.85,-3.2),V(80,1.78,-4.0),50,0,37);shadowR=15;cardAt=['ROCK STARTED FLOWING!',288,74,'#ffe36b']});
+ camMove(t,21,V(80,2.1,5.9),V(80,3.2,7.8),V(80,1.85,-3.2),V(80,1.78,-4.0),50,0,37);shadowR=15;cardAt=['ROCK STARTED FLOWING!',288,74,'#ffe36b']});
 const out2=document.createElement('canvas');out2.width=WW;out2.height=HH;const og=out2.getContext('2d');
 const backOut=x=>{x=clamp(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 const ALLW=FL.flatMap(l=>l.words);
