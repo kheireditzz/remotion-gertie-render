@@ -32,7 +32,7 @@ sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-0.0005;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.84;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.5;U.uTeal.value=0.05;
+renderer.toneMappingExposure=0.74;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.5;U.uTeal.value=0.05;
 post.bloomPass.threshold=0.92;post.bloomPass.strength=0.3;
 // faces deadpan
 const IK='#17141a',EX=82;
@@ -94,7 +94,7 @@ const texMap=canvasTex(1024,640,(g,w,h)=>{g.fillStyle='#e8dcc0';g.fillRect(0,0,w
  g.font='40px Anton, sans-serif';g.fillStyle='#b02a12';g.fillText('180 km — ONE CLONE',w/2,h-28);});
 texMap.wrapS=texMap.wrapT=THREE.ClampToEdgeWrapping;
 const mat=(c,r=0.85,m=0,map=null)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m,map});
-const M={sand:mat('#ffffff',1,0,texSand),sea:mat('#ffffff',0.32,0,texSea),red:mat('#ffffff',1,0,texRed),
+const M={sand:mat('#c8b498',1,0,texSand),sea:mat('#ffffff',0.32,0,texSea),red:mat('#ffffff',1,0,texRed),
  leaf:mat('#2e9a44',0.62),leaf2:mat('#1e7a34',0.65),leaf3:mat('#57b84e',0.6),leafOld:mat('#8a6a30',0.85),
  rhiz:mat('#6e4a26',0.95),root:mat('#a8895e',1),fruit:mat('#7ac74e',0.5),
  wood:mat('#7a4c28',0.9),wood2:mat('#96602f',0.9),dark:mat('#2c2622',0.9),white:mat('#e8e2d4',0.7),
@@ -106,7 +106,7 @@ function mesh(geo,material,x=0,y=0,z=0,parent=scene){const m=new THREE.Mesh(geo,
 const box=(w,h,d,material,x,y,z,parent)=>mesh(new THREE.BoxGeometry(w,h,d),material,x,y,z,parent);
 const cyl=(r1,r2,h,material,x,y,z,parent,seg=16)=>mesh(new THREE.CylinderGeometry(r1,r2,h,seg),material,x,y,z,parent);
 const sph=(r,material,x,y,z,parent)=>mesh(new THREE.SphereGeometry(r,20,15),material,x,y,z,parent);
-{const skyTex=canvasTex(64,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#2e6a8a');gr.addColorStop(0.55,'#7fb4c2');gr.addColorStop(1,'#f0d0a0');g.fillStyle=gr;g.fillRect(0,0,w,h)});
+{const skyTex=canvasTex(64,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#1e4a66');gr.addColorStop(0.55,'#4a8296');gr.addColorStop(1,'#c89868');g.fillStyle=gr;g.fillRect(0,0,w,h)});
  const sky=new THREE.Mesh(new THREE.SphereGeometry(180,24,16),new THREE.MeshBasicMaterial({map:skyTex,side:THREE.BackSide,fog:false}));sky.position.y=10;scene.add(sky);}
 function board(text,x,y,z,ry=0,scale=1,parent=scene,sub=''){const tex=canvasTex(512,256,(g,w,h)=>{g.fillStyle='#f6ead2';g.fillRect(0,0,w,h);g.strokeStyle='#0b5e52';g.lineWidth=18;g.strokeRect(9,9,w-18,h-18);
   g.fillStyle='#0b5e52';g.textAlign='center';g.textBaseline='middle';let fs=88;g.font=`${fs}px Anton, sans-serif`;while(g.measureText(text).width>w-50&&fs>28){fs-=6;g.font=`${fs}px Anton, sans-serif`}
@@ -196,7 +196,7 @@ const shore=new THREE.Group();scene.add(shore);
  const sea=mesh(new THREE.PlaneGeometry(52,17),M.sea,0,0.06,-11.5,shore);sea.rotation.x=-Math.PI/2;sea.castShadow=false;
  const foam=box(52,0.05,0.5,M.white,0,0.07,-3.15,shore);foam.castShadow=false;
  hill(shore,-15,-9,1.25,0.4);hill(shore,15.5,-9.5,1.4,-0.35);hill(shore,-20,-3,0.9,0.7);hill(shore,20.5,-2,0.95,-0.7);
- mapTable(shore,0,-2.15,0,1.05);
+ mapTable(shore,0,-3.3,0,0.82);
  boat(shore,6.1,-3.6,-0.35);
  tent(shore,-6.2,-1.8,0.55);tent(shore,-7.8,-3.6,0.9,M.tent2,0.9);
  crate(shore,-4.4,-0.7,0.4);crate(shore,-3.7,-1.2,-0.3,0.85);crate(shore,4.6,-0.8,0.2);
@@ -221,15 +221,15 @@ const heldBundle=new THREE.Group();heldBundle.visible=false;scene.add(heldBundle
  for(let i=0;i<6;i++){const r=cyl(0.012,0.02,0.34,M.root,(rnd()-0.5)*0.12,-0.14,(rnd()-0.5)*0.12,heldBundle,5);r.rotation.z=(rnd()-0.5)*0.6}
  const fr=sph(0.09,M.fruit,0.16,0.52,0.05,heldBundle);fr.scale.set(0.75,1.5,0.6);fr.rotation.z=0.5;}
 function holdBundle(c){heldBundle.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
- const P=c.root.position.clone().addScaledVector(f,0.5);P.y=0.52;
+ const P=c.root.position.clone().addScaledVector(f,0.46).addScaledVector(sd,0.22);P.y=0.34;heldBundle.scale.setScalar(0.62);
  heldBundle.position.copy(P);heldBundle.rotation.y=c.root.rotation.y;
  arm(c,'Left',P.clone().addScaledVector(sd,0.13).add(V(0,0.2,0)),dirW(c,1,-0.4,0.3));
  arm(c,'Right',P.clone().addScaledVector(sd,-0.13).add(V(0,0.2,0)),dirW(c,-1,-0.4,0.3));}
 // SET B bawah air + cutaway rimpang x+40
 const under=new THREE.Group();under.position.x=40;scene.add(under);
-{const pl=new THREE.PointLight('#bfe8d8',15,34,1.6);pl.position.set(40,4.5,1.5);scene.add(pl)}
+{const pl=new THREE.PointLight('#d8f2e2',34,38,1.35);pl.position.set(40,4.5,1.5);scene.add(pl)}
 {const fl=mesh(new THREE.CircleGeometry(32,40),M.sand,0,-0.05,0,under);fl.rotation.x=-Math.PI/2;fl.castShadow=false;
- const back=box(24,8,0.6,mat('#1e6a7a',0.9),0,4,-8.2,under);back.castShadow=false;
+ const back=box(24,8,0.6,mat('#3a8a96',0.9),0,4,-8.2,under);back.castShadow=false;
  meadow(under,0,-4.4,17,4.6,650,1.25);meadow(under,-5.5,1.6,6,2.4,240,0.95);meadow(under,5.8,1.7,6,2.4,240,0.95);
  meadow(under,6.8,-1.2,4.5,3,180,1.05,0.55);
  // dinding cutaway pasir depan: rimpang horizontal terlihat menyambung antar rumpun
@@ -249,7 +249,7 @@ const camp=new THREE.Group();camp.position.x=-40;scene.add(camp);
 {const fl=mesh(new THREE.CircleGeometry(32,40),M.sand,0,-0.02,2,camp);fl.rotation.x=-Math.PI/2;fl.castShadow=false;
  const sea=mesh(new THREE.PlaneGeometry(46,13),M.sea,0,0.05,-10,camp);sea.rotation.x=-Math.PI/2;sea.castShadow=false;
  hill(camp,-14,-8,1.15,0.4);hill(camp,14.5,-8.5,1.25,-0.35);
- mapTable(camp,2.9,-2.3,-0.22,0.95);
+ mapTable(camp,3.1,-3.2,-0.22,0.8);
  const table=new THREE.Group();table.position.set(-2.9,0,-2.2);table.rotation.y=0.25;camp.add(table);
  box(3.1,0.14,1.25,M.wood2,0,0.92,0,table);for(const sx of[-1.35,-0.45,0.45,1.35])box(0.13,0.92,0.95,M.wood,sx,0.46,0,table);
  microscope(table,-0.95,0.99,0.05,0.3);
@@ -275,11 +275,11 @@ function camWhip(t,li,pa,pb,ta,tb){const u=prog(t,li),w0=0.40,w1=w0+0.28/shotDur
 function camDollyZoom(t,li,pa,pb,ta,tb){const u=eio(prog(t,li));dofAp=0.007;look(vl(pa,pb,u),vl(ta,tb,u),lerp(47,32,u),0.055)}
 function hideAll(){ALL.forEach(c=>c.root.visible=false);bangAt=null;cardAt=null;heldBundle.visible=false}
 function duo(x1,z1,x2,z2,ry1,ry2){place(elias,x1,z1,ry1);place(cur,x2,z2,ry2)}
-shot(0,t=>{hideAll();duo(-0.3,0.35,1.7,-1.3,0.3,-0.6);idle(elias,t);idle(cur,t);holdBundle(elias);face(elias,'grin');face(cur,'wide');
+shot(0,t=>{hideAll();duo(-0.45,0.3,1.35,-1.15,0.12,-0.55);idle(elias,t);idle(cur,t);holdBundle(elias);face(elias,'grin');face(cur,'wide');
  crowd.slice(0,2).forEach((c,i)=>{place(c,2.8+i*1.1,-2.5-i*0.5,-0.5);idle(c,t);face(c,'wide')});
  camHero(t,0,V(-0.02,1.02,4.5),V(-0.05,1.12,3.95),V(0.02,1.3,-1.4),V(0.05,1.35,-1.6));shadowR=11;cardAt=['ONE PLANT!',300,118,'#7fe8a8']});
 shot(1,t=>{hideAll();duo(-0.95,-1.1,0.85,-0.3,-0.5,2.3);idle(elias,t);idle(cur,t);face(cur,'smug');face(elias,'calm');pointAt(cur,V(0,1.2,-4.4),'Left');
- camOTS(t,1,V(2.0,1.6,2.7),V(1.75,1.55,2.15),V(-0.55,1.22,-2.2),V(-0.6,1.25,-2.5));shadowR=9;bangAt=headC(cur).add(V(0.3,0.5,0));cardAt=['THOUSANDS?',305,100,'#ffe36b']});
+ camOTS(t,1,V(2.0,1.6,2.7),V(1.75,1.55,2.15),V(-0.4,1.25,-1.1),V(-0.45,1.28,-1.3));shadowR=9;bangAt=headC(cur).add(V(0.3,0.5,0));cardAt=['THOUSANDS?',305,100,'#ffe36b']});
 shot(2,t=>{hideAll();duo(38.6,-0.5,40.8,-1.1,0.55,-0.7);idle(elias,t);idle(cur,t);face(elias,'grin');face(cur,'wide');pointAt(elias,V(40,0.7,-2.3));
  camSnap(t,2,V(39.2,2.1,5.2),V(39.5,1.95,4.0),V(40,1.35,-2.6),V(40,1.4,-2.9));shadowR=11;cardAt=['IT CLONED ITSELF',292,84,'#7fe8a8']});
 shot(3,t=>{hideAll();duo(-1.5,0.7,1.25,0.2,0.3,-0.5);idle(elias,t);idle(cur,t);face(elias,'grin');face(cur,'wide');pointAt(elias,V(0,1.1,-2.2));
@@ -288,14 +288,14 @@ shot(3,t=>{hideAll();duo(-1.5,0.7,1.25,0.2,0.3,-0.5);idle(elias,t);idle(cur,t);f
 shot(4,t=>{hideAll();duo(-1.35,-0.8,0.85,-0.35,0.55,-0.85);idle(elias,t);idle(cur,t);face(cur,'smug');face(elias,'calm');wave(cur,t);
  camWhip(t,4,V(-2.8,1.5,3.9),V(2.05,1.5,3.7),V(-1.2,1.3,-1.2),V(0.75,1.3,-1.2));shadowR=10});
 shot(5,t=>{hideAll();duo(-41.4,-0.5,-39.9,-1.2,0.55,-0.75);idle(elias,t);idle(cur,t);face(elias,'grin');face(cur,'wide');pointAt(elias,V(-40.2,1.25,-2.3));
- camSnap(t,5,V(-39.2,1.95,3.4),V(-39.7,1.85,2.3),V(-40.6,1.25,-2.2),V(-40.7,1.3,-2.5));shadowR=10;cardAt=['9 OF 10 MATCHED',292,84,'#7fe8a8']});
+ camSnap(t,5,V(-39.2,1.95,3.4),V(-39.7,1.85,2.3),V(-40.5,1.25,-1.2),V(-40.55,1.3,-1.4));shadowR=10;cardAt=['9 OF 10 MATCHED',292,84,'#7fe8a8']});
 shot(6,t=>{hideAll();duo(-41.6,-0.6,-38.8,-1.0,0.6,-0.7);idle(elias,t);idle(cur,t);face(elias,'grin');face(cur,'wide');pointAt(elias,V(-42.9,1.3,-2.2));
  crowd.slice(0,3).forEach((c,i)=>{place(c,-43.6+i*1.5,-3.7-(i%2)*0.7,0.25);idle(c,t);face(c,'calm')});
  camCrane(t,6,V(-39.6,5.2,10.4),V(-40,2.7,6.8),V(-40,1.5,-3),V(-40,1.6,-3.4));shadowR=14;cardAt=['18,000 MARKERS',292,88,'#ffe36b']});
 shot(7,t=>{hideAll();duo(-41.2,-1.0,-39.6,-0.4,-0.55,2.55);idle(elias,t);idle(cur,t);face(cur,'shout');face(elias,'calm');wave(cur,t);
  camDollyZoom(t,7,V(-38.3,1.45,2.7),V(-37.8,1.6,4.1),V(-40.1,1.22,-1.6),V(-40.2,1.25,-1.8));shadowR=9;bangAt=headC(cur).add(V(0.32,0.55,0));cardAt=['JUST ONE CLONE?!',292,88,'#ffe36b']});
-shot(8,t=>{hideAll();duo(-1.2,-0.55,1.3,-1.25,0.55,-0.7);idle(elias,t);idle(cur,t);face(elias,'grin');face(cur,'wide');holdBundle(elias);
- camOTS(t,8,V(2.2,1.7,2.4),V(1.9,1.65,1.85),V(-0.65,1.4,-2.4),V(-0.55,1.45,-2.7));shadowR=9;cardAt=['ONE SEEDLING',300,96,'#7fe8a8']});
+shot(8,t=>{hideAll();duo(-0.55,-0.45,1.3,-1.25,0.2,-0.7);idle(elias,t);idle(cur,t);face(elias,'grin');face(cur,'wide');holdBundle(elias);
+ camOTS(t,8,V(2.2,1.7,2.4),V(1.9,1.65,1.85),V(-0.35,1.35,-1.2),V(-0.3,1.4,-1.4));shadowR=9;cardAt=['ONE SEEDLING',300,96,'#7fe8a8']});
 shot(9,t=>{hideAll();duo(-41.5,0.5,-39.2,0.0,0.45,-0.6);idle(elias,t);idle(cur,t);face(elias,'grin');face(cur,'wide');pointAt(elias,V(-46.3,1.6,-3.4));
  camCrane(t,9,V(-39.7,5.2,10.6),V(-40.1,2.8,6.9),V(-40.4,1.7,-3.4),V(-40.5,1.75,-3.8));shadowR=14;cardAt=['4,500 YEARS',300,100,'#ffe36b']});
 shot(10,t=>{hideAll();duo(38.8,-0.7,40.7,-1.2,0.5,-0.7);idle(elias,t);idle(cur,t);face(cur,'shout');face(elias,'calm');wave(cur,t);
@@ -307,8 +307,8 @@ shot(12,t=>{hideAll();duo(38.7,0.4,40.9,-0.2,0.4,-0.6);idle(elias,t);idle(cur,t)
  camCrane(t,12,V(40,2.4,7.2),V(40,4.6,10.8),V(40,1.8,-3.6),V(40,1.75,-4.0));shadowR=15;cardAt=['40 vs 20',310,110,'#ffe36b']});
 shot(13,t=>{hideAll();duo(38.9,-0.8,40.8,-1.3,0.55,-0.75);idle(elias,t);idle(cur,t);face(cur,'smug');face(elias,'calm');wave(cur,t);
  camWhip(t,13,V(37.7,1.7,4.0),V(42.4,1.7,3.8),V(38.8,1.45,-1.5),V(40.7,1.45,-1.5));shadowR=10;cardAt=['CHEAT CODE?',305,100,'#ffe36b']});
-shot(14,t=>{hideAll();duo(-0.55,-0.5,1.05,-1.2,0.4,-0.65);idle(elias,t);idle(cur,t);face(elias,'grin');face(cur,'wide');holdBundle(elias);
- camSnap(t,14,V(1.5,1.95,4.6),V(0.95,1.85,3.4),V(0.1,1.45,-2.2),V(0.15,1.5,-2.5));shadowR=10;cardAt=['POLYPLOIDY',300,104,'#7fe8a8']});
+shot(14,t=>{hideAll();duo(-0.5,-0.45,1.15,-1.2,0.15,-0.65);idle(elias,t);idle(cur,t);face(elias,'grin');face(cur,'wide');holdBundle(elias);
+ camSnap(t,14,V(1.5,1.95,4.6),V(0.95,1.85,3.4),V(-0.25,1.35,-1.2),V(-0.2,1.4,-1.4));shadowR=10;cardAt=['POLYPLOIDY',300,104,'#7fe8a8']});
 shot(15,t=>{hideAll();duo(38.6,-0.4,40.9,-1.0,0.6,-0.7);idle(elias,t);idle(cur,t);face(elias,'grin');face(cur,'wide');pointAt(elias,V(41.6,1.1,-3.2));
  camOTS(t,15,V(42.4,1.8,2.6),V(42.0,1.75,2.0),V(39.4,1.5,-2.6),V(39.5,1.55,-2.9));shadowR=11;cardAt=['FRUIT IS RARE',300,96,'#ffe36b']});
 shot(16,t=>{hideAll();duo(-1.4,-0.7,1.0,-1.1,0.55,-0.7);idle(elias,t);idle(cur,t);face(cur,'grin');face(elias,'calm');pointAt(cur,V(0,1.0,-4.4),'Left');
@@ -318,8 +318,8 @@ shot(17,t=>{hideAll();duo(-0.55,-0.35,1.0,-1.15,0.35,-0.6);idle(elias,t);idle(cu
 shot(18,t=>{hideAll();duo(38.7,-0.6,40.9,-1.2,0.5,-0.65);idle(elias,t);idle(cur,t);face(elias,'grin');face(cur,'wide');pointAt(elias,V(46.8,0.9,-1.2));
  camSnap(t,18,V(39.1,2.15,5.2),V(39.5,2.0,3.9),V(40.3,1.5,-2.8),V(40.4,1.55,-3.1));shadowR=11;cardAt=['HEATWAVE 2010–11',292,88,'#ffb36b']});
 shot(19,t=>{hideAll();duo(-1.2,-0.5,1.0,-1.0,0.5,-0.7);idle(elias,t);idle(cur,t);face(cur,'grin');face(elias,'calm');pointAt(cur,V(0,1.0,-4.4),'Left');
- camOTS(t,19,V(-2.6,1.65,2.4),V(-2.25,1.6,1.85),V(0.55,1.35,-2.4),V(0.45,1.4,-2.7));shadowR=10;cardAt=['VANISH UNNOTICED?',292,88,'#ffb36b']});
-shot(20,t=>{hideAll();duo(-0.85,-0.55,1.1,-1.4,0.3,-0.55);idle(elias,t);idle(cur,t);face(elias,'grin');face(cur,'grin');holdBundle(elias);
+ camOTS(t,19,V(-2.6,1.65,2.4),V(-2.25,1.6,1.85),V(0.45,1.3,-1.3),V(0.4,1.35,-1.5));shadowR=10;cardAt=['VANISH UNNOTICED?',292,88,'#ffb36b']});
+shot(20,t=>{hideAll();duo(-0.5,-0.4,1.25,-1.3,0.12,-0.55);idle(elias,t);idle(cur,t);face(elias,'grin');face(cur,'grin');holdBundle(elias);
  camHero(t,20,V(0.2,1.0,4.2),V(0.02,1.12,3.6),V(0,1.45,-1.8),V(0.05,1.5,-2.0));shadowR=11;cardAt=['ONE LIVING LEGEND',292,88,'#7fe8a8']});
 shot(21,t=>{hideAll();duo(-0.9,0.5,1.0,0.0,0.2,-0.4);idle(elias,t);idle(cur,t);face(elias,'grin');face(cur,'grin');wave(elias,t);wave(cur,t);
  crowd.forEach((c,i)=>{place(c,-3.8+i*1.3,-0.7-(i%2)*1.0,0.12);idle(c,t);face(c,'grin');wave(c,t+i*0.22)});
