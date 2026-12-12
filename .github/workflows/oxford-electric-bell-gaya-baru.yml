@@ -71,6 +71,7 @@ jobs:
           cat concat.txt
           ffmpeg -v error -y -f concat -safe 0 -i concat.txt -c copy stitched.mp4
           ffmpeg -v error -y -i stitched.mp4 -i audio-oxford-electric-bell/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -ar 48000 -ac 2 -shortest -movflags +faststart oxford-electric-bell-1080p.mp4
+          ffmpeg -v error -y -i oxford-electric-bell-1080p.mp4 -c copy -movflags +faststart oxford-electric-bell-1080p-remux.mp4 && mv oxford-electric-bell-1080p-remux.mp4 oxford-electric-bell-1080p.mp4
           ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate,sample_rate,channels -of default=noprint_wrappers=1 oxford-electric-bell-1080p.mp4
       - name: Upload final
         uses: actions/upload-artifact@v4

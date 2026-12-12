@@ -448,6 +448,7 @@ function director0238(t,li){
   tg.x+=0.03*Math.sin(ph*Math.PI+li);tg.y+=0.02*ph;
   lookRaw0238(pos,tg,fov,roll);
  }
+ if(sp)EXP=Math.min(1.74,EXP*1.10);else if(type==='ecu-snap')EXP*=0.78; // EXP0238 anti-flash: dialog terang, ECU speck tidak meledak
  if(post&&post.bokeh){const shallow=['hero-low-push','ots-insert','ecu-snap'].includes(type);
   post.bokeh.enabled=shallow;
   if(shallow){post.bokeh.uniforms.focus.value=camera.position.distanceTo(focus);post.bokeh.uniforms.aperture.value=0.0012}}
@@ -499,7 +500,7 @@ function render(t){
  S.fn(t);director0238(t,S.li);
  const li=lineAt(t),sp=SPEAKER[li];
  if(talking(li,t)){if(sp==='keeper'&&keeper.root.visible)face(keeper,'talk');if(sp==='student'&&student.root.visible)face(student,'talk')}
- ALL.forEach(c=>{if(c.root.visible)SR.updateLimbs(c)});
+ ALL.forEach(c=>SR.updateLimbs(c)); /*PERBAIKAN 13Des: noodle tube karakter tersembunyi harus ikut hilang*/
  // bola berayun 2Hz antar lonceng + speck charge ikut
  const bx=Math.sin(t*Math.PI*4)*0.23*ballAmp;
  ballMesh.position.x=bx;ballMesh.position.y=0.36-Math.abs(Math.cos(t*Math.PI*4))*0.015*ballAmp;
