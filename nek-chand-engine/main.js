@@ -330,13 +330,18 @@ function dialogueFrame(t, li){
   const dir = camera.position.clone().sub(center);
   if(dir.lengthSq() < 0.01) dir.set(0, 0.25, 1);
   dir.normalize();
+  // condongkan ke arah hadap pembicara: wajah + lip-sync terbaca (bukan profil/punggung), sisi shot tetap terasa
+  const front = dirW(c, 0, 0, 1); front.y = 0; front.normalize();
+  dir.multiplyScalar(0.52).add(front.multiplyScalar(0.72)); dir.normalize();
   // jaga sudut vertikal wajar (low-angle hero tetap, crane tidak jadi top-down saat dialog)
   dir.y = Math.max(-0.22, Math.min(0.42, dir.y)); dir.normalize();
   const fov = camera.fov;
   const dist = (1.78 / (0.60 * 2 * Math.tan(fov*Math.PI/360))) * lerp(1.05, 0.94, eu);
   const pos = center.clone().add(dir.multiplyScalar(dist));
   pos.y = Math.max(0.72, pos.y);
-  const tg = center.clone().lerp(focus, 0.18); tg.y = center.y + (focus.y-center.y)*0.18;
+  const tg = center.clone().lerp(focus, 0.12); tg.y = center.y + (focus.y-center.y)*0.12;
+  const off = tg.clone().sub(center); off.y = 0;
+  if(off.length() > 0.32){ off.setLength(0.32); tg.x = center.x + off.x; tg.z = center.z + off.z; } // wajah tidak terdorong ke tepi
   const roll = window.__roll || 0;
   __lookOrig(pos, tg, fov, roll);
   if(post.bokeh.enabled) post.bokeh.uniforms.focus.value = pos.distanceTo(tg);
@@ -349,9 +354,13 @@ function auditState(t, li){
   if(c && c.root.visible){
     c.root.updateMatrixWorld(true);
     const hb = new THREE.Box3().setFromObject(c.head);
-    const corners = [];
-    for(const x of [hb.min.x, hb.max.x]) for(const y of [hb.min.y, hb.max.y]) for(const z of [hb.min.z, hb.max.z])
-      corners.push(V(x,y,z).project(camera));
+    const hc = hb.getCenter(new THREE.Vector3());
+    const radius = Math.min(0.34, (hb.max.x-hb.min.x)/2) * c.root.scale.x / 0.88;
+    const right = V(1,0,0).applyQuaternion(camera.quaternion);
+    const up = V(0,1,0).applyQuaternion(camera.quaternion);
+    const corners = [hc.clone().addScaledVector(right,-radius), hc.clone().addScaledVector(right,radius),
+                     hc.clone().addScaledVector(up,-radius), hc.clone().addScaledVector(up,radius)]
+                    .map(p=>p.project(camera));
     const xs = corners.map(p=>p.x), ys = corners.map(p=>p.y);
     const headTop = V(c.root.position.x, hb.max.y, c.root.position.z).project(camera);
     const feet = V(c.root.position.x, c.root.position.y, c.root.position.z).project(camera);
