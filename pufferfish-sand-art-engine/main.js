@@ -77,7 +77,7 @@ const texFish=canvasTex(512,256,(g,w,h)=>{g.fillStyle='#8a6a34';g.fillRect(0,0,w
  for(let i=0;i<150;i++){g.fillStyle='rgba(255,252,240,.92)';g.beginPath();g.arc(rnd()*w,rnd()*h*0.72,3+rnd()*6,0,7);g.fill()}
  g.fillStyle='rgba(240,238,228,.95)';g.fillRect(0,h*0.78,w,h*0.22)});
 const mat=(c,r=0.85,m=0,map=null)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m,map});
-const M={sand:mat('#ffffff',1,0,texSand),sandPale:mat('#c4ae7e',1),sandDark:mat('#937d52',1,0,texSand),ridge:mat('#cbb586',1),
+const M={sand:mat('#ffffff',1,0,texSand),sandPale:mat('#c4ae7e',1),sandDark:mat('#d8c49a',1,0,texSand),ridge:mat('#cbb586',1),
  rock:mat('#5e6a62',1),rock2:mat('#76827a',1),coral:mat('#e07a5a',0.9),coral2:mat('#e58ab0',0.9),coral3:mat('#f2a03c',0.9),
  weed:mat('#2e7a4a',0.95),weed2:mat('#4a9a5a',0.95),shell:mat('#f2e2c8',0.6),shell2:mat('#e8b48a',0.6),
  steel:mat('#6e767e',0.42,0.75),darkSteel:mat('#2c3438',0.5,0.6),black:mat('#1c2226',0.55,0.25),
@@ -193,7 +193,7 @@ function sandPuff(x,y,z,t){puffs.visible=true;puffBalls.forEach((b,i)=>{const ph
  b.position.set(x+Math.sin(i*2.4)*0.34*ph,y+ph*0.5,z+Math.cos(i*2.4)*0.34*ph);
  const s=0.6+ph*1.5;b.scale.setScalar(s);b.material.opacity=0.6*(1-ph)})}
 // held props: underwater camera housing / dive slate / shell
-const camProp=new THREE.Group();scene.add(camProp);camProp.scale.setScalar(0.74);camProp.userData.hw=0.27;
+const camProp=new THREE.Group();scene.add(camProp);camProp.scale.setScalar(0.74);camProp.userData.hw=0.37;
 {box(0.56,0.42,0.34,M.black,0,0,0,camProp);box(0.6,0.1,0.38,M.darkSteel,0,0.26,0,camProp);
  const port=cyl(0.16,0.18,0.16,M.darkSteel,0,0.02,0.24,camProp,20);port.rotation.x=Math.PI/2;
  const lens=cyl(0.125,0.125,0.03,M.glass,0,0.02,0.33,camProp,20);lens.rotation.x=Math.PI/2;
@@ -235,7 +235,7 @@ const ots=(t,li,ox=0)=>camMove(t,li,V(ox+2.2,1.7,3.5),V(ox+1.6,1.6,2.6),V(ox-0.1
 const ecu=(t,li,ox=0)=>camMove(t,li,V(ox+1.3,2.0,3.9),V(ox+0.95,1.9,3.0),V(ox-0.45,1.35,-1.7),V(ox-0.6,1.4,-2.0),40,0,31);
 // 1 hero low push hook: Hana+kamera, lingkaran radial belakang, ikan di tengah
 shot(0,t=>{hideAll();duo(-0.35,0.35,1.35,-1.7,0.3,-0.5);idle(elias,t);idle(cur,t);face(elias,'grin');face(cur,'wide');
- holdProp(elias,camProp);holdProp(cur,slate);placeFish(fish,-1.75,0.78,-1.35,2.7,t,1,1.55);
+ holdProp(elias,camProp);holdProp(cur,slate);placeFish(fish,-1.3,0.78,-1.35,2.7,t,1,1.55);
  crowd.slice(0,2).forEach((c,i)=>{place(c,2.4+i*1.1,-0.9-i*0.5,-0.4);idle(c,t);face(c,'wide')});
  hero(t,0);shadowR=11;cardAt=['2-METER SAND ART!',300,92,'#ffe36b']});
 // 2 OTS Ben: pita ukur vs ikan kecil
