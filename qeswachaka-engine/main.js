@@ -28,13 +28,13 @@ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();scene.background=new THREE.Color('#5a4632');
 scene.fog=new THREE.Fog('#8a6a4a',34,120);
 const camera=new THREE.PerspectiveCamera(45,WW/HH,0.03,400);
-const hemi=new THREE.HemisphereLight('#d8e6f2','#7a6248',1.85);scene.add(hemi);
-const sun=new THREE.DirectionalLight('#ffd29a',3.4);sun.castShadow=true;
+const hemi=new THREE.HemisphereLight('#d8e6f2','#8a7050',2.25);scene.add(hemi);
+const sun=new THREE.DirectionalLight('#ffd29a',3.8);sun.castShadow=true;
 sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0005;sun.shadow.normalBias=0.02;scene.add(sun,sun.target);
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.94;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.42;U.uTeal.value=0.04;
+renderer.toneMappingExposure=1.14;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.42;U.uTeal.value=0.04;
 post.bloomPass.threshold=0.92;post.bloomPass.strength=0.3;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -75,11 +75,11 @@ const texGround=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#8a6a42';g.fillRect(0,0
  for(let i=0;i<900;i++){g.fillStyle=i%3?'rgba(210,180,110,.5)':'rgba(90,110,55,.55)';g.fillRect(rnd()*w,rnd()*h,3,6)}
  for(let i=0;i<220;i++){g.fillStyle='rgba(70,58,48,.7)';g.beginPath();g.arc(rnd()*w,rnd()*h,2+rnd()*5,0,7);g.fill()}},7,5);
 // layered dark gorge rock
-const texRock=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#5c4a3a';g.fillRect(0,0,w,h);
- for(let y=0;y<h;y+=34){g.fillStyle=['#6a5540','#4e3e30','#75604a','#42332a'][(y/34)%4|0];g.fillRect(0,y,w,32);
+const texRock=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#7a6650';g.fillRect(0,0,w,h);
+ for(let y=0;y<h;y+=34){g.fillStyle=['#86725a','#6e5c48','#918068','#5e4e3e'][(y/34)%4|0];g.fillRect(0,y,w,32);
   g.strokeStyle='rgba(30,22,16,.8)';g.lineWidth=3;g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}
  for(let i=0;i<130;i++){g.strokeStyle=`rgba(35,26,18,${0.25+rnd()*0.4})`;g.lineWidth=2;const x=rnd()*w,y=rnd()*h;g.beginPath();g.moveTo(x,y);g.lineTo(x+(rnd()-0.5)*30,y+30+rnd()*70);g.stroke()}
- for(let i=0;i<500;i++){g.fillStyle='rgba(215,190,150,.28)';g.fillRect(rnd()*w,rnd()*h,4,3)}},4,3);
+ for(let i=0;i<500;i++){g.fillStyle='rgba(215,190,150,.28)';g.fillRect(rnd()*w,rnd()*h,4,3)}},3,2);
 // woven straw deck mat
 const texStraw=canvasTex(256,256,(g,w,h)=>{g.fillStyle='#c8a45e';g.fillRect(0,0,w,h);
  for(let x=0;x<w;x+=16){g.fillStyle=x%32?'#d8b46e':'#b8924e';g.fillRect(x,0,13,h)}
@@ -125,18 +125,18 @@ function bridge(parent,yOff=0,zOff=-4.6,tilt=0){const g=new THREE.Group();g.posi
  const pts=[];for(let i=0;i<=24;i++){const u=i/24,x=-6.6+13.2*u,y=1.75-1.05*Math.sin(u*Math.PI);pts.push(V(x,y,0))}
  // deck segments (woven mat + cross sticks)
  for(let i=0;i<24;i++){const a=pts[i],b=pts[i+1],mid=a.clone().add(b).multiplyScalar(0.5);
-  const seg=box(0.60,0.09,0.92,M.straw,mid.x,mid.y,0,g);seg.rotation.z=Math.atan2(b.y-a.y,b.x-a.x);
+  const seg=box(0.60,0.10,1.02,M.straw,mid.x,mid.y,0,g);seg.rotation.z=Math.atan2(b.y-a.y,b.x-a.x);
   const stick=cyl(0.035,0.035,1.0,M.wood2,mid.x,mid.y+0.07,0,g,7);stick.rotation.x=Math.PI/2}
  // main cables under deck + handrails (tubes along catenary)
  for(const dz of[-0.42,0.42]){
   const under=pts.map(p=>V(p.x,p.y-0.16,dz));
-  mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(under),40,0.085,8),M.strawDark,0,0,0,g);
+  mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(under),40,0.10,8),M.strawDark,0,0,0,g);
   const rail=pts.map(p=>V(p.x,p.y+0.88,dz));
-  mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rail),40,0.055,8),M.strawLight,0,0,0,g);
+  mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rail),40,0.07,8),M.strawLight,0,0,0,g);
   const mid=pts.map(p=>V(p.x,p.y+0.45,dz));
   mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(mid),40,0.032,7),M.strawDark,0,0,0,g);
   // dense vertical hangers per ref
-  for(let i=0;i<=24;i++){const p=pts[i];cylBetween(V(p.x,p.y-0.05,dz),V(p.x,p.y+0.88,dz),0.028,i%2?M.strawLight:M.strawDark,g)}
+  for(let i=0;i<=24;i++){const p=pts[i];cylBetween(V(p.x,p.y-0.05,dz),V(p.x,p.y+0.88,dz),0.042,i%2?M.strawLight:M.strawDark,g)}
  }
  // stone anchor platforms both ends
  for(const sx of[-1,1]){const ax=sx*7.15;
@@ -151,24 +151,24 @@ function canyon(parent,boards,variant){const g=new THREE.Group();parent.add(g);
  // cliff face dropping to gorge
  const face1=box(28,5.2,0.6,M.rock,0,-2.6,-3.55,g);face1.castShadow=false;
  // far cliff + side walls
- const far=box(34,8.5,1.2,M.rock,0,0.4,-10.5,g);far.castShadow=false;
- for(const sx of[-1,1]){const side=box(7,7,9,M.rock,sx*10.5,-1.2,-6.5,g);side.rotation.y=sx*0.28;side.castShadow=false;
-  const top=box(7.5,0.5,8,M.ground,sx*10.2,2.35,-6.2,g);top.rotation.y=sx*0.28}
+ const far=box(34,6.0,1.2,M.rock,0,-1.1,-10.5,g);far.castShadow=false;
+ for(const sx of[-1,1]){const side=box(7,5.6,9,M.rock,sx*10.5,-1.9,-6.5,g);side.rotation.y=sx*0.28;side.castShadow=false;
+  const top=box(7.5,0.5,8,M.ground,sx*10.2,1.05,-6.2,g);top.rotation.y=sx*0.28}
  // river below with foam streaks
  const river=mesh(new THREE.PlaneGeometry(30,6.5),M.river,0,-4.35,-6.8,g);river.rotation.x=-Math.PI/2;river.castShadow=false;
  for(let i=0;i<26;i++){const f=box(0.7+rnd()*1.7,0.05,0.16+rnd()*0.2,M.foam,(rnd()-0.5)*22,-4.28,-5.2-rnd()*3.4,g);f.castShadow=false;droplets.push({m:f,y0:f.position.x,ph:rnd()})}
  for(let i=0;i<14;i++){const r=mesh(new THREE.DodecahedronGeometry(0.3+rnd()*0.55,0),M.stoneDark,(rnd()-0.5)*24,-4.05,-5.4-rnd()*3,g);r.rotation.set(rnd()*3,rnd()*3,0)}
- bridge(g,0,-4.6,0);
+ bridge(g,0.62,-3.7,0);
  // mountains + clouds backdrop
- for(let i=0;i<7;i++){const m=mesh(new THREE.ConeGeometry(7+rnd()*5,4.5+rnd()*3,5),i%2?M.mount:M.mount2,-32+i*10.5,3.4,-30-rnd()*8,g);m.castShadow=false}
+ for(let i=0;i<7;i++){const m=mesh(new THREE.ConeGeometry(7+rnd()*5,4.5+rnd()*3,5),i%2?M.mount:M.mount2,-32+i*10.5,4.6,-30-rnd()*8,g);m.castShadow=false}
  for(let i=0;i<8;i++){const cx=-26+i*7+(rnd()-0.5)*3,cy=11+rnd()*4,cz=-36-rnd()*14;
   for(let k=0;k<4;k++){const s=sph(1.3+rnd()*1.2,new THREE.MeshBasicMaterial({color:'#efe8d8',fog:false}),cx+k*1.5-2.2,cy+(rnd()-0.5)*0.6,cz,g);s.scale.y=0.36;s.castShadow=false}}
  // bushes + tufts + rocks on cliff top (dense, neat)
  for(let i=0;i<12;i++){const x=-8.5+i*1.55+(rnd()-0.5)*0.8;if(Math.abs(x)<2.2)continue;
   const b=sph(0.34+rnd()*0.3,i%2?M.bush:M.bush2,x,0.32,-2.55+(rnd()-0.5)*0.7,g);b.scale.y=0.72}
  grassTufts(g,0,0.4,60);rocks(g,0,0.2,18);
- board(boards[0],-3.15,2.75,-2.9,0.32,0.82,g,boards[1]);
- board(boards[2],3.15,2.7,-2.9,-0.32,0.82,g,boards[3]);
+ board(boards[0],-2.65,3.15,-2.9,0.32,0.78,g,boards[1]);
+ board(boards[2],2.65,3.1,-2.9,-0.32,0.78,g,boards[3]);
  if(variant==='metal'){ // distant metal truss bridge (set B)
   const mg=new THREE.Group();mg.position.set(0,2.6,-12.5);g.add(mg);
   box(17,0.22,1.1,M.steel,0,0,0,mg);box(17,0.16,0.16,M.metal,0,1.15,0.5,mg);box(17,0.16,0.16,M.metal,0,1.15,-0.5,mg);
@@ -199,11 +199,11 @@ const bundle=new THREE.Group();scene.add(bundle);
 {for(let i=0;i<22;i++){const a=(i/22-0.5)*0.75;const s=cyl(0.016,0.028,1.15,i%3?M.strawLight:M.grassDry,Math.sin(a)*0.30,0,Math.cos(a)*0.10-0.05,bundle,5);s.rotation.z=a;s.rotation.x=(rnd()-0.5)*0.25}
  const tie=mesh(new THREE.TorusGeometry(0.17,0.045,8,18),M.red,0,-0.32,0,bundle);tie.rotation.x=Math.PI/2}
 const cableSeg=new THREE.Group();scene.add(cableSeg);
-{const core=cyl(0.17,0.17,1.25,M.strawDark,0,0,0,cableSeg,14);core.rotation.z=Math.PI/2;
- for(let i=0;i<9;i++){const t=mesh(new THREE.TorusGeometry(0.175,0.045,8,18),i%2?M.strawLight:M.strawDark,-0.52+i*0.13,0,0,cableSeg);t.rotation.y=Math.PI/2;t.rotation.x=0.5}
+{const core=cyl(0.15,0.15,1.15,M.strawDark,0,0,0,cableSeg,14);core.rotation.z=Math.PI/2;
+ for(let i=0;i<9;i++){const t=mesh(new THREE.TorusGeometry(0.155,0.026,8,18),i%2?M.strawLight:M.strawDark,-0.52+i*0.13,0,0,cableSeg);t.rotation.y=Math.PI/2;t.rotation.x=0.5}
  for(const sx of[-1,1])for(let k=0;k<7;k++){const s=cyl(0.02,0.035,0.34,M.strawLight,sx*0.72,(rnd()-0.5)*0.24,(rnd()-0.5)*0.24,cableSeg,5);s.rotation.z=sx*(Math.PI/2+(rnd()-0.5)*0.5)}}
 const coil=new THREE.Group();scene.add(coil);
-{for(let k=0;k<3;k++){const t=mesh(new THREE.TorusGeometry(0.40-k*0.06,0.10,9,24),k%2?M.strawLight:M.strawDark,0,-0.16+k*0.17,0,coil);t.rotation.x=Math.PI/2}
+{for(let k=0;k<3;k++){const t=mesh(new THREE.TorusGeometry(0.36-k*0.05,0.068,9,24),k%2?M.strawLight:M.strawDark,0,-0.16+k*0.17,0,coil);t.rotation.x=Math.PI/2}
  const tail=cyl(0.045,0.045,0.8,M.strawDark,0.48,-0.28,0.15,coil,7);tail.rotation.z=1.1}
 const deckMat=new THREE.Group();scene.add(deckMat);
 {box(1.05,0.10,0.72,M.straw,0,0,0,deckMat);
@@ -219,7 +219,7 @@ for(let i=0;i<4;i++)box(0.23,0.03,0.012,M.dark,0,0.13-i*0.1,0.045,clipboard);
 const bundle2=bundle.clone(true);scene.add(bundle2);
 const coil2=coil.clone(true);scene.add(coil2);
 const PROPS=[bundle,bundle2,cableSeg,coil,coil2,deckMat,shears,clipboard];
-function holdProp(c,prop,dx=0,dy=1.0,dz=0.58,rz=0){prop.visible=true;prop.scale.setScalar(prop===cableSeg?0.78:(prop===bundle||prop===bundle2)?0.85:prop===deckMat?0.82:(prop===coil||prop===coil2)?0.85:0.9);const P=Lw(c,dx,dy,dz);prop.position.copy(P);prop.rotation.set(0,c.root.rotation.y,rz);
+function holdProp(c,prop,dx=0,dy=1.0,dz=0.58,rz=0){prop.visible=true;prop.scale.setScalar(prop===cableSeg?0.72:(prop===bundle||prop===bundle2)?0.85:prop===deckMat?0.82:(prop===coil||prop===coil2)?0.85:0.9);const P=Lw(c,dx,dy,dz);prop.position.copy(P);prop.rotation.set(0,c.root.rotation.y,rz);
  const hw=prop===cableSeg?0.46:prop===deckMat?0.44:(prop===bundle||prop===bundle2)?0.24:(prop===coil||prop===coil2)?0.36:0.20;
  arm(c,'Left',P.clone().add(dirW(c,1,0,0).multiplyScalar(hw)),dirW(c,0.4,-1,0.4));
  arm(c,'Right',P.clone().add(dirW(c,-1,0,0).multiplyScalar(hw)),dirW(c,-0.4,-1,0.4))}
