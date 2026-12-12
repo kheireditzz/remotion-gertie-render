@@ -263,15 +263,16 @@ const camp=new THREE.Group();camp.position.x=-40;scene.add(camp);
  for(let i=0;i<24;i++){const r=mesh(new THREE.DodecahedronGeometry(0.13+rnd()*0.34),M.red,-10+rnd()*20,0.13,-2.6+rnd()*6,camp);r.scale.y=0.6}}
 // camera + shots (elias=Jane hero, cur=Leo doubter)
 let focus=V(0,1,0),dofAp=0.004,camDist=5,shadowR=10,bangAt=null,cardAt=null;
-function look(p,tg,fov=45,roll=0){camera.position.copy(p);camera.up.set(0,1,0);camera.lookAt(tg);if(roll)camera.rotateZ(roll);camera.fov=fov;camera.aspect=WW/HH;camera.updateProjectionMatrix();focus=tg.clone();camDist=p.distanceTo(tg)}
+let curRoll=0;function look(p,tg,fov=45,roll=0){curRoll=roll;camera.position.copy(p);camera.up.set(0,1,0);camera.lookAt(tg);if(roll)camera.rotateZ(roll);camera.fov=fov;camera.aspect=WW/HH;camera.updateProjectionMatrix();focus=tg.clone();camDist=p.distanceTo(tg)}
 const SHOTS=[];const shot=(li,fn)=>SHOTS.push({t0:li===0?0:L(li)-0.08,li,fn});
 function prog(t,li){const a=li===0?0:L(li)-0.08,b=li<21?L(li+1)-0.08:DUR;return clamp((t-a)/Math.max(0.1,b-a))}
 function shotDur(li){const a=li===0?0:L(li)-0.08,b=li<21?L(li+1)-0.08:DUR;return Math.max(0.5,b-a)}
 function camCrane(t,li,pa,pb,ta,tb){const u=eio(prog(t,li));dofAp=0.0022;look(vl(pa,pb,u),vl(ta,tb,u),lerp(60,54,u))}
 function camHero(t,li,pa,pb,ta,tb){const u=eio(prog(t,li));dofAp=0.0075;look(vl(pa,pb,u),vl(ta,tb,u),40)}
 function camOTS(t,li,pa,pb,ta,tb){const u=eio(prog(t,li));dofAp=0.008;look(vl(pa,pb,u),vl(ta,tb,u),42)}
-function camSnap(t,li,pa,pb,ta,tb){const u=prog(t,li),s=1-Math.pow(1-clamp(u/0.22),3);dofAp=0.009;look(vl(pa,pb,eio(u)),vl(ta,tb,eio(u)),lerp(52,33,s))}
-function camWhip(t,li,pa,pb,ta,tb){const u=prog(t,li),w0=0.40,w1=w0+0.28/shotDur(li);let w=clamp((u-w0)/(w1-w0));w=w*w*(3-2*w);const k=Math.min(1,w+0.06*eio(u));dofAp=0.006;look(vl(pa,pb,k),vl(ta,tb,k),43,Math.sin(w*Math.PI)*0.05)}
+function camSnap(t,li,pa,pb,ta,tb){const u=prog(t,li),s=1-Math.pow(1-clamp(u/0.22),3);dofAp=0.009;look(vl(pa,pb,eio(u)),vl(ta,tb,eio(u)),lerp(52,33,s)-2.5*eio(u))} // snap TANPA hold
+function camWhip(t,li,pa,pb,ta,tb){const u=prog(t,li),w0=0.40,w1=w0+0.28/shotDur(li);let w=clamp((u-w0)/(w1-w0));w=w*w*(3-2*w);const k=Math.min(1,0.86*w+0.14*(0.35*u+0.65*eio(u)));dofAp=0.006; // whip TANPA hold
+look(vl(pa,pb,k),vl(ta,tb,k),43,Math.sin(w*Math.PI)*0.05)}
 function camDollyZoom(t,li,pa,pb,ta,tb){const u=eio(prog(t,li));dofAp=0.007;look(vl(pa,pb,u),vl(ta,tb,u),lerp(47,32,u),0.055)}
 function hideAll(){ALL.forEach(c=>c.root.visible=false);bangAt=null;cardAt=null;heldBundle.visible=false}
 function duo(x1,z1,x2,z2,ry1,ry2){place(elias,x1,z1,ry1);place(cur,x2,z2,ry2)}
@@ -340,8 +341,63 @@ function cardDraw(t){if(!cardAt)return;const[text,y,sz,colr]=cardAt;const S=WW/1
  og.font=`${sz}px Anton, sans-serif`;og.textAlign='center';og.textBaseline='middle';og.lineJoin='round';og.lineWidth=sz*0.2;og.strokeStyle='#000';og.strokeText(text,0,0);og.fillStyle=colr;og.fillText(text,0,0);og.restore()}
 function bangDraw(t){if(!bangAt)return;const p=bangAt.clone().project(camera);if(p.z>1)return;const x=(p.x+1)/2*WW,y=(1-p.y)/2*HH,S=WW/1080,s=1+0.08*Math.sin(t*30);
  og.save();og.translate(x,y);og.scale(S*s,S*s);og.font='120px Anton, sans-serif';og.textAlign='center';og.textBaseline='middle';og.lineWidth=18;og.strokeStyle='#000';og.strokeText('!',0,0);og.fillStyle='#ffe14d';og.fillText('!',0,0);og.restore()}
+
+// ===== MANDAT 13Des 02:38 (Kondo): pembicara BESAR medium-closeup wajah/lip-sync utuh +
+// kamera bergerak terus tanpa diam sedikit pun; whip/snap TANPA hold. Lapisan akhir kamera:
+// dialog -> reframe ke pembicara (push-in/orbit/whip-orbit/snap-zoom, wajah ke kamera);
+// narator -> gerakan desain shot (crane/ECU/dolly) + drift kontinu anti-plateau.
+const CHARMAP={elias:elias,cur:cur},WHIPLI=[4, 10, 13, 16],SNAPLI=[2, 5, 11, 14, 18];
+function applyMandate(t,li){
+ const u=prog(t,li),eu=0.35*u+0.65*eio(u),sp=SPEAKER[li];
+ if(sp!=='narr'&&CHARMAP[sp]&&CHARMAP[sp].root.visible){
+  const c=CHARMAP[sp];c.root.updateMatrixWorld(true);
+  const p=c.root.position.clone(),head=headC(c);
+  const dir=camera.position.clone().sub(p);dir.y=0;
+  if(dir.lengthSq()<0.01)dir.set(0,0,1);dir.normalize();
+  let az=Math.atan2(dir.x,dir.z);const side=(li%2?1:-1);
+  az+=side*0.10*(eu-0.5);
+  let roll=0.012*Math.sin(u*Math.PI*2+li);
+  const el=t-(li===0?0:L(li)-0.08);
+  if(WHIPLI.includes(li)){const dur=(li<21?L(li+1)-0.08:DUR)-(li===0?0:L(li)-0.08);
+   const w=ease((el-dur*0.38)/0.28);az+=side*0.85*(w-0.5);roll+=0.05*Math.sin(w*Math.PI);}
+  let D=lerp(4.15,3.75,eu),fov=lerp(44,41.5,eu);
+  if(SNAPLI.includes(li)){const s=ease(el/0.25);fov=lerp(52,39,s)-2.5*eu;D=lerp(4.35,3.85,eu);}
+  const ty=p.y+(head.y-p.y)*0.62;
+  const target=V(p.x,ty,p.z);
+  const camY=lerp(p.y+1.15,p.y+1.32,eu);
+  const pos=V(p.x+Math.sin(az)*D,camY,p.z+Math.cos(az)*D);
+  c.root.rotation.y=Math.atan2(pos.x-p.x,pos.z-p.z);c.root.updateMatrixWorld(true);
+  look(pos,target,fov,roll);
+ }else{
+  const right=V(1,0,0).applyQuaternion(camera.quaternion);right.y=0;
+  if(right.lengthSq()<0.01)right.set(1,0,0);right.normalize();
+  const drift=right.multiplyScalar(0.14*(eu-0.5));drift.y=0.05*(eu-0.5);
+  const pos=camera.position.clone().add(drift);
+  const tg=focus.clone().add(drift.clone().multiplyScalar(0.55));
+  look(pos,tg,Math.max(28,camera.fov-1.2*eu),curRoll+0.008*Math.sin(u*Math.PI*2+li));
+ }
+}
+window.__audit=t=>{let i=0;for(let k=0;k<SHOTS.length;k++)if(t>=SHOTS[k].t0)i=k;
+ SHOTS[i].fn(t);applyMandate(t,i);
+ camera.updateMatrixWorld(true);const li=i,sp=SPEAKER[li];let spk=null;
+ if(sp!=='narr'&&CHARMAP[sp]&&CHARMAP[sp].root.visible){const c=CHARMAP[sp];c.root.updateMatrixWorld(true);
+  const box=new THREE.Box3().setFromObject(c.root),pts=[];
+  for(const x of[box.min.x,box.max.x])for(const y of[box.min.y,box.max.y])for(const z of[box.min.z,box.max.z]){
+   const v=V(x,y,z).project(camera);pts.push([(v.x+1)/2,(1-v.y)/2]);}
+  const head=headC(c),hr=0.3*c.root.scale.x;
+  const right=V(1,0,0).applyQuaternion(camera.quaternion);
+  const hp=[head.clone().addScaledVector(right,-hr),head.clone().addScaledVector(right,hr),
+   head.clone().add(V(0,hr,0)),head.clone().add(V(0,-hr,0))].map(v=>{const q=v.project(camera);return[(q.x+1)/2,(1-q.y)/2];});
+  spk={body_h:Math.max(...pts.map(p=>p[1]))-Math.min(...pts.map(p=>p[1])),
+   body_y:[Math.min(...pts.map(p=>p[1])),Math.max(...pts.map(p=>p[1]))],
+   face_w:Math.abs(hp[1][0]-hp[0][0]),
+   face_x:[Math.min(hp[0][0],hp[1][0]),Math.max(hp[0][0],hp[1][0])],
+   face_y:[Math.min(hp[2][1],hp[3][1]),Math.max(hp[2][1],hp[3][1])],
+   head_y:head.y,box_h:box.max.y-box.min.y,head_pos:head.toArray(),root_pos:c.root.position.toArray(),root_ry:c.root.rotation.y,head_dir:c.head.getWorldDirection(new THREE.Vector3()).toArray()};}
+ return{t,li,sp,pos:camera.position.toArray(),target:focus.toArray(),fov:camera.fov,roll:curRoll,spk};};
+
 function render(t){
- let i=0;for(let k=0;k<SHOTS.length;k++)if(t>=SHOTS[k].t0)i=k;SHOTS[i].fn(t);
+ let i=0;for(let k=0;k<SHOTS.length;k++)if(t>=SHOTS[k].t0)i=k;SHOTS[i].fn(t);applyMandate(t,i);
  const li=lineAt(t),sp=SPEAKER[li];
  if(talking(li,t)){if(sp==='elias'&&elias.root.visible)face(elias,'talk');if(sp==='cur'&&cur.root.visible)face(cur,'talk')}
  ALL.forEach(c=>{if(c.root.visible)SR.updateLimbs(c)});
