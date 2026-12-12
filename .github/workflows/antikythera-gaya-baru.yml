@@ -1,0 +1,80 @@
+# Render antikythera Video 165 GAYA BARU claude-3d-animated-shorts (three.js stickrig, 1080x1920 30fps, 58.77dtk, 24 chunk 2.5dtk + stitch ffmpeg + audio-antikythera/mix.wav stereo -14 LUFS). Caption Anton bakar di canvas engine.
+name: Render Antikythera GayaBaru 1080p
+on:
+  workflow_dispatch:
+jobs:
+  render:
+    name: Render antikythera chunk ${{ matrix.chunk }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+      fail-fast: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: antikythera-engine/package-lock.json
+      - name: Install engine deps + ffmpeg
+        working-directory: antikythera-engine
+        run: |
+          npm ci --no-audit --no-fund
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          ffmpeg -version | head -1
+          which google-chrome chromium chromium-browser google-chrome-stable 2>/dev/null || true
+      - name: Render chunk
+        working-directory: antikythera-engine
+        env:
+          CHUNK: ${{ matrix.chunk }}
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          export T0=$(awk "BEGIN{print $CHUNK * 2.5}")
+          export T1=$(awk "BEGIN{print $CHUNK * 2.5 + 2.5}")
+          if [ "$CHUNK" -eq 23 ]; then export T1=58.77; fi
+          echo "chunk $CHUNK T0=$T0 T1=$T1"
+          timeout 2700 node render.cjs out/chunk-$CHUNK.mp4 1080 1920 30
+          ls -lh out/
+      - name: Upload chunk
+        uses: actions/upload-artifact@v4
+        with:
+          name: antikythera-chunk-${{ matrix.chunk }}
+          path: antikythera-engine/out/chunk-${{ matrix.chunk }}.mp4
+          retention-days: 2
+  stitch:
+    name: Jahit antikythera 1080p
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          ffmpeg -version | head -1
+      - name: Download chunk
+        uses: actions/download-artifact@v4
+        with:
+          pattern: antikythera-chunk-*
+          path: chunks
+      - name: Jahit video + mux audio
+        run: |
+          : > concat.txt
+          for i in $(seq 0 23); do
+            f="chunks/antikythera-chunk-$i/chunk-$i.mp4"
+            [ -f "$f" ] && echo "file '$f'" >> concat.txt
+          done
+          cat concat.txt
+          ffmpeg -v error -y -f concat -safe 0 -i concat.txt -c copy stitched.mp4
+          ffmpeg -v error -y -i stitched.mp4 -i audio-antikythera/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -ar 48000 -ac 2 -shortest -movflags +faststart antikythera-1080p.mp4
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate,sample_rate,channels -of default=noprint_wrappers=1 antikythera-1080p.mp4
+      - name: Upload final
+        uses: actions/upload-artifact@v4
+        with:
+          name: antikythera-1080p
+          path: antikythera-1080p.mp4
+          retention-days: 3
