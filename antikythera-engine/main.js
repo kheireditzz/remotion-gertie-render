@@ -28,7 +28,7 @@ scene.fog=new THREE.Fog('#93a9ba',30,110);
 const camera=new THREE.PerspectiveCamera(45,WW/HH,0.03,400);
 const hemi=new THREE.HemisphereLight('#cfe2f5','#8a7350',1.55);scene.add(hemi);
 const sun=new THREE.DirectionalLight('#ffd29a',4.4);sun.castShadow=true;
-sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-0.0005;sun.shadow.normalBias=0.02;scene.add(sun,sun.target);
+sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=0.03;sun.shadow.radius=4;scene.add(sun,sun.target);
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
@@ -121,7 +121,7 @@ function device(x,y,z,parent,scale=1,open=true){const g=new THREE.Group();g.posi
  gear(0.3,18,M.bronze,-0.42,0.95,0.3,g,0.9,0.05);gear(0.22,14,M.gold,0.45,0.92,0.3,g,-1.3,0.045);gear(0.17,12,M.bronze2,0.05,0.9,0.32,g,1.7,0.04);
  if(open){const door=new THREE.Group();door.position.set(-0.68,0.9,0.24);door.rotation.y=-1.95;g.add(door);
   box(1.3,1.72,0.06,M.wood,0.65,0,0,door);const ins=box(1.1,1.5,0.03,M.dial,0.65,0,0.05,door);}
- const crank=new THREE.Group();crank.position.set(0.74,0.9,0.1);g.add(crank);
+ const crank=new THREE.Group();crank.position.set(0.74,0.62,0.1);g.add(crank);
  cyl(0.045,0.045,0.34,M.metal,0.14,0,0,crank,10).rotation.z=Math.PI/2;
  box(0.06,0.3,0.06,M.wood2,0.3,-0.12,0.04,crank);cyl(0.06,0.06,0.44,M.wood,0.3,-0.26,0.16,crank,12).rotation.x=Math.PI/2;
  animGears.push({g:crank,speed:1.4,axis:'x'});
@@ -360,12 +360,12 @@ shot(3,t=>{hideAll();duo(38.6,0.9,40.9,0.1,0.55,-0.75);idle(elias,t);idle(cur,t)
  camMove(t,3,V(40.2,3.0,7.4),V(40.1,2.3,5.7),V(40,1.2,-2.4),V(40,1.25,-2.6),50);shadowR=14});
 shot(4,t=>{hideAll();duo(-1.3,-0.9,0.75,-0.4,0.55,-0.85);idle(elias,t);idle(cur,t);face(cur,'smug');face(elias,'calm');wave(cur,t);
  camMove(t,4,V(-2.4,1.7,3.4),V(-1.9,1.6,2.8),V(0,1.45,-1.4),V(-0.1,1.45,-1.5),44);shadowR=10});
-shot(5,t=>{hideAll();place(elias,0.82,-1.02,-2.2);idle(elias,t);face(elias,'grin');
+shot(5,t=>{hideAll();place(elias,0.5,-1.18,-2.2);idle(elias,t);face(elias,'grin');
  const a=t*1.4,gy=-0.26*Math.cos(a)-0.16*Math.sin(a),gz=-0.26*Math.sin(a)+0.16*Math.cos(a);
- const cp=V(1.04,0.9+gy,0.1+gz).multiplyScalar(0.88).applyAxisAngle(V(0,1,0),-0.55).add(V(-0.45,1.0,-2.3));
+ const cp=V(1.04,0.62+gy,0.1+gz).multiplyScalar(0.88).applyAxisAngle(V(0,1,0),-0.55).add(V(-0.45,1.0,-2.3));
  arm(elias,'Right',cp,dirW(elias,-1,-0.4,0.2));arm(elias,'Left',V(0.45,1.12,-1.25));
  place(cur,-1.9,-1.3,0.7);idle(cur,t);face(cur,'wide');
- camMove(t,5,V(4.3,1.9,-1.55),V(3.95,1.85,-1.5),V(0.3,1.35,-1.6),V(0.25,1.37,-1.62),42);shadowR=8});
+ camMove(t,5,V(3.1,2.0,0.9),V(2.8,1.95,0.45),V(0.15,1.3,-1.55),V(0.1,1.32,-1.58),44);shadowR=8});
 shot(6,t=>{hideAll();duo(-41.7,-0.7,-38.6,-1.1,0.6,-0.7);idle(elias,t);idle(cur,t);face(elias,'grin');face(cur,'wide');pointAt(elias,V(-40,2.2,-2.7));
  crowd.slice(0,4).forEach((c,i)=>{place(c,-43.2+i*1.6,-4.6-(i%2)*0.7,0.25);idle(c,t);face(c,'calm')});
  camMove(t,6,V(-40,2.9,7.2),V(-40,2.3,5.6),V(-40,1.5,-2.4),V(-40,1.55,-2.6),50);shadowR=14});
@@ -421,7 +421,7 @@ function cardDraw(t){if(!cardAt)return;const[text,y,sz,colr]=cardAt;const S=WW/1
 function bangDraw(t){if(!bangAt)return;const p=bangAt.clone().project(camera);if(p.z>1)return;const x=(p.x+1)/2*WW,y=(1-p.y)/2*HH,S=WW/1080,s=1+0.08*Math.sin(t*30);
  og.save();og.translate(x,y);og.scale(S*s,S*s);og.font='120px Anton, sans-serif';og.textAlign='center';og.textBaseline='middle';og.lineWidth=18;og.strokeStyle='#000';og.strokeText('!',0,0);og.fillStyle='#ffe14d';og.fillText('!',0,0);og.restore()}
 function render(t){
- let i=0;for(let k=0;k<SHOTS.length;k++)if(t>=SHOTS[k].t0)i=k;SHOTS[i].fn(t);director(t,i);dialogueFrame(t,i);if(window.__auditOnly){window.__lastAudit=auditState(t,i);return ''}
+ let i=0;for(let k=0;k<SHOTS.length;k++)if(t>=SHOTS[k].t0)i=k;SHOTS[i].fn(t);director(t,i);if(i!==5)dialogueFrame(t,i); /*PERBAIKAN 13Des: shot engkol ECU aksi, bukan closeup dialog*/if(window.__auditOnly){window.__lastAudit=auditState(t,i);return ''}
  const li=lineAt(t),sp=SPEAKER[li];
  if(talking(li,t)){if(sp==='elias'&&elias.root.visible)face(elias,'talk');if(sp==='cur'&&cur.root.visible)face(cur,'talk')}
  ALL.forEach(c=>SR.updateLimbs(c)); /*PERBAIKAN 13Des: noodle tube karakter tersembunyi harus ikut hilang*/
@@ -430,7 +430,8 @@ function render(t){
  bubbles.forEach(o=>{o.b.position.y=0.3+((o.y0+t*o.sp)%6.2)});
  planets.forEach(o=>{const a=t*o.sp+o.ph;o.b.position.set(Math.cos(a)*o.r,Math.sin(a)*o.r*0.32,Math.sin(a)*o.r*0.55)});
  if(window.__moon)window.__moon.position.x=0.28+Math.sin(t*0.45)*0.22;
- const f=focus.clone();sun.target.position.copy(f);sun.position.copy(f).addScaledVector(SUNDIR,55);
+ const f=focus.clone();const texel=(2*shadowR)/4096;f.x=Math.round(f.x/texel)*texel;f.y=Math.round(f.y/texel)*texel;f.z=Math.round(f.z/texel)*texel; // texel snap: shadow edges must not crawl
+ sun.target.position.copy(f);sun.position.copy(f).addScaledVector(SUNDIR,55);
  const sc=sun.shadow.camera;sc.left=sc.bottom=-shadowR;sc.right=sc.top=shadowR;sc.near=1;sc.far=130;sc.updateProjectionMatrix();
  U.uTime.value=t;post.render();
  og.clearRect(0,0,WW,HH);og.drawImage(canvas,0,0);
