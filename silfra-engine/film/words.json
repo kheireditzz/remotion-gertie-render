@@ -1,0 +1,1547 @@
+[
+ {
+  "w": "You",
+  "start": 0.05,
+  "end": 0.17
+ },
+ {
+  "w": "can",
+  "start": 0.17,
+  "end": 0.25
+ },
+ {
+  "w": "swim",
+  "start": 0.25,
+  "end": 0.49
+ },
+ {
+  "w": "between",
+  "start": 0.49,
+  "end": 0.69
+ },
+ {
+  "w": "two",
+  "start": 0.69,
+  "end": 1.01
+ },
+ {
+  "w": "continents",
+  "start": 1.01,
+  "end": 1.39
+ },
+ {
+  "w": "right",
+  "start": 1.39,
+  "end": 1.73
+ },
+ {
+  "w": "here!",
+  "start": 1.73,
+  "end": 1.97
+ },
+ {
+  "w": "Swim",
+  "start": 2.292,
+  "end": 2.592
+ },
+ {
+  "w": "between",
+  "start": 2.592,
+  "end": 2.792
+ },
+ {
+  "w": "continents?",
+  "start": 2.792,
+  "end": 3.232
+ },
+ {
+  "w": "Continents",
+  "start": 3.572,
+  "end": 3.852
+ },
+ {
+  "w": "do",
+  "start": 3.852,
+  "end": 4.132
+ },
+ {
+  "w": "not",
+  "start": 4.132,
+  "end": 4.372
+ },
+ {
+  "w": "have",
+  "start": 4.372,
+  "end": 4.572
+ },
+ {
+  "w": "swimming",
+  "start": 4.572,
+  "end": 4.792
+ },
+ {
+  "w": "pools!",
+  "start": 4.792,
+  "end": 4.992
+ },
+ {
+  "w": "Because",
+  "start": 5.264,
+  "end": 5.444
+ },
+ {
+  "w": "this",
+  "start": 5.444,
+  "end": 5.644
+ },
+ {
+  "w": "crack",
+  "start": 5.644,
+  "end": 5.864
+ },
+ {
+  "w": "sits",
+  "start": 5.864,
+  "end": 6.124
+ },
+ {
+  "w": "where",
+  "start": 6.124,
+  "end": 6.244
+ },
+ {
+  "w": "tectonic",
+  "start": 6.244,
+  "end": 6.684
+ },
+ {
+  "w": "plates",
+  "start": 6.684,
+  "end": 6.884
+ },
+ {
+  "w": "pull",
+  "start": 6.884,
+  "end": 7.144
+ },
+ {
+  "w": "apart.",
+  "start": 7.144,
+  "end": 7.364
+ },
+ {
+  "w": "In",
+  "start": 7.726,
+  "end": 7.906
+ },
+ {
+  "w": "Iceland's",
+  "start": 7.906,
+  "end": 8.566
+ },
+ {
+  "w": "Thingvellir",
+  "start": 8.566,
+  "end": 8.866
+ },
+ {
+  "w": "National",
+  "start": 8.866,
+  "end": 9.066
+ },
+ {
+  "w": "Park,",
+  "start": 9.066,
+  "end": 9.426
+ },
+ {
+  "w": "Silfra",
+  "start": 9.586,
+  "end": 9.726
+ },
+ {
+  "w": "fissure",
+  "start": 9.726,
+  "end": 10.026
+ },
+ {
+  "w": "holds",
+  "start": 10.026,
+  "end": 10.366
+ },
+ {
+  "w": "glacial",
+  "start": 10.366,
+  "end": 10.786
+ },
+ {
+  "w": "water.",
+  "start": 10.786,
+  "end": 11.046
+ },
+ {
+  "w": "Wait,",
+  "start": 11.328,
+  "end": 11.488
+ },
+ {
+  "w": "the",
+  "start": 11.688,
+  "end": 11.768
+ },
+ {
+  "w": "ground",
+  "start": 11.768,
+  "end": 12.008
+ },
+ {
+  "w": "is",
+  "start": 12.008,
+  "end": 12.228
+ },
+ {
+  "w": "literally",
+  "start": 12.228,
+  "end": 12.728
+ },
+ {
+  "w": "tearing",
+  "start": 12.728,
+  "end": 13.248
+ },
+ {
+  "w": "open",
+  "start": 13.248,
+  "end": 13.588
+ },
+ {
+  "w": "under",
+  "start": 13.588,
+  "end": 13.808
+ },
+ {
+  "w": "us?",
+  "start": 13.808,
+  "end": 13.988
+ },
+ {
+  "w": "Slowly,",
+  "start": 14.287,
+  "end": 14.567
+ },
+ {
+  "w": "Leo.",
+  "start": 14.567,
+  "end": 14.807
+ },
+ {
+  "w": "About",
+  "start": 15.007,
+  "end": 15.487
+ },
+ {
+  "w": "two",
+  "start": 15.487,
+  "end": 15.697
+ },
+ {
+  "w": "centimetres",
+  "start": 15.697,
+  "end": 15.907
+ },
+ {
+  "w": "every",
+  "start": 15.907,
+  "end": 16.407
+ },
+ {
+  "w": "single",
+  "start": 16.407,
+  "end": 16.707
+ },
+ {
+  "w": "year.",
+  "start": 16.707,
+  "end": 16.947
+ },
+ {
+  "w": "North",
+  "start": 17.174,
+  "end": 17.354
+ },
+ {
+  "w": "American",
+  "start": 17.354,
+  "end": 17.654
+ },
+ {
+  "w": "and",
+  "start": 17.654,
+  "end": 17.914
+ },
+ {
+  "w": "Eurasian",
+  "start": 17.914,
+  "end": 18.254
+ },
+ {
+  "w": "plates",
+  "start": 18.254,
+  "end": 18.514
+ },
+ {
+  "w": "drift",
+  "start": 18.514,
+  "end": 18.754
+ },
+ {
+  "w": "apart",
+  "start": 18.754,
+  "end": 19.094
+ },
+ {
+  "w": "across",
+  "start": 19.094,
+  "end": 19.394
+ },
+ {
+  "w": "this",
+  "start": 19.394,
+  "end": 19.574
+ },
+ {
+  "w": "rift.",
+  "start": 19.574,
+  "end": 19.734
+ },
+ {
+  "w": "Two",
+  "start": 19.961,
+  "end": 20.161
+ },
+ {
+  "w": "centimetres?",
+  "start": 20.161,
+  "end": 20.881
+ },
+ {
+  "w": "My",
+  "start": 21.041,
+  "end": 21.181
+ },
+ {
+  "w": "fingernails",
+  "start": 21.181,
+  "end": 21.761
+ },
+ {
+  "w": "grow",
+  "start": 21.761,
+  "end": 21.901
+ },
+ {
+  "w": "faster",
+  "start": 21.901,
+  "end": 22.261
+ },
+ {
+  "w": "than",
+  "start": 22.261,
+  "end": 22.441
+ },
+ {
+  "w": "that!",
+  "start": 22.441,
+  "end": 22.621
+ },
+ {
+  "w": "Exactly.",
+  "start": 22.981,
+  "end": 23.381
+ },
+ {
+  "w": "Geology",
+  "start": 23.621,
+  "end": 23.881
+ },
+ {
+  "w": "moves",
+  "start": 23.881,
+  "end": 24.081
+ },
+ {
+  "w": "slowly,",
+  "start": 24.081,
+  "end": 24.441
+ },
+ {
+  "w": "but",
+  "start": 24.721,
+  "end": 24.821
+ },
+ {
+  "w": "it",
+  "start": 24.821,
+  "end": 25.081
+ },
+ {
+  "w": "never",
+  "start": 25.081,
+  "end": 25.421
+ },
+ {
+  "w": "stops.",
+  "start": 25.421,
+  "end": 25.701
+ },
+ {
+  "w": "Silfra",
+  "start": 26.128,
+  "end": 26.468
+ },
+ {
+  "w": "is",
+  "start": 26.468,
+  "end": 26.648
+ },
+ {
+  "w": "one",
+  "start": 26.648,
+  "end": 26.888
+ },
+ {
+  "w": "fissure",
+  "start": 26.888,
+  "end": 27.168
+ },
+ {
+  "w": "inside",
+  "start": 27.168,
+  "end": 27.508
+ },
+ {
+  "w": "a",
+  "start": 27.508,
+  "end": 27.688
+ },
+ {
+  "w": "five-kilometre-wide",
+  "start": 27.688,
+  "end": 28.528
+ },
+ {
+  "w": "rift",
+  "start": 28.528,
+  "end": 28.768
+ },
+ {
+  "w": "zone.",
+  "start": 28.768,
+  "end": 28.928
+ },
+ {
+  "w": "So",
+  "start": 29.235,
+  "end": 29.435
+ },
+ {
+  "w": "my",
+  "start": 29.435,
+  "end": 29.815
+ },
+ {
+  "w": "hands",
+  "start": 29.815,
+  "end": 30.075
+ },
+ {
+  "w": "are",
+  "start": 30.075,
+  "end": 30.195
+ },
+ {
+  "w": "not",
+  "start": 30.195,
+  "end": 30.415
+ },
+ {
+  "w": "touching",
+  "start": 30.415,
+  "end": 30.815
+ },
+ {
+  "w": "two",
+  "start": 30.815,
+  "end": 31.235
+ },
+ {
+  "w": "whole",
+  "start": 31.235,
+  "end": 31.515
+ },
+ {
+  "w": "continents?",
+  "start": 31.515,
+  "end": 31.835
+ },
+ {
+  "w": "Not",
+  "start": 32.296,
+  "end": 32.576
+ },
+ {
+  "w": "exactly.",
+  "start": 32.576,
+  "end": 32.936
+ },
+ {
+  "w": "You",
+  "start": 33.136,
+  "end": 33.216
+ },
+ {
+  "w": "float",
+  "start": 33.216,
+  "end": 33.496
+ },
+ {
+  "w": "inside",
+  "start": 33.496,
+  "end": 33.856
+ },
+ {
+  "w": "the",
+  "start": 33.856,
+  "end": 34.076
+ },
+ {
+  "w": "widening",
+  "start": 34.076,
+  "end": 34.616
+ },
+ {
+  "w": "boundary",
+  "start": 34.616,
+  "end": 34.896
+ },
+ {
+  "w": "zone.",
+  "start": 34.896,
+  "end": 35.176
+ },
+ {
+  "w": "That",
+  "start": 35.48,
+  "end": 35.64
+ },
+ {
+  "w": "crack",
+  "start": 35.64,
+  "end": 35.84
+ },
+ {
+  "w": "opened",
+  "start": 35.84,
+  "end": 36.14
+ },
+ {
+  "w": "through",
+  "start": 36.14,
+  "end": 36.4
+ },
+ {
+  "w": "earthquakes",
+  "start": 36.4,
+  "end": 36.8
+ },
+ {
+  "w": "as",
+  "start": 36.8,
+  "end": 37.06
+ },
+ {
+  "w": "tension",
+  "start": 37.06,
+  "end": 37.36
+ },
+ {
+  "w": "built",
+  "start": 37.36,
+  "end": 37.6
+ },
+ {
+  "w": "underground.",
+  "start": 37.6,
+  "end": 37.88
+ },
+ {
+  "w": "Okay,",
+  "start": 38.252,
+  "end": 38.492
+ },
+ {
+  "w": "but",
+  "start": 38.752,
+  "end": 38.852
+ },
+ {
+  "w": "why",
+  "start": 38.852,
+  "end": 39.312
+ },
+ {
+  "w": "is",
+  "start": 39.312,
+  "end": 39.492
+ },
+ {
+  "w": "this",
+  "start": 39.492,
+  "end": 39.612
+ },
+ {
+  "w": "water",
+  "start": 39.612,
+  "end": 39.852
+ },
+ {
+  "w": "so",
+  "start": 39.852,
+  "end": 40.332
+ },
+ {
+  "w": "impossibly",
+  "start": 40.332,
+  "end": 41.152
+ },
+ {
+  "w": "blue?",
+  "start": 41.152,
+  "end": 41.392
+ },
+ {
+  "w": "Because",
+  "start": 41.713,
+  "end": 41.953
+ },
+ {
+  "w": "glacier",
+  "start": 41.953,
+  "end": 42.413
+ },
+ {
+  "w": "water",
+  "start": 42.413,
+  "end": 42.713
+ },
+ {
+  "w": "filtered",
+  "start": 42.713,
+  "end": 42.993
+ },
+ {
+  "w": "through",
+  "start": 42.993,
+  "end": 43.233
+ },
+ {
+  "w": "porous",
+  "start": 43.233,
+  "end": 43.673
+ },
+ {
+  "w": "lava",
+  "start": 43.673,
+  "end": 43.913
+ },
+ {
+  "w": "for",
+  "start": 43.913,
+  "end": 44.153
+ },
+ {
+  "w": "decades.",
+  "start": 44.153,
+  "end": 44.433
+ },
+ {
+  "w": "Meltwater",
+  "start": 44.949,
+  "end": 45.269
+ },
+ {
+  "w": "travels",
+  "start": 45.269,
+  "end": 45.529
+ },
+ {
+  "w": "from",
+  "start": 45.529,
+  "end": 45.789
+ },
+ {
+  "w": "Langjokull",
+  "start": 45.789,
+  "end": 46.649
+ },
+ {
+  "w": "glacier,",
+  "start": 46.829,
+  "end": 46.876
+ },
+ {
+  "w": "roughly",
+  "start": 46.876,
+  "end": 46.922
+ },
+ {
+  "w": "fifty",
+  "start": 46.922,
+  "end": 46.969
+ },
+ {
+  "w": "kilometres",
+  "start": 46.969,
+  "end": 47.689
+ },
+ {
+  "w": "away.",
+  "start": 47.689,
+  "end": 47.909
+ },
+ {
+  "w": "Fifty",
+  "start": 48.204,
+  "end": 48.464
+ },
+ {
+  "w": "kilometres",
+  "start": 48.464,
+  "end": 48.804
+ },
+ {
+  "w": "underground?",
+  "start": 48.804,
+  "end": 49.324
+ },
+ {
+  "w": "That",
+  "start": 49.624,
+  "end": 49.704
+ },
+ {
+  "w": "is",
+  "start": 49.704,
+  "end": 49.864
+ },
+ {
+  "w": "nature's",
+  "start": 49.864,
+  "end": 50.404
+ },
+ {
+  "w": "giant",
+  "start": 50.404,
+  "end": 50.744
+ },
+ {
+  "w": "water",
+  "start": 50.744,
+  "end": 51.044
+ },
+ {
+  "w": "filter!",
+  "start": 51.044,
+  "end": 51.364
+ },
+ {
+  "w": "Thirty",
+  "start": 51.666,
+  "end": 52.046
+ },
+ {
+  "w": "to",
+  "start": 52.046,
+  "end": 52.199
+ },
+ {
+  "w": "one",
+  "start": 52.199,
+  "end": 52.353
+ },
+ {
+  "w": "hundred",
+  "start": 52.353,
+  "end": 52.506
+ },
+ {
+  "w": "years",
+  "start": 52.506,
+  "end": 52.706
+ },
+ {
+  "w": "underground",
+  "start": 52.706,
+  "end": 53.106
+ },
+ {
+  "w": "removes",
+  "start": 53.106,
+  "end": 53.386
+ },
+ {
+  "w": "almost",
+  "start": 53.386,
+  "end": 53.786
+ },
+ {
+  "w": "every",
+  "start": 53.786,
+  "end": 54.126
+ },
+ {
+  "w": "particle.",
+  "start": 54.126,
+  "end": 54.426
+ },
+ {
+  "w": "Visibility",
+  "start": 54.733,
+  "end": 55.133
+ },
+ {
+  "w": "can",
+  "start": 55.133,
+  "end": 55.273
+ },
+ {
+  "w": "reach",
+  "start": 55.273,
+  "end": 55.413
+ },
+ {
+  "w": "about",
+  "start": 55.413,
+  "end": 56.273
+ },
+ {
+  "w": "one",
+  "start": 56.273,
+  "end": 56.36
+ },
+ {
+  "w": "hundred",
+  "start": 56.36,
+  "end": 56.446
+ },
+ {
+  "w": "metres",
+  "start": 56.446,
+  "end": 56.533
+ },
+ {
+  "w": "underwater",
+  "start": 56.533,
+  "end": 56.973
+ },
+ {
+  "w": "here.",
+  "start": 56.973,
+  "end": 57.173
+ },
+ {
+  "w": "One",
+  "start": 57.401,
+  "end": 57.611
+ },
+ {
+  "w": "hundred",
+  "start": 57.611,
+  "end": 57.821
+ },
+ {
+  "w": "metres?",
+  "start": 57.821,
+  "end": 58.461
+ },
+ {
+  "w": "I",
+  "start": 58.461,
+  "end": 58.561
+ },
+ {
+  "w": "can",
+  "start": 58.561,
+  "end": 58.601
+ },
+ {
+  "w": "barely",
+  "start": 58.601,
+  "end": 58.921
+ },
+ {
+  "w": "see",
+  "start": 58.921,
+  "end": 59.141
+ },
+ {
+  "w": "my",
+  "start": 59.141,
+  "end": 59.341
+ },
+ {
+  "w": "own",
+  "start": 59.341,
+  "end": 59.521
+ },
+ {
+  "w": "fins!",
+  "start": 59.521,
+  "end": 59.861
+ },
+ {
+  "w": "Look",
+  "start": 60.356,
+  "end": 60.556
+ },
+ {
+  "w": "down.",
+  "start": 60.556,
+  "end": 60.796
+ },
+ {
+  "w": "The",
+  "start": 60.976,
+  "end": 61.096
+ },
+ {
+  "w": "cathedral",
+  "start": 61.096,
+  "end": 61.456
+ },
+ {
+  "w": "walls",
+  "start": 61.456,
+  "end": 61.816
+ },
+ {
+  "w": "seem",
+  "start": 61.816,
+  "end": 62.016
+ },
+ {
+  "w": "to",
+  "start": 62.016,
+  "end": 62.176
+ },
+ {
+  "w": "float",
+  "start": 62.176,
+  "end": 62.496
+ },
+ {
+  "w": "in",
+  "start": 62.496,
+  "end": 62.716
+ },
+ {
+  "w": "air.",
+  "start": 62.716,
+  "end": 62.896
+ },
+ {
+  "w": "Big",
+  "start": 63.207,
+  "end": 63.387
+ },
+ {
+  "w": "Crack,",
+  "start": 63.387,
+  "end": 63.747
+ },
+ {
+  "w": "Silfra",
+  "start": 63.887,
+  "end": 64.047
+ },
+ {
+  "w": "Hall,",
+  "start": 64.047,
+  "end": 64.267
+ },
+ {
+  "w": "Cathedral,",
+  "start": 64.467,
+  "end": 64.807
+ },
+ {
+  "w": "then",
+  "start": 65.187,
+  "end": 65.247
+ },
+ {
+  "w": "Lagoon",
+  "start": 65.247,
+  "end": 65.647
+ },
+ {
+  "w": "form",
+  "start": 65.647,
+  "end": 65.827
+ },
+ {
+  "w": "the",
+  "start": 65.827,
+  "end": 65.947
+ },
+ {
+  "w": "route.",
+  "start": 65.947,
+  "end": 66.107
+ },
+ {
+  "w": "And",
+  "start": 66.335,
+  "end": 66.655
+ },
+ {
+  "w": "the",
+  "start": 66.655,
+  "end": 66.795
+ },
+ {
+  "w": "water",
+  "start": 66.795,
+  "end": 67.055
+ },
+ {
+  "w": "temperature?",
+  "start": 67.055,
+  "end": 67.495
+ },
+ {
+  "w": "Please",
+  "start": 67.695,
+  "end": 67.855
+ },
+ {
+  "w": "say",
+  "start": 67.855,
+  "end": 68.055
+ },
+ {
+  "w": "tropical,",
+  "start": 68.055,
+  "end": 68.555
+ },
+ {
+  "w": "Freya.",
+  "start": 68.555,
+  "end": 68.915
+ },
+ {
+  "w": "Two",
+  "start": 69.201,
+  "end": 69.361
+ },
+ {
+  "w": "to",
+  "start": 69.361,
+  "end": 69.441
+ },
+ {
+  "w": "four",
+  "start": 69.441,
+  "end": 69.601
+ },
+ {
+  "w": "degrees",
+  "start": 69.601,
+  "end": 69.781
+ },
+ {
+  "w": "Celsius,",
+  "start": 69.781,
+  "end": 70.121
+ },
+ {
+  "w": "every",
+  "start": 70.121,
+  "end": 70.501
+ },
+ {
+  "w": "day,",
+  "start": 70.501,
+  "end": 70.701
+ },
+ {
+  "w": "all",
+  "start": 70.701,
+  "end": 71.021
+ },
+ {
+  "w": "year.",
+  "start": 71.021,
+  "end": 71.201
+ },
+ {
+  "w": "A",
+  "start": 71.51,
+  "end": 71.72
+ },
+ {
+  "w": "sealed",
+  "start": 71.72,
+  "end": 71.93
+ },
+ {
+  "w": "drysuit,",
+  "start": 71.93,
+  "end": 72.31
+ },
+ {
+  "w": "hood,",
+  "start": 72.31,
+  "end": 72.59
+ },
+ {
+  "w": "and",
+  "start": 72.59,
+  "end": 72.73
+ },
+ {
+  "w": "gloves",
+  "start": 72.73,
+  "end": 72.93
+ },
+ {
+  "w": "keep",
+  "start": 72.93,
+  "end": 73.17
+ },
+ {
+  "w": "snorkellers",
+  "start": 73.17,
+  "end": 73.61
+ },
+ {
+  "w": "warm",
+  "start": 73.61,
+  "end": 73.79
+ },
+ {
+  "w": "and",
+  "start": 73.79,
+  "end": 73.95
+ },
+ {
+  "w": "buoyant.",
+  "start": 73.95,
+  "end": 74.07
+ },
+ {
+  "w": "I",
+  "start": 74.367,
+  "end": 74.487
+ },
+ {
+  "w": "look",
+  "start": 74.487,
+  "end": 74.587
+ },
+ {
+  "w": "like",
+  "start": 74.587,
+  "end": 74.707
+ },
+ {
+  "w": "a",
+  "start": 74.707,
+  "end": 74.827
+ },
+ {
+  "w": "penguin",
+  "start": 74.827,
+  "end": 75.147
+ },
+ {
+  "w": "wearing",
+  "start": 75.147,
+  "end": 75.467
+ },
+ {
+  "w": "a",
+  "start": 75.467,
+  "end": 75.707
+ },
+ {
+  "w": "superhero",
+  "start": 75.707,
+  "end": 76.247
+ },
+ {
+  "w": "costume!",
+  "start": 76.247,
+  "end": 76.647
+ },
+ {
+  "w": "A",
+  "start": 77.017,
+  "end": 77.117
+ },
+ {
+  "w": "warm",
+  "start": 77.117,
+  "end": 77.417
+ },
+ {
+  "w": "penguin.",
+  "start": 77.417,
+  "end": 77.717
+ },
+ {
+  "w": "Only",
+  "start": 77.937,
+  "end": 78.097
+ },
+ {
+  "w": "your",
+  "start": 78.097,
+  "end": 78.237
+ },
+ {
+  "w": "face",
+  "start": 78.237,
+  "end": 78.497
+ },
+ {
+  "w": "really",
+  "start": 78.497,
+  "end": 78.917
+ },
+ {
+  "w": "feels",
+  "start": 78.917,
+  "end": 79.157
+ },
+ {
+  "w": "the",
+  "start": 79.157,
+  "end": 79.297
+ },
+ {
+  "w": "cold.",
+  "start": 79.297,
+  "end": 79.437
+ },
+ {
+  "w": "Licensed",
+  "start": 79.699,
+  "end": 79.999
+ },
+ {
+  "w": "guides",
+  "start": 79.999,
+  "end": 80.199
+ },
+ {
+  "w": "lead",
+  "start": 80.199,
+  "end": 80.439
+ },
+ {
+  "w": "the",
+  "start": 80.439,
+  "end": 80.539
+ },
+ {
+  "w": "route;",
+  "start": 80.539,
+  "end": 80.719
+ },
+ {
+  "w": "nobody",
+  "start": 80.979,
+  "end": 81.299
+ },
+ {
+  "w": "swims",
+  "start": 81.299,
+  "end": 81.619
+ },
+ {
+  "w": "Silfra",
+  "start": 81.619,
+  "end": 81.959
+ },
+ {
+  "w": "alone.",
+  "start": 81.959,
+  "end": 82.119
+ },
+ {
+  "w": "Can",
+  "start": 82.409,
+  "end": 82.549
+ },
+ {
+  "w": "I",
+  "start": 82.549,
+  "end": 82.669
+ },
+ {
+  "w": "drink",
+  "start": 82.669,
+  "end": 82.949
+ },
+ {
+  "w": "the",
+  "start": 82.949,
+  "end": 83.089
+ },
+ {
+  "w": "water",
+  "start": 83.089,
+  "end": 83.329
+ },
+ {
+  "w": "between",
+  "start": 83.329,
+  "end": 83.669
+ },
+ {
+  "w": "the",
+  "start": 83.669,
+  "end": 83.929
+ },
+ {
+  "w": "continents",
+  "start": 83.929,
+  "end": 84.229
+ },
+ {
+  "w": "too?",
+  "start": 84.229,
+  "end": 84.529
+ },
+ {
+  "w": "Guides",
+  "start": 84.878,
+  "end": 85.198
+ },
+ {
+  "w": "say",
+  "start": 85.198,
+  "end": 85.358
+ },
+ {
+  "w": "it",
+  "start": 85.358,
+  "end": 85.498
+ },
+ {
+  "w": "is",
+  "start": 85.498,
+  "end": 85.678
+ },
+ {
+  "w": "exceptionally",
+  "start": 85.678,
+  "end": 86.298
+ },
+ {
+  "w": "pure",
+  "start": 86.298,
+  "end": 86.678
+ },
+ {
+  "w": "glacial",
+  "start": 86.678,
+  "end": 87.138
+ },
+ {
+  "w": "spring",
+  "start": 87.138,
+  "end": 87.438
+ },
+ {
+  "w": "water.",
+  "start": 87.438,
+  "end": 87.718
+ },
+ {
+  "w": "Green",
+  "start": 88.048,
+  "end": 88.268
+ },
+ {
+  "w": "troll-hair",
+  "start": 88.268,
+  "end": 88.708
+ },
+ {
+  "w": "algae",
+  "start": 88.708,
+  "end": 88.948
+ },
+ {
+  "w": "waves",
+  "start": 88.948,
+  "end": 89.208
+ },
+ {
+  "w": "from",
+  "start": 89.208,
+  "end": 89.368
+ },
+ {
+  "w": "rocks",
+  "start": 89.368,
+  "end": 89.648
+ },
+ {
+  "w": "in",
+  "start": 89.648,
+  "end": 89.808
+ },
+ {
+  "w": "the",
+  "start": 89.808,
+  "end": 89.888
+ },
+ {
+  "w": "shallows.",
+  "start": 89.888,
+  "end": 90.188
+ },
+ {
+  "w": "So",
+  "start": 90.474,
+  "end": 90.674
+ },
+ {
+  "w": "continents",
+  "start": 90.974,
+  "end": 91.274
+ },
+ {
+  "w": "drift,",
+  "start": 91.274,
+  "end": 91.634
+ },
+ {
+  "w": "glaciers",
+  "start": 91.894,
+  "end": 92.254
+ },
+ {
+  "w": "filter,",
+  "start": 92.254,
+  "end": 92.534
+ },
+ {
+  "w": "and",
+  "start": 92.534,
+  "end": 92.874
+ },
+ {
+  "w": "I",
+  "start": 92.874,
+  "end": 93.154
+ },
+ {
+  "w": "just",
+  "start": 93.154,
+  "end": 93.274
+ },
+ {
+  "w": "float?",
+  "start": 93.274,
+  "end": 93.474
+ },
+ {
+  "w": "Exactly.",
+  "start": 93.866,
+  "end": 94.186
+ },
+ {
+  "w": "Protect",
+  "start": 94.386,
+  "end": 94.506
+ },
+ {
+  "w": "Silfra,",
+  "start": 94.506,
+  "end": 94.926
+ },
+ {
+  "w": "and",
+  "start": 94.926,
+  "end": 95.306
+ },
+ {
+  "w": "Earth",
+  "start": 95.306,
+  "end": 95.566
+ },
+ {
+  "w": "keeps",
+  "start": 95.566,
+  "end": 95.866
+ },
+ {
+  "w": "writing",
+  "start": 95.866,
+  "end": 96.126
+ },
+ {
+  "w": "this",
+  "start": 96.126,
+  "end": 96.346
+ },
+ {
+  "w": "story.",
+  "start": 96.346,
+  "end": 96.546
+ },
+ {
+  "w": "Subscribe,",
+  "start": 96.781,
+  "end": 97.081
+ },
+ {
+  "w": "like,",
+  "start": 97.361,
+  "end": 97.461
+ },
+ {
+  "w": "and",
+  "start": 97.461,
+  "end": 97.661
+ },
+ {
+  "w": "share",
+  "start": 97.661,
+  "end": 97.941
+ },
+ {
+  "w": "swimming",
+  "start": 98.121,
+  "end": 98.321
+ },
+ {
+  "w": "between",
+  "start": 98.321,
+  "end": 98.581
+ },
+ {
+  "w": "two",
+  "start": 98.581,
+  "end": 98.861
+ },
+ {
+  "w": "continents.",
+  "start": 98.861,
+  "end": 99.161
+ }
+]
