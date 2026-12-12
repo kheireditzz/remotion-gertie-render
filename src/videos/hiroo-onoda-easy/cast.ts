@@ -213,7 +213,7 @@ const TOMMY_O: Outfit = { ...TOMMY_MAIN, hat: "fedora", cap: "#c8a86a", scarf: "
 const { pocketSquare: _ps, tie: _tie, ...RAKA_BASE } = RAKA;
 const RAKA_O: Outfit = { ...RAKA_BASE, jacket: "#5a6e3a", shirt: "#f2e7cf", pants: "#4a4232", boots: "#3a2c1c", buttons: "#d9b45a", glasses: true, shine: false, hat: "fedora", cap: "#8a9a5a", scarf: "#2a8a7a" };
 // Captain Phillips 1899: jas navy kancing emas, topi kapten gelap, kumis
-const PHILLIPS_O: Outfit = { jacket: "#6a6e4a", shirt: "#8a8a62", pants: "#55583c", boots: "#3a2c1c", hat: "peaked", cap: "#5c6042", skin: "#E8B88A", buttons: "#8a7a4a", rifle: true, sword: false, belt: "#4a3a26" }; // Onoda seragam khaki tambalan 1974
+const PHILLIPS_O: Outfit = { jacket: "#6a6e4a", shirt: "#8a8a62", pants: "#55583c", boots: "#3a2c1c", hat: "peaked", cap: "#5c6042", skin: "#E8B88A", buttons: "#8a7a4a", rifle: false, sword: false, belt: "#4a3a26" }; // Onoda seragam khaki tambalan 1974
 // Navigator sextant: perwira navy topi putih
 const NAV_O: Outfit = { jacket: "#3c4a3a", shirt: "#e8e0c8", pants: "#2e362c", boots: "#241a12", hat: "peaked", cap: "#2e3a2c", skin: "#E8B88A", buttons: "#d9b45a", sword: true, belt: "#241a12" }; // Suzuki/Taniguchi
 // kerumunan pulau Scilly (nelayan/warga) — semua 2.98D

@@ -42,7 +42,7 @@ export const CAST: Record<number, CastMember[]> = {
   12: [{ who: "raka", action: "point", pos: [-0.4, 0, 0.52] }, { who: "tommy", action: "idle", pos: [0.42, 0, 0.44] }, { who: "phillips", action: "cross", pos: [0, 0, -0.5] }],
   13: [{ who: "raka", action: "point", pos: [-0.406, 0, 0.48] }, { who: "tommy", action: "idle", pos: [0.43, 0, 0.42] }, { who: "phillips", action: "idle", pos: [0, 0, -0.5] }],
   14: [{ who: "raka", action: "point", pos: [-0.404, 0, 0.52] }, { who: "tommy", action: "idle", pos: [0.42, 0, 0.44] }, { who: "phillips", action: "idle", pos: [0, 0, -0.5] }, { who: "nav", action: "point", pos: [1.02, 0, -0.5] }],
-  15: [{ who: "raka", action: "point", pos: [-0.408, 0, 0.45] }, { who: "tommy", action: "shock", pos: [0.44, 0, 0.4] }, { who: "phillips", action: "idle", pos: [-0.55, 0, -0.95] }, { who: "nav", action: "point", pos: [0.85, 0, -0.7] }],
+  15: [{ who: "raka", action: "point", pos: [-0.408, 0, 0.45] }, { who: "tommy", action: "shock", pos: [0.44, 0, 0.4] }, { who: "phillips", action: "idle", pos: [-0.88, 0, -0.6] }, { who: "nav", action: "point", pos: [0, 0, -0.5] }],
   16: [{ who: "tommy", action: "shock", pos: [-0.4, 0, 0.55] }, { who: "raka", action: "idle", pos: [0.41, 0, 0.45] }, { who: "phillips", action: "idle", pos: [0, 0, -0.5] }, { who: "nav", action: "idle", pos: [1.02, 0, -0.5] }],
   17: [{ who: "raka", action: "point", pos: [-0.405, 0, 0.5] }, { who: "tommy", action: "wave", pos: [0.42, 0, 0.43] }, { who: "phillips", action: "idle", pos: [0, 0, -0.5] }],
   18: [{ who: "tommy", action: "point", pos: [-0.54, 0, 0.52] }, { who: "raka", action: "wave", pos: [0.41, 0, 0.5] }, { who: "phillips", action: "idle", pos: [0, 0, -0.5] }]
