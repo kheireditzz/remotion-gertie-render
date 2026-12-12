@@ -251,21 +251,22 @@ function holdProp(c,prop,dx=0,dy=1.18,dz=0.58){prop.visible=true;const P=Lw(c,dx
  const hw=prop===lantern?0.13:prop===phone?0.13:prop===ropeCoil?0.22:0.2;arm(c,'Left',P.clone().add(dirW(c,1,0,0).multiplyScalar(hw)),dirW(c,0.4,-1,0.4));arm(c,'Right',P.clone().add(dirW(c,-1,0,0).multiplyScalar(hw)),dirW(c,-0.4,-1,0.4));
  if(prop===lantern)lanternGlow.position.copy(P)}
 let focus=V(0,1,0),shadowR=10,bangAt=null,cardAt=null;
-function look(p,tg,fov=45,roll=0){camera.position.copy(p);camera.up.set(0,1,0);camera.lookAt(tg);if(roll)camera.rotateZ(roll);camera.fov=fov;camera.aspect=WW/HH;camera.updateProjectionMatrix();focus=tg.clone()}
+function look(p,tg,fov=45,roll=0){camera.position.copy(p);camera.up.set(0,1,0);camera.lookAt(tg);if(roll)camera.rotateZ(roll);camera.fov=fov;camera.aspect=WW/HH;camera.updateProjectionMatrix();focus=tg.clone();window.__cam={p:p.toArray(),tg:tg.toArray(),fov,roll}}
 const SHOTS=[];const shot=(li,fn)=>SHOTS.push({t0:li===0?0:L(li)-0.08,li,fn});
 function prog(t,li){const a=li===0?0:L(li)-0.08,b=li<21?L(li+1)-0.08:DUR;return clamp((t-a)/Math.max(0.1,b-a))}
-function camMove(t,li,pa,pb,ta,tb,fov=44,roll=0,fovB=null){const u=eio(prog(t,li));look(vl(pa,pb,u),vl(ta,tb,u),fovB===null?fov:fov+(fovB-fov)*u,roll)}
+const camU=(t,li)=>{const p=prog(t,li);return 0.18*p+0.82*eio(p)};
+function camMove(t,li,pa,pb,ta,tb,fov=44,roll=0,fovB=null){const u=camU(t,li);look(vl(pa,pb,u),vl(ta,tb,u),fovB===null?fov:fov+(fovB-fov)*u,roll)}
 function hideAll(){ALL.forEach(c=>c.root.visible=false);bangAt=null;cardAt=null;lantern.visible=false;clipboard.visible=false;phone.visible=false;ropeCoil.visible=false}
 function duo(x1,z1,x2,z2,ry1,ry2){place(elias,x1,z1,ry1);place(cur,x2,z2,ry2)}
-function whipCam(t,li,pa,pb,ta,tb,roll=0.05){const u=prog(t,li);const w=u<0.35?0:u<0.63?ease((u-0.35)/0.28):1;
- look(vl(pa,pb,w),vl(ta,tb,w),44,w>0&&w<1?roll:0)}
+function whipCam(t,li,pa,pb,ta,tb,roll=0.05){const u=prog(t,li);const wr=u<0.35?0:u<0.63?ease((u-0.35)/0.28):1;const w=clamp(wr*0.88+0.12*camU(t,li));
+ look(vl(pa,pb,w),vl(ta,tb,w),44,Math.sin(wr*Math.PI)*roll)}
 // 1 hero low push hook
 shot(0,t=>{hideAll();duo(-0.55,0.35,0.8,-0.95,0.3,-0.5);idle(elias,t);idle(cur,t);face(elias,'grin');face(cur,'wide');
  holdProp(elias,lantern);holdProp(cur,clipboard);
  crowd.slice(0,2).forEach((c,i)=>{place(c,2.9+i*1.15,-1.15-i*0.4,-0.45);idle(c,t);face(c,'wide')});
  camMove(t,0,V(0.05,1.0,4.7),V(0.05,1.22,3.9),V(0.1,1.5,-1.8),V(0.12,1.55,-2.1),46);shadowR=11;cardAt=['300 NIGHTS!',300,112,'#ffe36b']});
 // 2 OTS doubter
-shot(1,t=>{hideAll();duo(-1.05,-1.0,0.8,-0.2,-0.5,2.4);idle(elias,t);idle(cur,t);face(cur,'smug');face(elias,'calm');
+shot(1,t=>{hideAll();duo(-1.05,-1.0,0.8,-0.2,-0.5,-0.35);idle(elias,t);idle(cur,t);face(cur,'smug');face(elias,'calm');
  pointAt(cur,V(-2.6,5.5,-12),'Left');holdProp(elias,lantern);
  camMove(t,1,V(2.25,1.65,3.0),V(1.75,1.55,2.35),V(0.3,1.45,-1.6),V(0.2,1.45,-1.9),42);shadowR=9;bangAt=headC(cur).add(V(0.3,0.5,0))});
 // 3 ECU snap-zoom because
@@ -313,7 +314,7 @@ shot(12,t=>{hideAll();duo(38.6,0.6,41.0,0.05,0.45,-0.65);idle(elias,t);idle(cur,
  crowd.slice(0,3).forEach((c,i)=>{place(c,36.6+i*1.2,-0.4-i*0.35,0.35);idle(c,t);face(c,'wide')});
  camMove(t,12,V(40,4.4,8.5),V(40,2.55,6.0),V(40,1.65,-3.5),V(40,1.7,-4.0),50);shadowR=15;cardAt=['WINDS CONVERGE',298,94,'#ffe36b']});
 // 14 OTS arguing
-shot(13,t=>{hideAll();duo(39.2,-0.7,40.8,-0.35,-0.55,2.55);idle(elias,t);idle(cur,t);face(cur,'smug');face(elias,'calm');wave(cur,t);
+shot(13,t=>{hideAll();duo(39.2,-0.7,40.8,-0.35,-0.55,-0.3);idle(elias,t);idle(cur,t);face(cur,'smug');face(elias,'calm');wave(cur,t);
  camMove(t,13,V(42.05,1.6,2.75),V(41.65,1.55,2.05),V(39.9,1.52,-1.9),V(39.8,1.52,-2.1),41);shadowR=9;bangAt=headC(cur).add(V(0.32,0.55,0))});
 // 15 ECU snap 28/min
 shot(14,t=>{hideAll();place(elias,39.4,-0.15,0.6);idle(elias,t);face(elias,'grin');holdProp(elias,lantern);
@@ -363,8 +364,27 @@ function cardDraw(t){if(!cardAt)return;const[text,y,sz,colr]=cardAt;const S=WW/1
  og.font=`${sz}px Anton, sans-serif`;og.textAlign='center';og.textBaseline='middle';og.lineJoin='round';og.lineWidth=sz*0.2;og.strokeStyle='#000';og.strokeText(text,0,0);og.fillStyle=colr;og.fillText(text,0,0);og.restore()}
 function bangDraw(t){if(!bangAt)return;const p=bangAt.clone().project(camera);if(p.z>1)return;const x=(p.x+1)/2*WW,y=(1-p.y)/2*HH,S=WW/1080,s=1+0.08*Math.sin(t*30);
  og.save();og.translate(x,y);og.scale(S*s,S*s);og.font='120px Anton, sans-serif';og.textAlign='center';og.textBaseline='middle';og.lineWidth=18;og.strokeStyle='#000';og.strokeText('!',0,0);og.fillStyle='#ffe14d';og.fillText('!',0,0);og.restore()}
+
+// Gerbang dialog 02:38: pembicara medium-closeup (wajah >=18% lebar / badan >=55%), wajah utuh margin aman.
+const CHARMAP={elias,cur};
+function dialogueFrame(t){const li=lineAt(t),sp=SPEAKER[li],c=CHARMAP[sp];window.__speaker=null;if(!c||!c.root.visible)return;
+ c.root.updateMatrixWorld(true);const head=headC(c);const cam0=camera.position.clone(),fov=camera.fov;
+ const tanF=Math.tan(fov*Math.PI/360),dNeed=0.48/(0.25*2*tanF*(WW/HH));
+ const dir=cam0.clone().sub(head);const dist=dir.length();dir.normalize();dir.y=clamp(dir.y,-0.12,0.42);dir.normalize();
+ camera.updateMatrixWorld(true);const hn0=head.clone().project(camera);
+ const need=dist>dNeed||Math.abs(hn0.x)>0.58||hn0.y>0.72||hn0.y<-0.35;
+ if(need){const pos=head.clone().addScaledVector(dir,Math.min(dist,dNeed));pos.y=Math.max(pos.y,head.y-0.55);
+  const upper=head.clone();upper.y-=0.30;look(pos,upper,fov,(window.__cam&&window.__cam.roll)||0)}
+ camera.updateMatrixWorld(true);const right=V(1,0,0).applyQuaternion(camera.quaternion);
+ const a=head.clone().addScaledVector(right,-0.24).project(camera),bb=head.clone().addScaledVector(right,0.24).project(camera);
+ const top=head.clone();top.y+=0.26;const tp=top.project(camera),fp=c.root.position.clone().project(camera),hn=head.clone().project(camera);
+ const toCam=camera.position.clone().sub(head).normalize();
+ window.__speaker={li,sp,faceWidthPct:+(Math.abs(bb.x-a.x)/2*100).toFixed(1),bodyHeightPct:+(Math.abs(tp.y-fp.y)/2*100).toFixed(1),
+  headNdc:[+hn.x.toFixed(3),+hn.y.toFixed(3)],dist:+camera.position.distanceTo(head).toFixed(2),
+  facingDot:+dirW(c,0,0,1).dot(toCam).toFixed(2),reframed:need}}
+window.__auditAt=t=>{let i=0;for(let k=0;k<SHOTS.length;k++)if(t>=SHOTS[k].t0)i=k;SHOTS[i].fn(t);dialogueFrame(t);return{shot:i,cam:window.__cam,speaker:window.__speaker}};
 function render(t){
- let i=0;for(let k=0;k<SHOTS.length;k++)if(t>=SHOTS[k].t0)i=k;SHOTS[i].fn(t);
+ let i=0;for(let k=0;k<SHOTS.length;k++)if(t>=SHOTS[k].t0)i=k;SHOTS[i].fn(t);dialogueFrame(t);
  const li=lineAt(t),sp=SPEAKER[li];
  if(talking(li,t)){if(sp==='elias'&&elias.root.visible)face(elias,'talk');if(sp==='cur'&&cur.root.visible)face(cur,'talk')}
  ALL.forEach(c=>{if(c.root.visible)SR.updateLimbs(c)});

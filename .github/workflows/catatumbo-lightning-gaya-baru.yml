@@ -1,4 +1,4 @@
-# Render catatumbo-lightning Video 176 GAYA BARU claude-3d-animated-shorts (three.js stickrig, 1080x1920 30fps, 56.82dtk, 23 chunk 2.5dtk + stitch ffmpeg + audio-catatumbo-lightning/mix.wav stereo -14 LUFS). Caption Anton bakar di canvas engine.
+# Render catatumbo-lightning Video 178 GAYA BARU claude-3d-animated-shorts (three.js stickrig, 1080x1920 30fps, 56.82dtk, 23 chunk 2.5dtk + stitch ffmpeg + audio-catatumbo-lightning/mix.wav stereo -14 LUFS). Caption Anton bakar di canvas engine.
 name: Render Catatumbo GayaBaru 1080p
 on:
   workflow_dispatch:
