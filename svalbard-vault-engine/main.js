@@ -222,7 +222,8 @@ function pushTrolley(c,x,z,ry){trolley.visible=true;trolley.position.set(x,0,z);
  const h2=new THREE.Vector3(0.42,1.48,0.52).applyAxisAngle(V(0,1,0),ry).add(trolley.position);
  arm(c,'Left',h1,dirW(c,0.5,-0.6,0.4));arm(c,'Right',h2,dirW(c,-0.5,-0.6,0.4));}
 let focus=V(0,1,0),shadowR=10,bangAt=null,cardAt=null;
-function look(p,tg,fov=45,roll=0){camera.position.copy(p);camera.up.set(0,1,0);camera.lookAt(tg);if(roll)camera.rotateZ(roll);camera.fov=fov;camera.aspect=WW/HH;camera.updateProjectionMatrix();camera.updateMatrixWorld(true); // ROOT GETAR: project() pakai matrixWorldInverse basi frame sebelumnya -> dialogueFrame osilasi wide/close tiap framefocus=tg.clone();window.__cam={p:p.toArray(),tg:tg.toArray(),fov,roll}}
+// ROOT GETAR fix: updateMatrixWorld(true) agar project() tidak pakai matrixWorldInverse basi frame sebelumnya (osilasi wide/close)
+function look(p,tg,fov=45,roll=0){camera.position.copy(p);camera.up.set(0,1,0);camera.lookAt(tg);if(roll)camera.rotateZ(roll);camera.fov=fov;camera.aspect=WW/HH;camera.updateProjectionMatrix();camera.updateMatrixWorld(true);focus=tg.clone();window.__cam={p:p.toArray(),tg:tg.toArray(),fov,roll}}
 const SHOTS=[];const shot=(li,fn)=>SHOTS.push({t0:li===0?0:L(li)-0.08,li,fn});
 function prog(t,li){const a=li===0?0:L(li)-0.08,b=li<21?L(li+1)-0.08:DUR;return clamp((t-a)/Math.max(0.1,b-a))}
 const camU=(t,li)=>{const p=prog(t,li);return 0.18*p+0.82*eio(p)};
