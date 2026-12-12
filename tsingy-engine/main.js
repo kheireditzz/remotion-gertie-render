@@ -184,7 +184,7 @@ const setA=new THREE.Group();scene.add(setA);
  for(let i=0;i<6;i++){const r=cyl(0.03,0.03,0.7,M.cable,2.05,-0.4-i*0.55,-4.6,setA,7);r.rotation.z=Math.PI/2}
  board('TSINGY DE BEMARAHA',-3.5,2.9,-3.4,0.34,0.72,setA,'NEVER BAREFOOT');
  board('100 METRES',3.6,2.85,-3.5,-0.32,0.72,setA,'STONE KNIVES');
- const sf=sifaka(setA,1.95,2.15,-2.7,1.25);sf.rotation.y=-0.5;sifakas.push({g:sf,x:1.95,y:2.15,ph:0});
+ const sf=sifaka(setA,-1.95,2.35,-3.4,1.35);sf.rotation.y=0.5;sifakas.push({g:sf,x:-1.95,y:2.35,ph:0});
 }
 // SET B Jurassic lagoon x-40
 const setB=new THREE.Group();setB.position.x=-40;scene.add(setB);
