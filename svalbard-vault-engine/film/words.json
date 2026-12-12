@@ -1,0 +1,867 @@
+[
+ {
+  "w": "The",
+  "start": 0.05,
+  "end": 0.17
+ },
+ {
+  "w": "doomsday",
+  "start": 0.17,
+  "end": 0.51
+ },
+ {
+  "w": "vault",
+  "start": 0.51,
+  "end": 0.67
+ },
+ {
+  "w": "was",
+  "start": 0.67,
+  "end": 0.79
+ },
+ {
+  "w": "opened",
+  "start": 0.79,
+  "end": 0.99
+ },
+ {
+  "w": "after",
+  "start": 0.99,
+  "end": 1.19
+ },
+ {
+  "w": "only",
+  "start": 1.19,
+  "end": 1.39
+ },
+ {
+  "w": "seven",
+  "start": 1.39,
+  "end": 1.75
+ },
+ {
+  "w": "years!",
+  "start": 1.75,
+  "end": 2.07
+ },
+ {
+  "w": "Seven",
+  "start": 2.497,
+  "end": 2.777
+ },
+ {
+  "w": "years?",
+  "start": 2.777,
+  "end": 3.097
+ },
+ {
+  "w": "Did",
+  "start": 3.097,
+  "end": 3.417
+ },
+ {
+  "w": "the",
+  "start": 3.417,
+  "end": 3.517
+ },
+ {
+  "w": "world",
+  "start": 3.517,
+  "end": 3.737
+ },
+ {
+  "w": "end",
+  "start": 3.737,
+  "end": 4.117
+ },
+ {
+  "w": "quietly?",
+  "start": 4.117,
+  "end": 4.497
+ },
+ {
+  "w": "Because",
+  "start": 4.895,
+  "end": 5.055
+ },
+ {
+  "w": "war",
+  "start": 5.055,
+  "end": 5.355
+ },
+ {
+  "w": "cut",
+  "start": 5.355,
+  "end": 5.675
+ },
+ {
+  "w": "scientists",
+  "start": 5.675,
+  "end": 6.055
+ },
+ {
+  "w": "off",
+  "start": 6.055,
+  "end": 6.335
+ },
+ {
+  "w": "from",
+  "start": 6.335,
+  "end": 6.535
+ },
+ {
+  "w": "their",
+  "start": 6.535,
+  "end": 6.695
+ },
+ {
+  "w": "Syrian",
+  "start": 6.695,
+  "end": 7.055
+ },
+ {
+  "w": "seed",
+  "start": 7.055,
+  "end": 7.395
+ },
+ {
+  "w": "bank.",
+  "start": 7.395,
+  "end": 7.575
+ },
+ {
+  "w": "In",
+  "start": 7.889,
+  "end": 8.029
+ },
+ {
+  "w": "twenty",
+  "start": 8.029,
+  "end": 8.279
+ },
+ {
+  "w": "fifteen,",
+  "start": 8.279,
+  "end": 8.529
+ },
+ {
+  "w": "ICARDA",
+  "start": 8.929,
+  "end": 9.229
+ },
+ {
+  "w": "withdrew",
+  "start": 9.229,
+  "end": 9.549
+ },
+ {
+  "w": "its",
+  "start": 9.549,
+  "end": 9.669
+ },
+ {
+  "w": "own",
+  "start": 9.669,
+  "end": 9.849
+ },
+ {
+  "w": "backup",
+  "start": 9.849,
+  "end": 10.109
+ },
+ {
+  "w": "seeds.",
+  "start": 10.109,
+  "end": 10.369
+ },
+ {
+  "w": "Wait,",
+  "start": 10.701,
+  "end": 10.881
+ },
+ {
+  "w": "the",
+  "start": 11.121,
+  "end": 11.201
+ },
+ {
+  "w": "doomsday",
+  "start": 11.201,
+  "end": 11.761
+ },
+ {
+  "w": "vault",
+  "start": 11.761,
+  "end": 12.021
+ },
+ {
+  "w": "gives",
+  "start": 12.021,
+  "end": 12.221
+ },
+ {
+  "w": "refunds?",
+  "start": 12.221,
+  "end": 12.961
+ },
+ {
+  "w": "Svalbard",
+  "start": 13.184,
+  "end": 13.604
+ },
+ {
+  "w": "opened",
+  "start": 13.604,
+  "end": 13.864
+ },
+ {
+  "w": "in",
+  "start": 13.864,
+  "end": 14.024
+ },
+ {
+  "w": "Norway",
+  "start": 14.024,
+  "end": 14.284
+ },
+ {
+  "w": "in",
+  "start": 14.284,
+  "end": 14.604
+ },
+ {
+  "w": "two",
+  "start": 14.604,
+  "end": 14.771
+ },
+ {
+  "w": "thousand",
+  "start": 14.771,
+  "end": 14.937
+ },
+ {
+  "w": "eight.",
+  "start": 14.937,
+  "end": 15.104
+ },
+ {
+  "w": "Inside",
+  "start": 15.439,
+  "end": 15.739
+ },
+ {
+  "w": "an",
+  "start": 15.739,
+  "end": 15.899
+ },
+ {
+  "w": "Arctic",
+  "start": 15.899,
+  "end": 16.139
+ },
+ {
+  "w": "mountain,",
+  "start": 16.139,
+  "end": 16.419
+ },
+ {
+  "w": "seeds",
+  "start": 16.739,
+  "end": 16.879
+ },
+ {
+  "w": "sleep",
+  "start": 16.879,
+  "end": 17.199
+ },
+ {
+  "w": "at",
+  "start": 17.199,
+  "end": 17.359
+ },
+ {
+  "w": "minus",
+  "start": 17.359,
+  "end": 18.079
+ },
+ {
+  "w": "eighteen",
+  "start": 18.079,
+  "end": 18.249
+ },
+ {
+  "w": "Celsius.",
+  "start": 18.249,
+  "end": 18.419
+ },
+ {
+  "w": "Minus",
+  "start": 18.823,
+  "end": 19.203
+ },
+ {
+  "w": "eighteen?",
+  "start": 19.203,
+  "end": 19.583
+ },
+ {
+  "w": "My",
+  "start": 19.923,
+  "end": 20.003
+ },
+ {
+  "w": "freezer",
+  "start": 20.003,
+  "end": 20.323
+ },
+ {
+  "w": "just",
+  "start": 20.323,
+  "end": 20.523
+ },
+ {
+  "w": "resigned.",
+  "start": 20.523,
+  "end": 20.803
+ },
+ {
+  "w": "Each",
+  "start": 21.257,
+  "end": 21.417
+ },
+ {
+  "w": "black",
+  "start": 21.417,
+  "end": 21.577
+ },
+ {
+  "w": "box",
+  "start": 21.577,
+  "end": 21.797
+ },
+ {
+  "w": "still",
+  "start": 21.797,
+  "end": 22.157
+ },
+ {
+  "w": "belongs",
+  "start": 22.157,
+  "end": 22.437
+ },
+ {
+  "w": "to",
+  "start": 22.437,
+  "end": 22.677
+ },
+ {
+  "w": "its",
+  "start": 22.677,
+  "end": 22.857
+ },
+ {
+  "w": "depositor.",
+  "start": 22.857,
+  "end": 23.297
+ },
+ {
+  "w": "ICARDA",
+  "start": 23.572,
+  "end": 23.952
+ },
+ {
+  "w": "had",
+  "start": 23.952,
+  "end": 24.132
+ },
+ {
+  "w": "stored",
+  "start": 24.132,
+  "end": 24.352
+ },
+ {
+  "w": "wheat,",
+  "start": 24.352,
+  "end": 24.632
+ },
+ {
+  "w": "barley,",
+  "start": 24.832,
+  "end": 25.112
+ },
+ {
+  "w": "lentils,",
+  "start": 25.352,
+  "end": 25.672
+ },
+ {
+  "w": "and",
+  "start": 25.792,
+  "end": 25.832
+ },
+ {
+  "w": "chickpeas.",
+  "start": 25.832,
+  "end": 26.092
+ },
+ {
+  "w": "So",
+  "start": 26.323,
+  "end": 26.503
+ },
+ {
+  "w": "Aleppo's",
+  "start": 26.503,
+  "end": 27.223
+ },
+ {
+  "w": "harvest",
+  "start": 27.223,
+  "end": 27.443
+ },
+ {
+  "w": "was",
+  "start": 27.443,
+  "end": 27.703
+ },
+ {
+  "w": "already",
+  "start": 27.703,
+  "end": 28.223
+ },
+ {
+  "w": "hiding",
+  "start": 28.223,
+  "end": 28.623
+ },
+ {
+  "w": "here?",
+  "start": 28.623,
+  "end": 28.863
+ },
+ {
+  "w": "Exactly.",
+  "start": 29.103,
+  "end": 30.223
+ },
+ {
+  "w": "Thirty-eight",
+  "start": 30.223,
+  "end": 30.31
+ },
+ {
+  "w": "thousand",
+  "start": 30.31,
+  "end": 30.396
+ },
+ {
+  "w": "samples",
+  "start": 30.396,
+  "end": 30.483
+ },
+ {
+  "w": "came",
+  "start": 30.483,
+  "end": 30.663
+ },
+ {
+  "w": "back",
+  "start": 30.663,
+  "end": 30.783
+ },
+ {
+  "w": "out",
+  "start": 30.783,
+  "end": 30.943
+ },
+ {
+  "w": "first.",
+  "start": 30.943,
+  "end": 31.123
+ },
+ {
+  "w": "They",
+  "start": 31.509,
+  "end": 31.609
+ },
+ {
+  "w": "were",
+  "start": 31.609,
+  "end": 31.689
+ },
+ {
+  "w": "planted",
+  "start": 31.689,
+  "end": 31.889
+ },
+ {
+  "w": "again",
+  "start": 31.889,
+  "end": 32.169
+ },
+ {
+  "w": "in",
+  "start": 32.169,
+  "end": 32.529
+ },
+ {
+  "w": "Lebanon",
+  "start": 32.529,
+  "end": 32.809
+ },
+ {
+  "w": "and",
+  "start": 32.809,
+  "end": 33.229
+ },
+ {
+  "w": "Morocco.",
+  "start": 33.229,
+  "end": 33.469
+ },
+ {
+  "w": "Seeds",
+  "start": 33.836,
+  "end": 34.256
+ },
+ {
+  "w": "escaped",
+  "start": 34.256,
+  "end": 34.576
+ },
+ {
+  "w": "war,",
+  "start": 34.576,
+  "end": 34.976
+ },
+ {
+  "w": "then",
+  "start": 35.236,
+  "end": 35.356
+ },
+ {
+  "w": "grew",
+  "start": 35.356,
+  "end": 35.776
+ },
+ {
+  "w": "another",
+  "start": 35.776,
+  "end": 36.176
+ },
+ {
+  "w": "harvest?",
+  "start": 36.176,
+  "end": 36.436
+ },
+ {
+  "w": "Then",
+  "start": 36.791,
+  "end": 37.011
+ },
+ {
+  "w": "fresh",
+  "start": 37.171,
+  "end": 37.331
+ },
+ {
+  "w": "duplicates",
+  "start": 37.331,
+  "end": 37.791
+ },
+ {
+  "w": "returned",
+  "start": 37.791,
+  "end": 38.031
+ },
+ {
+  "w": "to",
+  "start": 38.031,
+  "end": 38.291
+ },
+ {
+  "w": "Svalbard.",
+  "start": 38.291,
+  "end": 38.771
+ },
+ {
+  "w": "The",
+  "start": 39.051,
+  "end": 39.191
+ },
+ {
+  "w": "vault",
+  "start": 39.191,
+  "end": 39.391
+ },
+ {
+  "w": "can",
+  "start": 39.391,
+  "end": 39.511
+ },
+ {
+  "w": "hold",
+  "start": 39.511,
+  "end": 39.691
+ },
+ {
+  "w": "four",
+  "start": 39.691,
+  "end": 39.791
+ },
+ {
+  "w": "point",
+  "start": 39.791,
+  "end": 39.891
+ },
+ {
+  "w": "five",
+  "start": 39.891,
+  "end": 39.991
+ },
+ {
+  "w": "million",
+  "start": 39.991,
+  "end": 40.731
+ },
+ {
+  "w": "samples.",
+  "start": 40.731,
+  "end": 41.071
+ },
+ {
+  "w": "Four",
+  "start": 41.468,
+  "end": 41.648
+ },
+ {
+  "w": "million?",
+  "start": 41.648,
+  "end": 42.008
+ },
+ {
+  "w": "That",
+  "start": 42.268,
+  "end": 42.348
+ },
+ {
+  "w": "is",
+  "start": 42.348,
+  "end": 42.468
+ },
+ {
+  "w": "a",
+  "start": 42.468,
+  "end": 42.568
+ },
+ {
+  "w": "very",
+  "start": 42.568,
+  "end": 42.928
+ },
+ {
+  "w": "serious",
+  "start": 42.928,
+  "end": 43.368
+ },
+ {
+  "w": "pantry.",
+  "start": 43.368,
+  "end": 43.728
+ },
+ {
+  "w": "It",
+  "start": 44.035,
+  "end": 44.135
+ },
+ {
+  "w": "insures",
+  "start": 44.135,
+  "end": 44.375
+ },
+ {
+  "w": "crops",
+  "start": 44.375,
+  "end": 44.675
+ },
+ {
+  "w": "against",
+  "start": 44.675,
+  "end": 44.975
+ },
+ {
+  "w": "lost",
+  "start": 44.975,
+  "end": 45.255
+ },
+ {
+  "w": "genebanks,",
+  "start": 45.255,
+  "end": 45.855
+ },
+ {
+  "w": "not",
+  "start": 46.075,
+  "end": 46.195
+ },
+ {
+  "w": "just",
+  "start": 46.195,
+  "end": 46.395
+ },
+ {
+  "w": "apocalypses.",
+  "start": 46.395,
+  "end": 46.995
+ },
+ {
+  "w": "That",
+  "start": 47.3,
+  "end": 47.48
+ },
+ {
+  "w": "is",
+  "start": 47.48,
+  "end": 47.64
+ },
+ {
+  "w": "why",
+  "start": 47.64,
+  "end": 47.82
+ },
+ {
+  "w": "the",
+  "start": 47.82,
+  "end": 48.0
+ },
+ {
+  "w": "first",
+  "start": 48.0,
+  "end": 48.18
+ },
+ {
+  "w": "withdrawal",
+  "start": 48.18,
+  "end": 48.52
+ },
+ {
+  "w": "mattered.",
+  "start": 48.52,
+  "end": 48.88
+ },
+ {
+  "w": "So",
+  "start": 49.2,
+  "end": 49.34
+ },
+ {
+  "w": "doomsday",
+  "start": 49.58,
+  "end": 49.88
+ },
+ {
+  "w": "arrived",
+  "start": 49.88,
+  "end": 50.18
+ },
+ {
+  "w": "early,",
+  "start": 50.18,
+  "end": 50.58
+ },
+ {
+  "w": "wearing",
+  "start": 50.82,
+  "end": 50.98
+ },
+ {
+  "w": "a",
+  "start": 50.98,
+  "end": 51.2
+ },
+ {
+  "w": "lab",
+  "start": 51.2,
+  "end": 51.46
+ },
+ {
+  "w": "coat?",
+  "start": 51.46,
+  "end": 51.66
+ },
+ {
+  "w": "No,",
+  "start": 52.038,
+  "end": 52.238
+ },
+ {
+  "w": "Otto.",
+  "start": 52.378,
+  "end": 52.518
+ },
+ {
+  "w": "A",
+  "start": 52.778,
+  "end": 52.838
+ },
+ {
+  "w": "backup",
+  "start": 52.838,
+  "end": 53.158
+ },
+ {
+  "w": "proved",
+  "start": 53.158,
+  "end": 53.598
+ },
+ {
+  "w": "it",
+  "start": 53.598,
+  "end": 53.758
+ },
+ {
+  "w": "worked.",
+  "start": 53.758,
+  "end": 53.978
+ },
+ {
+  "w": "Subscribe,",
+  "start": 54.301,
+  "end": 54.621
+ },
+ {
+  "w": "like,",
+  "start": 54.861,
+  "end": 54.961
+ },
+ {
+  "w": "and",
+  "start": 54.961,
+  "end": 55.161
+ },
+ {
+  "w": "share,",
+  "start": 55.161,
+  "end": 55.461
+ },
+ {
+  "w": "the",
+  "start": 55.681,
+  "end": 55.741
+ },
+ {
+  "w": "vault",
+  "start": 55.741,
+  "end": 55.981
+ },
+ {
+  "w": "opened",
+  "start": 55.981,
+  "end": 56.321
+ },
+ {
+  "w": "early.",
+  "start": 56.321,
+  "end": 56.561
+ }
+]

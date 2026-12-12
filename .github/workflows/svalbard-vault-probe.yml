@@ -1,0 +1,28 @@
+name: Probe Svalbard Stills 179
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: svalbard-vault-engine/package-lock.json
+      - name: Install deps
+        working-directory: svalbard-vault-engine
+        run: npm ci --no-audit --no-fund
+      - name: Stills 540x960
+        working-directory: svalbard-vault-engine
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 900 node render.cjs out/still.mp4 540 960 30 0.2 1.5 3.5 6.5 9 14 17 20 24 27 30 33 36 38 42 45 48 51 53 55.5
+          ls -lh out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: svalbard-vault-stills
+          path: svalbard-vault-engine/out/*.jpg
+          retention-days: 3
