@@ -235,7 +235,7 @@ const ots=(t,li,ox=0)=>camMove(t,li,V(ox+2.2,1.7,3.5),V(ox+1.6,1.6,2.6),V(ox-0.1
 const ecu=(t,li,ox=0)=>camMove(t,li,V(ox+1.3,2.0,3.9),V(ox+0.95,1.9,3.0),V(ox-0.45,1.35,-1.7),V(ox-0.6,1.4,-2.0),40,0,31);
 // 1 hero low push hook: Hana+kamera, lingkaran radial belakang, ikan di tengah
 shot(0,t=>{hideAll();duo(-0.35,0.35,1.35,-1.7,0.3,-0.5);idle(elias,t);idle(cur,t);face(elias,'grin');face(cur,'wide');
- holdProp(elias,camProp);holdProp(cur,slate);placeFish(fish,-0.98,0.82,-0.85,2.7,t,1,1.35);
+ holdProp(elias,camProp);holdProp(cur,slate);placeFish(fish,0.48,0.95,-1.65,2.7,t,1,1.3);
  crowd.slice(0,2).forEach((c,i)=>{place(c,2.4+i*1.1,-0.9-i*0.5,-0.4);idle(c,t);face(c,'wide')});
  hero(t,0);shadowR=11;cardAt=['2-METER SAND ART!',300,92,'#ffe36b']});
 // 2 OTS Ben: pita ukur vs ikan kecil
