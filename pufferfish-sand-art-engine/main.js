@@ -25,15 +25,15 @@ const renderer=new THREE.WebGLRenderer({canvas,antialias:false,preserveDrawingBu
 renderer.setSize(WW,HH,false);renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();scene.background=new THREE.Color('#1d5a6e');
-scene.fog=new THREE.Fog('#2a6a7e',30,110);
+scene.fog=new THREE.Fog('#1d4e62',28,105);
 const camera=new THREE.PerspectiveCamera(45,WW/HH,0.03,400);
-const hemi=new THREE.HemisphereLight('#cfeef2','#7a6a48',2.9);scene.add(hemi);
-const sun=new THREE.DirectionalLight('#ffe0b0',3.2);sun.castShadow=true;
+const hemi=new THREE.HemisphereLight('#bfe0e8','#6a5a3e',2.15);scene.add(hemi);
+const sun=new THREE.DirectionalLight('#ffe0b0',2.55);sun.castShadow=true;
 sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-0.0005;sun.shadow.normalBias=0.02;scene.add(sun,sun.target);
 const SUNDIR=V(-0.45,0.8,0.45).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=1.28;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.42;U.uTeal.value=0.05;
+renderer.toneMappingExposure=0.92;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.42;U.uTeal.value=0.05;
 post.bloomPass.threshold=0.92;post.bloomPass.strength=0.3;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -52,8 +52,8 @@ const FT={};for(const k in FACES)FT[k]=SR.faceTex(big(FACES[k]),false,true);
 const face=(c,m)=>{c.faceMesh.material.map=FT[m]||FT.calm};
 const base={headCol:'#ffffff',headR:0.3,bodyW:0.82,headInk:0.004,headInkClean:true,capBack:true,inkPx:4.5,headLift:0.78,headFwd:0.55,flatHead:true,bodyInk:0.02,headShape:'rround',roundBottom:true,limbK:1.18,head:'ball',face:()=>{},rick:true,shoe:'#111',sole:'#111',armCol:'#3a2418',legCol:'#1c2c34',shoeCol:'#14202a',flatCloth:true,noodle:true,mitten:true};
 // HANA hero marine biologist teal wetsuit + boonie; BEN doubter diver orange + cap
-const elias=SR.build({...base,jacket:'#12808a',jacket2:'#0a5560',style:'tunic',details:['buttons','belt'],btn:'#f2cf2c',beltCol:'#14202a',pattern:['hstripes','#f6ead2'],hat:'boonie',hatCol:'#f2cf2c',shoeCol:'#14202a'});
-const cur=SR.build({...base,jacket:'#e07a1e',jacket2:'#b85a08',style:'tunic',details:['collar','belt'],beltCol:'#14202a',pattern:['stripes','#1c3a5e'],hat:'cap',hatCol:'#1c3a5e',shoeCol:'#14202a'});
+const elias=SR.build({...base,jacket:'#12808a',jacket2:'#0a5560',style:'tunic',details:['buttons','belt'],btn:'#f2cf2c',beltCol:'#14202a',pattern:['hstripes','#f6ead2'],hat:'boonie',hatCol:'#f2cf2c',shoeCol:'#f2cf2c'});
+const cur=SR.build({...base,jacket:'#e07a1e',jacket2:'#b85a08',style:'tunic',details:['collar','belt'],beltCol:'#14202a',pattern:['stripes','#1c3a5e'],hat:'cap',hatCol:'#1c3a5e',shoeCol:'#c83a2a'});
 const CROWDDEF=[['#e5483a','#b02e24',['belt']],['#f2cf2c','#c9a516',['collar']],['#6cc04a','#4a9431',['buttons']],['#9a6ad6','#6e46a6',['sash']],['#3f8de0','#2a65a8',['buttons']],['#e58ab0','#b85a86',['belt']]];
 const crowd=CROWDDEF.map(([a,b,det],i)=>SR.build({...base,jacket:a,jacket2:b,style:'tunic',details:det,pattern:[['dots','#ffffff'],['plaid','#16857a'],['hstripes','#c5a6ef'],['zigzag','#e0a60f'],['pinstripe','#bcd8f7'],['stripes','#ffffff']][i],hat:i%3===0?'cap':i%3===1?'beret':'boonie',hatCol:['#12808a','#8e1b22','#f2cf2c'][i%3]}));
 const ALL=[elias,cur,...crowd];
@@ -69,7 +69,7 @@ function wave(c,t){const s=Math.sin(t*9);arm(c,'Right',Lw(c,-0.55+0.12*s,2.0,0.1
 const headC=c=>c.head.getWorldPosition(new THREE.Vector3());
 function canvasTex(w,h,draw,rx=1,ry=1){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=4;return t}
 let seed=182;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
-const texSand=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#c8b98e';g.fillRect(0,0,w,h);
+const texSand=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#ae986e';g.fillRect(0,0,w,h);
  for(let i=0;i<3200;i++){g.fillStyle=['rgba(150,130,92,.4)','rgba(238,228,196,.45)','rgba(110,98,70,.3)'][i%3];g.fillRect(rnd()*w,rnd()*h,2+rnd()*5,2+rnd()*3)}
  for(let i=0;i<60;i++){g.strokeStyle='rgba(140,122,86,.35)';g.lineWidth=2;g.beginPath();const y=rnd()*h;g.moveTo(0,y);g.bezierCurveTo(w*0.3,y-14,w*0.7,y+14,w,y);g.stroke()}},8,8);
 const texFish=canvasTex(512,256,(g,w,h)=>{g.fillStyle='#8a6a34';g.fillRect(0,0,w,h);
@@ -77,7 +77,7 @@ const texFish=canvasTex(512,256,(g,w,h)=>{g.fillStyle='#8a6a34';g.fillRect(0,0,w
  for(let i=0;i<150;i++){g.fillStyle='rgba(255,252,240,.92)';g.beginPath();g.arc(rnd()*w,rnd()*h*0.72,3+rnd()*6,0,7);g.fill()}
  g.fillStyle='rgba(240,238,228,.95)';g.fillRect(0,h*0.78,w,h*0.22)});
 const mat=(c,r=0.85,m=0,map=null)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m,map});
-const M={sand:mat('#ffffff',1,0,texSand),sandPale:mat('#e2d4a8',1),sandDark:mat('#9a865e',1),ridge:mat('#d8c69a',1),
+const M={sand:mat('#ffffff',1,0,texSand),sandPale:mat('#c4ae7e',1),sandDark:mat('#7a6844',1),ridge:mat('#cbb586',1),
  rock:mat('#5e6a62',1),rock2:mat('#76827a',1),coral:mat('#e07a5a',0.9),coral2:mat('#e58ab0',0.9),coral3:mat('#f2a03c',0.9),
  weed:mat('#2e7a4a',0.95),weed2:mat('#4a9a5a',0.95),shell:mat('#f2e2c8',0.6),shell2:mat('#e8b48a',0.6),
  steel:mat('#6e767e',0.42,0.75),darkSteel:mat('#2c3438',0.5,0.6),black:mat('#1c2226',0.55,0.25),
@@ -89,7 +89,7 @@ function mesh(geo,material,x=0,y=0,z=0,parent=scene){const m=new THREE.Mesh(geo,
 const box=(w,h,d,material,x,y,z,parent)=>mesh(new THREE.BoxGeometry(w,h,d),material,x,y,z,parent);
 const cyl=(r1,r2,h,material,x,y,z,parent,seg=14)=>mesh(new THREE.CylinderGeometry(r1,r2,h,seg),material,x,y,z,parent);
 const sph=(r,material,x,y,z,parent)=>mesh(new THREE.SphereGeometry(r,18,13),material,x,y,z,parent);
-{const skyTex=canvasTex(64,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#8fd8e0');gr.addColorStop(0.35,'#3a94a8');gr.addColorStop(0.75,'#1d5a72');gr.addColorStop(1,'#143e52');g.fillStyle=gr;g.fillRect(0,0,w,h)});
+{const skyTex=canvasTex(64,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#5aa8bc');gr.addColorStop(0.35,'#2a7288');gr.addColorStop(0.75,'#17465c');gr.addColorStop(1,'#0f3044');g.fillStyle=gr;g.fillRect(0,0,w,h)});
  const sky=new THREE.Mesh(new THREE.SphereGeometry(180,24,16),new THREE.MeshBasicMaterial({map:skyTex,side:THREE.BackSide,fog:false}));sky.position.y=14;scene.add(sky);
  const glow=sph(3.2,new THREE.MeshBasicMaterial({color:'#fff2c8',fog:false,transparent:true,opacity:0.85}),-28,52,-90,scene);glow.castShadow=false}
 function board(text,x,y,z,ry=0,scale=1,parent=scene,sub=''){const tex=canvasTex(512,256,(g,w,h)=>{g.fillStyle='#f6ead2';g.fillRect(0,0,w,h);g.strokeStyle='#0a5560';g.lineWidth=18;g.strokeRect(9,9,w-18,h-18);
@@ -119,36 +119,36 @@ function starfish(parent,x,z,ry=0){const g=new THREE.Group();g.position.set(x,0.
 // THE SAND CIRCLE (ref Osaka): 28 radial ridges + dark ditches + maze center + shell/coral decoration
 function sandCircle(parent,cx,cz,R=3.3,decorated=true,eggs=false){const g=new THREE.Group();g.position.set(cx,0,cz);parent.add(g);
  const disc=mesh(new THREE.CircleGeometry(R*1.12,44),M.sandPale,0,0.015,0,g);disc.rotation.x=-Math.PI/2;disc.castShadow=false;
- const center=mesh(new THREE.CircleGeometry(R*0.46,36),mat('#e8dcb4',1),0,0.05,0,g);center.rotation.x=-Math.PI/2;center.castShadow=false;
+ const center=mesh(new THREE.CircleGeometry(R*0.46,36),mat('#cdbb8c',1),0,0.05,0,g);center.rotation.x=-Math.PI/2;center.castShadow=false;
  // maze center: flattened torus arcs
  for(let i=0;i<42;i++){const a=rnd()*Math.PI*2,rr=0.18+rnd()*R*0.38;
   const arc=mesh(new THREE.TorusGeometry(0.16+rnd()*0.3,0.045,7,14,1.4+rnd()*1.8),M.ridge,Math.cos(a)*rr,0.07,Math.sin(a)*rr,g);
   arc.rotation.x=-Math.PI/2;arc.rotation.z=rnd()*Math.PI*2;arc.scale.y=1}
  // radial ridges + ditches
  for(let i=0;i<28;i++){const a=i/28*Math.PI*2;
-  const ridge=sph(0.5,M.ridge,Math.cos(a)*R*0.74,0.1,Math.sin(a)*R*0.74,g);
-  ridge.scale.set(R*0.34,0.42,0.34);ridge.rotation.y=-a;
+  const ridge=sph(0.5,M.ridge,Math.cos(a)*R*0.74,0.07,Math.sin(a)*R*0.74,g);
+  ridge.scale.set(R*0.46,0.3,0.4);ridge.rotation.y=-a;
   const a2=a+Math.PI/28;
-  const ditch=box(R*0.52,0.05,0.16,M.sandDark,Math.cos(a2)*R*0.74,0.035,Math.sin(a2)*R*0.74,g);ditch.rotation.y=-a2;
-  if(decorated&&i%3===0)shell(g,Math.cos(a)*R*0.86,0.3,Math.sin(a)*R*0.86,0.85,rnd()*3);
+  const ditch=box(R*0.56,0.05,0.22,M.sandDark,Math.cos(a2)*R*0.74,0.035,Math.sin(a2)*R*0.74,g);ditch.rotation.y=-a2;
+  if(decorated&&i%3===0)shell(g,Math.cos(a)*R*0.86,0.24,Math.sin(a)*R*0.86,0.55,rnd()*3);
   if(decorated&&i%7===2){const c=sph(0.13,i%2?M.coral:M.coral2,Math.cos(a)*R*0.62,0.3,Math.sin(a)*R*0.62,g);c.scale.y=0.7}}
  if(eggs)for(let i=0;i<70;i++){const a=rnd()*Math.PI*2,rr=rnd()*0.55;sph(0.045,M.egg,Math.cos(a)*rr,0.1,Math.sin(a)*rr,g)}
  return g}
 function seabedSet(parent,boards,opts={}){const fl=mesh(new THREE.CircleGeometry(46,44),M.sand,0,-0.06,-3,parent);fl.rotation.x=-Math.PI/2;fl.castShadow=false;
  sandCircle(parent,0,-3.4,opts.R||3.3,opts.decorated!==false,!!opts.eggs);
  // rocks + coral + weed ring (dense, neat)
- for(let i=0;i<16;i++){const a=i/16*Math.PI*2+0.2,rr=7.5+rnd()*4;
+ for(let i=0;i<16;i++){const a=i/16*Math.PI*2+0.2,rr=9+rnd()*4;
   const r=sph(0.6+rnd()*1.1,i%2?M.rock:M.rock2,Math.cos(a)*rr,0.1,-3.4+Math.sin(a)*rr*0.72,parent);r.scale.y=0.62}
  for(let i=0;i<9;i++){const x=-9+i*2.25+(rnd()-0.5);coral(parent,x,-8.6-rnd()*2.4,0.9+rnd()*0.8);seaweed(parent,x+1,-7.6-rnd()*2,1+rnd()*0.6)}
  coral(parent,-5.6,-1.2,1.25);coral(parent,5.8,-1.6,1.1);seaweed(parent,-4.9,0.9,1.2);seaweed(parent,5.0,0.7,1.1);
  starfish(parent,-3.4,1.5,0.6);starfish(parent,3.7,1.2,2.1);starfish(parent,-6.2,-3.8,1.2);
- for(let i=0;i<14;i++)shell(parent,-6.5+rnd()*13,0.1,1.9-rnd()*1.6,0.7+rnd()*0.5,rnd()*3);
+ for(let i=0;i<6;i++)shell(parent,-6+rnd()*12,0.08,-0.6-rnd()*1.2,0.45+rnd()*0.3,rnd()*3);
  // measuring tape across circle front edge
- const tape=box(6.6,0.035,0.14,M.yellow,0,0.16,0.05,parent);
- for(let i=0;i<16;i++)box(0.025,0.045,0.1,M.black,-3.1+i*0.41,0.17,0.05,parent);
+ const tape=box(6.6,0.035,0.14,M.yellow,0,0.24,-3.4,parent);
+ for(let i=0;i<16;i++)box(0.025,0.045,0.1,M.black,-3.1+i*0.41,0.25,-3.4,parent);
  // light rays + bubbles + distant fish school
  for(let i=0;i<5;i++){const ray=mesh(new THREE.ConeGeometry(0.9,13,10,1,true),
-   new THREE.MeshBasicMaterial({color:'#c8f0e8',transparent:true,opacity:0.1,depthWrite:false,side:THREE.DoubleSide}),-6+i*3,6.5,-8,parent);
+   new THREE.MeshBasicMaterial({color:'#c8f0e8',transparent:true,opacity:0.045,depthWrite:false,side:THREE.DoubleSide}),-6+i*3,6.5,-8,parent);
   ray.rotation.z=0.32;ray.castShadow=false}
  for(let i=0;i<26;i++){const b=sph(0.05+rnd()*0.09,new THREE.MeshStandardMaterial({color:'#dff6fa',transparent:true,opacity:0.55,roughness:0.1}),
    -7+rnd()*14,0.6+rnd()*4.6,-6+rnd()*7,parent);b.castShadow=false}
@@ -193,7 +193,7 @@ function sandPuff(x,y,z,t){puffs.visible=true;puffBalls.forEach((b,i)=>{const ph
  b.position.set(x+Math.sin(i*2.4)*0.34*ph,y+ph*0.5,z+Math.cos(i*2.4)*0.34*ph);
  const s=0.6+ph*1.5;b.scale.setScalar(s);b.material.opacity=0.6*(1-ph)})}
 // held props: underwater camera housing / dive slate / shell
-const camProp=new THREE.Group();scene.add(camProp);camProp.userData.hw=0.34;
+const camProp=new THREE.Group();scene.add(camProp);camProp.scale.setScalar(0.74);camProp.userData.hw=0.27;
 {box(0.56,0.42,0.34,M.black,0,0,0,camProp);box(0.6,0.1,0.38,M.darkSteel,0,0.26,0,camProp);
  const port=cyl(0.16,0.18,0.16,M.darkSteel,0,0.02,0.24,camProp,20);port.rotation.x=Math.PI/2;
  const lens=cyl(0.125,0.125,0.03,M.glass,0,0.02,0.33,camProp,20);lens.rotation.x=Math.PI/2;
@@ -214,7 +214,7 @@ const slate=new THREE.Group();scene.add(slate);slate.userData.hw=0.2;
   g.fillStyle='#8e2f1c';g.font='36px Anton, sans-serif';g.fillText('10 cm?!',w/2,262)});
  mesh(new THREE.PlaneGeometry(0.35,0.46),new THREE.MeshStandardMaterial({map:tex,roughness:0.7}),0,0,0.025,slate);
  const pencil=cyl(0.02,0.02,0.3,M.yellow,0.24,0.05,0.04,slate,8);pencil.rotation.z=0.25}
-const heldShell=shell(scene,0,-10,0,1.5,0.4);heldShell.userData.hw=0.2;
+const heldShell=shell(scene,0,-10,0,1.0,0.4);heldShell.userData.hw=0.2;
 function holdProp(c,prop,dx=0,dy=1.02,dz=0.58){prop.visible=true;const P=Lw(c,dx,dy,dz);prop.position.copy(P);prop.rotation.set(0,c.root.rotation.y,0);
  const hw=prop.userData.hw||0.2;
  arm(c,'Left',P.clone().add(dirW(c,1,0,0).multiplyScalar(hw)),dirW(c,0.4,-1,0.4));
@@ -235,7 +235,7 @@ const ots=(t,li,ox=0)=>camMove(t,li,V(ox+2.2,1.7,3.5),V(ox+1.6,1.6,2.6),V(ox-0.1
 const ecu=(t,li,ox=0)=>camMove(t,li,V(ox+1.3,2.0,3.9),V(ox+0.95,1.9,3.0),V(ox-0.45,1.35,-1.7),V(ox-0.6,1.4,-2.0),40,0,31);
 // 1 hero low push hook: Hana+kamera, lingkaran radial belakang, ikan di tengah
 shot(0,t=>{hideAll();duo(-0.55,0.35,0.85,-0.6,0.3,-0.5);idle(elias,t);idle(cur,t);face(elias,'grin');face(cur,'wide');
- holdProp(elias,camProp);holdProp(cur,slate);placeFish(fish,0.2,0.42,-3.2,2.7,t,1,1.25);
+ holdProp(elias,camProp);holdProp(cur,slate);placeFish(fish,1.65,0.72,-1.5,2.7,t,1,1.55);
  crowd.slice(0,2).forEach((c,i)=>{place(c,2.4+i*1.1,-0.9-i*0.5,-0.4);idle(c,t);face(c,'wide')});
  hero(t,0);shadowR=11;cardAt=['2-METER SAND ART!',300,92,'#ffe36b']});
 // 2 OTS Ben: pita ukur vs ikan kecil
