@@ -192,7 +192,7 @@ function reefDecor(parent,dark=false){ // distant rocks, corals, sponges, anemon
 function groundSand(parent){const fl=mesh(new THREE.CircleGeometry(36,48),M.sand,0,-0.02,-4,parent);fl.rotation.x=-Math.PI/2;fl.castShadow=false}
 function burrow(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);parent.add(g);
  const mound=sph(1.25,M.sand,0,-0.55,0,g);mound.scale.set(1.25,0.75,1);
- const hole=mesh(new THREE.CircleGeometry(0.52,24),new THREE.MeshBasicMaterial({color:'#241a10'}),0,0.42,0.86,g);
+ const hole=mesh(new THREE.CircleGeometry(0.36,24),new THREE.MeshBasicMaterial({color:'#4a3826'}),0,0.34,0.9,g);
  hole.rotation.x=-0.42;
  for(let i=0;i<9;i++){const a=i/9*Math.PI*2;const peb=mesh(new THREE.IcosahedronGeometry(0.11+rnd()*0.1,0),i%2?M.rock:M.cream,
    Math.cos(a)*0.72,0.3+Math.sin(a)*0.34,0.82,g);peb.scale.y=0.65}
@@ -267,9 +267,9 @@ function makeGoby(parent,x,y,z,ry,s=1){const g=new THREE.Group();g.position.set(
 const setA=new THREE.Group();scene.add(setA);
 {groundSand(setA);reefDecor(setA);burrow(setA,-0.4,-4.9,1.15);
  makeShrimp(setA,-1.45,0.66,-4.7,0.3,1.02,0.4);
- makeGoby(setA,2.35,0.06,-3.3,-0.5,1.3);
- board('PISTOL SHRIMP',-3.7,2.8,-3.9,0.32,0.8,setA,'ALMOST SUN-HOT?');
- board('BUBBLE WEAPON',3.7,2.75,-4.0,-0.3,0.8,setA,'NOT A PUNCH');}
+ makeGoby(setA,2.55,0.06,-2.55,-0.55,1.45);
+ board('PISTOL SHRIMP',-3.15,2.8,-3.9,0.32,0.8,setA,'ALMOST SUN-HOT?');
+ board('BUBBLE WEAPON',3.15,2.75,-4.0,-0.3,0.8,setA,'NOT A PUNCH');}
 // SET B claw lab x-40 — plunger/socket cutaway model
 const setB=new THREE.Group();setB.position.x=-40;scene.add(setB);
 {const fl=mesh(new THREE.CircleGeometry(36,48),M.lab,0,-0.02,-4,setB);fl.rotation.x=-Math.PI/2;fl.castShadow=false;
@@ -302,8 +302,8 @@ const setB=new THREE.Group();setB.position.x=-40;scene.add(setB);
  for(let i=0;i<3;i++){cyl(0.3,0.3,0.85,M.glass,-2.5+i*0.85,1.5,-4.9,setB,14);
   sph(0.2,i%2?M.coralA:M.coralB,-2.5+i*0.85,1.32,-4.9,setB).scale.y=0.7;
   cyl(0.32,0.32,0.09,M.metal,-2.5+i*0.85,1.96,-4.9,setB,14)}
- board('PLUNGER + SOCKET',-3.7,2.85,-3.9,0.32,0.8,setB,'WATER PISTOL');
- board('90 KM/H JET',3.7,2.8,-4.0,-0.3,0.8,setB,'IN A BLINK');}
+ board('PLUNGER + SOCKET',-3.15,2.85,-3.9,0.32,0.8,setB,'WATER PISTOL');
+ board('90 KM/H JET',3.15,2.8,-4.0,-0.3,0.8,setB,'IN A BLINK');}
 // SET C cavitation chamber x+40 — collapse flash + sun comparison + estimate
 const setC=new THREE.Group();setC.position.x=40;scene.add(setC);
 {groundSand(setC);reefDecor(setC,true);
@@ -326,17 +326,17 @@ const setC=new THREE.Group();setC.position.x=40;scene.add(setC);
   ray.rotation.z=a-Math.PI/2}
  ANIM.push(t=>{sunG.rotation.z=Math.sin(t*0.7)*0.08;sunG.position.y=3.1+Math.sin(t*1.2)*0.09});
  makeShrimp(setC,-3.4,0.35,-4.3,0.5,0.72,1.9);
- board('5,000 K',-3.7,2.9,-3.9,0.32,0.82,setC,'ESTIMATE FROM FLASH');
- board('SUN: 5,500 C',3.7,1.95,-4.0,-0.3,0.8,setC,'NOT A THERMOMETER');}
+ board('5,000 K',-3.15,2.9,-3.9,0.32,0.82,setC,'ESTIMATE FROM FLASH');
+ board('SUN: 5,500 C',3.15,1.95,-4.0,-0.3,0.8,setC,'NOT A THERMOMETER');}
 // SET D goby burrow dusk x+80 — antenna contact, callback
 const setD=new THREE.Group();setD.position.x=80;scene.add(setD);
 {groundSand(setD);reefDecor(setD);burrow(setD,0.3,-4.7,1.3);
  makeShrimp(setD,-1.85,0.54,-4.5,0.34,0.92,2.2);
- makeGoby(setD,2.2,0.08,-3.45,-0.55,1.38);
+ makeGoby(setD,2.45,0.08,-2.7,-0.55,1.5);
  // antenna touching goby (warning link)
  tube([V(0.15,1.35,-4.15),V(1.15,1.15,-3.95),V(2.0,0.72,-3.78)],0.03,M.antenna,setD);
- board('WATCHMAN GOBY',-3.7,2.8,-3.9,0.32,0.8,setD,'EYES ON GUARD');
- board('ANTENNA ALARM',3.7,2.75,-4.0,-0.3,0.8,setD,'WARNING FLICKS');}
+ board('WATCHMAN GOBY',-3.15,2.8,-3.9,0.32,0.8,setD,'EYES ON GUARD');
+ board('ANTENNA ALARM',3.15,2.75,-4.0,-0.3,0.8,setD,'WARNING FLICKS');}
 // held props — mitten at prop sides (real grip)
 const bubbleModel=new THREE.Group();scene.add(bubbleModel);bubbleModel.userData.hw=0.25;
 {const ring=mesh(new THREE.TorusGeometry(0.25,0.035,9,28),M.metal,0,0,0,bubbleModel);
