@@ -184,12 +184,12 @@ const setA=new THREE.Group();scene.add(setA);
  for(let i=0;i<6;i++){const r=cyl(0.03,0.03,0.7,M.cable,2.05,-0.4-i*0.55,-4.6,setA,7);r.rotation.z=Math.PI/2}
  board('TSINGY DE BEMARAHA',-3.5,2.9,-3.4,0.34,0.72,setA,'NEVER BAREFOOT');
  board('100 METRES',3.6,2.85,-3.5,-0.32,0.72,setA,'STONE KNIVES');
- const sf=sifaka(setA,3.0,3.55,-4.1,1.15);sf.rotation.y=-0.5;sifakas.push({g:sf,x:3.0,y:3.55,ph:0});
+ const sf=sifaka(setA,2.55,2.75,-3.1,1.3);sf.rotation.y=-0.5;sifakas.push({g:sf,x:2.55,y:2.75,ph:0});
 }
 // SET B Jurassic lagoon x-40
 const setB=new THREE.Group();setB.position.x=-40;scene.add(setB);
 {hills(setB);groundDisc(setB);
- const sea=mesh(new THREE.CircleGeometry(12,40),M.water,0,0.03,-11.5,setB);sea.rotation.x=-Math.PI/2;sea.castShadow=false;
+ const sea=mesh(new THREE.CircleGeometry(10,40),M.water,0,0.03,-14,setB);sea.rotation.x=-Math.PI/2;sea.castShadow=false;
  // layered limestone cliff behind (future plateau)
  for(let i=0;i<4;i++)box(15-i*1.2,0.85,1.6,M.rock,0,0.45+i*0.85,-8.6,setB);
  for(let i=0;i<7;i++)pinnacle(setB,-8+i*2.7,-10.5,3.2+rnd()*1.6,0.8,2.8);
@@ -207,7 +207,7 @@ const setC=new THREE.Group();setC.position.x=40;scene.add(setC);
 const rainGroup=new THREE.Group();setC.add(rainGroup);
 {hills(setC);groundDisc(setC);
  // fluted limestone wall with cave mouth
- box(14,6.4,1.5,new THREE.MeshStandardMaterial({map:texFlute,color:'#d6d9db',roughness:0.95,flatShading:true}),0,3.2,-8.2,setC);
+ box(14,6.4,1.5,mat('#c4bba8',0.95),0,3.2,-8.2,setC);
  for(let i=0;i<8;i++)pinnacle(setC,-7+i*2,-7.2,2.6+rnd()*1.8,0.75,5.6);
  const cave=sph(1.05,mat('#23262e',1),2.2,1.05,-7.35,setC);cave.scale.set(1.25,0.95,0.45);cave.castShadow=false;
  const cave2=sph(0.7,mat('#23262e',1),-3.6,0.8,-7.4,setC);cave2.scale.set(1.2,0.9,0.45);cave2.castShadow=false;
@@ -277,7 +277,7 @@ const ropeCoil=new THREE.Group();scene.add(ropeCoil);
  const clip=mesh(new THREE.TorusGeometry(0.09,0.026,8,18),mat('#e07a1e',0.35,0.8),0.42,-0.55,0.12,ropeCoil);}
 fossil.scale.setScalar(0.62);carabiner.scale.setScalar(0.55);helmet.scale.setScalar(0.68);ropeCoil.scale.setScalar(0.8);
 const PROPS=[fossil,carabiner,helmet,mapBoard,magnifier,ropeCoil];
-function holdProp(c,prop,dx=0,dy=1.18,dz=0.58,rz=0){prop.visible=true;const P=Lw(c,dx,dy,dz);prop.position.copy(P);prop.rotation.set(0,c.root.rotation.y,rz);
+function holdProp(c,prop,dx=0,dy=1.18,dz=0.58,rz=0){if(prop===helmet)dy+=0.28;prop.visible=true;const P=Lw(c,dx,dy,dz);prop.position.copy(P);prop.rotation.set(0,c.root.rotation.y,rz);
  const hw=prop===fossil?0.22:prop===carabiner?0.13:prop===helmet?0.24:prop===mapBoard?0.22:prop===magnifier?0.10:0.27;
  arm(c,'Left',P.clone().add(dirW(c,1,0,0).multiplyScalar(hw)),dirW(c,0.4,-1,0.4));
  arm(c,'Right',P.clone().add(dirW(c,-1,0,0).multiplyScalar(hw)),dirW(c,-0.4,-1,0.4))}
