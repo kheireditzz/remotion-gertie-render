@@ -394,6 +394,89 @@ shot(21,t=>{hideAll();EXP=1.54;duo(-0.65,0.15,1.55,-0.1,0.35,-0.55);idle(keeper,
  crowd.forEach((c,i)=>{place(c,-3.7+i*1.3,-2.6-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');wave(c,t+i*0.22)});
  camMove(t,21,V(0.2,1.95,5.4),V(0.2,2.55,6.8),V(0.3,1.6,-1.9),V(0.3,1.68,-2.2),49);shadowR=14;cardAt=['THE BELL NOBODY OPENS',300,84,'#ffe36b']});
 
+
+// ---- PERBAIKAN 13 Des 2026 02:38 WIB: pembicara besar/jelas + kamera skill tanpa diam ----
+// Urutan persis skill berulang tiap 6 shot: crane-down -> hero low push -> OTS insert ->
+// ECU snap-zoom -> whip-pan 0,28dtk+roll -> dolly-zoom Dutch. Fase gerak selalu punya
+// komponen linear (contPh) + creep sebelum/sesudah whip/snap: TIDAK ada plateau/hold statis.
+// Dialog: medium-closeup pembicara (target badan pembicara, azimuth dikunci ke arah wajah
+// maks ~49deg supaya wajah+lip-sync terbaca, tidak terpotong). Narator: komposisi asli
+// dipertahankan (prop/reveal/CTA), hanya aksen tipe kamera + drift kontinu.
+const CAMSEQ0238=['crane-down','hero-low-push','ots-insert','ecu-snap','whip-pan','dolly-dutch'];
+const SPEAKER_OBJ0238={keeper,student};
+const DISTK0238=0.97;
+const contPh0238=u=>0.18*u+0.82*eio(u);
+let __roll0238=0;
+function lookRaw0238(p,tg,fov,roll){camera.position.copy(p);camera.up.set(0,1,0);camera.lookAt(tg);if(roll)camera.rotateZ(roll);camera.fov=fov;camera.aspect=WW/HH;camera.updateProjectionMatrix();focus=tg.clone();__roll0238=roll||0}
+function director0238(t,li){
+ const type=CAMSEQ0238[li%6],u=prog(t,li),ph=contPh0238(u);
+ const dur=Math.max(0.5,(li<21?L(li+1):DUR)-L(li)),s=u*dur;
+ const origPos=camera.position.clone(),origTg=focus.clone(),origFov=camera.fov;
+ const spName=SPEAKER[li],sp=SPEAKER_OBJ0238[spName];
+ if(sp&&!sp.root.visible){place(sp,origTg.x-0.65,origTg.z+1.15,0.25);idle(sp,t)}
+ if(sp){
+  sp.root.updateMatrixWorld(true);
+  const root=sp.root.position.clone();
+  const tg=V(lerp(root.x,origTg.x,0.07),lerp(0.88,0.97,ph),lerp(root.z,origTg.z,0.07));
+  tg.x+=0.02*Math.sin(ph*Math.PI*2+li*1.3);
+  const faceAz=sp.root.rotation.y;
+  let rel=Math.atan2(origPos.x-root.x,origPos.z-root.z)-faceAz;
+  rel=((rel+Math.PI*3)%(Math.PI*2))-Math.PI; rel=clamp(rel,-0.38,0.38);
+  let az=faceAz+rel,dist=3.95,camY=1.36,fov=44,roll=0.012*Math.sin(ph*Math.PI);
+  if(type==='crane-down'){az+=lerp(-0.22,0.08,ph);dist=lerp(3.95,3.72,ph);camY=lerp(2.28,1.44,ph);fov=lerp(46,43,ph)}
+  else if(type==='hero-low-push'){az+=lerp(-0.13,0.07,ph);dist=lerp(4.28,4.02,ph);camY=lerp(0.72,1.00,ph);fov=lerp(42,38,ph)}
+  else if(type==='ots-insert'){az+=(rel>=0?1:-1)*lerp(0.30,0.12,ph);dist=lerp(4.10,3.86,ph);camY=lerp(1.58,1.38,ph);fov=lerp(45,41,ph)}
+  else if(type==='ecu-snap'){const sn=clamp(s/0.38),se=1-Math.pow(1-sn,3);az+=lerp(-0.15,0.05,ph);dist=lerp(4.35,3.85,se)-0.12*ph;camY=lerp(1.62,1.36,ph);fov=lerp(50,40,se)-1.4*ph}
+  else if(type==='whip-pan'){const w0=Math.max(0.45,dur*0.34),w=clamp((s-w0)/0.28),we=w*w*(3-2*w);
+   az+=lerp(-0.40,0.32,we)+0.08*ph;dist=lerp(4.06,3.84,ph);camY=lerp(1.52,1.34,ph);fov=lerp(46,42,ph);roll=Math.sin(we*Math.PI)*0.07+0.01*ph}
+  else{dist=lerp(3.58,4.56,ph);fov=lerp(50,37,ph);camY=lerp(1.18,1.46,ph);az+=lerp(-0.09,0.13,ph);roll=lerp(0,0.075,ph)}
+  dist*=DISTK0238;
+  const pos=V(tg.x+Math.sin(az)*dist,camY,tg.z+Math.cos(az)*dist);
+  lookRaw0238(pos,tg,fov,roll);
+ }else{
+  let pos=origPos.clone(),tg=origTg.clone(),fov=origFov,roll=0.011*Math.sin(ph*Math.PI);
+  const dir=pos.clone().sub(tg),d=Math.max(0.1,dir.length());dir.normalize();
+  if(type==='crane-down'){pos.y+=lerp(0.95,0,ph);pos.addScaledVector(dir,lerp(0.42,-0.22,ph));fov=lerp(Math.min(56,origFov+5),origFov,ph)}
+  else if(type==='ecu-snap'){const sn=clamp(s/0.38),se=1-Math.pow(1-sn,3);
+   pos=tg.clone().addScaledVector(dir,d*(lerp(1.14,0.99,se)-0.07*ph));pos.y+=0.08*ph;
+   fov=lerp(origFov+6,Math.max(36,origFov-3),se)-1.4*ph}
+  else if(type==='whip-pan'){const w0=Math.max(0.45,dur*0.34),w=clamp((s-w0)/0.28),we=w*w*(3-2*w);
+   pos.x+=lerp(-0.55,0.55,we)+0.18*ph;pos.addScaledVector(dir,lerp(0.18,-0.22,ph));fov=origFov-2.5*ph;roll=Math.sin(we*Math.PI)*0.07+0.01*ph}
+  else if(type==='dolly-dutch'){pos.addScaledVector(dir,lerp(-0.35,0.75,ph));fov=lerp(Math.min(54,origFov+4),37,ph);roll=lerp(0,0.075,ph)}
+  else{pos.addScaledVector(dir,lerp(0.28,-0.30,ph));pos.y+=type==='hero-low-push'?lerp(-0.35,0,ph):lerp(0.22,0,ph);fov=origFov-2.5*ph}
+  pos.x+=0.055*Math.sin(ph*Math.PI*2+li*1.7);pos.y+=0.035*ph;
+  tg.x+=0.03*Math.sin(ph*Math.PI+li);tg.y+=0.02*ph;
+  lookRaw0238(pos,tg,fov,roll);
+ }
+ if(post&&post.bokeh){const shallow=['hero-low-push','ots-insert','ecu-snap'].includes(type);
+  post.bokeh.enabled=shallow;
+  if(shallow){post.bokeh.uniforms.focus.value=camera.position.distanceTo(focus);post.bokeh.uniforms.aperture.value=0.0012}}
+ // audit terukur: proyeksi badan/wajah pembicara + state kamera (dibaca probe, bukan render)
+ let spAudit=null;
+ if(sp){sp.root.updateMatrixWorld(true);camera.updateMatrixWorld(true);
+  const head=headC(sp),hr=0.3*sp.root.scale.x;
+  const right=V(camera.matrixWorld.elements[0],camera.matrixWorld.elements[1],camera.matrixWorld.elements[2]).normalize();
+  const proj=p=>{const q=p.clone().project(camera);return[(q.x+1)/2,(1-q.y)/2,q.z]};
+  const feet=proj(V(sp.root.position.x,sp.root.position.y,sp.root.position.z));
+  const top=proj(V(head.x,head.y+hr*1.18,head.z));
+  const hl=proj(head.clone().addScaledVector(right,-hr)),hrr=proj(head.clone().addScaledVector(right,hr));
+  const ht=proj(V(head.x,head.y+hr,head.z)),hb=proj(V(head.x,head.y-hr,head.z));
+  spAudit={visible:!!sp.root.visible,root:sp.root.position.toArray(),head:head.toArray(),headR:hr,
+   bodyFrac:Math.min(feet[1],1)-Math.max(top[1],0),bodyFull:feet[1]-top[1],
+   faceFrac:Math.abs(hrr[0]-hl[0]),
+   headBox:{left:Math.min(hl[0],hrr[0]),right:Math.max(hl[0],hrr[0]),top:ht[1],bottom:hb[1]},
+   feetY:feet[1],topY:top[1]}}
+ window.__audit0238={t,li,type,speaker:spName,camera:camera.position.toArray(),
+  target:focus.toArray(),fov:camera.fov,roll:__roll0238,sp:spAudit};
+}
+window.__camSeq0238=CAMSEQ0238;
+window.__probe0238=t=>{let i=0;for(let k=0;k<SHOTS.length;k++)if(t>=SHOTS[k].t0)i=k;
+ SHOTS[i].fn(t);director0238(t,SHOTS[i].li);
+ const li=lineAt(t),sp=SPEAKER_OBJ0238[SPEAKER[li]];
+ if(sp&&sp.root.visible&&talking(li,t))face(sp,'talk');
+ return window.__audit0238};
+
+
 // ---------- overlay caption Anton ----------
 const out2=document.createElement('canvas');out2.width=WW;out2.height=HH;const og=out2.getContext('2d');
 const backOut=x=>{x=clamp(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
@@ -413,7 +496,7 @@ function bangDraw(t){if(!bangAt)return;const p=bangAt.clone().project(camera);if
 
 function render(t){
  let i=0;for(let k=0;k<SHOTS.length;k++)if(t>=SHOTS[k].t0)i=k;const S=SHOTS[i];
- S.fn(t);director(t,S.li);
+ S.fn(t);director0238(t,S.li);
  const li=lineAt(t),sp=SPEAKER[li];
  if(talking(li,t)){if(sp==='keeper'&&keeper.root.visible)face(keeper,'talk');if(sp==='student'&&student.root.visible)face(student,'talk')}
  ALL.forEach(c=>{if(c.root.visible)SR.updateLimbs(c)});
