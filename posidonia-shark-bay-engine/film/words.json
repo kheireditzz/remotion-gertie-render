@@ -1,0 +1,1002 @@
+[
+ {
+  "w": "This",
+  "start": 0.05,
+  "end": 0.25
+ },
+ {
+  "w": "meadow",
+  "start": 0.25,
+  "end": 0.49
+ },
+ {
+  "w": "is",
+  "start": 0.49,
+  "end": 0.63
+ },
+ {
+  "w": "one",
+  "start": 0.63,
+  "end": 0.87
+ },
+ {
+  "w": "plant,",
+  "start": 0.87,
+  "end": 1.19
+ },
+ {
+  "w": "one",
+  "start": 1.43,
+  "end": 1.557
+ },
+ {
+  "w": "hundred",
+  "start": 1.557,
+  "end": 1.683
+ },
+ {
+  "w": "eighty",
+  "start": 1.683,
+  "end": 1.81
+ },
+ {
+  "w": "kilometres",
+  "start": 1.81,
+  "end": 2.41
+ },
+ {
+  "w": "long!",
+  "start": 2.41,
+  "end": 2.73
+ },
+ {
+  "w": "One",
+  "start": 2.977,
+  "end": 3.157
+ },
+ {
+  "w": "plant?",
+  "start": 3.157,
+  "end": 3.457
+ },
+ {
+  "w": "Jane,",
+  "start": 3.737,
+  "end": 3.877
+ },
+ {
+  "w": "that's",
+  "start": 4.017,
+  "end": 4.177
+ },
+ {
+  "w": "thousands",
+  "start": 4.177,
+  "end": 4.597
+ },
+ {
+  "w": "of",
+  "start": 4.597,
+  "end": 4.837
+ },
+ {
+  "w": "seagrass",
+  "start": 4.837,
+  "end": 5.217
+ },
+ {
+  "w": "shoots!",
+  "start": 5.217,
+  "end": 5.377
+ },
+ {
+  "w": "Because",
+  "start": 5.764,
+  "end": 5.964
+ },
+ {
+  "w": "it",
+  "start": 5.964,
+  "end": 6.044
+ },
+ {
+  "w": "cloned",
+  "start": 6.044,
+  "end": 6.324
+ },
+ {
+  "w": "itself",
+  "start": 6.324,
+  "end": 6.484
+ },
+ {
+  "w": "underground,",
+  "start": 6.484,
+  "end": 6.904
+ },
+ {
+  "w": "spreading",
+  "start": 7.104,
+  "end": 7.244
+ },
+ {
+  "w": "by",
+  "start": 7.244,
+  "end": 7.424
+ },
+ {
+  "w": "rhizomes,",
+  "start": 7.424,
+  "end": 7.924
+ },
+ {
+  "w": "not",
+  "start": 8.004,
+  "end": 8.084
+ },
+ {
+  "w": "seeds.",
+  "start": 8.084,
+  "end": 8.324
+ },
+ {
+  "w": "In",
+  "start": 8.671,
+  "end": 8.871
+ },
+ {
+  "w": "Shark",
+  "start": 8.871,
+  "end": 9.091
+ },
+ {
+  "w": "Bay,",
+  "start": 9.091,
+  "end": 9.271
+ },
+ {
+  "w": "Western",
+  "start": 9.431,
+  "end": 9.551
+ },
+ {
+  "w": "Australia,",
+  "start": 9.551,
+  "end": 9.911
+ },
+ {
+  "w": "Posidonia",
+  "start": 10.151,
+  "end": 10.491
+ },
+ {
+  "w": "australis",
+  "start": 10.551,
+  "end": 10.811
+ },
+ {
+  "w": "covers",
+  "start": 10.811,
+  "end": 11.671
+ },
+ {
+  "w": "two",
+  "start": 11.671,
+  "end": 11.784
+ },
+ {
+  "w": "hundred",
+  "start": 11.784,
+  "end": 11.898
+ },
+ {
+  "w": "square",
+  "start": 11.898,
+  "end": 12.011
+ },
+ {
+  "w": "kilometres.",
+  "start": 12.011,
+  "end": 12.291
+ },
+ {
+  "w": "So",
+  "start": 12.579,
+  "end": 12.739
+ },
+ {
+  "w": "every",
+  "start": 12.739,
+  "end": 13.219
+ },
+ {
+  "w": "green",
+  "start": 13.219,
+  "end": 13.459
+ },
+ {
+  "w": "ribbon",
+  "start": 13.459,
+  "end": 13.719
+ },
+ {
+  "w": "belongs",
+  "start": 13.719,
+  "end": 14.039
+ },
+ {
+  "w": "to",
+  "start": 14.039,
+  "end": 14.259
+ },
+ {
+  "w": "the",
+  "start": 14.259,
+  "end": 14.339
+ },
+ {
+  "w": "same",
+  "start": 14.339,
+  "end": 14.559
+ },
+ {
+  "w": "giant?",
+  "start": 14.559,
+  "end": 14.819
+ },
+ {
+  "w": "Watch.",
+  "start": 15.131,
+  "end": 15.371
+ },
+ {
+  "w": "Samples",
+  "start": 15.571,
+  "end": 15.771
+ },
+ {
+  "w": "from",
+  "start": 15.771,
+  "end": 15.971
+ },
+ {
+  "w": "nine",
+  "start": 15.971,
+  "end": 16.211
+ },
+ {
+  "w": "of",
+  "start": 16.211,
+  "end": 16.371
+ },
+ {
+  "w": "ten",
+  "start": 16.371,
+  "end": 16.551
+ },
+ {
+  "w": "meadows",
+  "start": 16.551,
+  "end": 16.831
+ },
+ {
+  "w": "matched",
+  "start": 16.831,
+  "end": 17.091
+ },
+ {
+  "w": "exactly.",
+  "start": 17.091,
+  "end": 17.591
+ },
+ {
+  "w": "Researchers",
+  "start": 17.928,
+  "end": 18.228
+ },
+ {
+  "w": "tested",
+  "start": 18.228,
+  "end": 19.308
+ },
+ {
+  "w": "eighteen",
+  "start": 19.308,
+  "end": 19.368
+ },
+ {
+  "w": "thousand",
+  "start": 19.368,
+  "end": 19.428
+ },
+ {
+  "w": "genetic",
+  "start": 19.428,
+  "end": 19.488
+ },
+ {
+  "w": "markers,",
+  "start": 19.488,
+  "end": 19.848
+ },
+ {
+  "w": "expecting",
+  "start": 20.048,
+  "end": 20.288
+ },
+ {
+  "w": "many",
+  "start": 20.288,
+  "end": 20.688
+ },
+ {
+  "w": "different",
+  "start": 20.688,
+  "end": 20.868
+ },
+ {
+  "w": "plants.",
+  "start": 20.868,
+  "end": 21.088
+ },
+ {
+  "w": "And",
+  "start": 21.412,
+  "end": 21.612
+ },
+ {
+  "w": "the",
+  "start": 21.612,
+  "end": 21.752
+ },
+ {
+  "w": "fingerprint",
+  "start": 21.752,
+  "end": 21.972
+ },
+ {
+  "w": "said...",
+  "start": 21.972,
+  "end": 22.312
+ },
+ {
+  "w": "just",
+  "start": 22.552,
+  "end": 22.692
+ },
+ {
+  "w": "one",
+  "start": 22.692,
+  "end": 23.032
+ },
+ {
+  "w": "clone?!",
+  "start": 23.032,
+  "end": 23.372
+ },
+ {
+  "w": "One",
+  "start": 23.711,
+  "end": 23.931
+ },
+ {
+  "w": "seedling,",
+  "start": 23.931,
+  "end": 24.291
+ },
+ {
+  "w": "about",
+  "start": 24.451,
+  "end": 24.991
+ },
+ {
+  "w": "four",
+  "start": 24.991,
+  "end": 25.211
+ },
+ {
+  "w": "thousand",
+  "start": 25.211,
+  "end": 25.431
+ },
+ {
+  "w": "five",
+  "start": 25.431,
+  "end": 25.651
+ },
+ {
+  "w": "hundred",
+  "start": 25.651,
+  "end": 25.741
+ },
+ {
+  "w": "years",
+  "start": 25.741,
+  "end": 25.831
+ },
+ {
+  "w": "ago.",
+  "start": 25.831,
+  "end": 26.031
+ },
+ {
+  "w": "As",
+  "start": 26.265,
+  "end": 26.405
+ },
+ {
+  "w": "old",
+  "start": 26.405,
+  "end": 26.545
+ },
+ {
+  "w": "as",
+  "start": 26.545,
+  "end": 26.725
+ },
+ {
+  "w": "Egypt's",
+  "start": 26.725,
+  "end": 27.085
+ },
+ {
+  "w": "pyramids,",
+  "start": 27.085,
+  "end": 27.405
+ },
+ {
+  "w": "creeping",
+  "start": 27.505,
+  "end": 28.185
+ },
+ {
+  "w": "fifteen",
+  "start": 28.185,
+  "end": 28.272
+ },
+ {
+  "w": "to",
+  "start": 28.272,
+  "end": 28.358
+ },
+ {
+  "w": "thirty-five",
+  "start": 28.358,
+  "end": 28.445
+ },
+ {
+  "w": "centimetres",
+  "start": 28.445,
+  "end": 29.165
+ },
+ {
+  "w": "yearly.",
+  "start": 29.165,
+  "end": 29.405
+ },
+ {
+  "w": "Slow",
+  "start": 29.661,
+  "end": 29.911
+ },
+ {
+  "w": "grass",
+  "start": 29.911,
+  "end": 30.161
+ },
+ {
+  "w": "cannot",
+  "start": 30.161,
+  "end": 30.601
+ },
+ {
+  "w": "conquer",
+  "start": 30.601,
+  "end": 30.961
+ },
+ {
+  "w": "a",
+  "start": 30.961,
+  "end": 31.161
+ },
+ {
+  "w": "whole",
+  "start": 31.161,
+  "end": 31.321
+ },
+ {
+  "w": "bay!",
+  "start": 31.321,
+  "end": 31.581
+ },
+ {
+  "w": "Given",
+  "start": 31.874,
+  "end": 32.094
+ },
+ {
+  "w": "millennia,",
+  "start": 32.094,
+  "end": 32.654
+ },
+ {
+  "w": "its",
+  "start": 32.794,
+  "end": 32.934
+ },
+ {
+  "w": "rhizomes",
+  "start": 32.934,
+  "end": 33.374
+ },
+ {
+  "w": "stitched",
+  "start": 33.374,
+  "end": 33.734
+ },
+ {
+  "w": "meadow",
+  "start": 33.734,
+  "end": 34.094
+ },
+ {
+  "w": "after",
+  "start": 34.094,
+  "end": 34.314
+ },
+ {
+  "w": "meadow",
+  "start": 34.314,
+  "end": 34.594
+ },
+ {
+  "w": "together.",
+  "start": 34.594,
+  "end": 34.794
+ },
+ {
+  "w": "It",
+  "start": 35.054,
+  "end": 35.154
+ },
+ {
+  "w": "also",
+  "start": 35.154,
+  "end": 35.294
+ },
+ {
+  "w": "carries",
+  "start": 35.294,
+  "end": 35.474
+ },
+ {
+  "w": "double",
+  "start": 35.474,
+  "end": 35.734
+ },
+ {
+  "w": "chromosomes,",
+  "start": 35.734,
+  "end": 35.904
+ },
+ {
+  "w": "forty",
+  "start": 35.904,
+  "end": 36.074
+ },
+ {
+  "w": "instead",
+  "start": 36.374,
+  "end": 36.814
+ },
+ {
+  "w": "of",
+  "start": 36.814,
+  "end": 36.934
+ },
+ {
+  "w": "twenty.",
+  "start": 36.934,
+  "end": 37.074
+ },
+ {
+  "w": "Double",
+  "start": 37.313,
+  "end": 37.533
+ },
+ {
+  "w": "genes?",
+  "start": 37.533,
+  "end": 37.933
+ },
+ {
+  "w": "That",
+  "start": 38.073,
+  "end": 38.153
+ },
+ {
+  "w": "sounds",
+  "start": 38.153,
+  "end": 38.333
+ },
+ {
+  "w": "like",
+  "start": 38.333,
+  "end": 38.473
+ },
+ {
+  "w": "a",
+  "start": 38.473,
+  "end": 38.553
+ },
+ {
+  "w": "cheat",
+  "start": 38.553,
+  "end": 38.773
+ },
+ {
+  "w": "code.",
+  "start": 38.773,
+  "end": 39.013
+ },
+ {
+  "w": "Polyploidy",
+  "start": 39.291,
+  "end": 39.771
+ },
+ {
+  "w": "may",
+  "start": 39.771,
+  "end": 40.071
+ },
+ {
+  "w": "help",
+  "start": 40.071,
+  "end": 40.271
+ },
+ {
+  "w": "it",
+  "start": 40.271,
+  "end": 40.371
+ },
+ {
+  "w": "survive",
+  "start": 40.371,
+  "end": 40.571
+ },
+ {
+  "w": "salty,",
+  "start": 40.571,
+  "end": 40.951
+ },
+ {
+  "w": "changing",
+  "start": 41.131,
+  "end": 41.451
+ },
+ {
+  "w": "Shark",
+  "start": 41.451,
+  "end": 41.791
+ },
+ {
+  "w": "Bay",
+  "start": 41.791,
+  "end": 41.951
+ },
+ {
+  "w": "water.",
+  "start": 41.951,
+  "end": 42.211
+ },
+ {
+  "w": "Some",
+  "start": 42.461,
+  "end": 42.641
+ },
+ {
+  "w": "meadows",
+  "start": 42.641,
+  "end": 42.801
+ },
+ {
+  "w": "flower,",
+  "start": 42.801,
+  "end": 43.081
+ },
+ {
+  "w": "but",
+  "start": 43.281,
+  "end": 43.421
+ },
+ {
+  "w": "fruit",
+  "start": 43.421,
+  "end": 43.661
+ },
+ {
+  "w": "is",
+  "start": 43.661,
+  "end": 43.821
+ },
+ {
+  "w": "rare,",
+  "start": 43.821,
+  "end": 44.021
+ },
+ {
+  "w": "so",
+  "start": 44.241,
+  "end": 44.321
+ },
+ {
+  "w": "cloning",
+  "start": 44.321,
+  "end": 44.781
+ },
+ {
+  "w": "rules.",
+  "start": 44.781,
+  "end": 44.961
+ },
+ {
+  "w": "Then",
+  "start": 45.293,
+  "end": 45.513
+ },
+ {
+  "w": "the",
+  "start": 45.513,
+  "end": 45.793
+ },
+ {
+  "w": "world's",
+  "start": 45.793,
+  "end": 46.133
+ },
+ {
+  "w": "largest",
+  "start": 46.133,
+  "end": 46.453
+ },
+ {
+  "w": "plant",
+  "start": 46.453,
+  "end": 46.793
+ },
+ {
+  "w": "never",
+  "start": 46.793,
+  "end": 47.353
+ },
+ {
+  "w": "stands",
+  "start": 47.353,
+  "end": 47.573
+ },
+ {
+  "w": "up?",
+  "start": 47.573,
+  "end": 47.853
+ },
+ {
+  "w": "Exactly.",
+  "start": 48.03,
+  "end": 48.33
+ },
+ {
+  "w": "It",
+  "start": 48.55,
+  "end": 48.63
+ },
+ {
+  "w": "creeps",
+  "start": 48.63,
+  "end": 48.95
+ },
+ {
+  "w": "silently",
+  "start": 48.95,
+  "end": 49.19
+ },
+ {
+  "w": "across",
+  "start": 49.19,
+  "end": 49.51
+ },
+ {
+  "w": "the",
+  "start": 49.51,
+  "end": 49.65
+ },
+ {
+  "w": "seafloor.",
+  "start": 49.65,
+  "end": 50.03
+ },
+ {
+  "w": "Yet",
+  "start": 50.2,
+  "end": 50.42
+ },
+ {
+  "w": "a",
+  "start": 50.42,
+  "end": 50.68
+ },
+ {
+  "w": "marine",
+  "start": 50.68,
+  "end": 50.92
+ },
+ {
+  "w": "heatwave",
+  "start": 50.92,
+  "end": 51.28
+ },
+ {
+  "w": "in",
+  "start": 51.28,
+  "end": 51.48
+ },
+ {
+  "w": "twenty",
+  "start": 51.48,
+  "end": 51.67
+ },
+ {
+  "w": "ten",
+  "start": 51.67,
+  "end": 51.86
+ },
+ {
+  "w": "and",
+  "start": 51.86,
+  "end": 52.26
+ },
+ {
+  "w": "eleven",
+  "start": 52.26,
+  "end": 52.55
+ },
+ {
+  "w": "scarred",
+  "start": 52.55,
+  "end": 52.84
+ },
+ {
+  "w": "nearby",
+  "start": 52.84,
+  "end": 53.0
+ },
+ {
+  "w": "meadows.",
+  "start": 53.0,
+  "end": 53.26
+ },
+ {
+  "w": "So",
+  "start": 53.491,
+  "end": 53.651
+ },
+ {
+  "w": "even",
+  "start": 53.651,
+  "end": 54.031
+ },
+ {
+  "w": "this",
+  "start": 54.031,
+  "end": 54.271
+ },
+ {
+  "w": "ancient",
+  "start": 54.271,
+  "end": 54.651
+ },
+ {
+  "w": "giant",
+  "start": 54.651,
+  "end": 55.051
+ },
+ {
+  "w": "could",
+  "start": 55.051,
+  "end": 55.311
+ },
+ {
+  "w": "vanish",
+  "start": 55.311,
+  "end": 55.711
+ },
+ {
+  "w": "unnoticed?",
+  "start": 55.711,
+  "end": 56.331
+ },
+ {
+  "w": "Protect",
+  "start": 56.571,
+  "end": 56.831
+ },
+ {
+  "w": "the",
+  "start": 56.831,
+  "end": 57.051
+ },
+ {
+  "w": "meadow,",
+  "start": 57.051,
+  "end": 57.351
+ },
+ {
+  "w": "Leo.",
+  "start": 57.351,
+  "end": 57.691
+ },
+ {
+  "w": "It",
+  "start": 57.851,
+  "end": 57.891
+ },
+ {
+  "w": "is",
+  "start": 57.891,
+  "end": 58.011
+ },
+ {
+  "w": "one",
+  "start": 58.011,
+  "end": 58.251
+ },
+ {
+  "w": "living",
+  "start": 58.251,
+  "end": 58.651
+ },
+ {
+  "w": "legend.",
+  "start": 58.651,
+  "end": 59.011
+ },
+ {
+  "w": "Subscribe,",
+  "start": 59.271,
+  "end": 59.591
+ },
+ {
+  "w": "like,",
+  "start": 59.851,
+  "end": 59.951
+ },
+ {
+  "w": "and",
+  "start": 60.131,
+  "end": 60.151
+ },
+ {
+  "w": "share,",
+  "start": 60.151,
+  "end": 60.391
+ },
+ {
+  "w": "the",
+  "start": 60.391,
+  "end": 60.711
+ },
+ {
+  "w": "one-plant",
+  "start": 60.711,
+  "end": 61.231
+ },
+ {
+  "w": "meadow",
+  "start": 61.231,
+  "end": 61.551
+ },
+ {
+  "w": "mystery.",
+  "start": 61.551,
+  "end": 61.831
+ }
+]
