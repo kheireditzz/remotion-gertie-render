@@ -278,40 +278,40 @@ shot(5,t=>{hideAll();duo(-0.55,0.7,0.85,0.1,0.4,-0.6);idle(mira,t);idle(lev,t);f
  place(pavel,-2.3,-0.2,0.45);idle(pavel,t);face(pavel,'grin');holdProp(pavel,valve,0,1.1,0.52);
  camMove(t,5,V(0,1.08,4.75),V(0,1.26,3.95),V(0.05,1.6,-2.4),V(0.08,1.65,-2.7),46);shadowR=12;cardAt=['12.26 KM DEEP',294,92,'#7fe8d8']});
 // 7 OTS cutaway Everest/23cm (narrator)
-shot(6,t=>{hideAll();hemi.intensity=2.9;duo(-41.4,-0.45,-38.9,-1.15,0.55,-0.7);idle(mira,t);idle(lev,t);face(mira,'grin');face(lev,'wide');
+shot(6,t=>{hideAll();hemi.intensity=3.2;duo(-41.4,-0.45,-38.9,-1.15,0.55,-0.7);idle(mira,t);idle(lev,t);face(mira,'grin');face(lev,'wide');
  holdProp(lev,clipboard,0,1.02,0.48);pointAt(mira,V(-40,2.2,-3.9));
  camMove(t,6,V(-37.8,1.8,3.6),V(-38.4,1.65,2.7),V(-40.1,1.55,-2.7),V(-40.15,1.58,-3.1),43);shadowR=10;cardAt=['DEEPER THAN EVEREST',290,78,'#ffe36b']});
 // 8 hero low dinner-plate
-shot(7,t=>{hideAll();hemi.intensity=2.9;duo(-41.2,-0.55,-39.25,-1.2,0.5,-0.7);idle(mira,t);idle(lev,t);face(lev,'shout');face(mira,'calm');
+shot(7,t=>{hideAll();hemi.intensity=3.2;duo(-41.2,-0.55,-39.25,-1.2,0.5,-0.7);idle(mira,t);idle(lev,t);face(lev,'shout');face(mira,'calm');
  holdProp(lev,plate,0,1.15,0.55);
  camMove(t,7,V(-40.3,1.08,4.6),V(-40.3,1.24,3.85),V(-40.25,1.58,-2.2),V(-40.25,1.62,-2.5),45);shadowR=10;cardAt=['ONLY 23 CM WIDE!',292,86,'#ffffff']});
 // 9 ECU snap no person
-shot(8,t=>{hideAll();hemi.intensity=2.9;place(mira,-40.6,-0.1,0.6);idle(mira,t);face(mira,'grin');holdProp(mira,core,0,1.25,0.6);
+shot(8,t=>{hideAll();hemi.intensity=3.2;place(mira,-40.6,-0.1,0.6);idle(mira,t);face(mira,'grin');holdProp(mira,core,0,1.25,0.6);
  place(lev,-39.2,-0.95,-0.8);idle(lev,t);face(lev,'wide');
  camMove(t,8,V(-38.65,2.0,3.9),V(-39.0,1.9,3.0),V(-40.45,1.35,-1.7),V(-40.6,1.4,-2.0),40,0,31);shadowR=8;cardAt=['NO PERSON INSIDE',294,84,'#ffe36b']});
 // 10 crane expected 100 (lab)
-shot(9,t=>{hideAll();duo(38.5,0.6,41.2,0.05,0.4,-0.6);idle(mira,t);idle(lev,t);face(mira,'grin');face(lev,'wide');
+shot(9,t=>{hideAll();hemi.intensity=1.8;duo(38.5,0.6,41.2,0.05,0.4,-0.6);idle(mira,t);idle(lev,t);face(mira,'grin');face(lev,'wide');
  pointAt(mira,V(42.25,2.6,-2.6));holdProp(lev,clipboard);
  place(pavel,42.5,-0.4,-0.5);idle(pavel,t);face(pavel,'calm');holdProp(pavel,core,0,1.2,0.55);
  crowd.slice(0,3).forEach((c,i)=>{place(c,36.6+i*1.15,-0.3-i*0.3,0.35);idle(c,t);face(c,'calm')});
  camMove(t,9,V(40,3.8,6.3),V(40,2.25,4.8),V(40,1.7,-3.4),V(40,1.75,-3.9),50);shadowR=15;cardAt=['EXPECTED: 100 C',294,88,'#7fe8d8']});
 // 11 whip warm basement
-shot(10,t=>{hideAll();duo(38.9,-0.5,41.05,-1.1,0.55,-0.7);idle(mira,t);idle(lev,t);face(lev,'smug');face(mira,'calm');wave(lev,t);
+shot(10,t=>{hideAll();hemi.intensity=1.8;duo(38.9,-0.5,41.05,-1.1,0.55,-0.7);idle(mira,t);idle(lev,t);face(lev,'smug');face(mira,'calm');wave(lev,t);
  whipCam(t,10,V(37.4,1.75,3.7),V(42.1,1.65,3.3),V(39.3,1.58,-2.1),V(40.2,1.58,-2.2),-0.05);shadowR=10;cardAt=['WARM BASEMENT?',294,86,'#ffffff']});
 // 12 ECU snap 180
-shot(11,t=>{hideAll();place(mira,39.4,-0.1,0.6);idle(mira,t);face(mira,'grin');pointAt(mira,V(42.25,2.8,-2.6));
+shot(11,t=>{hideAll();hemi.intensity=1.8;place(mira,39.4,-0.1,0.6);idle(mira,t);face(mira,'grin');pointAt(mira,V(42.25,2.8,-2.6));
  place(lev,40.85,-0.95,-0.8);idle(lev,t);face(lev,'wide');holdProp(lev,clipboard);
  camMove(t,11,V(41.4,1.95,3.85),V(41.05,1.86,2.95),V(39.55,1.35,-1.7),V(39.4,1.4,-2.0),40,0,31);shadowR=8;cardAt=['180 C! HOTTER THAN AN OVEN',286,66,'#ffe36b']});
 // 13 crane plastic rock cutaway (narrator)
-shot(12,t=>{hideAll();hemi.intensity=2.9;duo(-41.4,0.6,-39.0,0.05,0.45,-0.65);idle(mira,t);idle(lev,t);face(mira,'grin');face(lev,'wide');
+shot(12,t=>{hideAll();hemi.intensity=3.2;duo(-41.4,0.6,-39.0,0.05,0.45,-0.65);idle(mira,t);idle(lev,t);face(mira,'grin');face(lev,'wide');
  pointAt(mira,V(-40,1.2,-3.85));holdProp(lev,clipboard);
  place(pavel,-37.6,-0.4,-0.5);idle(pavel,t);face(pavel,'wide');holdProp(pavel,valve,0,1.1,0.52);
  camMove(t,12,V(-40,3.7,6.2),V(-40,2.2,4.7),V(-40,1.65,-3.5),V(-40,1.7,-4.0),50);shadowR=15;cardAt=['ROCK LIKE WARM PLASTIC',288,72,'#7fe8d8']});
 // 14 OTS squeezed
-shot(13,t=>{hideAll();hemi.intensity=2.9;duo(-41.15,-1.15,-39.65,-0.25,0.5,-0.25);idle(mira,t);idle(lev,t);face(lev,'wide');face(mira,'calm');wave(lev,t);
+shot(13,t=>{hideAll();hemi.intensity=3.2;duo(-41.15,-1.15,-39.65,-0.25,0.5,-0.25);idle(mira,t);idle(lev,t);face(lev,'wide');face(mira,'calm');wave(lev,t);
  camMove(t,13,V(-39.45,1.35,4.1),V(-39.6,1.45,3.4),V(-39.85,1.5,-1.7),V(-39.9,1.55,-2.0),43);shadowR=9;bangAt=headC(lev).add(V(0.35,0.5,0));cardAt=['SQUEEZED SHUT?',296,88,'#ffffff']});
 // 15 hero low tools stuck
-shot(14,t=>{hideAll();hemi.intensity=2.9;duo(-40.65,-0.45,-39.1,-1.1,0.5,-0.65);idle(mira,t);idle(lev,t);face(mira,'grin');face(lev,'wide');
+shot(14,t=>{hideAll();hemi.intensity=3.2;duo(-40.65,-0.45,-39.1,-1.1,0.5,-0.65);idle(mira,t);idle(lev,t);face(mira,'grin');face(lev,'wide');
  holdProp(mira,drillBit,0,1.22,0.55);holdProp(lev,clipboard);
  camMove(t,14,V(-39.9,1.08,4.65),V(-39.9,1.24,3.9),V(-39.85,1.6,-2.3),V(-39.85,1.65,-2.6),45);shadowR=10;cardAt=['TOOLS STUCK!',300,96,'#ffe36b']});
 // 16 dolly-zoom dutch stopped
