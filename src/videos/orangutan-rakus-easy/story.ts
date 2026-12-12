@@ -118,7 +118,7 @@ export const SHOTS: ShotDef[] = [
   { n: 18, a: 1541, b: 1627, light: "calm", setup: "jungle", name: "Bekas samar, first known case",
     camA: [0.5, 1.5, 3.97], camB: [0.4, 1.43, 3.7], lookA: [0.05, 1.24, -0.65], lookB: [0.05, 1.21, -0.65], fov: 52,
     onetake: { carry: "Papan FIRST KNOWN CASE + bekas luka samar di flange", inFrame: "Payoff: hanya bekas samar, kasus pertama yang diketahui", concept: "Bekas samar, first known case" } },
-  { n: 19, a: 1628, b: 1710, light: "calm", setup: "payoff", name: "PAYOFF plester daun kembali, CTA suara",
+  { n: 19, a: 1628, b: 1710, light: "calm", setup: "jungle", name: "PAYOFF plester daun kembali, CTA suara",
     camA: [0.2, 1.5, 4.17], camB: [0.08, 1.4, 3.72], lookA: [0, 1.2, -0.55], lookB: [0, 1.16, -0.55], fov: 52,
     onetake: { carry: "Mash daun hijau kembali di pipi Rakus, cahaya emas, tanpa kartu UI", inFrame: "Duo mengangguk ke kamera, CTA suara saja", concept: "PAYOFF plester daun kembali, CTA suara" } }
 ];

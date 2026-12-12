@@ -227,7 +227,7 @@ const CREW: Outfit[] = [
 const CREW_POS: [number, number][] = [[-2.9, -2.2], [-2.2, -2.9], [2.35, -2.85], [3.05, -2.1], [-3.7, -1.2], [3.8, -1.15]];
 
 const actorFor = (cam: CamInfo, t: number, f: number, out: Stage, who: string,
-  action: string, x: number, y: number, z: number) => {
+  action: string, x: number, y: number, z: number, scaleMul = 1) => {
   const expr = exprAt(who, f) as Expr;
   const talk = who === "raka" && rakaTalking(f) ? talkQ(f) : who === "tommy" && tommyTalking(f) ? talkQ(f) : 0;
   const seedI = who === "tommy" ? 2900 : who === "raka" ? 2901 : who === "phillips" ? 2902 : 2903;
@@ -248,7 +248,7 @@ const actorFor = (cam: CamInfo, t: number, f: number, out: Stage, who: string,
     phillips: { i: 2902, o: PHILLIPS_O, okey: "phillips", toon: "tommy" },
     nav: { i: 2903, o: NAV_O, okey: "nav", toon: "tommy" },
   };
-  const scale = who === "raka" ? 0.97 : who === "nav" ? 0.98 : 1;
+  const scale = (who === "raka" ? 0.97 : who === "nav" ? 0.98 : 1) * scaleMul * (who === "raka" && scaleMul > 1 ? 1.08 : 1);
   void lie;
   const roll = 0;
   const xx = x;
@@ -266,7 +266,10 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
       const u = Math.min(1, Math.max(0, (f - SHOTS[12].a) / Math.max(1, SHOTS[12].b - SHOTS[12].a)));
       mx = 0.42 - 0.84 * (u * u * (3 - 2 * u)); // bow (kanan) -> stern (kiri)
     }
-    actorFor(cam, t, f, out, m.who, m.action, mx, m.pos[1], m.pos[2]);
+    const duoShot = [1,2,5,6,9,10,11,12,13,14,15,16,17,18,19].includes(id);
+    const isDuo = m.who === "raka" || m.who === "tommy";
+    if (duoShot && isDuo && !(id === 13 && m.who === "tommy")) mx = Math.sign(mx || 1) * 0.48;
+    actorFor(cam, t, f, out, m.who, m.action, mx, m.pos[1], m.pos[2], duoShot && isDuo ? 1.40 : 1);
   }
   if (SHOTS[id - 1].setup === "jungle" || SHOTS[id - 1].setup === "payoff") {
     for (let k = 0; k < CREW_POS.length; k++) {

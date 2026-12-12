@@ -172,15 +172,15 @@ export function buildJungle(root: THREE.Object3D): JungleSet {
     root.add(fern);
   }
   const bark = std("#5a4630", { roughness: 0.95 });
-  const branch = cyl(0.17, 0.21, 4.6, bark, 0, 0.60, -1.18, 18);
+  const branch = cyl(0.17, 0.21, 4.6, bark, 0, 0.82, -1.18, 18);
   branch.rotation.z = Math.PI / 2 - 0.05; root.add(branch);
   root.add(tube([[-2.2, 0, -1.7], [-2.05, 1.4, -1.45], [-1.9, 3.2, -1.6]], 0.24, bark));
   root.add(tube([[2.25, 0, -1.75], [2.1, 1.5, -1.5], [2.0, 3.4, -1.65]], 0.24, bark));
   for (let i = 0; i < 8; i++) root.add(ell(0.2, greens[i % greens.length], -2 + i * 0.55, 0.80, -1.38, 1.3, 0.5, 0.8));
 
-  const fur = std("#6e3418", { roughness: 0.98 });
-  const furDark = std("#7a3818", { roughness: 0.98 });
-  const furLight = std("#96502a", { roughness: 0.98 });
+  const fur = std("#5a3420", { roughness: 0.98 });
+  const furDark = std("#4e2c1c", { roughness: 0.98 });
+  const furLight = std("#6e4026", { roughness: 0.98 });
   const faceMat = std("#4a3a34", { roughness: 0.72 });
   const rakus = new THREE.Group(); rakus.position.set(0.08, 0.72, -1.12); root.add(rakus);
   rakus.add(ell(0.46, fur, 0, 0.46, -0.04, 1.05, 1.18, 0.92));
@@ -203,7 +203,7 @@ export function buildJungle(root: THREE.Object3D): JungleSet {
   head.add(ell(0.30, furDark, 0, 0.10, -0.06, 1.0, 1.12, 0.95));
   head.add(ell(0.24, faceMat, 0, 0.02, 0.13, 0.92, 1.08, 0.78));
   for (const sx of [-1, 1]) {
-    head.add(ell(0.24, std("#5d3a2c", { roughness: 0.8 }), sx * 0.30, 0.02, 0.06, 0.55, 1.25, 0.95));
+    head.add(ell(0.24, std("#54382c", { roughness: 0.8 }), sx * 0.30, 0.02, 0.06, 0.55, 1.25, 0.95));
     head.add(ell(0.075, faceMat, sx * 0.27, 0.30, 0.02, 0.5, 0.8, 0.8));
     head.add(sph(0.045, std("#ffffff", { roughness: 0.25 }), sx * 0.095, 0.13, 0.315));
     head.add(sph(0.024, std("#16100c", { roughness: 0.2 }), sx * 0.095, 0.13, 0.352));
@@ -266,26 +266,26 @@ export function buildJungle(root: THREE.Object3D): JungleSet {
 
   const boards: Record<string, THREE.Group> = {};
   const mkBoard = (key: string, text: string, sub: string, x: number, y: number, accent = "#2a7a3a", bg = "#fff8e8") => {
-    const b = board(text, 1.55, 0.78, bg, "#1a2a1a", sub, accent);
+    const b = board(text, 1.18, 0.62, bg, "#1a2a1a", sub, accent);
     b.position.set(x, y, -1.85); b.visible = false; root.add(b); boards[key] = b; return b;
   };
-  mkBoard("akar", "AKAR\nKUNING", "Fibraurea tinctoria", 1.12, 2.55);
-  mkBoard("seven", "7 MINUTES", "chewing, not swallowing", -1.12, 2.5, "#c47a1c");
-  mkBoard("only", "ONLY THE\nWOUND", "again and again", -1.12, 2.5);
-  mkBoard("bandage", "GREEN\nBANDAGE?", "made by Rakus", 1.12, 2.5);
-  mkBoard("prove", "CAN'T PROVE\nIT YET", "scientists stay careful", -1.12, 2.5, "#b03a3a");
-  mkBoard("first", "FIRST KNOWN\nCASE", "in a wild animal", 1.12, 2.55, "#7a3a9a");
-  mkBoard("leuser", "GUNUNG\nLEUSER", "Sumatra, June 2022", -1.12, 2.55, "#1c6a8a");
+  mkBoard("akar", "AKAR\nKUNING", "Fibraurea tinctoria", 0.78, 3.02);
+  mkBoard("seven", "7 MINUTES", "chewing, not swallowing", -0.78, 3.02, "#c47a1c");
+  mkBoard("only", "ONLY THE\nWOUND", "again and again", -0.78, 3.02);
+  mkBoard("bandage", "GREEN\nBANDAGE?", "made by Rakus", 0.78, 3.02);
+  mkBoard("prove", "CAN'T PROVE\nIT YET", "scientists stay careful", -0.78, 3.02, "#b03a3a");
+  mkBoard("first", "FIRST KNOWN\nCASE", "in a wild animal", 0.78, 3.02, "#7a3a9a");
+  mkBoard("leuser", "GUNUNG\nLEUSER", "Sumatra, June 2022", -0.78, 3.02, "#1c6a8a");
   const clockHand = box(0.035, 0.30, 0.03, std("#1a2a1a"), 0, 0.12, 0.06);
-  const clockGrp = new THREE.Group(); clockGrp.position.set(-1.12, 1.78, -1.8);
+  const clockGrp = new THREE.Group(); clockGrp.position.set(-0.78, 1.98, -1.8);
   const clockFace = cyl(0.30, 0.30, 0.07, std("#fff8e8"), 0, 0, 0, 28);
   clockFace.rotation.x = Math.PI / 2; clockGrp.add(clockFace);
   clockGrp.add(clockHand); clockGrp.visible = false; root.add(clockGrp);
   boards["clock"] = clockGrp;
   const calTiles: THREE.Group[] = [];
   for (let i = 0; i < 5; i++) {
-    const t = board(`DAY\n${i + 1}`, 0.52, 0.62, i === 4 ? "#d8f2c8" : "#fff8e8", "#1a2a1a", i === 4 ? "CLOSED!" : "", i === 4 ? "#2a9a3a" : "#c47a1c");
-    t.position.set(-1.28 + i * 0.54, 2.92, -1.9); t.visible = false; root.add(t); calTiles.push(t);
+    const t = board(`DAY\n${i + 1}`, 0.46, 0.58, i === 4 ? "#d8f2c8" : "#fff8e8", "#1a2a1a", i === 4 ? "CLOSED!" : "", i === 4 ? "#2a9a3a" : "#c47a1c");
+    t.position.set(-0.96 + i * 0.48, 2.92, -1.9); t.visible = false; root.add(t); calTiles.push(t);
   }
   const bacteria = new THREE.Group(); bacteria.position.set(1.45, 1.95, -1.7); root.add(bacteria);
   for (let i = 0; i < 7; i++) {

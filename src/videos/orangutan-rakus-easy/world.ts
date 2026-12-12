@@ -131,7 +131,7 @@ export class World {
     const a = SHOTS[id - 1].a, u = clamp01((f - a) / Math.max(1, SHOTS[id - 1].b - a));
     // Rakus hidup: napas, kepala, kunyah (jaw), lengan oles
     const chew = [3, 7].includes(id) ? Math.abs(Math.sin(f * 0.55)) : 0;
-    S.rakus.position.y = 0.72 + 0.012 * Math.sin(f * 0.09);
+    S.rakus.position.y = 0.94 + 0.012 * Math.sin(f * 0.09);
     S.rakus.scale.setScalar(1 + 0.008 * Math.sin(f * 0.09));
     S.head.rotation.z = 0.05 * Math.sin(f * 0.07);
     S.head.rotation.x = chew * 0.08 + 0.03 * Math.sin(f * 0.05);
@@ -139,7 +139,7 @@ export class World {
     const raised = [1, 3, 8, 9, 10, 19].includes(id);
     const dab = raised ? Math.min(1, (f - a) / 12) * (0.94 + 0.06 * Math.sin(f * 0.42)) : 0;
     // lengan kiri terangkat ke flange kiri-layar (oles), osilasi kecil saja
-    S.armL.rotation.z = 2.60 * dab - 0.10 * (1 - dab);
+    S.armL.rotation.z = 2.88 * dab - 0.10 * (1 - dab);
     S.armL.scale.set(1, 1 - 0.5 * dab, 1);
     S.armL.rotation.x = -0.15 * dab;
     S.armR.rotation.z = 0.25 + 0.06 * Math.sin(f * 0.08);
@@ -172,7 +172,7 @@ export class World {
     S.flies.forEach((fly, i) => {
       fly.visible = id === 10;
       const ang = f * 0.22 + i * 1.26;
-      fly.position.set(-0.28 + Math.cos(ang) * 0.34, 2.05 + Math.sin(f * 0.3 + i) * 0.12, -0.55 + Math.sin(ang) * 0.22);
+      fly.position.set(-0.28 + Math.cos(ang) * 0.34, 2.28 + Math.sin(f * 0.3 + i) * 0.12, -0.55 + Math.sin(ang) * 0.22);
       fly.rotation.y = -ang;
     });
     S.vine.rotation.z = 0.015 * Math.sin(f * 0.06);
