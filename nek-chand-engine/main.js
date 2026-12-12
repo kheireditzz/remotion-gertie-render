@@ -317,7 +317,7 @@ function director(t, li){
 function hideAll(){ALL.forEach(c=>c.root.visible=false);bangAt=null;cardAt=null;HEMI=0.95;EXP=0.78}
 function duo(x1,z1,x2,z2,ry1,ry2){place(nek,x1,z1,ry1);place(rao,x2,z2,ry2)}
 // 1 HOOK kerajaan
-shot(0,t=>{hideAll();duo(-0.55,-0.45,1.0,-1.6,0.25,-0.5);idle(nek,t);idle(rao,t);pointAt(nek,V(-2.6,2.4,-6));face(nek,'grin');face(rao,'calm');
+shot(0,t=>{hideAll();duo(-0.55,-0.45,1.85,-2.6,0.25,-0.5);idle(nek,t);idle(rao,t);pointAt(nek,V(-2.6,2.4,-6));face(nek,'grin');face(rao,'calm');
  crowd.slice(0,3).forEach((c,i)=>{place(c,-3.4+i*0.2,-3.4-i*1.1,0.4);idle(c,t);face(c,'calm')});
  camMove(t,0,V(0.25,1.1,3.15),V(0.05,1.22,2.65),V(-0.3,1.3,-0.8),V(-0.35,1.35,-0.9),46);shadowR=11;cardAt=['18 YEARS',300,120,'#ffe36b']});
 // 2 Rao mengejek OTS
@@ -350,18 +350,18 @@ shot(6,t=>{hideAll();EXP=1.6;HEMI=1.9;const u=eio(prog(t,6));const bx=lerp(-41.3
  place(nek,bx+0.62,bz+0.3,2.74);SR.clipAt(nek,'walk',t*1.6);face(nek,'calm');
  const hb=V(bx+0.24,1.06,bz-0.57); // stang sepeda (depan), dua mitten menutup grip stang
  arm(nek,'Left',hb.clone().add(V(0.17,0,0.07)),dirW(nek,1,-0.4,0));arm(nek,'Right',hb.clone().add(V(-0.17,0,-0.07)),dirW(nek,-1,-0.4,0));
- camMove(t,6,V(-36.9,2.0,5.4),V(-36.6,2.1,1.2),V(-40.6,1.1,2.2),V(-39.7,1.1,-0.9),48);shadowR=12});
+ camMove(t,6,V(-35.7,2.0,5.9),V(-35.5,2.1,2.1),V(-40.6,1.1,2.2),V(-39.7,1.1,-0.9),48);shadowR=12});
 // 8 Rao panik hutan whip
 shot(7,t=>{hideAll();EXP=1.55;HEMI=1.85;duo(-38.6,-3.6,-37.2,-2.2,0.9,-2.3);idle(nek,t);idle(rao,t);face(rao,'shout');face(nek,'calm');wave(rao,t);
  camMove(t,7,V(-35.2,1.8,1.6),V(-35.7,1.65,0.6),V(-38.2,1.3,-3.2),V(-38.0,1.3,-3.1),44,0.03);shadowR=10;bangAt=headC(rao).add(V(0.3,0.55,0))});
 // 9 Nek menyusun tile
-shot(8,t=>{hideAll();EXP=1.45;HEMI=1.7;place(nek,-37.6,-4.3,0.55);idle(nek,t);face(nek,'grin');
- const tp=V(-37.15,1.28+Math.sin(t*4)*0.04,-5.5);
+shot(8,t=>{hideAll();EXP=1.45;HEMI=1.7;place(nek,-37.15,-4.9,0.55);idle(nek,t);face(nek,'grin');
+ const tp=V(-36.9,1.24+Math.sin(t*4)*0.04,-5.45);
  arm(nek,'Left',tp.clone().add(V(0.17,-0.1,0.06)),dirW(nek,1,-0.5,0));arm(nek,'Right',tp.clone().add(V(-0.17,-0.1,0.06)),dirW(nek,-1,-0.5,0));
  if(!window.__tile){window.__tile=box(0.42,0.05,0.42,mat('#2fb3a6',0.45),0,0,0,scene)}
  window.__tile.visible=true;window.__tile.position.copy(tp).add(V(0,0.09,-0.04));window.__tile.rotation.set(0.4,0.5,0.1);
  place(rao,-39.3,-2.6,1.15);idle(rao,t);face(rao,'calm');
- camMove(t,8,V(-35.3,1.6,-0.6),V(-35.8,1.55,-1.5),V(-37.7,1.3,-4.6),V(-37.6,1.35,-4.8),42);shadowR=10});
+ camMove(t,8,V(-34.6,1.75,-1.7),V(-35.1,1.7,-2.6),V(-37.3,1.25,-5.0),V(-37.25,1.3,-5.1),42);shadowR=10});
 // 10 reveal courtyard crane
 shot(9,t=>{hideAll();EXP=0.66;if(window.__tile)window.__tile.visible=false;duo(-0.6,0.7,0.8,0.2,0.2,-0.4);idle(nek,t);idle(rao,t);face(nek,'grin');face(rao,'wide');pointAt(nek,V(0,2.2,-7));
  camMove(t,9,V(0,2.2,8.6),V(0,5.2,10.5),V(0,1.3,-3.4),V(0,1.2,-4.2),50);shadowR=15});
@@ -380,11 +380,11 @@ shot(12,t=>{hideAll();EXP=0.6;duo(-1.7,-1.2,0.7,-0.5,0.8,-0.85);idle(nek,t);idle
 shot(13,t=>{hideAll();EXP=0.62;duo(-0.95,-1.5,0.5,-0.45,-0.55,2.7);idle(nek,t);idle(rao,t);face(rao,'shout');face(nek,'calm');pointAt(rao,V(-0.95,1.3,-1.5),'Left');
  camMove(t,13,V(1.85,1.55,2.3),V(1.45,1.5,1.75),V(0.05,1.35,-0.9),V(-0.05,1.35,-1),40,0.02);shadowR=9;bangAt=headC(rao).add(V(0.32,0.55,0));cardAt=['DEMOLISH?!',320,105,'#ff7a5c']});
 // 15 air terjun tilt
-shot(14,t=>{hideAll();EXP=1.05;HEMI=1.15;place(nek,2.7,-3.1,0.75);idle(nek,t);face(nek,'grin');pointAt(nek,V(5.2,2.6,-6.9));
+shot(14,t=>{hideAll();EXP=1.28;HEMI=1.35;place(nek,2.7,-3.1,0.75);idle(nek,t);face(nek,'grin');pointAt(nek,V(5.2,2.6,-6.9));
  place(rao,1.15,-2.2,-0.9);idle(rao,t);face(rao,'wide');
  camMove(t,14,V(0.7,3.2,2.9),V(1.2,1.6,2.4),V(4.4,2.6,-6.4),V(3.9,1.6,-4.8),48);shadowR=12});
 // 16 publik amfiteater
-shot(15,t=>{hideAll();EXP=0.7;HEMI=0.9;duo(0.4,-0.8,1.7,-1.5,-0.3,-0.8);idle(nek,t);idle(rao,t);face(nek,'grin');face(rao,'wide');wave(nek,t);
+shot(15,t=>{hideAll();EXP=0.6;HEMI=0.9;duo(0.4,-0.8,1.7,-1.5,-0.3,-0.8);idle(nek,t);idle(rao,t);face(nek,'grin');face(rao,'wide');wave(nek,t);
  crowd.forEach((c,i)=>{place(c,-5.9+i*0.95,0.65-(i%2)*0.75,0.15);idle(c,t);face(c,i%2?'grin':'wide');wave(c,t+i*0.2)});
  camMove(t,15,V(-0.6,2.4,7.8),V(-0.2,3.4,9.6),V(-1.2,1.2,-1.6),V(-0.8,1.2,-2.2),50);shadowR=14});
 // 17 fifty workers?
