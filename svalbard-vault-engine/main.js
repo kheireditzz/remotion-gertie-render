@@ -32,7 +32,7 @@ sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-0.0005;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=1.12;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.42;U.uTeal.value=0.05;
+renderer.toneMappingExposure=1.0;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.42;U.uTeal.value=0.05;
 post.bloomPass.threshold=0.92;post.bloomPass.strength=0.3;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -84,7 +84,7 @@ const texPrism=canvasTex(256,384,(g,w,h)=>{g.fillStyle='#0e7d86';g.fillRect(0,0,
  for(let i=0;i<130;i++){const x=rnd()*w,y=rnd()*h,s=14+rnd()*38;g.fillStyle=['#19e0d8','#0fb8c8','#7ff5ea','#087a92','#c8fff8'][i%5];g.globalAlpha=0.75;
   g.beginPath();g.moveTo(x,y);g.lineTo(x+s,y+s*0.5);g.lineTo(x+s*0.3,y+s);g.closePath();g.fill()}g.globalAlpha=1});
 const mat=(c,r=0.85,m=0,map=null)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m,map});
-const M={concrete:mat('#ffffff',0.94,0,texConcrete),snow:mat('#ffffff',0.96,0,texSnow),floor:mat('#ffffff',0.92,0,texFloor),
+const M={concrete:mat('#b0a692',0.94,0,texConcrete),snow:mat('#aebdd2',0.96,0,texSnow),floor:mat('#ffffff',0.92,0,texFloor),
  prism:new THREE.MeshStandardMaterial({map:texPrism,roughness:0.25,metalness:0.2,emissive:'#0fb8c8',emissiveIntensity:0.85,emissiveMap:texPrism}),
  steel:mat('#6e767e',0.42,0.75),darkSteel:mat('#3c4248',0.5,0.7),blackBox:mat('#24262a',0.62,0.15),blackLid:mat('#33363c',0.55,0.2),
  blueRack:mat('#1c4fa0',0.5,0.45),orangeRail:mat('#d85418',0.5,0.35),white:mat('#f2eee2',0.8),yellow:mat('#f2cf2c',0.7),
@@ -126,8 +126,8 @@ function rack(parent,x,z,ry=0,len=11){const g=new THREE.Group();g.position.set(x
 function aisleSet(parent,boards){const fl=box(30,0.12,26,M.floor,0,-0.06,-3,parent);fl.castShadow=false;
  box(30,7,0.4,M.concrete,0,3.5,-11,parent);box(0.4,7,26,M.concrete,-9,3.5,-3,parent);box(0.4,7,26,M.concrete,9,3.5,-3,parent);
  box(30,0.35,26,M.rock2,0,6.4,-3,parent);
- rack(parent,-4.4,-4.5,Math.PI/2,13);rack(parent,4.4,-4.5,-Math.PI/2,13);
- rack(parent,-4.4,3.8,Math.PI/2,7);rack(parent,4.4,3.8,-Math.PI/2,7);
+ rack(parent,-3.7,-4.5,Math.PI/2,13);rack(parent,3.7,-4.5,-Math.PI/2,13);
+ rack(parent,-3.7,3.8,Math.PI/2,7);rack(parent,3.7,3.8,-Math.PI/2,7);
  for(let i=0;i<5;i++){const lamp=box(0.5,0.1,1.4,new THREE.MeshStandardMaterial({color:'#ffe6b0',emissive:'#ffb84d',emissiveIntensity:1.7,roughness:0.4}),0,5.9,3-i*3.4,parent);cyl(0.03,0.03,0.5,M.darkSteel,0,6.15,3-i*3.4,parent,8)}
  const pl=new THREE.PointLight('#ffd9a0',18,20,1.5);pl.position.set(0,4.6,0);parent.add(pl);
  boards.forEach(b=>board(b[0],b[1],b[2],b[3],b[4],b[5],parent,b[6]||''));}
@@ -142,21 +142,21 @@ function wedgeSet(parent,boards){const fl=mesh(new THREE.CircleGeometry(42,44),M
  const cap=mesh(new THREE.ConeGeometry(8.5,6,7),M.snow,-4,11.4,-24,parent);cap.scale.z=0.7;
  for(let i=0;i<14;i++){const r=sph(0.5+rnd()*1.1,i%2?M.snow:M.rock,-13+i*2+(rnd()-0.5),0.05,-8-rnd()*5,parent);r.scale.y=0.45}
  // wedge body: extruded triangle profile
- const sh=new THREE.Shape();sh.moveTo(-1.6,0);sh.lineTo(-1.6,7.6);sh.lineTo(7.5,0);sh.closePath();
- const wedge=mesh(new THREE.ExtrudeGeometry(sh,{depth:3.4,bevelEnabled:false}),M.concrete,-1.2,0,-6.2,parent);
+ const sh=new THREE.Shape();sh.moveTo(-1.6,0);sh.lineTo(-1.6,5.9);sh.lineTo(6.2,0);sh.closePath();
+ const wedge=mesh(new THREE.ExtrudeGeometry(sh,{depth:3.2,bevelEnabled:false}),M.concrete,0.1,0,-6.4,parent);
  // prism panel top front + louver + steel door on front face (z=-2.75)
- box(1.7,2.5,0.16,M.prism,-2.55,6.15,-2.72,parent);
- box(1.85,2.65,0.08,M.darkSteel,-2.55,6.15,-2.82,parent);
- for(let i=0;i<9;i++){const lv=box(1.6,0.09,0.1,M.darkSteel,-2.55,4.55-i*0.21,-2.7,parent);lv.rotation.x=0.5}
- box(1.5,2.3,0.14,M.steel,-2.55,1.15,-2.72,parent);
- box(0.05,1.1,0.08,M.darkSteel,-2.15,1.15,-2.62,parent);
- const dot=sph(0.07,new THREE.MeshStandardMaterial({color:'#ff5a3a',emissive:'#ff2a1a',emissiveIntensity:2}),-1.65,1.5,-2.66,parent);
+ box(1.45,1.9,0.16,M.prism,-1.25,4.85,-3.12,parent);
+ box(1.6,2.05,0.08,M.darkSteel,-1.25,4.85,-3.22,parent);
+ for(let i=0;i<7;i++){const lv=box(1.4,0.09,0.1,M.darkSteel,-1.25,3.65-i*0.2,-3.1,parent);lv.rotation.x=0.5}
+ box(1.35,2.2,0.14,M.steel,-1.25,1.1,-3.12,parent);
+ box(0.05,1.1,0.08,M.darkSteel,-0.9,1.1,-3.02,parent);
+ const dot=sph(0.07,new THREE.MeshStandardMaterial({color:'#ff5a3a',emissive:'#ff2a1a',emissiveIntensity:2}),-0.45,1.5,-3.06,parent);
  // logo text plate on side
  const tex=canvasTex(512,160,(g,w,h)=>{g.fillStyle='#c9c2b2';g.fillRect(0,0,w,h);g.fillStyle='#1c2c3c';g.beginPath();g.arc(70,80,46,0,7);g.fill();
   g.fillStyle='#19b8a8';g.beginPath();g.arc(86,96,30,0,7);g.fill();g.fillStyle='#1c2c3c';g.font='44px Anton, sans-serif';g.fillText('Svalbard',140,72);g.font='52px Anton, sans-serif';g.fillText('Global Seed Vault',140,126)});
- const plate=mesh(new THREE.PlaneGeometry(3.4,1.06),new THREE.MeshStandardMaterial({map:tex,roughness:0.85}),1.1,2.2,-2.76,parent);
+ const plate=mesh(new THREE.PlaneGeometry(3.0,0.94),new THREE.MeshStandardMaterial({map:tex,roughness:0.85}),2.2,1.9,-3.16,parent);
  // truss bridge to door
- const bridge=new THREE.Group();bridge.position.set(-2.55,0,0.6);parent.add(bridge);
+ const bridge=new THREE.Group();bridge.position.set(-1.25,0,0.4);parent.add(bridge);
  box(1.7,0.12,6.4,M.darkSteel,0,0.28,-1.4,bridge);
  for(const sx of[-0.8,0.8]){box(0.07,0.07,6.4,M.steel,sx,1.05,-1.4,bridge);box(0.07,0.07,6.4,M.steel,sx,0.35,-1.4,bridge);
   for(let i=0;i<6;i++){const d=box(0.06,0.95,0.06,M.steel,sx,0.7,-4.2+i*1.12,bridge);d.rotation.x=(i%2?0.65:-0.65)}}
@@ -192,7 +192,7 @@ const field=new THREE.Group();field.position.x=40;scene.add(field);
 const payoff=new THREE.Group();payoff.position.x=80;scene.add(payoff);
 wedgeSet(payoff,[['BACKUP WORKS!',-6.4,3.2,-3.4,0.32,1.0,'OPENED EARLY'],['4.5 MILLION',6.6,3.1,-3.6,-0.3,0.95,'SAMPLE SPACES']]);
 // held props
-const heldBox=seedBox(scene,0,-10,0,0,0.92,'ICARDA');
+const heldBox=seedBox(scene,0,-10,0,0,0.68,'ICARDA');
 const clipboard=new THREE.Group();scene.add(clipboard);
 box(0.36,0.5,0.04,M.wood,0,0,0,clipboard);box(0.3,0.43,0.02,M.white,0,0,0.032,clipboard);box(0.15,0.06,0.05,M.steel,0,0.27,0.03,clipboard);
 for(let i=0;i<4;i++)box(0.23,0.03,0.012,M.darkSteel,0,0.13-i*0.1,0.045,clipboard);
@@ -213,8 +213,8 @@ const pouch=new THREE.Group();scene.add(pouch);
  const tex=canvasTex(160,200,(g,w,h)=>{g.fillStyle='#f4f1e6';g.fillRect(0,0,w,h);g.fillStyle='#1c3a5e';g.font='40px Anton, sans-serif';g.textAlign='center';g.fillText('WHEAT',w/2,66);g.fillStyle='#8e2f1c';g.font='30px Anton, sans-serif';g.fillText('ALEPPO',w/2,112)});
  mesh(new THREE.PlaneGeometry(0.26,0.32),new THREE.MeshStandardMaterial({map:tex,roughness:0.6}),0,-0.02,0.045,pouch);
  for(let i=0;i<14;i++){const gr=sph(0.035,M.wheat,(rnd()-0.5)*0.3,-0.32-rnd()*0.12,0.12+rnd()*0.1,pouch);gr.scale.set(0.7,1.6,0.7);gr.rotation.z=rnd()}}
-function holdProp(c,prop,dx=0,dy=1.18,dz=0.62){prop.visible=true;const P=Lw(c,dx,dy,dz);prop.position.copy(P);prop.rotation.set(0,c.root.rotation.y,0);
- const hw=prop===heldBox?0.46:prop===pouch?0.18:0.2;
+function holdProp(c,prop,dx=0,dy=1.02,dz=0.58){prop.visible=true;const P=Lw(c,dx,dy,dz);prop.position.copy(P);prop.rotation.set(0,c.root.rotation.y,0);
+ const hw=prop===heldBox?0.34:prop===pouch?0.18:0.2;
  arm(c,'Left',P.clone().add(dirW(c,1,0,0).multiplyScalar(hw)),dirW(c,0.4,-1,0.4));
  arm(c,'Right',P.clone().add(dirW(c,-1,0,0).multiplyScalar(hw)),dirW(c,-0.4,-1,0.4));}
 function pushTrolley(c,x,z,ry){trolley.visible=true;trolley.position.set(x,0,z);trolley.rotation.y=ry;
@@ -241,7 +241,7 @@ shot(1,t=>{hideAll();duo(-41.05,-0.6,-39.2,-0.2,-0.5,2.4);idle(elias,t);idle(cur
  pointAt(cur,V(-42.6,6.2,-3),'Left');holdProp(elias,heldBox);
  camMove(t,1,V(-37.75,1.65,3.4),V(-38.25,1.55,2.7),V(-39.7,1.45,-1.6),V(-39.8,1.45,-1.9),42);shadowR=10;bangAt=headC(cur).add(V(0.3,0.5,0))});
 // 3 ECU snap-zoom because label
-shot(2,t=>{hideAll();place(elias,-0.85,-0.65,0.6);idle(elias,t);face(elias,'grin');holdProp(elias,heldBox,0,1.25,0.66);
+shot(2,t=>{hideAll();place(elias,-0.85,-0.65,0.6);idle(elias,t);face(elias,'grin');holdProp(elias,heldBox,0,1.08,0.6);
  place(cur,0.75,-1.35,-0.75);idle(cur,t);face(cur,'wide');holdProp(cur,clipboard);
  camMove(t,2,V(0.3,2.1,4.3),V(0.05,1.95,3.3),V(-0.15,1.62,-2.9),V(-0.15,1.68,-3.4),42,0,33);shadowR=9;cardAt=['SYRIA SEED BANK CUT OFF',286,68,'#7fe8d8']});
 // 4 crane-down aisle 2015 trolley
@@ -265,7 +265,7 @@ shot(6,t=>{hideAll();duo(-1.5,-0.45,1.1,-1.15,0.55,-0.7);idle(elias,t);idle(cur,
 shot(7,t=>{hideAll();duo(-1.3,-0.55,0.75,-1.2,0.5,-0.7);idle(elias,t);idle(cur,t);face(cur,'shout');face(elias,'calm');wave(cur,t);holdProp(elias,heldBox);
  camMove(t,7,V(-0.3,1.08,4.6),V(-0.3,1.24,3.85),V(-0.25,1.58,-2.2),V(-0.25,1.62,-2.5),45);shadowR=10;cardAt=['MY FREEZER RESIGNED',290,78,'#ffffff']});
 // 9 ECU snap black box
-shot(8,t=>{hideAll();place(elias,-0.6,-0.1,0.6);idle(elias,t);face(elias,'grin');holdProp(elias,heldBox,0,1.28,0.68);
+shot(8,t=>{hideAll();place(elias,-0.6,-0.1,0.6);idle(elias,t);face(elias,'grin');holdProp(elias,heldBox,0,1.1,0.62);
  place(cur,0.85,-0.95,-0.8);idle(cur,t);face(cur,'wide');
  camMove(t,8,V(1.3,2.0,3.9),V(0.95,1.9,3.0),V(-0.45,1.35,-1.7),V(-0.6,1.4,-2.0),40,0,31);shadowR=8;cardAt=['STILL THEIRS',296,96,'#ffe36b']});
 // 10 crane racks crops
@@ -277,7 +277,7 @@ shot(10,t=>{hideAll();duo(-1.35,-0.6,1.05,-1.1,0.55,-0.7);idle(elias,t);idle(cur
  whipCam(t,10,V(-2.7,1.75,3.7),V(2.1,1.65,3.3),V(-0.7,1.58,-2.1),V(0.2,1.58,-2.2),-0.05);shadowR=10;cardAt=['HIDING HERE?',296,92,'#ffffff']});
 // 12 hero low 38,000 lift
 shot(11,t=>{hideAll();duo(-0.7,-0.5,0.95,-1.15,0.5,-0.7);idle(elias,t);idle(cur,t);face(elias,'grin');face(cur,'wide');
- const lift=1.18+0.22*Math.sin(prog(t,11)*Math.PI);holdProp(elias,heldBox,0,lift,0.64);
+ const lift=1.0+0.18*Math.sin(prog(t,11)*Math.PI);holdProp(elias,heldBox,0,lift,0.6);
  camMove(t,11,V(0.05,1.1,4.65),V(0.05,1.26,3.9),V(0.1,1.6,-2.3),V(0.1,1.65,-2.6),45);shadowR=10;cardAt=['38,000 SAMPLES OUT',290,82,'#ffe36b']});
 // 13 crane field
 shot(12,t=>{hideAll();duo(38.6,0.6,41.0,0.05,0.45,-0.65);idle(elias,t);idle(cur,t);face(elias,'grin');face(cur,'wide');
