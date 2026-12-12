@@ -34,7 +34,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0005;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.92;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.42;U.uTeal.value=0.04;
+renderer.toneMappingExposure=0.98;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.42;U.uTeal.value=0.04;
 post.bloomPass.threshold=0.92;post.bloomPass.strength=0.3;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -109,9 +109,9 @@ function mesh(geo,material,x=0,y=0,z=0,parent=scene){const m=new THREE.Mesh(geo,
 const box=(w,h,d,material,x,y,z,parent)=>mesh(new THREE.BoxGeometry(w,h,d),material,x,y,z,parent);
 const cyl=(r1,r2,h,material,x,y,z,parent,seg=16)=>mesh(new THREE.CylinderGeometry(r1,r2,h,seg),material,x,y,z,parent);
 const sph=(r,material,x,y,z,parent)=>mesh(new THREE.SphereGeometry(r,18,13),material,x,y,z,parent);
-{const skyTex=canvasTex(64,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#26507c');gr.addColorStop(0.45,'#5a84a4');gr.addColorStop(0.78,'#e8a86a');gr.addColorStop(1,'#f7d29a');g.fillStyle=gr;g.fillRect(0,0,w,h)});
- const sky=new THREE.Mesh(new THREE.SphereGeometry(180,24,16),new THREE.MeshBasicMaterial({map:skyTex,side:THREE.BackSide,fog:false}));sky.position.y=10;scene.add(sky);
- const sunBall=sph(3,new THREE.MeshBasicMaterial({color:'#ffe9b8',fog:false}),-48,26,-95,scene);sunBall.castShadow=false;}
+let skyMesh,sunMesh;{const skyTex=canvasTex(64,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#26507c');gr.addColorStop(0.45,'#5a84a4');gr.addColorStop(0.78,'#e8a86a');gr.addColorStop(1,'#f7d29a');g.fillStyle=gr;g.fillRect(0,0,w,h)});
+ skyMesh=new THREE.Mesh(new THREE.SphereGeometry(180,24,16),new THREE.MeshBasicMaterial({map:skyTex,side:THREE.BackSide,fog:false}));skyMesh.position.y=10;scene.add(skyMesh);
+ sunMesh=sph(3,new THREE.MeshBasicMaterial({color:'#ffe9b8',fog:false}),-48,26,-95,scene);sunMesh.castShadow=false;}
 function backdrop(parent){for(let i=0;i<9;i++){const cx=-26+i*6.5+(rnd()-0.5)*3,cy=11+rnd()*4.5,cz=-38-rnd()*16;
   for(let k=0;k<4;k++){const s=sph(1.3+rnd()*1.2,new THREE.MeshBasicMaterial({color:'#efe8d8',fog:false}),cx+k*1.5-2.2,cy+(rnd()-0.5)*0.6,cz,parent);s.scale.y=0.36;s.castShadow=false}}
  for(let i=0;i<7;i++){const m=mesh(new THREE.ConeGeometry(7+rnd()*5,3.2+rnd()*2.2,5),i%2?M.mount:M.mount2,-30+i*10,1.2,-30-rnd()*6,parent);m.castShadow=false}}
@@ -171,8 +171,8 @@ const bubbles=[],algaeStrands=[],flowDrops=[];
 const setA=new THREE.Group();scene.add(setA);
 {backdrop(setA);ground(setA);platform(setA);stairs(setA,2.05,-1.15);stairs(setA,-2.35,-1.15);
  channelWater(setA);lavaWall(setA,-1);lavaWall(setA,1);
- board('SILFRA',-3.9,2.7,-3.4,0.32,0.85,setA,'THINGVELLIR, ICELAND');
- board('2 CONTINENTS',3.95,2.65,-3.5,-0.3,0.85,setA,'ONE CRACK');
+ board('SILFRA',-3.15,3.0,-2.7,0.32,0.8,setA,'THINGVELLIR, ICELAND');
+ board('2 CONTINENTS',3.2,2.95,-2.8,-0.3,0.8,setA,'ONE CRACK');
  // distant snorkelers floating in channel (heads+hoods above water)
  for(let i=0;i<4;i++){const hx=(i%2?0.9:-0.9)+(rnd()-0.5)*0.4,hz=-5.2-i*1.7;
   const hd=sph(0.21,M.dark,hx,0.14,hz,setA);hd.scale.y=0.9;
@@ -182,7 +182,9 @@ const setA=new THREE.Group();scene.add(setA);
 }
 // SET B cathedral underwater x-40
 const setB=new THREE.Group();setB.position.x=-40;scene.add(setB);
-{const floor=mesh(new THREE.PlaneGeometry(16,20),M.sand,0,-2.3,-7,setB);floor.rotation.x=-Math.PI/2;floor.castShadow=false;
+{const floor=mesh(new THREE.PlaneGeometry(16,20),M.sand,0,-1.95,-7,setB);floor.rotation.x=-Math.PI/2;floor.castShadow=false;
+ const backB=mesh(new THREE.PlaneGeometry(22,14),new THREE.MeshBasicMaterial({color:'#0d4e6e'}),0,1.5,-14.5,setB);backB.castShadow=false;
+ for(const sd of[-1,1]){const sideB=mesh(new THREE.PlaneGeometry(20,14),new THREE.MeshBasicMaterial({color:'#0a425e'}),sd*6.5,1.5,-7,setB);sideB.rotation.y=sd*-Math.PI/2;sideB.castShadow=false}
  lavaWall(setB,-1,-15,-0.5,5.2);lavaWall(setB,1,-15,-0.5,5.2);
  const surf=channelWater(setB,2.75,5.4,-7.5,15);surf.material=M.water;
  const glow=mesh(new THREE.PlaneGeometry(5.2,15),new THREE.MeshBasicMaterial({color:'#bfe8f4',transparent:true,opacity:0.35}),0,2.72,-7.5,setB);
@@ -197,7 +199,7 @@ const setB=new THREE.Group();setB.position.x=-40;scene.add(setB);
   a.rotation.z=sd*0.35;algaeStrands.push({m:a,ph:rnd()*6})}
  for(let i=0;i<14;i++){const r=mesh(new THREE.DodecahedronGeometry(0.2+rnd()*0.4),i%2?M.rock2:M.mossRock,(rnd()-0.5)*4.4,-2.15,-2-rnd()*11,setB);
   r.scale.y=0.6;r.rotation.set(rnd()*3,rnd()*3,rnd()*3)}
- board('SILFRA CATHEDRAL',0,3.6,-12.5,0,1.0,setB,'VISIBILITY 100 M');
+ board('SILFRA CATHEDRAL',0,2.1,-11.5,0,0.85,setB,'VISIBILITY 100 M');
 }
 // SET C glacier -> lava filter x+40
 const setC=new THREE.Group();setC.position.x=40;scene.add(setC);
@@ -207,15 +209,15 @@ const setC=new THREE.Group();setC.position.x=40;scene.add(setC);
   b.rotation.set((rnd()-0.5)*0.25,rnd()*0.8,(rnd()-0.5)*0.25)}
  for(let i=0;i<5;i++){const c=mesh(new THREE.ConeGeometry(0.55+rnd()*0.4,1.8+rnd(),7),M.ice,-6.4+i*1.25,0.9,-4.1,setC);c.rotation.z=(rnd()-0.5)*0.3}
  // porous lava layers centre (cross-section slabs with pore dots)
- for(let r=0;r<4;r++){const slab=box(4.6,0.72,1.5,r%2?M.lava:M.rock,0.4,0.36+r*0.74,-5.4,setC);slab.rotation.y=(rnd()-0.5)*0.06;
-  for(let i=0;i<16;i++){const p=sph(0.07+rnd()*0.06,M.rock3,-1.6+rnd()*4.2,0.36+r*0.74+(rnd()-0.5)*0.4,-4.6,setC);p.scale.z=0.4}}
+ for(let r=0;r<4;r++){const slab=box(4.2,0.55,1.4,r%2?M.lava:M.rock2,0.4,0.28+r*0.57,-7.6,setC);slab.rotation.y=(rnd()-0.5)*0.06;
+  for(let i=0;i<16;i++){const p=sph(0.07+rnd()*0.06,M.rock3,-1.4+rnd()*3.8,0.28+r*0.57+(rnd()-0.5)*0.32,-6.85,setC);p.scale.z=0.4}}
  // spring pool right
- const pool=cyl(1.7,1.85,0.32,M.water,4.6,0.02,-4.6,setC,26);pool.castShadow=false;
- for(let i=0;i<9;i++){const a=i/9*6.28;const r=mesh(new THREE.DodecahedronGeometry(0.32+rnd()*0.2),M.rock2,4.6+Math.cos(a)*1.85,0.16,-4.6+Math.sin(a)*1.85,setC);r.scale.y=0.65}
+ const pool=cyl(1.7,1.85,0.32,M.water,4.4,0.02,-5.6,setC,26);pool.castShadow=false;
+ for(let i=0;i<9;i++){const a=i/9*6.28;const r=mesh(new THREE.DodecahedronGeometry(0.32+rnd()*0.2),M.rock2,4.4+Math.cos(a)*1.85,0.16,-5.6+Math.sin(a)*1.85,setC);r.scale.y=0.65}
  // flow droplets glacier -> lava -> spring
  for(let i=0;i<16;i++){const d=sph(0.07,M.drop,0,0,0,setC);d.scale.y=1.6;d.castShadow=false;flowDrops.push({m:d,ph:i/16})}
- board('LANGJOKULL',-4.5,3.4,-3.6,0.3,0.9,setC,'50 KM AWAY');
- board('LAVA FILTER',4.6,3.35,-3.7,-0.3,0.9,setC,'30-100 YEARS');
+ board('LANGJOKULL',-3.6,3.2,-4.2,0.3,0.85,setC,'50 KM AWAY');
+ board('LAVA FILTER',3.7,3.15,-4.3,-0.3,0.85,setC,'30-100 YEARS');
  scatter(setC,22);
 }
 // SET D lagoon exit x+80
@@ -226,14 +228,15 @@ const setD=new THREE.Group();setD.position.x=80;scene.add(setD);
  for(let i=0;i<16;i++){const sd=i%2?1:-1;
   const a=cyl(0.02,0.05,0.6+rnd()*0.5,i%3?M.algae:M.algae2,sd*(1.6+rnd()*1.4),-0.25,-3-rnd()*7,setD,6);
   a.rotation.z=sd*0.3;algaeStrands.push({m:a,ph:rnd()*6})}
- board('SILFRA LAGOON',-4.1,2.7,-3.5,0.3,0.9,setD,'GUIDED ROUTE');
- board('PROTECT SILFRA',4.15,2.65,-3.6,-0.3,0.9,setD,'LEAVE NO TRACE');
+ board('SILFRA LAGOON',-3.2,3.0,-2.8,0.3,0.85,setD,'GUIDED ROUTE');
+ board('PROTECT SILFRA',3.25,2.95,-2.9,-0.3,0.85,setD,'LEAVE NO TRACE');
  scatter(setD,22);
 }
 // held props — mitten at prop sides (real grip)
 const maskProp=new THREE.Group();scene.add(maskProp);
-{box(0.52,0.3,0.16,M.dark,0,0,0,maskProp);
- const lensL=box(0.2,0.2,0.04,M.glass,-0.13,0,0.09,maskProp),lensR=box(0.2,0.2,0.04,M.glass,0.13,0,0.09,maskProp);
+{box(0.54,0.32,0.16,M.red,0,0,0,maskProp);
+ const lensMat=new THREE.MeshStandardMaterial({color:'#37c8dc',emissive:'#0e7a9e',emissiveIntensity:0.75,roughness:0.15});
+ const lensL=box(0.21,0.21,0.05,lensMat,-0.13,0,0.09,maskProp),lensR=box(0.21,0.21,0.05,lensMat,0.13,0,0.09,maskProp);
  box(0.56,0.07,0.05,M.red,0,0.17,0.02,maskProp);
  const strap=mesh(new THREE.TorusGeometry(0.3,0.035,8,20,Math.PI),M.red,0,0,-0.05,maskProp);strap.rotation.set(0,Math.PI/2,0);
  cylBetween(V(0.3,0.1,0.05),V(0.42,0.52,0.05),0.045,M.yellow,maskProp);
@@ -241,10 +244,10 @@ const maskProp=new THREE.Group();scene.add(maskProp);
  box(0.16,0.08,0.12,M.dark,0,-0.22,0.08,maskProp);}
 const finsProp=new THREE.Group();scene.add(finsProp);
 for(const sd of[-1,1]){const fin=new THREE.Group();fin.position.x=sd*0.17;fin.rotation.z=sd*0.14;finsProp.add(fin);
- const blade=box(0.26,0.85,0.05,sd<0?M.orange:M.yellow,0,-0.28,0,fin);blade.scale.x=1;
- box(0.3,0.1,0.06,M.dark,0,-0.68,0,fin);
- box(0.24,0.3,0.16,M.dark,0,0.28,0,fin);
- box(0.26,0.08,0.18,M.steel,0,0.45,0,fin);}
+ const blade=box(0.26,0.8,0.05,sd<0?M.orange:M.yellow,0,0.42,0,fin);
+ box(0.3,0.1,0.06,M.dark,0,0.8,0,fin);
+ box(0.24,0.3,0.16,M.dark,0,-0.12,0,fin);
+ box(0.26,0.08,0.18,M.steel,0,-0.3,0,fin);}
 const thermo=new THREE.Group();scene.add(thermo);
 {cyl(0.09,0.09,0.85,M.glass,0,0,0,thermo,14);
  cyl(0.045,0.045,0.5,mat('#1a7ae0',0.3),0,-0.14,0,thermo,10);
@@ -280,7 +283,7 @@ function holdProp(c,prop,dx=0,dy=1.0,dz=0.58,rz=0){prop.visible=true;
 const footFins=[];
 for(const c of[freya,leo])for(const sd of[-1,1]){
  const fin=new THREE.Group();scene.add(fin);
- box(0.24,0.05,0.8,sd<0?M.orange:M.yellow,0,0,-0.35,fin);
+ box(0.3,0.06,1.0,sd<0?M.orange:M.yellow,0,0,-0.42,fin);
  box(0.26,0.07,0.12,M.dark,0,0,-0.72,fin);
  box(0.22,0.16,0.3,M.dark,0,0.05,0.05,fin);
  fin.visible=false;footFins.push({fin,c,sd});}
@@ -320,11 +323,11 @@ function makeShot(li){
    crowd.forEach((c,i)=>{place(c,off-3.9+i*1.25,-0.55-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');wave(c,t+i*0.22)});
   }
   const C=(x,y,z)=>V(off+x,y,z);
-  if(kind==='hero')camMove(t,li,C(0.1,0.98,4.65),C(0.1,1.16,3.92),C(0.1,1.5,-2.0),C(0.12,1.55,-2.3),46);
-  else if(kind==='ots')camMove(t,li,C(1.55,1.55,3.9),C(1.15,1.45,3.05),C(-0.3,1.55,-2.2),C(-0.4,1.58,-2.6),43);
-  else if(kind==='ecu')camMove(t,li,C(1.1,1.95,4.0),C(0.82,1.86,3.05),C(-0.35,1.45,-2.0),C(-0.45,1.5,-2.3),42,0,33);
+  if(kind==='hero')camMove(t,li,C(0.05,0.95,4.05),C(0.05,1.12,3.45),C(0.05,1.5,-2.0),C(0.08,1.55,-2.3),46);
+  else if(kind==='ots')camMove(t,li,C(1.25,1.55,3.9),C(0.92,1.45,3.15),C(-0.2,1.55,-2.2),C(-0.28,1.58,-2.6),43);
+  else if(kind==='ecu')camMove(t,li,C(0.55,1.8,3.9),C(0.32,1.7,3.1),C(-0.15,1.45,-2.0),C(-0.2,1.5,-2.3),42,0,34);
   else if(kind==='crane')camMove(t,li,C(0,3.7,6.4),C(0,2.25,4.9),C(0,1.7,-3.2),C(0,1.75,-3.6),50);
-  else if(kind==='whip')whipCam(t,li,C(-1.35,1.65,3.9),C(1.35,1.6,3.7),C(-0.35,1.55,-2.0),C(0.3,1.55,-2.1),li%2?0.05:-0.05);
+  else if(kind==='whip')whipCam(t,li,C(-1.05,1.6,3.9),C(0.62,1.55,3.55),C(-0.2,1.55,-2.0),C(0.02,1.55,-2.1),li%2?0.05:-0.05);
   else if(kind==='dolly')camMove(t,li,C(0,2.6,7.6),C(0,3.5,9.0),C(0.1,1.65,-3.2),C(0.1,1.6,-3.7),50,0.045,36);
   else camMove(t,li,C(0,2.3,6.9),C(0,3.7,9.2),C(0,1.85,-3.2),C(0,1.78,-4.0),50,0,37);
   shadowR=kind==='crane'||kind==='payoff'||kind==='dolly'?15:11;
@@ -354,7 +357,7 @@ function render(t){
  if(talking(li,t)){if(sp==='freya'&&freya.root.visible)face(freya,'talk');if(sp==='leo'&&leo.root.visible)face(leo,'talk')}
  ALL.forEach(c=>{c.root.updateMatrixWorld(true);SR.updateLimbs(c)});
  const under=setOff(li)===-40;
- scene.background.set(under?'#0e4a6e':'#6f9fc0');
+ scene.background.set(under?'#0e4a6e':'#6f9fc0');skyMesh.visible=!under;sunMesh.visible=!under;
  scene.fog.color.set(under?'#145a7e':'#b8c8c4');scene.fog.near=under?14:38;scene.fog.far=under?60:130;
  texWater.offset.set((t*0.015)%1,(t*0.03)%1);
  bubbles.forEach(o=>{const u=(t*0.14+o.ph)%1;o.m.position.y=-2.1+u*4.6;o.m.position.x+=Math.sin(t*2+o.ph*9)*0.0006});
