@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.78;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.60;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -123,14 +123,14 @@ const MM={acid:mat('#ffffff',0.16,0.05,texAcid),acid2:mat('#ffffff',0.16,0.05,te
  wood:mat('#7a4c28',0.9),wood2:mat('#96602f',0.9),steel:mat('#4a5258',0.4,0.75),steel2:mat('#8a9298',0.35,0.8),
  black:mat('#17141a',0.6),white:mat('#f6f0e2',0.7),red:mat('#d92323',0.5),orange:mat('#e86a10',0.55),
  camel:mat('#c49a68',0.95),camel2:mat('#a87e50',0.95),dark:mat('#3a2a1c',0.9),
- magma:new THREE.MeshStandardMaterial({color:'#ff5a1e',emissive:'#c83a08',emissiveIntensity:1.15,roughness:0.35}),
+ magma:new THREE.MeshStandardMaterial({color:'#ff5a1e',emissive:'#c83a08',emissiveIntensity:0.65,roughness:0.35}),
  glass:new THREE.MeshStandardMaterial({color:'#cfeaf2',transparent:true,opacity:0.3,roughness:0.08}),
  steam:new THREE.MeshStandardMaterial({color:'#ffffff',transparent:true,opacity:0.34,roughness:1,depthWrite:false}),
  blue:mat('#1c6a9e',0.25,0.1),green:mat('#2e7a3e',0.9),yellow:mat('#f2cf2c',0.6),
  goo:new THREE.MeshStandardMaterial({color:'#d8f26a',emissive:'#7a9a10',emissiveIntensity:0.55,roughness:0.25})};
 const bubbles=[],steams=[],camels=[];
 function pool(parent,x,y,z,rx,rz,material){const p=cyl(1,1.06,0.16,material,x,y,z,parent,36);p.scale.set(rx,1,rz);p.castShadow=false;
- const rim=mesh(new THREE.TorusGeometry(1,0.09,9,40),MM.rust,x,y+0.05,z,parent);rim.rotation.x=Math.PI/2;rim.scale.set(rx,rz,1);
+ const rim=mesh(new THREE.TorusGeometry(1,0.05,9,40),MM.rust,x,y+0.05,z,parent);rim.rotation.x=Math.PI/2;rim.scale.set(rx,rz,1);
  for(let i=0;i<9;i++){const a=rnd()*6.28,rr=Math.sqrt(rnd())*0.8;const b=sph(0.07+rnd()*0.09,MM.goo,x+Math.cos(a)*rr*rx,y+0.1,z+Math.sin(a)*rr*rz,parent);b.castShadow=false;bubbles.push({b,ph:rnd()*6.28,y:y+0.1})}
  for(let i=0;i<4;i++){const s=sph(0.3+rnd()*0.3,MM.steam,x+(rnd()-0.5)*rx*1.2,y+0.55,z+(rnd()-0.5)*rz,parent);s.castShadow=false;s.scale.y=1.35;steams.push({s,ph:rnd()*6.28,y:y+0.55})}
  return p}
@@ -181,10 +181,10 @@ const terra=new THREE.Group();scene.add(terra);
 const dome=new THREE.Group();dome.position.x=40;scene.add(dome);let magmaBall=null;
 {box(20,0.5,6,MM.salt,0,-0.25,1.4,dome);
  box(15,3.6,1.4,MM.salt,0,1.55,-4.6,dome);box(15,1.5,1.5,MM.rust,0,0.45,-4.55,dome);
- magmaBall=sph(2.6,MM.magma,0,0.9,-3.6,dome);magmaBall.scale.set(1.9,0.62,0.5);magmaBall.castShadow=false;
+ magmaBall=sph(2.2,MM.magma,0,0.55,-4.0,dome);magmaBall.scale.set(1.7,0.45,0.4);magmaBall.castShadow=false;
  for(const px of[-3.6,0,3.6]){const pts=[V(px,1.2,-3.5),V(px+(px? -px*0.15:0.3),2.6,-3.5),V(px*1.25,3.9,-3.5)];
-  mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),24,0.17,10),MM.goo,0,0,0,dome);
-  pool(dome,px*1.35,3.95,-3.5,1.35,0.75,px===0?MM.acid:MM.acid2)}
+  mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),24,0.11,10),MM.goo,0,0,0,dome);
+  pool(dome,px*1.35,3.42,-3.9,1.35,0.75,px===0?MM.acid:MM.acid2)}
  for(let i=0;i<12;i++){const lump=sph(0.22+rnd()*0.28,i%2?MM.sulfur:MM.rust,-7+rnd()*14,3.45,-4.2+rnd()*0.8,dome);lump.scale.y=0.55}
  board('SALT DOME',-5.6,4.9,-3.9,0.15,0.9,dome,'ANCIENT SEA');board('MAGMA BELOW',5.7,4.9,-3.9,-0.15,0.9,dome,'HEATS BRINE');
  board('IRON + AIR',0,6.3,-5.2,0,1.0,dome,'= COLOUR');
@@ -204,9 +204,9 @@ const caravan=new THREE.Group();caravan.position.x=80;scene.add(caravan);
 // SET D rift + laut masa depan x+120
 const rift=new THREE.Group();rift.position.x=120;scene.add(rift);let seaPlane=null;
 {box(20,0.5,6,MM.salt,0,-0.25,1.4,rift);
- const plateL=box(9,2.6,7,MM.rust,-5.6,0.9,-6.5,rift);plateL.rotation.z=0.07;
- const plateR=box(9,2.6,7,MM.rock,5.6,0.9,-6.5,rift);plateR.rotation.z=-0.07;
- box(2.2,3.2,7,MM.magma,0,0.55,-6.5,rift).castShadow=false;
+ const plateL=box(9,2.0,7,MM.rust,-5.6,0.55,-6.5,rift);plateL.rotation.z=0.07;
+ const plateR=box(9,2.0,7,MM.rock,5.6,0.55,-6.5,rift);plateR.rotation.z=-0.07;
+ box(1.6,2.4,7,MM.magma,0,0.3,-6.5,rift).castShadow=false;
  seaPlane=box(30,0.22,13,MM.blue,0,2.35,-15.5,rift);seaPlane.castShadow=false;
  pool(rift,-4.4,-0.02,-3.0,2.2,1.25,MM.acid);pool(rift,4.6,-0.02,-3.2,2.3,1.3,MM.acid2);
  cone(rift,-7.4,-0.05,-2.0,0.9);cone(rift,7.6,-0.05,-2.2,1.0,MM.rust);
@@ -239,7 +239,7 @@ const camelRope=new THREE.Group();scene.add(camelRope);
 function holdRope(c,off){camelRope.visible=true;
  while(camelRope.children.length)camelRope.remove(camelRope.children[0]);
  const f=dirW(c,0,0,1);const hand=c.root.position.clone().addScaledVector(f,0.5);hand.y=1.02;
- const target=V(off-2.2,2.55,-3.1);
+ const target=V(off-2.75,2.85,-3.25);
  const mid=hand.clone().lerp(target,0.5);mid.y-=0.35;
  const tube=mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([hand,mid,target]),20,0.03,7),MM.wood2,0,0,0,camelRope);
  tube.castShadow=false;
@@ -264,7 +264,7 @@ const OFFS=[0, 0, 0, 0, 120, 120, 80, 80, 80, 80, 40, 40, 40, 40, 40, 0, 0, 0, 4
 const TYPES=["hero", "whip", "snap", "crane", "ots", "dolly", "hero", "whip", "ots", "crane", "hero", "snap", "crane", "whip", "hero", "snap", "whip", "dolly", "ots", "hero", "dolly", "crane", "whip", "hero", "ots", "whip", "hero", "crane", "hero", "crane", "ots", "whip", "snap", "crane", "hero", "crane"];
 for(let li=0;li<36;li++){const off=OFFS[li],type=TYPES[li];
  shot(li,t=>{hideAll();const sp=SPEAKER[li];
-  duo(off-0.95,0.45,off+1.1,-0.35,0.3,-0.55);idle(saba,t);idle(finn,t);place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'calm');holdRope(guide,off);
+  duo(off-0.95,0.45,off+1.1,-0.35,0.3,-0.55);idle(saba,t);idle(finn,t);if(off===80){place(guide,off-3.3,0.3,0.45);idle(guide,t);face(guide,'calm');holdRope(guide,off)}else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   face(saba,sp==='saba'?'grin':'wide');face(finn,sp==='finn'?'wide':'calm');
   if(li===35){wave(saba,t);face(saba,'grin');face(finn,'grin')}else{pointAt(saba,V(off+0.4,2.2,-4.5));}
   holdStick(saba);if(li!==35)holdThermo(finn);
@@ -272,7 +272,7 @@ for(let li=0;li<36;li++){const off=OFFS[li],type=TYPES[li];
   if(type==='hero')camHero(t,li,V(off-0.1,0.95,5.4),V(off-0.12,1.08,4.7),V(off+0.1,1.95,-2),V(off+0.12,2.05,-2.3));
   else if(type==='ots')camOTS(t,li,V(off+2.1,1.6,2.9),V(off+1.85,1.55,2.25),V(off-0.5,1.5,-2.2),V(off-0.55,1.55,-2.5));
   else if(type==='snap')camSnap(t,li,V(off+1.0,2.5,5.8),V(off+0.7,2.35,4.4),V(off+0.3,2.7,-3.2),V(off+0.32,2.75,-3.5));
-  else if(type==='crane')camCrane(t,li,V(off+0.5,4.7,8.6),V(off+0.1,2.9,6.3),V(off+0.3,1.9,-3.4),V(off+0.4,1.85,-3.8));
+  else if(type==='crane')camCrane(t,li,V(off+0.5,4.2,8.2),V(off+0.1,2.7,6.1),V(off+0.3,1.65,-3.2),V(off+0.4,1.6,-3.6));
   else if(type==='whip')camWhip(t,li,V(off-2.7,1.6,4.1),V(off+2.1,1.6,3.9),V(off-1.1,1.5,-1.4),V(off+0.8,1.5,-1.4));
   else camDollyZoom(t,li,V(off+1.9,1.45,2.9),V(off+2.5,1.6,4.4),V(off,1.4,-1.6),V(off-0.1,1.45,-1.8));
   shadowR=type==='crane'?16:11;
@@ -326,7 +326,7 @@ function render(t){
  for(const b of bubbles){const p=1+Math.sin(t*4.2+b.ph)*0.35;b.b.scale.set(p,0.7+0.3*Math.sin(t*4.2+b.ph),p);b.b.position.y=b.y+Math.max(0,Math.sin(t*2.1+b.ph))*0.05}
  for(const s of steams){s.s.position.y=s.y+Math.sin(t*0.9+s.ph)*0.16;const sc=1+Math.sin(t*1.3+s.ph)*0.12;s.s.scale.set(sc,1.35*sc,sc)}
  for(const c of camels){c.g.position.y=c.y+Math.sin(t*1.6+c.ph)*0.03;c.g.rotation.z=Math.sin(t*1.6+c.ph)*0.012}
- if(magmaBall)magmaBall.scale.set(1.9,0.62+Math.sin(t*2.0)*0.04,0.5);
+ if(magmaBall)magmaBall.scale.set(1.7,0.45+Math.sin(t*2.0)*0.03,0.4);
  if(seaPlane)seaPlane.position.y=2.35+Math.sin(t*1.1)*0.05;
 
  const f=focus.clone();const texel=(2*shadowR)/4096;f.x=Math.round(f.x/texel)*texel;f.y=Math.round(f.y/texel)*texel;f.z=Math.round(f.z/texel)*texel; // texel snap: shadow edges must not crawl
