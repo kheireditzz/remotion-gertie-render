@@ -139,16 +139,12 @@ function dragonTree(parent,x,z,s=1,hero=false){
   }
  }
  branch(V(0,trunkH,0),V(0.05,1,0.02).normalize(),0.95,0.20,0);
- if(hero){
+ if(true){
   for(const p of tips){
    const tuft=mesh(new THREE.IcosahedronGeometry(0.34,1),M.leafTex,p.x,p.y+0.10,p.z,g);
    tuft.scale.set(1.25,0.42,1.25);tuft.rotation.y=rnd()*3;
    const spike=mesh(new THREE.ConeGeometry(0.30,0.34,9),M.leaf2,p.x,p.y+0.24,p.z,g);spike.scale.y=0.8;
   }
- }else{
-  let cx=0,cz=0,cy=0;for(const p of tips){cx+=p.x;cz+=p.z;cy=Math.max(cy,p.y)}cx/=tips.length;cz/=tips.length;
-  const crown=sph(1.55,M.leafTex,cx,cy+0.12,cz,g);crown.scale.set(1.35,0.30,1.35);
-  const crown2=sph(1.15,M.leaf2,cx,cy+0.30,cz,g);crown2.scale.set(1.3,0.26,1.3);
  }
  return g;
 }
@@ -166,7 +162,7 @@ function scatter(parent,n=26){for(let i=0;i<n;i++){const x=-9+rnd()*18,z=-8+rnd(
   if(Math.abs(x)<2.4&&z>-2.5)continue;
   const sh=sph(0.30+rnd()*0.30,M.shrub,x,0.22,z,parent);sh.scale.y=0.55}
  for(let i=0;i<20;i++){const x=-8+rnd()*16,z=-6+rnd()*8;
-  const tuft=mesh(new THREE.ConeGeometry(0.09,0.26,7),M.shrub,x,0.12,z,parent);tuft.rotation.z=(rnd()-0.5)*0.4}}
+  const tuft=mesh(new THREE.ConeGeometry(0.07,0.18,7),M.shrub,x,0.12,z,parent);tuft.rotation.z=(rnd()-0.5)*0.4}}
 const fogBanks=[],droplets=[];
 function fogBank(parent,x,y,z,s=1){const g=new THREE.Group();g.position.set(x,y,z);parent.add(g);
  for(let i=0;i<5;i++){const f=sph(0.9+rnd()*0.7,new THREE.MeshStandardMaterial({color:'#f2eee4',transparent:true,opacity:0.20,roughness:1,depthWrite:false}),i*1.1-2.2,(rnd()-0.5)*0.3,(rnd()-0.5)*0.8,g);
@@ -178,12 +174,12 @@ function ground(parent){const fl=mesh(new THREE.CircleGeometry(36,48),M.rock,0,-
 // SET A hero plateau x0
 const setA=new THREE.Group();scene.add(setA);
 {backdrop(setA);ground(setA);
- dragonTree(setA,2.7,-6.8,1.25,true);dragonTree(setA,-3.2,-7.6,1.1,true);
+ dragonTree(setA,2.0,-7.4,1.12,true);dragonTree(setA,-3.2,-7.6,1.1,true);
  dragonTree(setA,-5.6,-6.4,1.15);dragonTree(setA,5.8,-6.8,1.25);dragonTree(setA,-8.6,-9.5,1.4);dragonTree(setA,8.8,-10,1.5);
  bottleTree(setA,-3.4,-3.2,0.9);bottleTree(setA,3.8,-2.8,0.75);bottleTree(setA,-6.8,-4.4,1.1);bottleTree(setA,7.0,-4.8,1.0);
  board('DRAGON BLOOD TREE',-3.7,2.6,-3.2,0.32,0.8,setA,'SOCOTRA, YEMEN');
  board('GROWS NOWHERE ELSE',3.9,2.55,-3.3,-0.3,0.8,setA,'ENDEMIC');
- scatter(setA,30);fogBank(setA,-3,4.2,-8.5,0.9);fogBank(setA,4.5,3.8,-8,0.7);dripField(setA,2.7,-6.6);
+ scatter(setA,30);fogBank(setA,-3,4.2,-8.5,0.9);fogBank(setA,4.5,3.8,-8,0.7);dripField(setA,2.0,-7.2);
 }
 // SET B fog ridge + endemic count x-40
 const setB=new THREE.Group();setB.position.x=-40;scene.add(setB);
@@ -245,7 +241,7 @@ function seedling(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z
 // held props — mitten at prop sides (real grip)
 const vial=new THREE.Group();scene.add(vial);
 {cyl(0.13,0.15,0.52,M.glass,0,0,0,vial,16);
- cyl(0.105,0.125,0.34,M.resin,0,-0.07,0,vial,14);
+ cyl(0.115,0.135,0.40,new THREE.MeshStandardMaterial({color:'#a8121c',emissive:'#7e0a10',emissiveIntensity:0.9,roughness:0.25}),0,-0.04,0,vial,14);
  cyl(0.14,0.14,0.10,M.wood,0,0.31,0,vial,14);
  box(0.13,0.15,0.02,M.cream,0,-0.08,0.145,vial);}
 const magnifier=new THREE.Group();scene.add(magnifier);
@@ -274,7 +270,7 @@ const seedPot=new THREE.Group();scene.add(seedPot);
  for(let i=0;i<7;i++){const a=i/7*6.28;const lf=mesh(new THREE.ConeGeometry(0.055,0.4,6),M.leaf2,Math.cos(a)*0.13,0.66,Math.sin(a)*0.13,seedPot);
   lf.rotation.z=Math.cos(a)*0.75;lf.rotation.x=-Math.sin(a)*0.75}}
 const PROPS=[vial,magnifier,umbrella,clipboard,fogNet,seedPot];
-function holdProp(c,prop,dx=0,dy=1.0,dz=0.58,rz=0){prop.visible=true;prop.scale.setScalar(prop===vial?0.78:prop===magnifier?0.68:prop===seedPot?0.68:prop===umbrella?0.85:prop===fogNet?0.8:0.9);const P=Lw(c,dx,dy,dz);prop.position.copy(P);prop.rotation.set(0,c.root.rotation.y,rz);
+function holdProp(c,prop,dx=0,dy=1.0,dz=0.58,rz=0){prop.visible=true;prop.scale.setScalar(prop===vial?0.78:prop===magnifier?0.68:prop===seedPot?0.60:prop===umbrella?0.60:prop===fogNet?0.8:0.9);const P=Lw(c,dx,dy,dz);prop.position.copy(P);prop.rotation.set(0,c.root.rotation.y,rz);
  const hw=prop===vial?0.17:prop===magnifier?0.10:prop===umbrella?0.08:prop===fogNet?0.46:prop===seedPot?0.28:0.2;
  arm(c,'Left',P.clone().add(dirW(c,1,0,0).multiplyScalar(hw)),dirW(c,0.4,-1,0.4));
  arm(c,'Right',P.clone().add(dirW(c,-1,0,0).multiplyScalar(hw)),dirW(c,-0.4,-1,0.4))}
@@ -300,7 +296,7 @@ function makeShot(li){
   idle(layla,t);idle(omar,t);
   face(layla,sp==='layla'?'grin':'calm');face(omar,sp==='omar'?'shout':'wide');
   const props=[vial,magnifier,vial,clipboard,umbrella,umbrella,clipboard,magnifier,vial,clipboard,magnifier,clipboard,clipboard,umbrella,fogNet,fogNet,fogNet,vial,fogNet,umbrella,vial,clipboard,vial,vial,clipboard,magnifier,vial,clipboard,magnifier,seedPot,seedPot,seedPot,seedPot,vial];
-  if(props[li]===umbrella){holdProp(omar,umbrella,0,1.05,0.55);holdProp(layla,clipboard,0,1.0,0.55)}else holdProp(layla,props[li],0,1.0,0.58);
+  if(props[li]===umbrella){holdProp(omar,umbrella,0.62,1.35,0.45,0.45);holdProp(layla,clipboard,0,1.0,0.55)}else holdProp(layla,props[li],0,1.0,0.58);
   if(props[li]!==umbrella){if(li%3!==2)holdProp(omar,li%2?clipboard:magnifier,0,0.95,0.52);else wave(omar,t)}
   if(kind==='crane'||kind==='payoff'){
    place(salim,off+2.3,-0.6,-0.45);idle(salim,t);face(salim,'grin');holdProp(salim,seedPot,0,1.05,0.52);
