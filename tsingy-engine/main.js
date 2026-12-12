@@ -33,7 +33,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0005;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.88;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.42;U.uTeal.value=0.04;
+renderer.toneMappingExposure=0.93;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.42;U.uTeal.value=0.04;
 post.bloomPass.threshold=0.92;post.bloomPass.strength=0.3;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -178,21 +178,20 @@ const setA=new THREE.Group();scene.add(setA);
   for(let i=0;i<9;i++)cyl(0.045,0.055,1.15,M.wood,sd*1.32,0.55,3.2-i*1.25,setA,8);
   const rail=cyl(0.035,0.035,10.6,M.rope,sd*1.32,1.12,-1.7,setA,7);rail.rotation.x=Math.PI/2;
   const mid=cyl(0.025,0.025,10.6,M.rope,sd*1.32,0.62,-1.7,setA,7);mid.rotation.x=Math.PI/2;
-  const cab=cyl(0.022,0.022,11.5,M.cable,sd*1.45,1.55,-1.7,setA,7);cab.rotation.x=Math.PI/2;
   for(let i=0;i<16;i++){const d=cyl(0.014,0.014,0.85,M.rope,sd*1.32,0.62,3.0-i*0.62,setA,5);d.rotation.x=i%2?0.75:-0.75;d.castShadow=false}}
  // anchor posts + ladder on far tower (via ferrata)
  for(const sd of[-1,1]){cyl(0.09,0.11,2.3,M.wood,sd*1.5,1.0,-6.9,setA,9);cyl(0.09,0.11,2.3,M.wood,sd*1.5,1.0,3.6,setA,9)}
  for(let i=0;i<6;i++){const r=cyl(0.03,0.03,0.7,M.cable,2.05,-0.4-i*0.55,-4.6,setA,7);r.rotation.z=Math.PI/2}
- board('TSINGY DE BEMARAHA',-4.4,3.1,-4.2,0.34,0.85,setA,'NEVER BAREFOOT');
- board('100 METRES',4.5,3.05,-4.3,-0.32,0.85,setA,'STONE KNIVES');
- const sf=sifaka(setA,-3.05,2.55,-3.6,0.95);sf.rotation.y=0.5;sifakas.push({g:sf,x:-3.05,y:2.55,ph:0});
+ board('TSINGY DE BEMARAHA',-3.5,2.9,-3.4,0.34,0.72,setA,'NEVER BAREFOOT');
+ board('100 METRES',3.6,2.85,-3.5,-0.32,0.72,setA,'STONE KNIVES');
+ const sf=sifaka(setA,3.0,3.55,-4.1,1.15);sf.rotation.y=-0.5;sifakas.push({g:sf,x:3.0,y:3.55,ph:0});
 }
 // SET B Jurassic lagoon x-40
 const setB=new THREE.Group();setB.position.x=-40;scene.add(setB);
 {hills(setB);groundDisc(setB);
- const sea=mesh(new THREE.CircleGeometry(17,40),M.water,0,0.03,-7,setB);sea.rotation.x=-Math.PI/2;sea.castShadow=false;
+ const sea=mesh(new THREE.CircleGeometry(12,40),M.water,0,0.03,-11.5,setB);sea.rotation.x=-Math.PI/2;sea.castShadow=false;
  // layered limestone cliff behind (future plateau)
- for(let i=0;i<4;i++)box(15-i*1.2,0.85,1.6,i%2?M.rockPale:M.rockDark,0,0.45+i*0.85,-8.6,setB);
+ for(let i=0;i<4;i++)box(15-i*1.2,0.85,1.6,M.rock,0,0.45+i*0.85,-8.6,setB);
  for(let i=0;i<7;i++)pinnacle(setB,-8+i*2.7,-10.5,3.2+rnd()*1.6,0.8,2.8);
  // shells, spiral fossils, coral on sand
  for(let i=0;i<14;i++){const sx=-5.5+rnd()*11,sz=-4.5+rnd()*4.5;
@@ -208,10 +207,10 @@ const setC=new THREE.Group();setC.position.x=40;scene.add(setC);
 const rainGroup=new THREE.Group();setC.add(rainGroup);
 {hills(setC);groundDisc(setC);
  // fluted limestone wall with cave mouth
- box(14,6.4,1.5,M.rock,0,3.2,-7.6,setC);
+ box(14,6.4,1.5,new THREE.MeshStandardMaterial({map:texFlute,color:'#d6d9db',roughness:0.95,flatShading:true}),0,3.2,-8.2,setC);
  for(let i=0;i<8;i++)pinnacle(setC,-7+i*2,-7.2,2.6+rnd()*1.8,0.75,5.6);
- const cave=sph(1.7,mat('#14161c',1),1.8,1.35,-6.75,setC);cave.scale.set(1.25,0.95,0.45);cave.castShadow=false;
- const cave2=sph(1.05,mat('#14161c',1),-3.4,1.0,-6.8,setC);cave2.scale.set(1.2,0.9,0.45);cave2.castShadow=false;
+ const cave=sph(1.05,mat('#23262e',1),2.2,1.05,-7.35,setC);cave.scale.set(1.25,0.95,0.45);cave.castShadow=false;
+ const cave2=sph(0.7,mat('#23262e',1),-3.6,0.8,-7.4,setC);cave2.scale.set(1.2,0.9,0.45);cave2.castShadow=false;
  // groundwater pool + stream from cave
  const pool=mesh(new THREE.CircleGeometry(4.6,32),M.water,1.6,0.04,-4.4,setC);pool.rotation.x=-Math.PI/2;pool.castShadow=false;pool.scale.y=0.55;
  const stream=box(0.85,0.05,3.4,M.water,1.8,0.05,-5.4,setC);stream.castShadow=false;
@@ -276,9 +275,10 @@ const ropeCoil=new THREE.Group();scene.add(ropeCoil);
 {for(let i=0;i<3;i++){const t=mesh(new THREE.TorusGeometry(0.30-i*0.035,0.055,9,26),mat('#2a9a8a',0.9),0,-0.12+i*0.13,0,ropeCoil);t.rotation.x=Math.PI/2}
  const tail=cyl(0.04,0.04,0.55,mat('#2a9a8a',0.9),0.34,-0.32,0.1,ropeCoil,7);tail.rotation.z=0.5;
  const clip=mesh(new THREE.TorusGeometry(0.09,0.026,8,18),mat('#e07a1e',0.35,0.8),0.42,-0.55,0.12,ropeCoil);}
+fossil.scale.setScalar(0.62);carabiner.scale.setScalar(0.55);helmet.scale.setScalar(0.68);ropeCoil.scale.setScalar(0.8);
 const PROPS=[fossil,carabiner,helmet,mapBoard,magnifier,ropeCoil];
 function holdProp(c,prop,dx=0,dy=1.18,dz=0.58,rz=0){prop.visible=true;const P=Lw(c,dx,dy,dz);prop.position.copy(P);prop.rotation.set(0,c.root.rotation.y,rz);
- const hw=prop===fossil?0.34:prop===carabiner?0.22:prop===helmet?0.34:prop===mapBoard?0.22:prop===magnifier?0.10:0.34;
+ const hw=prop===fossil?0.22:prop===carabiner?0.13:prop===helmet?0.24:prop===mapBoard?0.22:prop===magnifier?0.10:0.27;
  arm(c,'Left',P.clone().add(dirW(c,1,0,0).multiplyScalar(hw)),dirW(c,0.4,-1,0.4));
  arm(c,'Right',P.clone().add(dirW(c,-1,0,0).multiplyScalar(hw)),dirW(c,-0.4,-1,0.4))}
 
