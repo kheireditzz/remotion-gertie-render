@@ -1,0 +1,942 @@
+[
+ {
+  "w": "This",
+  "start": 0.05,
+  "end": 0.19
+ },
+ {
+  "w": "mystery",
+  "start": 0.19,
+  "end": 0.49
+ },
+ {
+  "w": "battery",
+  "start": 0.49,
+  "end": 0.77
+ },
+ {
+  "w": "has",
+  "start": 0.77,
+  "end": 0.91
+ },
+ {
+  "w": "rung",
+  "start": 0.91,
+  "end": 1.37
+ },
+ {
+  "w": "two",
+  "start": 1.37,
+  "end": 1.48
+ },
+ {
+  "w": "bells",
+  "start": 1.48,
+  "end": 1.59
+ },
+ {
+  "w": "since",
+  "start": 1.59,
+  "end": 1.87
+ },
+ {
+  "w": "eighteen",
+  "start": 1.87,
+  "end": 2.2
+ },
+ {
+  "w": "forty!",
+  "start": 2.2,
+  "end": 2.53
+ },
+ {
+  "w": "Since",
+  "start": 2.78,
+  "end": 3.04
+ },
+ {
+  "w": "eighteen",
+  "start": 3.04,
+  "end": 3.38
+ },
+ {
+  "w": "forty?",
+  "start": 3.38,
+  "end": 3.72
+ },
+ {
+  "w": "Then",
+  "start": 4.0,
+  "end": 4.08
+ },
+ {
+  "w": "just",
+  "start": 4.08,
+  "end": 4.32
+ },
+ {
+  "w": "open",
+  "start": 4.32,
+  "end": 4.62
+ },
+ {
+  "w": "it",
+  "start": 4.62,
+  "end": 4.74
+ },
+ {
+  "w": "and",
+  "start": 4.74,
+  "end": 4.86
+ },
+ {
+  "w": "look",
+  "start": 4.86,
+  "end": 5.0
+ },
+ {
+  "w": "inside!",
+  "start": 5.0,
+  "end": 5.28
+ },
+ {
+  "w": "Because",
+  "start": 5.616,
+  "end": 5.776
+ },
+ {
+  "w": "opening",
+  "start": 5.776,
+  "end": 6.116
+ },
+ {
+  "w": "it",
+  "start": 6.116,
+  "end": 6.236
+ },
+ {
+  "w": "today",
+  "start": 6.236,
+  "end": 6.456
+ },
+ {
+  "w": "would",
+  "start": 6.456,
+  "end": 6.676
+ },
+ {
+  "w": "kill",
+  "start": 6.676,
+  "end": 6.956
+ },
+ {
+  "w": "the",
+  "start": 6.956,
+  "end": 7.136
+ },
+ {
+  "w": "experiment",
+  "start": 7.136,
+  "end": 7.436
+ },
+ {
+  "w": "forever.",
+  "start": 7.436,
+  "end": 7.676
+ },
+ {
+  "w": "Oxford,",
+  "start": 8.037,
+  "end": 8.297
+ },
+ {
+  "w": "England.",
+  "start": 8.297,
+  "end": 8.537
+ },
+ {
+  "w": "Robert",
+  "start": 8.757,
+  "end": 8.897
+ },
+ {
+  "w": "Walker",
+  "start": 8.897,
+  "end": 9.197
+ },
+ {
+  "w": "set",
+  "start": 9.197,
+  "end": 9.477
+ },
+ {
+  "w": "this",
+  "start": 9.477,
+  "end": 9.637
+ },
+ {
+  "w": "strange",
+  "start": 9.637,
+  "end": 10.017
+ },
+ {
+  "w": "bell",
+  "start": 10.017,
+  "end": 10.297
+ },
+ {
+  "w": "ringing.",
+  "start": 10.297,
+  "end": 10.497
+ },
+ {
+  "w": "Two",
+  "start": 10.72,
+  "end": 10.9
+ },
+ {
+  "w": "brass",
+  "start": 10.9,
+  "end": 11.1
+ },
+ {
+  "w": "bells,",
+  "start": 11.1,
+  "end": 11.4
+ },
+ {
+  "w": "and",
+  "start": 11.4,
+  "end": 11.78
+ },
+ {
+  "w": "that",
+  "start": 11.78,
+  "end": 11.9
+ },
+ {
+  "w": "tiny",
+  "start": 11.9,
+  "end": 12.28
+ },
+ {
+  "w": "ball",
+  "start": 12.28,
+  "end": 12.56
+ },
+ {
+  "w": "between",
+  "start": 12.56,
+  "end": 12.88
+ },
+ {
+  "w": "them?",
+  "start": 12.88,
+  "end": 13.08
+ },
+ {
+  "w": "Four",
+  "start": 13.296,
+  "end": 13.516
+ },
+ {
+  "w": "millimetres",
+  "start": 13.516,
+  "end": 13.736
+ },
+ {
+  "w": "wide,",
+  "start": 13.736,
+  "end": 14.016
+ },
+ {
+  "w": "swinging",
+  "start": 14.256,
+  "end": 14.416
+ },
+ {
+  "w": "twice",
+  "start": 14.416,
+  "end": 14.816
+ },
+ {
+  "w": "every",
+  "start": 14.816,
+  "end": 15.236
+ },
+ {
+  "w": "single",
+  "start": 15.236,
+  "end": 15.456
+ },
+ {
+  "w": "second.",
+  "start": 15.456,
+  "end": 15.756
+ },
+ {
+  "w": "Each",
+  "start": 15.94,
+  "end": 16.14
+ },
+ {
+  "w": "bell",
+  "start": 16.14,
+  "end": 16.42
+ },
+ {
+  "w": "hangs",
+  "start": 16.42,
+  "end": 16.74
+ },
+ {
+  "w": "beneath",
+  "start": 16.74,
+  "end": 17.02
+ },
+ {
+  "w": "an",
+  "start": 17.02,
+  "end": 17.36
+ },
+ {
+  "w": "early",
+  "start": 17.36,
+  "end": 17.66
+ },
+ {
+  "w": "dry-pile",
+  "start": 17.66,
+  "end": 18.22
+ },
+ {
+  "w": "battery.",
+  "start": 18.22,
+  "end": 18.48
+ },
+ {
+  "w": "So",
+  "start": 18.723,
+  "end": 18.863
+ },
+ {
+  "w": "those",
+  "start": 18.863,
+  "end": 19.203
+ },
+ {
+  "w": "candle-shaped",
+  "start": 19.203,
+  "end": 19.823
+ },
+ {
+  "w": "batteries",
+  "start": 19.823,
+  "end": 20.163
+ },
+ {
+  "w": "push",
+  "start": 20.163,
+  "end": 20.563
+ },
+ {
+  "w": "the",
+  "start": 20.563,
+  "end": 20.723
+ },
+ {
+  "w": "ball",
+  "start": 20.723,
+  "end": 20.863
+ },
+ {
+  "w": "forever?",
+  "start": 20.863,
+  "end": 21.103
+ },
+ {
+  "w": "Opposite",
+  "start": 21.445,
+  "end": 21.725
+ },
+ {
+  "w": "charges",
+  "start": 21.725,
+  "end": 21.925
+ },
+ {
+  "w": "attract",
+  "start": 21.925,
+  "end": 22.265
+ },
+ {
+  "w": "it,",
+  "start": 22.265,
+  "end": 22.485
+ },
+ {
+  "w": "touch",
+  "start": 22.665,
+  "end": 22.785
+ },
+ {
+  "w": "it,",
+  "start": 22.785,
+  "end": 22.925
+ },
+ {
+  "w": "then",
+  "start": 23.045,
+  "end": 23.165
+ },
+ {
+  "w": "repel",
+  "start": 23.165,
+  "end": 23.645
+ },
+ {
+  "w": "it.",
+  "start": 23.645,
+  "end": 23.825
+ },
+ {
+  "w": "Every",
+  "start": 24.01,
+  "end": 24.29
+ },
+ {
+  "w": "tiny",
+  "start": 24.29,
+  "end": 24.51
+ },
+ {
+  "w": "swing",
+  "start": 24.51,
+  "end": 24.73
+ },
+ {
+  "w": "carries",
+  "start": 24.73,
+  "end": 25.03
+ },
+ {
+  "w": "only",
+  "start": 25.03,
+  "end": 25.23
+ },
+ {
+  "w": "a",
+  "start": 25.23,
+  "end": 25.35
+ },
+ {
+  "w": "speck",
+  "start": 25.35,
+  "end": 25.71
+ },
+ {
+  "w": "of",
+  "start": 25.71,
+  "end": 25.79
+ },
+ {
+  "w": "charge.",
+  "start": 25.79,
+  "end": 25.97
+ },
+ {
+  "w": "That",
+  "start": 26.278,
+  "end": 26.458
+ },
+ {
+  "w": "is",
+  "start": 26.458,
+  "end": 26.618
+ },
+ {
+  "w": "why",
+  "start": 26.618,
+  "end": 26.758
+ },
+ {
+  "w": "the",
+  "start": 26.758,
+  "end": 26.878
+ },
+ {
+  "w": "batteries",
+  "start": 26.878,
+  "end": 27.278
+ },
+ {
+  "w": "drain",
+  "start": 27.278,
+  "end": 27.458
+ },
+ {
+  "w": "almost",
+  "start": 27.458,
+  "end": 27.878
+ },
+ {
+  "w": "nothing?",
+  "start": 27.878,
+  "end": 28.158
+ },
+ {
+  "w": "Exactly.",
+  "start": 28.506,
+  "end": 28.786
+ },
+ {
+  "w": "About",
+  "start": 29.026,
+  "end": 29.466
+ },
+ {
+  "w": "ten",
+  "start": 29.466,
+  "end": 29.636
+ },
+ {
+  "w": "billion",
+  "start": 29.636,
+  "end": 29.806
+ },
+ {
+  "w": "rings,",
+  "start": 29.806,
+  "end": 30.046
+ },
+ {
+  "w": "and",
+  "start": 30.046,
+  "end": 30.366
+ },
+ {
+  "w": "still",
+  "start": 30.366,
+  "end": 30.666
+ },
+ {
+  "w": "going.",
+  "start": 30.666,
+  "end": 30.826
+ },
+ {
+  "w": "Behind",
+  "start": 31.085,
+  "end": 31.305
+ },
+ {
+  "w": "two",
+  "start": 31.305,
+  "end": 31.525
+ },
+ {
+  "w": "layers",
+  "start": 31.525,
+  "end": 31.705
+ },
+ {
+  "w": "of",
+  "start": 31.705,
+  "end": 31.825
+ },
+ {
+  "w": "glass,",
+  "start": 31.825,
+  "end": 32.005
+ },
+ {
+  "w": "it",
+  "start": 32.205,
+  "end": 32.265
+ },
+ {
+  "w": "rings",
+  "start": 32.265,
+  "end": 32.445
+ },
+ {
+  "w": "almost",
+  "start": 32.445,
+  "end": 32.845
+ },
+ {
+  "w": "silently.",
+  "start": 32.845,
+  "end": 33.065
+ },
+ {
+  "w": "I",
+  "start": 33.32,
+  "end": 33.44
+ },
+ {
+  "w": "hear",
+  "start": 33.44,
+  "end": 33.6
+ },
+ {
+  "w": "nothing",
+  "start": 33.6,
+  "end": 33.96
+ },
+ {
+  "w": "at",
+  "start": 33.96,
+  "end": 34.14
+ },
+ {
+  "w": "all.",
+  "start": 34.14,
+  "end": 34.3
+ },
+ {
+  "w": "Is",
+  "start": 34.48,
+  "end": 34.52
+ },
+ {
+  "w": "it",
+  "start": 34.52,
+  "end": 34.64
+ },
+ {
+  "w": "really",
+  "start": 34.64,
+  "end": 34.96
+ },
+ {
+  "w": "ringing?",
+  "start": 34.96,
+  "end": 35.18
+ },
+ {
+  "w": "Watch",
+  "start": 35.496,
+  "end": 35.716
+ },
+ {
+  "w": "the",
+  "start": 35.716,
+  "end": 35.876
+ },
+ {
+  "w": "little",
+  "start": 35.876,
+  "end": 35.976
+ },
+ {
+  "w": "ball.",
+  "start": 35.976,
+  "end": 36.196
+ },
+ {
+  "w": "It",
+  "start": 36.416,
+  "end": 36.476
+ },
+ {
+  "w": "never",
+  "start": 36.476,
+  "end": 36.796
+ },
+ {
+  "w": "stops",
+  "start": 36.796,
+  "end": 37.016
+ },
+ {
+  "w": "moving.",
+  "start": 37.016,
+  "end": 37.236
+ },
+ {
+  "w": "Humidity",
+  "start": 37.507,
+  "end": 37.807
+ },
+ {
+  "w": "sometimes",
+  "start": 37.807,
+  "end": 38.127
+ },
+ {
+  "w": "pauses",
+  "start": 38.127,
+  "end": 38.627
+ },
+ {
+  "w": "it,",
+  "start": 38.627,
+  "end": 38.807
+ },
+ {
+  "w": "then",
+  "start": 38.927,
+  "end": 39.047
+ },
+ {
+  "w": "it",
+  "start": 39.047,
+  "end": 39.347
+ },
+ {
+  "w": "quietly",
+  "start": 39.347,
+  "end": 39.727
+ },
+ {
+  "w": "restarts.",
+  "start": 39.727,
+  "end": 40.207
+ },
+ {
+  "w": "Is",
+  "start": 40.463,
+  "end": 40.583
+ },
+ {
+  "w": "this",
+  "start": 40.583,
+  "end": 40.723
+ },
+ {
+  "w": "perpetual",
+  "start": 40.723,
+  "end": 41.123
+ },
+ {
+  "w": "motion?",
+  "start": 41.123,
+  "end": 41.483
+ },
+ {
+  "w": "Free",
+  "start": 41.763,
+  "end": 41.843
+ },
+ {
+  "w": "energy",
+  "start": 41.843,
+  "end": 42.123
+ },
+ {
+  "w": "for",
+  "start": 42.123,
+  "end": 42.343
+ },
+ {
+  "w": "everyone?",
+  "start": 42.343,
+  "end": 42.723
+ },
+ {
+  "w": "No.",
+  "start": 43.042,
+  "end": 43.222
+ },
+ {
+  "w": "One",
+  "start": 43.462,
+  "end": 43.602
+ },
+ {
+  "w": "day,",
+  "start": 43.602,
+  "end": 43.762
+ },
+ {
+  "w": "the",
+  "start": 43.762,
+  "end": 43.962
+ },
+ {
+  "w": "charge",
+  "start": 43.962,
+  "end": 44.262
+ },
+ {
+  "w": "will",
+  "start": 44.262,
+  "end": 44.422
+ },
+ {
+  "w": "finally",
+  "start": 44.422,
+  "end": 44.802
+ },
+ {
+  "w": "run",
+  "start": 44.802,
+  "end": 45.042
+ },
+ {
+  "w": "out.",
+  "start": 45.042,
+  "end": 45.222
+ },
+ {
+  "w": "Probably",
+  "start": 45.4,
+  "end": 45.66
+ },
+ {
+  "w": "foil",
+  "start": 45.66,
+  "end": 46.0
+ },
+ {
+  "w": "and",
+  "start": 46.0,
+  "end": 46.16
+ },
+ {
+  "w": "paper,",
+  "start": 46.16,
+  "end": 46.38
+ },
+ {
+  "w": "sealed",
+  "start": 46.38,
+  "end": 46.76
+ },
+ {
+  "w": "inside",
+  "start": 46.76,
+  "end": 47.02
+ },
+ {
+  "w": "with",
+  "start": 47.02,
+  "end": 47.22
+ },
+ {
+  "w": "sulfur.",
+  "start": 47.22,
+  "end": 47.48
+ },
+ {
+  "w": "So",
+  "start": 47.76,
+  "end": 47.9
+ },
+ {
+  "w": "scientists",
+  "start": 47.9,
+  "end": 48.4
+ },
+ {
+  "w": "learn",
+  "start": 48.4,
+  "end": 48.64
+ },
+ {
+  "w": "the",
+  "start": 48.64,
+  "end": 48.76
+ },
+ {
+  "w": "secret",
+  "start": 48.76,
+  "end": 49.02
+ },
+ {
+  "w": "only",
+  "start": 49.02,
+  "end": 49.4
+ },
+ {
+  "w": "when",
+  "start": 49.4,
+  "end": 49.6
+ },
+ {
+  "w": "it...?",
+  "start": 49.6,
+  "end": 49.84
+ },
+ {
+  "w": "When",
+  "start": 50.015,
+  "end": 50.175
+ },
+ {
+  "w": "the",
+  "start": 50.175,
+  "end": 50.295
+ },
+ {
+  "w": "ringing",
+  "start": 50.295,
+  "end": 50.455
+ },
+ {
+  "w": "stops,",
+  "start": 50.455,
+  "end": 50.735
+ },
+ {
+  "w": "the",
+  "start": 51.035,
+  "end": 51.135
+ },
+ {
+  "w": "answer",
+  "start": 51.135,
+  "end": 51.495
+ },
+ {
+  "w": "is",
+  "start": 51.495,
+  "end": 51.755
+ },
+ {
+  "w": "unlocked.",
+  "start": 51.755,
+  "end": 52.035
+ },
+ {
+  "w": "Subscribe,",
+  "start": 52.367,
+  "end": 52.667
+ },
+ {
+  "w": "like,",
+  "start": 52.847,
+  "end": 52.927
+ },
+ {
+  "w": "and",
+  "start": 52.927,
+  "end": 53.067
+ },
+ {
+  "w": "share,",
+  "start": 53.067,
+  "end": 53.287
+ },
+ {
+  "w": "the",
+  "start": 53.527,
+  "end": 53.607
+ },
+ {
+  "w": "bell",
+  "start": 53.607,
+  "end": 53.787
+ },
+ {
+  "w": "nobody",
+  "start": 53.927,
+  "end": 54.127
+ },
+ {
+  "w": "opens.",
+  "start": 54.127,
+  "end": 54.427
+ }
+]
