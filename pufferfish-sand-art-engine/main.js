@@ -52,7 +52,7 @@ const FT={};for(const k in FACES)FT[k]=SR.faceTex(big(FACES[k]),false,true);
 const face=(c,m)=>{c.faceMesh.material.map=FT[m]||FT.calm};
 const base={headCol:'#ffffff',headR:0.3,bodyW:0.82,headInk:0.004,headInkClean:true,capBack:true,inkPx:4.5,headLift:0.78,headFwd:0.55,flatHead:true,bodyInk:0.02,headShape:'rround',roundBottom:true,limbK:1.18,head:'ball',face:()=>{},rick:true,shoe:'#111',sole:'#111',armCol:'#3a2418',legCol:'#1c2c34',shoeCol:'#14202a',flatCloth:true,noodle:true,mitten:true};
 // HANA hero marine biologist teal wetsuit + boonie; BEN doubter diver orange + cap
-const elias=SR.build({...base,jacket:'#12808a',jacket2:'#0a5560',style:'tunic',details:['buttons','belt'],btn:'#f2cf2c',beltCol:'#14202a',pattern:['hstripes','#f6ead2'],hat:'boonie',hatCol:'#f2cf2c',shoeCol:'#f2cf2c'});
+const elias=SR.build({...base,jacket:'#12808a',jacket2:'#0a5560',style:'tunic',details:['buttons','belt'],btn:'#f2cf2c',beltCol:'#14202a',pattern:['hstripes','#f6ead2'],hat:'cap',hatCol:'#f2cf2c',shoeCol:'#f2cf2c'});
 const cur=SR.build({...base,jacket:'#e07a1e',jacket2:'#b85a08',style:'tunic',details:['collar','belt'],beltCol:'#14202a',pattern:['stripes','#1c3a5e'],hat:'cap',hatCol:'#1c3a5e',shoeCol:'#c83a2a'});
 const CROWDDEF=[['#e5483a','#b02e24',['belt']],['#f2cf2c','#c9a516',['collar']],['#6cc04a','#4a9431',['buttons']],['#9a6ad6','#6e46a6',['sash']],['#3f8de0','#2a65a8',['buttons']],['#e58ab0','#b85a86',['belt']]];
 const crowd=CROWDDEF.map(([a,b,det],i)=>SR.build({...base,jacket:a,jacket2:b,style:'tunic',details:det,pattern:[['dots','#ffffff'],['plaid','#16857a'],['hstripes','#c5a6ef'],['zigzag','#e0a60f'],['pinstripe','#bcd8f7'],['stripes','#ffffff']][i],hat:i%3===0?'cap':i%3===1?'beret':'boonie',hatCol:['#12808a','#8e1b22','#f2cf2c'][i%3]}));
@@ -77,7 +77,7 @@ const texFish=canvasTex(512,256,(g,w,h)=>{g.fillStyle='#8a6a34';g.fillRect(0,0,w
  for(let i=0;i<150;i++){g.fillStyle='rgba(255,252,240,.92)';g.beginPath();g.arc(rnd()*w,rnd()*h*0.72,3+rnd()*6,0,7);g.fill()}
  g.fillStyle='rgba(240,238,228,.95)';g.fillRect(0,h*0.78,w,h*0.22)});
 const mat=(c,r=0.85,m=0,map=null)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m,map});
-const M={sand:mat('#ffffff',1,0,texSand),sandPale:mat('#c4ae7e',1),sandDark:mat('#7a6844',1),ridge:mat('#cbb586',1),
+const M={sand:mat('#ffffff',1,0,texSand),sandPale:mat('#c4ae7e',1),sandDark:mat('#937d52',1,0,texSand),ridge:mat('#cbb586',1),
  rock:mat('#5e6a62',1),rock2:mat('#76827a',1),coral:mat('#e07a5a',0.9),coral2:mat('#e58ab0',0.9),coral3:mat('#f2a03c',0.9),
  weed:mat('#2e7a4a',0.95),weed2:mat('#4a9a5a',0.95),shell:mat('#f2e2c8',0.6),shell2:mat('#e8b48a',0.6),
  steel:mat('#6e767e',0.42,0.75),darkSteel:mat('#2c3438',0.5,0.6),black:mat('#1c2226',0.55,0.25),
@@ -129,7 +129,7 @@ function sandCircle(parent,cx,cz,R=3.3,decorated=true,eggs=false){const g=new TH
   const ridge=sph(0.5,M.ridge,Math.cos(a)*R*0.74,0.07,Math.sin(a)*R*0.74,g);
   ridge.scale.set(R*0.46,0.3,0.4);ridge.rotation.y=-a;
   const a2=a+Math.PI/28;
-  const ditch=box(R*0.56,0.05,0.22,M.sandDark,Math.cos(a2)*R*0.74,0.035,Math.sin(a2)*R*0.74,g);ditch.rotation.y=-a2;
+  const ditch=box(R*0.56,0.02,0.18,M.sandDark,Math.cos(a2)*R*0.74,0.02,Math.sin(a2)*R*0.74,g);ditch.rotation.y=-a2;
   if(decorated&&i%3===0)shell(g,Math.cos(a)*R*0.86,0.24,Math.sin(a)*R*0.86,0.55,rnd()*3);
   if(decorated&&i%7===2){const c=sph(0.13,i%2?M.coral:M.coral2,Math.cos(a)*R*0.62,0.3,Math.sin(a)*R*0.62,g);c.scale.y=0.7}}
  if(eggs)for(let i=0;i<70;i++){const a=rnd()*Math.PI*2,rr=rnd()*0.55;sph(0.045,M.egg,Math.cos(a)*rr,0.1,Math.sin(a)*rr,g)}
@@ -234,8 +234,8 @@ const crane=(t,li,ox=0)=>camMove(t,li,V(ox,4.6,8.6),V(ox,2.6,6.2),V(ox,1.7,-3.4)
 const ots=(t,li,ox=0)=>camMove(t,li,V(ox+2.2,1.7,3.5),V(ox+1.6,1.6,2.6),V(ox-0.1,1.52,-2.6),V(ox-0.15,1.55,-3.0),43);
 const ecu=(t,li,ox=0)=>camMove(t,li,V(ox+1.3,2.0,3.9),V(ox+0.95,1.9,3.0),V(ox-0.45,1.35,-1.7),V(ox-0.6,1.4,-2.0),40,0,31);
 // 1 hero low push hook: Hana+kamera, lingkaran radial belakang, ikan di tengah
-shot(0,t=>{hideAll();duo(-0.55,0.35,0.85,-0.6,0.3,-0.5);idle(elias,t);idle(cur,t);face(elias,'grin');face(cur,'wide');
- holdProp(elias,camProp);holdProp(cur,slate);placeFish(fish,1.65,0.72,-1.5,2.7,t,1,1.55);
+shot(0,t=>{hideAll();duo(-0.35,0.35,1.35,-1.7,0.3,-0.5);idle(elias,t);idle(cur,t);face(elias,'grin');face(cur,'wide');
+ holdProp(elias,camProp);holdProp(cur,slate);placeFish(fish,-1.75,0.78,-1.35,2.7,t,1,1.55);
  crowd.slice(0,2).forEach((c,i)=>{place(c,2.4+i*1.1,-0.9-i*0.5,-0.4);idle(c,t);face(c,'wide')});
  hero(t,0);shadowR=11;cardAt=['2-METER SAND ART!',300,92,'#ffe36b']});
 // 2 OTS Ben: pita ukur vs ikan kecil
