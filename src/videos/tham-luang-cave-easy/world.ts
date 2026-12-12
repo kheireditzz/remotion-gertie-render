@@ -132,7 +132,7 @@ export class World {
     // tandu hero mengapung di banjir: bob halus, maju-mundur kecil, masker menoleh
     const closePose = [1, 3, 10, 13, 14, 18, 19].includes(id);
     const memorial = [15, 16, 17].includes(id);
-    S.beetle.position.x = -0.10 + 0.08 * Math.sin(f * 0.030);
+    S.beetle.position.x = 0.22 + 0.08 * Math.sin(f * 0.030);
     S.beetle.position.y = (memorial ? 0.42 : closePose ? 0.60 : 0.52) + 0.022 * Math.sin(f * 0.075);
     S.beetle.position.z = closePose ? 0.35 : -0.55;
     S.beetle.scale.setScalar(memorial ? 0.40 : closePose ? 0.58 : 0.48);
