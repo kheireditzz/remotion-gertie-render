@@ -159,6 +159,8 @@ function sifaka(parent,x,y,z,s=1){
  const tail=cyl(0.035*s,0.05*s,0.95*s,M.creamFur,0.1*s,0.25*s,-0.3*s,g,7);tail.rotation.x=0.7;
  return g}
 const sifakas=[];
+function hills(parent){backdrop(parent);
+ for(let i=0;i<5;i++){const m=mesh(new THREE.ConeGeometry(9+rnd()*6,2.4+rnd()*1.6,7),M.rockDark,-26+i*13,0.6,-26-rnd()*8,parent);m.castShadow=false;m.scale.z=0.55}}
 function groundDisc(parent,y=-0.02){const fl=mesh(new THREE.CircleGeometry(36,48),M.ground,0,y,-4,parent);fl.rotation.x=-Math.PI/2;fl.castShadow=false}
 // SET A suspension bridge over pinnacle labyrinth x0 (ref bridge.jpg)
 const setA=new THREE.Group();scene.add(setA);
