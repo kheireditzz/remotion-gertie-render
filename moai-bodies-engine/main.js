@@ -190,29 +190,35 @@ const back=new THREE.Group();back.position.x=80;scene.add(back);
  digProps(back,0);grassTufts(back,44,10,-6,3);rocks(back,18,9);
 }
 for(const fx of[40,80]){const pl=new THREE.PointLight('#ffd9a8',90,22,1.8);pl.position.set(fx,4.5,3.5);scene.add(pl)}
+const camProp=new THREE.Group();scene.add(camProp);
+box(0.34,0.22,0.16,M.dark,0,0,0,camProp);cyl(0.075,0.09,0.14,M.metal,0,0,0.14,camProp,16).rotation.x=Math.PI/2;
+sph(0.045,new THREE.MeshBasicMaterial({color:'#7fd4ff'}),0,0,0.22,camProp);box(0.1,0.05,0.05,M.metal,-0.1,0.14,0,camProp);
+const shovelProp=new THREE.Group();scene.add(shovelProp);
+cyl(0.035,0.035,1.3,M.wood2,0,0,0,shovelProp,10);box(0.3,0.44,0.05,M.metal,0,-0.82,0,shovelProp);
+const gripBar=mesh(new THREE.TorusGeometry(0.11,0.03,8,18),M.wood,0,0.68,0,shovelProp);
 let focus=V(0,1,0),shadowR=11,bangAt=null,cardAt=null;
 function look(p,tg,fov=45,roll=0){camera.position.copy(p);camera.up.set(0,1,0);camera.lookAt(tg);if(roll)camera.rotateZ(roll);camera.fov=fov;camera.aspect=WW/HH;camera.updateProjectionMatrix();focus=tg.clone()}
 const SHOTS=[];const shot=(li,fn)=>SHOTS.push({t0:li===0?0:L(li)-0.08,li,fn});
 function prog(t,li){const a=li===0?0:L(li)-0.08,b=li<21?L(li+1)-0.08:DUR;return clamp((t-a)/Math.max(0.1,b-a))}
 function camMove(t,li,pa,pb,ta,tb,fov=44,roll=0){const u=eio(prog(t,li));look(vl(pa,pb,u),vl(ta,tb,u),fov,roll)}
-function hideAll(){ALL.forEach(c=>c.root.visible=false);bangAt=null;cardAt=null}
+function hideAll(){ALL.forEach(c=>c.root.visible=false);bangAt=null;cardAt=null;camProp.visible=false;shovelProp.visible=false}
 function duo(x1,z1,x2,z2,ry1,ry2){place(mara,x1,z1,ry1);place(ben,x2,z2,ry2)}
 shot(0,t=>{hideAll();duo(-0.5,-0.15,1.35,-1.15,0.35,-0.7);idle(mara,t);idle(ben,t);pointAt(mara,V(1.15,2.6,-3.1));face(mara,'grin');face(ben,'calm');
  crowd.slice(0,2).forEach((c,i)=>{place(c,3.1+i*1.15,-2.2-i*0.7,-0.5);idle(c,t);face(c,'wide')});
  camMove(t,0,V(0.1,1.4,5.1),V(0.05,1.5,4.35),V(0.25,1.75,-1.6),V(0.3,1.85,-1.8),46);shadowR=12;cardAt=['NOT HEADS!',305,116,'#ffe36b']});
 shot(1,t=>{hideAll();duo(-1.5,-1.2,0.7,-0.3,-0.5,2.35);idle(mara,t);idle(ben,t);face(ben,'smug');face(mara,'calm');
- arm(ben,'Left',Lw(ben,0.42,1.55,0.42));arm(ben,'Right',Lw(ben,-0.42,1.55,0.42));
+ arm(ben,'Left',Lw(ben,0.24,1.5,0.45));arm(ben,'Right',Lw(ben,-0.24,1.5,0.45));camProp.visible=true;camProp.position.copy(Lw(ben,0,1.52,0.5));camProp.rotation.y=ben.root.rotation.y;
  camMove(t,1,V(2.3,1.6,2.8),V(1.9,1.55,2.2),V(0.3,1.55,-1.2),V(0.2,1.6,-1.4),42);shadowR=10;bangAt=headC(ben).add(V(0.3,0.5,0))});
 shot(2,t=>{hideAll();place(mara,-1.55,-0.6,0.6);idle(mara,t);face(mara,'grin');pointAt(mara,V(1.15,0.4,-3.1));
  place(ben,2.9,-1.5,-0.8);idle(ben,t);face(ben,'wide');
  camMove(t,2,V(0.7,2.0,4.2),V(0.45,1.7,3.2),V(0.7,1.5,-2.2),V(0.8,1.25,-2.6),44);shadowR=11;cardAt=['BURIED!',320,124,'#ffe36b']});
 shot(3,t=>{hideAll();duo(-2.2,0.9,1.9,0.2,0.4,-0.6);idle(mara,t);idle(ben,t);face(mara,'grin');face(ben,'wide');pointAt(mara,V(0,2.5,-8));
  crowd.slice(0,3).forEach((c,i)=>{place(c,-4.2+i*0.9,-1.6-i*1.1,0.4);idle(c,t);face(c,'calm')});
- camMove(t,3,V(0,3.4,8.6),V(0,4.6,10.8),V(0,1.6,-4),V(0,1.5,-5),50);shadowR=16;cardAt=['150 MOAI',300,110,'#ffe36b']});
+ camMove(t,3,V(0,6.2,10.5),V(0,2.6,7.6),V(0,1.4,-4.5),V(0,1.6,-4),52);shadowR=16;cardAt=['150 MOAI',300,110,'#ffe36b']});
 shot(4,t=>{hideAll();duo(-1.7,-0.9,1.15,-0.45,0.55,-0.85);idle(mara,t);idle(ben,t);face(ben,'smug');face(mara,'calm');wave(ben,t);
  camMove(t,4,V(-2.7,1.7,3.5),V(-2.2,1.6,2.9),V(0,1.55,-1.6),V(-0.1,1.6,-1.8),44);shadowR=11});
 shot(5,t=>{hideAll();duo(38.3,-0.6,41.9,-1.3,0.6,-0.8);idle(mara,t);idle(ben,t);face(mara,'grin');face(ben,'wide');
- arm(mara,'Right',V(39.3,0.55+Math.sin(t*6)*0.22,-1.7));pointAt(ben,V(40.4,2.2,-3.4),'Left');
+ shovelProp.visible=true;shovelProp.position.set(39.25,1.05+Math.sin(t*6)*0.16,-1.75);shovelProp.rotation.set(0.55+Math.sin(t*6)*0.22,0,0.35);arm(mara,'Right',V(39.18,1.68+Math.sin(t*6)*0.16,-1.95));arm(mara,'Left',V(39.32,1.15+Math.sin(t*6)*0.16,-1.62));pointAt(ben,V(40.4,2.2,-3.4),'Left');
  camMove(t,5,V(40.2,2.2,5.6),V(40.1,1.9,4.4),V(40.1,1.9,-2.6),V(40.2,2.0,-3),47);shadowR=13;cardAt=['A TORSO!',315,112,'#ffe36b']});
 shot(6,t=>{hideAll();duo(-2.4,0.7,2.3,0.0,0.4,-0.6);idle(mara,t);idle(ben,t);face(mara,'grin');face(ben,'wide');pointAt(mara,V(0,3.5,-9));
  camMove(t,6,V(0.4,2.6,7.6),V(0.2,2.1,6.0),V(0,1.9,-4.5),V(0,1.8,-5),49);shadowR=15;cardAt=['CENTURIES OF SOIL',295,84,'#ffe36b']});
@@ -220,12 +226,12 @@ shot(7,t=>{hideAll();duo(-1.9,-0.8,1.5,-1.0,0.5,-0.7);idle(mara,t);idle(ben,t);f
  camMove(t,7,V(2.5,1.6,3.1),V(2.0,1.55,2.4),V(0.4,1.9,-1.8),V(0.4,2.0,-2.1),43,0.025);shadowR=11;bangAt=headC(ben).add(V(0.32,0.55,0))});
 shot(8,t=>{hideAll();place(mara,38.6,-1.1,0.75);idle(mara,t);face(mara,'grin');pointAt(mara,V(40.4,0.9,-3.0));
  place(ben,42.3,-1.4,-0.85);idle(ben,t);face(ben,'wide');
- camMove(t,8,V(41.8,1.7,2.6),V(41.3,1.6,1.7),V(40.2,1.35,-2.8),V(40.3,1.3,-3.1),42);shadowR=10;cardAt=['ARMS + HANDS',305,96,'#ffe36b']});
+ {const u=prog(t,8),snap=u<0.35?eio(u/0.35):1;look(vl(V(41.9,1.75,2.9),V(41.15,1.55,1.25),snap),V(40.3,1.25,-3.05),lerp(46,36,snap));}shadowR=10;cardAt=['ARMS + HANDS',305,96,'#ffe36b']});
 shot(9,t=>{hideAll();duo(38.2,-0.7,42.1,-1.2,0.55,-0.75);idle(mara,t);idle(ben,t);face(mara,'grin');face(ben,'wide');pointAt(mara,V(35.6,2.6,-5.6));
  crowd.slice(0,4).forEach((c,i)=>{place(c,37.2+i*1.7,-4.9-(i%2)*0.7,0.25);idle(c,t);face(c,'calm')});
  camMove(t,9,V(40,2.9,7.4),V(40,2.4,5.8),V(40,1.8,-3.2),V(40,1.85,-3.6),50);shadowR=15;cardAt=['SINCE 1914',305,108,'#ffe36b']});
 shot(10,t=>{hideAll();duo(-1.4,-0.7,1.0,-1.2,0.55,-0.75);idle(mara,t);idle(ben,t);face(ben,'wide');face(mara,'calm');pointAt(ben,V(1.15,2.6,-3.1),'Left');
- camMove(t,10,V(2.2,1.6,3.3),V(1.8,1.55,2.6),V(0,1.6,-1.6),V(-0.1,1.65,-1.8),43);shadowR=11;bangAt=headC(ben).add(V(0.3,0.55,0))});
+ {const u=prog(t,10),whip=u<0.42?0:u<0.62?eio((u-0.42)/0.2):1;look(vl(V(2.6,1.65,3.4),V(1.7,1.55,2.55),whip),vl(V(1.3,1.8,-2.4),V(-0.15,1.65,-1.7),whip),43,Math.sin(whip*Math.PI)*0.06);}shadowR=11;bangAt=headC(ben).add(V(0.3,0.55,0))});
 shot(11,t=>{hideAll();duo(78.4,-0.8,81.9,-1.4,0.6,-0.8);idle(mara,t);idle(ben,t);face(mara,'grin');face(ben,'calm');pointAt(mara,V(80.2,1.9,-3.2));
  camMove(t,11,V(80.1,2.1,4.6),V(80.05,1.95,3.6),V(80.1,1.9,-2.8),V(80.15,1.95,-3.2),46);shadowR=12;cardAt=['PROTECTED',310,104,'#7fe8d8']});
 shot(12,t=>{hideAll();place(mara,78.7,-1.2,0.7);idle(mara,t);face(mara,'grin');pointAt(mara,V(80.2,1.9,-3.0));
@@ -240,11 +246,11 @@ shot(14,t=>{hideAll();duo(78.5,-0.75,81.8,-1.45,0.5,-0.7);idle(mara,t);idle(ben,
 shot(15,t=>{hideAll();duo(38.0,0.5,42.2,0.0,0.35,-0.55);idle(mara,t);idle(ben,t);face(mara,'grin');face(ben,'wide');pointAt(mara,V(42.35,4.8,-3.2));
  camMove(t,15,V(40.1,2.4,8.2),V(40.1,3.6,10.2),V(40.2,2.2,-3.4),V(40.2,2.3,-3.8),50);shadowR=16;cardAt=['7 METERS TALL',300,100,'#ffe36b']});
 shot(16,t=>{hideAll();duo(38.9,-0.7,41.7,-1.1,0.5,-0.7);idle(mara,t);idle(ben,t);face(ben,'wide');face(mara,'calm');pointAt(ben,V(40.4,4.9,-3.4),'Left');
- camMove(t,16,V(40.2,1.1,4.4),V(40.15,1.35,3.6),V(40.2,2.5,-2.8),V(40.25,2.8,-3.2),46);shadowR=13;bangAt=headC(ben).add(V(0.3,0.55,0))});
+ {const u=eio(prog(t,16));look(vl(V(40.2,1.15,3.3),V(40.15,1.5,5.6),u),V(40.25,2.7,-3.1),lerp(50,34,u),0.045*u);}shadowR=13;bangAt=headC(ben).add(V(0.3,0.55,0))});
 shot(17,t=>{hideAll();duo(-0.55,-0.5,1.4,-1.35,0.35,-0.65);idle(mara,t);idle(ben,t);face(mara,'grin');face(ben,'grin');pointAt(mara,V(1.15,0.3,-3.1));
  camMove(t,17,V(0.25,1.0,4.5),V(0.1,1.15,3.85),V(0.1,1.9,-1.7),V(0.15,2.0,-1.9),45);shadowR=12;cardAt=['MORE THAN HALF!',300,96,'#ffe36b']});
 shot(18,t=>{hideAll();duo(38.4,-0.8,42.0,-1.3,0.55,-0.75);idle(mara,t);idle(ben,t);face(mara,'grin');face(ben,'calm');
- arm(mara,'Right',V(39.4,0.6+Math.sin(t*5)*0.2,-1.8));
+ shovelProp.visible=true;shovelProp.position.set(39.35,1.05+Math.sin(t*5)*0.15,-1.85);shovelProp.rotation.set(0.55+Math.sin(t*5)*0.2,0,0.35);arm(mara,'Right',V(39.28,1.68+Math.sin(t*5)*0.15,-2.05));arm(mara,'Left',V(39.42,1.15+Math.sin(t*5)*0.15,-1.72));
  crowd.slice(0,3).forEach((c,i)=>{place(c,37.6+i*0.6,-2.6-i*0.9,0.45);idle(c,t);face(c,'calm')});
  camMove(t,18,V(40.2,2.5,6.4),V(40.1,3.1,7.8),V(40.2,1.9,-3.2),V(40.2,1.85,-3.6),49);shadowR=15;cardAt=['COVERED AGAIN',300,96,'#7fe8d8']});
 shot(19,t=>{hideAll();duo(-0.5,-0.15,1.35,-1.15,0.35,-0.7);idle(mara,t);idle(ben,t);face(ben,'grin');face(mara,'calm');pointAt(ben,V(1.15,2.6,-3.1),'Left');
