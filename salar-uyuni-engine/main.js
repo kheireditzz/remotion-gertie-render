@@ -33,7 +33,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0005;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.90;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.42;U.uTeal.value=0.04;
+renderer.toneMappingExposure=0.80;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.42;U.uTeal.value=0.04;
 post.bloomPass.threshold=0.92;post.bloomPass.strength=0.3;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -98,12 +98,12 @@ function mesh(geo,material,x=0,y=0,z=0,parent=scene){const m=new THREE.Mesh(geo,
 const box=(w,h,d,material,x,y,z,parent)=>mesh(new THREE.BoxGeometry(w,h,d),material,x,y,z,parent);
 const cyl=(r1,r2,h,material,x,y,z,parent,seg=16)=>mesh(new THREE.CylinderGeometry(r1,r2,h,seg),material,x,y,z,parent);
 const sph=(r,material,x,y,z,parent)=>mesh(new THREE.SphereGeometry(r,18,13),material,x,y,z,parent);
-{const skyTex=canvasTex(64,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#2e5a86');gr.addColorStop(0.45,'#6a94b4');gr.addColorStop(0.78,'#e8a86a');gr.addColorStop(1,'#f7d29a');g.fillStyle=gr;g.fillRect(0,0,w,h)});
+{const skyTex=canvasTex(64,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#26507c');gr.addColorStop(0.45,'#5a84a4');gr.addColorStop(0.78,'#e8a86a');gr.addColorStop(1,'#f7d29a');g.fillStyle=gr;g.fillRect(0,0,w,h)});
  const sky=new THREE.Mesh(new THREE.SphereGeometry(180,24,16),new THREE.MeshBasicMaterial({map:skyTex,side:THREE.BackSide,fog:false}));sky.position.y=10;scene.add(sky);
  const sunBall=sph(3,new THREE.MeshBasicMaterial({color:'#ffe9b8',fog:false}),-48,26,-95,scene);sunBall.castShadow=false;}
 // clouds (reflected in mirror) + distant Andes ridge, shared backdrop per set
 function backdrop(parent){for(let i=0;i<9;i++){const cx=-26+i*6.5+(rnd()-0.5)*3,cy=11+rnd()*4.5,cz=-38-rnd()*16;
-  for(let k=0;k<4;k++){const s=sph(1.3+rnd()*1.2,new THREE.MeshBasicMaterial({color:'#f6f1e4',fog:false}),cx+k*1.5-2.2,cy+(rnd()-0.5)*0.6,cz,parent);s.scale.y=0.36;s.castShadow=false}}
+  for(let k=0;k<4;k++){const s=sph(1.3+rnd()*1.2,new THREE.MeshBasicMaterial({color:'#e6dfcd',fog:false}),cx+k*1.5-2.2,cy+(rnd()-0.5)*0.6,cz,parent);s.scale.y=0.36;s.castShadow=false}}
  for(let i=0;i<7;i++){const m=mesh(new THREE.ConeGeometry(7+rnd()*5,3.2+rnd()*2.2,5),i%2?M.mount:M.mount2,-30+i*10,1.2,-30-rnd()*6,parent);m.castShadow=false}
  const isl=mesh(new THREE.ConeGeometry(4.5,1.1,7),M.mount2,9,0.3,-24,parent);isl.castShadow=false;}
 const ripples=[];
@@ -132,7 +132,7 @@ function suv(parent,x,z,ry=0,col='#e8e2d4'){const g=new THREE.Group();g.position
  box(0.06,0.3,0.5,M.white,1.99,0.55,0,g);return g}
 function saltPile(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);parent.add(g);
  const c=mesh(new THREE.ConeGeometry(0.85,1.15,14),M.snow,0,0.57,0,g);c.material=mat('#e3dac6',1);return g}
-function flamingo(parent,x,z,ry=0){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;g.scale.setScalar(1.35);parent.add(g);
+function flamingo(parent,x,z,ry=0){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;g.scale.setScalar(1.12);parent.add(g);
  const b=sph(0.34,M.pink,0,0.95,0,g);b.scale.set(1.35,0.85,0.8);
  cyl(0.045,0.055,0.75,M.pink,0.42,1.3,0,g,8).rotation.z=-0.5;
  sph(0.13,M.pink,0.62,1.62,0,g);
@@ -173,7 +173,7 @@ const setB=new THREE.Group();setB.position.x=-40;scene.add(setB);
  board('HEXAGONS',3.8,2.8,-3.4,-0.3,0.9,setB,'DRY SEASON');
  board('FLAMINGOS',-3.6,2.75,-3.2,0.3,0.85,setB,'WATER RETURNS');
  saltPile(setB,-3.4,-1.4,1.15);saltPile(setB,4.4,-1.6,0.95);saltPile(setB,6.4,-2.6,1.3);saltPile(setB,-6.6,-3.0,1.0);
- flamingo(setB,-2.6,-2.6,0.5);flamingo(setB,-1.7,-3.3,-0.4);flamingo(setB,2.9,-3.0,0.9);flamingo(setB,3.8,-3.8,-0.8);flamingo(setB,-4.4,-4.2,0.2);
+ flamingo(setB,-3.1,-4.0,0.5);flamingo(setB,-2.1,-4.6,-0.4);flamingo(setB,2.9,-4.2,0.9);flamingo(setB,3.9,-4.9,-0.8);flamingo(setB,-4.6,-5.0,0.2);
  for(let i=0;i<8;i++){const c=mesh(new THREE.OctahedronGeometry(0.14+rnd()*0.16),M.snow,-5+i*1.4,0.12,-1.1-rnd()*0.8,setB);c.scale.y=0.7}
 }
 // SET C cutaway crust + lithium brine x+40
@@ -203,12 +203,12 @@ const setD=new THREE.Group();setD.position.x=80;scene.add(setD);
  hexFilm.rotation.x=-Math.PI/2;hexFilm.castShadow=false;hexFilm.renderOrder=2;
  gpsTripod(setD,-3.1,-2.5);gpsTripod(setD,3.4,-3.1);
  // big satellite on stand
- const sat=new THREE.Group();sat.position.set(0,3.9,-8.6);sat.scale.setScalar(0.55);sat.rotation.z=0.18;setD.add(sat);
+ const sat=new THREE.Group();sat.position.set(3.4,3.9,-8.6);sat.scale.setScalar(0.55);sat.rotation.z=0.18;setD.add(sat);
  box(1.1,1.5,1.1,M.gold,0,0,0,sat);
  const dish=mesh(new THREE.SphereGeometry(0.85,20,12,0,Math.PI*2,0,1.05),M.white,0,-1.05,0.25,sat);dish.rotation.x=Math.PI;
  for(const sd of[-1,1]){box(2.3,0.08,1.05,M.solar,sd*1.85,0.25,0,sat);cyl(0.06,0.06,0.85,M.steel,sd*0.85,0.25,0,sat,8).rotation.z=Math.PI/2;
   for(let i=0;i<4;i++)box(0.04,0.1,1.05,M.metal,sd*(1.05+i*0.55),0.27,0,sat)}
- cyl(0.07,0.1,3.0,M.steel,0,1.5,-8.6,setD,10);
+ cyl(0.07,0.1,3.0,M.steel,3.4,1.5,-8.6,setD,10);
  board('CALIBRATION',-3.9,2.85,-3.6,0.3,0.9,setD,'NASA + ESA');
  board('< 1 METRE',4.0,2.8,-3.7,-0.3,0.9,setD,'ACROSS IT ALL');
  suv(setD,-6.0,-4.4,0.5,'#e8e2d4');
@@ -226,8 +226,8 @@ const ruler=new THREE.Group();scene.add(ruler);
  for(let i=0;i<10;i++)box(i%5===0?0.11:0.07,0.022,0.012,M.dark,0,-0.5+i*0.11,0.025,ruler);
  box(0.16,0.1,0.05,M.red,0,0.62,0,ruler);}
 const saltChunk=new THREE.Group();scene.add(saltChunk);
-{const c=mesh(new THREE.OctahedronGeometry(0.26),mat('#efe8d8',0.95),0,0,0,saltChunk);c.scale.set(1.25,0.85,0.9);
- const c2=mesh(new THREE.OctahedronGeometry(0.2),M.snow,0.24,0.14,0.1,saltChunk);c2.scale.y=0.8;
+{const c=mesh(new THREE.IcosahedronGeometry(0.27,0),mat('#e9e0ca',0.95),0,0,0,saltChunk);c.scale.set(1.2,0.8,0.9);c.rotation.set(0.4,0.7,0.2);
+ const c2=mesh(new THREE.IcosahedronGeometry(0.18,0),M.snow,0.24,0.14,0.1,saltChunk);c2.scale.y=0.8;c2.rotation.set(0.8,0.3,0.5);
  const c3=mesh(new THREE.OctahedronGeometry(0.15),mat('#e0d4ba',0.95),-0.26,0.1,-0.06,saltChunk);}
 const clipboard=new THREE.Group();scene.add(clipboard);
 box(0.36,0.5,0.04,M.wood2,0,0,0,clipboard);box(0.3,0.43,0.02,M.white,0,0,0.032,clipboard);box(0.15,0.06,0.05,M.metal,0,0.27,0.03,clipboard);
@@ -241,7 +241,7 @@ const binoculars=new THREE.Group();scene.add(binoculars);
  const g=cyl(0.07,0.07,0.03,mat('#2a6a9a',0.15,0.7),sd*0.11,0,0.18,binoculars,14);g.rotation.x=Math.PI/2}
  box(0.24,0.08,0.12,M.dark,0,0.05,-0.02,binoculars);}
 const PROPS=[dslr,ruler,saltChunk,clipboard,satModel,binoculars];
-function holdProp(c,prop,dx=0,dy=1.18,dz=0.58,rz=0){prop.visible=true;const P=Lw(c,dx,dy,dz);prop.position.copy(P);prop.rotation.set(0,c.root.rotation.y,rz);
+function holdProp(c,prop,dx=0,dy=1.18,dz=0.58,rz=0){prop.visible=true;const P=Lw(c,dx,dy,dz);prop.position.copy(P);prop.rotation.set(prop===satModel?-0.28:0,c.root.rotation.y,rz);if(prop===satModel)prop.scale.setScalar(0.85);
  const hw=prop===dslr?0.3:prop===ruler?0.12:prop===saltChunk?0.36:prop===satModel?0.42:prop===binoculars?0.2:0.2;
  arm(c,'Left',P.clone().add(dirW(c,1,0,0).multiplyScalar(hw)),dirW(c,0.4,-1,0.4));
  arm(c,'Right',P.clone().add(dirW(c,-1,0,0).multiplyScalar(hw)),dirW(c,-0.4,-1,0.4))}
