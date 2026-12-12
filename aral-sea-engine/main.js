@@ -292,13 +292,13 @@ shot(14,t=>{hideAll();duo(-1.45,-0.45,1.15,-1.1,0.5,-0.65);idle(elias,t);idle(cu
  camMove(t,14,V(0.3,2.5,7.8),V(0.15,1.95,5.6),V(0,1.65,-3.0),V(0,1.68,-3.5),50);shadowR=14;cardAt=['SALT DUST STORMS',292,84,'#ffe36b']});
 shot(15,t=>{hideAll();duo(78.55,0.45,80.95,-0.25,0.5,-0.65);idle(elias,t);idle(cur,t);face(elias,'grin');face(cur,'wide');pointAt(elias,V(80.8,1.8,-4.5));
  camMove(t,15,V(80,4.5,8.6),V(80,2.6,6.1),V(80,1.6,-3.4),V(80,1.65,-3.9),50);shadowR=15;cardAt=['NORTH | SOUTH',296,94,'#7fe8d8']});
-shot(16,t=>{hideAll();duo(78.8,-0.65,80.7,-1.25,0.55,-0.75);idle(elias,t);idle(cur,t);face(cur,'smug');face(elias,'calm');wave(cur,t);
+shot(16,t=>{hideAll();duo(78.7,0.55,79.95,0.0,0.55,-0.65);idle(elias,t);idle(cur,t);face(cur,'smug');face(elias,'calm');wave(cur,t);
  const u=prog(t,16);const whip=u<0.35?0:u<0.63?ease((u-0.35)/0.28):1;
- look(vl(V(77.5,1.8,3.7),V(82.2,1.7,3.35),whip),vl(V(79.3,1.6,-2.1),V(80.1,1.6,-2.2),whip),44,whip>0&&whip<1?0.05:0);shadowR=10;cardAt=['RAIN FIXED IT?',300,96,'#ffffff']});
+ look(vl(V(78.2,1.8,4.6),V(79.9,1.7,4.3),whip),vl(V(79.0,1.55,-1.6),V(79.9,1.55,-1.7),whip),44,whip>0&&whip<1?0.05:0);shadowR=10;cardAt=['RAIN FIXED IT?',300,96,'#ffffff']});
 shot(17,t=>{hideAll();duo(78.55,0.85,79.85,0.25,0.5,-0.65);idle(elias,t);idle(cur,t);face(elias,'grin');face(cur,'grin');pointAt(elias,V(74.8,1.2,-5.4));holdProp(cur,clipboard,0,0.98,0.46);
  camMove(t,17,V(79.2,1.2,5.9),V(79.2,1.35,5.1),V(79.2,1.55,-1.6),V(79.2,1.6,-1.9),45);shadowR=11;cardAt=['DAM HELPED NORTH',294,86,'#7fe8a8']});
-shot(18,t=>{hideAll();duo(79.0,-0.5,81.15,-1.15,0.5,-0.65);idle(elias,t);idle(cur,t);face(elias,'grin');face(cur,'wide');pointAt(elias,V(86.8,1.9,-5.2));
- camMove(t,18,V(82.3,1.75,3.6),V(81.8,1.65,2.75),V(80.2,1.55,-2.4),V(80.1,1.55,-2.7),43);shadowR=10;cardAt=['SOUTH STAYED DRY',294,86,'#ffe36b']});
+shot(18,t=>{hideAll();duo(78.6,0.7,79.85,0.1,0.5,-0.65);idle(elias,t);idle(cur,t);face(elias,'grin');face(cur,'wide');pointAt(elias,V(86.8,1.9,-5.2));
+ camMove(t,18,V(79.2,1.75,5.6),V(79.2,1.65,4.8),V(79.3,1.55,-1.8),V(79.3,1.55,-2.1),43);shadowR=10;cardAt=['SOUTH STAYED DRY',294,86,'#ffe36b']});
 shot(19,t=>{hideAll();duo(-1.15,-0.45,0.95,-0.95,0.5,-0.7);idle(elias,t);idle(cur,t);face(cur,'grin');face(elias,'calm');pointAt(cur,V(1.9,2.0,-4.4),'Left');
  camMove(t,19,V(-2.0,1.7,3.6),V(-1.65,1.62,2.9),V(0.1,1.58,-2.0),V(0,1.58,-2.2),44);shadowR=10;cardAt=['SHIP GRAVEYARD',296,92,'#ffe36b']});
 shot(20,t=>{hideAll();duo(-0.45,-0.4,0.85,-1.3,0.3,-0.55);idle(elias,t);idle(cur,t);face(elias,'grin');face(cur,'grin');holdProp(elias,ropeCoil,0,0.97,0.48);
