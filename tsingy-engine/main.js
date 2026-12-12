@@ -184,7 +184,7 @@ const setA=new THREE.Group();scene.add(setA);
  for(let i=0;i<6;i++){const r=cyl(0.03,0.03,0.7,M.cable,2.05,-0.4-i*0.55,-4.6,setA,7);r.rotation.z=Math.PI/2}
  board('TSINGY DE BEMARAHA',-3.5,2.9,-3.4,0.34,0.72,setA,'NEVER BAREFOOT');
  board('100 METRES',3.6,2.85,-3.5,-0.32,0.72,setA,'STONE KNIVES');
- const sf=sifaka(setA,2.55,2.75,-3.1,1.3);sf.rotation.y=-0.5;sifakas.push({g:sf,x:2.55,y:2.75,ph:0});
+ const sf=sifaka(setA,1.95,2.15,-2.7,1.25);sf.rotation.y=-0.5;sifakas.push({g:sf,x:1.95,y:2.15,ph:0});
 }
 // SET B Jurassic lagoon x-40
 const setB=new THREE.Group();setB.position.x=-40;scene.add(setB);
@@ -207,10 +207,10 @@ const setC=new THREE.Group();setC.position.x=40;scene.add(setC);
 const rainGroup=new THREE.Group();setC.add(rainGroup);
 {hills(setC);groundDisc(setC);
  // fluted limestone wall with cave mouth
- box(14,6.4,1.5,mat('#c4bba8',0.95),0,3.2,-8.2,setC);
+ box(14,6.4,1.5,new THREE.MeshStandardMaterial({map:texFlute,color:'#efe9dc',roughness:0.95,flatShading:true}),0,3.2,-8.2,setC);
  for(let i=0;i<8;i++)pinnacle(setC,-7+i*2,-7.2,2.6+rnd()*1.8,0.75,5.6);
- const cave=sph(1.05,mat('#23262e',1),2.2,1.05,-7.35,setC);cave.scale.set(1.25,0.95,0.45);cave.castShadow=false;
- const cave2=sph(0.7,mat('#23262e',1),-3.6,0.8,-7.4,setC);cave2.scale.set(1.2,0.9,0.45);cave2.castShadow=false;
+ const cave=sph(0.8,mat('#2c2f36',1),4.1,0.85,-7.35,setC);cave.scale.set(1.25,0.95,0.45);cave.castShadow=false;
+ const cave2=sph(0.55,mat('#2c2f36',1),-4.3,0.65,-7.4,setC);cave2.scale.set(1.2,0.9,0.45);cave2.castShadow=false;
  // groundwater pool + stream from cave
  const pool=mesh(new THREE.CircleGeometry(4.6,32),M.water,1.6,0.04,-4.4,setC);pool.rotation.x=-Math.PI/2;pool.castShadow=false;pool.scale.y=0.55;
  const stream=box(0.85,0.05,3.4,M.water,1.8,0.05,-5.4,setC);stream.castShadow=false;
