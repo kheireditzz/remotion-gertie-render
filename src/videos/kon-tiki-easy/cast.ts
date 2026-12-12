@@ -269,7 +269,7 @@ export const stage = (id: number, t: number, f: number, cam: CamInfo): Stage => 
     const duoShot = [1,2,3,5,6,7,8,9,10,11,12,13,14,15,16,17,18].includes(id);
     const isDuo = m.who === "raka" || m.who === "tommy";
     if (duoShot && isDuo) mx = Math.sign(mx || 1) * 0.58;
-    actorFor(cam, t, f, out, m.who, m.action, mx, m.pos[1], m.pos[2], duoShot && isDuo ? 1.55 : 1);
+    actorFor(cam, t, f, out, m.who, m.action, mx, m.pos[1], m.pos[2], duoShot && isDuo ? 1.62 : 1);
   }
   if (id >= 4 && (SHOTS[id - 1].setup === "raft" || SHOTS[id - 1].setup === "build" || SHOTS[id - 1].setup === "reef")) {
     for (let k = 0; k < CREW_POS.length; k++) {

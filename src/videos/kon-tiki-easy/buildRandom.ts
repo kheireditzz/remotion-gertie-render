@@ -293,10 +293,10 @@ export function buildJungle(root: THREE.Object3D): JungleSet {
       wing.rotation.z = sx * 0.45; fish.add(wing);
     }
     const ftail = cone(0.09, 0.2, std("#7aa8bc"), 0, 0, -0.36, 8); ftail.rotation.x = -Math.PI / 2; fish.add(ftail);
-    fish.position.set(-2.8 + R() * 5.6, 0.4 + R() * 1.6, -2.4 + R() * 3.4);
+    fish.position.set((i % 2 ? 1 : -1) * (2.3 + R() * 0.9), 0.4 + R() * 1.4, -2.6 + R() * 2.6); fish.scale.setScalar(0.72);
     fish.visible = false; root.add(fish); leaflets.push(fish);
   }
-  const letters = new THREE.Group(); letters.position.set(0, 2.55, -1.15); root.add(letters);
+  const letters = new THREE.Group(); letters.position.set(0.18, 2.88, -1.25); root.add(letters);
   letters.add(box(2.35, 1.5, 0.06, std("#5a3d24"), 0, 0, -0.04));
   const mapCv = document.createElement("canvas"); mapCv.width = 900; mapCv.height = 560;
   const mg = mapCv.getContext("2d")!;

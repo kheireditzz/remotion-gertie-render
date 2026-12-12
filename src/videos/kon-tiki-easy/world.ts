@@ -158,7 +158,7 @@ export class World {
       fish.rotation.z = Math.cos(ph * Math.PI) * 0.7;
       fish.rotation.y = i % 2 ? 0.7 : -0.7;
     });
-    const boardFor: Record<number, string> = { 4: "experts", 5: "callao", 9: "steer", 12: "aug7", 15: "possible", 16: "genetics", 17: "wrong" };
+    const boardFor: Record<number, string> = { 4: "experts", 5: "callao", 9: "steer", 12: "aug7", 15: "possible", 17: "wrong" };
     for (const [k, b] of Object.entries(S.boards)) {
       b.visible = boardFor[id] === k;
       if (b.visible) b.scale.setScalar(Math.max(0.001, pop(f, a + 4)));
