@@ -123,7 +123,7 @@ function device(x,y,z,parent,scale=1,open=true){const g=new THREE.Group();g.posi
   box(1.3,1.72,0.06,M.wood,0.65,0,0,door);const ins=box(1.1,1.5,0.03,M.dial,0.65,0,0.05,door);}
  const crank=new THREE.Group();crank.position.set(0.74,0.62,0.1);g.add(crank);
  cyl(0.045,0.045,0.34,M.metal,0.14,0,0,crank,10).rotation.z=Math.PI/2;
- box(0.06,0.3,0.06,M.wood2,0.3,-0.12,0.04,crank);cyl(0.06,0.06,0.44,M.wood,0.3,-0.26,0.16,crank,12).rotation.x=Math.PI/2;
+ box(0.06,0.3,0.06,M.wood2,0.3,-0.12,0.04,crank);cyl(0.06,0.06,0.72,M.wood,0.3,-0.26,0.3,crank,12).rotation.x=Math.PI/2;
  animGears.push({g:crank,speed:1.4,axis:'x'});
  return g}
 function lump(x,y,z,parent,s=1){const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);parent.add(g);
@@ -224,7 +224,7 @@ const shop=new THREE.Group();shop.position.x=-40;scene.add(shop);
 }
 // camera + shots
 let focus=V(0,1,0),shadowR=10,bangAt=null,cardAt=null;
-function look(p,tg,fov=45,roll=0){window.__roll=roll;camera.position.copy(p);camera.up.set(0,1,0);camera.lookAt(tg);if(roll)camera.rotateZ(roll);camera.fov=fov;camera.aspect=WW/HH;camera.updateProjectionMatrix();focus=tg.clone()}
+function look(p,tg,fov=45,roll=0){window.__roll=roll;camera.position.copy(p);camera.up.set(0,1,0);camera.lookAt(tg);if(roll)camera.rotateZ(roll);camera.fov=fov;camera.aspect=WW/HH;camera.updateProjectionMatrix();camera.updateMatrixWorld(true);focus=tg.clone()}
 const SHOTS=[];const shot=(li,fn)=>SHOTS.push({t0:li===0?0:L(li)-0.08,li,fn});
 function prog(t,li){const a=li===0?0:L(li)-0.08,b=li<21?L(li+1)-0.08:DUR;return clamp((t-a)/Math.max(0.1,b-a))}
 function camMove(t,li,pa,pb,ta,tb,fov=44,roll=0){const u=eio(prog(t,li));look(vl(pa,pb,u),vl(ta,tb,u),fov,roll)}
@@ -360,10 +360,10 @@ shot(3,t=>{hideAll();duo(38.6,0.9,40.9,0.1,0.55,-0.75);idle(elias,t);idle(cur,t)
  camMove(t,3,V(40.2,3.0,7.4),V(40.1,2.3,5.7),V(40,1.2,-2.4),V(40,1.25,-2.6),50);shadowR=14});
 shot(4,t=>{hideAll();duo(-1.3,-0.9,0.75,-0.4,0.55,-0.85);idle(elias,t);idle(cur,t);face(cur,'smug');face(elias,'calm');wave(cur,t);
  camMove(t,4,V(-2.4,1.7,3.4),V(-1.9,1.6,2.8),V(0,1.45,-1.4),V(-0.1,1.45,-1.5),44);shadowR=10});
-shot(5,t=>{hideAll();place(elias,0.5,-1.18,-2.2);idle(elias,t);face(elias,'grin');
- const a=t*1.4,gy=-0.26*Math.cos(a)-0.16*Math.sin(a),gz=-0.26*Math.sin(a)+0.16*Math.cos(a);
+shot(5,t=>{hideAll();place(elias,0.45,-1.15,-2.2);idle(elias,t);face(elias,'grin');
+ const a=t*1.4,gy=-0.26*Math.cos(a)-0.3*Math.sin(a),gz=-0.26*Math.sin(a)+0.3*Math.cos(a);
  const cp=V(1.04,0.62+gy,0.1+gz).multiplyScalar(0.88).applyAxisAngle(V(0,1,0),-0.55).add(V(-0.45,1.0,-2.3));
- arm(elias,'Right',cp,dirW(elias,-1,-0.4,0.2));arm(elias,'Left',V(0.45,1.12,-1.25));
+ arm(elias,'Right',cp.clone().add(V(0.12,0.16,-0.12)),dirW(elias,-1,-0.4,0.2)); /*overshoot: mitten mendarat di gagang*/arm(elias,'Left',V(0.45,1.12,-1.25));
  place(cur,-1.9,-1.3,0.7);idle(cur,t);face(cur,'wide');
  camMove(t,5,V(3.1,2.0,0.9),V(2.8,1.95,0.45),V(0.15,1.3,-1.55),V(0.1,1.32,-1.58),44);shadowR=8});
 shot(6,t=>{hideAll();duo(-41.7,-0.7,-38.6,-1.1,0.6,-0.7);idle(elias,t);idle(cur,t);face(elias,'grin');face(cur,'wide');pointAt(elias,V(-40,2.2,-2.7));
