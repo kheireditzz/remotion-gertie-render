@@ -1,0 +1,872 @@
+[
+ {
+  "w": "This",
+  "start": 0.05,
+  "end": 0.27
+ },
+ {
+  "w": "lake",
+  "start": 0.27,
+  "end": 0.43
+ },
+ {
+  "w": "flashes",
+  "start": 0.43,
+  "end": 0.69
+ },
+ {
+  "w": "lightning",
+  "start": 0.69,
+  "end": 1.03
+ },
+ {
+  "w": "almost",
+  "start": 1.03,
+  "end": 1.97
+ },
+ {
+  "w": "three",
+  "start": 1.97,
+  "end": 2.057
+ },
+ {
+  "w": "hundred",
+  "start": 2.057,
+  "end": 2.143
+ },
+ {
+  "w": "nights",
+  "start": 2.143,
+  "end": 2.23
+ },
+ {
+  "w": "a",
+  "start": 2.23,
+  "end": 2.39
+ },
+ {
+  "w": "year.",
+  "start": 2.39,
+  "end": 2.57
+ },
+ {
+  "w": "Three",
+  "start": 2.857,
+  "end": 3.127
+ },
+ {
+  "w": "hundred?",
+  "start": 3.127,
+  "end": 3.397
+ },
+ {
+  "w": "Luis,",
+  "start": 3.677,
+  "end": 3.837
+ },
+ {
+  "w": "storms",
+  "start": 4.057,
+  "end": 4.397
+ },
+ {
+  "w": "do",
+  "start": 4.397,
+  "end": 4.577
+ },
+ {
+  "w": "not",
+  "start": 4.577,
+  "end": 4.857
+ },
+ {
+  "w": "keep",
+  "start": 4.857,
+  "end": 5.077
+ },
+ {
+  "w": "appointments.",
+  "start": 5.077,
+  "end": 5.357
+ },
+ {
+  "w": "Because",
+  "start": 5.721,
+  "end": 5.901
+ },
+ {
+  "w": "warm",
+  "start": 5.901,
+  "end": 6.281
+ },
+ {
+  "w": "lake",
+  "start": 6.281,
+  "end": 6.521
+ },
+ {
+  "w": "air",
+  "start": 6.521,
+  "end": 6.801
+ },
+ {
+  "w": "crashes",
+  "start": 6.801,
+  "end": 7.241
+ },
+ {
+  "w": "into",
+  "start": 7.241,
+  "end": 7.521
+ },
+ {
+  "w": "cool",
+  "start": 7.521,
+  "end": 7.841
+ },
+ {
+  "w": "mountain",
+  "start": 7.841,
+  "end": 8.121
+ },
+ {
+  "w": "winds.",
+  "start": 8.121,
+  "end": 8.401
+ },
+ {
+  "w": "NASA",
+  "start": 8.746,
+  "end": 9.006
+ },
+ {
+  "w": "counted",
+  "start": 9.006,
+  "end": 9.346
+ },
+ {
+  "w": "two",
+  "start": 9.346,
+  "end": 9.706
+ },
+ {
+  "w": "hundred",
+  "start": 9.706,
+  "end": 10.066
+ },
+ {
+  "w": "ninety-seven",
+  "start": 10.066,
+  "end": 10.426
+ },
+ {
+  "w": "storm",
+  "start": 10.426,
+  "end": 10.746
+ },
+ {
+  "w": "nights",
+  "start": 10.746,
+  "end": 10.966
+ },
+ {
+  "w": "yearly.",
+  "start": 10.966,
+  "end": 11.286
+ },
+ {
+  "w": "That",
+  "start": 11.601,
+  "end": 11.821
+ },
+ {
+  "w": "is",
+  "start": 11.821,
+  "end": 11.961
+ },
+ {
+  "w": "not",
+  "start": 11.961,
+  "end": 12.221
+ },
+ {
+  "w": "weather.",
+  "start": 12.221,
+  "end": 12.541
+ },
+ {
+  "w": "That",
+  "start": 12.801,
+  "end": 12.881
+ },
+ {
+  "w": "is",
+  "start": 12.881,
+  "end": 13.021
+ },
+ {
+  "w": "a",
+  "start": 13.021,
+  "end": 13.121
+ },
+ {
+  "w": "schedule!",
+  "start": 13.121,
+  "end": 13.521
+ },
+ {
+  "w": "Watch",
+  "start": 13.9,
+  "end": 14.12
+ },
+ {
+  "w": "Lake",
+  "start": 14.12,
+  "end": 14.34
+ },
+ {
+  "w": "Maracaibo,",
+  "start": 14.34,
+  "end": 14.9
+ },
+ {
+  "w": "where",
+  "start": 15.08,
+  "end": 15.16
+ },
+ {
+  "w": "the",
+  "start": 15.16,
+  "end": 15.32
+ },
+ {
+  "w": "Catatumbo",
+  "start": 15.32,
+  "end": 15.88
+ },
+ {
+  "w": "River",
+  "start": 15.88,
+  "end": 16.06
+ },
+ {
+  "w": "enters.",
+  "start": 16.06,
+  "end": 16.32
+ },
+ {
+  "w": "Satellites",
+  "start": 16.735,
+  "end": 17.095
+ },
+ {
+  "w": "found",
+  "start": 17.095,
+  "end": 17.235
+ },
+ {
+  "w": "about",
+  "start": 17.235,
+  "end": 17.495
+ },
+ {
+  "w": "two",
+  "start": 17.495,
+  "end": 17.795
+ },
+ {
+  "w": "hundred",
+  "start": 17.795,
+  "end": 18.095
+ },
+ {
+  "w": "thirty-three",
+  "start": 18.095,
+  "end": 18.395
+ },
+ {
+  "w": "flashes",
+  "start": 18.395,
+  "end": 18.715
+ },
+ {
+  "w": "per",
+  "start": 18.715,
+  "end": 18.915
+ },
+ {
+  "w": "square",
+  "start": 18.915,
+  "end": 19.115
+ },
+ {
+  "w": "kilometer",
+  "start": 19.115,
+  "end": 19.595
+ },
+ {
+  "w": "yearly.",
+  "start": 19.595,
+  "end": 19.715
+ },
+ {
+  "w": "More",
+  "start": 19.985,
+  "end": 20.265
+ },
+ {
+  "w": "lightning",
+  "start": 20.265,
+  "end": 20.585
+ },
+ {
+  "w": "than",
+  "start": 20.585,
+  "end": 20.825
+ },
+ {
+  "w": "anywhere",
+  "start": 20.825,
+  "end": 21.325
+ },
+ {
+  "w": "else",
+  "start": 21.325,
+  "end": 21.565
+ },
+ {
+  "w": "on",
+  "start": 21.565,
+  "end": 21.645
+ },
+ {
+  "w": "Earth?",
+  "start": 21.645,
+  "end": 21.725
+ },
+ {
+  "w": "Yes.",
+  "start": 22.033,
+  "end": 22.233
+ },
+ {
+  "w": "The",
+  "start": 22.493,
+  "end": 22.553
+ },
+ {
+  "w": "highest",
+  "start": 22.553,
+  "end": 22.813
+ },
+ {
+  "w": "lightning",
+  "start": 22.813,
+  "end": 23.073
+ },
+ {
+  "w": "density",
+  "start": 23.073,
+  "end": 23.353
+ },
+ {
+  "w": "ever",
+  "start": 23.353,
+  "end": 23.693
+ },
+ {
+  "w": "measured.",
+  "start": 23.693,
+  "end": 23.913
+ },
+ {
+  "w": "Mountains",
+  "start": 24.198,
+  "end": 24.598
+ },
+ {
+  "w": "wall",
+  "start": 24.598,
+  "end": 24.938
+ },
+ {
+  "w": "the",
+  "start": 24.938,
+  "end": 25.098
+ },
+ {
+  "w": "basin",
+  "start": 25.098,
+  "end": 25.358
+ },
+ {
+  "w": "on",
+  "start": 25.358,
+  "end": 25.698
+ },
+ {
+  "w": "three",
+  "start": 25.698,
+  "end": 26.018
+ },
+ {
+  "w": "sides.",
+  "start": 26.018,
+  "end": 26.358
+ },
+ {
+  "w": "So",
+  "start": 26.673,
+  "end": 26.833
+ },
+ {
+  "w": "the",
+  "start": 26.833,
+  "end": 27.133
+ },
+ {
+  "w": "storm",
+  "start": 27.133,
+  "end": 27.433
+ },
+ {
+  "w": "gets",
+  "start": 27.433,
+  "end": 27.633
+ },
+ {
+  "w": "trapped",
+  "start": 27.633,
+  "end": 28.033
+ },
+ {
+  "w": "like",
+  "start": 28.033,
+  "end": 28.313
+ },
+ {
+  "w": "soup?",
+  "start": 28.313,
+  "end": 28.713
+ },
+ {
+  "w": "Exactly.",
+  "start": 29.064,
+  "end": 29.404
+ },
+ {
+  "w": "Moist",
+  "start": 29.664,
+  "end": 29.884
+ },
+ {
+  "w": "Caribbean",
+  "start": 29.884,
+  "end": 30.184
+ },
+ {
+  "w": "air",
+  "start": 30.184,
+  "end": 30.484
+ },
+ {
+  "w": "funnels",
+  "start": 30.484,
+  "end": 30.864
+ },
+ {
+  "w": "in,",
+  "start": 30.864,
+  "end": 31.044
+ },
+ {
+  "w": "then",
+  "start": 31.184,
+  "end": 31.424
+ },
+ {
+  "w": "rises.",
+  "start": 31.424,
+  "end": 31.804
+ },
+ {
+  "w": "Night",
+  "start": 32.263,
+  "end": 32.463
+ },
+ {
+  "w": "winds",
+  "start": 32.463,
+  "end": 32.763
+ },
+ {
+  "w": "converge",
+  "start": 32.763,
+  "end": 33.043
+ },
+ {
+  "w": "over",
+  "start": 33.043,
+  "end": 33.343
+ },
+ {
+  "w": "warm",
+  "start": 33.343,
+  "end": 33.543
+ },
+ {
+  "w": "water,",
+  "start": 33.543,
+  "end": 33.883
+ },
+ {
+  "w": "building",
+  "start": 34.103,
+  "end": 34.263
+ },
+ {
+  "w": "huge",
+  "start": 34.263,
+  "end": 34.623
+ },
+ {
+  "w": "clouds.",
+  "start": 34.623,
+  "end": 34.903
+ },
+ {
+  "w": "And",
+  "start": 35.302,
+  "end": 35.442
+ },
+ {
+  "w": "the",
+  "start": 35.442,
+  "end": 35.582
+ },
+ {
+  "w": "clouds",
+  "start": 35.582,
+  "end": 36.062
+ },
+ {
+  "w": "start",
+  "start": 36.062,
+  "end": 36.342
+ },
+ {
+  "w": "arguing",
+  "start": 36.342,
+  "end": 36.802
+ },
+ {
+  "w": "all",
+  "start": 36.802,
+  "end": 37.042
+ },
+ {
+  "w": "night?",
+  "start": 37.042,
+  "end": 37.182
+ },
+ {
+  "w": "Up",
+  "start": 37.493,
+  "end": 37.613
+ },
+ {
+  "w": "to",
+  "start": 37.613,
+  "end": 37.693
+ },
+ {
+  "w": "twenty-eight",
+  "start": 37.693,
+  "end": 38.113
+ },
+ {
+  "w": "flashes",
+  "start": 38.113,
+  "end": 38.433
+ },
+ {
+  "w": "every",
+  "start": 38.433,
+  "end": 38.893
+ },
+ {
+  "w": "single",
+  "start": 38.893,
+  "end": 39.193
+ },
+ {
+  "w": "minute.",
+  "start": 39.193,
+  "end": 39.413
+ },
+ {
+  "w": "Some",
+  "start": 39.72,
+  "end": 39.88
+ },
+ {
+  "w": "displays",
+  "start": 39.88,
+  "end": 40.16
+ },
+ {
+  "w": "can",
+  "start": 40.16,
+  "end": 40.34
+ },
+ {
+  "w": "last",
+  "start": 40.34,
+  "end": 40.5
+ },
+ {
+  "w": "around",
+  "start": 40.5,
+  "end": 40.65
+ },
+ {
+  "w": "nine",
+  "start": 40.65,
+  "end": 40.8
+ },
+ {
+  "w": "hours.",
+  "start": 40.8,
+  "end": 41.54
+ },
+ {
+  "w": "Nine",
+  "start": 41.943,
+  "end": 42.243
+ },
+ {
+  "w": "hours?",
+  "start": 42.243,
+  "end": 42.433
+ },
+ {
+  "w": "Even",
+  "start": 42.433,
+  "end": 42.623
+ },
+ {
+  "w": "my",
+  "start": 42.903,
+  "end": 43.243
+ },
+ {
+  "w": "phone",
+  "start": 43.243,
+  "end": 43.503
+ },
+ {
+  "w": "dies",
+  "start": 43.503,
+  "end": 43.723
+ },
+ {
+  "w": "faster.",
+  "start": 43.723,
+  "end": 44.123
+ },
+ {
+  "w": "Sailors",
+  "start": 44.446,
+  "end": 44.846
+ },
+ {
+  "w": "once",
+  "start": 44.846,
+  "end": 45.026
+ },
+ {
+  "w": "steered",
+  "start": 45.026,
+  "end": 45.526
+ },
+ {
+  "w": "by",
+  "start": 45.526,
+  "end": 45.666
+ },
+ {
+  "w": "this",
+  "start": 45.666,
+  "end": 45.846
+ },
+ {
+  "w": "glowing",
+  "start": 45.846,
+  "end": 46.206
+ },
+ {
+  "w": "beacon.",
+  "start": 46.206,
+  "end": 46.566
+ },
+ {
+  "w": "Most",
+  "start": 46.91,
+  "end": 47.09
+ },
+ {
+  "w": "flashes",
+  "start": 47.09,
+  "end": 47.39
+ },
+ {
+  "w": "jump",
+  "start": 47.39,
+  "end": 47.67
+ },
+ {
+  "w": "cloud",
+  "start": 47.67,
+  "end": 47.97
+ },
+ {
+  "w": "to",
+  "start": 47.97,
+  "end": 48.11
+ },
+ {
+  "w": "cloud,",
+  "start": 48.11,
+  "end": 48.31
+ },
+ {
+  "w": "high",
+  "start": 48.49,
+  "end": 48.61
+ },
+ {
+  "w": "above.",
+  "start": 48.61,
+  "end": 48.79
+ },
+ {
+  "w": "So",
+  "start": 49.106,
+  "end": 49.246
+ },
+ {
+  "w": "the",
+  "start": 49.246,
+  "end": 49.626
+ },
+ {
+  "w": "lake",
+  "start": 49.626,
+  "end": 49.806
+ },
+ {
+  "w": "keeps",
+  "start": 49.806,
+  "end": 50.126
+ },
+ {
+  "w": "its",
+  "start": 50.126,
+  "end": 50.326
+ },
+ {
+  "w": "own",
+  "start": 50.326,
+  "end": 50.546
+ },
+ {
+  "w": "lighthouse?",
+  "start": 50.546,
+  "end": 50.886
+ },
+ {
+  "w": "Not",
+  "start": 51.339,
+  "end": 51.519
+ },
+ {
+  "w": "magic,",
+  "start": 51.519,
+  "end": 51.799
+ },
+ {
+  "w": "Bruno.",
+  "start": 51.799,
+  "end": 52.039
+ },
+ {
+  "w": "Geography",
+  "start": 52.319,
+  "end": 52.679
+ },
+ {
+  "w": "reloads",
+  "start": 52.679,
+  "end": 53.239
+ },
+ {
+  "w": "the",
+  "start": 53.239,
+  "end": 53.279
+ },
+ {
+  "w": "storm",
+  "start": 53.279,
+  "end": 53.519
+ },
+ {
+  "w": "nightly.",
+  "start": 53.519,
+  "end": 53.879
+ },
+ {
+  "w": "Subscribe,",
+  "start": 54.118,
+  "end": 54.438
+ },
+ {
+  "w": "like,",
+  "start": 54.618,
+  "end": 54.718
+ },
+ {
+  "w": "and",
+  "start": 54.858,
+  "end": 54.898
+ },
+ {
+  "w": "share,",
+  "start": 54.898,
+  "end": 55.118
+ },
+ {
+  "w": "the",
+  "start": 55.118,
+  "end": 55.438
+ },
+ {
+  "w": "lake",
+  "start": 55.438,
+  "end": 55.678
+ },
+ {
+  "w": "that",
+  "start": 55.678,
+  "end": 55.918
+ },
+ {
+  "w": "flashes",
+  "start": 55.918,
+  "end": 56.218
+ },
+ {
+  "w": "nightly.",
+  "start": 56.218,
+  "end": 56.438
+ }
+]
