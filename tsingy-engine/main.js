@@ -135,9 +135,9 @@ M.creamFur=mat('#f0e6d2',0.95);M.shell=mat('#e8d8b8',0.7);M.coral=mat('#d86a4a',
 // fluted pinnacle: tapered faceted cone + shoulder spikes (ref blades.jpg)
 function pinnacle(parent,x,z,h,r=0.9,baseY=0){
  const g=new THREE.Group();g.position.set(x,baseY,z);g.rotation.y=rnd()*3;parent.add(g);
- const main=mesh(new THREE.ConeGeometry(r,h,9,3),M.rock,0,h/2,0,g);main.scale.z=0.72;
- const sh=mesh(new THREE.ConeGeometry(r*0.55,h*0.62,8),M.rockDark,r*0.75,h*0.31,r*0.2,g);sh.scale.z=0.7;
- const sh2=mesh(new THREE.ConeGeometry(r*0.42,h*0.45,8),M.rockPale,-r*0.7,h*0.22,-r*0.15,g);sh2.scale.z=0.7;
+ const main=mesh(new THREE.ConeGeometry(r,h,9,3),M.rock,0,h/2,0,g);main.scale.z=0.72;main.castShadow=false;
+ const sh=mesh(new THREE.ConeGeometry(r*0.55,h*0.62,8),M.rockDark,r*0.75,h*0.31,r*0.2,g);sh.scale.z=0.7;sh.castShadow=false;
+ const sh2=mesh(new THREE.ConeGeometry(r*0.42,h*0.45,8),M.rockPale,-r*0.7,h*0.22,-r*0.15,g);sh2.scale.z=0.7;sh2.castShadow=false;
  return g}
 function pinnacleField(parent,n,x0,x1,z0,z1,h0,h1,baseY=-2.5){
  for(let i=0;i<n;i++){const x=x0+rnd()*(x1-x0),z=z0+rnd()*(z1-z0);
@@ -165,8 +165,8 @@ const setA=new THREE.Group();scene.add(setA);
 {hills(setA);
  // chasm floor far below + dense pinnacles all around bridge
  const floor=mesh(new THREE.CircleGeometry(38,40),mat('#5c6a4a',1),0,-4.2,-6,setA);floor.rotation.x=-Math.PI/2;floor.castShadow=false;
- pinnacleField(setA,90,-16,16,-20,-4.5,4.5,10.5,-3.2);
- pinnacleField(setA,26,-13,-3.2,-5,3,3,7,-3.2);pinnacleField(setA,26,3.2,13,-5,3,3,7,-3.2);
+ pinnacleField(setA,40,-16,16,-20,-4.5,4.5,10.5,-3.2);
+ pinnacleField(setA,12,-13,-3.2,-5,3,3,7,-3.2);pinnacleField(setA,12,3.2,13,-5,3,3,7,-3.2);
  pinnacle(setA,-2.9,-3.4,6.4,1.05,-3.0);pinnacle(setA,3.0,-3.8,7.2,1.1,-3.0);
  pinnacle(setA,-3.4,1.8,4.6,0.9,-3.0);pinnacle(setA,3.5,2.2,5.2,0.95,-3.0);
  for(const [tx,tz,ts] of [[-4.6,-5.5,1.3],[4.8,-6,1.4],[-6,-2,1.1],[6.2,-1.5,1.2],[-3.8,-8,1.5],[4,-9,1.5]])creviceTree(setA,tx,tz,ts,-1.6);
@@ -213,7 +213,7 @@ const rainGroup=new THREE.Group();setC.add(rainGroup);
  // groundwater pool + stream from cave
  const pool=mesh(new THREE.CircleGeometry(4.6,32),M.water,1.6,0.04,-4.4,setC);pool.rotation.x=-Math.PI/2;pool.castShadow=false;pool.scale.y=0.55;
  const stream=box(0.85,0.05,3.4,M.water,1.8,0.05,-5.4,setC);stream.castShadow=false;
- pinnacleField(setC,20,-13,-4.5,-6,1,2.6,5.5,-1.4);pinnacleField(setC,20,4.5,13,-6,1,2.6,5.5,-1.4);
+ pinnacleField(setC,10,-13,-4.5,-6,1,2.6,5.5,-1.4);pinnacleField(setC,10,4.5,13,-6,1,2.6,5.5,-1.4);
  creviceTree(setC,-4.7,-3.4,1.15,-0.6);creviceTree(setC,5.1,-3.8,1.25,-0.6);
  // rain streaks (animated fall in render)
  for(let i=0;i<70;i++){const r=cyl(0.012,0.012,0.55,new THREE.MeshBasicMaterial({color:'#bfe2f2',transparent:true,opacity:0.65}),-7+rnd()*14,1+rnd()*6,-6.5+rnd()*6,rainGroup,4);
@@ -226,7 +226,7 @@ const setD=new THREE.Group();setD.position.x=80;scene.add(setD);
 {hills(setD);groundDisc(setD);
  const river=mesh(new THREE.PlaneGeometry(9,26),M.water,0,-1.15,-7,setD);river.rotation.x=-Math.PI/2;river.castShadow=false;
  const bankL=box(9,0.3,26,M.ground,-7.5,-0.15,-7,setD);const bankR=box(9,0.3,26,M.ground,7.5,-0.15,-7,setD);
- pinnacleField(setD,34,-14,-3.6,-16,-3,4.5,9,-1.2);pinnacleField(setD,34,3.6,14,-16,-3,4.5,9,-1.2);
+ pinnacleField(setD,16,-14,-3.6,-16,-3,4.5,9,-1.2);pinnacleField(setD,16,3.6,14,-16,-3,4.5,9,-1.2);
  pinnacle(setD,-3.3,-4.2,6.8,1.0,-1.0);pinnacle(setD,3.4,-4.6,7.6,1.05,-1.0);
  for(const [tx,tz] of [[-4.4,-5.6],[4.6,-6],[-5.2,-2.6],[5.4,-2.8]])creviceTree(setD,tx,tz,1.3,-0.4);
  // pirogue dugout canoe on river
