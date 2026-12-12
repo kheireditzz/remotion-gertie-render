@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.60;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.56;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -123,7 +123,7 @@ const MM={acid:mat('#ffffff',0.16,0.05,texAcid),acid2:mat('#ffffff',0.16,0.05,te
  wood:mat('#7a4c28',0.9),wood2:mat('#96602f',0.9),steel:mat('#4a5258',0.4,0.75),steel2:mat('#8a9298',0.35,0.8),
  black:mat('#17141a',0.6),white:mat('#f6f0e2',0.7),red:mat('#d92323',0.5),orange:mat('#e86a10',0.55),
  camel:mat('#c49a68',0.95),camel2:mat('#a87e50',0.95),dark:mat('#3a2a1c',0.9),
- magma:new THREE.MeshStandardMaterial({color:'#ff5a1e',emissive:'#c83a08',emissiveIntensity:0.65,roughness:0.35}),
+ magma:new THREE.MeshStandardMaterial({color:'#c84a16',emissive:'#8e2a06',emissiveIntensity:0.65,roughness:0.35}),
  glass:new THREE.MeshStandardMaterial({color:'#cfeaf2',transparent:true,opacity:0.3,roughness:0.08}),
  steam:new THREE.MeshStandardMaterial({color:'#ffffff',transparent:true,opacity:0.34,roughness:1,depthWrite:false}),
  blue:mat('#1c6a9e',0.25,0.1),green:mat('#2e7a3e',0.9),yellow:mat('#f2cf2c',0.6),
