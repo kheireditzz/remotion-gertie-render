@@ -110,8 +110,6 @@ export function buildJungle(root:THREE.Object3D):ForestSet{
  for(let i=0;i<9;i++)plat.add(box(4.6,0.03,0.05,std("#6a4e2e"),0,0.17,-1.15+i*0.29));
  const wallM=std("#e8dfc8",{roughness:0.8});
  plat.add(box(0.14,2.7,2.4,wallM,-2.28,1.5,-0.1));plat.add(box(0.14,2.7,2.4,wallM,2.28,1.5,-0.1));
- plat.add(box(4.7,0.14,2.5,std("#7a2e35",{roughness:0.7}),0,3.55,-0.1));
- plat.add(box(4.7,0.16,2.5,std("#ffffff",{roughness:0.92}),0,3.69,-0.1));
  for(const sx of[-2.28,2.28]){plat.add(box(0.06,0.85,0.95,std("#bfe0f2",{roughness:0.18,transparent:true,opacity:0.85,emissive:"#2a5a7a",emissiveIntensity:0.35}),sx,1.95,-0.35));
   plat.add(box(0.08,0.08,1.0,std("#5a4632"),sx,1.95,-0.35));plat.add(box(0.08,0.9,0.08,std("#5a4632"),sx,1.95,-0.35));}
  for(let s=0;s<2;s++){plat.add(box(0.95,0.06,0.30,std("#5a4632"),-1.85,1.15+s*0.55,-1.05));
@@ -125,7 +123,7 @@ export function buildJungle(root:THREE.Object3D):ForestSet{
  plat.add(box(0.52,0.68,0.52,std("#2e3440",{roughness:0.6}),-1.82,0.52,0.72));
  plat.add(box(0.34,0.34,0.05,std("#ff9a3a",{emissive:"#c45a08",emissiveIntensity:1.3}),-1.82,0.52,1.0));
  plat.add(cyl(0.07,0.07,1.7,std("#5a5f66",{metalness:0.5}),-1.82,1.7,0.72,10));
- const beetle=new THREE.Group();beetle.position.set(0,0.48,-0.28);root.add(beetle);
+ const beetle=new THREE.Group();beetle.position.set(0.18,0.48,-0.28);root.add(beetle);
  beetle.add(box(2.15,0.16,0.92,std("#c8ccd2",{metalness:0.4,roughness:0.35}),0,0,0));
  beetle.add(box(2.05,0.20,0.84,std("#ffffff",{roughness:0.9}),0,0.17,0));
  const backrest=box(0.85,0.16,0.84,std("#ffffff",{roughness:0.9}),-0.72,0.42,0);backrest.rotation.z=0.52;beetle.add(backrest);
@@ -134,7 +132,7 @@ export function buildJungle(root:THREE.Object3D):ForestSet{
  const blanket=ell(0.62,std("#1e7a8a",{roughness:0.85}),0.18,0.38,0,1.75,0.52,0.72);beetle.add(blanket);
  for(let i=0;i<4;i++)beetle.add(ell(0.60,std(i%2?"#f2d84a":"#e86a1e",{roughness:0.85}),-0.28+i*0.34,0.42,0,0.22,0.50,0.70));
  beetle.add(ell(0.30,std("#e8e2d4",{roughness:0.9}),0.95,0.34,0,0.75,0.45,0.85));
- const head=new THREE.Group();head.position.set(-0.92,0.78,0.06);head.scale.setScalar(1.25);beetle.add(head);
+ const head=new THREE.Group();head.position.set(-1.08,0.88,0.10);head.scale.setScalar(1.25);beetle.add(head);
  head.add(sph(0.27,std("#f2c49b",{roughness:0.55}),0,0,0));
  head.add(ell(0.28,std("#4a3421",{roughness:0.85}),0.03,0.10,-0.03,1,0.82,1));
  head.add(ell(0.24,std("#f2c49b",{roughness:0.55}),-0.05,-0.05,0.10,0.95,0.9,0.8));
@@ -189,7 +187,7 @@ export function buildJungle(root:THREE.Object3D):ForestSet{
  const flagPos:[number,number,string][]=[[-2.45,-1.55,"#c42a1e"],[2.5,-1.5,"#1e6aa8"],[-3.7,-0.6,"#f2d84a"],[3.85,-0.7,"#1e9a5a"],[-1.95,1.05,"#e86a1e"],[2.05,1.0,"#c42a8a"]];
  flagPos.forEach(([x,z,c])=>{const f=flagPole(x,z,c);ferns.push(f);root.add(f);});
  [[-3.2,-2.9,1.1],[3.3,-3.0,1.15],[-5.2,-1.9,1.3],[5.4,-2.0,1.25],[-2.2,-4.0,0.9],[2.4,-4.1,0.95]].forEach(([x,z,s])=>root.add(rockCluster(x,z,s,R)));
- const reactor=new THREE.Group();reactor.position.set(0.08,2.62,-2.15);reactor.scale.setScalar(0.001);root.add(reactor);
+ const reactor=new THREE.Group();reactor.position.set(-0.85,2.85,-2.15);reactor.scale.setScalar(0.001);root.add(reactor);
  reactor.add(box(2.7,1.65,0.16,std("#173a4a",{roughness:0.6}),0,0,-0.30));
  reactor.add(box(2.5,1.45,0.10,std("#e8f2f8",{roughness:0.5}),0,0,-0.20));
  reactor.add(tube([[-0.85,0.42,0],[-0.85,-0.28,0],[-0.35,-0.42,0],[0.35,-0.42,0],[0.78,-0.28,0],[0.78,0.42,0]],0.13,std("#e88a9a",{roughness:0.5})));
@@ -199,7 +197,7 @@ export function buildJungle(root:THREE.Object3D):ForestSet{
  reactor.add(tube([[0.35,-0.78,0.06],[0.62,-0.74,0.06]],0.028,std("#c42a1e")));
  const ah=cone(0.07,0.16,std("#c42a1e"),0.70,-0.73,0.06,10);ah.rotation.z=-Math.PI/2;reactor.add(ah);
  const lbl=textPlane("APPENDIX",1.15,0.34,"#ffffff","#173a4a","","#d81e3a");lbl.position.set(-0.35,0.60,0.02);reactor.add(lbl);
- const valve=new THREE.Group();valve.position.set(0.52,1.02,0.62);root.add(valve);
+ const valve=new THREE.Group();valve.position.set(-0.72,1.18,0.62);root.add(valve);
  const clockFace=cyl(0.34,0.34,0.09,std("#ffffff",{roughness:0.4}),-0.28,0.12,0,32);clockFace.rotation.x=Math.PI/2;valve.add(clockFace);
  valve.add(mesh(new THREE.TorusGeometry(0.34,0.045,10,36),std("#22304f",{roughness:0.5}),-0.28,0.12,0.05));
  for(let i=0;i<12;i++){const a=i/12*6.283;valve.add(sph(i%3?0.018:0.030,std("#22304f"),-0.28+Math.sin(a)*0.27,0.12+Math.cos(a)*0.27,0.07));}
