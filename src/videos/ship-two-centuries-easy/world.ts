@@ -138,7 +138,7 @@ export class World {
     S.telegraph.visible = setup === "deck" || setup === "payoff";
     // kalender taunt: hook/split/midnight/payoff; 1901 menimpa 1900 di S22
     S.heroCal.visible = [1, 3, 9, 10, 11, 21, 22].includes(id) || (id === 4 && u <= 0.6);
-    S.heroCal.scale.setScalar(Math.max(0.001, pop(f, a + 3)));
+    S.heroCal.scale.setScalar(id === 1 ? 1 : Math.max(0.001, pop(f, a + 3))); // hook frame 0: papan utuh langsung
     S.cal1901.visible = id === 21;
     S.cal1901.scale.setScalar(Math.max(0.001, pop(f, a + 26)));
     S.splitLine.visible = [1, 3, 4, 9, 10, 11, 13, 14, 22].includes(id);

@@ -345,10 +345,10 @@ export function buildShip(root: THREE.Object3D): ShipSet {
   telegraphLever.add(sph(0.06, std("#b03a2e"), 0, 0.44, 0));
 
   const heroCal = new THREE.Group(); deck.add(heroCal);
-  const cal1899 = board("31 DEC\n1899", 0.98, 0.92, "#dbe8f6", "#1a2a4a", "NORTH - WINTER", "#1a4a9a");
-  cal1899.position.set(-0.85, 2.3, -1.72); cal1899.rotation.y = 0.14; heroCal.add(cal1899);
-  const cal1900 = board("1 JAN\n1900", 0.98, 0.92, "#fff0d2", "#4a2a10", "SOUTH - SUMMER", "#e86a1c");
-  cal1900.position.set(0.85, 2.3, -1.72); cal1900.rotation.y = -0.14; heroCal.add(cal1900);
+  const cal1899 = board("31 DEC\n1899", 0.76, 0.72, "#dbe8f6", "#1a2a4a", "NORTH - WINTER", "#1a4a9a");
+  cal1899.position.set(-0.60, 2.06, -1.58); cal1899.rotation.y = 0.14; heroCal.add(cal1899);
+  const cal1900 = board("1 JAN\n1900", 0.76, 0.72, "#fff0d2", "#4a2a10", "SOUTH - SUMMER", "#e86a1c");
+  cal1900.position.set(0.60, 2.06, -1.58); cal1900.rotation.y = -0.14; heroCal.add(cal1900);
   const splitLine = box(0.09, 0.035, 3.1, std("#ffd23e", { emissive: "#9a6a08", roughness: 0.4 }), 0, 0.02, -0.25);
   deck.add(splitLine);
   heroCal.add(box(0.035, 2.5, 0.035, std("#ffe98a", { emissive: "#b98a10", roughness: 0.4, transparent: true, opacity: 0.75 }), 0, 1.25, -1.72));
@@ -385,8 +385,8 @@ export function buildShip(root: THREE.Object3D): ShipSet {
   ppBody.rotation.z = -Math.PI / 2; ppBody.scale.set(1, 1, 0.32); paperPlane.add(ppBody);
   const ppWing = box(0.4, 0.02, 0.44, std("#f2e9d2", { roughness: 0.9 }), -0.08, 0.03, 0);
   ppWing.rotation.x = 0.5; paperPlane.add(ppWing);
-  const cal1901 = board("1901", 0.98, 0.92, "#eaf7e2", "#1a3a1a", "20TH CENTURY", "#2a8a5a");
-  cal1901.position.set(0.85, 2.3, -1.72); cal1901.rotation.y = -0.14; deck.add(cal1901);
+  const cal1901 = board("1901", 0.76, 0.72, "#eaf7e2", "#1a3a1a", "20TH CENTURY", "#2a8a5a");
+  cal1901.position.set(0.60, 2.06, -1.58); cal1901.rotation.y = -0.14; deck.add(cal1901);
   const bunting = new THREE.Group(); deck.add(bunting);
   const buntCols = ["#c02020", "#ffffff", "#1a4a9a", "#f2a81c"];
   for (let i = 0; i < 13; i++) {

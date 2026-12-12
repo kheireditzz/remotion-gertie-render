@@ -35,7 +35,7 @@ export const charDef = (id: string): CharDef => {
 };
 export type CastMember = { who: string; action: string; pos: V3; rotY?: number; scale?: number };
 export const CAST: Record<number, CastMember[]> = {
-  1: [{ who: "raka", action: "point", pos: [-0.273, 0, 0.35] }, { who: "tommy", action: "shock", pos: [0.343, 0, 0.3] }],
+  1: [{ who: "raka", action: "point", pos: [-0.242, 0, 0.55] }, { who: "tommy", action: "shock", pos: [0.238, 0, 0.5] }],
   2: [{ who: "tommy", action: "point", pos: [-0.242, 0, 0.45] }, { who: "raka", action: "cross", pos: [0.317, 0, 0.25] }],
   3: [{ who: "raka", action: "point", pos: [-0.286, 0, 0.55] }, { who: "tommy", action: "shock", pos: [0.374, 0, 0.4] }],
   4: [{ who: "tommy", action: "shock", pos: [-0.88, 0, 0.5] }, { who: "raka", action: "point", pos: [-0.374, 0, 0.4] }, { who: "phillips", action: "point", pos: [0.33, 0, -0.1] }],
@@ -69,7 +69,7 @@ export type ShotDef = {
 };
 export const SHOTS: ShotDef[] = [
   { n: 1, a: 0, b: 78, light: "golden", setup: "deck", name: "HOOK Raka pelaut+kapal terbelah 1899/1900",
-    camA: [0.026800000000000004, 1.4760000000000002, 2.8830000000000005], camB: [0.028944000000000008, 1.4360000000000002, 2.6030000000000006], lookA: [0, 0.9400000000000001, -0.4], lookB: [0, 0.92, -0.4], fov: 52,
+    camA: [0.024800000000000003, 1.3904, 2.6380000000000003], camB: [0.026784000000000006, 1.3504, 2.3580000000000005], lookA: [0, 0.8200000000000001, -0.4], lookB: [0, 0.8, -0.4], fov: 52,
     onetake: { carry: "Kalender 31 DEC 1899 / 1 JAN 1900 taunt object + funnel/mast Warrimoo", inFrame: "Raka besar 60-70% menunjuk papan 1899 vs 1900, Tommy mundur kaget", concept: "HOOK Raka pelaut+kapal terbelah 1899/1900" } },
   { n: 2, a: 79, b: 167, light: "night", setup: "chart", name: "Tommy: ships cross lines every day",
     camA: [-0.18040000000000003, 1.4416000000000002, 3.522], camB: [-0.19483200000000006, 1.4016000000000002, 3.242], lookA: [-0.1, 1.27, -0.3], lookB: [-0.15, 1.24, -0.3], fov: 54,
