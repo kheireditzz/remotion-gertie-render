@@ -184,7 +184,7 @@ const setA=new THREE.Group();scene.add(setA);
  for(let i=0;i<6;i++){const r=cyl(0.03,0.03,0.7,M.cable,2.05,-0.4-i*0.55,-4.6,setA,7);r.rotation.z=Math.PI/2}
  board('TSINGY DE BEMARAHA',-3.5,2.9,-3.4,0.34,0.72,setA,'NEVER BAREFOOT');
  board('100 METRES',3.6,2.85,-3.5,-0.32,0.72,setA,'STONE KNIVES');
- const sf=sifaka(setA,-1.95,2.35,-3.4,1.35);sf.rotation.y=0.5;sifakas.push({g:sf,x:-1.95,y:2.35,ph:0});
+ const sf=sifaka(setA,-2.7,2.5,-5.2,0.55);sf.rotation.y=0.5;sifakas.push({g:sf,x:-2.7,y:2.5,ph:0});
 }
 // SET B Jurassic lagoon x-40
 const setB=new THREE.Group();setB.position.x=-40;scene.add(setB);
@@ -237,8 +237,8 @@ const setD=new THREE.Group();setD.position.x=80;scene.add(setD);
  const pole=cyl(0.03,0.035,2.6,M.wood,0.45,0.7,0.4,boat,7);pole.rotation.z=0.5;
  board('MANAMBOLO GORGE',-4.6,3.1,-4.0,0.32,0.85,setD,'DEEP CANYON');
  board('VAZIMBA HERITAGE',4.6,3.05,-4.1,-0.3,0.8,setD,'ANCESTRAL PLACES');
- const sf2=sifaka(setD,3.55,3.3,-4.8,1.0);sf2.rotation.y=-0.5;sifakas.push({g:sf2,x:3.55,y:3.3,ph:2.1});
- const sf3=sifaka(setD,-3.45,2.9,-4.4,0.85);sf3.rotation.y=0.6;sifakas.push({g:sf3,x:-3.45,y:2.9,ph:4.0});
+ const sf2=sifaka(setD,3.55,3.3,-4.8,0.55);sf2.rotation.y=-0.5;sifakas.push({g:sf2,x:3.55,y:3.3,ph:2.1});
+ const sf3=sifaka(setD,-3.45,2.9,-4.4,0.5);sf3.rotation.y=0.6;sifakas.push({g:sf3,x:-3.45,y:2.9,ph:4.0});
 }
 
 // held props — mitten at prop sides (real grip): fossil replica, carabiner+harness, helmet, map, magnifier, rope
