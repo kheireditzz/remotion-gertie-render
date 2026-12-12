@@ -51,7 +51,7 @@ const big=f=>g=>{g.translate(0,-24);g.scale(1.42,1.22);f(g)};
 const FT={};for(const k in FACES)FT[k]=SR.faceTex(big(FACES[k]),false,true);
 const face=(c,m)=>{c.faceMesh.material.map=FT[m]||FT.calm};
 // cast gaya baru
-const base={headCol:'#ffffff',headR:0.3,bodyW:0.82,headInk:0.004,headInkClean:true,capBack:true,inkPx:4.5,headLift:0.78,headFwd:0.55,flatHead:true,bodyInk:0.02,headShape:'rround',roundBottom:true,limbK:0.6,head:'ball',face:()=>{},rick:true,shoe:'#111',sole:'#111',armCol:'#3a2418',legCol:'#2b2230',shoeCol:'#3a2b26',flatCloth:true,noodle:true,mitten:true};
+const base={headCol:'#ffffff',headR:0.3,bodyW:0.82,headInk:0.004,headInkClean:true,capBack:true,inkPx:4.5,headLift:0.78,headFwd:0.55,flatHead:true,bodyInk:0.02,headShape:'rround',roundBottom:true,limbK:0.72,head:'ball',face:()=>{},rick:true,shoe:'#111',sole:'#111',armCol:'#3a2418',legCol:'#2b2230',shoeCol:'#3a2b26',flatCloth:true,noodle:true,mitten:true};
 const wei=SR.build({...base,jacket:'#e07a1e',jacket2:'#b85a08',style:'tunic',details:['buttons','belt'],btn:'#5a3a10',beltCol:'#3a2416',pattern:['stripes','#f6ead2'],hat:'nonla',hatCol:'#e3cf98'});
 const chen=SR.build({...base,jacket:'#f6efe0',jacket2:'#2e4a6a',style:'tunic',details:['tie','vestBtn','hanky','belt'],tieCol:'#8e1b22',beltCol:'#3a2416',pattern:['vest','#2e4a6a'],hat:'cap',hatCol:'#2e4a6a'});
 const CROWDDEF=[['#e5483a','#b02e24',['belt']],['#f2cf2c','#c9a516',['collar']],['#6cc04a','#4a9431',['buttons']],['#9a6ad6','#6e46a6',['sash']],['#3f8de0','#2a65a8',['buttons']],['#ee7a10','#b85a08',['belt']]];
@@ -174,8 +174,8 @@ function chariot(x,z,parent,ry=0,s=1){const g=new THREE.Group();g.position.set(x
  warrior(0,0.05,g,{s:0.92,y:1.02,v:3});
  return g}
 function shovel(x,y,z,parent,rz=0.5,ry=0){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.set(0,ry,rz);parent.add(g);
- cyl(0.035,0.035,1.5,M.wood2,0,0.55,0,g,8);
- const blade=box(0.3,0.42,0.045,M.metal,0,-0.38,0,g);blade.rotation.x=0.15;
+ cyl(0.052,0.052,1.5,M.wood2,0,0.55,0,g,10);
+ const blade=box(0.38,0.5,0.06,M.metal,0,-0.42,0,g);blade.rotation.x=0.15;
  const grip=mesh(new THREE.TorusGeometry(0.11,0.03,8,16),M.wood,0,1.36,0,g);return g}
 function bucket(x,z,parent,y=0){const g=new THREE.Group();g.position.set(x,y,z);parent.add(g);
  cyl(0.24,0.19,0.42,M.wood2,0,0.21,0,g,14);
@@ -202,7 +202,7 @@ const field=new THREE.Group();scene.add(field);
  const hole=cyl(1.05,0.8,0.5,M.dark,0,0.02,-2.5,field,22);
  const rim=mesh(new THREE.TorusGeometry(1.12,0.24,10,26),M.earth,0,0.16,-2.5,field);rim.rotation.x=Math.PI/2;rim.scale.set(1,1,0.55);
  warriorHead(0.15,0.28,-2.55,field,1.05,0.12);
- shovel(1.35,0.75,-1.7,field,0.65,-0.4);shovel(-1.7,0.7,-3.1,field,-0.8,0.5);
+ shovel(-2.6,0.7,-3.4,field,-0.8,0.5);
  bucket(2.0,-1.15,field);bucket(-2.25,-1.5,field);
  for(let i=0;i<16;i++){const r=mesh(new THREE.DodecahedronGeometry(0.14+rnd()*0.26),M.earth,-3.4+rnd()*6.8,0.14,-4.6+rnd()*3.6,field);r.rotation.set(rnd()*3,rnd()*3,0)}
  pots(-4.6,-3.4,field,5);pots(4.8,-4.2,field,4);
@@ -298,37 +298,50 @@ const tomb=new THREE.Group();tomb.position.x=80;scene.add(tomb);
  tree(-8.8,-4.4,tomb,0.95,true);tree(9.0,-4.2,tomb,0.9,true);tree(-10.5,-1.5,tomb,0.9);tree(10.6,-1.2,tomb,0.95);
  for(let i=0;i<40;i++){const st=cyl(0.02,0.035,0.7,M.straw,-11+rnd()*22,0.35,-5.5+rnd()*6,tomb,5);st.rotation.z=(rnd()-0.5)*0.3;}
 }
+const heldShovel=new THREE.Group();heldShovel.position.y=-10;scene.add(heldShovel);heldShovel.visible=false;heldShovel.scale.setScalar(0.62);
+{const hd=mesh(new THREE.TorusGeometry(0.13,0.04,9,18),M.wood,0,0,0,heldShovel);
+ cyl(0.075,0.075,1.35,mat('#c98a4a',0.8),0,-0.72,0,heldShovel,12);
+ cyl(0.075,0.065,0.22,M.metal,0,-1.42,0,heldShovel,12);
+ const bl=box(0.42,0.52,0.06,M.metal,0,-1.72,0,heldShovel);bl.rotation.x=0.12;
+ const tip=mesh(new THREE.ConeGeometry(0.21,0.3,4),M.metal,0,-2.05,0,heldShovel);tip.rotation.x=Math.PI;tip.scale.z=0.25;}
+const heldBucket=new THREE.Group();heldBucket.position.y=-10;scene.add(heldBucket);heldBucket.visible=false;
+{const hd=mesh(new THREE.TorusGeometry(0.3,0.035,9,22,Math.PI),M.metal,0,-0.34,0,heldBucket);
+ cyl(0.32,0.25,0.52,mat('#8a97a3',0.45,0.65),0,-0.62,0,heldBucket,16);
+ const rim=mesh(new THREE.TorusGeometry(0.32,0.04,9,22),M.metal,0,-0.36,0,heldBucket);rim.rotation.x=Math.PI/2;
+ const band=mesh(new THREE.TorusGeometry(0.29,0.03,8,22),M.metal,0,-0.72,0,heldBucket);band.rotation.x=Math.PI/2;
+ const water=cyl(0.29,0.29,0.03,mat('#3a6a8a',0.25,0.1),0,-0.4,0,heldBucket,16);}
 // camera + shots
 let focus=V(0,1,0),shadowR=11,bangAt=null,cardAt=null;
 function look(p,tg,fov=45,roll=0){camera.position.copy(p);camera.up.set(0,1,0);camera.lookAt(tg);if(roll)camera.rotateZ(roll);camera.fov=fov;camera.aspect=WW/HH;camera.updateProjectionMatrix();focus=tg.clone()}
 const SHOTS=[];const shot=(li,fn)=>SHOTS.push({t0:li===0?0:L(li)-0.08,li,fn});
 function prog(t,li){const a=li===0?0:L(li)-0.08,b=li<21?L(li+1)-0.08:DUR;return clamp((t-a)/Math.max(0.1,b-a))}
 function camMove(t,li,pa,pb,ta,tb,fov=44,roll=0){const u=eio(prog(t,li));look(vl(pa,pb,u),vl(ta,tb,u),fov,roll)}
-function hideAll(){ALL.forEach(c=>c.root.visible=false);bangAt=null;cardAt=null}
+function hideAll(){ALL.forEach(c=>c.root.visible=false);bangAt=null;cardAt=null;heldShovel.visible=false;heldBucket.visible=false;window.__hold=null}
 function duo(x1,z1,x2,z2,ry1,ry2){place(wei,x1,z1,ry1);place(chen,x2,z2,ry2)}
-shot(0,t=>{hideAll();duo(-0.62,-0.35,0.78,-0.85,0.42,-0.55);idle(wei,t);idle(chen,t);pointAt(wei,V(0.15,1.15,-2.55));face(wei,'grin');face(chen,'wide');
+shot(0,t=>{hideAll();duo(-0.62,-0.35,0.78,-0.85,0.42,-0.55);idle(wei,t);idle(chen,t);{const gp=Lw(wei,0.44,1.42,0.36);arm(wei,'Left',gp);arm(wei,'Right',Lw(wei,-0.5,1.25,0.3));heldShovel.visible=true;heldShovel.position.copy(gp);heldShovel.rotation.set(0.08,0.4,0.1)}face(wei,'grin');face(chen,'wide');
  crowd.slice(0,2).forEach((c,i)=>{place(c,-1.85+i*3.7,-3.3,-0.3+i*0.6);idle(c,t);face(c,'wide')});
  camMove(t,0,V(0.05,1.35,3.75),V(0.0,1.42,3.15),V(0.05,1.32,-1.2),V(0.02,1.38,-1.35),46);shadowR=11;cardAt=['8,000 SOLDIERS',300,104,'#ffe36b']});
 shot(1,t=>{hideAll();duo(-0.68,-1.35,0.62,-0.45,-0.35,-0.55);idle(wei,t);idle(chen,t);face(chen,'smug');face(wei,'calm');pointAt(chen,V(0.15,1.15,-2.55),'Left');
- camMove(t,1,V(1.75,1.55,2.9),V(1.45,1.5,2.35),V(0.05,1.25,-1.15),V(0.0,1.25,-1.25),42);shadowR=9;bangAt=headC(chen).add(V(0.3,0.5,0))});
+ {const u=prog(t,1),w=u<0.35?eio(u/0.35)*0.25:u<0.62?0.25+eio((u-0.35)/0.27)*0.6:0.85+eio((u-0.62)/0.38)*0.15;look(vl(V(2.15,1.6,3.15),V(1.45,1.5,2.35),w),vl(V(-0.7,1.3,-1.3),V(0.0,1.25,-1.25),w),42,Math.sin(u*Math.PI)*0.07)}shadowR=9;bangAt=headC(chen).add(V(0.3,0.5,0))});
 shot(2,t=>{hideAll();place(wei,-2.58,-3.75,0.6);idle(wei,t);face(wei,'grin');pointAt(wei,V(-1.85,2.1,-5.75));
  place(chen,-1.12,-3.85,-0.6);idle(chen,t);face(chen,'wide');
  camMove(t,2,V(-1.55,1.85,0.9),V(-1.7,1.8,0.0),V(-1.85,1.7,-4.6),V(-1.88,1.75,-4.9),43);shadowR=10;cardAt=['OWN FACE',315,112,'#ffe36b']});
 shot(3,t=>{hideAll();duo(-0.95,0.15,0.95,-0.15,0.45,-0.5);idle(wei,t);idle(chen,t);face(wei,'calm');face(chen,'calm');pointAt(wei,V(0,0.4,-2.5));
  crowd.forEach((c,i)=>{place(c,-4.6+i*1.55,-3.9-(i%2)*0.9,0.3);idle(c,t);face(c,'calm')});
  camMove(t,3,V(0.15,2.9,7.0),V(0,2.35,5.7),V(0,1.15,-2.8),V(0,1.2,-3.1),50);shadowR=15;cardAt=['1974',330,118,'#ffe36b']});
-shot(4,t=>{hideAll();duo(-0.85,-0.7,0.72,-0.35,0.5,-0.8);idle(wei,t);idle(chen,t);face(chen,'shout');face(wei,'calm');
- arm(chen,'Left',Lw(chen,0.62,0.75,0.35));arm(chen,'Right',Lw(chen,-0.55,1.15,0.2));
+shot(4,t=>{hideAll();duo(-0.85,-0.7,0.5,-0.35,0.5,-0.8);idle(wei,t);idle(chen,t);face(chen,'shout');face(wei,'calm');
+ {const gp=Lw(chen,0.66,1.30,0.42);arm(chen,'Left',gp);arm(chen,'Right',Lw(chen,-0.55,1.15,0.2));heldBucket.visible=true;heldBucket.position.copy(gp);heldBucket.rotation.set(0,0.5,0.06)}
  camMove(t,4,V(-1.7,1.65,3.6),V(-1.4,1.58,3.0),V(0.05,1.4,-1.2),V(0.0,1.42,-1.35),44);shadowR=10;bangAt=headC(chen).add(V(0.3,0.52,0))});
 shot(5,t=>{hideAll();place(wei,1.15,-0.95,-0.6);idle(wei,t);face(wei,'grin');
- arm(wei,'Right',V(1.05,1.15+Math.sin(t*4.2)*0.12,-1.7));arm(wei,'Left',V(0.55,0.95,-1.55));
+ {const bob=Math.sin(t*4.2)*0.09,gp=V(0.32,1.28+bob,-1.72);arm(wei,'Left',gp);arm(wei,'Right',V(0.14,0.95+bob,-1.92));
+ heldShovel.visible=true;heldShovel.position.copy(gp);heldShovel.rotation.set(0.5,-0.3,0.4)}
  place(chen,-1.3,-1.2,0.65);idle(chen,t);face(chen,'wide');
- camMove(t,5,V(2.45,1.8,2.1),V(1.95,1.72,1.35),V(0.05,1.15,-2.2),V(0,1.2,-2.4),42);shadowR=9;cardAt=['CLAY HEAD!',315,108,'#ffe36b']});
+ {const u=prog(t,5),sn=clamp(u/0.16),se=1-Math.pow(1-sn,3),z=clamp(0.14*u+0.86*se);look(vl(V(2.2,1.95,3.4),V(1.65,1.8,2.5),z),V(0.45,1.2+0.03*u,-2.0),48-9*se-1.5*u,0.01*u)}shadowR=9;cardAt=['CLAY HEAD!',315,108,'#ffe36b']});
 shot(6,t=>{hideAll();duo(39.1,3.5,40.9,3.25,0.45,-0.5);idle(wei,t);idle(chen,t);face(wei,'grin');face(chen,'wide');pointAt(wei,V(40,1.6,-5));
  crowd.slice(0,4).forEach((c,i)=>{place(c,37.6+i*0.62,1.1-i*0.55,0.5);idle(c,t);face(c,'wide')});
- camMove(t,6,V(40.15,4.3,10.4),V(40.05,3.4,8.4),V(40,1.45,-2.6),V(40,1.5,-3.2),52);shadowR=16;cardAt=['3 PITS',320,118,'#ffe36b']});
+ camMove(t,6,V(40.2,5.6,11.2),V(40.05,3.2,8.2),V(40,1.45,-2.6),V(40,1.5,-3.2),52);shadowR=16;cardAt=['3 PITS',320,118,'#ffe36b']});
 shot(7,t=>{hideAll();duo(39.15,2.0,40.85,1.7,0.5,-0.65);idle(wei,t);idle(chen,t);face(chen,'wide');face(wei,'calm');wave(chen,t);
- camMove(t,7,V(41.7,1.75,6.3),V(41.35,1.68,5.5),V(40,1.5,-0.6),V(39.95,1.52,-0.9),45);shadowR=12;bangAt=headC(chen).add(V(0.3,0.55,0))});
+ {const u=eio(prog(t,7));look(vl(V(41.15,1.7,5.2),V(41.75,1.85,7.0),u),V(40,1.52,-0.75),52-15*u,0.065*u)}shadowR=12;bangAt=headC(chen).add(V(0.3,0.55,0))});
 shot(8,t=>{hideAll();duo(39.0,2.7,41.0,2.45,0.55,-0.6);idle(wei,t);idle(chen,t);face(wei,'grin');face(chen,'wide');pointAt(wei,V(40,1.5,1.2));
  camMove(t,8,V(40,2.8,9.6),V(40,2.3,7.9),V(40,1.5,-1.6),V(40,1.55,-2.1),50);shadowR=15;cardAt=['HORSES + CHARIOTS',295,82,'#ffe36b']});
 shot(9,t=>{hideAll();duo(-40.95,0.35,-39.1,0.05,0.55,-0.65);idle(wei,t);idle(chen,t);face(wei,'grin');face(chen,'wide');pointAt(wei,V(-41.15,2.0,-2.1));
@@ -348,7 +361,7 @@ shot(14,t=>{hideAll();duo(79.25,-0.25,80.85,-1.05,0.35,-0.55);idle(wei,t);idle(c
  camMove(t,14,V(80.2,1.0,4.2),V(80.05,1.15,3.55),V(79.9,1.65,-1.4),V(79.85,1.75,-1.7),45);shadowR=12;cardAt=['PROTECTED FOREVER',290,80,'#ffe36b']});
 shot(15,t=>{hideAll();duo(5.5,0.55,7.3,0.3,0.55,-0.6);idle(wei,t);idle(chen,t);face(wei,'calm');face(chen,'wide');pointAt(wei,V(6.4,1.1,-2.2));
  camMove(t,15,V(6.35,2.5,6.2),V(6.38,2.1,5.0),V(6.38,1.3,-1.9),V(6.4,1.35,-2.2),48);shadowR=13;cardAt=['STILL BURIED',310,100,'#ffe36b']});
-shot(16,t=>{hideAll();duo(-0.68,-0.65,0.7,-0.35,0.5,-0.8);idle(wei,t);idle(chen,t);face(chen,'smug');face(wei,'calm');pointAt(chen,V(0,0.5,-2.5),'Left');
+shot(16,t=>{hideAll();duo(-0.68,-0.65,0.7,-0.35,0.5,-0.8);idle(wei,t);idle(chen,t);face(chen,'smug');face(wei,'calm');pointAt(chen,V(0,0.5,-2.5),'Left');{const gp=Lw(wei,0.44,1.42,0.36);arm(wei,'Left',gp);heldShovel.visible=true;heldShovel.position.copy(gp);heldShovel.rotation.set(0.08,0.4,0.1)}
  camMove(t,16,V(2.15,1.6,3.1),V(1.75,1.55,2.5),V(-0.1,1.3,-1.4),V(-0.18,1.32,-1.55),43);shadowR=10});
 shot(17,t=>{hideAll();duo(-0.7,-0.5,0.72,-1.05,0.35,-0.55);idle(wei,t);idle(chen,t);face(wei,'grin');face(chen,'grin');pointAt(wei,V(0.15,1.15,-2.55));
  camMove(t,17,V(0.15,1.05,3.55),V(0.0,1.18,2.95),V(-0.3,1.45,-1.4),V(-0.35,1.5,-1.55),45);shadowR=11;cardAt=['2,200 YEARS',305,104,'#ffe36b']});
@@ -362,6 +375,89 @@ shot(20,t=>{hideAll();duo(-0.78,-0.5,0.85,-1.1,0.3,-0.55);idle(wei,t);idle(chen,
 shot(21,t=>{hideAll();duo(39.15,3.9,40.9,3.6,0.22,-0.42);idle(wei,t);idle(chen,t);face(wei,'grin');face(chen,'grin');wave(wei,t);wave(chen,t);
  crowd.forEach((c,i)=>{place(c,37.3+i*1.08,2.0-(i%2)*0.95,0.14);idle(c,t);face(c,'grin');wave(c,t+i*0.22)});
  camMove(t,21,V(40,2.4,10.6),V(40,3.5,12.6),V(40,1.6,-2.4),V(40,1.55,-3.2),50);shadowR=16;cardAt=['FOUND AN ARMY!',300,100,'#ffe36b']});
+
+// ---- PERBAIKAN 13 Des 2026 02:38 WIB: pembicara besar/jelas + kamera skill tanpa diam ----
+// Urutan persis skill berulang tiap 6 shot: crane-down -> hero low push -> OTS insert ->
+// ECU snap-zoom -> whip-pan 0,28dtk+roll -> dolly-zoom Dutch. Fase gerak selalu punya
+// komponen linear (contPh) + creep sebelum/sesudah whip/snap: TIDAK ada plateau/hold statis.
+// Dialog: medium-closeup pembicara (target badan pembicara, azimuth dikunci ke arah wajah
+// maks ~49deg supaya wajah+lip-sync terbaca, tidak terpotong). Narator: komposisi asli
+// dipertahankan (prop/reveal/CTA), hanya aksen tipe kamera + drift kontinu.
+const CAMSEQ0238=['crane-down','hero-low-push','ots-insert','ecu-snap','whip-pan','dolly-dutch'];
+const SPEAKER_OBJ0238={wei,chen};
+const DISTK0238=0.92;
+const contPh0238=u=>0.18*u+0.82*eio(u);
+let __roll0238=0;
+function lookRaw0238(p,tg,fov,roll){camera.position.copy(p);camera.up.set(0,1,0);camera.lookAt(tg);if(roll)camera.rotateZ(roll);camera.fov=fov;camera.aspect=WW/HH;camera.updateProjectionMatrix();focus=tg.clone();__roll0238=roll||0}
+function director0238(t,li){
+ const type=CAMSEQ0238[li%6],u=prog(t,li),ph=contPh0238(u);
+ const dur=Math.max(0.5,(li<21?L(li+1):DUR)-L(li)),s=u*dur;
+ const origPos=camera.position.clone(),origTg=focus.clone(),origFov=camera.fov;
+ const spName=SPEAKER[li],sp=SPEAKER_OBJ0238[spName];
+ if(sp&&!sp.root.visible){place(sp,origTg.x-0.65,origTg.z+1.15,0.25);idle(sp,t)}
+ if(sp){
+  sp.root.updateMatrixWorld(true);
+  const root=sp.root.position.clone();
+  const tg=V(lerp(root.x,origTg.x,0.07),lerp(0.88,0.97,ph),lerp(root.z,origTg.z,0.07));
+  tg.x+=0.02*Math.sin(ph*Math.PI*2+li*1.3);
+  const faceAz=sp.root.rotation.y;
+  let rel=Math.atan2(origPos.x-root.x,origPos.z-root.z)-faceAz;
+  rel=((rel+Math.PI*3)%(Math.PI*2))-Math.PI; rel=clamp(rel,-0.38,0.38);
+  let az=faceAz+rel,dist=3.95,camY=1.36,fov=44,roll=0.012*Math.sin(ph*Math.PI);
+  if(type==='crane-down'){az+=lerp(-0.22,0.08,ph);dist=lerp(3.95,3.72,ph);camY=lerp(2.28,1.44,ph);fov=lerp(46,43,ph)}
+  else if(type==='hero-low-push'){az+=lerp(-0.13,0.07,ph);dist=lerp(4.28,4.02,ph);camY=lerp(0.72,1.00,ph);fov=lerp(42,38,ph)}
+  else if(type==='ots-insert'){az+=(rel>=0?1:-1)*lerp(0.30,0.12,ph);dist=lerp(4.10,3.86,ph);camY=lerp(1.58,1.38,ph);fov=lerp(45,41,ph)}
+  else if(type==='ecu-snap'){const sn=clamp(s/0.38),se=1-Math.pow(1-sn,3);az+=lerp(-0.15,0.05,ph);dist=lerp(4.35,3.85,se)-0.12*ph;camY=lerp(1.62,1.36,ph);fov=lerp(50,40,se)-1.4*ph}
+  else if(type==='whip-pan'){const w0=Math.max(0.45,dur*0.34),w=clamp((s-w0)/0.28),we=w*w*(3-2*w);
+   az+=lerp(-0.40,0.32,we)+0.08*ph;dist=lerp(4.06,3.84,ph);camY=lerp(1.52,1.34,ph);fov=lerp(46,42,ph);roll=Math.sin(we*Math.PI)*0.07+0.01*ph}
+  else{dist=lerp(3.58,4.56,ph);fov=lerp(50,37,ph);camY=lerp(1.18,1.46,ph);az+=lerp(-0.09,0.13,ph);roll=lerp(0,0.075,ph)}
+  dist*=DISTK0238;
+  const pos=V(tg.x+Math.sin(az)*dist,camY,tg.z+Math.cos(az)*dist);
+  lookRaw0238(pos,tg,fov,roll);
+ }else{
+  let pos=origPos.clone(),tg=origTg.clone(),fov=origFov,roll=0.011*Math.sin(ph*Math.PI);
+  const dir=pos.clone().sub(tg),d=Math.max(0.1,dir.length());dir.normalize();
+  if(type==='crane-down'){pos.y+=lerp(0.95,0,ph);pos.addScaledVector(dir,lerp(0.42,-0.22,ph));fov=lerp(Math.min(56,origFov+5),origFov,ph)}
+  else if(type==='ecu-snap'){const sn=clamp(s/0.38),se=1-Math.pow(1-sn,3);
+   pos=tg.clone().addScaledVector(dir,d*(lerp(1.14,0.99,se)-0.07*ph));pos.y+=0.08*ph;
+   fov=lerp(origFov+6,Math.max(36,origFov-3),se)-1.4*ph}
+  else if(type==='whip-pan'){const w0=Math.max(0.45,dur*0.34),w=clamp((s-w0)/0.28),we=w*w*(3-2*w);
+   pos.x+=lerp(-0.55,0.55,we)+0.18*ph;pos.addScaledVector(dir,lerp(0.18,-0.22,ph));fov=origFov-2.5*ph;roll=Math.sin(we*Math.PI)*0.07+0.01*ph}
+  else if(type==='dolly-dutch'){pos.addScaledVector(dir,lerp(-0.35,0.75,ph));fov=lerp(Math.min(54,origFov+4),37,ph);roll=lerp(0,0.075,ph)}
+  else{pos.addScaledVector(dir,lerp(0.28,-0.30,ph));pos.y+=type==='hero-low-push'?lerp(-0.35,0,ph):lerp(0.22,0,ph);fov=origFov-2.5*ph}
+  pos.x+=0.055*Math.sin(ph*Math.PI*2+li*1.7);pos.y+=0.035*ph;
+  tg.x+=0.03*Math.sin(ph*Math.PI+li);tg.y+=0.02*ph;
+  lookRaw0238(pos,tg,fov,roll);
+ }
+ if(post&&post.bokeh){const shallow=['hero-low-push','ots-insert','ecu-snap'].includes(type);
+  post.bokeh.enabled=shallow;
+  if(shallow){post.bokeh.uniforms.focus.value=camera.position.distanceTo(focus);post.bokeh.uniforms.aperture.value=0.0012}}
+ // audit terukur: proyeksi badan/wajah pembicara + state kamera (dibaca probe, bukan render)
+ let spAudit=null;
+ if(sp){sp.root.updateMatrixWorld(true);camera.updateMatrixWorld(true);
+  const head=headC(sp),hr=0.3*sp.root.scale.x;
+  const right=V(camera.matrixWorld.elements[0],camera.matrixWorld.elements[1],camera.matrixWorld.elements[2]).normalize();
+  const proj=p=>{const q=p.clone().project(camera);return[(q.x+1)/2,(1-q.y)/2,q.z]};
+  const feet=proj(V(sp.root.position.x,sp.root.position.y,sp.root.position.z));
+  const top=proj(V(head.x,head.y+hr*1.18,head.z));
+  const hl=proj(head.clone().addScaledVector(right,-hr)),hrr=proj(head.clone().addScaledVector(right,hr));
+  const ht=proj(V(head.x,head.y+hr,head.z)),hb=proj(V(head.x,head.y-hr,head.z));
+  spAudit={visible:!!sp.root.visible,root:sp.root.position.toArray(),head:head.toArray(),headR:hr,
+   bodyFrac:Math.min(feet[1],1)-Math.max(top[1],0),bodyFull:feet[1]-top[1],
+   faceFrac:Math.abs(hrr[0]-hl[0]),
+   headBox:{left:Math.min(hl[0],hrr[0]),right:Math.max(hl[0],hrr[0]),top:ht[1],bottom:hb[1]},
+   feetY:feet[1],topY:top[1]}}
+ window.__audit0238={t,li,type,speaker:spName,camera:camera.position.toArray(),
+  target:focus.toArray(),fov:camera.fov,roll:__roll0238,sp:spAudit};
+}
+window.__camSeq0238=CAMSEQ0238;
+window.__probe0238=t=>{let i=0;for(let k=0;k<SHOTS.length;k++)if(t>=SHOTS[k].t0)i=k;
+ SHOTS[i].fn(t);director0238(t,SHOTS[i].li);
+ const li=lineAt(t),sp=SPEAKER_OBJ0238[SPEAKER[li]];
+ if(sp&&sp.root.visible&&talking(li,t))face(sp,'talk');
+ return window.__audit0238};
+
+
 // overlay caption Anton
 const out2=document.createElement('canvas');out2.width=WW;out2.height=HH;const og=out2.getContext('2d');
 const backOut=x=>{x=clamp(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
@@ -379,10 +475,10 @@ function cardDraw(t){if(!cardAt)return;const[text,y,sz,colr]=cardAt;const S=WW/1
 function bangDraw(t){if(!bangAt)return;const p=bangAt.clone().project(camera);if(p.z>1)return;const x=(p.x+1)/2*WW,y=(1-p.y)/2*HH,S=WW/1080,s=1+0.08*Math.sin(t*30);
  og.save();og.translate(x,y);og.scale(S*s,S*s);og.font='120px Anton, sans-serif';og.textAlign='center';og.textBaseline='middle';og.lineWidth=18;og.strokeStyle='#000';og.strokeText('!',0,0);og.fillStyle='#ffe14d';og.fillText('!',0,0);og.restore()}
 function render(t){
- let i=0;for(let k=0;k<SHOTS.length;k++)if(t>=SHOTS[k].t0)i=k;SHOTS[i].fn(t);
+ let i=0;for(let k=0;k<SHOTS.length;k++)if(t>=SHOTS[k].t0)i=k;SHOTS[i].fn(t);director0238(t,SHOTS[i].li);
  const li=lineAt(t),sp=SPEAKER[li];
  if(talking(li,t)){if(sp==='wei'&&wei.root.visible)face(wei,'talk');if(sp==='chen'&&chen.root.visible)face(chen,'talk')}
- ALL.forEach(c=>{if(c.root.visible)SR.updateLimbs(c)});
+ ALL.forEach(c=>{if(c.root.visible)SR.updateLimbs(c)});if(window.__hold){const h=window.__hold,hp=SR.wp(h.c.bone(h.side+'Hand'));h.prop.position.set(hp.x+(h.dx||0),hp.y+h.dy,hp.z+(h.dz||0));h.prop.rotation.set(h.rot[0],h.rot[1],h.rot[2])}
  animGears.forEach(o=>{if(o.axis==='x')o.g.rotation.x=t*o.speed;else o.g.rotation.z=t*o.speed});
  animPtr.forEach(o=>{o.g.rotation.z=-t*o.speed});
  bubbles.forEach(o=>{o.b.position.y=0.3+((o.y0+t*o.sp)%6.2)});
@@ -390,7 +486,7 @@ function render(t){
  if(window.__moon)window.__moon.position.x=0.28+Math.sin(t*0.45)*0.22;
  const f=focus.clone();sun.target.position.copy(f);sun.position.copy(f).addScaledVector(SUNDIR,55);
  const sc=sun.shadow.camera;sc.left=sc.bottom=-shadowR;sc.right=sc.top=shadowR;sc.near=1;sc.far=130;sc.updateProjectionMatrix();
- post.bokeh.enabled=false;renderer.toneMappingExposure=(focus.x>28&&focus.x<58)?1.52:(focus.x<-28?1.44:0.92);hemi.intensity=(focus.x>28&&focus.x<58)?1.65:1.12;U.uTime.value=t;post.render();
+ post.bokeh.enabled=['hero-low-push','ots-insert','ecu-snap'].includes(CAMSEQ0238[i%6]);if(post.bokeh.enabled){post.bokeh.uniforms.focus.value=camera.position.distanceTo(focus);post.bokeh.uniforms.aperture.value=0.0012;post.bokeh.uniforms.maxblur.value=0.004}renderer.toneMappingExposure=(focus.x>28&&focus.x<58)?1.52:(focus.x<-28?1.44:0.92);hemi.intensity=(focus.x>28&&focus.x<58)?1.65:1.12;U.uTime.value=t;post.render();
  og.clearRect(0,0,WW,HH);og.drawImage(canvas,0,0);
  cardDraw(t);bangDraw(t);caption(t);
  return out2.toDataURL('image/jpeg',0.92);
