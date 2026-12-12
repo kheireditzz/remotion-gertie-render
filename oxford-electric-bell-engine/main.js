@@ -242,7 +242,7 @@ const SHOTS=[];const shot=(li,fn)=>SHOTS.push({t0:li===0?0:L(li)-0.08,li,fn});
 function prog(t,li){const a=li===0?0:L(li)-0.08,b=li<21?L(li+1)-0.08:DUR;return clamp((t-a)/Math.max(0.1,b-a))}
 function camMove(t,li,pa,pb,ta,tb,fov=44,roll=0){const u=eio(prog(t,li));look(vl(pa,pb,u),vl(ta,tb,u),fov,roll)}
 function hideAll(){ALL.forEach(c=>c.root.visible=false);bangAt=null;cardAt=null;EXP=1.5;ballAmp=1;showSigns=false;showCut=false;fogAmt=0;screw.visible=false}
-function duo(x1,z1,x2,z2,0.35,-0.55){place(keeper,x1,z1,0.4);place(student,x2,z2,-0.55)}
+function duo(x1,z1,x2,z2,ry1,ry2){place(keeper,x1,z1,ry1);place(student,x2,z2,ry2)}
 const APPP=V(0.62,1.7,-1.95);
 // 1 HOOK
 shot(0,t=>{hideAll();duo(-0.62,-0.3,1.85,-0.55,0.35,-0.55);idle(keeper,t);idle(student,t);pointAt(keeper,APPP);face(keeper,'grin');face(student,'calm');
