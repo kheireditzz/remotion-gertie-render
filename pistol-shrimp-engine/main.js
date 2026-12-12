@@ -117,8 +117,8 @@ const texBrain=canvasTex(256,256,(g,w,h)=>{g.fillStyle='#b8894a';g.fillRect(0,0,
  for(let i=0;i<26;i++){g.beginPath();let x=rnd()*w,y=rnd()*h;g.moveTo(x,y);
   for(let k=0;k<6;k++){x+=(rnd()-0.5)*70;y+=(rnd()-0.5)*70;g.quadraticCurveTo(x+18,y-14,x,y)}g.stroke()}
  for(let i=0;i<700;i++){g.fillStyle='rgba(240,205,140,.5)';g.fillRect(rnd()*w,rnd()*h,3,2)}},2,2);
-const texLab=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#5d7d84';g.fillRect(0,0,w,h);
- for(let y=0;y<4;y++)for(let x=0;x<4;x++){g.fillStyle=(x+y)%2?'#688a91':'#54747c';g.fillRect(x*128+3,y*128+3,122,122)}
+const texLab=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#7d9aa0';g.fillRect(0,0,w,h);
+ for(let y=0;y<4;y++)for(let x=0;x<4;x++){g.fillStyle=(x+y)%2?'#8aa8ad':'#74969c';g.fillRect(x*128+3,y*128+3,122,122)}
  g.strokeStyle='rgba(30,48,54,.8)';g.lineWidth=5;for(let i=0;i<=4;i++){g.beginPath();g.moveTo(i*128,0);g.lineTo(i*128,h);g.stroke();g.beginPath();g.moveTo(0,i*128);g.lineTo(w,i*128);g.stroke()}
  for(let i=0;i<1200;i++){g.fillStyle='rgba(220,240,240,.25)';g.fillRect(rnd()*w,rnd()*h,3,2)}},8,8);
 M.sand=mat('#ffffff',1,0,texSand);M.band=mat('#ffffff',0.62,0.05,texBand);M.brain=mat('#ffffff',0.9,0,texBrain);
@@ -153,7 +153,7 @@ function coralBranch(parent,x,z,s,material){const g=new THREE.Group();g.position
 function reefDecor(parent,dark=false){ // distant rocks, corals, sponges, anemones, seaweed, shells, bubbles, fish
  for(let i=0;i<7;i++){const m=mesh(new THREE.ConeGeometry(6+rnd()*5,3+rnd()*2.5,6),dark?M.rock2:M.mount2,-28+i*9.5,0.8,-27-rnd()*7,parent);m.castShadow=false;m.scale.z=0.55}
  const cols=[M.coralA,M.coralB,M.coralC];
- for(const sx of[-6.4,-4.9,5.1,6.6]){coralBranch(parent,sx,-3.4-rnd()*1.6,0.9+rnd()*0.5,cols[Math.floor(rnd()*3)]);
+ for(const sx of[-5.2,-4.1,4.3,5.5]){coralBranch(parent,sx,-3.4-rnd()*1.6,0.9+rnd()*0.5,cols[Math.floor(rnd()*3)]);
   const bc=sph(0.55+rnd()*0.3,M.brain,sx+(rnd()-0.5),0.32,-2.4-rnd(),parent);bc.scale.y=0.62;
   for(let k=0;k<3;k++){const sp=cyl(0.13,0.19,0.75+rnd()*0.5,M.sponge,sx+(rnd()-0.5)*1.4,0.4,-3-rnd()*1.4,parent,10);
    const lip=mesh(new THREE.TorusGeometry(0.13,0.035,7,14),M.sponge,sp.position.x,sp.position.y+0.42,sp.position.z,parent);lip.rotation.x=Math.PI/2}}
@@ -170,15 +170,15 @@ function reefDecor(parent,dark=false){ // distant rocks, corals, sponges, anemon
  for(let i=0;i<8;i++){const sh=sph(0.16,M.cream,-6+i*1.7+(rnd()-0.5),0.07,-0.9-rnd()*1.6,parent);sh.scale.set(1,0.45,0.8);sh.rotation.y=rnd()*3}
  for(let i=0;i<3;i++){const st=new THREE.Group();st.position.set(-4.5+i*4.4,0.06,-1.3-i*0.5);parent.add(st);
   sph(0.13,M.orange,0,0,0,st).scale.y=0.4;
-  for(let k=0;k<5;k++){const a=k/5*Math.PI*2;const armM=mesh(new THREE.ConeGeometry(0.09,0.42,7),M.orange,Math.cos(a)*0.24,0,Math.sin(a)*0.24,st);
-   armM.rotation.z=Math.PI/2;armM.rotation.y=-a;armM.scale.y=1;armM.rotation.order='YXZ'}} 
+  for(let k=0;k<5;k++){const a=k/5*Math.PI*2;const armM=sph(0.16,M.orange,Math.cos(a)*0.26,0,Math.sin(a)*0.26,st);
+   armM.scale.set(1.7,0.32,0.55);armM.rotation.y=-a}} 
  const bubbles=[];
  for(let i=0;i<22;i++){const b=sph(0.035+rnd()*0.06,M.bubble,-7+rnd()*14,0.4+rnd()*3,-2-rnd()*4,parent);b.castShadow=false;
   bubbles.push({m:b,x:b.position.x,z:b.position.z,ph:rnd()*6,sp:0.25+rnd()*0.3})}
  ANIM.push(t=>{bubbles.forEach(b=>{b.m.position.y=0.3+((t*b.sp+b.ph)%3.6);b.m.position.x=b.x+Math.sin(t*1.6+b.ph)*0.12})});
  const fishes=[];
  for(let i=0;i<6;i++){const f=new THREE.Group();parent.add(f);
-  const body=sph(0.16,i%2?M.orange:M.teal,0,0,0,f);body.scale.set(1.7,0.85,0.45);
+  const body=sph(0.17,i%2?M.orange:M.teal,0,0,0,f);body.scale.set(1.45,0.95,0.5);
   const tail=mesh(new THREE.ConeGeometry(0.15,0.3,8),M.fin,-0.34,0,0,f);tail.rotation.z=Math.PI/2;tail.scale.z=0.3;
   sph(0.035,M.eye,0.2,0.05,0.07,f);sph(0.035,M.eye,0.2,0.05,-0.07,f);
   fishes.push({g:f,ph:i*1.05,r:6.5+(i%3),h:2.6+(i%3)*0.55})}
@@ -205,16 +205,16 @@ function makeShrimp(parent,x,y,z,ry,s=1,phase=0){const g=new THREE.Group();g.pos
  // tail fan
  for(const dz of[-0.22,0,0.22]){const fan=sph(0.3,M.shrimp2,-2.62,0.08,dz,g);fan.scale.set(1.25,0.32,0.55);fan.rotation.y=dz*1.4;fan.rotation.z=-0.5}
  // carapace + rostrum + eyes
- const car=sph(0.62,M.shrimp,0.18,0.78,0,g);car.scale.set(1.45,0.92,0.86);
+ const car=sph(0.58,M.shrimp,0.18,0.82,0,g);car.scale.set(1.28,0.8,0.74);
  const ros=mesh(new THREE.ConeGeometry(0.13,0.62,9),M.shrimp2,1.18,0.92,0,g);ros.rotation.z=-Math.PI/2+0.18;
  for(const dz of[-0.2,0.2]){cyl(0.045,0.055,0.3,M.shrimp2,0.92,1.02,dz,g,7).rotation.z=-0.7;
-  sph(0.105,M.eye,1.06,1.14,dz,g)}
+  sph(0.13,M.eye,1.06,1.16,dz,g)}
  // long banded antennae sweeping forward (ref)
  for(const dz of[-0.16,0.16]){tube([V(0.95,0.86,dz),V(1.9,1.05,dz*2.6),V(3.0,0.75,dz*4.2),V(3.9,0.15,dz*5.2)],0.028,M.antenna,g);
   tube([V(0.9,0.72,dz),V(1.7,0.55,dz*3.4),V(2.6,0.25,dz*5)],0.02,M.antenna,g)}
  // walking legs (4 pairs, jointed)
  for(const dz of[-0.34,0.34])for(let i=0;i<4;i++){const hx=0.55-i*0.34;
-  tube([V(hx,0.45,dz),V(hx-0.12,0.12,dz*1.9),V(hx-0.3,-0.34,dz*2.3)],0.045,M.shrimp2,g)}
+  tube([V(hx,0.45,dz),V(hx-0.12,0.12,dz*1.9),V(hx-0.3,-0.34,dz*2.3)],0.032,M.antenna,g)}
  // swimmerets under abdomen
  for(let i=0;i<4;i++){const sw=sph(0.16,M.fin,-0.8-i*0.36,0.16-Math.sin(i*0.42)*0.18,0,g);sw.scale.set(0.7,0.25,1.15)}
  // small claw (-z)
@@ -223,11 +223,11 @@ function makeShrimp(parent,x,y,z,ry,s=1,phase=0){const g=new THREE.Group();g.pos
  const sf=mesh(new THREE.ConeGeometry(0.07,0.34,8),M.claw,1.78,0.34,-0.68,g);sf.rotation.z=-Math.PI/2+0.4;
  // GIANT claw (+z): arm, palm, fixed finger, dactyl pivot with plunger
  tube([V(0.7,0.52,0.42),V(1.2,0.3,0.66)],0.14,M.shrimp2,g);
- const palm=sph(0.52,M.claw,1.62,0.42,0.72,g);palm.scale.set(0.92,1.35,0.72);palm.rotation.z=0.22;
+ const palm=sph(0.54,mat('#c97e3a',0.5,0.08),1.62,0.42,0.72,g);palm.scale.set(0.82,1.42,0.68);palm.rotation.z=0.22;
  const palmBand=sph(0.53,M.band,1.56,0.72,0.72,g);palmBand.scale.set(0.9,0.42,0.7);palmBand.rotation.z=0.22;
  const fixed=mesh(new THREE.ConeGeometry(0.15,0.72,10),M.claw,2.02,0.02,0.72,g);fixed.rotation.z=2.45;
  const dactyl=new THREE.Group();dactyl.position.set(1.78,1.02,0.72);g.add(dactyl);
- const df=sph(0.34,M.claw,0.3,-0.28,0,dactyl);df.scale.set(1.15,1.5,0.62);df.rotation.z=0.55;
+ const df=sph(0.34,mat('#a85a28',0.5,0.08),0.3,-0.28,0,dactyl);df.scale.set(1.0,1.55,0.58);df.rotation.z=0.55;
  const plunger=cyl(0.1,0.13,0.4,M.cream,-0.02,-0.42,0,dactyl,10);plunger.rotation.z=0.5;
  const socket=mesh(new THREE.TorusGeometry(0.17,0.06,8,18),M.shrimp2,1.86,0.62,0.72,g);socket.rotation.y=0.4;
  // jet cone + cavitation bubble + flash core in front of claw
@@ -266,10 +266,10 @@ function makeGoby(parent,x,y,z,ry,s=1){const g=new THREE.Group();g.position.set(
 // SET A reef burrow x0 — hook: giant shrimp + goby + bubble flash
 const setA=new THREE.Group();scene.add(setA);
 {groundSand(setA);reefDecor(setA);burrow(setA,-0.4,-4.9,1.15);
- makeShrimp(setA,-0.55,0.62,-4.55,0.32,1.06,0.4);
- makeGoby(setA,2.65,0.06,-3.55,-0.5,1.05);
- board('PISTOL SHRIMP',-4.7,2.95,-3.7,0.32,0.9,setA,'ALMOST SUN-HOT?');
- board('BUBBLE WEAPON',4.7,2.9,-3.8,-0.3,0.9,setA,'NOT A PUNCH');}
+ makeShrimp(setA,-1.45,0.66,-4.7,0.3,1.02,0.4);
+ makeGoby(setA,2.35,0.06,-3.3,-0.5,1.3);
+ board('PISTOL SHRIMP',-3.7,2.8,-3.9,0.32,0.8,setA,'ALMOST SUN-HOT?');
+ board('BUBBLE WEAPON',3.7,2.75,-4.0,-0.3,0.8,setA,'NOT A PUNCH');}
 // SET B claw lab x-40 — plunger/socket cutaway model
 const setB=new THREE.Group();setB.position.x=-40;scene.add(setB);
 {const fl=mesh(new THREE.CircleGeometry(36,48),M.lab,0,-0.02,-4,setB);fl.rotation.x=-Math.PI/2;fl.castShadow=false;
@@ -279,13 +279,13 @@ const setB=new THREE.Group();setB.position.x=-40;scene.add(setB);
  for(const dx of[-2.9,2.9])box(0.22,0.95,1.4,M.dark,dx,0.47,-4.6,setB);
  cyl(0.09,0.13,0.85,M.dark,-0.4,1.45,-4.6,setB,10);
  const clawG=new THREE.Group();clawG.position.set(-0.4,2.55,-4.6);clawG.rotation.y=0.25;setB.add(clawG);
- const palm=sph(0.85,M.claw,0,0,0,clawG);palm.scale.set(0.92,1.35,0.72);palm.rotation.z=0.22;
+ const palm=sph(0.85,mat('#c97e3a',0.5,0.08),0,0,0,clawG);palm.scale.set(0.78,1.42,0.68);palm.rotation.z=0.22;
  const pb=sph(0.86,M.band,-0.08,0.48,0,clawG);pb.scale.set(0.9,0.4,0.7);pb.rotation.z=0.22;
  const fixed=mesh(new THREE.ConeGeometry(0.24,1.15,10),M.claw,0.62,-0.72,0,clawG);fixed.rotation.z=2.45;
  const dactyl=new THREE.Group();dactyl.position.set(0.28,0.98,0);clawG.add(dactyl);
- const df=sph(0.55,M.claw,0.48,-0.45,0,dactyl);df.scale.set(1.15,1.5,0.62);df.rotation.z=0.55;
+ const df=sph(0.55,mat('#a85a28',0.5,0.08),0.48,-0.45,0,dactyl);df.scale.set(0.95,1.55,0.58);df.rotation.z=0.55;
  const plunger=cyl(0.16,0.2,0.62,M.cream,-0.05,-0.68,0,dactyl,12);plunger.rotation.z=0.5;
- const socket=mesh(new THREE.TorusGeometry(0.28,0.09,9,20),M.shrimp2,0.42,0.28,0,clawG);
+ const socket=mesh(new THREE.TorusGeometry(0.28,0.09,9,20),M.cream,0.42,0.28,0.55,clawG);
  const jet=mesh(new THREE.ConeGeometry(0.42,1.9,14,1,true),M.jet.clone(),2.0,-0.1,0,clawG);
  jet.rotation.z=Math.PI/2;jet.castShadow=false;
  const bubble=sph(0.52,M.bubble.clone(),3.25,-0.1,0,clawG);bubble.castShadow=false;
@@ -302,8 +302,8 @@ const setB=new THREE.Group();setB.position.x=-40;scene.add(setB);
  for(let i=0;i<3;i++){cyl(0.3,0.3,0.85,M.glass,-2.5+i*0.85,1.5,-4.9,setB,14);
   sph(0.2,i%2?M.coralA:M.coralB,-2.5+i*0.85,1.32,-4.9,setB).scale.y=0.7;
   cyl(0.32,0.32,0.09,M.metal,-2.5+i*0.85,1.96,-4.9,setB,14)}
- board('PLUNGER + SOCKET',-4.7,3.0,-3.7,0.32,0.88,setB,'WATER PISTOL');
- board('90 KM/H JET',4.7,2.95,-3.8,-0.3,0.9,setB,'IN A BLINK');}
+ board('PLUNGER + SOCKET',-3.7,2.85,-3.9,0.32,0.8,setB,'WATER PISTOL');
+ board('90 KM/H JET',3.7,2.8,-4.0,-0.3,0.8,setB,'IN A BLINK');}
 // SET C cavitation chamber x+40 — collapse flash + sun comparison + estimate
 const setC=new THREE.Group();setC.position.x=40;scene.add(setC);
 {groundSand(setC);reefDecor(setC,true);
@@ -316,33 +316,33 @@ const setC=new THREE.Group();setC.position.x=40;scene.add(setC);
   if(u<0.55)bs=0.45+u/0.55*0.85;
   else if(u<0.68){const k=(u-0.55)/0.13;bs=1.3*(1-k)+0.14;fo=Math.sin(k*Math.PI)}
   else bs=0.14+(u-0.68)/0.32*0.31;
-  bigBubble.scale.setScalar(bs);bigBubble.material.opacity=0.34;
+  bigBubble.scale.setScalar(bs);bigBubble.material.opacity=0.22;
   bigFlash.scale.setScalar(0.35+fo*1.6);bigFlash.material.opacity=fo*0.95;
   rings.forEach((r,i)=>{const k=clamp(fo*1.2-i*0.22);r.scale.setScalar(0.6+k*2.6);r.material.opacity=k*0.75})});
  // sun comparison sphere with rays
- const sunG=new THREE.Group();sunG.position.set(3.6,3.1,-5.6);setC.add(sunG);
+ const sunG=new THREE.Group();sunG.position.set(2.95,3.05,-5.6);setC.add(sunG);
  sph(0.85,M.sunCore,0,0,0,sunG);
  for(let i=0;i<12;i++){const a=i/12*Math.PI*2;const ray=mesh(new THREE.ConeGeometry(0.14,0.75,7),M.sunCore,Math.cos(a)*1.25,Math.sin(a)*1.25,0,sunG);
   ray.rotation.z=a-Math.PI/2}
  ANIM.push(t=>{sunG.rotation.z=Math.sin(t*0.7)*0.08;sunG.position.y=3.1+Math.sin(t*1.2)*0.09});
  makeShrimp(setC,-3.4,0.35,-4.3,0.5,0.72,1.9);
- board('5,000 K',-4.7,3.05,-3.7,0.32,0.92,setC,'ESTIMATE FROM FLASH');
- board('SUN: 5,500 C',4.7,2.15,-3.8,-0.3,0.88,setC,'NOT A THERMOMETER');}
+ board('5,000 K',-3.7,2.9,-3.9,0.32,0.82,setC,'ESTIMATE FROM FLASH');
+ board('SUN: 5,500 C',3.7,1.95,-4.0,-0.3,0.8,setC,'NOT A THERMOMETER');}
 // SET D goby burrow dusk x+80 — antenna contact, callback
 const setD=new THREE.Group();setD.position.x=80;scene.add(setD);
 {groundSand(setD);reefDecor(setD);burrow(setD,0.3,-4.7,1.3);
- makeShrimp(setD,-1.5,0.5,-4.35,0.38,0.94,2.2);
- makeGoby(setD,2.35,0.08,-3.7,-0.55,1.15);
+ makeShrimp(setD,-1.85,0.54,-4.5,0.34,0.92,2.2);
+ makeGoby(setD,2.2,0.08,-3.45,-0.55,1.38);
  // antenna touching goby (warning link)
  tube([V(0.15,1.35,-4.15),V(1.15,1.15,-3.95),V(2.0,0.72,-3.78)],0.03,M.antenna,setD);
- board('WATCHMAN GOBY',-4.7,2.95,-3.7,0.32,0.9,setD,'EYES ON GUARD');
- board('ANTENNA ALARM',4.7,2.9,-3.8,-0.3,0.9,setD,'WARNING FLICKS');}
+ board('WATCHMAN GOBY',-3.7,2.8,-3.9,0.32,0.8,setD,'EYES ON GUARD');
+ board('ANTENNA ALARM',3.7,2.75,-4.0,-0.3,0.8,setD,'WARNING FLICKS');}
 // held props — mitten at prop sides (real grip)
-const bubbleModel=new THREE.Group();scene.add(bubbleModel);bubbleModel.userData.hw=0.34;
-{const ring=mesh(new THREE.TorusGeometry(0.34,0.04,9,28),M.metal,0,0,0,bubbleModel);
- const bb=sph(0.3,M.bubble,0,0,0,bubbleModel);bb.castShadow=false;
+const bubbleModel=new THREE.Group();scene.add(bubbleModel);bubbleModel.userData.hw=0.25;
+{const ring=mesh(new THREE.TorusGeometry(0.25,0.035,9,28),M.metal,0,0,0,bubbleModel);
+ const bb=sph(0.22,M.bubble,0,0,0,bubbleModel);bb.castShadow=false;
  sph(0.09,M.flash.clone(),0,0,0,bubbleModel).material.opacity=0.85;
- cyl(0.035,0.045,0.34,M.wood,0,-0.48,0,bubbleModel,9);}
+ cyl(0.035,0.045,0.3,M.wood,0,-0.4,0,bubbleModel,9);}
 const hydrophone=new THREE.Group();scene.add(hydrophone);hydrophone.userData.hw=0.16;
 {cyl(0.09,0.11,0.52,M.dark,0,0.08,0,hydrophone,14);
  cyl(0.115,0.115,0.1,M.metal,0,0.38,0,hydrophone,14);
@@ -355,9 +355,9 @@ const thermometer=new THREE.Group();scene.add(thermometer);thermometer.userData.
  cyl(0.028,0.028,0.44,mat('#d8232a',0.4),0,-0.02,0.025,thermometer,8);
  sph(0.09,mat('#d8232a',0.4),0,-0.3,0.025,thermometer);
  for(let i=0;i<6;i++)box(0.09,0.018,0.012,M.dark,0.1,-0.16+i*0.11,0.0,thermometer);}
-const magnifier=new THREE.Group();scene.add(magnifier);magnifier.userData.hw=0.3;
-{const ring=mesh(new THREE.TorusGeometry(0.3,0.04,9,30),M.gold,0,0.16,0,magnifier);
- const lens=mesh(new THREE.CircleGeometry(0.29,28),M.glass,0,0.16,0,magnifier);lens.castShadow=false;
+const magnifier=new THREE.Group();scene.add(magnifier);magnifier.userData.hw=0.23;
+{const ring=mesh(new THREE.TorusGeometry(0.23,0.035,9,30),M.gold,0,0.14,0,magnifier);
+ const lens=mesh(new THREE.CircleGeometry(0.22,28),M.glass,0,0.14,0,magnifier);lens.castShadow=false;
  cyl(0.04,0.05,0.42,M.wood,0,-0.32,0,magnifier,9);}
 const ruler=new THREE.Group();scene.add(ruler);ruler.userData.hw=0.36;
 {box(0.78,0.16,0.035,mat('#f2cf2c',0.55),0,0,0,ruler);
