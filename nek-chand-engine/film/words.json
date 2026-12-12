@@ -1,0 +1,992 @@
+[
+ {
+  "w": "For",
+  "start": 0.05,
+  "end": 0.43
+ },
+ {
+  "w": "eighteen",
+  "start": 0.43,
+  "end": 0.6
+ },
+ {
+  "w": "years,",
+  "start": 0.6,
+  "end": 0.77
+ },
+ {
+  "w": "I",
+  "start": 0.95,
+  "end": 1.01
+ },
+ {
+  "w": "secretly",
+  "start": 1.01,
+  "end": 1.37
+ },
+ {
+  "w": "built",
+  "start": 1.37,
+  "end": 1.63
+ },
+ {
+  "w": "a",
+  "start": 1.63,
+  "end": 1.75
+ },
+ {
+  "w": "kingdom",
+  "start": 1.75,
+  "end": 1.99
+ },
+ {
+  "w": "from",
+  "start": 1.99,
+  "end": 2.21
+ },
+ {
+  "w": "trash.",
+  "start": 2.21,
+  "end": 2.53
+ },
+ {
+  "w": "Trash,",
+  "start": 2.921,
+  "end": 3.161
+ },
+ {
+  "w": "Nek?",
+  "start": 3.161,
+  "end": 3.401
+ },
+ {
+  "w": "That",
+  "start": 3.621,
+  "end": 3.721
+ },
+ {
+  "w": "is",
+  "start": 3.721,
+  "end": 3.821
+ },
+ {
+  "w": "garbage,",
+  "start": 3.821,
+  "end": 4.261
+ },
+ {
+  "w": "not",
+  "start": 4.521,
+  "end": 4.601
+ },
+ {
+  "w": "a",
+  "start": 4.601,
+  "end": 4.701
+ },
+ {
+  "w": "royal",
+  "start": 4.701,
+  "end": 4.941
+ },
+ {
+  "w": "kingdom.",
+  "start": 4.941,
+  "end": 5.301
+ },
+ {
+  "w": "Because",
+  "start": 5.635,
+  "end": 5.875
+ },
+ {
+  "w": "broken",
+  "start": 5.875,
+  "end": 6.295
+ },
+ {
+  "w": "glass",
+  "start": 6.295,
+  "end": 6.495
+ },
+ {
+  "w": "bangles",
+  "start": 6.495,
+  "end": 6.915
+ },
+ {
+  "w": "and",
+  "start": 6.915,
+  "end": 7.035
+ },
+ {
+  "w": "tiles",
+  "start": 7.035,
+  "end": 7.275
+ },
+ {
+  "w": "became",
+  "start": 7.275,
+  "end": 7.575
+ },
+ {
+  "w": "my",
+  "start": 7.575,
+  "end": 7.755
+ },
+ {
+  "w": "dancers.",
+  "start": 7.755,
+  "end": 8.055
+ },
+ {
+  "w": "Chandigarh,",
+  "start": 8.434,
+  "end": 8.794
+ },
+ {
+  "w": "India.",
+  "start": 8.794,
+  "end": 9.054
+ },
+ {
+  "w": "Nek",
+  "start": 9.294,
+  "end": 9.454
+ },
+ {
+  "w": "Chand",
+  "start": 9.454,
+  "end": 9.714
+ },
+ {
+  "w": "was",
+  "start": 9.714,
+  "end": 9.914
+ },
+ {
+  "w": "a",
+  "start": 9.914,
+  "end": 10.174
+ },
+ {
+  "w": "road",
+  "start": 10.174,
+  "end": 10.334
+ },
+ {
+  "w": "inspector",
+  "start": 10.334,
+  "end": 10.634
+ },
+ {
+  "w": "by",
+  "start": 10.634,
+  "end": 10.814
+ },
+ {
+  "w": "day.",
+  "start": 10.814,
+  "end": 10.994
+ },
+ {
+  "w": "And",
+  "start": 11.253,
+  "end": 11.533
+ },
+ {
+  "w": "after",
+  "start": 11.533,
+  "end": 11.853
+ },
+ {
+  "w": "work,",
+  "start": 11.853,
+  "end": 12.053
+ },
+ {
+  "w": "you",
+  "start": 12.053,
+  "end": 12.253
+ },
+ {
+  "w": "secretly",
+  "start": 12.253,
+  "end": 12.733
+ },
+ {
+  "w": "carried",
+  "start": 12.733,
+  "end": 13.113
+ },
+ {
+  "w": "demolition",
+  "start": 13.113,
+  "end": 13.653
+ },
+ {
+  "w": "rubble",
+  "start": 13.653,
+  "end": 13.933
+ },
+ {
+  "w": "away?",
+  "start": 13.933,
+  "end": 14.053
+ },
+ {
+  "w": "Bottles,",
+  "start": 14.354,
+  "end": 14.794
+ },
+ {
+  "w": "sinks,",
+  "start": 14.934,
+  "end": 15.174
+ },
+ {
+  "w": "broken",
+  "start": 15.414,
+  "end": 15.534
+ },
+ {
+  "w": "ceramics.",
+  "start": 15.534,
+  "end": 15.974
+ },
+ {
+  "w": "The",
+  "start": 16.134,
+  "end": 16.194
+ },
+ {
+  "w": "city",
+  "start": 16.194,
+  "end": 16.334
+ },
+ {
+  "w": "threw",
+  "start": 16.334,
+  "end": 16.534
+ },
+ {
+  "w": "them",
+  "start": 16.534,
+  "end": 16.634
+ },
+ {
+  "w": "away.",
+  "start": 16.634,
+  "end": 16.774
+ },
+ {
+  "w": "He",
+  "start": 17.026,
+  "end": 17.166
+ },
+ {
+  "w": "cycled",
+  "start": 17.166,
+  "end": 17.626
+ },
+ {
+  "w": "into",
+  "start": 17.626,
+  "end": 17.786
+ },
+ {
+  "w": "a",
+  "start": 17.786,
+  "end": 17.946
+ },
+ {
+  "w": "forbidden",
+  "start": 17.946,
+  "end": 18.286
+ },
+ {
+  "w": "forest",
+  "start": 18.286,
+  "end": 18.686
+ },
+ {
+  "w": "beside",
+  "start": 18.686,
+  "end": 19.026
+ },
+ {
+  "w": "Sukhna",
+  "start": 19.026,
+  "end": 19.506
+ },
+ {
+  "w": "Lake.",
+  "start": 19.506,
+  "end": 19.646
+ },
+ {
+  "w": "Forbidden",
+  "start": 19.919,
+  "end": 20.259
+ },
+ {
+  "w": "land?",
+  "start": 20.259,
+  "end": 20.479
+ },
+ {
+  "w": "One",
+  "start": 20.759,
+  "end": 20.859
+ },
+ {
+  "w": "discovery",
+  "start": 20.859,
+  "end": 21.319
+ },
+ {
+  "w": "and",
+  "start": 21.319,
+  "end": 21.559
+ },
+ {
+  "w": "they",
+  "start": 21.559,
+  "end": 21.789
+ },
+ {
+  "w": "demolish",
+  "start": 21.789,
+  "end": 22.019
+ },
+ {
+  "w": "everything!",
+  "start": 22.019,
+  "end": 22.379
+ },
+ {
+  "w": "Then",
+  "start": 22.677,
+  "end": 22.877
+ },
+ {
+  "w": "I",
+  "start": 22.877,
+  "end": 23.097
+ },
+ {
+  "w": "built",
+  "start": 23.097,
+  "end": 23.237
+ },
+ {
+  "w": "faster,",
+  "start": 23.237,
+  "end": 23.597
+ },
+ {
+  "w": "quietly,",
+  "start": 23.797,
+  "end": 24.097
+ },
+ {
+  "w": "before",
+  "start": 24.277,
+  "end": 24.437
+ },
+ {
+  "w": "anyone",
+  "start": 24.437,
+  "end": 24.917
+ },
+ {
+  "w": "noticed",
+  "start": 24.917,
+  "end": 25.177
+ },
+ {
+  "w": "me.",
+  "start": 25.177,
+  "end": 25.397
+ },
+ {
+  "w": "Courtyard",
+  "start": 25.569,
+  "end": 25.869
+ },
+ {
+  "w": "after",
+  "start": 25.869,
+  "end": 26.109
+ },
+ {
+  "w": "courtyard",
+  "start": 26.109,
+  "end": 26.469
+ },
+ {
+  "w": "filled",
+  "start": 26.469,
+  "end": 26.689
+ },
+ {
+  "w": "with",
+  "start": 26.689,
+  "end": 26.869
+ },
+ {
+  "w": "mosaic",
+  "start": 26.869,
+  "end": 27.289
+ },
+ {
+  "w": "people",
+  "start": 27.289,
+  "end": 27.629
+ },
+ {
+  "w": "and",
+  "start": 27.629,
+  "end": 27.829
+ },
+ {
+  "w": "animals.",
+  "start": 27.829,
+  "end": 28.129
+ },
+ {
+  "w": "Hundreds",
+  "start": 28.468,
+  "end": 28.808
+ },
+ {
+  "w": "of",
+  "start": 28.808,
+  "end": 28.988
+ },
+ {
+  "w": "statues,",
+  "start": 28.988,
+  "end": 29.288
+ },
+ {
+  "w": "hidden",
+  "start": 29.288,
+  "end": 29.708
+ },
+ {
+  "w": "behind",
+  "start": 29.708,
+  "end": 29.928
+ },
+ {
+  "w": "trees",
+  "start": 29.928,
+  "end": 30.248
+ },
+ {
+  "w": "for",
+  "start": 30.248,
+  "end": 30.848
+ },
+ {
+  "w": "eighteen",
+  "start": 30.848,
+  "end": 31.018
+ },
+ {
+  "w": "years?",
+  "start": 31.018,
+  "end": 31.188
+ },
+ {
+  "w": "Dancers,",
+  "start": 31.506,
+  "end": 31.866
+ },
+ {
+  "w": "musicians,",
+  "start": 32.046,
+  "end": 32.346
+ },
+ {
+  "w": "peacocks.",
+  "start": 32.626,
+  "end": 33.006
+ },
+ {
+  "w": "Every",
+  "start": 33.226,
+  "end": 33.366
+ },
+ {
+  "w": "broken",
+  "start": 33.366,
+  "end": 33.606
+ },
+ {
+  "w": "piece",
+  "start": 33.606,
+  "end": 33.806
+ },
+ {
+  "w": "belonged",
+  "start": 33.806,
+  "end": 34.026
+ },
+ {
+  "w": "somewhere.",
+  "start": 34.026,
+  "end": 34.326
+ },
+ {
+  "w": "Then",
+  "start": 34.662,
+  "end": 34.882
+ },
+ {
+  "w": "officials",
+  "start": 34.882,
+  "end": 35.302
+ },
+ {
+  "w": "finally",
+  "start": 35.302,
+  "end": 35.662
+ },
+ {
+  "w": "stumbled",
+  "start": 35.662,
+  "end": 35.922
+ },
+ {
+  "w": "into",
+  "start": 35.922,
+  "end": 36.102
+ },
+ {
+  "w": "his",
+  "start": 36.102,
+  "end": 36.282
+ },
+ {
+  "w": "hidden",
+  "start": 36.282,
+  "end": 36.502
+ },
+ {
+  "w": "twelve-acre",
+  "start": 36.502,
+  "end": 37.122
+ },
+ {
+  "w": "kingdom.",
+  "start": 37.122,
+  "end": 37.342
+ },
+ {
+  "w": "Twelve",
+  "start": 37.583,
+  "end": 37.843
+ },
+ {
+  "w": "acres?!",
+  "start": 37.843,
+  "end": 38.243
+ },
+ {
+  "w": "Nek,",
+  "start": 38.583,
+  "end": 38.743
+ },
+ {
+  "w": "this",
+  "start": 38.923,
+  "end": 38.983
+ },
+ {
+  "w": "is",
+  "start": 38.983,
+  "end": 39.123
+ },
+ {
+  "w": "illegal.",
+  "start": 39.123,
+  "end": 39.503
+ },
+ {
+  "w": "Demolish",
+  "start": 39.763,
+  "end": 40.063
+ },
+ {
+  "w": "it",
+  "start": 40.063,
+  "end": 40.183
+ },
+ {
+  "w": "immediately!",
+  "start": 40.183,
+  "end": 40.603
+ },
+ {
+  "w": "Look",
+  "start": 41.071,
+  "end": 41.251
+ },
+ {
+  "w": "closer,",
+  "start": 41.251,
+  "end": 41.571
+ },
+ {
+  "w": "Rao.",
+  "start": 41.691,
+  "end": 41.891
+ },
+ {
+  "w": "Even",
+  "start": 42.071,
+  "end": 42.191
+ },
+ {
+  "w": "the",
+  "start": 42.191,
+  "end": 42.331
+ },
+ {
+  "w": "waterfalls",
+  "start": 42.331,
+  "end": 42.811
+ },
+ {
+  "w": "flow",
+  "start": 42.811,
+  "end": 43.051
+ },
+ {
+  "w": "through",
+  "start": 43.051,
+  "end": 43.251
+ },
+ {
+  "w": "waste.",
+  "start": 43.251,
+  "end": 43.531
+ },
+ {
+  "w": "But",
+  "start": 43.867,
+  "end": 43.987
+ },
+ {
+  "w": "the",
+  "start": 43.987,
+  "end": 44.147
+ },
+ {
+  "w": "public",
+  "start": 44.147,
+  "end": 44.287
+ },
+ {
+  "w": "rallied,",
+  "start": 44.287,
+  "end": 44.667
+ },
+ {
+  "w": "and",
+  "start": 44.667,
+  "end": 44.927
+ },
+ {
+  "w": "the",
+  "start": 44.927,
+  "end": 45.087
+ },
+ {
+  "w": "secret",
+  "start": 45.087,
+  "end": 45.267
+ },
+ {
+  "w": "kingdom",
+  "start": 45.267,
+  "end": 45.487
+ },
+ {
+  "w": "survived.",
+  "start": 45.487,
+  "end": 45.747
+ },
+ {
+  "w": "So",
+  "start": 46.011,
+  "end": 46.171
+ },
+ {
+  "w": "they",
+  "start": 46.171,
+  "end": 46.471
+ },
+ {
+  "w": "gave",
+  "start": 46.471,
+  "end": 46.591
+ },
+ {
+  "w": "you",
+  "start": 46.591,
+  "end": 47.031
+ },
+ {
+  "w": "fifty",
+  "start": 47.031,
+  "end": 47.201
+ },
+ {
+  "w": "workers",
+  "start": 47.201,
+  "end": 47.371
+ },
+ {
+  "w": "instead",
+  "start": 47.371,
+  "end": 47.671
+ },
+ {
+  "w": "of",
+  "start": 47.671,
+  "end": 47.851
+ },
+ {
+  "w": "punishment?",
+  "start": 47.851,
+  "end": 48.131
+ },
+ {
+  "w": "Fifty",
+  "start": 48.448,
+  "end": 48.608
+ },
+ {
+  "w": "helpers,",
+  "start": 48.608,
+  "end": 49.008
+ },
+ {
+  "w": "Rao,",
+  "start": 49.228,
+  "end": 49.388
+ },
+ {
+  "w": "and",
+  "start": 49.628,
+  "end": 49.808
+ },
+ {
+  "w": "permission",
+  "start": 49.808,
+  "end": 50.088
+ },
+ {
+  "w": "to",
+  "start": 50.088,
+  "end": 50.288
+ },
+ {
+  "w": "build",
+  "start": 50.288,
+  "end": 50.428
+ },
+ {
+  "w": "openly",
+  "start": 50.428,
+  "end": 50.788
+ },
+ {
+  "w": "now.",
+  "start": 50.788,
+  "end": 51.048
+ },
+ {
+  "w": "In",
+  "start": 51.226,
+  "end": 51.326
+ },
+ {
+  "w": "nineteen",
+  "start": 51.326,
+  "end": 51.626
+ },
+ {
+  "w": "seventy-six,",
+  "start": 51.626,
+  "end": 51.926
+ },
+ {
+  "w": "the",
+  "start": 52.286,
+  "end": 52.326
+ },
+ {
+  "w": "Rock",
+  "start": 52.326,
+  "end": 52.486
+ },
+ {
+  "w": "Garden",
+  "start": 52.486,
+  "end": 52.726
+ },
+ {
+  "w": "opened",
+  "start": 52.726,
+  "end": 53.046
+ },
+ {
+  "w": "to",
+  "start": 53.046,
+  "end": 53.266
+ },
+ {
+  "w": "everyone.",
+  "start": 53.266,
+  "end": 53.626
+ },
+ {
+  "w": "From",
+  "start": 53.951,
+  "end": 54.171
+ },
+ {
+  "w": "broken",
+  "start": 54.171,
+  "end": 54.531
+ },
+ {
+  "w": "bangles",
+  "start": 54.531,
+  "end": 55.011
+ },
+ {
+  "w": "to",
+  "start": 55.011,
+  "end": 55.171
+ },
+ {
+  "w": "a",
+  "start": 55.171,
+  "end": 55.311
+ },
+ {
+  "w": "kingdom",
+  "start": 55.311,
+  "end": 55.711
+ },
+ {
+  "w": "the",
+  "start": 55.711,
+  "end": 55.911
+ },
+ {
+  "w": "city",
+  "start": 55.911,
+  "end": 56.171
+ },
+ {
+  "w": "protects?",
+  "start": 56.171,
+  "end": 56.431
+ },
+ {
+  "w": "Nothing",
+  "start": 56.84,
+  "end": 57.14
+ },
+ {
+  "w": "was",
+  "start": 57.14,
+  "end": 57.34
+ },
+ {
+  "w": "trash,",
+  "start": 57.34,
+  "end": 57.52
+ },
+ {
+  "w": "Rao.",
+  "start": 57.52,
+  "end": 57.72
+ },
+ {
+  "w": "It",
+  "start": 57.92,
+  "end": 57.98
+ },
+ {
+  "w": "was",
+  "start": 57.98,
+  "end": 58.08
+ },
+ {
+  "w": "a",
+  "start": 58.08,
+  "end": 58.18
+ },
+ {
+  "w": "kingdom",
+  "start": 58.18,
+  "end": 58.54
+ },
+ {
+  "w": "waiting.",
+  "start": 58.54,
+  "end": 58.84
+ },
+ {
+  "w": "Subscribe,",
+  "start": 59.105,
+  "end": 59.405
+ },
+ {
+  "w": "like,",
+  "start": 59.585,
+  "end": 59.685
+ },
+ {
+  "w": "and",
+  "start": 59.685,
+  "end": 59.865
+ },
+ {
+  "w": "share,",
+  "start": 59.865,
+  "end": 60.125
+ },
+ {
+  "w": "the",
+  "start": 60.125,
+  "end": 60.405
+ },
+ {
+  "w": "kingdom",
+  "start": 60.405,
+  "end": 60.665
+ },
+ {
+  "w": "built",
+  "start": 60.665,
+  "end": 60.985
+ },
+ {
+  "w": "from",
+  "start": 60.985,
+  "end": 61.185
+ },
+ {
+  "w": "trash.",
+  "start": 61.185,
+  "end": 61.425
+ }
+]
