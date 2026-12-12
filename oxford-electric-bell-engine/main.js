@@ -25,16 +25,16 @@ const canvas=document.createElement('canvas');canvas.width=WW;canvas.height=HH;d
 const renderer=new THREE.WebGLRenderer({canvas,antialias:false,preserveDrawingBuffer:true});
 renderer.setSize(WW,HH,false);renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-const scene=new THREE.Scene();scene.background=new THREE.Color('#2e2018');
-scene.fog=new THREE.Fog('#3a2a1e',24,80);
+const scene=new THREE.Scene();scene.background=new THREE.Color('#7a5a3c');
+scene.fog=new THREE.Fog('#8a6a4a',30,90);
 const camera=new THREE.PerspectiveCamera(45,WW/HH,0.03,400);
-const hemi=new THREE.HemisphereLight('#bcd2f0','#5c4632',0.85);scene.add(hemi);
-const sun=new THREE.DirectionalLight('#ffd29a',3.4);sun.castShadow=true;
+const hemi=new THREE.HemisphereLight('#d8e6f8','#8a6a4a',1.55);scene.add(hemi);
+const sun=new THREE.DirectionalLight('#ffd29a',4.6);sun.castShadow=true;
 sun.shadow.mapSize.set(1024,1024);sun.shadow.bias=-0.0005;sun.shadow.normalBias=0.02;scene.add(sun,sun.target);
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=1.0;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.55;U.uTeal.value=0.05;
+renderer.toneMappingExposure=1.5;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.55;U.uTeal.value=0.05;
 post.bloomPass.threshold=0.92;post.bloomPass.strength=0.3;
 
 // ---------- faces deadpan ----------
@@ -83,8 +83,8 @@ const texRug=canvasTex(512,256,(g,w,h)=>{g.fillStyle='#7a2430';g.fillRect(0,0,w,
 const texPaper=canvasTex(256,256,(g,w,h)=>{g.fillStyle='#f2e6c8';g.fillRect(0,0,w,h);g.strokeStyle='rgba(120,90,50,.7)';for(let y=34;y<h-16;y+=24){g.beginPath();g.moveTo(22,y);g.lineTo(w-22-rnd()*50,y);g.stroke();}},1,1);
 const mat=(c,r=0.85,m=0,map=null)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m,map});
 const M={wood:mat('#ffffff',0.85,0,texWood),wall:mat('#ffffff',0.95,0,texWall),rug:mat('#ffffff',1,0,texRug),paper:mat('#ffffff',0.9,0,texPaper),
- darkWood:mat('#4a3018',0.85),midWood:mat('#7a5232',0.85),cream:mat('#efe6d0',0.75),sulfur:mat('#e8dcc0',0.8),
- brass:mat('#d9a83a',0.32,0.85),brassDark:mat('#a87a28',0.4,0.8),steel:mat('#9aa2a8',0.35,0.85),
+ darkWood:mat('#6e4a2c',0.85),midWood:mat('#96683e',0.85),cream:mat('#efe6d0',0.75),sulfur:mat('#f4ead2',0.75),
+ brass:mat('#e8b84a',0.38,0.45),brassDark:mat('#c08a30',0.42,0.45),steel:mat('#c8d0d8',0.35,0.5),
  dark:mat('#2e2420',0.9),white:mat('#f6f1e4',0.7),red:mat('#a52a2a',0.7),teal:mat('#1f7a76',0.7),
  glow:new THREE.MeshBasicMaterial({color:'#ffca7a'}),glowCool:new THREE.MeshBasicMaterial({color:'#bcd8f0'})};
 const glassMat=new THREE.MeshPhysicalMaterial({color:'#cfe4ea',roughness:0.08,metalness:0,transparent:true,opacity:0.18,side:THREE.DoubleSide,depthWrite:false});
@@ -107,7 +107,7 @@ function bookRow(parent,x,y,z,n=9,ry=0){const g=new THREE.Group();g.position.set
   box(0.095,0.05,0.305,M.cream,i*0.105-n*0.052,h-0.07,0,g)}return g}
 
 // ---------- APPARATUS persis ref foto ----------
-const APP=new THREE.Group();APP.position.set(0.62,0.98,-1.35);scene.add(APP);
+const APP=new THREE.Group();APP.position.set(0.62,0.98,-1.95);APP.scale.setScalar(0.8);scene.add(APP);
 let ballMesh,speckMesh,cutGroup,domeMesh,plusSign,minusSign;
 {
  cyl(0.66,0.72,0.1,M.darkWood,0,0.05,0,APP,28);                       // alas kayu bundar
@@ -125,7 +125,7 @@ let ballMesh,speckMesh,cutGroup,domeMesh,plusSign,minusSign;
  }
  const arch=mesh(new THREE.TorusGeometry(0.29,0.018,10,28,Math.PI),M.brass,0,1.66,0,APP); // lengkung kawat kuningan
  ballMesh=sph(0.062,M.steel,0,0.36,0.1,APP);                          // bola 4mm diperbesar agar terbaca
- speckMesh=sph(0.03,new THREE.MeshBasicMaterial({color:'#ffe14d'}),0,0.46,0.16,APP);
+ speckMesh=sph(0.018,new THREE.MeshBasicMaterial({color:'#ffe14d'}),0,0.46,0.16,APP);
  const wire=cyl(0.006,0.006,0.62,M.dark,0,0.72,0.1,APP,6);            // benang gantung bola
  // tanda + / - melayang (shot charges)
  const signTex=s=>canvasTex(128,128,(g,w,h)=>{g.clearRect(0,0,w,h);g.font='104px Anton, sans-serif';g.textAlign='center';g.textBaseline='middle';g.lineWidth=14;g.strokeStyle='#000';g.strokeText(s,64,68);g.fillStyle='#ffe14d';g.fillText(s,64,68)});
@@ -142,14 +142,12 @@ let ballMesh,speckMesh,cutGroup,domeMesh,plusSign,minusSign;
  const loop=mesh(new THREE.TorusGeometry(0.13,0.028,10,24),glassMat,0,2.32,0,APP);loop.castShadow=false;
  const rim=mesh(new THREE.TorusGeometry(0.66,0.025,10,36),M.brassDark,0,0.15,0,APP);rim.rotation.x=Math.PI/2;
  // label 1840
- const lab=board('SET UP IN 1840',0,0.02,0.86,0,0.42,APP,'');lab.rotation.x=-0.18;
+ const lab=board('SET UP IN 1840',0,-0.06,0.8,0,0.3,APP,'');lab.rotation.x=-0.18;
 }
 // pedestal meja vitrin
-{box(1.9,0.1,1.5,M.darkWood,0.62,0.93,-1.35);for(const dx of[-0.82,0.82])for(const dz of[-0.62,0.62])box(0.12,0.9,0.12,M.darkWood,0.62+dx,0.45,-1.35+dz);
- box(1.7,0.08,1.3,M.midWood,0.62,0.18,-1.35);
- // lapisan kaca kedua vitrin (shot 13)
- const vit=box(1.86,2.5,1.46,glassMat,0.62,2.2,-1.35);vit.castShadow=false;vit.receiveShadow=false;
- box(1.95,0.09,1.55,M.darkWood,0.62,3.48,-1.35);}
+{box(1.7,0.1,1.3,M.darkWood,0.62,0.93,-1.95);for(const dx of[-0.72,0.72])for(const dz of[-0.52,0.52])box(0.12,0.9,0.12,M.darkWood,0.62+dx,0.45,-1.95+dz);
+ box(1.5,0.08,1.1,M.midWood,0.62,0.18,-1.95);
+ const vitFrame=box(1.74,0.07,1.34,M.brassDark,0.62,3.02,-1.95);}
 
 // screwdriver Student
 const screw=new THREE.Group();scene.add(screw);
@@ -214,7 +212,7 @@ const lab=new THREE.Group();scene.add(lab);
 // kabut kelembapan (shot 16)
 const fogPuffs=[];
 for(let i=0;i<10;i++){const fm=new THREE.MeshStandardMaterial({color:'#d8e4ea',roughness:1,transparent:true,opacity:0});
- const p=sph(0.32+rnd()*0.3,fm,0.62+(rnd()-0.5)*1.8,1.5+rnd()*1.4,-1.35+(rnd()-0.5)*1.2,scene);p.castShadow=false;fogPuffs.push(p)}
+ const p=sph(0.32+rnd()*0.3,fm,0.62+(rnd()-0.5)*1.8,1.5+rnd()*1.4,-1.95+(rnd()-0.5)*1.2,scene);p.castShadow=false;fogPuffs.push(p)}
 
 // ---------- SET C: meja Walker 1840 (x=-30) ----------
 const deskRoom=new THREE.Group();deskRoom.position.x=-30;scene.add(deskRoom);
@@ -234,99 +232,100 @@ const deskRoom=new THREE.Group();deskRoom.position.x=-30;scene.add(deskRoom);
  const rug2=box(6.5,0.04,4.2,M.rug,0,0.02,0.2,deskRoom);rug2.castShadow=false;
 }
 // apparatus kedua di meja Walker (klon visual sederhana)
+const appLight=new THREE.PointLight('#ffca7a',14,9,1.6);appLight.position.set(0.4,2.4,0.6);scene.add(appLight);
 const APP2=APP.clone(true);APP2.position.set(-30.35,1.01,-2.7);APP2.scale.setScalar(0.82);scene.add(APP2);
 
 // ---------- camera + shots (22, satu per baris) ----------
-let focus=V(0,1,0),shadowR=10,bangAt=null,cardAt=null,EXP=1.0,ballAmp=1,showSigns=false,showCut=false,fogAmt=0;
+let focus=V(0,1,0),shadowR=10,bangAt=null,cardAt=null,EXP=1.5,ballAmp=1,showSigns=false,showCut=false,fogAmt=0;
 function look(p,tg,fov=45,roll=0){camera.position.copy(p);camera.up.set(0,1,0);camera.lookAt(tg);if(roll)camera.rotateZ(roll);camera.fov=fov;camera.aspect=WW/HH;camera.updateProjectionMatrix();focus=tg.clone()}
 const SHOTS=[];const shot=(li,fn)=>SHOTS.push({t0:li===0?0:L(li)-0.08,li,fn});
 function prog(t,li){const a=li===0?0:L(li)-0.08,b=li<21?L(li+1)-0.08:DUR;return clamp((t-a)/Math.max(0.1,b-a))}
 function camMove(t,li,pa,pb,ta,tb,fov=44,roll=0){const u=eio(prog(t,li));look(vl(pa,pb,u),vl(ta,tb,u),fov,roll)}
-function hideAll(){ALL.forEach(c=>c.root.visible=false);bangAt=null;cardAt=null;EXP=1.0;ballAmp=1;showSigns=false;showCut=false;fogAmt=0;screw.visible=false}
-function duo(x1,z1,x2,z2,ry1,ry2){place(keeper,x1,z1,ry1);place(student,x2,z2,ry2)}
-const APPP=V(0.62,1.75,-1.35);
+function hideAll(){ALL.forEach(c=>c.root.visible=false);bangAt=null;cardAt=null;EXP=1.5;ballAmp=1;showSigns=false;showCut=false;fogAmt=0;screw.visible=false}
+function duo(x1,z1,x2,z2,0.35,-0.55){place(keeper,x1,z1,0.4);place(student,x2,z2,-0.55)}
+const APPP=V(0.62,1.7,-1.95);
 // 1 HOOK
-shot(0,t=>{hideAll();duo(-0.62,-0.3,1.85,-0.55,0.3,-0.75);idle(keeper,t);idle(student,t);pointAt(keeper,APPP);face(keeper,'grin');face(student,'calm');
+shot(0,t=>{hideAll();duo(-0.62,-0.3,1.85,-0.55,0.35,-0.55);idle(keeper,t);idle(student,t);pointAt(keeper,APPP);face(keeper,'grin');face(student,'calm');
  crowd.slice(0,3).forEach((c,i)=>{place(c,-2.7+i*0.3,-3.2-i*0.7,0.4);idle(c,t);face(c,'calm')});
- camMove(t,0,V(0.1,1.25,3.3),V(-0.05,1.35,2.75),V(0.05,1.5,-0.9),V(0,1.55,-1),46);shadowR=11;cardAt=['SINCE 1840',295,128,'#ffe36b']});
+ camMove(t,0,V(0.15,1.35,3.9),V(0.0,1.42,3.35),V(0.05,1.45,-1.2),V(0.05,1.48,-1.25),47)shadowR=11;cardAt=['SINCE 1840',295,128,'#ffe36b']});
 // 2 Student obeng
-shot(1,t=>{hideAll();duo(-0.85,-1.15,1.05,-0.15,-0.5,2.5);idle(keeper,t);idle(student,t);face(student,'smug');face(keeper,'calm');
+shot(1,t=>{hideAll();duo(-0.85,-1.15,1.05,-0.15,0.35,-0.55);idle(keeper,t);idle(student,t);face(student,'smug');face(keeper,'calm');
  const hp=V(0.45,1.55,-0.75);arm(student,'Left',hp);screw.visible=true;screw.position.copy(hp).add(V(-0.1,0.02,-0.05));screw.rotation.set(0,2.6,0.15);
- camMove(t,1,V(2.5,1.6,2.7),V(2.1,1.55,2.2),V(0.35,1.45,-0.8),V(0.3,1.45,-0.85),43);shadowR=10;bangAt=headC(student).add(V(0.3,0.5,0))});
+ camMove(t,1,V(2.3,1.6,3.4),V(2.0,1.55,2.9),V(0.35,1.45,-1.1),V(0.32,1.45,-1.15),45)shadowR=10;bangAt=headC(student).add(V(0.3,0.5,0))});
 // 3 Keeper tahan obeng (twist+because)
-shot(2,t=>{hideAll();duo(-0.35,-0.25,1.25,-0.35,0.75,-1.15);idle(keeper,t);idle(student,t);face(keeper,'shout');face(student,'wide');
+shot(2,t=>{hideAll();duo(-0.35,-0.25,1.25,-0.35,0.35,-0.55);idle(keeper,t);idle(student,t);face(keeper,'shout');face(student,'wide');
  const hp=V(0.62,1.5,-0.8);arm(student,'Left',hp);arm(keeper,'Right',hp.clone().add(V(-0.08,0.1,0.08)));
  screw.visible=true;screw.position.copy(hp).add(V(0.05,0.05,-0.1));screw.rotation.set(0,2.9,0.5);
- camMove(t,2,V(-1.9,1.55,2.9),V(-1.45,1.5,2.35),V(0.3,1.45,-0.8),V(0.35,1.45,-0.85),44,0.02);shadowR=10;cardAt=['DO NOT OPEN!',310,105,'#ff7a5c']});
+ camMove(t,2,V(-2.1,1.6,3.6),V(-1.75,1.55,3.05),V(0.3,1.45,-1.1),V(0.32,1.45,-1.15),45,0.02)shadowR=10;cardAt=['DO NOT OPEN!',310,105,'#ff7a5c']});
 // 4 Walker 1840 meja
-shot(3,t=>{hideAll();EXP=1.08;place(keeper,-29.15,-1.15,-0.65);idle(keeper,t);face(keeper,'grin');pointAt(keeper,V(-30.35,1.9,-2.7));
+shot(3,t=>{hideAll();EXP=1.58;place(keeper,-29.15,-1.15,0.4);idle(keeper,t);face(keeper,'grin');pointAt(keeper,V(-30.35,1.9,-2.7));
  crowd.slice(0,2).forEach((c,i)=>{place(c,-31.9+i*0.4,-1.5-i*0.6,0.7);idle(c,t);face(c,'calm')});
- camMove(t,3,V(-29.6,2.9,4.6),V(-29.75,2.3,3.2),V(-30.1,1.5,-2.2),V(-30.15,1.55,-2.3),48);shadowR=12;cardAt=['1840',300,140,'#ffe36b']});
+ camMove(t,3,V(-29.7,2.6,3.4),V(-29.85,2.15,2.4),V(-30.1,1.5,-2.2),V(-30.15,1.55,-2.3),48)shadowR=12;cardAt=['1840',300,140,'#ffe36b']});
 // 5 ECU dua lonceng
-shot(4,t=>{hideAll();EXP=0.96;place(student,1.95,-0.35,-1.05);idle(student,t);face(student,'wide');pointAt(student,V(0.62,1.35,-1.35),'Left');
- place(keeper,-0.75,-0.5,0.7);idle(keeper,t);face(keeper,'calm');
- camMove(t,4,V(1.75,1.75,1.15),V(1.45,1.62,0.55),V(0.62,1.38,-1.35),V(0.62,1.36,-1.35),42);shadowR=8;bangAt=headC(student).add(V(0.3,0.5,0))});
+shot(4,t=>{hideAll();EXP=1.42;place(student,1.95,-0.35,-0.55);idle(student,t);face(student,'wide');pointAt(student,V(0.62,1.3,-1.95),'Left');
+ place(keeper,-0.75,-0.5,0.4);idle(keeper,t);face(keeper,'calm');
+ camMove(t,4,V(1.9,1.7,1.5),V(1.65,1.62,1.0),V(0.62,1.32,-1.95),V(0.62,1.3,-1.95),43)shadowR=8;bangAt=headC(student).add(V(0.3,0.5,0))});
 // 6 ECU bola 4mm
-shot(5,t=>{hideAll();EXP=0.96;place(keeper,-0.7,-0.45,0.75);idle(keeper,t);face(keeper,'grin');pointAt(keeper,V(0.62,1.36,-1.2));
- camMove(t,5,V(0.62,1.55,0.75),V(0.62,1.48,0.15),V(0.62,1.36,-1.3),V(0.62,1.35,-1.32),40);shadowR=8;cardAt=['4 MM • 2x / SEC',320,92,'#ffe36b']});
+shot(5,t=>{hideAll();EXP=1.42;place(keeper,-0.7,-0.45,0.4);idle(keeper,t);face(keeper,'grin');pointAt(keeper,V(0.62,1.3,-1.9));
+ camMove(t,5,V(0.62,1.55,1.15),V(0.62,1.48,0.65),V(0.62,1.32,-1.95),V(0.62,1.3,-1.95),41)shadowR=8;cardAt=['4 MM • 2x / SEC',320,92,'#ffe36b']});
 // 7 tilt lonceng->dry pile
-shot(6,t=>{hideAll();EXP=0.97;place(keeper,-0.85,-0.7,0.7);idle(keeper,t);face(keeper,'calm');
- camMove(t,6,V(1.9,1.35,0.9),V(1.75,2.15,0.75),V(0.62,1.35,-1.35),V(0.62,2.15,-1.35),43);shadowR=9});
+shot(6,t=>{hideAll();EXP=0.97;place(keeper,-0.85,-0.7,0.4);idle(keeper,t);face(keeper,'calm');
+ camMove(t,6,V(2.0,1.4,1.3),V(1.85,2.05,1.1),V(0.62,1.35,-1.95),V(0.62,2.0,-1.95),44)shadowR=9});
 // 8 Student candle batteries
-shot(7,t=>{hideAll();duo(-0.75,-0.55,1.7,-0.45,0.65,-0.95);idle(keeper,t);idle(student,t);face(student,'smug');face(keeper,'calm');pointAt(student,V(0.62,2.2,-1.35),'Left');
- camMove(t,7,V(0.2,1.6,3.6),V(0.1,1.55,3.0),V(0.35,1.6,-1),V(0.35,1.62,-1.05),45);shadowR=11;bangAt=headC(student).add(V(0.3,0.5,0))});
+shot(7,t=>{hideAll();duo(-0.75,-0.55,1.7,-0.45,0.35,-0.55);idle(keeper,t);idle(student,t);face(student,'smug');face(keeper,'calm');pointAt(student,V(0.62,2.05,-1.95),'Left');
+ camMove(t,7,V(0.2,1.6,4.1),V(0.1,1.55,3.55),V(0.35,1.55,-1.3),V(0.35,1.57,-1.35),46)shadowR=11;bangAt=headC(student).add(V(0.3,0.5,0))});
 // 9 charges attract/repel
-shot(8,t=>{hideAll();EXP=0.96;showSigns=true;place(keeper,-0.8,-0.5,0.75);idle(keeper,t);face(keeper,'grin');pointAt(keeper,V(0.62,1.4,-1.2));
- camMove(t,8,V(-0.55,1.7,0.65),V(0.15,1.62,0.35),V(0.62,1.45,-1.3),V(0.62,1.43,-1.32),42);shadowR=8});
+shot(8,t=>{hideAll();EXP=1.42;showSigns=true;place(keeper,-0.8,-0.5,0.4);idle(keeper,t);face(keeper,'grin');pointAt(keeper,V(0.62,1.35,-1.9));
+ camMove(t,8,V(-0.7,1.7,1.1),V(0.0,1.62,0.8),V(0.62,1.42,-1.95),V(0.62,1.4,-1.95),43)shadowR=8});
 // 10 speck of charge
-shot(9,t=>{hideAll();EXP=0.94;place(student,1.9,-0.5,-1.0);idle(student,t);face(student,'wide');
- camMove(t,9,V(0.62,1.6,0.55),V(0.62,1.52,0.0),V(0.62,1.4,-1.3),V(0.62,1.38,-1.32),40);shadowR=8;cardAt=['ONE SPECK',320,105,'#ffe36b']});
+shot(9,t=>{hideAll();EXP=1.42;place(student,1.9,-0.5,-0.55);idle(student,t);face(student,'wide');
+ camMove(t,9,V(0.62,1.6,1.0),V(0.62,1.52,0.55),V(0.62,1.38,-1.95),V(0.62,1.36,-1.95),41)shadowR=8;cardAt=['ONE SPECK',320,105,'#ffe36b']});
 // 11 drain almost nothing
-shot(10,t=>{hideAll();duo(-0.7,-0.5,1.65,-0.4,0.6,-1.0);idle(keeper,t);idle(student,t);face(student,'wide');face(keeper,'calm');
- camMove(t,10,V(2.6,1.65,2.9),V(2.25,1.6,2.4),V(0.3,1.55,-0.9),V(0.3,1.55,-0.95),44);shadowR=10;bangAt=headC(student).add(V(0.3,0.5,0))});
+shot(10,t=>{hideAll();duo(-0.7,-0.5,1.65,-0.4,0.35,-0.55);idle(keeper,t);idle(student,t);face(student,'wide');face(keeper,'calm');
+ camMove(t,10,V(2.5,1.65,3.6),V(2.2,1.6,3.1),V(0.3,1.5,-1.2),V(0.3,1.5,-1.25),45)shadowR=10;bangAt=headC(student).add(V(0.3,0.5,0))});
 // 12 ten billion pull-back kalender
-shot(11,t=>{hideAll();EXP=1.04;duo(-0.65,-0.2,1.6,-0.35,0.35,-0.8);idle(keeper,t);idle(student,t);face(keeper,'grin');face(student,'wide');pointAt(keeper,V(3.6,3.1,-5.9));
+shot(11,t=>{hideAll();EXP=1.54;duo(-0.65,-0.2,1.6,-0.35,0.35,-0.55);idle(keeper,t);idle(student,t);face(keeper,'grin');face(student,'wide');pointAt(keeper,V(3.6,3.1,-5.9));
  crowd.forEach((c,i)=>{place(c,-3.6+i*1.25,-3.4-(i%2)*0.8,0.15);idle(c,t);face(c,i%2?'grin':'wide')});
- camMove(t,11,V(0.2,1.9,4.6),V(0.2,2.7,6.6),V(0.3,1.7,-1.6),V(0.3,1.8,-2.2),49);shadowR=14;cardAt=['10 BILLION RINGS',295,105,'#ffe36b']});
+ camMove(t,11,V(0.2,1.95,5.0),V(0.2,2.5,6.2),V(0.3,1.65,-1.8),V(0.3,1.72,-2.1),49)shadowR=14;cardAt=['10 BILLION RINGS',295,105,'#ffe36b']});
 // 13 dua lapis kaca sunyi
-shot(12,t=>{hideAll();EXP=0.98;place(student,1.75,-0.55,-1.15);idle(student,t);face(student,'calm');
+shot(12,t=>{hideAll();EXP=1.42;place(student,1.75,-0.55,-0.55);idle(student,t);face(student,'calm');
  const hp=V(1.55,1.72,-0.95);arm(student,'Left',hp);
- place(keeper,-0.8,-0.6,0.7);idle(keeper,t);face(keeper,'calm');
- camMove(t,12,V(2.7,1.8,1.9),V(2.35,1.72,1.35),V(0.9,1.65,-1.1),V(0.85,1.63,-1.15),43);shadowR=9});
+ place(keeper,-0.8,-0.6,0.4);idle(keeper,t);face(keeper,'calm');
+ camMove(t,12,V(2.6,1.8,2.4),V(2.3,1.72,1.9),V(0.85,1.6,-1.7),V(0.82,1.58,-1.75),44)shadowR=9});
 // 14 hear nothing
-shot(13,t=>{hideAll();duo(-0.85,-0.75,1.05,-0.2,0.55,-2.35);idle(keeper,t);idle(student,t);face(student,'wide');face(keeper,'calm');
+shot(13,t=>{hideAll();duo(-0.85,-0.75,1.05,-0.2,0.35,-0.55);idle(keeper,t);idle(student,t);face(student,'wide');face(keeper,'calm');
  const hp=Lw(student,0.42,1.78,0.1);arm(student,'Left',hp);
- camMove(t,13,V(2.35,1.6,2.5),V(2.0,1.55,2.0),V(0.35,1.5,-0.8),V(0.3,1.5,-0.85),42);shadowR=10;bangAt=headC(student).add(V(0.32,0.55,0));cardAt=['SILENCE?',320,110,'#bcd8f0']});
+ camMove(t,13,V(2.3,1.6,3.3),V(2.0,1.55,2.8),V(0.35,1.48,-1.1),V(0.32,1.48,-1.15),44)shadowR=10;bangAt=headC(student).add(V(0.32,0.55,0));cardAt=['SILENCE?',320,110,'#bcd8f0']});
 // 15 watch the ball
-shot(14,t=>{hideAll();EXP=0.96;place(keeper,-0.65,-0.4,0.8);idle(keeper,t);face(keeper,'grin');pointAt(keeper,V(0.62,1.36,-1.2));
- place(student,1.85,-0.5,-1.05);idle(student,t);face(student,'wide');
- camMove(t,14,V(-0.9,1.6,1.5),V(-0.35,1.52,0.8),V(0.5,1.4,-1.25),V(0.58,1.38,-1.3),42);shadowR=9});
+shot(14,t=>{hideAll();EXP=1.42;place(keeper,-0.65,-0.4,0.4);idle(keeper,t);face(keeper,'grin');pointAt(keeper,V(0.62,1.3,-1.9));
+ place(student,1.85,-0.5,-0.55);idle(student,t);face(student,'wide');
+ camMove(t,14,V(-1.1,1.6,1.9),V(-0.6,1.52,1.3),V(0.5,1.36,-1.9),V(0.58,1.34,-1.95),43)shadowR=9});
 // 16 humidity pause-restart
-shot(15,t=>{hideAll();EXP=0.92;fogAmt=Math.sin(Math.PI*prog(t,15));ballAmp=1-0.85*Math.sin(Math.PI*prog(t,15));
- duo(-0.75,-0.5,1.7,-0.45,0.65,-0.95);idle(keeper,t);idle(student,t);face(student,'wide');face(keeper,'calm');
- camMove(t,15,V(0.15,1.75,3.8),V(0.1,1.7,3.25),V(0.35,1.65,-1.05),V(0.35,1.65,-1.1),45);shadowR=11;cardAt=['HUMIDITY PAUSE',315,92,'#bcd8f0']});
+shot(15,t=>{hideAll();EXP=1.42;fogAmt=Math.sin(Math.PI*prog(t,15));ballAmp=1-0.85*Math.sin(Math.PI*prog(t,15));
+ duo(-0.75,-0.5,1.7,-0.45,0.35,-0.55);idle(keeper,t);idle(student,t);face(student,'wide');face(keeper,'calm');
+ camMove(t,15,V(0.15,1.75,4.2),V(0.1,1.7,3.7),V(0.35,1.6,-1.35),V(0.35,1.6,-1.4),46)shadowR=11;cardAt=['HUMIDITY PAUSE',315,92,'#bcd8f0']});
 // 17 perpetual motion?!
-shot(16,t=>{hideAll();duo(-0.7,-0.55,1.15,-0.3,0.6,-1.35);idle(keeper,t);idle(student,t);face(student,'shout');face(keeper,'calm');wave(student,t);
- camMove(t,16,V(2.5,1.65,3.0),V(2.15,1.6,2.45),V(0.3,1.55,-0.9),V(0.3,1.55,-0.95),44,0.025);shadowR=10;bangAt=headC(student).add(V(0.32,0.55,0));cardAt=['PERPETUAL?!',315,110,'#ff7a5c']});
+shot(16,t=>{hideAll();duo(-0.7,-0.55,1.15,-0.3,0.35,-0.55);idle(keeper,t);idle(student,t);face(student,'shout');face(keeper,'calm');wave(student,t);
+ camMove(t,16,V(2.4,1.65,3.7),V(2.1,1.6,3.15),V(0.3,1.5,-1.2),V(0.3,1.5,-1.25),45,0.025)shadowR=10;bangAt=headC(student).add(V(0.32,0.55,0));cardAt=['PERPETUAL?!',315,110,'#ff7a5c']});
 // 18 charge run out
-shot(17,t=>{hideAll();EXP=0.94;ballAmp=lerp(1,0.45,eio(prog(t,17)));place(keeper,-0.7,-0.45,0.75);idle(keeper,t);face(keeper,'calm');pointAt(keeper,V(0.91,2.15,-1.35));
- place(student,1.85,-0.55,-1.05);idle(student,t);face(student,'wide');
- camMove(t,17,V(1.8,2.0,1.2),V(1.55,1.95,0.7),V(0.7,1.95,-1.35),V(0.72,1.92,-1.35),42);shadowR=9});
+shot(17,t=>{hideAll();EXP=1.42;ballAmp=lerp(1,0.45,eio(prog(t,17)));place(keeper,-0.7,-0.45,0.4);idle(keeper,t);face(keeper,'calm');pointAt(keeper,V(0.85,2.0,-1.95));
+ place(student,1.85,-0.55,-0.55);idle(student,t);face(student,'wide');
+ camMove(t,17,V(1.9,1.95,1.6),V(1.65,1.9,1.1),V(0.7,1.85,-1.95),V(0.72,1.82,-1.95),43)shadowR=9});
 // 19 cutaway foil+paper probably
-shot(18,t=>{hideAll();EXP=0.96;showCut=true;place(keeper,-0.85,-0.6,0.7);idle(keeper,t);face(keeper,'calm');
- camMove(t,18,V(1.85,2.25,0.95),V(1.6,2.18,0.5),V(0.8,2.12,-1.35),V(0.82,2.1,-1.35),42);shadowR=9;cardAt=['PROBABLY: FOIL + PAPER',330,78,'#ffe36b']});
+shot(18,t=>{hideAll();EXP=1.42;showCut=true;place(keeper,-0.85,-0.6,0.4);idle(keeper,t);face(keeper,'calm');
+ camMove(t,18,V(1.95,2.15,1.35),V(1.7,2.08,0.9),V(0.8,2.0,-1.95),V(0.82,1.98,-1.95),43)shadowR=9;cardAt=['PROBABLY: FOIL + PAPER',330,78,'#ffe36b']});
 // 20 obeng turun
-shot(19,t=>{hideAll();duo(-0.65,-0.45,1.45,-0.35,0.6,-1.1);idle(keeper,t);idle(student,t);face(student,'calm');face(keeper,'calm');
+shot(19,t=>{hideAll();duo(-0.65,-0.45,1.45,-0.35,0.35,-0.55);idle(keeper,t);idle(student,t);face(student,'calm');face(keeper,'calm');
  const u=eio(prog(t,19)),hp=V(lerp(0.85,1.25,u),lerp(1.5,0.85,u),-0.75);arm(student,'Left',hp);
  screw.visible=true;screw.position.copy(hp).add(V(-0.05,-0.05,0));screw.rotation.set(0,2.7,lerp(0.2,1.1,u));
- camMove(t,19,V(-2.0,1.6,3.1),V(-1.6,1.55,2.55),V(0.3,1.5,-0.85),V(0.32,1.5,-0.9),44);shadowR=10});
+ camMove(t,19,V(-2.1,1.6,3.8),V(-1.75,1.55,3.25),V(0.3,1.48,-1.15),V(0.32,1.48,-1.2),45)shadowR=10});
 // 21 hero callback
-shot(20,t=>{hideAll();duo(-0.55,-0.3,1.7,-0.5,0.35,-0.85);idle(keeper,t);idle(student,t);face(keeper,'grin');face(student,'grin');pointAt(keeper,APPP);
- camMove(t,20,V(0.05,1.05,3.25),V(-0.05,1.18,2.7),V(0.1,1.55,-0.95),V(0.05,1.6,-1.0),46);shadowR=11;cardAt=['WHEN IT STOPS…',310,100,'#ffe36b']});
+shot(20,t=>{hideAll();duo(-0.55,-0.3,1.7,-0.5,0.35,-0.55);idle(keeper,t);idle(student,t);face(keeper,'grin');face(student,'grin');pointAt(keeper,APPP);
+ camMove(t,20,V(0.05,1.15,3.85),V(-0.05,1.28,3.3),V(0.1,1.5,-1.25),V(0.05,1.54,-1.3),47)shadowR=11;cardAt=['WHEN IT STOPS…',310,100,'#ffe36b']});
 // 22 payoff CTA
-shot(21,t=>{hideAll();EXP=1.04;duo(-0.65,0.15,1.55,-0.1,0.25,-0.7);idle(keeper,t);idle(student,t);face(keeper,'grin');face(student,'grin');wave(keeper,t);wave(student,t);
+shot(21,t=>{hideAll();EXP=1.54;duo(-0.65,0.15,1.55,-0.1,0.35,-0.55);idle(keeper,t);idle(student,t);face(keeper,'grin');face(student,'grin');wave(keeper,t);wave(student,t);
  crowd.forEach((c,i)=>{place(c,-3.7+i*1.3,-2.6-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');wave(c,t+i*0.22)});
- camMove(t,21,V(0.2,1.9,5.2),V(0.2,2.8,7.4),V(0.3,1.65,-1.7),V(0.3,1.75,-2.3),49);shadowR=14;cardAt=['THE BELL NOBODY OPENS',300,84,'#ffe36b']});
+ camMove(t,21,V(0.2,1.95,5.4),V(0.2,2.55,6.8),V(0.3,1.6,-1.9),V(0.3,1.68,-2.2),49)shadowR=14;cardAt=['THE BELL NOBODY OPENS',300,84,'#ffe36b']});
 
 // ---------- overlay caption Anton ----------
 const out2=document.createElement('canvas');out2.width=WW;out2.height=HH;const og=out2.getContext('2d');
