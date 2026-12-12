@@ -56,7 +56,7 @@ const FT={};for(const k in FACES)FT[k]=SR.faceTex(big(FACES[k]),false,true);
 const face=(c,m)=>{c.faceMesh.material.map=FT[m]||FT.calm};
 
 // ---------- cast gaya baru ----------
-const base={headCol:'#ffffff',headR:0.3,bodyW:0.82,headInk:0.004,headInkClean:true,capBack:true,inkPx:4.5,headLift:0.78,headFwd:0.55,flatHead:true,bodyInk:0.02,headShape:'rround',roundBottom:true,limbK:1.45,head:'ball',face:()=>{},rick:true,shoe:'#111',sole:'#111',armCol:'#3a2418',legCol:'#2b2230',shoeCol:'#3a2b26',flatCloth:true,noodle:true,mitten:true};
+const base={headCol:'#ffffff',headR:0.3,bodyW:0.82,headInk:0.004,headInkClean:true,capBack:true,inkPx:4.5,headLift:0.78,headFwd:0.55,flatHead:true,bodyInk:0.02,headShape:'rround',roundBottom:true,limbK:1.22,head:'ball',face:()=>{},rick:true,shoe:'#111',sole:'#111',armCol:'#3a2418',legCol:'#4a3049',shoeCol:'#3a2b26',flatCloth:true,noodle:true,mitten:true};
 const nek=SR.build({...base,jacket:'#ee7a10',jacket2:'#b85a08',style:'tunic',details:['buttons','belt'],btn:'#6a3208',beltCol:'#3a2416',pattern:['plaid','#c95f06'],hat:'cap',hatCol:'#e43a2a'});
 const rao=SR.build({...base,jacket:'#f6efe0',jacket2:'#8a5634',style:'tunic',details:['tie','vestBtn','hanky','belt'],tieCol:'#1d3c8f',beltCol:'#3a2416',pattern:['vest','#5e3a22'],hat:'boonie',hatCol:'#6b7a4a'});
 const CROWDDEF=[['#2fb3a6','#1f8379',['buttons']],['#e5483a','#b02e24',['belt']],['#f2cf2c','#c9a516',['collar']],['#6cc04a','#4a9431',['buttons']],['#9a6ad6','#6e46a6',['sash']],['#3f8de0','#2a65a8',['buttons']]];
@@ -239,8 +239,8 @@ const forest=new THREE.Group();forest.position.x=-40;scene.add(forest);
 {const gnd=mesh(new THREE.CircleGeometry(32,36),M.ground,0,-0.02,0,forest);gnd.rotation.x=-Math.PI/2;gnd.castShadow=false;
  const path=box(2.6,0.07,24,mat('#a8895c',1),0,0.02,-2,forest);path.castShadow=false;
  const lake=cyl(6.5,6.5,0.14,new THREE.MeshStandardMaterial({color:'#4a96c4',roughness:0.15,transparent:true,opacity:0.92}),-10.5,0.05,-9,forest,30);
- for(let i=0;i<30;i++){const x=(rnd()<0.5?-1:1)*(3.4+rnd()*9),z=-13+rnd()*22;tree(x,z,1.0+rnd()*1.1,forest)}
- tree(-3.2,-6,1.5,forest);tree(3.4,-5,1.45,forest);tree(-3.6,2.5,1.3,forest);tree(3.8,3,1.35,forest);
+ for(let i=0;i<30;i++){const sd=rnd()<0.5?-1:1;const x=sd<0?-(3.4+rnd()*9):(5.6+rnd()*7),z=-13+rnd()*22;tree(x,z,1.0+rnd()*1.1,forest)}
+ tree(-3.2,-6,1.5,forest);tree(5.4,-5,1.45,forest);tree(-3.6,2.5,1.3,forest);tree(5.8,4.5,1.35,forest);
  grassPatch(0,0,340,17,forest);
  for(let i=0;i<20;i++){const r=mesh(new THREE.DodecahedronGeometry(0.2+rnd()*0.45),M.rock,(rnd()<0.5?-1:1)*(2.2+rnd()*6),0.2,-10+rnd()*18,forest);r.rotation.set(rnd()*3,rnd()*3,0)}
  // dinding awal kerajaan di gorge + patung pertama
@@ -356,12 +356,12 @@ shot(7,t=>{hideAll();EXP=1.55;HEMI=1.85;duo(-38.6,-3.6,-37.2,-2.2,0.9,-2.3);idle
  camMove(t,7,V(-35.2,1.8,1.6),V(-35.7,1.65,0.6),V(-38.2,1.3,-3.2),V(-38.0,1.3,-3.1),44,0.03);shadowR=10;bangAt=headC(rao).add(V(0.3,0.55,0))});
 // 9 Nek menyusun tile
 shot(8,t=>{hideAll();EXP=1.45;HEMI=1.7;place(nek,-37.15,-4.9,0.55);idle(nek,t);face(nek,'grin');
- const tp=V(-36.9,1.24+Math.sin(t*4)*0.04,-5.45);
+ const tp=V(-36.72,1.22+Math.sin(t*4)*0.04,-4.5);
  arm(nek,'Left',tp.clone().add(V(0.17,-0.1,0.06)),dirW(nek,1,-0.5,0));arm(nek,'Right',tp.clone().add(V(-0.17,-0.1,0.06)),dirW(nek,-1,-0.5,0));
  if(!window.__tile){window.__tile=box(0.42,0.05,0.42,mat('#2fb3a6',0.45),0,0,0,scene)}
  window.__tile.visible=true;window.__tile.position.copy(tp).add(V(0,0.09,-0.04));window.__tile.rotation.set(0.4,0.5,0.1);
  place(rao,-39.3,-2.6,1.15);idle(rao,t);face(rao,'calm');
- camMove(t,8,V(-34.6,1.75,-1.7),V(-35.1,1.7,-2.6),V(-37.3,1.25,-5.0),V(-37.25,1.3,-5.1),42);shadowR=10});
+ camMove(t,8,V(-34.2,2.0,-0.9),V(-34.7,1.9,-1.8),V(-37.2,1.2,-4.95),V(-37.15,1.25,-5.0),42);shadowR=10});
 // 10 reveal courtyard crane
 shot(9,t=>{hideAll();EXP=0.66;if(window.__tile)window.__tile.visible=false;duo(-0.6,0.7,0.8,0.2,0.2,-0.4);idle(nek,t);idle(rao,t);face(nek,'grin');face(rao,'wide');pointAt(nek,V(0,2.2,-7));
  camMove(t,9,V(0,2.2,8.6),V(0,5.2,10.5),V(0,1.3,-3.4),V(0,1.2,-4.2),50);shadowR=15});
@@ -380,11 +380,11 @@ shot(12,t=>{hideAll();EXP=0.6;duo(-1.7,-1.2,0.7,-0.5,0.8,-0.85);idle(nek,t);idle
 shot(13,t=>{hideAll();EXP=0.62;duo(-0.95,-1.5,0.5,-0.45,-0.55,2.7);idle(nek,t);idle(rao,t);face(rao,'shout');face(nek,'calm');pointAt(rao,V(-0.95,1.3,-1.5),'Left');
  camMove(t,13,V(1.85,1.55,2.3),V(1.45,1.5,1.75),V(0.05,1.35,-0.9),V(-0.05,1.35,-1),40,0.02);shadowR=9;bangAt=headC(rao).add(V(0.32,0.55,0));cardAt=['DEMOLISH?!',320,105,'#ff7a5c']});
 // 15 air terjun tilt
-shot(14,t=>{hideAll();EXP=1.28;HEMI=1.35;place(nek,2.7,-3.1,0.75);idle(nek,t);face(nek,'grin');pointAt(nek,V(5.2,2.6,-6.9));
+shot(14,t=>{hideAll();EXP=1.45;HEMI=1.45;place(nek,2.7,-3.1,0.75);idle(nek,t);face(nek,'grin');pointAt(nek,V(5.2,2.6,-6.9));
  place(rao,1.15,-2.2,-0.9);idle(rao,t);face(rao,'wide');
  camMove(t,14,V(0.7,3.2,2.9),V(1.2,1.6,2.4),V(4.4,2.6,-6.4),V(3.9,1.6,-4.8),48);shadowR=12});
 // 16 publik amfiteater
-shot(15,t=>{hideAll();EXP=0.6;HEMI=0.9;duo(0.4,-0.8,1.7,-1.5,-0.3,-0.8);idle(nek,t);idle(rao,t);face(nek,'grin');face(rao,'wide');wave(nek,t);
+shot(15,t=>{hideAll();EXP=0.52;HEMI=0.9;duo(0.4,-0.8,1.7,-1.5,-0.3,-0.8);idle(nek,t);idle(rao,t);face(nek,'grin');face(rao,'wide');wave(nek,t);
  crowd.forEach((c,i)=>{place(c,-5.9+i*0.95,0.65-(i%2)*0.75,0.15);idle(c,t);face(c,i%2?'grin':'wide');wave(c,t+i*0.2)});
  camMove(t,15,V(-0.6,2.4,7.8),V(-0.2,3.4,9.6),V(-1.2,1.2,-1.6),V(-0.8,1.2,-2.2),50);shadowR=14});
 // 17 fifty workers?
