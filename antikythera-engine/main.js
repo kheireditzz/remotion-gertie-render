@@ -8,7 +8,7 @@ import { makePost } from './post.js';
 const Q=new URLSearchParams(location.search);
 const WW=+(Q.get('w')||540),HH=+(Q.get('h')||960);
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)};
-const eio=x=>{x=clamp(x);return x<0.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const eio=x=>{x=clamp(x);const c=x<0.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;return 0.84*c+0.16*x}; // anti-plateau 13Des02:38: turunan min 0.16, kamera tidak diam sedikit pun
 const lerp=(a,b,k)=>a+(b-a)*k,V=(x,y,z)=>new THREE.Vector3(x,y,z),vl=(a,b,k)=>a.clone().lerp(b,k);
 {const f=new FontFace('Anton','url(./film/Anton.ttf)');await f.load();document.fonts.add(f);}
 const getJ=async u=>{const r=await fetch(u);return r.json()};
@@ -224,7 +224,7 @@ const shop=new THREE.Group();shop.position.x=-40;scene.add(shop);
 }
 // camera + shots
 let focus=V(0,1,0),shadowR=10,bangAt=null,cardAt=null;
-function look(p,tg,fov=45,roll=0){camera.position.copy(p);camera.up.set(0,1,0);camera.lookAt(tg);if(roll)camera.rotateZ(roll);camera.fov=fov;camera.aspect=WW/HH;camera.updateProjectionMatrix();focus=tg.clone()}
+function look(p,tg,fov=45,roll=0){window.__roll=roll;camera.position.copy(p);camera.up.set(0,1,0);camera.lookAt(tg);if(roll)camera.rotateZ(roll);camera.fov=fov;camera.aspect=WW/HH;camera.updateProjectionMatrix();focus=tg.clone()}
 const SHOTS=[];const shot=(li,fn)=>SHOTS.push({t0:li===0?0:L(li)-0.08,li,fn});
 function prog(t,li){const a=li===0?0:L(li)-0.08,b=li<21?L(li+1)-0.08:DUR;return clamp((t-a)/Math.max(0.1,b-a))}
 function camMove(t,li,pa,pb,ta,tb,fov=44,roll=0){const u=eio(prog(t,li));look(vl(pa,pb,u),vl(ta,tb,u),fov,roll)}
@@ -266,15 +266,17 @@ function director(t, li){
     pos.y = lerp(pos.y, 0.95, 0.62); setCam(pos, 40); dof(pos, 0.0016);
   } else if(SNAP.includes(li)){ // ECU snap-zoom pada aksi (expo-out, lalu creep)
     const snap = u<0.16 ? lerp(1.24, 0.84, 1-Math.pow(1-u/0.16,3))
-                        : 0.84 + 0.05*eio((u-0.16)/0.84);
+                        : 0.84 + 0.05*eu;
     const pos = focus.clone().add(dir.multiplyScalar(lerp(1.04, 0.95, eu)));
     setCam(pos, camera.fov*snap); dof(pos, 0.0013);
-  } else if(WHIP.includes(li)){ // whip-pan antar reaksi: hold, whip 0,28dtk + roll, hold
+  } else if(WHIP.includes(li)){ // whip-pan antar reaksi: creep push/orbit, whip 0,28dtk + roll, creep (TANPA hold statis)
     const dur = (li<21 ? L(li+1) : DUR) - L(li);
     const w0 = 0.46, w1 = w0 + 0.28/Math.max(dur, 0.5);
-    const w = clamp((u-w0)/(w1-w0)), we = w*w*(3-2*w);
-    setCam(camera.position.clone(), camera.fov, Math.sin(Math.PI*we)*0.045);
-    camera.rotateY(-0.115*(1-we));
+    const w = clamp((u-w0)/(w1-w0)), we = eio(w);
+    const pos = focus.clone().add(dir.multiplyScalar(lerp(1.07, 0.93, eu)));
+    pos.x += Math.sin(eu*Math.PI)*0.14; pos.y += eu*0.08;
+    setCam(pos, camera.fov*lerp(1.03, 0.97, eu), Math.sin(Math.PI*we)*0.045 + lerp(-0.012, 0.012, eu));
+    camera.rotateY(-0.115*(1-we) - 0.04*(1-eu));
   } else if(li===DOLLY){ // dolly-zoom (vertigo) + dutch tilt momen 'oh no'
     const pos = focus.clone().add(dir.multiplyScalar(lerp(0.9, 1.24, eu)));
     setCam(pos, lerp(54, 37, eu), lerp(0, 0.065, eu));
@@ -284,6 +286,65 @@ function director(t, li){
   }
   updateBlobs();
 }
+
+// ---- PERBAIKAN 13 Des 2026 02:38 WIB: pembicara dialog BESAR/JELAS medium-closeup + kamera gerak terus ----
+// Shot plan asli tetap (arah kamera, urutan skill crane/hero/OTS/ECU snap/whip/dolly dipertahankan);
+// layer ini hanya menempatkan kamera pada jarak medium-closeup pembicara di sepanjang arah shot itu,
+// target 82% pembicara + 18% fokus asli (konteks/prop tetap masuk), push-in creeping sepanjang shot.
+const CHARMAP={ elias:elias, cur:cur };
+function dialogueFrame(t, li){
+  const sp = SPEAKER[li]; if(sp==='narr') return;
+  const c = CHARMAP[sp]; if(!c || !c.root.visible) return;
+  const u = prog(t, li), eu = eio(u);
+  const center = V(c.root.position.x, 1.78*0.52, c.root.position.z);
+  const dir = camera.position.clone().sub(center);
+  if(dir.lengthSq() < 0.01) dir.set(0, 0.25, 1);
+  dir.normalize();
+  // condongkan ke arah hadap pembicara: wajah + lip-sync terbaca (bukan profil/punggung), sisi shot tetap terasa
+  const front = dirW(c, 0, 0, 1); front.y = 0; front.normalize();
+  dir.multiplyScalar(0.52).add(front.multiplyScalar(0.72)); dir.normalize();
+  // jaga sudut vertikal wajar (low-angle hero tetap, crane tidak jadi top-down saat dialog)
+  dir.y = Math.max(-0.22, Math.min(0.42, dir.y)); dir.normalize();
+  const fov = camera.fov;
+  const dist = (1.78 / (0.60 * 2 * Math.tan(fov*Math.PI/360))) * lerp(1.05, 0.94, eu);
+  const pos = center.clone().add(dir.multiplyScalar(dist));
+  pos.y = Math.max(0.72, pos.y);
+  const tg = center.clone().lerp(focus, 0.12); tg.y = center.y + (focus.y-center.y)*0.12;
+  const off = tg.clone().sub(center); off.y = 0;
+  if(off.length() > 0.32){ off.setLength(0.32); tg.x = center.x + off.x; tg.z = center.z + off.z; } // wajah tidak terdorong ke tepi
+  const roll = window.__roll || 0;
+  __lookOrig(pos, tg, fov, roll);
+  if(post.bokeh.enabled) post.bokeh.uniforms.focus.value = pos.distanceTo(tg);
+}
+// audit gerbang ukur: profil kamera + ukuran pembicara terproyeksi (dipakai probe, bukan render)
+function auditState(t, li){
+  camera.updateMatrixWorld(true);
+  const sp = SPEAKER[li], c = CHARMAP[sp];
+  let speaker = null;
+  if(c && c.root.visible){
+    c.root.updateMatrixWorld(true);
+    const hb = new THREE.Box3().setFromObject(c.head);
+    const hc = hb.getCenter(new THREE.Vector3());
+    const radius = Math.min(0.34, (hb.max.x-hb.min.x)/2) * c.root.scale.x / 0.88;
+    const right = V(1,0,0).applyQuaternion(camera.quaternion);
+    const up = V(0,1,0).applyQuaternion(camera.quaternion);
+    const corners = [hc.clone().addScaledVector(right,-radius), hc.clone().addScaledVector(right,radius),
+                     hc.clone().addScaledVector(up,-radius), hc.clone().addScaledVector(up,radius)]
+                    .map(p=>p.project(camera));
+    const xs = corners.map(p=>p.x), ys = corners.map(p=>p.y);
+    const headTop = V(c.root.position.x, hb.max.y, c.root.position.z).project(camera);
+    const feet = V(c.root.position.x, c.root.position.y, c.root.position.z).project(camera);
+    speaker = { name: sp,
+      body_pct: Math.abs(feet.y-headTop.y)/2*100,
+      face_width_pct: (Math.max(...xs)-Math.min(...xs))/2*100,
+      head_ndc: {x_min:Math.min(...xs), x_max:Math.max(...xs), y_min:Math.min(...ys), y_max:Math.max(...ys)},
+      feet_ndc_y: feet.y };
+  }
+  return { t, li, speaker_name: sp, speaker,
+    cam: camera.position.toArray(), focus: focus.toArray(), fov: camera.fov,
+    quat: camera.quaternion.toArray(), roll: window.__roll || 0 };
+}
+
 function hideAll(){ALL.forEach(c=>c.root.visible=false);bangAt=null;cardAt=null}
 function duo(x1,z1,x2,z2,ry1,ry2){place(elias,x1,z1,ry1);place(cur,x2,z2,ry2)}
 shot(0,t=>{hideAll();duo(-0.95,-0.2,1.35,-1.3,0.35,-0.65);idle(elias,t);idle(cur,t);pointAt(elias,V(-0.55,1.9,-2.25));face(elias,'grin');face(cur,'calm');
@@ -299,12 +360,12 @@ shot(3,t=>{hideAll();duo(38.6,0.9,40.9,0.1,0.55,-0.75);idle(elias,t);idle(cur,t)
  camMove(t,3,V(40.2,3.0,7.4),V(40.1,2.3,5.7),V(40,1.2,-2.4),V(40,1.25,-2.6),50);shadowR=14});
 shot(4,t=>{hideAll();duo(-1.3,-0.9,0.75,-0.4,0.55,-0.85);idle(elias,t);idle(cur,t);face(cur,'smug');face(elias,'calm');wave(cur,t);
  camMove(t,4,V(-2.4,1.7,3.4),V(-1.9,1.6,2.8),V(0,1.45,-1.4),V(-0.1,1.45,-1.5),44);shadowR=10});
-shot(5,t=>{hideAll();place(elias,0.66,-1.08,-2.6);idle(elias,t);face(elias,'grin');
+shot(5,t=>{hideAll();place(elias,0.82,-1.02,-2.2);idle(elias,t);face(elias,'grin');
  const a=t*1.4,gy=-0.26*Math.cos(a)-0.16*Math.sin(a),gz=-0.26*Math.sin(a)+0.16*Math.cos(a);
  const cp=V(1.04,0.9+gy,0.1+gz).multiplyScalar(0.88).applyAxisAngle(V(0,1,0),-0.55).add(V(-0.45,1.0,-2.3));
- arm(elias,'Right',cp,dirW(elias,-1,-0.4,0.2));arm(elias,'Left',V(0.25,1.12,-1.32));
+ arm(elias,'Right',cp,dirW(elias,-1,-0.4,0.2));arm(elias,'Left',V(0.45,1.12,-1.25));
  place(cur,-1.9,-1.3,0.7);idle(cur,t);face(cur,'wide');
- camMove(t,5,V(3.3,1.85,1.7),V(2.95,1.78,1.15),V(0.1,1.3,-1.5),V(0.05,1.32,-1.55),42);shadowR=8});
+ camMove(t,5,V(4.3,1.9,-1.55),V(3.95,1.85,-1.5),V(0.3,1.35,-1.6),V(0.25,1.37,-1.62),42);shadowR=8});
 shot(6,t=>{hideAll();duo(-41.7,-0.7,-38.6,-1.1,0.6,-0.7);idle(elias,t);idle(cur,t);face(elias,'grin');face(cur,'wide');pointAt(elias,V(-40,2.2,-2.7));
  crowd.slice(0,4).forEach((c,i)=>{place(c,-43.2+i*1.6,-4.6-(i%2)*0.7,0.25);idle(c,t);face(c,'calm')});
  camMove(t,6,V(-40,2.9,7.2),V(-40,2.3,5.6),V(-40,1.5,-2.4),V(-40,1.55,-2.6),50);shadowR=14});
@@ -360,10 +421,10 @@ function cardDraw(t){if(!cardAt)return;const[text,y,sz,colr]=cardAt;const S=WW/1
 function bangDraw(t){if(!bangAt)return;const p=bangAt.clone().project(camera);if(p.z>1)return;const x=(p.x+1)/2*WW,y=(1-p.y)/2*HH,S=WW/1080,s=1+0.08*Math.sin(t*30);
  og.save();og.translate(x,y);og.scale(S*s,S*s);og.font='120px Anton, sans-serif';og.textAlign='center';og.textBaseline='middle';og.lineWidth=18;og.strokeStyle='#000';og.strokeText('!',0,0);og.fillStyle='#ffe14d';og.fillText('!',0,0);og.restore()}
 function render(t){
- let i=0;for(let k=0;k<SHOTS.length;k++)if(t>=SHOTS[k].t0)i=k;SHOTS[i].fn(t);director(t,i);
+ let i=0;for(let k=0;k<SHOTS.length;k++)if(t>=SHOTS[k].t0)i=k;SHOTS[i].fn(t);director(t,i);dialogueFrame(t,i);if(window.__auditOnly){window.__lastAudit=auditState(t,i);return ''}
  const li=lineAt(t),sp=SPEAKER[li];
  if(talking(li,t)){if(sp==='elias'&&elias.root.visible)face(elias,'talk');if(sp==='cur'&&cur.root.visible)face(cur,'talk')}
- ALL.forEach(c=>{if(c.root.visible)SR.updateLimbs(c)});
+ ALL.forEach(c=>SR.updateLimbs(c)); /*PERBAIKAN 13Des: noodle tube karakter tersembunyi harus ikut hilang*/
  animGears.forEach(o=>{if(o.axis==='x')o.g.rotation.x=t*o.speed;else o.g.rotation.z=t*o.speed});
  animPtr.forEach(o=>{o.g.rotation.z=-t*o.speed});
  bubbles.forEach(o=>{o.b.position.y=0.3+((o.y0+t*o.sp)%6.2)});
