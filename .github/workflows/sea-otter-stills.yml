@@ -1,0 +1,25 @@
+name: Probe Otter Stills 243
+on:
+  workflow_dispatch:
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: sea-otter-engine/package-lock.json
+      - name: Install + stills
+        working-directory: sea-otter-engine
+        run: |
+          npm ci --no-audit --no-fund
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          timeout 1200 node render.cjs out/still.mp4 540 960 30 1.15 3.47 6.14 8.98 11.41 13.64 15.95 18.20 20.51 22.93 25.43 28.07 30.65 33.11 35.56 37.92 40.14 42.50 45.21 47.85 50.43 53.03 55.52 58.23 61.08 63.83 66.56 69.34 71.83 74.33 76.90 79.02 81.41 84.30 87.25 90.29
+          ls -lh out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sea-otter-stills
+          path: sea-otter-engine/out/still-*.jpg
+          retention-days: 2
