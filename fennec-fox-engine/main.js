@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.50;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.54;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -211,7 +211,7 @@ function duneFloor(parent){
   const crest=sph(3.2,MM.sand3,dx+1.2,0.85*ds,dz+0.6,parent);crest.scale.set(1.4*ds,0.2*ds,0.5);crest.castShadow=false}
  for(let i=0;i<22;i++)grassTuft(parent,-11+rnd()*22,-1.5-rnd()*8,0.75+rnd()*0.7);
  for(let i=0;i<10;i++){const r=sph(0.18+rnd()*0.3,i%2?MM.rock:MM.rock2,-10+rnd()*20,0.05,-2-rnd()*7,parent);r.scale.y=0.6}
- for(let i=0;i<8;i++){const sh=sph(0.32+rnd()*0.25,i%2?MM.shrub:MM.shrub2,-10+rnd()*20,0.22,-3.5-rnd()*6,parent);sh.scale.y=0.62}
+ for(let i=0;i<8;i++){const sh=sph(0.22+rnd()*0.16,i%2?MM.shrub:MM.shrub2,-10+rnd()*20,0.14,-3.5-rnd()*6,parent);sh.scale.y=0.55}
  // camp crates + water bottle (research camp, grip-scale props)
  for(const dx of[-6.4,-5.6]){box(0.72,0.72,0.72,MM.wood2,dx,0.38,-0.7,parent);box(0.76,0.1,0.76,MM.wood,dx,0.78,-0.7,parent)}
  for(const dx of[5.9,6.6]){cyl(0.16,0.16,0.72,MM.teal,dx,0.38,-0.7,parent,16);cyl(0.09,0.09,0.14,MM.alu,dx,0.8,-0.7,parent,12)}
@@ -220,8 +220,8 @@ function duneFloor(parent){
 // SET A x0 hero fox giant ears
 const setA=new THREE.Group();scene.add(setA);
 {duneFloor(setA);
- fox(setA,3.15,-4.4,1.65,-0.22,'hero');
- fox(setA,-4.1,-5.6,1.0,0.25,'listen');
+ fox(setA,-2.35,-3.5,1.7,0.22,'hero');
+ fox(setA,4.0,-5.6,1.0,-0.25,'listen');
  burrow(setA,6.3,-3.6,1.05,-0.3);
  board('GIANT EARS?!',-6.9,5.2,-4.2,0.18,0.95,setA,'SMALLEST FOX');
  board('HEARS UNDER SAND',7.0,5.2,-4.2,-0.18,0.9,setA,'THEN DIGS FAST');
