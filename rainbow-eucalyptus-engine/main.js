@@ -107,10 +107,10 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 // ===== Video 212 sets ref ref-photos/: batang lurus patch vertikal hijau/biru/ungu/oranye/maroon, strip mengelupas, buttress, tajuk hijau =====
 const barkTex=(muted)=>canvasTex(512,1024,(g,w,h)=>{
- g.fillStyle=muted?'#6a7258':'#7d8a68';g.fillRect(0,0,w,h);
- const cols=muted?['#5a7a4a','#6a8a5a','#7a6a4e','#5e6e52','#8a7a5a']:['#7ec84a','#a8d85a','#5a9a8a','#6a7ab8','#8a5aa8','#e87a2e','#c84a3a','#8a5a3e','#9ab86a'];
- for(let i=0;i<170;i++){const x=rnd()*w,y=rnd()*h,ww=12+rnd()*44,hh=160+rnd()*520;
-  g.fillStyle=cols[i%cols.length];g.globalAlpha=0.55+rnd()*0.4;
+ g.fillStyle=muted?'#6f7a5e':'#86936f';g.fillRect(0,0,w,h);
+ const cols=muted?['#5a7a4a','#6a8a5a','#7a6a4e','#5e6e52','#8a7a5a']:['#8fbf5a','#b5d97a','#7aa88f','#7d8bb0','#9678a8','#d98a4e','#b86a52','#8a6a4e','#a3b877'];
+ for(let i=0;i<170;i++){const x=rnd()*w,y=rnd()*h,ww=8+rnd()*30,hh=200+rnd()*560;
+  g.fillStyle=cols[i%cols.length];g.globalAlpha=0.32+rnd()*0.38;
   g.beginPath();g.roundRect(x-ww/2,y-hh/2,ww,hh,ww/2);g.fill();}
  g.globalAlpha=0.5;g.strokeStyle='#3a2a1e';g.lineWidth=3;
  for(let i=0;i<70;i++){const x=rnd()*w;g.beginPath();g.moveTo(x,rnd()*h);g.lineTo(x+(rnd()-0.5)*24,rnd()*h);g.stroke()}
@@ -128,7 +128,7 @@ const MM={bark:mat('#ffffff',0.72,0,texBark),barkMuted:mat('#ffffff',0.85,0,texB
  rock:mat('#ffffff',0.97,0,texRock2),wood:mat('#7a4c28',0.9),wood2:mat('#96602f',0.9),
  steel:mat('#8a9298',0.35,0.8),gold:mat('#c9a227',0.35,0.7),black:mat('#17141a',0.6),
  white:mat('#f6f0e2',0.7),cream:mat('#f0e6c8',0.8),dark:mat('#2a2018',0.9),
- greenFresh:new THREE.MeshStandardMaterial({color:'#57c84a',roughness:0.55,emissive:'#2e7a1e',emissiveIntensity:0.35}),
+ greenFresh:new THREE.MeshStandardMaterial({color:'#57c84a',roughness:0.55,emissive:'#2e7a1e',emissiveIntensity:0.22}),
  glass:new THREE.MeshStandardMaterial({color:'#cfeaf2',transparent:true,opacity:0.3,roughness:0.08}),
  puddle:new THREE.MeshStandardMaterial({color:'#7ab8c4',roughness:0.12,metalness:0.25})};
 const peelStrips=[],colorDiscs=[],fallLeaves=[];let glowLayer=null;
@@ -137,7 +137,7 @@ function rainbowTree(parent,x,z,s=1,muted=false,big=false){const g=new THREE.Gro
  const trunk=cyl(R*0.82,R,H,muted?MM.barkMuted:MM.bark,0,H/2,0,g,24);
  for(let i=0;i<6;i++){const a=i/6*6.28+0.4;const bt=box(0.22,1.7,R*1.5,muted?MM.barkMuted:MM.bark,Math.cos(a)*R*0.95,0.75,Math.sin(a)*R*0.95,g);
   bt.rotation.y=-a;bt.rotation.z=Math.cos(a)*0.32;bt.rotation.x=-Math.sin(a)*0.32}
- const stripCols=['#7a4a34','#57c84a','#8a4ad6','#e86a10','#5e3a2a'];
+ const stripCols=['#8a6a4e','#8fbf5a','#9678a8','#d98a4e','#6e5540'];
  for(let i=0;i<(big?14:9);i++){const a=-1.1+i*0.24,y=1.4+(i%5)*1.15;
   const st=box(0.3,1.5,0.045,mat(stripCols[i%5],0.8),Math.sin(a)*(R+0.06),y,Math.cos(a)*(R+0.06),g);
   st.rotation.y=a;st.rotation.x=-0.22-(i%3)*0.1;peelStrips.push({m:st,base:st.rotation.x,ph:i*0.9})}
@@ -151,7 +151,7 @@ function fern(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z);g.
  for(let i=0;i<11;i++){const a=i/11*6.28;const bl=box(0.1,1.2+rnd()*0.7,0.03,i%2?MM.leaf2:MM.leaf3,Math.cos(a)*0.4,0.6,Math.sin(a)*0.3,g);
   bl.rotation.z=Math.cos(a)*0.55;bl.rotation.x=-Math.sin(a)*0.4;bl.rotation.y=-a}return g}
 function forestFloor(parent){box(32,0.5,17,MM.moss,0,-0.25,-2.5,parent);
- const path=box(4.6,0.08,13,mat('#9a7a52',1),0,0.02,-2.5,parent);path.castShadow=false;
+ const path=box(4.6,0.08,13,mat('#8a7355',1),0,0.02,-2.5,parent);path.castShadow=false;
  const pud=cyl(1.15,1.15,0.05,MM.puddle,4.9,0.04,-3.4,parent,26);pud.castShadow=false;
  for(let i=0;i<22;i++){const p=sph(0.13+rnd()*0.32,MM.rock,-12+rnd()*24,0.07,-8.6+rnd()*7,parent);p.scale.y=0.55}
  for(let i=0;i<46;i++){const gx=-11+rnd()*22,gz=-8+rnd()*8;if(Math.abs(gx)<2.6&&gz>-4)continue;
@@ -189,7 +189,7 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 {forestFloor(setC);rainbowTree(setC,-5.4,-5.6,0.78,false);
  box(8.6,0.55,0.75,MM.cream,2.4,0.8,-5.2,setC);
  glowLayer=box(8.6,0.5,0.8,MM.greenFresh,2.4,1.45,-5.2,setC);
- box(8.6,0.45,0.75,mat('#8a4ad6',0.65),2.4,2.05,-5.2,setC);
+ box(8.6,0.45,0.75,mat('#7a5a8a',0.7),2.4,2.05,-5.2,setC);
  box(8.6,0.5,0.75,mat('#7a4a34',0.85),2.4,2.62,-5.2,setC);
  const cols=['#57c84a','#4a8ae8','#8a4ad6','#e86a10','#c83a4a','#7a3a2e'];
  for(let i=0;i<12;i++){const d=cyl(0.3,0.3,0.16,mat(cols[i%6],0.5),-1.2+i*0.66,3.25,-5.1,setC,20);
