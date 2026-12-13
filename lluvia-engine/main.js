@@ -182,7 +182,7 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
  board('SAME TOWN YEARLY?',0,6.5,-10.8,0,1.0,setB,'PATTERN PROBLEM')}
 // SET C x+80 gua sungai bawah tanah
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
-{box(30,0.5,17,MM.rock,0,-0.25,-2.5,setC);box(32,13,1.2,mat('#8a7460',0.98,0,texRockC),0,5.2,-11.5,setC);
+{box(30,0.5,17,MM.rock,0,-0.25,-2.5,setC);box(32,13,1.2,new THREE.MeshStandardMaterial({color:'#b09478',roughness:0.98,map:texRockC,emissive:'#7a5f42',emissiveIntensity:0.85}),0,5.2,-11.5,setC);
  for(let i=0;i<14;i++){const r=sph(1.4+rnd()*1.8,MM.rock,-14+i*2.15,5.6+rnd()*1.6,-8.6-rnd()*2,setC);r.scale.y=0.75}
  for(let i=0;i<18;i++){const st=mesh(new THREE.ConeGeometry(0.32+rnd()*0.3,1.6+rnd()*1.8,7),MM.rock,-12+rnd()*24,5.9,-7.5-rnd()*2.5,setC);st.rotation.x=Math.PI}
  for(const sx of[-12.5,12.5])for(let i=0;i<6;i++){const r=sph(1.5+rnd(),MM.rock,sx+(rnd()-0.5)*1.6,0.8+i*0.95,-5.5-rnd()*2,setC);r.scale.y=0.8}
