@@ -33,7 +33,7 @@ const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
 {const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;scene.environmentIntensity=0.5;}
 await post.addAO({aoRadius:1.1,distanceFalloff:0.9,intensity:2.4,color:new THREE.Color('#2a2018')});
-renderer.toneMappingExposure=0.80;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.58;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -111,7 +111,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 // ===== Video 211 sets ref ref-photos/: aspen batang putih bekas mata hitam, kanopi hijau-emas, sage, rusa mule telinga besar, pagar =====
-const texGround=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#5e7a3e';g.fillRect(0,0,w,h);
+const texGround=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#4e6834';g.fillRect(0,0,w,h);
  for(let i=0;i<3200;i++){g.fillStyle=['#6e8c4a','#4e6834','#86a058','#9aa068','#7a6a44'][i%5];g.globalAlpha=0.55;g.fillRect(rnd()*w,rnd()*h,3,6+rnd()*11)}
  g.globalAlpha=1},8,8);
 const texSoil=canvasTex(512,512,(g,w,h)=>{const cols=['#6e4c2e','#7e5a38','#5e4028','#8a6a44','#4e3420'];
@@ -126,7 +126,7 @@ const MM={ground:mat('#ffffff',1,0,texGround),soil:mat('#ffffff',1,0,texSoil),ba
  barkDead:mat('#cfc8b8',0.95),black:mat('#241e18',0.9),leaf:mat('#4e8c3a',0.85),leaf2:mat('#6aa84a',0.85),
  leafGold:mat('#e8b83a',0.8),leafGold2:mat('#f2cf2c',0.8),sage:mat('#8a9a7a',0.98),sage2:mat('#6e8262',0.98),
  spruce:mat('#2a4e34',0.95),spruce2:mat('#38603e',0.95),trunk:mat('#5a4028',0.95),root:mat('#7a5230',0.9),
- rootGlow:mat('#c88a3a',0.6),rock:mat('#8a8478',0.98),hill:mat('#5e7a52',1),dirt:mat('#8a6a44',1),
+ rootGlow:mat('#c88a3a',0.6),rock:mat('#8a8478',0.98),hill:mat('#5e7a52',1),dirt:mat('#6e5234',1),
  deer:mat('#b07a4e',0.9),deer2:mat('#c89468',0.9),deerBelly:mat('#e8d8bc',0.9),antler:mat('#d8c8a8',0.85),
  steel:mat('#6a7278',0.35,0.8),wood:mat('#7a4c28',0.9),wood2:mat('#96602f',0.9),white:mat('#f6f0e2',0.7),
  orange:mat('#e86a10',0.65),seed:mat('#e8dcc0',0.8),glass:new THREE.MeshStandardMaterial({color:'#d8eef2',transparent:true,opacity:0.3,roughness:0.08,envMapIntensity:1.4})};
@@ -158,7 +158,7 @@ function grassTuft(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,
  for(let i=0;i<9;i++){const b=box(0.045,0.5+rnd()*0.45,0.02,i%2?MM.leaf2:MM.sage,(rnd()-0.5)*0.45,0.3,(rnd()-0.5)*0.35,g);
   b.rotation.z=(rnd()-0.5)*0.5;b.rotation.y=rnd()*3}return g}
 function grove(parent,goldMix=false){box(36,0.5,20,MM.ground,0,-0.25,-4,parent);
- const path=box(2.4,0.06,15,MM.dirt,0.4,0.03,-3.5,parent);path.castShadow=false;
+ const path=box(1.5,0.06,15,MM.dirt,0.4,0.03,-3.5,parent);path.castShadow=false;
  for(let i=0;i<20;i++){const p=sph(0.13+rnd()*0.3,MM.rock,-13+rnd()*26,0.07,-6+rnd()*7,parent);p.scale.y=0.55}
  for(let i=0;i<16;i++)grassTuft(parent,(i%2?1:-1)*(3.6+rnd()*8.5),-1.2-rnd()*4.5,0.6+rnd()*0.45);
  for(let i=0;i<10;i++)sageBush(parent,(i%2?1:-1)*(4.4+rnd()*7.5),-1.6-rnd()*3.6,0.8+rnd()*0.6);
@@ -204,16 +204,16 @@ const setA=new THREE.Group();scene.add(setA);
 // SET B x+40 akar + skala
 const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 {grove(setB,false);
- const wall=box(17,2.6,0.7,MM.soil,0,-1.05,-6.4,setB);wall.castShadow=false;
- box(17,0.24,0.85,MM.dirt,0,0.32,-6.4,setB);
- const rootPts=[V(-7.5,-0.5,-6.0),V(-4.5,-1.1,-5.95),V(-1.5,-0.65,-6.0),V(1.5,-1.25,-5.95),V(4.5,-0.7,-6.0),V(7.5,-1.05,-5.95)];
+ const wall=box(15,3.2,0.7,MM.soil,0,-0.85,-5.0,setB);wall.castShadow=false;
+ box(15,0.24,0.85,MM.dirt,0,0.82,-5.0,setB);
+ const rootPts=[V(-7.0,-0.15,-4.55),V(-4.5,-0.75,-4.5),V(-1.5,-0.3,-4.55),V(1.5,-0.9,-4.5),V(4.5,-0.35,-4.55),V(7.0,-0.7,-4.5)];
  mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rootPts),64,0.17,10),MM.root,0,0,0,setB);
- const root2=[V(-6.5,-1.7,-5.98),V(-3,-1.35,-5.93),V(0,-1.9,-5.98),V(3.2,-1.4,-5.93),V(6.5,-1.8,-5.98)];
+ const root2=[V(-6.5,-1.35,-4.53),V(-3,-1.0,-4.48),V(0,-1.55,-4.53),V(3.2,-1.05,-4.48),V(6.5,-1.45,-4.53)];
  mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(root2),64,0.12,10),MM.root,0,0,0,setB);
  for(const rx of[-6.4,-2.9,0.2,3.1,6.6]){
-  const up=[V(rx,-0.8,-6.0),V(rx+0.2,-0.1,-5.6),V(rx,0.55,-5.1)];
+  const up=[V(rx,-0.45,-4.55),V(rx+0.2,0.25,-4.4),V(rx,0.9,-4.2)];
   mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(up),20,0.09,8),MM.root,0,0,0,setB);
-  sph(0.14,MM.rootGlow,rx,-0.75,-5.82,setB)}
+  sph(0.14,MM.rootGlow,rx,-0.4,-4.38,setB)}
  sucker(setB,-2.7,-3.0,1.15);sucker(setB,0.3,-3.3,1.3);sucker(setB,3.3,-3.0,1.05);sucker(setB,-5.2,-3.6,0.85);sucker(setB,5.6,-3.7,0.9);
  const seed=sph(0.16,MM.seed,-4.6,0.5,-2.4,setB);seed.scale.set(1.4,0.7,0.9);
  mesh(new THREE.ConeGeometry(0.2,0.5,10),MM.white,-4.6,0.85,-2.4,setB);
@@ -223,7 +223,7 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 {grove(setC,false);
  aspen(setC,-4.4,-3.2,1.0,false,true);aspen(setC,5.2,-3.6,0.95,false,true);aspen(setC,0.8,-5.2,1.05,false,true);
- deer(setC,3.4,-2.2,-0.5,true);deer(setC,-5.6,-3.0,0.7,false);
+ deer(setC,2.7,-3.6,-0.5,true);deer(setC,-4.9,-3.4,0.7,false);
  sucker(setC,4.55,-1.55,0.8);sucker(setC,-3.4,-2.5,0.65);
  const stump=cyl(0.3,0.36,0.55,MM.barkDead,-2.2,0.27,-2.2,setC,14);
  cyl(0.26,0.26,0.05,MM.seed,-2.2,0.57,-2.2,setC,14);
@@ -237,18 +237,18 @@ const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
  for(const wy of[0.55,1.25,1.95]){const wire=cyl(0.016,0.016,16.4,MM.steel,0,wy,-3.9,setD,6);wire.rotation.z=Math.PI/2;wire.castShadow=false}
  for(let i=0;i<25;i++){const vx=-7.8+i*0.65;const v=cyl(0.008,0.008,1.85,MM.steel,vx,1.25,-3.92,setD,5);v.castShadow=false}
  for(let i=0;i<11;i++)sucker(setD,-6.5+i*1.3+(rnd()-0.5)*0.5,-4.9-(i%3)*0.9,0.95+rnd()*0.55);
- deer(setD,5.8,-1.9,-0.7,false);
+ deer(setD,4.7,-2.7,-0.7,false);
  board('FENCED = GROWING',-6.8,3.9,-3.4,0.18,0.92,setD,'YOUNG STEMS BACK');board('SUCKERS SURVIVE',6.9,3.9,-3.4,-0.18,0.92,setD,'PROTECTED');
  board('FOREST OF ONE',0,6.6,-10.5,0,1.0,setD,'PANDO LIVES')}
 // ranting daun aspen bulat digenggam June (grip mitten di ranting)
 const sprig=new THREE.Group();scene.add(sprig);
 {const br=cyl(0.03,0.045,1.15,MM.trunk,0,0,0,sprig,9);br.rotation.z=0.25;
- for(let i=0;i<9;i++){const a=i*0.7;const d=mesh(new THREE.CircleGeometry(0.15,12),i%3===0?MM.leafGold2:MM.leaf2,
+ for(let i=0;i<9;i++){const a=i*0.7;const d=mesh(new THREE.CircleGeometry(0.105,12),i%3===0?MM.leafGold2:MM.leaf2,
    Math.cos(a)*0.3,0.28+i*0.075,Math.sin(a)*0.16,sprig);d.castShadow=false;
   const st=cyl(0.008,0.012,0.3,MM.trunk,Math.cos(a)*0.15,0.2+i*0.075,Math.sin(a)*0.08,sprig,5);st.rotation.z=Math.cos(a)*1.1;st.castShadow=false}}
 function holdSprig(c){sprig.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
  const P=c.root.position.clone().addScaledVector(f,0.5).addScaledVector(sd,0.62);P.y=0.95;
- sprig.scale.setScalar(0.72);sprig.position.copy(P);sprig.rotation.set(0.05,c.root.rotation.y,0.1);
+ sprig.scale.setScalar(0.5);sprig.position.copy(P);sprig.rotation.set(0.05,c.root.rotation.y,0.1);
  arm(c,'Left',P.clone().add(V(0,-0.12,0)),dirW(c,1,-0.4,0.3))}
 // tag pohon aluminium digenggam Bram
 const tag=new THREE.Group();scene.add(tag);
@@ -258,7 +258,7 @@ const tag=new THREE.Group();scene.add(tag);
  cyl(0.025,0.035,0.4,MM.wood,0,-0.36,0,tag,8)}
 function holdTag(c){tag.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
  const P=c.root.position.clone().addScaledVector(f,0.48).addScaledVector(sd,-0.3);P.y=1.2;
- tag.scale.setScalar(0.78);tag.position.copy(P);tag.rotation.set(-0.08,c.root.rotation.y,-0.1);
+ tag.scale.setScalar(0.58);tag.position.copy(P);tag.rotation.set(-0.08,c.root.rotation.y,-0.1);
  arm(c,'Right',P.clone().add(V(0,-0.3,0)),dirW(c,-1,-0.3,0.4))}
 // tongkat ranger karakter ketiga
 const stick=new THREE.Group();scene.add(stick);
