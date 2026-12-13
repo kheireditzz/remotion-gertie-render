@@ -22,7 +22,7 @@ const renderer=new THREE.WebGLRenderer({canvas,antialias:false,preserveDrawingBu
 renderer.setSize(WW,HH,false);renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();scene.background=new THREE.Color('#2e5a4e');
-scene.fog=new THREE.Fog('#a8c8b4',42,145);
+scene.fog=new THREE.Fog('#bcdcc4',42,145);
 const camera=new THREE.PerspectiveCamera(45,WW/HH,0.03,400);
 const hemi=new THREE.HemisphereLight('#ffe8c8','#5a6a4a',1.9);scene.add(hemi);
 const sun=new THREE.DirectionalLight('#ffd29a',4.4);sun.castShadow=true;
@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.88;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=1.15;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -86,7 +86,7 @@ function mesh(geo,material,x=0,y=0,z=0,parent=scene){const m=new THREE.Mesh(geo,
 const box=(w,h,d,material,x,y,z,parent)=>mesh(new THREE.BoxGeometry(w,h,d),material,x,y,z,parent);
 const cyl=(r1,r2,h,material,x,y,z,parent,seg=16)=>mesh(new THREE.CylinderGeometry(r1,r2,h,seg),material,x,y,z,parent);
 const sph=(r,material,x,y,z,parent)=>mesh(new THREE.SphereGeometry(r,20,15),material,x,y,z,parent);
-{const skyTex=canvasTex(64,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#1e4a52');gr.addColorStop(0.55,'#5e9a7e');gr.addColorStop(1,'#f0d8a0');g.fillStyle=gr;g.fillRect(0,0,w,h)});
+{const skyTex=canvasTex(64,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#2e6a72');gr.addColorStop(0.55,'#7ab894');gr.addColorStop(1,'#f6e2ac');g.fillStyle=gr;g.fillRect(0,0,w,h)});
  const sky=new THREE.Mesh(new THREE.SphereGeometry(180,24,16),new THREE.MeshBasicMaterial({map:skyTex,side:THREE.BackSide,fog:false}));sky.position.y=10;scene.add(sky);
  for(let i=0;i<7;i++){const cl=new THREE.Group();cl.position.set(-60+rnd()*120,17+rnd()*10,-55-rnd()*30);scene.add(cl);
   for(let k=0;k<5;k++){const s=sph(1.6+rnd()*1.8,mat('#ffffff',1),k*1.7-3.4,rnd()*0.7,rnd()*1.2,cl);s.scale.y=0.45;s.castShadow=false}}}
@@ -118,7 +118,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 const texFur=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#5a3a26';g.fillRect(0,0,w,h);
  for(let i=0;i<2600;i++){g.fillStyle=['#6a4630','#4a2e1e','#7a5438','#3c2618'][i%4];g.globalAlpha=0.55;
   g.fillRect(rnd()*w,rnd()*h,3+rnd()*4,8+rnd()*16)}g.globalAlpha=1},2,2);
-const texGround=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#3e5e34';g.fillRect(0,0,w,h);
+const texGround=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#4e7240';g.fillRect(0,0,w,h);
  for(let i=0;i<2800;i++){g.fillStyle=['#4e7240','#2e4c28','#5e8448','#6a7a3e','#54422c'][i%5];g.globalAlpha=0.6;
   g.fillRect(rnd()*w,rnd()*h,4+rnd()*10,5+rnd()*13)}g.globalAlpha=1},8,8);
 const texRock=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#6c6e62';g.fillRect(0,0,w,h);
@@ -142,8 +142,8 @@ const texTusk=canvasTex(512,384,(g,w,h)=>{g.fillStyle='#f6ead2';g.fillRect(0,0,w
 const MM={fur:mat('#ffffff',0.96,0,texFur),fur2:mat('#6a4630',0.96),belly:mat('#8a6a4c',0.96),cream:mat('#f4efe2',0.92),dark:mat('#241a12',0.9),
  nose:mat('#2c1c12',0.5),black:mat('#14100c',0.4),horn:mat('#33261c',0.55),
  ground:mat('#ffffff',0.98,0,texGround),rock:mat('#ffffff',0.95,0,texRock),rock2:mat('#7a7c6e',0.95),
- peak:mat('#2e5c46',0.98),peak2:mat('#3a6e52',0.98),wood:mat('#6a4c30',0.92),wood2:mat('#8a6a44',0.9),
- leaf:mat('#1e5c38',0.98),leaf2:mat('#2e7a46',0.98),leaf3:mat('#4a9a54',0.98),fern:mat('#3e8a4e',0.98),
+ peak:mat('#3e7a5c',0.98),peak2:mat('#4e8a66',0.98),wood:mat('#6a4c30',0.92),wood2:mat('#8a6a44',0.9),
+ leaf:mat('#2e7a46',0.98),leaf2:mat('#3e9a54',0.98),leaf3:mat('#5eb868',0.98),fern:mat('#4ea85e',0.98),
  white:mat('#f2ecdc',0.85),stone:mat('#9a8e7a',0.95),roof:mat('#8a5a34',0.95),bone:mat('#e8e0cc',0.85),
  gold:mat('#c9a227',0.35,0.7),steel:mat('#4a5258',0.4,0.75),red:mat('#c83a2e',0.6),wire:mat('#8a9298',0.35,0.85),
  water:new THREE.MeshStandardMaterial({color:'#3e8a9a',transparent:true,opacity:0.78,roughness:0.12,metalness:0.05}),
@@ -161,8 +161,8 @@ function saola(parent,x,y,z,s=1,ry=0){const g=new THREE.Group();g.position.set(x
  const throat=sph(0.2,MM.cream,0,1.08,0.78,g);throat.scale.set(0.7,1.0,0.7);throat.castShadow=false;
  const head=sph(0.27,MM.fur,0,1.48,0.88,g);head.scale.set(0.78,0.92,1.18);
  const muzzle=sph(0.17,MM.fur2,0,1.38,1.16,g);muzzle.scale.set(0.82,0.78,1.05);
- const band=sph(0.155,MM.cream,0,1.4,1.24,g);band.scale.set(0.9,0.62,0.55);band.castShadow=false;
- const nose=sph(0.075,MM.nose,0,1.42,1.34,g);nose.scale.set(1.2,0.8,0.6);nose.castShadow=false;
+ const band=sph(0.13,MM.cream,0,1.4,1.26,g);band.scale.set(0.95,0.5,0.45);band.castShadow=false;
+ const nose=sph(0.06,MM.nose,0,1.42,1.34,g);nose.scale.set(1.15,0.75,0.55);nose.castShadow=false;
  const chin=sph(0.1,MM.cream,0,1.24,1.2,g);chin.scale.set(0.85,0.55,0.8);chin.castShadow=false;
  for(const sd of[-1,1]){
   const brow=sph(0.085,MM.cream,sd*0.15,1.62,1.06,g);brow.scale.set(1.25,0.5,0.6);brow.rotation.z=sd*-0.35;brow.castShadow=false;
@@ -170,7 +170,7 @@ function saola(parent,x,y,z,s=1,ry=0){const g=new THREE.Group();g.position.set(x
   const gland=sph(0.07,MM.dark,sd*0.17,1.34,1.18,g);gland.scale.set(0.6,1.15,1.0);gland.castShadow=false;
   const eye=sph(0.042,MM.black,sd*0.16,1.54,1.08,g);eye.castShadow=false;
   const ear=sph(0.11,MM.fur2,sd*0.3,1.58,0.78,g);ear.scale.set(1.15,0.55,0.7);ear.rotation.z=sd*-0.5;
-  const horn=cyl(0.008,0.045,1.05,MM.horn,sd*0.11,2.05,0.78,g,10);horn.rotation.x=-0.22;horn.rotation.z=sd*-0.045;
+  const horn=cyl(0.006,0.055,1.4,MM.horn,sd*0.11,2.22,0.72,g,10);horn.rotation.x=-0.2;horn.rotation.z=sd*-0.045;
   const hornBase=cyl(0.05,0.06,0.16,MM.horn,sd*0.1,1.62,0.86,g,10);hornBase.rotation.x=-0.22;
   for(const fz of[0.42,-0.62]){const upper=cyl(0.075,0.055,0.62,MM.fur,sd*0.24,0.52,fz,g,10);
    const lower=cyl(0.045,0.04,0.34,MM.dark,sd*0.24,0.2,fz,g,10);
@@ -236,7 +236,7 @@ function sapling(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z)
 // SET A x0 hutan basah + sungai + saola hero besar
 const setA=new THREE.Group();scene.add(setA);
 {forest(setA);
- saola(setA,-2.7,0,-3.6,1.85,0.5);saola(setA,5.6,0,-7.6,1.0,-0.55);
+ saola(setA,-2.35,0,-4.0,2.3,0.5);saola(setA,5.6,0,-7.6,1.0,-0.55);
  for(let r=0;r<3;r++){const ring=mesh(new THREE.TorusGeometry(0.45+r*0.34,0.035,8,36),
   new THREE.MeshBasicMaterial({color:'#ffe8a8',transparent:true,opacity:0.4,depthWrite:false}),3.9,0.16,-1.8-r*0.9,setA);
   ring.rotation.x=Math.PI/2;ring.castShadow=false;ripples.push({rip:ring,ph:r*0.9})}
@@ -254,14 +254,14 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 // SET C x80 camera trap jalur hutan + sungai
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 {forest(setC);cameraTrap(setC,1.9,-2.6,-0.45);cameraTrap(setC,-4.9,-6.8,0.35);
- saola(setC,-2.8,0,-3.8,1.8,0.55);saola(setC,6.2,0,-8.2,0.9,-0.7);
+ saola(setC,-2.5,0,-4.0,2.15,0.55);saola(setC,6.2,0,-8.2,0.9,-0.7);
  board('CAMERA TRAPS',-6.7,3.9,-4,0.18,0.92,setC,'RARE PHOTOS');board('LAST CONFIRMED 2013',6.8,3.9,-4,-0.18,0.92,setC,'THEN SILENCE');
  board('POPULATION UNKNOWN',0,6.6,-11,0,1.0,setC,'PERHAPS ONLY DOZENS')}
 // SET D x120 komunitas cabut jerat + tanam pohon
 const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 {forest(setD);house(setD,-7.6,-8.8,0.25);
  snareCut(setD,-2.8,-3.7,0.4);snareCut(setD,2.2,-5.6,-0.5);snareCut(setD,5.4,-3.4,0.9);
- saola(setD,4.4,0,-7.4,1.35,-0.55);
+ saola(setD,4.4,0,-7.4,1.7,-0.55);
  for(let i=0;i<6;i++)sapling(setD,-5.5+i*1.9,-1.7-(i%2)*0.8,0.85+rnd()*0.5);
  board('SNARES KILL SAOLA',-6.7,3.9,-4,0.18,0.92,setD,'SET FOR OTHERS');board('REMOVE SNARES',6.8,3.9,-4,-0.18,0.92,setD,'GUARD FOREST');
  board('CRITICALLY ENDANGERED',0,6.6,-11,0,1.0,setD,'TIME ALMOST OUT')}
@@ -375,7 +375,7 @@ function bangDraw(t){if(!bangAt)return;const p=bangAt.clone().project(camera);if
 const CHARMAP={mara,theo};
 function dialogueFrame(t){const li=lineAt(t),sp=SPEAKER[li],c=CHARMAP[sp];window.__speaker=null;if(!c||!c.root.visible)return;
  c.root.updateMatrixWorld(true);const head=headC(c);const cam0=camera.position.clone(),fov=camera.fov;
- const tanF=Math.tan(fov*Math.PI/360),dNeed=0.48/(0.25*2*tanF*(WW/HH));
+ const tanF=Math.tan(fov*Math.PI/360),dNeed=0.60/(0.25*2*tanF*(WW/HH));
  const dir=cam0.clone().sub(head);const dist=dir.length();dir.normalize();dir.y=clamp(dir.y,-0.12,0.42);dir.normalize();
  camera.updateMatrixWorld(true);const hn0=head.clone().project(camera);
  // NO-GETAR (Kondo 13 Des 2026): boolean threshold reframe snapped wide<->close on alternate
@@ -383,7 +383,7 @@ function dialogueFrame(t){const li=lineAt(t),sp=SPEAKER[li],c=CHARMAP[sp];window
  // with how far the shot camera is from dialogue distance. No snap. (pola svalbard-vault)
  const excess=clamp((dist-dNeed*0.75)/(dNeed*0.35));
  const edge=clamp((Math.abs(hn0.x)-0.42)/0.3);
- const w=eio(clamp(prog(t,li)/0.22))*clamp(Math.max(excess,edge))*0.92;
+ const w=eio(clamp(prog(t,li)/0.22))*clamp(Math.max(excess,edge))*0.78;
  const need=w>0.02;
  if(need){const pos=head.clone().addScaledVector(dir,Math.min(dist,dNeed));pos.y=Math.max(pos.y,head.y-0.55);
   const upper=head.clone();upper.y-=0.30;look(vl(cam0,pos,w),vl(focus,upper,w),fov,(window.__cam&&window.__cam.roll)||0)}
