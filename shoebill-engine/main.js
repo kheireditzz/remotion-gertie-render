@@ -117,7 +117,7 @@ const texGround=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#46543a';g.fillRect(0,0
   g.fillRect(rnd()*w,rnd()*h,3,8+rnd()*16)}g.globalAlpha=1},8,8);
 const texBark=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#5a4630';g.fillRect(0,0,w,h);
  for(let i=0;i<700;i++){g.fillStyle=['#6e5638','#463420','#82704a'][i%3];g.globalAlpha=0.6;g.fillRect(rnd()*w,0,3+rnd()*6,h)}g.globalAlpha=1},2,3);
-const MM={feather:mat('#ffffff',0.92,0,texFeather),feather2:mat('#7e93a8',0.88),belly:mat('#aebfca',0.9),scale2:mat('#5d7288',0.88),scale3:mat('#93a9bc',0.85),snout:mat('#c9a68e',0.6),tongue:mat('#e86a8a',0.45),mound:mat('#6e5a3a',0.98),mound2:mat('#54432a',0.98),ant:mat('#2a1a10',0.7),claw:mat('#3a3f45',0.55),bill:mat('#ffffff',0.55,0,texFeather),billDark:mat('#6e5a4a',0.55),legDark:mat('#2e3138',0.8),eyeY:mat('#e8c33a',0.35),lung:mat('#6e5a44',0.65),lung2:mat('#8a7355',0.65),pap:mat('#5e8a3e',0.95),pap2:mat('#7aa84e',0.95),water:mat('#274b4a',0.25),mud:mat('#5a4a34',0.98),chick:mat('#9a8a76',0.95),nest:mat('#7a6a44',0.98),
+const MM={feather:mat('#ffffff',0.92,0,texFeather),feather2:mat('#7e93a8',0.88),belly:mat('#aebfca',0.9),scale2:mat('#5d7288',0.88),scale3:mat('#93a9bc',0.85),snout:mat('#c9a68e',0.6),tongue:mat('#e86a8a',0.45),mound:mat('#6e5a3a',0.98),mound2:mat('#54432a',0.98),ant:mat('#2a1a10',0.7),claw:mat('#3a3f45',0.55),bill:mat('#ffffff',0.55,0,texFeather),billDark:mat('#6e5a4a',0.55),legDark:mat('#2e3138',0.8),eyeY:mat('#e8c33a',0.35),lung:mat('#6e5a44',0.65),lung2:mat('#8a7355',0.65),pap:mat('#5e8a3e',0.95),pap2:mat('#7aa84e',0.95),water:mat('#2e5f5a',0.18),mud:mat('#5a4a34',0.98),chick:mat('#9a8a76',0.95),nest:mat('#7a6a44',0.98),
  face:mat('#d8c090',0.9),beak:mat('#e8e0c8',0.55),beakTip:mat('#9aa0a4',0.5),black:mat('#17141a',0.5),
  ground:mat('#ffffff',0.98,0,texGround),bark:mat('#ffffff',0.95,0,texBark),wood:mat('#7a4c28',0.9),wood2:mat('#96602f',0.9),
  leaf:mat('#3e7a34',0.95),leaf2:mat('#5e9a44',0.95),leaf3:mat('#2e5c28',0.95),fern:mat('#4e9440',0.95),
@@ -131,7 +131,7 @@ const MM={feather:mat('#ffffff',0.92,0,texFeather),feather2:mat('#7e93a8',0.88),
 const bobLeaves=[],beetles=[],ripples=[],heatBalls=[];
 function shoebill(parent,x,y,z,s=1,ry=0,mode='wait'){const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);g.rotation.y=ry;parent.add(g);
  const chick=mode==='chick', bodyM=chick?MM.chick:MM.feather2, darkM=chick?MM.chick:MM.scale2, liteM=chick?MM.belly:MM.scale3;
- const pitch=mode==='strike'?0.62:mode==='clatter'?-0.12:0.18;
+ const pitch=mode==='strike'?0.55:mode==='clatter'?-0.08:0.08;
  const bodyG=new THREE.Group();bodyG.position.set(0,chick?0.55:1.55,0);bodyG.rotation.x=pitch;g.add(bodyG);
  const body=sph(0.72,bodyM,0,0,-0.15,bodyG);body.scale.set(0.78,0.82,1.3);
  const belly=sph(0.55,liteM,0,-0.22,0.12,bodyG);belly.scale.set(0.7,0.72,1.15);
@@ -148,17 +148,17 @@ function shoebill(parent,x,y,z,s=1,ry=0,mode='wait'){const g=new THREE.Group();g
  const head=sph(0.42,bodyM,0,0,0,headG);head.scale.set(0.82,0.95,1.05);
  const cap=sph(0.4,darkM,0,0.16,-0.08,headG);cap.scale.set(0.8,0.62,0.95);
  for(let i=0;i<7;i++){const cr=sph(0.11,darkM,(i-3)*0.07,0.42,-0.3-Math.abs(i-3)*0.03,headG);cr.scale.set(0.4,1.5,0.7);cr.rotation.x=-0.5}
- for(const sd of[-1,1]){sph(0.085,MM.eyeY,sd*0.3,0.08,0.3,headG);sph(0.045,MM.black,sd*0.34,0.08,0.36,headG)}
+ for(const sd of[-1,1]){sph(0.06,MM.eyeY,sd*0.27,0.1,0.33,headG);sph(0.032,MM.black,sd*0.3,0.1,0.38,headG)}
  // GIANT shoe bill: deep broad upper, keel, hooked nail, lower mandible
  const billG=new THREE.Group();billG.position.set(0,-0.12,0.32);
- billG.rotation.x=mode==='clatter'?-0.55:mode==='strike'?0.95:1.12;headG.add(billG);
+ billG.rotation.x=mode==='clatter'?-0.5:mode==='strike'?0.85:0.98;headG.add(billG);
  const bs=chick?0.55:1;
- const upper=sph(0.42,MM.bill,0,0,0.42*bs,billG);upper.scale.set(0.78*bs,0.95*bs,1.55*bs);
- const keel=box(0.07,0.16,0.95*bs,MM.billDark,0,0.34*bs,0.45*bs,billG);keel.rotation.x=0.1;
- for(const sd of[-1,1]){const edge=box(0.04,0.05,0.9*bs,MM.billDark,sd*0.3*bs,-0.3*bs,0.45*bs,billG);edge.rotation.x=0.06}
- const hook=mesh(new THREE.ConeGeometry(0.13*bs,0.42*bs,12),MM.billDark,0,-0.34*bs,1.02*bs,billG);hook.rotation.x=Math.PI*0.82;
+ const upper=sph(0.34,MM.bill,0,0,0.38*bs,billG);upper.scale.set(0.58*bs,0.85*bs,1.65*bs);
+ const keel=box(0.06,0.13,0.9*bs,MM.billDark,0,0.27*bs,0.4*bs,billG);keel.rotation.x=0.1;
+ for(const sd of[-1,1]){const edge=box(0.035,0.045,0.85*bs,MM.billDark,sd*0.19*bs,-0.25*bs,0.4*bs,billG);edge.rotation.x=0.06}
+ const hook=mesh(new THREE.ConeGeometry(0.1*bs,0.36*bs,12),MM.billDark,0,-0.3*bs,0.92*bs,billG);hook.rotation.x=Math.PI*0.82;
  const lowerG=new THREE.Group();lowerG.position.set(0,-0.34*bs,0.05);lowerG.rotation.x=(mode==='clatter'||mode==='strike')?0.38:0.03;billG.add(lowerG);
- const lower=sph(0.34,MM.snout,0,-0.05,0.4*bs,lowerG);lower.scale.set(0.62*bs,0.42*bs,1.45*bs);
+ const lower=sph(0.27,MM.snout,0,-0.05,0.36*bs,lowerG);lower.scale.set(0.48*bs,0.36*bs,1.55*bs);
  if(mode==='strike'){const prey=lungfish(g,0,0.16,2.15,0.9,0.4);prey.rotation.x=-0.4}
  // long dark legs + long toes on mud/water
  if(!chick)for(const sd of[-1,1]){const lx=sd*0.26,lz=mode==='strike'?-0.25:0.05;
@@ -184,10 +184,10 @@ function lungfish(parent,x,y,z,s=1,ry=0){const g=new THREE.Group();g.position.se
  return g}
 function papyrus(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);parent.add(g);
  for(let i=0;i<7;i++){const a=i/7*6.28,lean=0.12+rnd()*0.2,h=2.6+rnd()*1.3;
-  const st=cyl(0.035,0.055,h,i%2?MM.pap:MM.pap2,Math.cos(a)*0.3,h/2,Math.sin(a)*0.3,g,7);
+  const st=cyl(0.05,0.075,h,i%2?MM.pap:MM.pap2,Math.cos(a)*0.3,h/2,Math.sin(a)*0.3,g,7);
   st.rotation.z=Math.cos(a)*lean;st.rotation.x=-Math.sin(a)*lean;
   const hx=Math.cos(a)*(0.3+lean*h*0.8),hz=Math.sin(a)*(0.3+lean*h*0.8);
-  for(let j=0;j<9;j++){const fa=j/9*6.28,ray=cyl(0.008,0.02,0.85,MM.pap2,hx+Math.cos(fa)*0.3,h+0.22,hz+Math.sin(fa)*0.3,g,5);
+  for(let j=0;j<9;j++){const fa=j/9*6.28,ray=cyl(0.014,0.028,1.0,MM.pap2,hx+Math.cos(fa)*0.3,h+0.22,hz+Math.sin(fa)*0.3,g,5);
    ray.rotation.z=Math.cos(fa)*0.95;ray.rotation.x=-Math.sin(fa)*0.95}
   sph(0.09,MM.mound,hx,h+0.05,hz,g)}
  return g}
@@ -199,7 +199,7 @@ function swamp(parent){box(40,0.3,24,MM.ground,0,-0.16,-4,parent);
  for(let i=0;i<12;i++)papyrus(parent,-15+i*2.8,-11.5-(i%3)*1.8,1.15+rnd()*0.5);
  papyrus(parent,-8.6,-5.5,1.05);papyrus(parent,8.9,-5.8,1.1);papyrus(parent,-6.4,-8.6,1.2);papyrus(parent,6.6,-9,1.2);
  papyrus(parent,-10.5,-2.8,0.95);papyrus(parent,10.8,-3.2,0.95);papyrus(parent,-4.9,-1.4,0.7);papyrus(parent,5.6,-1.2,0.7);
- for(let i=0;i<26;i++){const pad=cyl(0.3+rnd()*0.35,0.3+rnd()*0.35,0.04,i%2?MM.leaf2:MM.fern,-4+rnd()*9,0.09,-0.5-rnd()*8,parent,14);pad.scale.z=0.85}
+ for(let i=0;i<26;i++){const pad=cyl(0.16+rnd()*0.24,0.16+rnd()*0.24,0.04,i%2?MM.leaf3:MM.fern,-4+rnd()*9,0.09,-0.5-rnd()*8,parent,14);pad.scale.z=0.85}
  for(let i=0;i<90;i++){const t=cyl(0.012,0.028,0.6+rnd()*0.9,i%2?MM.pap2:MM.fern,-11+rnd()*22,0.35,0.8-rnd()*11,parent,5);t.rotation.z=(rnd()-0.5)*0.35}
  for(let i=0;i<10;i++){const r=sph(0.22+rnd()*0.35,i%2?MM.rock:MM.rock2,-10+rnd()*20,0.12,-1-rnd()*9,parent);r.scale.y=0.6}
  for(const px of[-6.9,6.9]){cyl(0.06,0.07,2.4,MM.wood,px,1.2,0.9,parent,8);const la=sph(0.2,MM.lantern,px,2.55,0.9,parent);la.castShadow=false;
@@ -233,13 +233,13 @@ function forest(parent,fruit=false){box(38,0.3,22,MM.ground,0,-0.16,-4,parent);
  for(let i=0;i<46;i++){const st=sph(0.045,MM.white,-15+rnd()*30,6.5+rnd()*5,-17,parent);st.castShadow=false}}
 // SET A x0 rawa papirus + shoebill hero + lungfish permukaan
 const setA=new THREE.Group();scene.add(setA);
-{swamp(setA);shoebill(setA,-2.7,0,-3.4,1.3,0.5,'wait');shoebill(setA,3.1,0,-5.2,0.95,-0.6,'wait');
+{swamp(setA);shoebill(setA,-2.5,0,-3.9,1.22,0.95,'wait');shoebill(setA,3.2,0,-5.4,0.9,-0.9,'wait');
  lungfish(setA,0.7,0.1,-2.5,1.05,0.7);lungfish(setA,-5.6,0.08,-6.4,0.8,-0.5);
  board('SHOE ON ITS FACE!',-6.9,3.9,-3.8,0.2,0.95,setA,'FREEZES FOR HOURS');board('SHOEBILL',7.1,3.9,-3.8,-0.2,0.95,setA,'NOT A TRUE STORK');
  board('AFRICAN PAPYRUS SWAMPS',0,6.4,-10.6,0,1.05,setA,'PELECANIFORMES')}
 // SET B x+40 kanal gelap collapse + lungfish
 const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
-{swamp(setB);shoebill(setB,-0.9,0,-4.1,1.35,0.45,'strike');shoebill(setB,4.9,0,-6.6,0.9,-0.7,'wait');
+{swamp(setB);shoebill(setB,-1.1,0,-4.3,1.28,0.85,'strike');shoebill(setB,5.0,0,-6.8,0.85,-0.9,'wait');
  lungfish(setB,1.6,0.12,-2.2,1.2,0.9);lungfish(setB,-4.7,0.08,-3.2,0.85,0.3);
  board('LUNGFISH MUST BREATHE!',-6.7,3.9,-4,0.18,0.92,setB,'RISES TO THE SURFACE');board('COLLAPSE: 1 SECOND!',6.8,3.9,-4,-0.18,0.92,setB,'WHOLE BODY WEIGHT');
  board('HOOKED BILL, SHARP EDGES',0,6.4,-10.6,0,1.0,setB,'SHAKES OUT MUD + WEEDS')}
@@ -248,13 +248,13 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 {swamp(setC);
  const nest=sph(1.7,MM.nest,0.2,0.1,-4.8,setC);nest.scale.set(1.35,0.28,1.05);
  for(let i=0;i<40;i++){const a=rnd()*6.28,r=0.6+rnd()*1.5;const tw=cyl(0.03,0.045,1.1,i%2?MM.nest:MM.pap,0.2+Math.cos(a)*r,0.42,-4.8+Math.sin(a)*r*0.75,setC,6);tw.rotation.z=Math.PI/2.2;tw.rotation.y=a}
- shoebill(setC,-2.5,0.35,-4.4,1.15,0.55,'clatter');shoebill(setC,2.9,0.35,-5.4,1.05,-0.65,'clatter');
+ shoebill(setC,-2.6,0.35,-4.6,1.1,0.85,'clatter');shoebill(setC,3.0,0.35,-5.6,1.0,-0.9,'clatter');
  shoebill(setC,-0.4,0.42,-3.9,0.62,0.25,'chick');shoebill(setC,1.15,0.42,-4.6,0.45,-0.3,'chick');
  board('MACHINE-GUN GREETING?!',-6.7,3.9,-4,0.18,0.92,setC,'BILL-CLATTERING');board('USUALLY SILENT',6.8,3.9,-4,-0.18,0.92,setC,'GREETING + NEST TALK');
  board('USUALLY ONE CHICK FLEDGES',0,6.4,-10.6,0,1.0,setC,'OLDER OUTCOMPETES YOUNGER')}
 // SET D x+120 papirus perlindungan Vulnerable
 const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
-{swamp(setD);shoebill(setD,1.9,0,-3.9,1.3,0.15,'wait');shoebill(setD,-3.6,0,-5.4,0.95,0.5,'clatter');
+{swamp(setD);shoebill(setD,2.0,0,-4.1,1.22,0.75,'wait');shoebill(setD,-3.7,0,-5.6,0.9,0.85,'clatter');
  lungfish(setD,-0.6,0.1,-2.4,0.95,0.6);
  // papan perlindungan kayu + kamera ranger
  box(1.5,1.0,0.09,MM.wood,-4.8,1.15,-3.7,setD);cyl(0.06,0.07,1.5,MM.wood2,-4.8,0.5,-3.75,setD,8);
