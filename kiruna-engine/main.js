@@ -26,13 +26,13 @@ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();scene.background=new THREE.Color('#46586e');
 scene.fog=new THREE.Fog('#5a6c82',40,140);
 const camera=new THREE.PerspectiveCamera(45,WW/HH,0.03,400);
-const hemi=new THREE.HemisphereLight('#cfe0f2','#5a4a3a',1.95);scene.add(hemi);
+const hemi=new THREE.HemisphereLight('#d8e8f8','#6a5a48',2.35);scene.add(hemi);
 const sun=new THREE.DirectionalLight('#ffd29a',3.4);sun.castShadow=true;
 sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0005;sun.shadow.normalBias=0.02;scene.add(sun,sun.target);
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.84;U.uSat.value=1.18;U.uCon.value=1.22;U.uWarm.value=0.09;U.uVig.value=0.42;U.uTeal.value=0.05;
+renderer.toneMappingExposure=1.02;U.uSat.value=1.18;U.uCon.value=1.22;U.uWarm.value=0.09;U.uVig.value=0.42;U.uTeal.value=0.05;
 post.bloomPass.threshold=0.92;post.bloomPass.strength=0.3;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -70,8 +70,8 @@ let seed=208;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647}
 const texSnow=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#93a7bc';g.fillRect(0,0,w,h);
  for(let i=0;i<2600;i++){g.fillStyle=`rgba(${200+rnd()*55|0},${215+rnd()*40|0},235,${0.2+rnd()*0.4})`;g.fillRect(rnd()*w,rnd()*h,6,3)}
  for(let i=0;i<500;i++){g.fillStyle='rgba(70,90,115,.28)';g.fillRect(rnd()*w,rnd()*h,7,4)}},7,5);
-const texPlank=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#7c2a20';g.fillRect(0,0,w,h);
- for(let x=0;x<w;x+=42){g.fillStyle=(x/42)%2?'#84301f':'#71261c';g.fillRect(x+2,0,38,h)}
+const texPlank=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#9a3a28';g.fillRect(0,0,w,h);
+ for(let x=0;x<w;x+=42){g.fillStyle=(x/42)%2?'#a5402c':'#8c3222';g.fillRect(x+2,0,38,h)}
  for(let i=0;i<700;i++){g.fillStyle='rgba(40,14,10,.25)';g.fillRect(rnd()*w,rnd()*h,4,14)}},3,2);
 const texGrid=canvasTex(256,384,(g,w,h)=>{g.fillStyle='#e8e2d2';g.fillRect(0,0,w,h);
  g.fillStyle='#3a4a5e';for(let y=8;y<h-8;y+=42)for(let x=8;x<w-8;x+=42)g.fillRect(x,y,34,34);
@@ -84,7 +84,7 @@ const M={snow:mat('#ffffff',0.95,0,texSnow),plank:mat('#ffffff',0.9,0,texPlank),
  teal:mat('#14666e',0.7),orange:mat('#e86a10',0.65),yellow:mat('#f2c018',0.65),pine:mat('#2c5238',0.95),
  rock:mat('#5e6a76',0.98),road:mat('#3c4249',0.95),tire:mat('#191b1e',0.9),
  glass:new THREE.MeshStandardMaterial({color:'#ffe2a8',emissive:'#c98a2e',emissiveIntensity:0.85,roughness:0.3}),
- sky:new THREE.MeshBasicMaterial({color:'#7a8aa0'}),lamp:new THREE.MeshBasicMaterial({color:'#ffe2a8'})};
+ sky:new THREE.MeshBasicMaterial({color:'#93a8c0'}),lamp:new THREE.MeshBasicMaterial({color:'#ffe2a8'})};
 function mesh(geo,material,x=0,y=0,z=0,parent=scene){const m=new THREE.Mesh(geo,material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
 const box=(w,h,d,material,x,y,z,parent)=>mesh(new THREE.BoxGeometry(w,h,d),material,x,y,z,parent);
 const cyl=(r1,r2,h,material,x,y,z,parent,seg=14)=>mesh(new THREE.CylinderGeometry(r1,r2,h,seg),material,x,y,z,parent);
@@ -117,9 +117,9 @@ function church(g,x,z,s=1,onTrailer=true){const c=new THREE.Group();c.position.s
  const skirtL=box(2.2,0.14,3.9,M.redDark,-2.45,baseY+1.35,0,c);skirtL.rotation.z=0.42;
  const skirtR=box(2.2,0.14,3.9,M.redDark,2.45,baseY+1.35,0,c);skirtR.rotation.z=-0.42;
  // giant white grid gable window (front)
- const win=mesh(new THREE.PlaneGeometry(1.85,2.9),M.grid,0,baseY+2.05,1.73,c);win.castShadow=false;
- const win2=mesh(new THREE.PlaneGeometry(1.3,1.9),M.grid,-1.55,baseY+1.55,1.73,c);win2.castShadow=false;
- const win3=mesh(new THREE.PlaneGeometry(1.3,1.9),M.grid,1.55,baseY+1.55,1.73,c);win3.castShadow=false;
+ const win=mesh(new THREE.PlaneGeometry(1.35,2.35),M.grid,0,baseY+1.95,1.73,c);win.castShadow=false;
+ const win2=mesh(new THREE.PlaneGeometry(0.75,1.15),M.grid,-1.6,baseY+1.35,1.73,c);win2.castShadow=false;
+ const win3=mesh(new THREE.PlaneGeometry(0.75,1.15),M.grid,1.6,baseY+1.35,1.73,c);win3.castShadow=false;
  // snow strips on roof + gold dormer finials
  const sn1=box(0.5,3.6,3.45,M.white,-1.05,baseY+2.55,0,c);sn1.rotation.z=0.815;sn1.castShadow=false;
  for(let i=0;i<5;i++){sph(0.09,M.gold,-1.6+i*0.8,baseY+1.28,1.95,c);cyl(0.02,0.02,0.3,M.gold,-1.6+i*0.8,baseY+1.05,1.95,c,6)}
@@ -177,8 +177,8 @@ function kirunaSet(parent,boards,variant){const g=new THREE.Group();parent.add(g
  for(let i=0;i<20;i++){const r=sph(0.10+rnd()*0.15,M.rock,(rnd()-0.5)*15,0.07,-0.6+rnd()*3.2,g);r.scale.y=0.6}
  for(let i=0;i<26;i++){const sp=sph(0.035,new THREE.MeshBasicMaterial({color:'#ffffff'}),(rnd()-0.5)*14,0.4+rnd()*2.6,-3.5+rnd()*4,g);sp.castShadow=false;sparkles.push({m:sp,y0:sp.position.y,ph:rnd()})}
  if(variant==='church'){
-  church(g,0.4,-3.1,0.92,true);
-  bellTower(g,5.3,-3.6,0.72,true);
+  church(g,0.6,-5.4,0.82,true);
+  bellTower(g,5.6,-5.6,0.66,true);
   house(g,-5.6,-4.4,'#c8a028',0.85);house(g,-7.9,-3.9,'#a8321e',0.75);
   for(let i=0;i<5;i++){cyl(0.03,0.28,0.58,M.orange,-4.6+i*2.3,0.29,-0.55,g,12);box(0.32,0.13,0.32,M.white,-4.6+i*2.3,0.34,-0.55,g)}
  }
@@ -192,7 +192,7 @@ function kirunaSet(parent,boards,variant){const g=new THREE.Group();parent.add(g
   cyl(0.55,0.55,0.18,M.metal,7.4,3.1,-5.15,g,18).rotation.x=Math.PI/2;
  }
  if(variant==='houses'){
-  house(g,-3.9,-3.2,'#c8a028',0.95,true);house(g,1.8,-3.5,'#a8321e',0.88,true);
+  house(g,-4.2,-4.6,'#c8a028',0.9,true);house(g,2.2,-4.9,'#a8321e',0.84,true);
   house(g,6.2,-4.2,'#3f8de0',0.8,false);
   // new round city hall (Crystal) right-back
   const hall=cyl(1.65,1.85,2.5,M.glass,6.6,1.25,-6.4,g,22);hall.castShadow=false;
@@ -202,8 +202,8 @@ function kirunaSet(parent,boards,variant){const g=new THREE.Group();parent.add(g
   cyl(0.02,0.02,1.5,M.dark,-3.9,3.8,-5.2,g,6);box(0.7,0.5,0.7,M.stone,-3.9,2.85,-5.2,g);
  }
  if(variant==='payoff'){
-  church(g,0.3,-3.4,0.95,false);
-  bellTower(g,5.2,-3.9,0.78,false);
+  church(g,0.5,-5.6,0.85,false);
+  bellTower(g,5.6,-5.8,0.72,false);
   house(g,-5.8,-4.4,'#c8a028',0.85);house(g,-8.0,-3.9,'#3f8de0',0.72);
   for(let i=0;i<6;i++){box(0.42,0.75,0.12,M.stone,-4.6+i*0.85,0.38,-0.9,g);sph(0.16,M.white,-4.6+i*0.85,0.82,-0.9,g)}
   for(let i=0;i<4;i++){cyl(0.035,0.035,2.3,M.metal,3.4+i*1.1,1.15,-0.8,g,8);
@@ -222,7 +222,7 @@ const setD=new THREE.Group();setD.position.x=80;scene.add(setD);
 kirunaSet(setD,['NEW HOME','NOT ONE WALL','KIRUNA','CHURCH THAT DROVE'],'payoff');
 // held props — mitten at prop sides (real grip)
 const model=new THREE.Group();scene.add(model);
-church(model,0,-0.55,0.16,true);
+church(model,0,-0.62,0.20,true);
 const remote=new THREE.Group();scene.add(remote);
 box(0.52,0.36,0.14,M.dark,0,0,0,remote);box(0.4,0.2,0.03,M.glass,0,0.05,0.085,remote);
 cyl(0.025,0.025,0.4,M.metal,0.2,0.34,0,remote,8);sph(0.05,M.red,-0.14,-0.1,0.09,remote);sph(0.05,M.yellow,0.05,-0.1,0.09,remote);
@@ -275,7 +275,7 @@ function makeShot(li){
   const C=(x,y,z)=>V(off+x,y,z);
   if(kind==='hero')camMove(t,li,C(0.1,1.05,3.85),C(0.1,1.2,3.3),C(0.1,1.42,-2.0),C(0.12,1.46,-2.3),46);
   else if(kind==='ots')camMove(t,li,C(1.25,1.5,3.5),C(0.95,1.42,2.95),C(-0.25,1.5,-2.2),C(-0.35,1.53,-2.6),43);
-  else if(kind==='ecu')camMove(t,li,C(0.95,1.85,3.6),C(0.72,1.78,2.85),C(-0.3,1.42,-2.0),C(-0.4,1.46,-2.3),42,0,34);
+  else if(kind==='ecu')camMove(t,li,C(0.95,1.85,4.15),C(0.72,1.78,3.45),C(-0.3,1.42,-2.0),C(-0.4,1.46,-2.3),42,0,34);
   else if(kind==='crane')camMove(t,li,C(0,3.6,6.2),C(0,2.15,4.6),C(0,1.7,-3.4),C(0,1.7,-3.8),50);
   else if(kind==='whip')whipCam(t,li,C(sp==='skeptic'?0.55:-0.55,1.55,3.8),C(sp==='skeptic'?-0.55:0.55,1.5,3.65),C(sp==='skeptic'?0.12:-0.12,1.5,-2.0),C(sp==='skeptic'?-0.1:0.1,1.5,-2.1),li%2?0.05:-0.05);
   else if(kind==='dolly')camMove(t,li,C(0,2.3,6.4),C(0,3.0,7.6),C(0.1,1.6,-3.2),C(0.1,1.55,-3.7),50,0.045,38);
