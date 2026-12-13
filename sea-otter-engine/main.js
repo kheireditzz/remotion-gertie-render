@@ -112,7 +112,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 // ===== Video 243 sets ref ref-photos/: otter cokelat gelap kepala krem telentang, kelp emas, air teal =====
-const texFur=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#4a3424';g.fillRect(0,0,w,h);
+const texFur=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#5e4630';g.fillRect(0,0,w,h);
  for(let i=0;i<4200;i++){g.strokeStyle=['#3a281a','#5e4630','#6e563e','#2e2014','#8a7458'][i%5];g.globalAlpha=0.55;g.lineWidth=2;
   const x=rnd()*w,y=rnd()*h;g.beginPath();g.moveTo(x,y);g.lineTo(x+(rnd()-0.5)*10,y+16+rnd()*26);g.stroke()}g.globalAlpha=1},2,2);
 const texWater2=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#2a6a7a';g.fillRect(0,0,w,h);
@@ -245,8 +245,8 @@ function bayFloor(parent){
 // SET A x0 hero otter rock on chest
 const setA=new THREE.Group();scene.add(setA);
 {bayFloor(setA);
- otter(setA,1.7,-3.6,1.55,0.08,'rock');
- otter(setA,-3.4,-5.6,1.0,-0.2,'groom');
+ otter(setA,-3.1,-3.7,1.75,0.12,'rock');
+ otter(setA,3.9,-5.8,1.05,-0.2,'groom');
  kelpStrand(setA,-6.2,-6.5,1.0);kelpStrand(setA,6.8,-7,1.15);kelpStrand(setA,4.6,-9.5,1.3);
  urchin(setA,3.6,0.12,-1.6,1.1);
  board('POCKET ROCK?!',-6.9,5.2,-4.2,0.18,0.95,setA,'IN HER ARMPIT');
@@ -256,7 +256,7 @@ const setA=new THREE.Group();scene.add(setA);
 const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 {bayFloor(setB);
  otter(setB,-0.8,-4.2,1.5,0.15,'pocket');
- otter(setB,4.4,-5.8,1.05,-0.25,'rock');
+ otter(setB,3.6,-5.4,1.15,-0.25,'rock');
  kelpStrand(setB,-6.4,-7,1.1);kelpStrand(setB,7,-6.5,1.0);kelpStrand(setB,1.5,-10,1.35);
  for(let i=0;i<4;i++){const r=mesh(new THREE.TorusGeometry(0.3+i*0.26,0.026,8,40),MM.ring,0.9,0.5,-3.0,setB);r.rotation.x=1.1;r.castShadow=false;if(i===1)glowLayer=r}
  // fur density panel prop: dense hair strokes block
@@ -267,7 +267,7 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 // SET C x+80 pup, raft, kelp forest
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 {bayFloor(setC);
- otter(setC,1.9,-4.0,1.5,0.05,'pup');
+ otter(setC,2.9,-3.7,1.65,0.05,'pup');
  otter(setC,-3.6,-5.4,1.05,0.25,'raft');
  otter(setC,5.6,-6.8,0.95,-0.3,'raft');
  kelpStrand(setC,-6.6,-6,1.25);kelpStrand(setC,-1.5,-9,1.45);kelpStrand(setC,4,-9.5,1.4);kelpStrand(setC,7.2,-6.2,1.15);
@@ -278,7 +278,7 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 // SET D x+120 endangered, recovery, keep distance
 const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 {bayFloor(setD);
- otter(setD,3.0,-4.6,1.35,0.05,'raft');
+ otter(setD,3.4,-4.2,1.5,0.05,'raft');
  otter(setD,-3.8,-5.8,0.95,-0.15,'groom');
  kelpStrand(setD,-6.8,-7,1.1);kelpStrand(setD,7,-7.5,1.2);
  const mapTex=canvasTex(640,768,(g,w,h)=>{g.fillStyle='#2e7aa8';g.fillRect(0,0,w,h);
