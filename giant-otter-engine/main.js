@@ -210,7 +210,7 @@ function goldPan(parent,x,y,z,s=1){const g=new THREE.Group();g.position.set(x,y,
 // SET A x0 tepi sungai Amazon + keluarga otter hero periscoping
 const setA=new THREE.Group();scene.add(setA);
 {riverForest(setA);
- otter(setA,-2.9,0.12,-4.2,1.6,0.85);otter(setA,3.5,-0.28,-6.6,1.15,-0.5);
+ otter(setA,-3.4,0.12,-4.2,1.7,1.35);otter(setA,3.5,-0.28,-6.6,1.15,-0.5);
  otter(setA,-6.1,-0.28,-7.2,0.95,0.65);otter(setA,6.2,-0.28,-8.2,0.9,-0.6);otter(setA,0.3,0,-8.9,0.62,0.2,true);
  fishProp(setA,1.9,0.35,-4.6,0.9,0.7);fishProp(setA,-5.2,0.3,-5.6,0.7,-0.5);
  for(let r=0;r<3;r++){const ring=mesh(new THREE.TorusGeometry(0.7+r*0.5,0.045,8,36),
@@ -220,7 +220,7 @@ const setA=new THREE.Group();scene.add(setA);
 // SET B x+40 danau oxbow berburu ikan bersama
 const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 {riverForest(setB,-5.6);
- otter(setB,-3.1,-0.2,-4.6,1.5,0.85);otter(setB,3.2,-0.28,-5.8,1.1,-0.55);
+ otter(setB,-3.4,-0.2,-4.6,1.6,1.35);otter(setB,3.2,-0.28,-5.8,1.1,-0.55);
  otter(setB,-6.4,-0.28,-7.4,0.92,0.6);otter(setB,6.4,-0.28,-8.0,0.88,-0.55);otter(setB,0.2,0,-8.8,0.6,0.2,true);
  fishProp(setB,-1.2,0.4,-4.2,1.05,0.9);fishProp(setB,1.6,0.35,-4.9,0.85,-0.7);fishProp(setB,4.8,0.3,-4.4,0.7,0.4);fishProp(setB,-5.4,0.3,-5.8,0.75,-0.4);
  for(let r=0;r<3;r++){const ring=mesh(new THREE.TorusGeometry(0.8+r*0.55,0.045,8,36),
@@ -230,7 +230,7 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 // SET C x+80 throat patch + panggilan + sarang tepi sungai
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 {riverForest(setC);denProp(setC,4.6,-5.2,1.15);
- otter(setC,-2.9,0.1,-4.2,1.6,0.85);otter(setC,2.6,-0.28,-6.8,1.05,-0.5);
+ otter(setC,-3.4,0.1,-4.2,1.7,1.35);otter(setC,2.6,-0.28,-6.8,1.05,-0.5);
  otter(setC,-6.4,-0.28,-7.6,0.9,0.62);otter(setC,6.6,0,-7.8,0.85,-0.55);otter(setC,-0.6,0,-8.6,0.62,0.25,true);otter(setC,1.2,0,-8.2,0.58,-0.2,true);
  for(let r=0;r<3;r++){const ring=mesh(new THREE.TorusGeometry(0.5+r*0.42,0.04,8,36),
   new THREE.MeshBasicMaterial({color:'#ffe8a8',transparent:true,opacity:0.45,depthWrite:false}),-1.6,3.2,-2.8,setC);
@@ -240,7 +240,7 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 {riverForest(setD);fence(setD,-11,11,-9.6,true);goldPan(setD,5.4,0.55,-4.6,1.25);
  const plume=box(7,0.1,2.6,mat('#8a7a5e',0.6),5.2,0.14,-7.2,setD);plume.castShadow=false;
- otter(setD,-2.9,0.12,-4.2,1.6,0.85);otter(setD,-1.2,0,-5.2,0.95,0.55);otter(setD,-2.2,0,-5.0,0.58,0.5,true);
+ otter(setD,-3.4,0.12,-4.2,1.7,1.35);otter(setD,-1.2,0,-5.2,0.95,0.55);otter(setD,-2.2,0,-5.0,0.58,0.5,true);
  otter(setD,3.0,-0.28,-6.6,1.0,-0.45);otter(setD,-6.3,-0.28,-7.4,0.88,0.62);otter(setD,6.8,-0.28,-8.4,0.85,-0.55);otter(setD,0.4,0,-8.8,0.8,0.1);
  board('MERCURY POISONS FISH',-6.7,3.9,-4,0.18,0.92,setD,'GOLD MINING THREAT');board('NOT PETS, WILD',6.8,3.9,-4,-0.18,0.92,setD,'WATCH FROM AFAR');board('ENDANGERED',0,6.4,-11.2,0,1.0,setD,'PROTECT THE RIVERS')}
 
@@ -259,7 +259,7 @@ const magnifier=new THREE.Group();scene.add(magnifier);
  const lens=cyl(0.32,0.32,0.03,MM.glass,0,0.18,0,magnifier,28);lens.rotation.x=Math.PI/2;lens.castShadow=false;
  const handle=cyl(0.045,0.055,0.62,MM.wood,0,-0.42,0,magnifier,10)}
 function holdMagnifier(c){magnifier.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
- const P=c.root.position.clone().addScaledVector(f,0.5).addScaledVector(sd,-0.34);P.y=1.22;
+ const P=c.root.position.clone().addScaledVector(f,0.5).addScaledVector(sd,-0.52);P.y=1.22;
  magnifier.scale.setScalar(0.72);magnifier.position.copy(P);magnifier.rotation.set(-0.1,c.root.rotation.y,-0.15);
  arm(c,'Right',P.clone().addScaledVector(f,0.09).add(V(0,-0.32,0)),dirW(c,-1,-0.3,0.4))}
 // tongkat penunjuk peneliti ketiga
