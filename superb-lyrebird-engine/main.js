@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.88;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.90;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -86,7 +86,7 @@ function mesh(geo,material,x=0,y=0,z=0,parent=scene){const m=new THREE.Mesh(geo,
 const box=(w,h,d,material,x,y,z,parent)=>mesh(new THREE.BoxGeometry(w,h,d),material,x,y,z,parent);
 const cyl=(r1,r2,h,material,x,y,z,parent,seg=16)=>mesh(new THREE.CylinderGeometry(r1,r2,h,seg),material,x,y,z,parent);
 const sph=(r,material,x,y,z,parent)=>mesh(new THREE.SphereGeometry(r,20,15),material,x,y,z,parent);
-{const skyTex=canvasTex(64,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#4e86b4');gr.addColorStop(0.55,'#a8c8d4');gr.addColorStop(1,'#e2c99a');g.fillStyle=gr;g.fillRect(0,0,w,h)});
+{const skyTex=canvasTex(64,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#3e6e5e');gr.addColorStop(0.55,'#7aa88a');gr.addColorStop(1,'#c8b088');g.fillStyle=gr;g.fillRect(0,0,w,h)});
  const sky=new THREE.Mesh(new THREE.SphereGeometry(180,24,16),new THREE.MeshBasicMaterial({map:skyTex,side:THREE.BackSide,fog:false}));sky.position.y=10;scene.add(sky);
  for(let i=0;i<7;i++){const cl=new THREE.Group();cl.position.set(-60+rnd()*120,17+rnd()*10,-55-rnd()*30);scene.add(cl);
   for(let k=0;k<5;k++){const s=sph(1.6+rnd()*1.8,mat('#ffffff',1),k*1.7-3.4,rnd()*0.7,rnd()*1.2,cl);s.scale.y=0.45;s.castShadow=false}}}
@@ -178,10 +178,10 @@ function eucTree(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z)
  for(let i=0;i<6;i++){const c=sph(1.7+rnd()*1.1,[MM.leaf,MM.leaf2,MM.leaf3][i%3],(rnd()-0.5)*4.4,8.3+rnd()*1.6,(rnd()-0.5)*2.4,g);c.scale.y=0.62}
  return g}
 function forest(parent,mound=true){box(38,0.5,19,MM.floor,0,-0.25,-2,parent);
- if(mound){const m=sph(1,MM.soil,2.6,-0.28,-2.7,parent);m.scale.set(2.6,0.85,2.2);
-  const m2=sph(1,MM.soil2,2.6,-0.12,-2.7,parent);m2.scale.set(1.9,0.55,1.6)}
+ if(mound){const m=sph(1,MM.soil,3.7,-0.28,-2.3,parent);m.scale.set(2.6,0.85,2.2);
+  const m2=sph(1,MM.soil2,3.7,-0.12,-2.3,parent);m2.scale.set(1.9,0.55,1.6)}
  for(const[tx,tz,ts]of[[-11,-8.5,1.15],[-6.5,-9.5,1.3],[0,-10.5,1.2],[6.5,-9.5,1.35],[11.5,-8.5,1.1],[-13,-4.5,0.95],[13.5,-4.8,1.0],[-9,-11,1.4],[9.5,-11,1.45]])eucTree(parent,tx,tz,ts);
- for(let i=0;i<10;i++){const bush=sph(1.1+rnd()*0.9,[MM.leaf,MM.leaf2,MM.leaf3][i%3],-13+i*2.9,1.1+rnd()*0.7,-8.6-rnd()*1.2,parent);bush.scale.y=0.72}
+ for(let i=0;i<10;i++){const bush=sph(1.1+rnd()*0.9,[MM.leaf,MM.leaf2,MM.leaf3][i%3],-13+i*2.9,0.9+rnd()*0.6,-9.4-rnd()*1.2,parent);bush.scale.y=0.55}
  fern(parent,-7.6,-4.2,1.35);fern(parent,8.2,-4.6,1.5);fern(parent,-10.5,-1.8,1.1);fern(parent,11,-2.2,1.2);
  fern(parent,-4.6,-7.4,1.25);fern(parent,5.8,-7.6,1.35);fern(parent,-8.8,-6.8,0.95);fern(parent,9.6,-6.6,1.0);
  for(let i=0;i<30;i++){const p=sph(0.1+rnd()*0.34,i%3?MM.rock:MM.soil2,-14+rnd()*28,0.05,-7.5+rnd()*8.5,parent);p.scale.y=0.45}
@@ -192,13 +192,13 @@ function soundRings(parent,x,y,z){for(let i=0;i<3;i++){const r=mesh(new THREE.To
   r.castShadow=false;rings.push({r,ph:i*0.33,x,y,z})}}
 // SET A x0 hutan gundukan
 const setA=new THREE.Group();scene.add(setA);
-{forest(setA);lyrebird(setA,2.6,-2.7,1.65,-0.35,0.42,true);
+{forest(setA);lyrebird(setA,3.7,-2.3,1.8,-0.35,0.42,true);
  lyrebird(setA,-8.6,-6.6,0.8,0.6,0,false);lyrebird(setA,9.4,-6.9,0.72,-0.7,0,true);
  const branch=cyl(0.09,0.13,4.6,MM.wood,-6.2,3.6,-6.4,setA,10);branch.rotation.z=Math.PI/2.15;
  smallBird(setA,-6.9,3.95,-6.4,1.15,MM.breast,MM.white,0.4);
  const branch2=cyl(0.07,0.1,3.8,MM.wood,6.8,3.9,-6.8,setA,10);branch2.rotation.z=-Math.PI/2.2;
  smallBird(setA,6.2,4.22,-6.8,0.95,MM.blue,MM.red,-0.4);smallBird(setA,7.6,4.35,-6.9,0.8,MM.teal,MM.pink,-0.2);
- soundRings(setA,3.3,2.7,-2.4);
+ soundRings(setA,4.4,2.9,-2.0);
  board('ONE BIRD',-6.9,4.6,-4.6,0.2,0.95,setA,'WHOLE FOREST?');board('DISPLAY MOUND',7.1,4.6,-4.6,-0.2,0.95,setA,'TAIL FORWARD');
  board('SUPERB LYREBIRD',0,7.0,-10.6,0,1.05,setA,'MENURA NOVAEHOLLANDIAE')}
 // SET B x+40 syrinx
