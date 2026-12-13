@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.94;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.85;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -161,7 +161,7 @@ function quokka(parent,x,y,z,s=1,ry=0,joey=false,mother=false){const g=new THREE
  mouth.rotation.z=Math.PI*1.07;mouth.castShadow=false;
  const tongue=sph(0.04,MM.pink,0,1.08,0.55,g);tongue.scale.set(0.9,0.55,0.6);tongue.castShadow=false;
  for(const sd of[-1,1]){const eye=sph(0.042,MM.black,sd*0.15,1.4,0.4,g);eye.castShadow=false;
-  const ear=sph(0.11,coat,sd*0.24,1.56,0.06,g);ear.scale.set(0.75,1,0.45);ear.rotation.z=sd*0.25;
+  const ear=sph(0.09,coat,sd*0.24,1.56,0.06,g);ear.scale.set(0.75,1,0.45);ear.rotation.z=sd*0.25;
   const earIn=sph(0.06,MM.cream,sd*0.25,1.56,0.13,g);earIn.scale.set(0.6,0.85,0.3);earIn.castShadow=false;
   const armU=cyl(0.055,0.04,0.42,coat,sd*0.3,0.82,0.3,g,8);armU.rotation.z=sd*0.45;armU.rotation.x=-0.5;
   const paw=sph(0.075,MM.dark,sd*0.16,0.62,0.48,g);paw.scale.set(0.85,1.15,0.9);
@@ -205,7 +205,7 @@ function fence(parent,x0,x1,z,gap=false){for(let x=x0;x<=x1;x+=1.6){if(gap&&x>-1
 // SET A x0 semak pesisir Wadjemup + quokka hero besar pipi krem
 const setA=new THREE.Group();scene.add(setA);
 {coast(setA);
- quokka(setA,-3.1,0,-3.5,2.05,0.55);quokka(setA,3.7,0,-6.2,1.15,-0.4);
+ quokka(setA,-2.55,0,-3.3,1.95,0.55);quokka(setA,3.7,0,-6.2,1.15,-0.4);
  quokka(setA,-6.4,0,-7.6,0.95,0.7);quokka(setA,6.3,0,-8.6,0.9,-0.6);quokka(setA,0.5,0,-9.5,0.62,0.2,true);
  for(let r=0;r<3;r++){const ring=mesh(new THREE.TorusGeometry(0.55+r*0.4,0.04,8,36),
   new THREE.MeshBasicMaterial({color:'#ffe8a8',transparent:true,opacity:0.42,depthWrite:false}),-1.6,3.2,-2.6,setA);
@@ -224,14 +224,14 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 {coast(setC);
  for(let i=0;i<10;i++)shrub(setC,-9+i*2.0,-8.6-(i%2)*1.4,1.15);
- quokka(setC,-3.0,0,-3.8,1.95,0.55,false,true);quokka(setC,-1.15,0,-3.5,0.72,0.5,true);
+ quokka(setC,-2.6,0,-3.6,1.95,0.55,false,true);quokka(setC,-1.15,0,-3.5,0.72,0.5,true);
  quokka(setC,3.4,0,-5.6,1.1,-0.5);quokka(setC,-6.5,0,-7.8,0.9,0.65);quokka(setC,6.5,0,-8.4,0.88,-0.6);
  board('JOEY IN THE POUCH',-6.7,3.9,-4,0.18,0.92,setC,'ABOUT SIX MONTHS');board('STRESS IS REAL',6.8,3.9,-4,-0.18,0.92,setC,'SMILE OR NO SMILE');
  board('NEVER CHASE FOR PHOTOS',0,6.4,-10.6,0,1.0,setC,'RESPECT THE MOTHER')}
 // SET D x+120 hutan daratan terlindungi + pagar bercelah
 const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 {coast(setD);fence(setD,-11,11,-8.2,true);
- quokka(setD,-3.3,0,-3.7,1.95,0.6,false,true);quokka(setD,-1.5,0,-4.4,0.68,0.5,true);
+ quokka(setD,-2.7,0,-3.6,1.95,0.6,false,true);quokka(setD,-1.5,0,-4.4,0.68,0.5,true);
  quokka(setD,4.7,0,-5.8,1.0,-0.45);quokka(setD,-6.2,0,-7.0,0.9,0.65);quokka(setD,6.7,0,-7.5,0.86,-0.55);
  quokka(setD,0.4,0,-7.2,0.8,0.1);
  board('LISTED VULNERABLE',-6.7,3.9,-4,0.18,0.92,setD,'DESPITE ISLAND FAME');board('MAINLAND THREATS',6.8,3.9,-4,-0.18,0.92,setD,'FOXES CATS FIRE LOSS');
