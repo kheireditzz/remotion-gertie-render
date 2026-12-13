@@ -289,7 +289,11 @@ const OFFS=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 40, 40, 40, 40, 40, 40, 40, 8
 const TYPES=["hero", "whip", "snap", "crane", "ots", "dolly", "hero", "whip", "ots", "crane", "hero", "snap", "dolly", "whip", "hero", "hero", "whip", "snap", "crane", "hero", "ots", "crane", "whip", "hero", "ots", "whip", "hero", "crane", "ots", "hero", "hero", "whip", "dolly", "crane", "hero", "crane"]
 for(let li=0;li<36;li++){const off=OFFS[li],type=TYPES[li];
  shot(li,t=>{hideAll();const sp=SPEAKER[li];
-  duo(off-0.68,0.45,off+0.82,-0.35,0.1,-0.16);idle(mara,t);idle(theo,t);if(off===120||off===80){place(guide,off-3.4,0.25,0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
+  const PAT=[[-0.68,0.45,0.1,0.82,-0.35,-0.16],[0.75,0.35,-0.35,-0.85,-0.2,0.3],[-1.25,-0.35,0.45,0.35,0.55,-0.4],[0.15,0.75,-0.1,1.35,-0.55,-0.5],[-0.35,0.1,0.55,-1.45,-0.6,0.15],[1.15,0.5,-0.55,-0.15,-0.45,0.45]];
+  const pp=li===0||li===35?PAT[0]:PAT[li%6];
+  duo(off+pp[0],pp[1],off+pp[3],pp[4],pp[2],pp[5]);idle(mara,t);idle(theo,t);
+  scene.background.set(['#4e7a62','#3f6e5e','#5a7a52','#466a68'][off/40]||'#4e7a62');
+  if(off===120||off===80||li%4===2){place(guide,off+(li%2?3.3:-3.4),0.25,li%2?-0.45:0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   face(mara,sp==='mara'?'grin':'wide');face(theo,sp==='theo'?'wide':'calm');
   if(li===35){wave(mara,t);face(mara,'grin');face(theo,'grin')}else{pointAt(mara,V(off+0.4,2.2,-4.5));}
   holdPanel(mara);if(li!==35)holdMagnifier(theo);
