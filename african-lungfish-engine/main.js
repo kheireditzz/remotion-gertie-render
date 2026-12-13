@@ -109,7 +109,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 // ===== Video 218 sets ref ref-photos/: lungfish memanjang zaitun berbintik, sirip dorsal menyatu, sirip benang, kepompong mukus kertas + tabung napas, lumpur retak poligonal =====
-const texFish=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#6e6a4a';g.fillRect(0,0,w,h);
+const texFish=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#85805c';g.fillRect(0,0,w,h);
  for(let i=0;i<1600;i++){g.fillStyle=['#4c4630','#8a845e','#3a3626','#9a9470'][i%4];g.globalAlpha=0.65;
   g.beginPath();g.ellipse(rnd()*w,rnd()*h,3+rnd()*9,2+rnd()*5,rnd()*3,0,7);g.fill()}
  g.globalAlpha=0.35;g.strokeStyle='#a8a37e';for(let y=0;y<h;y+=26){g.beginPath();g.moveTo(0,y);g.lineTo(w,y+8);g.stroke()}g.globalAlpha=1},3,1);
@@ -133,20 +133,20 @@ const texPanel=canvasTex(512,384,(g,w,h)=>{g.fillStyle='#c8a878';g.fillRect(0,0,
  g.fillStyle='#7fd0f2';g.beginPath();g.arc(256,88,13,0,7);g.fill();g.beginPath();g.arc(256,132,10,0,7);g.fill()},1,1);
 const texTile2=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#b4beb2';g.fillRect(0,0,w,h);
  g.strokeStyle='#8a988c';g.lineWidth=4;for(let i=0;i<=4;i++){g.beginPath();g.moveTo(0,i*h/4);g.lineTo(w,i*h/4);g.stroke();g.beginPath();g.moveTo(i*w/4,0);g.lineTo(i*w/4,h);g.stroke()}},8,8);
-const MM={fish:mat('#ffffff',0.5,0.05,texFish),fishBelly:mat('#c9c2a2',0.6),fin:mat('#5c583e',0.65),
+const MM={fish:mat('#ffffff',0.5,0.05,texFish),fishBelly:mat('#c9c2a2',0.6),fin:mat('#9a6a52',0.65),
  mud:mat('#ffffff',0.97,0,texMud),mudDark:mat('#7e623e',0.98),cocoon:mat('#ffffff',0.9,0,texCocoon),
  cocoon2:mat('#96754a',0.92),tile:mat('#ffffff',0.85,0,texTile2),wall:mat('#a8b8a4',0.92),wall2:mat('#86987f',0.92),
  wood:mat('#7a4c28',0.9),wood2:mat('#96602f',0.9),steel:mat('#5a646c',0.35,0.8),steel2:mat('#aeb8c0',0.28,0.85),
  black:mat('#17141a',0.6),white:mat('#f6f0e2',0.7),red:mat('#d92323',0.5),orange:mat('#e86a10',0.55),
  dark:mat('#3a2a1c',0.9),cream:mat('#f0e2c8',0.8),gold:mat('#c9a227',0.35,0.7),
- water:mat('#2e7a8e',0.18,0.08),water2:mat('#4a9ab0',0.2,0.08),foam:mat('#f4fbfc',0.9),
+ water:mat('#2e7a8e',0.18,0.08),water2:new THREE.MeshStandardMaterial({color:'#4a9ab0',transparent:true,opacity:0.45,roughness:0.2}),foam:mat('#f4fbfc',0.9),
  grass:mat('#8a9448',0.98),grass2:mat('#b0a45a',0.98),reed:mat('#4e7a3e',0.95),rock:mat('#8a7c6a',0.98),
  trunk:mat('#5e4230',0.95),leaf:mat('#5e7a3a',0.95),leaf2:mat('#7a9448',0.95),
  glass:new THREE.MeshStandardMaterial({color:'#d8f0f8',transparent:true,opacity:0.30,roughness:0.08}),
  rain:new THREE.MeshBasicMaterial({color:'#cfe8f8',transparent:true,opacity:0.55})};
 const fishes=[],rains=[],ripples=[],airBubbles=[];
 function threadFin(parent,x,y,z,dir,len){let px=x,py=y,pz=z;
- for(let i=0;i<3;i++){const seg=cyl(0.028-i*0.006,0.036-i*0.006,len/3,MM.fin,px+dir*len/6,py-len*0.10,pz,parent,7);
+ for(let i=0;i<3;i++){const seg=cyl(0.042-i*0.008,0.052-i*0.008,len/3,MM.fin,px+dir*len/6,py-len*0.10,pz,parent,7);
   seg.rotation.z=dir*(1.05+i*0.28);px+=dir*len*0.30;py-=len*0.20}}
 function lungfish(parent,x,z,s=1,ry=0,y=0,curled=false){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;g.scale.setScalar(s);parent.add(g);
  const N=15;
@@ -160,7 +160,7 @@ function lungfish(parent,x,z,s=1,ry=0,y=0,curled=false){const g=new THREE.Group(
  const hx=curled?Math.cos(0.5)*1.05:2.35,hz=curled?Math.sin(0.5)*1.05-0.1:0.05;
  const head=sph(0.46,MM.fish,hx,0.45,hz,g);head.scale.set(1.25,0.82,0.85);
  const snout=sph(0.30,MM.fishBelly,hx+0.42,0.36,hz,g);snout.scale.set(1.15,0.62,0.8);
- for(const sd of[-1,1]){const eye=sph(0.07,MM.black,hx+0.28,0.58,hz+sd*0.34,g);eye.scale.set(0.8,1,0.6)}
+ for(const sd of[-1,1]){const eye=sph(0.095,MM.black,hx+0.28,0.58,hz+sd*0.34,g);eye.scale.set(0.8,1,0.6)}
  // sirip benang 2 pasang (ref-1/2)
  threadFin(g,hx-0.25,0.42,hz+0.35,1,1.5);threadFin(g,hx-0.25,0.42,hz-0.35,-1,1.5);
  if(!curled){threadFin(g,-0.7,0.40,0.32,1,1.25);threadFin(g,-0.7,0.40,-0.32,-1,1.25);
@@ -172,7 +172,7 @@ function lungfish(parent,x,z,s=1,ry=0,y=0,curled=false){const g=new THREE.Group(
 function cocoon(parent,x,z,s=1,y=0){const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);parent.add(g);
  const shell=sph(1.42,MM.cocoon,0,0.92,-0.78,g);shell.scale.set(1.22,0.80,0.72);
  const inner=sph(1.18,MM.cream,0,0.78,-0.18,g);inner.scale.set(1.18,0.74,0.62);
- lungfish(g,0,0.72,1.08,0.25,0.10,true);
+ lungfish(g,0,0.78,1.12,-0.55,0.10,true);
  // tabung napas sempit ke permukaan
  const tube=cyl(0.13,0.19,2.3,MM.cocoon2,0.85,2.15,-0.15,g,12);tube.rotation.z=-0.16;
  const rim=mesh(new THREE.TorusGeometry(0.17,0.05,8,18),MM.mudDark,1.03,3.28,-0.15,g);rim.rotation.x=Math.PI/2;
