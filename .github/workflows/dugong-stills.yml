@@ -1,0 +1,25 @@
+name: Probe Dugong Stills 247
+on:
+  workflow_dispatch:
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: dugong-engine/package-lock.json
+      - name: Install + stills
+        working-directory: dugong-engine
+        run: |
+          npm ci --no-audit --no-fund
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          timeout 1200 node render.cjs out/still.mp4 540 960 30 1.20 3.66 6.35 8.99 11.11 13.04 15.31 17.91 20.20 22.40 24.85 27.20 29.67 32.28 34.52 37.12 40.09 42.76 45.22 47.69 50.23 52.74 55.45 57.84 60.16 62.61 64.97 67.67 70.56 73.09 75.61 78.32 81.21 84.01 86.55 89.16
+          ls -lh out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dugong-stills
+          path: dugong-engine/out/still-*.jpg
+          retention-days: 2
