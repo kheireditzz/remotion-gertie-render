@@ -212,7 +212,7 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
  board('RED LACE = MACE',0,6.5,-9.8,0,1.0,setB,'DARK SEED = NUTMEG')}
 // SET C x+80 benteng VOC muram
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
-{ground(setC,MM.grass);seaCoast(setC);
+{ground(setC,mat('#5e7a3e',1));seaCoast(setC);
  box(15,3.1,1.1,MM.stone,0,1.55,-7.6,setC);
  for(const sx of[-5.6,5.6]){cyl(1.15,1.3,4.4,MM.stone,sx,2.2,-7.6,setC,20);cyl(1.3,1.3,0.4,MM.stone,sx,4.55,-7.6,setC,20)}
  box(2.0,2.5,0.35,MM.dark,0,1.25,-6.98,setC);
@@ -227,9 +227,9 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 // SET D x+120 meja Breda + callback skyline
 const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 {ground(setD,MM.floor);
- box(17,8.5,0.4,mat('#5e4630',0.95),0,4.2,-9.8,setD);
+ box(17,8.5,0.4,mat('#9a7a52',0.95),0,4.2,-9.8,setD);
  // skyline Manhattan kanan, Run hijau kiri (callback)
- for(let i=0;i<9;i++){const hgt=2.2+((i*37)%5)*0.85;box(0.85,hgt,0.7,i%2?MM.grey:MM.dark,4.6+i*0.95,hgt/2+0.6,-8.9,setD)}
+ for(let i=0;i<9;i++){const hgt=2.2+((i*37)%5)*0.85;box(0.85,hgt+1.2,0.7,i%2?MM.grey:mat('#4a5560',0.7),4.6+i*0.95,(hgt+1.2)/2+0.4,-8.6,setD)}
  runModel(setD,-5.6,0.55,-8.6,1.25);nutmegTree(setD,-8.3,-6.8,1.25);nutmegTree(setD,-3.4,-7.0,1.05);
  const g=new THREE.Group();g.position.set(0,0,-3.2);setD.add(g);
  box(7.6,0.28,3.0,MM.wood,0,1.02,0,g);
@@ -243,8 +243,8 @@ const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 // buah pala digenggam Sari (grip mitten)
 const heldFruit=new THREE.Group();scene.add(heldFruit);nutmegFruit(heldFruit,0,0,0,0.85);
 function holdFruit(c){heldFruit.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
- const P=c.root.position.clone().addScaledVector(f,0.5).addScaledVector(sd,0.34);P.y=1.28;
- heldFruit.scale.setScalar(0.66);heldFruit.position.copy(P);heldFruit.rotation.set(0.08,c.root.rotation.y,0.1);
+ const P=c.root.position.clone().addScaledVector(f,0.52).addScaledVector(sd,0.42);P.y=1.02;
+ heldFruit.scale.setScalar(0.44);heldFruit.position.copy(P);heldFruit.rotation.set(0.08,c.root.rotation.y,0.1);
  arm(c,'Left',P.clone().add(V(0,-0.16,0)),dirW(c,1,-0.4,0.3))}
 // gulungan peta digenggam Bram
 const scroll=new THREE.Group();scene.add(scroll);
@@ -253,7 +253,7 @@ const scroll=new THREE.Group();scene.add(scroll);
  const band=mesh(new THREE.TorusGeometry(0.14,0.03,8,20),MM.red,0,0,0,scroll);band.rotation.y=Math.PI/2;band.rotation.z=0.5}
 function holdScroll(c){scroll.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
  const P=c.root.position.clone().addScaledVector(f,0.48).addScaledVector(sd,-0.32);P.y=1.18;
- scroll.scale.setScalar(0.62);scroll.position.copy(P);scroll.rotation.set(-0.08,c.root.rotation.y,-0.12);
+ scroll.scale.setScalar(0.5);scroll.position.copy(P);scroll.rotation.set(-0.08,c.root.rotation.y,-0.12);
  arm(c,'Right',P.clone().add(V(0,-0.2,0)),dirW(c,-1,-0.3,0.4))}
 // keranjang pala pedagang ketiga
 const heldBasket=new THREE.Group();scene.add(heldBasket);basket(heldBasket,0,0,0,0.9);
@@ -283,7 +283,7 @@ const TYPES=["hero", "whip", "snap", "crane", "ots", "dolly", "hero", "whip", "o
 for(let li=0;li<36;li++){const off=OFFS[li],type=TYPES[li];
  shot(li,t=>{hideAll();const sp=SPEAKER[li];
   duo(off-0.95,0.45,off+1.1,-0.35,0.1,-0.16);idle(sari,t);idle(bram,t);
-  if(off>=40){place(guide,off-3.4,0.25,0.45);idle(guide,t);face(guide,li>=20&&li<=24?'calm':'grin');holdBasket(guide)}
+  if(off>=40){place(guide,off-2.65,0.25,0.45);idle(guide,t);face(guide,li>=20&&li<=24?'calm':'grin');holdBasket(guide)}
   else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t)}
   const somber=li>=20&&li<=24;
   face(sari,sp==='sari'?(somber?'calm':'grin'):(somber?'calm':'wide'));
