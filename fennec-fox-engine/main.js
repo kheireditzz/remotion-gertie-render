@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.66;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.50;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -113,7 +113,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 // ===== Video 248 sets ref ref-photos/: fennec krem telinga raksasa pink-inner, dune Sahara =====
-const texSand=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#c8a068';g.fillRect(0,0,w,h);
+const texSand=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#8a6238';g.fillRect(0,0,w,h);
  for(let i=0;i<2600;i++){g.fillStyle=['#d8b078','#b89058','#e8c898','#a87f4c'][i%4];g.globalAlpha=0.5;
   g.fillRect(rnd()*w,rnd()*h,3+rnd()*16,2)}g.globalAlpha=0.35;g.strokeStyle='#a87f4c';g.lineWidth=3;
  for(let r=0;r<9;r++){g.beginPath();for(let x=0;x<=w;x+=16)g.lineTo(x,r*60+Math.sin(x*0.03+r)*10);g.stroke()}g.globalAlpha=1},6,6);
@@ -149,7 +149,7 @@ const swimmers=[],bubbles=[],snowflakes=[],TARHEADS=[],LEAPERS=[],HOPPERS=[];let
 function limbTube(parent,pts,r,material){const curve=new THREE.CatmullRomCurve3(pts.map(p=>V(...p)));
  const m=mesh(new THREE.TubeGeometry(curve,14,r,7),material,0,0,0,parent);return m}
 function grassTuft(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);parent.add(g);
- for(let i=0;i<9;i++){const a=(i/9-0.5)*1.1,bl=cyl(0.008,0.02,0.62,i%2?MM.grass:MM.grass2,Math.sin(a)*0.16,0.3,(rnd()-0.5)*0.12,g,5);
+ for(let i=0;i<9;i++){const a=(i/9-0.5)*1.1,bl=cyl(0.005,0.012,0.55,i%2?MM.grass:MM.grass2,Math.sin(a)*0.16,0.3,(rnd()-0.5)*0.12,g,5);
   bl.rotation.z=a;bl.castShadow=false}
  const sh=sph(0.16,MM.shrub2,0,0.1,0,g);sh.scale.y=0.55;return g}
 function burrow(parent,x,z,s=1,ry=0){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);g.rotation.y=ry;parent.add(g);
@@ -172,14 +172,14 @@ function fox(parent,x,z,s=1,ry=0,mode='hero'){
  const headG=new THREE.Group();headG.position.set(0,(mode==='dig'?0.62:0.98)*low,0.68);g.add(headG);TARHEADS.push({g:headG,ph:rnd()*6.28});
  if(mode==='listen')headG.rotation.z=0.22;
  const head=sph(0.32,MM.fur,0,0,0,headG);head.scale.set(0.92,0.86,0.9);
- const muz=sph(0.17,MM.muzzle,0,-0.1,0.27,headG);muz.scale.set(0.78,0.62,1.15);
- sph(0.055,MM.nose,0,-0.06,0.47,headG);
+ const muz=sph(0.16,MM.muzzle,0,-0.11,0.32,headG);muz.scale.set(0.66,0.55,1.55);
+ sph(0.05,MM.nose,0,-0.07,0.57,headG);
  for(const sd of[-1,1]){
-  const ear=sph(0.34,MM.fur,sd*0.3,0.52,-0.04,headG);ear.scale.set(0.82,1.38,0.3);ear.rotation.z=-sd*0.34;
-  const inner=sph(0.26,MM.earIn,sd*0.32,0.5,0.05,headG);inner.scale.set(0.62,1.18,0.16);inner.rotation.z=-sd*0.34;
-  const tuft=sph(0.13,MM.white,sd*0.3,0.42,0.09,headG);tuft.scale.set(0.7,1.1,0.3);tuft.rotation.z=-sd*0.3;
+  const ear=sph(0.36,MM.fur,sd*0.32,0.5,-0.04,headG);ear.scale.set(0.95,1.3,0.28);ear.rotation.z=-sd*0.42;
+  const inner=sph(0.24,MM.earIn,sd*0.34,0.48,0.04,headG);inner.scale.set(0.55,1.05,0.14);inner.rotation.z=-sd*0.42;
+  const tuft=sph(0.08,MM.white,sd*0.33,0.36,0.07,headG);tuft.scale.set(0.6,0.9,0.25);tuft.rotation.z=-sd*0.4;
   if(mode==='sleep'){const eye=box(0.11,0.018,0.02,MM.pupil,sd*0.15,0.03,0.29,headG);eye.rotation.z=sd*0.15}
-  else{sph(0.05,MM.pupil,sd*0.15,0.05,0.27,headG);
+  else{sph(0.058,MM.pupil,sd*0.15,0.05,0.28,headG);
    const hi=sph(0.017,MM.white,sd*0.15-0.016,0.085,0.31,headG);hi.castShadow=false}}
  // slender legs + furry paws on sand (contact)
  for(const [lx,lz] of [[-0.24,0.38],[0.24,0.38],[-0.26,-0.42],[0.26,-0.42]]){
@@ -220,8 +220,8 @@ function duneFloor(parent){
 // SET A x0 hero fox giant ears
 const setA=new THREE.Group();scene.add(setA);
 {duneFloor(setA);
- fox(setA,-2.55,-4.0,1.55,0.18,'hero');
- fox(setA,3.9,-5.6,1.0,-0.25,'listen');
+ fox(setA,3.15,-4.4,1.65,-0.22,'hero');
+ fox(setA,-4.1,-5.6,1.0,0.25,'listen');
  burrow(setA,6.3,-3.6,1.05,-0.3);
  board('GIANT EARS?!',-6.9,5.2,-4.2,0.18,0.95,setA,'SMALLEST FOX');
  board('HEARS UNDER SAND',7.0,5.2,-4.2,-0.18,0.9,setA,'THEN DIGS FAST');
@@ -254,12 +254,12 @@ const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
  fox(setD,3.4,-4.2,1.45,0.05,'fruit');
  fox(setD,-3.9,-5.8,0.95,-0.15,'listen');
  burrow(setD,6.6,-3.6,1.0,-0.3);
- const mapTex=canvasTex(640,768,(g,w,h)=>{g.fillStyle='#c8a068';g.fillRect(0,0,w,h);
+ const mapTex=canvasTex(640,768,(g,w,h)=>{g.fillStyle='#8a6238';g.fillRect(0,0,w,h);
   g.fillStyle='#e8c898';g.beginPath();g.ellipse(w*0.5,h*0.42,w*0.42,h*0.3,0,0,7);g.fill();
   g.strokeStyle='#8a6238';g.lineWidth=6;g.stroke();
   g.fillStyle='#7ab85a';for(const [x,y] of [[150,300],[300,240],[450,320],[360,420]]){g.beginPath();g.arc(x,y,24,0,7);g.fill()}
   g.fillStyle='#e86a10';for(const [x,y] of [[220,380],[500,250]]){g.beginPath();g.arc(x,y,20,0,7);g.fill()}
-  g.fillStyle='#5a3a1e';g.textAlign='center';g.font='54px Anton, sans-serif';g.fillText('SAHARA',w/2,690);
+  g.fillStyle='#5a3a1e';g.textAlign='center';g.font='84px Anton, sans-serif';g.fillText('SAHARA',w/2,690);
   g.font='34px Anton, sans-serif';g.fillText('HUGE RANGE',w/2,90)});
  const map=mesh(new THREE.PlaneGeometry(4.4,5.3),new THREE.MeshStandardMaterial({map:mapTex,roughness:0.85}),-3.8,4.0,-8.9,setD);map.castShadow=false;
  box(4.6,5.5,0.12,MM.wood,-3.8,4.0,-9.08,setD);
