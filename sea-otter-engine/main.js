@@ -184,7 +184,7 @@ function otter(parent,x,z,s=1,ry=0,mode='rock'){
  for(const sd of[-1,1]){sph(0.045,MM.pupil,sd*0.17,0.12,0.27,headG);
   const hi=sph(0.016,MM.white,sd*0.17-0.015,0.155,0.31,headG);hi.castShadow=false;
   const ear=sph(0.1,MM.furD,sd*0.3,0.18,-0.05,headG);ear.scale.set(0.45,0.85,0.8);
-  for(let wi=0;wi<3;wi++){const wh=cyl(0.006,0.006,0.42,MM.white,sd*0.34,-0.06+wi*0.045,0.34,headG,5);
+  for(let wi=0;wi<3;wi++){const wh=cyl(0.004,0.004,0.26,MM.white,sd*0.3,-0.06+wi*0.045,0.34,headG,5);
    wh.rotation.z=sd*(Math.PI/2-0.18+wi*0.14);wh.rotation.y=-sd*0.35;wh.castShadow=false}}
  // forepaws on chest
  for(const sd of[-1,1]){const paw=sph(0.13,MM.paw,sd*0.3,0.52,0.62,g);paw.scale.set(0.8,0.55,1.25);
@@ -245,7 +245,7 @@ function bayFloor(parent){
 // SET A x0 hero otter rock on chest
 const setA=new THREE.Group();scene.add(setA);
 {bayFloor(setA);
- otter(setA,-3.1,-3.7,1.75,0.12,'rock');
+ otter(setA,-2.45,-3.9,1.6,0.12,'rock');
  otter(setA,3.9,-5.8,1.05,-0.2,'groom');
  kelpStrand(setA,-6.2,-6.5,1.0);kelpStrand(setA,6.8,-7,1.15);kelpStrand(setA,4.6,-9.5,1.3);
  urchin(setA,3.6,0.12,-1.6,1.1);
