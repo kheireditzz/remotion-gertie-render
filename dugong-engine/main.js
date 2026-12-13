@@ -114,8 +114,8 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 // ===== Video 247 sets ref ref-photos/dugong.jpg: badan abu-coklat fusiform, kepala tumpul moncong menekuk ke bawah, flipper dayung, TANPA sirip dorsal, fluke bercabang segitiga =====
-const texSkin=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#7d6f61';g.fillRect(0,0,w,h);
- for(let i=0;i<2600;i++){g.fillStyle=['#847566','#776757','#8a7c6c','#716354'][i%4];g.globalAlpha=0.28;
+const texSkin=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#6f6a63';g.fillRect(0,0,w,h);
+ for(let i=0;i<2600;i++){g.fillStyle=['#7a756c','#655f58','#837d74','#5e5952'][i%4];g.globalAlpha=0.28;
   g.beginPath();g.ellipse(rnd()*w,rnd()*h,4+rnd()*14,3+rnd()*8,rnd()*3,0,7);g.fill()}g.globalAlpha=1},3,2);
 const texSand=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#c8b088';g.fillRect(0,0,w,h);
  for(let i=0;i<3200;i++){g.fillStyle=['#dcc49c','#b89c72','#e8d4ae','#a88c64'][i%4];g.globalAlpha=0.6;
@@ -125,14 +125,14 @@ const texSea=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#1e6a7a';g.fillRect(0,0,w,
   g.fillRect(rnd()*w,rnd()*h,i%4>=2?5:22,2)}g.globalAlpha=1},7,7);
 const texTusk=canvasTex(512,384,(g,w,h)=>{g.fillStyle='#eaf4ee';g.fillRect(0,0,w,h);
  g.strokeStyle='#14606e';g.lineWidth=14;g.strokeRect(7,7,w-14,h-14);
- g.fillStyle='#7d6f61';g.beginPath();g.ellipse(220,215,160,62,0,0,7);g.fill();
+ g.fillStyle='#6f6a63';g.beginPath();g.ellipse(220,215,160,62,0,0,7);g.fill();
  g.beginPath();g.ellipse(385,190,55,48,0,0,7);g.fill();
  g.beginPath();g.moveTo(70,215);g.lineTo(8,160);g.lineTo(28,215);g.lineTo(8,272);g.closePath();g.fill();
  g.fillStyle='#5e5046';g.beginPath();g.ellipse(300,282,52,20,0.5,0,7);g.fill();
  g.fillStyle='#144a6a';g.font='50px Anton, sans-serif';g.textAlign='center';g.fillText('FORKED FLUKE = DUGONG',256,56);
  g.fillStyle='#3a2e26';g.font='38px Anton, sans-serif';g.fillText('ROUND PADDLE = MANATEE',256,352)});
 const MM={skin:mat('#ffffff',0.82,0,texSkin),skin2:mat('#6a5a4e',0.88),belly:mat('#a89888',0.9),calf:mat('#8a7c6e',0.85),
- snout:mat('#6e5e50',0.8),disc:mat('#8a7664',0.75),black:mat('#14100c',0.35),ivory:mat('#e8e0cc',0.45),
+ snout:mat('#625c55',0.8),disc:mat('#7d766c',0.75),black:mat('#14100c',0.35),ivory:mat('#e8e0cc',0.45),
  sand:mat('#ffffff',0.98,0,texSand),sea:mat('#ffffff',0.16,0.05,texSea),deep:mat('#144a5e',0.2,0.05),
  foam:mat('#f4fbf4',0.7),grass:mat('#2e7a3e',0.95),grass2:mat('#4a9a4e',0.95),grass3:mat('#7ab058',0.95),
  wood:mat('#5a3a22',0.92),wood2:mat('#7a4c28',0.9),leaf:mat('#2e6a34',0.95),leaf2:mat('#4a8a44',0.95),leaf3:mat('#1e4e28',0.95),
@@ -210,27 +210,27 @@ function trail(parent,x,z,ry=0){const t=box(1.1,0.05,6.5,MM.sand,x,0.02,z,parent
 // SET A x0 pantai + dugong hero besar di air dangkal
 const setA=new THREE.Group();scene.add(setA);
 {shore(setA);
- dugong(setA,-4.4,0.5,-5.6,1.28,1.25);dugong(setA,4.6,0.45,-7.6,1.0,-0.55);
+ dugong(setA,-2.3,0.5,-5.2,1.18,1.22);dugong(setA,4.6,0.45,-7.6,1.0,-0.55);
  dugong(setA,-7.0,0.4,-9.0,0.85,0.6);dugong(setA,7.0,0.4,-9.8,0.8,-0.6);
  manatee(setA,6.4,0.42,-5.2,0.82,-0.85);
  for(let r=0;r<3;r++){const ring=mesh(new THREE.TorusGeometry(0.6+r*0.42,0.04,8,36),
-  new THREE.MeshBasicMaterial({color:'#eafcf2',transparent:true,opacity:0.42,depthWrite:false}),-1.6,1.7,-3.6,setA);
+  new THREE.MeshBasicMaterial({color:'#eafcf2',transparent:true,opacity:0.42,depthWrite:false}),-2.3,0.95,-4.7,setA);
   ring.rotation.x=Math.PI/2.4;ring.castShadow=false;ripples.push({rip:ring,ph:r*0.9})}
  board('MERMAID LEGEND?',-7.1,3.9,-4,0.2,0.95,setA,'POSSIBLE, NEVER PROVEN');board('FORKED FLUKE',7.2,3.9,-4,-0.2,0.95,setA,'NOT A MANATEE');
  board('SEA COW GRAZER',0,6.5,-11,0,1.05,setA,'DOWN-TURNED SNOUT')}
 // SET B x+40 padang lamun + jejak makan
 const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 {shore(setB);trail(setB,-2.6,-6.5,0.35);trail(setB,3.2,-8.5,-0.3);
- dugong(setB,-3.8,0.48,-5.4,1.25,1.05);dugong(setB,5.2,0.45,-8.4,0.95,-0.55);dugong(setB,-7.2,0.4,-9.4,0.82,0.6);
+ dugong(setB,-2.4,0.48,-5.2,1.15,1.1);dugong(setB,5.2,0.45,-8.4,0.95,-0.55);dugong(setB,-7.2,0.4,-9.4,0.82,0.6);
  for(let r=0;r<3;r++){const ring=mesh(new THREE.TorusGeometry(0.7+r*0.5,0.04,8,36),
-  new THREE.MeshBasicMaterial({color:'#ffe36b',transparent:true,opacity:0.45,depthWrite:false}),-0.8,1.4,-4.2,setB);
+  new THREE.MeshBasicMaterial({color:'#ffe36b',transparent:true,opacity:0.45,depthWrite:false}),-2.4,0.9,-4.7,setB);
   ring.rotation.x=Math.PI/2.4;ring.castShadow=false;ripples.push({rip:ring,ph:r*1.1})}
  board('SEAGRASS, ROOTS AND ALL',-7.0,3.9,-4,0.18,0.92,setB,'BRISTLED LIPS UPROOT');board('FEEDING TRAILS',7.0,3.9,-4,-0.18,0.92,setB,'MOWED MEADOW PATHS');
  board('STRICTLY MARINE HERBIVORE',0,6.5,-11,0,1.0,setB,'SURFACE TO BREATHE')}
 // SET C x+80 induk + anak menyusu
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 {shore(setC);
- dugong(setC,-3.9,0.5,-5.4,1.28,1.05);dugong(setC,-2.0,1.12,-4.8,0.52,1.05,true);
+ dugong(setC,-2.5,0.5,-5.2,1.18,1.1);dugong(setC,-0.9,1.05,-4.7,0.5,1.1,true);
  dugong(setC,4.4,0.45,-7.4,1.0,-0.55);dugong(setC,-7.2,0.4,-9.2,0.85,0.62);dugong(setC,7.0,0.4,-9.8,0.8,-0.6);
  board('CALF NURSES BY FLIPPER',-6.9,3.9,-4,0.18,0.92,setC,'ONE CALF, SLOW YEARS');board('VULNERABLE GLOBALLY',7.0,3.9,-4,-0.18,0.92,setC,'FAR WORSE IN PLACES');
  board('FUNCTIONALLY EXTINCT: CHINA 2022',0,6.5,-11,0,1.0,setC,'LOCAL LOSS IS FAST')}
@@ -241,7 +241,7 @@ const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
  const net=box(10.4,1.05,0.05,new THREE.MeshStandardMaterial({color:'#cfe0d8',transparent:true,opacity:0.32,roughness:0.9,side:THREE.DoubleSide}),-3.4,0.62,-9.6,setD);net.castShadow=false;
  const post=box(3.0,2.1,2.3,MM.wood2,8.0,1.05,-1.2,setD);const roof=box(3.6,0.18,2.9,MM.red,8.0,2.32,-1.2,setD);roof.rotation.z=0.08;
  box(0.85,1.5,0.08,MM.dark,7.5,0.8,0.0,setD);box(0.8,0.7,0.08,MM.glass,8.6,1.4,0.0,setD);
- dugong(setD,-4.2,0.5,-5.4,1.28,1.08);dugong(setD,-6.8,0.42,-7.4,0.9,0.6);dugong(setD,3.6,0.45,-7.6,0.92,-0.5);
+ dugong(setD,-2.5,0.5,-5.2,1.18,1.12);dugong(setD,-6.8,0.42,-7.4,0.9,0.6);dugong(setD,3.6,0.45,-7.6,0.92,-0.5);
  board('NETS + BOATS + LOST GRASS',-7.0,3.9,-4,0.18,0.92,setD,'THREE THREATS');board('RESPECT LOCAL KNOWLEDGE',7.0,3.9,-4,-0.18,0.92,setD,'SLOW BOATS, SAVE GRASS');
  board('NEVER TOUCH OR FEED',0,6.5,-11,0,1.0,setD,'WATCH QUIETLY')}
 
