@@ -112,7 +112,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 const texFeather=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#f2e6c8';g.fillRect(0,0,w,h);
  g.fillStyle='#6e7a4a';g.beginPath();g.ellipse(256,270,150,205,0,0,7);g.fill();
  g.strokeStyle='#46522e';g.lineWidth=10;g.stroke();
- for(let i=0;i<9;i++){const y=90+i*46;g.fillStyle='#e8e2c8';g.beginPath();g.moveTo(232,y);g.lineTo(256,y-34);g.lineTo(280,y);g.closePath();g.fill()}
+ for(let i=0;i<3;i++){const y=78+i*30;g.fillStyle='#e8e2c8';g.beginPath();g.moveTo(232,y);g.lineTo(256,y-34);g.lineTo(280,y);g.closePath();g.fill()}
  for(const sd of[-1,1]){g.fillStyle='#17141a';g.beginPath();g.arc(256+sd*92,205,30,0,7);g.fill();
   g.fillStyle='#fff';g.beginPath();g.arc(256+sd*92-9,194,9,0,7);g.fill()}
  g.fillStyle='#f6ecc0';g.beginPath();g.arc(256,150,34,0,7);g.fill();
@@ -137,14 +137,14 @@ const MM={feather:mat('#ffffff',0.92,0,texFeather),feather2:mat('#6e7a4a',0.88),
  moon:new THREE.MeshStandardMaterial({color:'#fdf6d8',roughness:0.6,emissive:'#e8d898',emissiveIntensity:0.9})};
 const bobLeaves=[],beetles=[],ripples=[],heatBalls=[];
 function tuatara(parent,x,y,z,s=1,ry=0,mode='walk'){const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);g.rotation.y=ry;parent.add(g);
- const body=sph(0.62,MM.scale2,0,0.58,-0.15,g);body.scale.set(0.88,0.8,1.45);
- const belly=sph(0.5,MM.belly,0,0.4,0.02,g);belly.scale.set(0.76,0.62,1.3);
+ const body=sph(0.62,MM.scale2,0,0.54,-0.15,g);body.scale.set(0.9,0.72,1.5);
+ const belly=sph(0.46,MM.belly,0,0.36,0.02,g);belly.scale.set(0.72,0.55,1.25);
  // granular scale bumps on flanks/back
  for(let i=0;i<70;i++){const zz=0.75-(i%14)*0.14,sd=i<35?-1:1,row=Math.floor(i/14)%3;
   const b=sph(0.075,((i+row)%3)?MM.feather2:MM.scale3,sd*(0.42-row*0.1),0.62+row*0.2,zz,g);b.scale.set(0.7,0.55,1)}
  // triangular head + beak snout + throat fold
- const head=sph(0.4,MM.snout,0,0.72,0.92,g);head.scale.set(0.82,0.78,1.1);
- const snout=mesh(new THREE.ConeGeometry(0.24,0.55,14),MM.snout,0,0.64,1.38,g);snout.rotation.x=Math.PI/2.1;snout.scale.set(0.95,1,0.72);
+ const head=sph(0.35,MM.snout,0,0.66,0.95,g);head.scale.set(0.85,0.76,1.18);
+ const snout=mesh(new THREE.ConeGeometry(0.22,0.68,14),MM.snout,0,0.6,1.45,g);snout.rotation.x=Math.PI/2.1;snout.scale.set(0.95,1,0.72);
  const beak=mesh(new THREE.ConeGeometry(0.13,0.3,10),MM.belly,0,0.56,1.62,g);beak.rotation.x=Math.PI/2.05;beak.scale.set(0.9,1,0.6);
  const throat=sph(0.34,MM.belly,0,0.38,0.85,g);throat.scale.set(0.85,0.9,0.8);
  for(const sd of[-1,1]){const eye=sph(0.085,MM.black,sd*0.27,0.84,1.08,g);eye.scale.set(0.75,1,1);
@@ -156,7 +156,7 @@ function tuatara(parent,x,y,z,s=1,ry=0,mode='walk'){const g=new THREE.Group();g.
  if(mode==='hatch'){const ring=mesh(new THREE.TorusGeometry(0.13,0.028,8,24),MM.yellow,0,1.06,0.82,g);ring.rotation.x=Math.PI/2}
  // pale crest spines: neck -> back -> tail (peaks on the back)
  for(let i=0;i<16;i++){const zz=0.72-i*0.17,hh=0.3-Math.abs(i-3)*0.014;
-  const sp=mesh(new THREE.ConeGeometry(0.075,Math.max(0.13,hh),7),MM.crest,0,1.02-Math.max(0,i-8)*0.045,zz,g);
+  const sp=mesh(new THREE.ConeGeometry(0.095,Math.max(0.18,hh+0.1),7),MM.crest,0,1.04-Math.max(0,i-8)*0.045,zz,g);
   sp.scale.z=0.45;sp.rotation.x=-0.25}
  // long tapered segmented tail
  for(let i=0;i<9;i++){const zz=-1.15-i*0.26,rr=0.3-i*0.028;
@@ -164,7 +164,7 @@ function tuatara(parent,x,y,z,s=1,ry=0,mode='walk'){const g=new THREE.Group();g.
   const sp=mesh(new THREE.ConeGeometry(0.05,0.16-i*0.01,7),MM.crest,0,0.5-i*0.04+rr*0.8,zz,g);sp.scale.z=0.45;sp.rotation.x=-0.3}
  // sturdy splayed legs + clawed toes
  for(const [lx,lz] of [[-0.44,0.55],[0.44,0.55],[-0.46,-0.7],[0.46,-0.7]]){
-  const leg=cyl(0.13,0.16,0.52,MM.feather2,lx,0.28,lz,g,10);leg.rotation.z=(lx<0?1:-1)*0.22;
+  const leg=cyl(0.15,0.17,0.44,MM.feather2,lx,0.24,lz,g,10);leg.rotation.z=(lx<0?1:-1)*0.22;
   const foot=sph(0.15,MM.feather2,lx*1.18,0.08,lz+0.12,g);foot.scale.set(1.15,0.45,1.3);
   for(let cI=0;cI<4;cI++){const cl=mesh(new THREE.ConeGeometry(0.032,0.26,8),MM.claw,lx*1.18+(cI-1.5)*0.1,0.05,lz+0.36,g);
    cl.rotation.x=Math.PI/2.25;cl.rotation.y=(cI-1.5)*0.3}}
@@ -207,7 +207,7 @@ function forest(parent,fruit=false){box(38,0.3,22,MM.ground,0,-0.16,-4,parent);
  for(let i=0;i<46;i++){const st=sph(0.045,MM.white,-15+rnd()*30,6.5+rnd()*5,-17,parent);st.castShadow=false}}
 // SET A x0 hutan pulau Aotearoa + tuatara hero + anak parietal
 const setA=new THREE.Group();scene.add(setA);
-{forest(setA);tuatara(setA,-2.1,0,-3.4,1.5,0.4,'walk');tuatara(setA,2.8,0,-4.0,0.95,-0.65,'hatch');
+{forest(setA);tuatara(setA,-2.75,0,-3.15,1.62,0.55,'walk');tuatara(setA,2.8,0,-4.0,0.95,-0.65,'hatch');
  tuatara(setA,-5.4,0,-7.2,0.85,0.5,'walk');tuatara(setA,5.6,0,-7.4,0.8,-0.5,'walk');mound(setA,4.8,-9.0,0.85);
  board('THIRD EYE ON TOP!',-6.9,3.9,-3.8,0.2,0.95,setA,'PARIETAL EYE');board('TUATARA',7.1,3.9,-3.8,-0.2,0.95,setA,'AOTEAROA GUARDIAN');
  board('NEW ZEALAND LARGEST REPTILE',0,6.4,-10.6,0,1.05,setA,'PEAKS ON THE BACK')}
