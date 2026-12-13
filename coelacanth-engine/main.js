@@ -26,7 +26,7 @@ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();scene.background=new THREE.Color('#8fc0d8');
 scene.fog=new THREE.Fog('#a8c8d4',36,130);
 const camera=new THREE.PerspectiveCamera(45,WW/HH,0.03,400);
-const hemi=new THREE.HemisphereLight('#eaf2f2','#6e5a42',2.05);scene.add(hemi);
+const hemi=new THREE.HemisphereLight('#eaf2f2','#6e5a42',1.88);scene.add(hemi);
 const sun=new THREE.DirectionalLight('#ffd29a',3.4);sun.castShadow=true;
 sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0005;sun.shadow.normalBias=0.02;scene.add(sun,sun.target);
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
@@ -82,7 +82,7 @@ const texLeaf=canvasTex(256,256,(g,w,h)=>{g.fillStyle='#2e6e3e';g.fillRect(0,0,w
   g.save();g.translate(rnd()*w,rnd()*h);g.rotate(rnd()*3);g.beginPath();g.ellipse(0,0,13,6,0,0,7);g.fill();g.restore()}},3,3);
 const M={bark:mat('#ffffff',1,0,texBark),floor:mat('#ffffff',1,0,texFloor),leaf:mat('#ffffff',1,0,texLeaf),
  leaf2:mat('#4ea85a',1),leaf3:mat('#357a48',1),pine:mat('#3a7a52',1),dark:mat('#24201e',0.85),
- white:mat('#e8e2d4',0.75),cream:mat('#d8cdb2',0.85),wood:mat('#7a5230',0.92),wood2:mat('#96602f',0.9),
+ white:mat('#e8e2d4',0.75),cream:mat('#d8cdb2',0.85),wood:mat('#6b482a',0.92),wood2:mat('#7e542e',0.9),
  metal:mat('#8a9298',0.38,0.8),steel:mat('#5c646c',0.45,0.75),orange:mat('#e07a1e',0.65,0.1),
  red:mat('#c83a2a',0.6),gold:mat('#a87c22',0.45,0.8),rock:mat('#6e7a72',1),rock2:mat('#54645e',1),
  glass:new THREE.MeshStandardMaterial({color:'#bfe0ea',roughness:0.12,metalness:0.2,transparent:true,opacity:0.28}),
@@ -93,7 +93,7 @@ function mesh(geo,material,x=0,y=0,z=0,parent=scene){const m=new THREE.Mesh(geo,
 const box=(w,h,d,material,x,y,z,parent)=>mesh(new THREE.BoxGeometry(w,h,d),material,x,y,z,parent);
 const cyl=(r1,r2,h,material,x,y,z,parent,seg=14)=>mesh(new THREE.CylinderGeometry(r1,r2,h,seg),material,x,y,z,parent);
 const sph=(r,material,x,y,z,parent)=>mesh(new THREE.SphereGeometry(r,18,13),material,x,y,z,parent);
-{const skyTex=canvasTex(64,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#7fb6d9');gr.addColorStop(0.5,'#cfe0d8');gr.addColorStop(0.82,'#f2d29a');gr.addColorStop(1,'#e8a868');g.fillStyle=gr;g.fillRect(0,0,w,h)});
+{const skyTex=canvasTex(64,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#6ea8cc');gr.addColorStop(0.5,'#b8d0cc');gr.addColorStop(0.82,'#e8c48c');gr.addColorStop(1,'#d89858');g.fillStyle=gr;g.fillRect(0,0,w,h)});
  const sky=new THREE.Mesh(new THREE.SphereGeometry(180,24,16),new THREE.MeshBasicMaterial({map:skyTex,side:THREE.BackSide,fog:false}));sky.position.y=10;scene.add(sky);
  const sunBall=sph(3,new THREE.MeshBasicMaterial({color:'#ffe9b8',fog:false}),-48,30,-95,scene);sunBall.castShadow=false;}
 const ANIM=[];
@@ -260,6 +260,8 @@ const setB=new THREE.Group();setB.position.x=-40;scene.add(setB);
  board('66M GONE',3.15,2.55,-4.7,-0.3,0.82,setB,'WITH THE DINOSAURS');}
 // SET C deep lava cave Comoros x+40
 const setC=new THREE.Group();setC.position.x=40;scene.add(setC);
+{const caveLight=new THREE.PointLight('#bfe0ea',260,34,1.55);caveLight.position.set(0,5.2,-2.5);setC.add(caveLight);
+ const caveWarm=new THREE.PointLight('#ffd29a',120,22,1.6);caveWarm.position.set(-2.5,2.2,1.5);setC.add(caveWarm);}
 {const fl=mesh(new THREE.CircleGeometry(36,48),mat('#5a707c',1),0,-0.02,-4,setC);fl.rotation.x=-Math.PI/2;fl.castShadow=false;
  box(22,12,0.6,mat('#46657e',1),0,4.6,-10.5,setC);
  for(let i=0;i<34;i++){const a=(i/34)*Math.PI;const rx=Math.cos(a)*9.5,ry2=Math.sin(a)*6.4+0.4;
