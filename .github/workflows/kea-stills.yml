@@ -1,0 +1,25 @@
+name: Probe Kea Stills 249
+on:
+  workflow_dispatch:
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: kea-engine/package-lock.json
+      - name: Install + stills
+        working-directory: kea-engine
+        run: |
+          npm ci --no-audit --no-fund
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          timeout 1200 node render.cjs out/still.mp4 540 960 30 0.95 2.78 4.74 7.11 12.16 14.67 17.69 21.70 23.83 26.74 31.43 33.24 36.23 39.90 42.19 44.58 48.48 50.23 52.96 56.01 58.08 61.14 65.58 67.40 70.31 73.59 75.49 77.81 81.70 83.41 85.78 89.20 91.31 93.56 97.10 100.01
+          ls -lh out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kea-stills
+          path: kea-engine/out/still-*.jpg
+          retention-days: 2
