@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=1.02;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.84;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -86,9 +86,9 @@ function mesh(geo,material,x=0,y=0,z=0,parent=scene){const m=new THREE.Mesh(geo,
 const box=(w,h,d,material,x,y,z,parent)=>mesh(new THREE.BoxGeometry(w,h,d),material,x,y,z,parent);
 const cyl=(r1,r2,h,material,x,y,z,parent,seg=16)=>mesh(new THREE.CylinderGeometry(r1,r2,h,seg),material,x,y,z,parent);
 const sph=(r,material,x,y,z,parent)=>mesh(new THREE.SphereGeometry(r,20,15),material,x,y,z,parent);
-{const skyTex=canvasTex(64,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#7ec8d8');gr.addColorStop(0.55,'#2e7e96');gr.addColorStop(1,'#c8a86a');g.fillStyle=gr;g.fillRect(0,0,w,h)});
+{const skyTex=canvasTex(64,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#3e8ea8');gr.addColorStop(0.55,'#1e5e74');gr.addColorStop(1,'#8a6a42');g.fillStyle=gr;g.fillRect(0,0,w,h)});
  const sky=new THREE.Mesh(new THREE.SphereGeometry(180,24,16),new THREE.MeshBasicMaterial({map:skyTex,side:THREE.BackSide,fog:false}));sky.position.y=10;scene.add(sky);
- for(let i=0;i<14;i++){const cl=new THREE.Group();cl.position.set(-60+rnd()*120,17+rnd()*10,-55-rnd()*30);scene.add(cl);
+ for(let i=0;i<0;i++){const cl=new THREE.Group();cl.position.set(-60+rnd()*120,17+rnd()*10,-55-rnd()*30);scene.add(cl);
   for(let k=0;k<5;k++){const s=sph(1.6+rnd()*1.8,mat('#ffffff',1),k*1.7-3.4,rnd()*0.7,rnd()*1.2,cl);s.scale.y=0.45;s.castShadow=false}}}
 function board(text,x,y,z,ry=0,scale=1,parent=scene,sub=''){const tex=canvasTex(512,256,(g,w,h)=>{g.fillStyle='#f6ead2';g.fillRect(0,0,w,h);g.strokeStyle='#7a4c26';g.lineWidth=18;g.strokeRect(9,9,w-18,h-18);
   g.fillStyle='#144a6a';g.textAlign='center';g.textBaseline='middle';let fs=88;g.font=`${fs}px Anton, sans-serif`;while(g.measureText(text).width>w-50&&fs>28){fs-=6;g.font=`${fs}px Anton, sans-serif`}
@@ -139,20 +139,20 @@ function eyeTex(){return canvasTex(256,256,(g,w,h)=>{g.fillStyle='#c8b090';g.fil
  g.fillStyle='rgba(255,255,255,0.85)';g.beginPath();g.ellipse(92,74,20,12,-0.5,0,7);g.fill()})}
 const texEye=eyeTex();
 function cuttlefish(parent,x,y,z,s=1,ry=0){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;g.scale.setScalar(s);parent.add(g);
- const mantle=sph(1,SKINS[0],0,0,0,g);mantle.scale.set(1.9,0.62,0.95);
- const belly=sph(1,MM.cream,0,-0.3,0,g);belly.scale.set(1.7,0.42,0.82);
- for(const sd of[-1,1]){const fin=mesh(new THREE.TorusGeometry(1.55,0.16,8,40),SKINS[0],0,-0.08,sd*0.92,g);
-  fin.rotation.x=Math.PI/2;fin.scale.set(1.22,0.34,0.5);fins.push(fin)}
- const head=sph(0.62,SKINS[0],2.05,-0.12,0,g);head.scale.set(1,0.9,1.05);
- for(const sd of[-1,1]){const eye=sph(0.3,new THREE.MeshStandardMaterial({map:texEye,roughness:0.25}),2.18,0.12,sd*0.55,g);
+ const mantle=sph(1,SKINS[0],0,0,0,g);mantle.scale.set(1.62,0.88,0.98);
+ const belly=sph(1,MM.cream,0,-0.3,0,g);belly.scale.set(1.45,0.5,0.85);
+ for(const sd of[-1,1]){const fin=mesh(new THREE.TorusGeometry(1.35,0.1,8,40),SKINS[0],0,-0.08,sd*0.92,g);
+  fin.rotation.x=Math.PI/2;fin.scale.set(1.18,0.42,0.55);fins.push(fin)}
+ const head=sph(0.68,SKINS[0],1.78,-0.18,0,g);head.scale.set(1,0.9,1.05);
+ for(const sd of[-1,1]){const eye=sph(0.3,new THREE.MeshStandardMaterial({map:texEye,roughness:0.25}),1.92,0.1,sd*0.58,g);
   eye.scale.set(0.75,1,0.55);eye.rotation.y=sd>0?0.5:-0.5}
- for(let i=0;i<8;i++){const a=(i/8-0.5)*1.5;const armM=cyl(0.05,0.13,1.15,SKINS[0],2.75,-0.55,Math.sin(a)*0.55,g,10);
+ for(let i=0;i<8;i++){const a=(i/8-0.5)*1.5;const armM=cyl(0.06,0.15,1.25,SKINS[0],2.45,-0.62,Math.sin(a)*0.55,g,10);
   armM.rotation.z=1.05+Math.abs(a)*0.3;armM.rotation.y=-a*0.6}
- for(const sd of[-1,1]){const pts=[V(2.5,-0.35,sd*0.22),V(3.3,-0.75,sd*0.4),V(3.85,-0.45,sd*0.55)];
+ for(const sd of[-1,1]){const pts=[V(2.2,-0.4,sd*0.22),V(2.95,-0.85,sd*0.42),V(3.45,-0.5,sd*0.58)];
   mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),20,0.07,8),SKINS[0],0,0,0,g);
-  const club=sph(0.16,SKINS[0],3.9,-0.42,sd*0.57,g);club.scale.set(1.7,0.6,0.8)}
- for(let i=0;i<26;i++){const px=-1.6+rnd()*3.2,pz=(rnd()-0.5)*1.3;
-  const bump=mesh(new THREE.ConeGeometry(0.11,0.3,8),SKINS[0],px,0.52-Math.abs(pz)*0.22,pz,g);papillae.push(bump)}
+  const club=sph(0.17,SKINS[0],3.5,-0.48,sd*0.6,g);club.scale.set(1.7,0.6,0.8)}
+ for(let i=0;i<26;i++){const px=-1.4+rnd()*2.8,pz=(rnd()-0.5)*1.3;
+  const bump=mesh(new THREE.ConeGeometry(0.11,0.3,8),SKINS[0],px,0.78-Math.abs(pz)*0.3,pz,g);papillae.push(bump)}
  const shadow=mesh(new THREE.CircleGeometry(2.3,28),new THREE.MeshBasicMaterial({color:'#0c2028',transparent:true,opacity:0.32,depthWrite:false}),0.4,-y+0.04,0,g);
  shadow.rotation.x=-Math.PI/2;shadow.scale.set(1.25,0.62,1);shadow.castShadow=false;
  cuttles.push({g,mantle,head});return g}
@@ -207,12 +207,12 @@ const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
  board('POLARISED LIGHT',0,6.4,-10.2,0,1.0,setD,'INVISIBLE TO US')}
 // panel latar digenggam Maya (grip mitten tepi panel)
 const panel=new THREE.Group();scene.add(panel);let panelFace=null;
-{panelFace=mesh(new THREE.PlaneGeometry(1.15,0.85),new THREE.MeshStandardMaterial({map:texGravel,roughness:0.95,side:THREE.DoubleSide}),0,0,0,panel);
+{panelFace=mesh(new THREE.PlaneGeometry(1.15,0.85),new THREE.MeshStandardMaterial({map:texChecker,roughness:0.95,side:THREE.DoubleSide}),0,0,0,panel);
  box(1.24,0.94,0.06,MM.wood,0,0,-0.05,panel);
  for(const sx of[-0.52,0.52])cyl(0.035,0.035,0.3,MM.wood2,sx,-0.58,-0.02,panel,8)}
 function holdPanel(c){panel.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
- const P=c.root.position.clone().addScaledVector(f,0.52).addScaledVector(sd,0.36);P.y=1.14;
- panel.scale.setScalar(0.62);panel.position.copy(P);panel.rotation.set(0.05,c.root.rotation.y,0.05);
+ const P=c.root.position.clone().addScaledVector(f,0.52).addScaledVector(sd,0.62);P.y=0.92;
+ panel.scale.setScalar(0.46);panel.position.copy(P);panel.rotation.set(0.05,c.root.rotation.y,0.05);
  arm(c,'Left',P.clone().add(V(0,-0.08,0)),dirW(c,1,-0.4,0.3))}
 // kaca pembesar digenggam Finn
 const magnifier=new THREE.Group();scene.add(magnifier);
@@ -313,7 +313,7 @@ function render(t){
  for(const c of cuttles){c.g.traverse(o=>{if(o.isMesh&&SKINS.includes(o.material))o.material=skin});
   c.g.position.y=(c.g===cuttles[0].g?1.55:c.g===cuttles[1].g?1.6:c.g===cuttles[2].g?1.35:1.7)+Math.sin(t*1.6)*0.07;
   c.g.rotation.z=Math.sin(t*1.1)*0.03}
- if(panelFace)panelFace.material.map=(li>=7&&li<=9)||li===23||li===24?texGravel:texSand;
+ if(panelFace)panelFace.material.map=li===8||li===23||li===24?texChecker:(li>=7&&li<=9?texGravel:texMottle);
  for(const b of bubbles){b.b.position.y=b.y+((t*0.35+b.ph)%1.6);const p=1+Math.sin(t*3+b.ph)*0.15;b.b.scale.set(p,p,p)}
  const papK=li===10||li===11||li===31?1.25:0.55;
  for(const p of papillae)p.scale.set(1,papK+Math.sin(t*2.2+p.position.x)*0.08,1);
