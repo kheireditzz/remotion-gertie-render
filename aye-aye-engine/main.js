@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=1.30;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=1.42;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -126,7 +126,7 @@ const texFur=canvasTex(256,256,(g,w,h)=>{g.fillStyle='#3a322c';g.fillRect(0,0,w,
  for(let i=0;i<900;i++){g.strokeStyle=['#554a40','#2a2320','#6e5f4e','#8a7a62'][i%4];g.globalAlpha=0.6;g.lineWidth=2;
   const x=rnd()*w,y=rnd()*h;g.beginPath();g.moveTo(x,y);g.lineTo(x+(rnd()-0.5)*10,y+14+rnd()*22);g.stroke()}g.globalAlpha=1},3,3);
 const MM={floor:mat('#ffffff',0.98,0,texFloor),bark:mat('#ffffff',0.95,0,texBark),wave:mat('#ffffff',0.6,0,texTap),
- fur:mat('#ffffff',0.98,0,texFur),fur2:mat('#4a3f36',0.98),face:mat('#c9b49a',0.9),chest:mat('#b89a72',0.95),
+ fur:mat('#ffffff',0.98,0,texFur),fur2:mat('#4a3f36',0.98),face:mat('#c9b49a',0.9),chest:mat('#8a7358',0.95),
  ear:mat('#2e2622',0.9),earIn:mat('#c47a6a',0.85),amber:mat('#e8a018',0.35),black:mat('#17141a',0.6),
  nose:mat('#a86a5e',0.7),skin:mat('#6e5a4a',0.9),claw:mat('#d8cbb2',0.6),white:mat('#f6f0e2',0.7),
  soil:mat('#4c3a26',0.98),soil2:mat('#5e4830',0.98),cream:mat('#f0e2c8',0.8),larva:mat('#efe0bc',0.75),
@@ -138,7 +138,7 @@ const MM={floor:mat('#ffffff',0.98,0,texFloor),bark:mat('#ffffff',0.95,0,texBark
 const animals=[],tails=[],rings=[],ferns=[],tappers=[];
 function ayeaye(parent,x,z,s=1,ry=0,y=0){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;g.scale.setScalar(s);parent.add(g);
  const body=sph(0.62,MM.fur,0,0.92,0,g);body.scale.set(0.82,0.95,1.05);
- const chest=sph(0.44,MM.chest,0,0.95,0.42,g);chest.scale.set(0.62,0.8,0.55);
+ const chest=sph(0.44,MM.chest,0,0.95,0.42,g);chest.scale.set(0.5,0.68,0.5);
  for(const sd of[-1,1]){const sh=sph(0.4,MM.fur2,sd*0.48,1.05,-0.05,g);sh.scale.set(0.55,0.9,0.9)}
  const head=sph(0.42,MM.face,0,1.72,0.34,g);head.scale.set(0.92,0.95,0.9);
  const crown=sph(0.4,MM.fur2,0,1.9,0.18,g);crown.scale.set(0.95,0.65,0.9);
@@ -197,7 +197,7 @@ function branchWithAye(parent,x,y,z,s,ry){const br=cyl(0.34,0.44,7.5,MM.bark,x,y
  ayeaye(parent,x+0.4,z+0.15,s,ry,y+0.32)}
 // SET A x0 hutan malam cabang
 const setA=new THREE.Group();scene.add(setA);
-{forest(setA);branchWithAye(setA,1.3,1.35,-2.7,1.7,-0.25);
+{forest(setA);branchWithAye(setA,0.7,0.18,-1.9,1.18,-0.2);
  branchWithAye(setA,-8.4,2.6,-6.8,0.75,0.55);branchWithAye(setA,9.6,2.9,-7.0,0.68,-0.65);
  const moon=sph(1.15,new THREE.MeshBasicMaterial({color:'#f4ecd2'}),-8.5,9.6,-13,setA);moon.castShadow=false;
  soundRings(setA,2.9,2.5,-2.3);
@@ -218,7 +218,7 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
  for(let i=0;i<12;i++){const chip=box(0.16,0.05,0.3,MM.paleWood,1.2+rnd()*0.9,0.35+rnd()*0.2,1.3+rnd()*0.5,logG);chip.rotation.y=rnd()*3}
  ayeaye(setB,5.6,-2.6,1.25,-0.55,0.9);
  // model gigi depan terus tumbuh
- const toothG=new THREE.Group();toothG.position.set(-4.7,0,-2.9);toothG.scale.setScalar(1.15);setB.add(toothG);
+ const toothG=new THREE.Group();toothG.position.set(-3.9,0,-2.2);toothG.scale.setScalar(1.15);setB.add(toothG);
  box(2.2,0.24,1.3,MM.wood,0,0.55,0,toothG);
  for(const lx of[-0.9,0.9])box(0.18,0.55,1.1,MM.wood2,lx,0.27,0,toothG);
  const gum=sph(0.85,MM.pink,0,2.15,0,toothG);gum.scale.set(1.15,0.62,0.8);
