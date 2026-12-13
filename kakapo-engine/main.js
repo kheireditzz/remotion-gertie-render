@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.80;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.86;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -176,7 +176,7 @@ function forest(parent,fruit=false){box(38,0.3,22,MM.ground,0,-0.16,-4,parent);
  for(let i=0;i<46;i++){const st=sph(0.045,MM.white,-15+rnd()*30,6.5+rnd()*5,-17,parent);st.castShadow=false}}
 // SET A x0 hutan malam + kakapo hero
 const setA=new THREE.Group();scene.add(setA);
-{forest(setA);kakapo(setA,1.75,0,-3.7,1.6,0.12);kakapo(setA,-4.9,0,-6.4,0.95,0.5);kakapo(setA,5.2,0,-6.8,0.85,-0.5);
+{forest(setA);kakapo(setA,3.3,0,-4.6,1.75,0.12);kakapo(setA,-4.9,0,-6.4,0.95,0.5);kakapo(setA,5.2,0,-6.8,0.85,-0.5);
  kakapo(setA,-2.6,0,-8.8,0.75,0.3);kakapo(setA,3.1,0,-9.2,0.7,-0.3);
  board('4 KILOS, CANNOT FLY!',-6.9,3.9,-3.8,0.2,0.95,setA,'HEAVIEST PARROT');board('KAKAPO',7.1,3.9,-3.8,-0.2,0.95,setA,'NIGHT PARROT');
  board('AOTEAROA NEW ZEALAND',0,6.4,-10.6,0,1.05,setA,'NO GROUND MAMMALS')}
