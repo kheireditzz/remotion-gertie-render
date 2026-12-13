@@ -13,7 +13,7 @@ const CHROME=process.env.CHROME||['/opt/meta-chromium/chrome','/usr/bin/google-c
  const browser=await puppeteer.launch({executablePath:CHROME,headless:true,args:LAUNCH});
  const page=await browser.newPage();page.on('pageerror',e=>console.log('PAGE ERROR',e.message));page.on('console',m=>console.log('console:',m.text()));
  page.on('response',r=>{if(r.status()>=400)console.log('HTTP',r.status(),r.url())});
- await page.goto(`http://127.0.0.1:${port}/index.html?w=${w}&h=${h}`);
+ await page.goto(`http://127.0.0.1:${port}/index.html?w=${w}&h=${h}${process.env.CLEAN?'&clean=1':''}`);
  await page.waitForFunction('window.ready',{timeout:300000});
  fs.mkdirSync(path.join(ROOT,path.dirname(OUT)),{recursive:true});
  if(stills.length){

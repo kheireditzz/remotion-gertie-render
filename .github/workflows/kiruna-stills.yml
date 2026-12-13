@@ -17,10 +17,13 @@ jobs:
           npm ci --no-audit --no-fund
           export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
           echo "CHROME=$CHROME"
-          timeout 1200 node render.cjs out/still.mp4 540 960 30 0.2 1.5 5.5 9.5 14 20 26 32 38 44 50 56 62 68 74 80 86 92 95
+          timeout 1200 node render.cjs out/still.mp4 540 960 30 0.2 1.5 2.4 6.8 7.8 8.8 49.5 67 68.4 69.4 79 92 95
+          CLEAN=1 timeout 600 node render.cjs out/clean/still.mp4 1080 1920 30 2.4
           ls -lh out/
       - uses: actions/upload-artifact@v4
         with:
           name: kiruna-stills
-          path: kiruna-engine/out/still-*.jpg
+          path: |
+            kiruna-engine/out/still-*.jpg
+            kiruna-engine/out/clean/still-*.jpg
           retention-days: 2

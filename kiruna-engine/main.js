@@ -273,7 +273,7 @@ function makeShot(li){
   const C=(x,y,z)=>V(off+x,y,z);
   if(kind==='hero')camMove(t,li,C(0.1,1.05,3.85),C(0.1,1.2,3.3),C(0.1,1.42,-2.0),C(0.12,1.46,-2.3),46);
   else if(kind==='ots')camMove(t,li,C(1.25,1.5,3.5),C(0.95,1.42,2.95),C(-0.25,1.5,-2.2),C(-0.35,1.53,-2.6),43);
-  else if(kind==='ecu')camMove(t,li,C(0.95,1.85,4.15),C(0.72,1.78,3.45),C(-0.3,1.42,-2.0),C(-0.4,1.46,-2.3),42,0,34);
+  else if(kind==='ecu')camMove(t,li,C(-0.02,1.74,4.75),C(-0.10,1.68,4.10),C(-0.16,1.36,-1.6),C(-0.20,1.40,-1.9),44,0,39); // speaker selalu di x=-0.28,z=0.35: ECU dipusatkan ke speaker, mundur agar kepala+badan+kaki utuh, tidak terpotong tepi
   else if(kind==='crane')camMove(t,li,C(0,3.6,6.2),C(0,2.15,4.6),C(0,1.7,-3.4),C(0,1.7,-3.8),50);
   else if(kind==='whip')whipCam(t,li,C(sp==='skeptic'?0.55:-0.55,1.55,3.8),C(sp==='skeptic'?-0.55:0.55,1.5,3.65),C(sp==='skeptic'?0.12:-0.12,1.5,-2.0),C(sp==='skeptic'?-0.1:0.1,1.5,-2.1),li%2?0.05:-0.05);
   else if(kind==='dolly')camMove(t,li,C(0,2.3,6.4),C(0,3.0,7.6),C(0.1,1.6,-3.2),C(0.1,1.55,-3.7),50,0.045,38);
@@ -299,8 +299,18 @@ function cardDraw(t){if(!cardAt)return;const[text,y,sz,colr]=cardAt;const S=WW/1
  og.font=`${sz}px Anton, sans-serif`;og.textAlign='center';og.textBaseline='middle';og.lineJoin='round';og.lineWidth=sz*0.2;og.strokeStyle='#000';og.strokeText(text,0,0);og.fillStyle=colr;og.fillText(text,0,0);og.restore()}
 function bangDraw(t){if(!bangAt)return;const p=bangAt.clone().project(camera);if(p.z>1)return;const x=(p.x+1)/2*WW,y=(1-p.y)/2*HH,S=WW/1080,s=1+0.08*Math.sin(t*30);
  og.save();og.translate(x,y);og.scale(S*s,S*s);og.font='120px Anton, sans-serif';og.textAlign='center';og.textBaseline='middle';og.lineWidth=18;og.strokeStyle='#000';og.strokeText('!',0,0);og.fillStyle='#ffe14d';og.fillText('!',0,0);og.restore()}
+// Exposure normalization per shot-kind + transisi bertahap antar set (akar luma jump ECU gelap -> wide salju terang):
+// ECU dinaikkan, wide/crane diturunkan sedikit, dan nilai di-blend smoothstep +-0,7dtk di tiap batas shot (tanpa langkah).
+const EXPO={ecu:1.20,crane:0.93,dolly:0.94,payoff:0.95,ots:0.98,whip:1.00,hero:0.97};
+function expoAt(t,i){let e=EXPO[KINDS[i]]||1;
+ const tb=i+1<SHOTS.length?SHOTS[i+1].t0:null,ta=SHOTS[i].t0;
+ if(tb!==null&&tb-t<0.7&&tb-t>=-0.0)e=lerp(e,EXPO[KINDS[i+1]]||1,ease((0.7-(tb-t))/1.4));
+ else if(i>0&&t-ta<0.7)e=lerp(EXPO[KINDS[i-1]]||1,e,ease((t-ta+0.7)/1.4));
+ return e}
+const CLEAN=Q.get('clean')==='1';
 function render(t){
  let i=0;for(let k=0;k<SHOTS.length;k++)if(t>=SHOTS[k].t0)i=k;SHOTS[i].fn(t);
+ renderer.toneMappingExposure=1.02*expoAt(t,i);
  const li=lineAt(t),sp=SPEAKER[li];
  if(talking(li,t)){if(sp==='builder'&&builder.root.visible)face(builder,'talk');if(sp==='skeptic'&&skeptic.root.visible)face(skeptic,'talk')}
  ALL.forEach(c=>{c.root.updateMatrixWorld(true);SR.updateLimbs(c)});
@@ -309,7 +319,7 @@ function render(t){
  const sc=sun.shadow.camera;sc.left=sc.bottom=-shadowR;sc.right=sc.top=shadowR;sc.near=1;sc.far=130;sc.updateProjectionMatrix();
  post.bokeh.enabled=false;U.uTime.value=t;post.render();
  og.clearRect(0,0,WW,HH);og.drawImage(canvas,0,0);
- cardDraw(t);bangDraw(t);caption(t);
+ if(!CLEAN){cardDraw(t);bangDraw(t);caption(t);} // clean=1: frame thumbnail tanpa kata caption/kartu
  return out2.toDataURL('image/jpeg',0.92);
 }
 window.DUR=DUR;window.frame=render;window.FL=FL;window.ready=true;
