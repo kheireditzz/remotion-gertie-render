@@ -34,7 +34,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0005;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=1.14;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.42;U.uTeal.value=0.04;
+renderer.toneMappingExposure=1.27;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.42;U.uTeal.value=0.04;
 post.bloomPass.threshold=0.92;post.bloomPass.strength=0.3;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -85,7 +85,7 @@ const M={floor:mat('#ffffff',0.94,0,texFloor),wall:mat('#ffffff',0.95,0,texWall)
  stone:mat('#8a7a66',0.95),white:mat('#f4efe2',0.7),cream:mat('#e8dcc0',0.85),red:mat('#a8321e',0.65),
  gold:mat('#c9a227',0.35,0.7),teal:mat('#14666e',0.7),orange:mat('#e86a10',0.65),
  water:new THREE.MeshStandardMaterial({color:'#2a7a9a',transparent:true,opacity:0.72,roughness:0.12,emissive:'#123c4e',emissiveIntensity:0.5}),
- glassMat:new THREE.MeshPhysicalMaterial({color:'#cfe8d8',transparent:true,opacity:0.42,roughness:0.06,metalness:0,clearcoat:1,clearcoatRoughness:0.08,emissive:'#2a4a3a',emissiveIntensity:0.35}),
+ glassMat:new THREE.MeshPhysicalMaterial({color:'#9fe0b8',transparent:true,opacity:0.52,roughness:0.06,metalness:0,clearcoat:1,clearcoatRoughness:0.08,emissive:'#2e7a52',emissiveIntensity:0.55}),
  glow:new THREE.MeshStandardMaterial({color:'#ff7a1a',emissive:'#ff5a00',emissiveIntensity:2.4,roughness:0.4}),
  lamp:new THREE.MeshBasicMaterial({color:'#ffe2a8'})};
 function mesh(geo,material,x=0,y=0,z=0,parent=scene){const m=new THREE.Mesh(geo,material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
@@ -129,7 +129,7 @@ function beakerProp(){const g=new THREE.Group();
  const rim=mesh(new THREE.TorusGeometry(0.30,0.025,8,24),M.glassMat,0,0.31,0,g);rim.rotation.x=Math.PI/2;return g}
 function rodProp(){const g=new THREE.Group();
  const rod=cyl(0.035,0.035,1.15,M.glassMat,-0.25,0,0,g,10);rod.rotation.z=Math.PI/2;
- const blob=sph(0.17,M.glow,0.42,-0.06,0,g);blob.scale.set(1.2,1.35,1.2);
+ const blob=sph(0.12,M.glow,0.42,-0.06,0,g);blob.scale.set(1.2,1.35,1.2);
  const drip=sph(0.07,M.glow,0.42,-0.34,0,g);drip.scale.set(0.8,1.6,0.8);return g}
 const droplets=[];
 function lab(parent,boards,variant){const g=new THREE.Group();parent.add(g);
@@ -153,9 +153,9 @@ function lab(parent,boards,variant){const g=new THREE.Group();parent.add(g);
  box(7.6,0.22,1.7,M.wood,0,1.02,-2.55,g);box(7.6,0.14,1.5,M.woodDark,0,0.28,-2.55,g);
  for(const sx of[-1,1])for(const sz of[-1,1])box(0.18,1.0,0.18,M.steel,sx*3.55,0.5,-2.55+sz*0.68,g);
  const stand=cyl(0.34,0.42,0.16,M.dark,-0.1,1.21,-2.55,g,18);
- const bigDrop=makeDrop(1.55,variant==='polar');bigDrop.position.set(-0.75,1.78,-2.55);bigDrop.rotation.z=0.10;g.add(bigDrop);
- if(variant==='polar'){const panel=box(5.6,3.6,0.10,new THREE.MeshBasicMaterial({color:'#1c1430'}),0,2.9,-4.6,g);panel.castShadow=false;
-  for(let i=0;i<26;i++){const sh=mesh(new THREE.TetrahedronGeometry(0.05+rnd()*0.09),M.glassMat,(rnd()-0.5)*3.6,1.25+rnd()*1.5,-2.2+(rnd()-0.5)*0.9,g);
+ const bigDrop=makeDrop(1.28,variant==='polar');bigDrop.position.set(-0.65,1.72,-2.55);bigDrop.rotation.z=0.10;g.add(bigDrop);
+ if(variant==='polar'){const panel=box(4.6,2.7,0.10,new THREE.MeshBasicMaterial({color:'#2c4a3e'}),0,3.15,-4.6,g);panel.castShadow=false;
+  for(let i=0;i<26;i++){const sh=mesh(new THREE.TetrahedronGeometry(0.035+rnd()*0.06),M.glassMat,(rnd()-0.5)*3.2,1.22+rnd()*0.75,-2.2+(rnd()-0.5)*0.9,g);
    sh.rotation.set(rnd()*3,rnd()*3,rnd()*3);droplets.push({m:sh,y0:sh.position.y,ph:rnd()})}
   const pile=sph(0.55,M.white,1.9,1.16,-2.45,g);pile.scale.set(1.4,0.32,1)}
  if(variant==='quench'){
@@ -169,7 +169,7 @@ function lab(parent,boards,variant){const g=new THREE.Group();parent.add(g);
   const rod=rodProp();rod.position.set(1.55,3.35,-2.7);rod.rotation.z=-0.25;g.add(rod)}
  if(variant==='court'){
   for(const sx of[-1,1]){cyl(0.34,0.42,6.4,M.cream,sx*4.6,3.2,-4.4,g,16);box(1.05,0.4,1.05,M.gold,sx*4.6,6.55,-4.4,g);box(1.05,0.4,1.05,M.gold,sx*4.6,0.2,-4.4,g)}
-  box(3.2,3.8,0.14,M.red,0,4.35,-5.75,g);box(2.8,3.4,0.16,M.gold,0,4.35,-5.70,g);box(2.4,3.0,0.18,M.red,0,4.35,-5.65,g);
+  box(2.2,2.6,0.14,M.red,0,4.5,-5.75,g);box(1.9,2.3,0.16,M.gold,0,4.5,-5.70,g);box(1.6,2.0,0.18,M.red,0,4.5,-5.65,g);const emb=makeDrop(0.55,false);emb.position.set(-0.35,4.5,-5.5);g.add(emb);
   const crown=cyl(0.42,0.52,0.42,M.gold,2.7,1.45,-2.55,g,14);
   for(let i=0;i<6;i++){const a=i/6*Math.PI*2;const spike=cyl(0.01,0.09,0.34,M.gold,2.7+Math.cos(a)*0.42,1.82,-2.55+Math.sin(a)*0.42,g,7)}
   for(const sx of[-1,1]){cyl(0.07,0.09,0.85,M.cream,sx*3.3,1.55,-2.5,g,10);
@@ -201,7 +201,7 @@ const clipboard=new THREE.Group();scene.add(clipboard);
 box(0.36,0.5,0.04,M.wood,0,0,0,clipboard);box(0.3,0.43,0.02,M.white,0,0,0.032,clipboard);box(0.15,0.06,0.05,M.metal,0,0.27,0.03,clipboard);
 for(let i=0;i<4;i++)box(0.23,0.03,0.012,M.dark,0,0.13-i*0.1,0.045,clipboard);
 const PROPS=[hammer,dropHeld,dropHeld2,tweezers,goggles,beaker,rodHeld,clipboard];
-function holdProp(c,prop,dx=0,dy=1.0,dz=0.58,rz=0){prop.visible=true;prop.scale.setScalar(prop===hammer?0.95:prop===tweezers?0.9:1);const P=Lw(c,dx,dy,dz);prop.position.copy(P);prop.rotation.set(0,c.root.rotation.y,rz);
+function holdProp(c,prop,dx=0,dy=1.0,dz=0.58,rz=0){prop.visible=true;prop.scale.setScalar(prop===hammer?0.9:prop===tweezers?0.9:prop===beaker?0.72:1);const P=Lw(c,dx,dy,dz);prop.position.copy(P);prop.rotation.set(0,c.root.rotation.y,rz);
  const hw=prop===hammer?0.10:prop===tweezers?0.34:(prop===dropHeld||prop===dropHeld2)?0.42:prop===beaker?0.30:prop===goggles?0.34:0.20;
  arm(c,'Left',P.clone().add(dirW(c,1,0,0).multiplyScalar(hw)),dirW(c,0.4,-1,0.4));
  arm(c,'Right',P.clone().add(dirW(c,-1,0,0).multiplyScalar(hw)),dirW(c,-0.4,-1,0.4))}
@@ -226,7 +226,7 @@ function makeShot(li){
   idle(glass,t);idle(skeptic,t);place(assistant,off-1.75,-1.2,0.4);idle(assistant,t);face(assistant,li>=26?'wide':'calm');holdProp(assistant,li>=23?tweezers:goggles,0,1.0,0.52);
   face(glass,sp==='glass'?'grin':'calm');face(skeptic,sp==='skeptic'?'shout':'wide');
   const props=[hammer,dropHeld,dropHeld,dropHeld,dropHeld,dropHeld,rodHeld,beaker,beaker,dropHeld,dropHeld,dropHeld,dropHeld,clipboard,dropHeld,hammer,hammer,hammer,clipboard,clipboard,dropHeld,dropHeld2,dropHeld2,tweezers,tweezers,tweezers,goggles,tweezers,dropHeld,dropHeld,clipboard,clipboard,hammer,hammer];
-  holdProp(glass,props[li],0,props[li]===hammer?1.05:1.0,0.58,props[li]===hammer?-0.35:0);
+  holdProp(glass,props[li],props[li]===hammer?-0.42:0,props[li]===hammer?0.88:1.0,0.58,props[li]===hammer?-0.85:0);
   if(li%3!==2)holdProp(skeptic,li%2?clipboard:beaker,0,0.95,0.52);else wave(skeptic,t);
   if(kind==='crane'||kind==='payoff'){
    place(assistant,off+2.3,-0.6,-0.45);idle(assistant,t);face(assistant,'grin');holdProp(assistant,goggles,0,1.05,0.52);
