@@ -147,7 +147,7 @@ function quokka(parent,x,y,z,s=1,ry=0,joey=false,mother=false){const g=new THREE
  const coat=joey?MM.joey:MM.fur;
  const body=sph(0.5,coat,0,0.62,0,g);body.scale.set(0.82,1.05,0.78);body.rotation.x=-0.12;
  const hips=sph(0.44,coat,0,0.38,-0.14,g);hips.scale.set(0.9,0.8,0.9);
- const chest=sph(0.34,MM.cream,0,0.78,0.3,g);chest.scale.set(0.72,1.0,0.5);chest.castShadow=false;
+ const chest=sph(0.3,MM.cream,0,0.8,0.3,g);chest.scale.set(0.6,0.9,0.45);chest.castShadow=false;
  if(mother){const pouch=sph(0.3,MM.fur2,0,0.42,0.34,g);pouch.scale.set(0.78,0.9,0.42);
   const jh=sph(0.17,MM.joey,0.02,0.62,0.48,g);jh.scale.set(0.9,0.95,0.85);
   for(const sd of[-1,1]){const je=sph(0.07,MM.joey,0.02+sd*0.12,0.78,0.46,g);je.scale.set(0.7,1,0.45);
@@ -159,7 +159,7 @@ function quokka(parent,x,y,z,s=1,ry=0,joey=false,mother=false){const g=new THREE
  const nose=sph(0.075,MM.nose,0,1.3,0.56,g);nose.scale.set(1.15,0.85,0.75);
  const mouth=mesh(new THREE.TorusGeometry(0.085,0.014,8,20,Math.PI*0.85),MM.dark,0,1.13,0.56,g);
  mouth.rotation.z=Math.PI*1.07;mouth.castShadow=false;
- const tongue=sph(0.04,MM.pink,0,1.08,0.55,g);tongue.scale.set(0.9,0.55,0.6);tongue.castShadow=false;
+ const tongue=sph(0.032,MM.pink,0,1.09,0.55,g);tongue.scale.set(0.85,0.5,0.55);tongue.castShadow=false;
  for(const sd of[-1,1]){const eye=sph(0.042,MM.black,sd*0.15,1.4,0.4,g);eye.castShadow=false;
   const ear=sph(0.09,coat,sd*0.24,1.56,0.06,g);ear.scale.set(0.75,1,0.45);ear.rotation.z=sd*0.25;
   const earIn=sph(0.06,MM.cream,sd*0.25,1.56,0.13,g);earIn.scale.set(0.6,0.85,0.3);earIn.castShadow=false;
@@ -190,7 +190,7 @@ function coast(parent){box(40,0.3,24,MM.ground,0,-0.16,-4,parent);
  const foam=box(40,0.13,0.5,MM.white,0,0.06,-14.2,parent);foam.castShadow=false;
  for(let i=0;i<7;i++)paperbark(parent,-13+i*4.4+(rnd()-0.5)*1.6,-10.8-(i%2)*1.6,1.0+rnd()*0.45);
  paperbark(parent,-10.8,-6,0.9);paperbark(parent,11,-6.4,0.95);paperbark(parent,-12.2,-2.2,0.75);paperbark(parent,12.4,-2.6,0.8);
- for(let i=0;i<34;i++)shrub(parent,-12+rnd()*24,0.8-rnd()*11,0.6+rnd()*0.7);
+ for(let i=0;i<34;i++){let sx=-12+rnd()*24,sz=0.8-rnd()*11;if(Math.abs(sx)<3.4&&sz>-3.2)sx=sx<0?-3.6-rnd()*2:3.6+rnd()*2;shrub(parent,sx,sz,0.6+rnd()*0.7)}
  for(let i=0;i<14;i++){const r=sph(0.22+rnd()*0.42,i%2?MM.rock:MM.rock2,-11+rnd()*22,0.13,-1-rnd()*10,parent);r.scale.y=0.62}
  for(let i=0;i<5;i++){const hb=sph(0.35+rnd()*0.4,MM.mist,-8+rnd()*16,2.4+rnd()*2,-8-rnd()*4,parent);hb.castShadow=false;heatBalls.push({hb,x:hb.position.x,y:hb.position.y,ph:rnd()*6.28})}}
 function cottage(parent,x,z,ry=0){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;parent.add(g);
