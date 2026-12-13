@@ -1,0 +1,25 @@
+name: Probe Tuatara Stills 227
+on:
+  workflow_dispatch:
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: tuatara-engine/package-lock.json
+      - name: Install + stills
+        working-directory: tuatara-engine
+        run: |
+          npm ci --no-audit --no-fund
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          timeout 1200 node render.cjs out/still.mp4 540 960 30 1.43 4.21 7.17 10.36 13.39 16.43 19.42 22.41 25.31 28.26 31.33 34.57 37.89 40.86 43.59 46.38 49.47 52.20 54.92 57.73 60.24 62.62 65.09 68.04 70.66 73.02 75.80 78.65 81.02 83.37 86.36 89.43 92.37 95.41 98.81 102.20
+          ls -lh out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tuatara-stills
+          path: tuatara-engine/out/still-*.jpg
+          retention-days: 2
