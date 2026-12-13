@@ -260,8 +260,8 @@ const setB=new THREE.Group();setB.position.x=-40;scene.add(setB);
  board('66M GONE',3.15,2.55,-4.7,-0.3,0.82,setB,'WITH THE DINOSAURS');}
 // SET C deep lava cave Comoros x+40
 const setC=new THREE.Group();setC.position.x=40;scene.add(setC);
-{const caveLight=new THREE.PointLight('#bfe0ea',260,34,1.55);caveLight.position.set(0,5.2,-2.5);setC.add(caveLight);
- const caveWarm=new THREE.PointLight('#ffd29a',120,22,1.6);caveWarm.position.set(-2.5,2.2,1.5);setC.add(caveWarm);}
+{const caveLight=new THREE.PointLight('#bfe0ea',52,34,1.55);caveLight.position.set(0,5.2,-2.5);setC.add(caveLight);
+ const caveWarm=new THREE.PointLight('#ffd29a',24,22,1.6);caveWarm.position.set(-2.5,2.2,1.5);setC.add(caveWarm);}
 {const fl=mesh(new THREE.CircleGeometry(36,48),mat('#5a707c',1),0,-0.02,-4,setC);fl.rotation.x=-Math.PI/2;fl.castShadow=false;
  box(22,12,0.6,mat('#46657e',1),0,4.6,-10.5,setC);
  for(let i=0;i<34;i++){const a=(i/34)*Math.PI;const rx=Math.cos(a)*9.5,ry2=Math.sin(a)*6.4+0.4;
