@@ -32,7 +32,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0005;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=1.05;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.42;U.uTeal.value=0.04;
+renderer.toneMappingExposure=0.86;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.42;U.uTeal.value=0.04;
 post.bloomPass.threshold=0.92;post.bloomPass.strength=0.3;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -85,7 +85,7 @@ const M={sand:mat('#ffffff',0.97,0,texSand),mud:mat('#ffffff',0.95,0,texMud),mud
  straw:mat('#d8b45a',0.95),palm:mat('#3e7a3a',0.9),
  water:new THREE.MeshStandardMaterial({color:'#2a7a9a',transparent:true,opacity:0.78,roughness:0.12,emissive:'#123c4e',emissiveIntensity:0.45}),
  ice:new THREE.MeshPhysicalMaterial({color:'#bfe6f2',transparent:true,opacity:0.72,roughness:0.14,metalness:0,clearcoat:1,clearcoatRoughness:0.15,emissive:'#5a9ab8',emissiveIntensity:0.38}),
- iceSolid:mat('#dff2f8',0.35),sky:new THREE.MeshBasicMaterial({color:'#e8a86a'}),night:new THREE.MeshBasicMaterial({color:'#2c3e5e'}),
+ iceSolid:mat('#dff2f8',0.35),sky:new THREE.MeshBasicMaterial({color:'#c98a52'}),night:new THREE.MeshBasicMaterial({color:'#2c3e5e'}),
  lamp:new THREE.MeshBasicMaterial({color:'#ffe2a8'})};
 function mesh(geo,material,x=0,y=0,z=0,parent=scene){const m=new THREE.Mesh(geo,material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
 const box=(w,h,d,material,x,y,z,parent)=>mesh(new THREE.BoxGeometry(w,h,d),material,x,y,z,parent);
@@ -237,8 +237,8 @@ const clipboard=new THREE.Group();scene.add(clipboard);
 box(0.36,0.5,0.04,M.wood,0,0,0,clipboard);box(0.3,0.43,0.02,M.white,0,0,0.032,clipboard);box(0.15,0.06,0.05,M.metal,0,0.27,0.03,clipboard);
 for(let i=0;i<4;i++)box(0.23,0.03,0.012,M.dark,0,0.13-i*0.1,0.045,clipboard);
 const PROPS=[iceHeld,saw,shovel,bowl,jug,fan,clipboard];
-function holdProp(c,prop,dx=0,dy=1.0,dz=0.58,rz=0){prop.visible=true;prop.scale.setScalar(prop===iceHeld?0.95:prop===bowl?0.85:prop===jug?0.8:0.95);const P=Lw(c,dx,dy,dz);prop.position.copy(P);prop.rotation.set(0,c.root.rotation.y,rz);
- const hw=prop===iceHeld?0.46:prop===saw?0.42:prop===bowl?0.38:prop===jug?0.34:prop===fan?0.10:0.20;
+function holdProp(c,prop,dx=0,dy=1.0,dz=0.58,rz=0){prop.visible=true;prop.scale.setScalar(prop===iceHeld?0.60:prop===bowl?0.85:prop===jug?0.8:prop===fan?0.68:prop===saw?0.78:0.95);const P=Lw(c,dx,dy,dz);prop.position.copy(P);prop.rotation.set(0,c.root.rotation.y,rz);
+ const hw=prop===iceHeld?0.30:prop===saw?0.42:prop===bowl?0.38:prop===jug?0.34:prop===fan?0.10:0.20;
  arm(c,'Left',P.clone().add(dirW(c,1,0,0).multiplyScalar(hw)),dirW(c,0.4,-1,0.4));
  arm(c,'Right',P.clone().add(dirW(c,-1,0,0).multiplyScalar(hw)),dirW(c,-0.4,-1,0.4))}
 let focus=V(0,1,0),shadowR=12,bangAt=null,cardAt=null;
