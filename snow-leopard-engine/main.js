@@ -117,8 +117,8 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 const texFur=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#b5ac9c';g.fillRect(0,0,w,h);
  for(let i=0;i<2400;i++){g.fillStyle=['#d8d2c2','#b8b0a0','#e4ded0','#a89e8c'][i%4];g.globalAlpha=0.55;
   g.fillRect(rnd()*w,rnd()*h,3+rnd()*4,8+rnd()*16)}g.globalAlpha=1;
- for(let i=0;i<95;i++){const x=rnd()*w,y=rnd()*h,r=16+rnd()*22;g.strokeStyle='#2e2a24';g.lineWidth=7+rnd()*6;g.globalAlpha=0.95;
-  g.beginPath();g.arc(x,y,r,rnd()*3,rnd()*3+3.6);g.stroke();
+ for(let i=0;i<130;i++){const x=rnd()*w,y=rnd()*h,r=11+rnd()*15;g.strokeStyle='#45403a';g.lineWidth=3.5;g.globalAlpha=0.6;
+  g.beginPath();g.arc(x,y,r,0,7);g.stroke();g.fillStyle='#3a362f';g.globalAlpha=0.75;g.beginPath();g.ellipse(x+r*0.45,y-r*0.3,r*0.32,r*0.22,rnd()*3,0,7);g.fill();g.globalAlpha=0.6;
   g.fillStyle='#4a4238';g.beginPath();g.arc(x+(rnd()-0.5)*r,y+(rnd()-0.5)*r,2.5+rnd()*3,0,7);g.fill()}g.globalAlpha=1},1,1);
 const texGround=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#776c5c';g.fillRect(0,0,w,h);
  for(let i=0;i<2600;i++){g.fillStyle=['#877b68','#6a6052','#968a76','#5e6a52','#a29884'][i%5];g.globalAlpha=0.6;
@@ -380,7 +380,7 @@ function render(t){
  for(const b of bobLeaves)b.g.position.y=b.y+Math.sin(t*1.25+b.ph)*0.045;
  for(const b of beetles){b.g.position.x=b.x+Math.sin(t*1.7+b.ph)*0.34;b.g.position.y=b.y+Math.sin(t*6.5+b.ph)*0.09;b.g.position.z=b.z+Math.cos(t*1.35+b.ph)*0.22;b.g.rotation.y=Math.sin(t*1.7+b.ph)*0.65;b.g.rotation.z=Math.sin(t*6.5+b.ph)*0.08}
  for(const r of ripples){const k=1+0.05*Math.sin(t*1.6+r.ph);r.rip.scale.set(k,k,1);r.rip.material.opacity=0.26+0.14*Math.sin(t*1.6+r.ph)}
- for(const h of heatBalls){const u=((t*0.22+h.ph)%1);h.hb.position.y=h.y+u*1.5;h.hb.position.x=h.x+Math.sin(t*2.4+h.ph)*0.16;const sc=0.75+u*0.9;h.hb.scale.set(sc,sc*1.25,sc);h.hb.material.opacity=0.4}
+ for(const h of heatBalls){const u=((t*0.22+h.ph)%1);h.hb.position.y=h.y+u*1.5;h.hb.position.x=h.x+Math.sin(t*2.4+h.ph)*0.16;const sc=0.75+u*0.9;h.hb.scale.set(sc,sc*1.25,sc);h.hb.material.opacity=0.08}
 
  const f=focus.clone();const texel=(2*shadowR)/4096;f.x=Math.round(f.x/texel)*texel;f.y=Math.round(f.y/texel)*texel;f.z=Math.round(f.z/texel)*texel; // texel snap: shadow edges must not crawl
  sun.target.position.copy(f);sun.position.copy(f).addScaledVector(SUNDIR,55);
