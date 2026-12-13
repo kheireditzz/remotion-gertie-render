@@ -197,7 +197,7 @@ function branchWithAye(parent,x,y,z,s,ry){const br=cyl(0.34,0.44,7.5,MM.bark,x,y
  ayeaye(parent,x+0.4,z+0.15,s,ry,y+0.32)}
 // SET A x0 hutan malam cabang
 const setA=new THREE.Group();scene.add(setA);
-{forest(setA);branchWithAye(setA,0.7,0.18,-1.9,1.18,-0.2);
+{forest(setA);branchWithAye(setA,-2.5,0.12,-1.0,1.0,0.35);
  branchWithAye(setA,-8.4,2.6,-6.8,0.75,0.55);branchWithAye(setA,9.6,2.9,-7.0,0.68,-0.65);
  const moon=sph(1.15,new THREE.MeshBasicMaterial({color:'#f4ecd2'}),-8.5,9.6,-13,setA);moon.castShadow=false;
  soundRings(setA,2.9,2.5,-2.3);
