@@ -297,45 +297,76 @@ function whipCam(t,li,pa,pb,ta,tb,roll=0.05){const u=prog(t,li);const w=u<0.35?0
  const drift=V(Math.sin(u*Math.PI)*0.22,u*0.14,-u*0.3);
  look(vl(pa,pb,w).add(drift),vl(ta,tb,w).add(V(0,u*0.06,0)),44,w>0&&w<1?roll:0)}
 const CARDS=['SWIM BETWEEN CONTINENTS!','NO SWIMMING POOLS?','BECAUSE: PLATES PULL APART','SILFRA, THINGVELLIR','GROUND TEARING OPEN?!','2 CM EVERY YEAR','N. AMERICA vs EURASIA','FASTER THAN FINGERNAILS!','GEOLOGY NEVER STOPS','5 KM RIFT ZONE','NOT TWO WHOLE CONTINENTS?','INSIDE THE BOUNDARY ZONE','EARTHQUAKES OPENED IT','WHY SO BLUE?','BECAUSE: LAVA FILTER','LANGJOKULL 50 KM','NATURES WATER FILTER!','30-100 YEARS UNDERGROUND','VISIBILITY 100 M','BARELY SEE MY FINS!','CATHEDRAL WALLS FLOAT','BIG CRACK TO LAGOON','PLEASE SAY TROPICAL','2-4 DEGREES CELSIUS','DRYSUIT + HOOD + GLOVES','PENGUIN SUPERHERO!','ONLY YOUR FACE IS COLD','GUIDED ROUTE ONLY','DRINK THE CONTINENTS?','PURE GLACIAL WATER','TROLL-HAIR ALGAE','I JUST FLOAT?','PROTECT SILFRA','SWIM BETWEEN CONTINENTS'];
-const setOff=li=>li<14?0:li<18?40:li<22?-40:li<27?0:80;
-function makeShot(li){
- const off=setOff(li),sp=SPEAKER[li],under=off===-40;
- const kind=li===0?'hero':li===2||li===14?'ecu':li===23?'dolly':[3,6,9,15,18,21,27].includes(li)?'crane':[4,7,10,13,19,22,25,28,31].includes(li)?'whip':[1,12,16,24].includes(li)?'ots':li===33?'payoff':'hero';
- return t=>{hideAll();
-  const heroFirst=sp!=='leo';
-  const bob=under?Math.sin(t*1.7)*0.07-0.62:0;
-  place(freya,off+(heroFirst?-0.35:0.85),heroFirst?0.35:-0.55,0.3,bob);
-  place(leo,off+(heroFirst?0.85:-0.35),heroFirst?-0.65:0.35,-0.45,under?Math.sin(t*1.7+1.4)*0.07-0.62:0);
-  idle(freya,t);idle(leo,t);
-  face(freya,sp==='freya'?'grin':'calm');face(leo,sp==='leo'?'shout':'wide');
-  const props=[maskProp,clipboard,maskProp,clipboard,maskProp,clipboard,clipboard,clipboard,maskProp,clipboard,maskProp,clipboard,clipboard,bottle,bottle,clipboard,bottle,bottle,maskProp,clipboard,maskProp,clipboard,thermo,thermo,maskProp,clipboard,maskProp,clipboard,bottle,bottle,maskProp,maskProp,mug,maskProp];
-  holdProp(freya,props[li],0,1.0,0.58);
-  if(li%3!==2)holdProp(leo,li%2?clipboard:bottle,0,0.95,0.52);else wave(leo,t);
-  if(under)for(const f of footFins){f.fin.visible=true;
-   const base=f.c.root.position;f.fin.position.set(base.x+f.sd*0.24,base.y+0.06+Math.sin(t*3.2+f.sd)*0.05,base.z-0.1);
+
+// ===== ANTI-MONOTON VARIETY DIRECTOR (14 Des 2026, poin 15 skill) =====
+try{dialogueFrame=function(t,li){window.__speaker=null}}catch(e){}
+try{director=function(t,li){if(typeof updateBlobs==='function')updateBlobs()}}catch(e){}
+function vPoint(c,P,s='Right'){const sh=SR.wp(c.bone(s+'Arm'));arm(c,s,sh.clone().add(P.clone().sub(sh).normalize().multiplyScalar(0.62)),dirW(c,s==='Left'?1:-1,-0.3,0))}
+function vAct(c,act,t,off){if(act==='walk')SR.clipAt(c,'walk',t*1.55+c.phase*2);
+ else if(act==='run')SR.clipAt(c,'run',t*1.7+c.phase*2);
+ else if(act==='sneak')SR.clipAt(c,'sneak_pose',0.45+Math.sin(t*2.2+c.phase)*0.12);
+ else if(act==='agree')SR.clipAt(c,'agree',t*0.9+c.phase);
+ else if(act==='shake')SR.clipAt(c,'headShake',t*0.9+c.phase);
+ else if(act==='sad')SR.clipAt(c,'sad_pose',0.5);
+ else idle(c,t);
+ if(act==='wave')wave(c,t);
+ if(act==='point')vPoint(c,V(off+0.6,2.35,-4.6));
+ if(act==='pointL')vPoint(c,V(off-2.6,2.1,-4.2),'Left');}
+const VPLAN=[[0,'hero'],[0,'dutch'],[-40,'swim'],[0,'wide'],[-40,'ots'],[-40,'ecu'],[-40,'high'],[0,'low'],[40,'profile'],[-40,'wide'],[-40,'insert'],[-40,'orbit'],[-40,'high'],[80,'ots'],[40,'ecu'],[40,'wide'],[40,'climb'],[40,'work'],[-40,'swim'],[-40,'dutch'],[-40,'insert'],[80,'profile'],[80,'low'],[80,'ecu'],[0,'crowd'],[0,'dutch'],[0,'close2'],[80,'crowd'],[80,'work'],[80,'ecu'],[80,'insert'],[80,'float'],[80,'hero'],[80,'payoff']];
+function vStage(li){return t=>{hideAll();
+ const off=VPLAN[li][0],mode=VPLAN[li][1],sp=SPEAKER[li];
+ const H=freya,D=leo,S=(sp==='leo')?D:H,O=(S===H)?D:H;
+ const u=prog(t,li),eu=eio(u);
+ let sx=-0.55,sz=0.45,sry=0.3,sy=0,srx=0,ox=1.05,oz=-0.7,ory=-0.5,oy=0,orx=0;
+ let pa=[-0.2,0.85,4.3],pb=[-0.25,1.0,3.6],ta=[-0.35,1.45,-1],tb=[-0.4,1.5,-1.2],fov=44,fovB=null,roll=0;
+ let sAct='idle',oAct='idle',crowdN=0,crowdWave=false;
+ if(mode==='heroR'){sx=0.6;sry=-0.32;ox=-1.1;oz=-0.75;ory=0.55;pa=[0.25,0.85,4.3];pb=[0.3,1.0,3.6];ta=[0.4,1.45,-1];tb=[0.45,1.5,-1.2]}
+ else if(mode==='ecu'){sx=0.6;sz=0.35;sry=-0.28;ox=-1.7;oz=-1.5;ory=0.65;oAct='shake';pa=[1.55,1.78,2.75];pb=[1.2,1.66,2.12];ta=[0.5,1.38,-0.6];tb=[0.52,1.42,-0.8];fov=38}
+ else if(mode==='wide'){sx=-1.9;sz=-1.7;sry=0.55;sAct='walk';ox=1.7;oz=-2.4;ory=-0.6;oAct='walk';crowdN=4;pa=[0,5.4,9.0];pb=[0,3.5,7.0];ta=[0,1.15,-3.4];tb=[0,1.25,-3.8];fov=52}
+ else if(mode==='ots'){ox=1.0;oz=1.78;ory=2.95;sx=-0.6;sz=-0.95;sry=0.35;sAct='point';pa=[0.42,1.82,4.05];pb=[0.26,1.7,3.42];ta=[-0.55,1.42,-1.3];tb=[-0.6,1.45,-1.5];fov=42}
+ else if(mode==='profile'){sx=-1.95+u*2.3;sz=-0.55;sry=1.35;sAct='walk';ox=-3.2+u*2.3;oz=-1.65;ory=1.35;oAct='walk';pa=[-1.65+u*2.3,1.42,4.75];pb=[-1.45+u*2.3,1.36,4.35];ta=[sx+0.15,1.35,-1];tb=[sx+0.3,1.38,-1.2];fov=44}
+ else if(mode==='high'){sx=0.78;sz=-1.3;sry=-0.3;sAct='pointL';ox=-1.42;oz=-2.6;ory=0.7;oAct='walk';pa=[0.35,6.7,3.3];pb=[-0.45,5.6,4.5];ta=[0,0.45,-2.1];tb=[-0.1,0.6,-2.3];fov=50}
+ else if(mode==='low'){sx=-0.45;sz=0.28;sry=0.28;ox=1.5;oz=-1.85;ory=-0.7;oAct='shake';pa=[-1.05,0.3,3.55];pb=[-0.72,0.44,2.92];ta=[-0.25,1.66,-1];tb=[-0.3,1.7,-1.2];fov=46}
+ else if(mode==='orbit'){sx=0;sz=-0.85;sry=0.18;sAct='point';ox=1.95;oz=-2.1;ory=-0.85;oy=-0.36;oAct='sneak';const a=lerp(-0.78,0.62,eu);pa=[Math.sin(a)*4.55,1.98,Math.cos(a)*4.55-0.8];pb=pa;ta=[0,1.35,-1.25];tb=ta;fov=44}
+ else if(mode==='dutch'){sx=0.92;sz=0.35;sry=-0.36;sAct='shake';ox=-1.55;oz=-1.25;ory=0.65;oAct='point';pa=[0.28,1.55,4.12];pb=[0.42,1.4,3.36];ta=[0.56,1.45,-1];tb=[0.6,1.48,-1.2];fov=42;roll=0.1}
+ else if(mode==='insert'){sx=-1.78;sz=-0.3;sry=0.95;sAct='point';ox=1.88;oz=-0.72;ory=-0.9;oAct='shake';pa=[0.98,1.22,2.35];pb=[0.76,1.1,1.52];ta=[0.55,1.16,-3.4];tb=[0.5,1.12,-3.6];fov=40}
+ else if(mode==='climb'){sx=-1.18;sz=-1.72;sry=0.45;sy=1.18;sAct='point';ox=1.02;oz=0.22;ory=-0.55;oAct='shake';pa=[-0.25,0.68,4.25];pb=[-0.45,0.85,3.6];ta=[-0.72,2.05,-1.65];tb=[-0.78,2.1,-1.8];fov=45}
+ else if(mode==='work'){sx=-0.78;sz=-0.35;sry=0.42;sy=-0.36;sAct='sneak';ox=1.18;oz=-0.92;ory=-0.62;oAct='pointL';pa=[-1.95,0.88,3.45];pb=[-1.6,0.98,2.9];ta=[-0.42,0.95,-0.85];tb=[-0.46,1.0,-1.05];fov=44}
+ else if(mode==='crowd'){sx=-0.65;sz=0.5;sry=0.3;ox=0.95;oz=-0.45;ory=-0.55;oAct='walk';crowdN=6;pa=[3.95,2.75,5.75];pb=[3.05,2.32,4.95];ta=[-0.4,1.3,-1.7];tb=[-0.45,1.35,-1.9];fov=48}
+ else if(mode==='payoff'){sx=-0.65;sz=0.42;sry=0.25;sAct='wave';ox=0.88;oz=-0.2;ory=-0.45;oAct='wave';crowdN=6;crowdWave=true;pa=[0,2.0,6.6];pb=[0,3.45,9.45];ta=[0,1.45,-2.4];tb=[0,1.4,-3.1];fov=50}
+ else if(mode==='close2'){sx=-0.92;sz=0.55;sry=0.55;ox=1.02;oz=0.4;ory=-0.62;oAct='shake';pa=[0,1.64,3.22];pb=[0,1.58,2.66];ta=[0,1.46,-0.5];tb=[0,1.48,-0.7];fov=40}
+ else if(mode==='swim'){if(sp==='narr'){sx=-0.75;sz=-0.7;sy=0.42;srx=-1.16;sry=0.12;ox=0.95;oz=-2.3;oy=0.42;orx=-1.16;ory=-0.1}
+   else{sx=-0.55;sz=-0.25;sy=-0.58;sry=0.3;ox=1.12;oz=-2.15;oy=0.42;orx=-1.16;ory=-0.12}
+   pa=[-1.75,0.78,3.65];pb=[-1.25,0.92,2.95];ta=[-0.15,0.92,-1.45];tb=[-0.2,0.95,-1.65];fov=46}
+ else if(mode==='float'){sx=-0.55;sz=-0.85;sy=0.12;srx=-1.24;sry=0.15;ox=1.35;oz=-0.5;ory=-0.6;oAct='pointL';pa=[-1.85,1.05,3.5];pb=[-1.45,1.18,2.9];ta=[-0.2,0.72,-1.5];tb=[-0.25,0.75,-1.7];fov=45}
+ else if(mode==='waist'){sx=-0.72;sz=-0.55;sry=0.42;sy=-0.8;sAct='sneak';ox=1.25;oz=-1.15;ory=-0.62;oy=-0.55;pa=[-1.95,0.95,3.5];pb=[-1.6,1.05,2.95];ta=[-0.4,0.82,-0.95];tb=[-0.44,0.86,-1.15];fov=44}
+ else if(mode==='back'){sx=-0.42;sz=-0.35-u*1.7;sry=3.02;sAct='walk';ox=1.28;oz=0.32;ory=-0.52;oAct='shake';pa=[0.35,1.92,4.85];pb=[0.12,2.24,4.25];ta=[-0.32,1.3,-2.1];tb=[-0.36,1.32,-2.5];fov=46}
+ else if(mode==='sideL'){sx=-3.72;sz=0.5;sry=0.42;ox=-1.72;oz=-0.92;ory=0.62;oAct='point';pa=[-2.68,1.52,4.65];pb=[-2.92,1.42,3.85];ta=[-3.5,1.26,-0.65];tb=[-3.55,1.3,-0.85];fov=44}
+ else if(mode==='sideR'){sx=3.72;sz=0.5;sry=-0.42;ox=1.72;oz=-0.92;ory=-0.62;oAct='pointL';pa=[2.68,1.52,4.65];pb=[2.92,1.42,3.85];ta=[3.5,1.26,-0.65];tb=[3.55,1.3,-0.85];fov=44}
+ place(S,off+sx,sz,sry,sy);place(O,off+ox,oz,ory,oy);
+ if(srx)S.root.rotation.x=srx;if(orx)O.root.rotation.x=orx;
+ S.root.updateMatrixWorld(true);O.root.updateMatrixWorld(true);
+ vAct(S,sAct,t,off);vAct(O,oAct,t,off);
+ face(H,sp==='freya'?'grin':(sp==='narr'?'grin':'calm'));
+ face(D,sp==='leo'?'shout':'wide');
+ const vprops=[maskProp,clipboard,maskProp,clipboard,maskProp,clipboard,clipboard,clipboard,maskProp,clipboard,maskProp,clipboard,clipboard,bottle,bottle,clipboard,bottle,bottle,maskProp,clipboard,maskProp,clipboard,thermo,thermo,maskProp,clipboard,maskProp,clipboard,bottle,bottle,maskProp,maskProp,mug,maskProp];
+ if(!['payoff','insert','float','swim'].includes(mode))holdProp(S,vprops[li],0,1.0,0.58);
+ if(!['payoff','ots','swim','float'].includes(mode))holdProp(O,li%2?clipboard:bottle,0,0.95,0.52);
+ if(crowdN)crowd.slice(0,crowdN).forEach((c,i)=>{place(c,off-3.7+i*1.18,-1.35-(i%2)*1.05,0.28);face(c,i%2?'grin':'calm');
+   if(crowdWave)wave(c,t+i*0.22);else SR.clipAt(c,'walk',t*1.45+i*0.8)});
+ if(off===-40||mode==='swim'||mode==='float')for(const f of footFins){if(!f.c.root.visible)continue;f.fin.visible=true;
+   const bp=f.c.root.position;f.fin.position.set(bp.x+f.sd*0.24,bp.y+0.07+Math.sin(t*3.2+f.sd)*0.05,bp.z-0.12);
    f.fin.rotation.set(Math.sin(t*3.2+f.sd)*0.35,f.c.root.rotation.y,0)}
-  if(kind==='crane'||kind==='payoff'){
-   place(ranger,off+2.3,-0.6,-0.45,under?-0.62:0);idle(ranger,t);face(ranger,'grin');holdProp(ranger,clipboard,0,1.05,0.52);
-   crowd.slice(0,3).forEach((c,i)=>{place(c,off-3.5+i*1.15,-0.4-i*0.3,0.35,under?-0.62:0);idle(c,t);face(c,'calm')});
-  }
-  if(kind==='payoff'){wave(freya,t);wave(leo,t);
-   place(ranger,off+2.2,-0.35,-0.3);idle(ranger,t);face(ranger,'grin');wave(ranger,t+0.3);
-   crowd.forEach((c,i)=>{place(c,off-3.9+i*1.25,-0.55-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');wave(c,t+i*0.22)});
-  }
-  const C=(x,y,z)=>V(off+x,y,z);
-  if(kind==='hero')camMove(t,li,C(0.05,0.95,4.05),C(0.05,1.12,3.45),C(0.05,1.5,-2.0),C(0.08,1.55,-2.3),46);
-  else if(kind==='ots')camMove(t,li,C(1.25,1.55,3.9),C(0.92,1.45,3.15),C(-0.2,1.55,-2.2),C(-0.28,1.58,-2.6),43);
-  else if(kind==='ecu')camMove(t,li,C(0.45,1.75,4.1),C(0.22,1.66,3.55),C(-0.15,1.45,-2.0),C(-0.18,1.5,-2.3),42,0,37);
-  else if(kind==='crane')camMove(t,li,C(0,3.7,6.4),C(0,2.25,4.9),C(0,1.7,-3.2),C(0,1.75,-3.6),50);
-  else if(kind==='whip')whipCam(t,li,C(-1.25,1.6,3.9),C(0.12,1.52,3.6),C(-0.25,1.55,-2.0),C(-0.05,1.55,-2.1),li%2?0.05:-0.05);
-  else if(kind==='dolly')camMove(t,li,C(0,2.6,7.6),C(0,3.5,9.0),C(0.1,1.65,-3.2),C(0.1,1.6,-3.7),50,0.045,36);
-  else camMove(t,li,C(0,2.3,6.9),C(0,3.7,9.2),C(0,1.85,-3.2),C(0,1.78,-4.0),50,0,37);
-  shadowR=kind==='crane'||kind==='payoff'||kind==='dolly'?15:11;
-  if(sp==='leo')bangAt=headC(leo).add(V(0.34,0.52,0));
-  cardAt=[CARDS[li],li===0?288:292,li===0?84:76,li%3===0?'#ffe36b':li%3===1?'#ffffff':'#7fe8d8'];
- };
-}
-for(let li=0;li<34;li++)shot(li,makeShot(li));
+ if(mode==='crowd'||mode==='payoff'||mode==='wide'){place(ranger,off+2.45,-0.75,-0.5);idle(ranger,t);face(ranger,'grin');
+   if(mode==='payoff')wave(ranger,t+0.3);else holdProp(ranger,clipboard,0,1.05,0.52)}
+ const C=a=>V(off+a[0],a[1],a[2]);
+ look(vl(C(pa),C(pb),eu),vl(C(ta),C(tb),eu),fovB===null?fov:lerp(fov,fovB,eu),roll);
+ shadowR=(mode==='wide'||mode==='payoff'||mode==='high')?16:11;
+ if(sp==='leo')bangAt=headC(D).add(V(0.34,0.54,0));
+ cardAt=[CARDS[li],li===0?288:292,li===0?84:76,li%3===0?'#ffe36b':li%3===1?'#ffffff':'#7fe8d8'];
+}}
+for(let li=0;li<VPLAN.length;li++)shot(li,vStage(li));
+
 const out2=document.createElement('canvas');out2.width=WW;out2.height=HH;const og=out2.getContext('2d');
 const backOut=x=>{x=clamp(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 const ALLW=FL.flatMap(l=>l.words);
@@ -356,7 +387,7 @@ function render(t){
  const li=lineAt(t),sp=SPEAKER[li];
  if(talking(li,t)){if(sp==='freya'&&freya.root.visible)face(freya,'talk');if(sp==='leo'&&leo.root.visible)face(leo,'talk')}
  ALL.forEach(c=>{c.root.updateMatrixWorld(true);SR.updateLimbs(c)});
- const under=setOff(li)===-40;
+ const under=VPLAN[li][0]===-40;
  scene.background.set(under?'#0e4a6e':'#6f9fc0');skyMesh.visible=!under;sunMesh.visible=!under;
  scene.fog.color.set(under?'#145a7e':'#b8c8c4');scene.fog.near=under?14:38;scene.fog.far=under?60:130;
  texWater.offset.set((t*0.015)%1,(t*0.03)%1);

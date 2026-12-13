@@ -17,7 +17,7 @@ jobs:
           npm ci --no-audit --no-fund
           export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
           echo "CHROME=$CHROME"
-          timeout 1200 node render.cjs out/still.mp4 540 960 30 0.2 1.5 6.2 9.5 13 20 26 32 38 44 50 56 62 68 74 80 86 92 97.5
+          timeout 1200 node render.cjs out/still.mp4 540 960 30 1.07 3.68 6.39 9.43 12.71 15.63 18.47 21.37 24.45 27.58 30.67 33.79 36.77 39.88 43.23 46.48 49.84 53.10 55.97 58.78 61.68 64.67 67.67 70.26 72.84 75.59 78.26 80.95 83.54 86.36 89.16 92.07 95.22 98.08
           ls -lh out/
       - uses: actions/upload-artifact@v4
         with:
