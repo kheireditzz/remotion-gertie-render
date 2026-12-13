@@ -170,9 +170,9 @@ function lungfish(parent,x,z,s=1,ry=0,y=0,curled=false){const g=new THREE.Group(
  shadow.rotation.x=-Math.PI/2;shadow.scale.set(1,curled?1:0.42,1);shadow.castShadow=false;
  fishes.push({g,y,ph:rnd()*6.28,curled});return g}
 function cocoon(parent,x,z,s=1,y=0){const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);parent.add(g);
- const shell=sph(1.55,MM.cocoon,0,0.85,-0.25,g);shell.scale.set(1.18,0.78,0.92);
- const inner=sph(1.32,MM.cream,0,0.82,0.28,g);inner.scale.set(1.12,0.72,0.75);
- lungfish(g,0,0.55,0.92,0.25,0.12,true);
+ const shell=sph(1.42,MM.cocoon,0,0.92,-0.78,g);shell.scale.set(1.22,0.80,0.72);
+ const inner=sph(1.18,MM.cream,0,0.78,-0.18,g);inner.scale.set(1.18,0.74,0.62);
+ lungfish(g,0,0.72,1.08,0.25,0.10,true);
  // tabung napas sempit ke permukaan
  const tube=cyl(0.13,0.19,2.3,MM.cocoon2,0.85,2.15,-0.15,g,12);tube.rotation.z=-0.16;
  const rim=mesh(new THREE.TorusGeometry(0.17,0.05,8,18),MM.mudDark,1.03,3.28,-0.15,g);rim.rotation.x=Math.PI/2;
@@ -210,7 +210,7 @@ function lab(parent){box(38,0.5,18,MM.tile,0,-0.25,-2,parent);
   box(0.95,0.09,0.08,MM.black,-6.1+i*3.05,1.55,-5.45,parent)}}
 // SET A x0 lumpur kering hero
 const setA=new THREE.Group();scene.add(setA);
-{mudflat(setA,false);cocoon(setA,1.9,-3.9,1.45);
+{mudflat(setA,false);cocoon(setA,2.7,-4.7,1.18);
  lungfish(setA,-4.6,-5.6,0.72,0.5);lungfish(setA,6.9,-6.3,0.6,-0.7);
  box(1.5,0.9,1.5,MM.wood,-3.6,0.45,-3.2,setA);
  const jar=cyl(0.42,0.46,1.15,MM.glass,-3.6,1.48,-3.2,setA,22);jar.castShadow=false;
@@ -228,22 +228,22 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
   root.rotation.z=(rnd()-0.5)*0.7}
  acacia(setB,-11.5,-9.6,1.0);acacia(setB,12,-9.8,1.1);
  grassTuft(setB,-8.2,-4.6,1.3);grassTuft(setB,8.6,-4.8,1.4);
- cocoon(setB,0.6,-5.2,1.85);
+ cocoon(setB,0.9,-5.4,1.5);
  board('MUCUS COCOON',-7.0,4.1,-4.4,0.18,0.92,setB,'DRIES LIKE PAPER');board('AESTIVATION',7.2,4.1,-4.4,-0.18,0.92,setB,'NOT ORDINARY SLEEP');
  board('HEART KEEPS BEATING',0,8.3,-9.8,0,0.98,setB,'SLOW, NEVER STOPPED')}
 // SET C x+80 lab lab-vs-alam
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 {lab(setC);
  // tangki kaca besar + lungfish + lumpur
- const tank=new THREE.Group();tank.position.set(2.8,2.19,-6.7);setC.add(tank);
+ const tank=new THREE.Group();tank.position.set(0.9,2.19,-6.7);setC.add(tank);
  box(5.6,0.18,2.2,MM.steel,0,0.09,0,tank);box(5.3,0.55,1.95,MM.mudDark,0,0.45,0,tank);
  const tw=box(5.3,1.25,1.95,MM.water2,0,1.35,0,tank);tw.castShadow=false;
  const tg=box(5.6,2.25,2.2,MM.glass,0,1.22,0,tank);tg.castShadow=false;
- lungfish(tank,-0.2,-0.15,0.78,0.12,0.62,false);
+ lungfish(tank,-0.2,-0.15,0.92,0.12,0.58,false);
  for(const sx of[-2.78,2.78])box(0.12,2.3,2.25,MM.steel,sx,1.22,0,tank);
  // kalender musim + jam lab
- box(2.5,3.1,0.14,MM.white,-4.9,4.15,-7.6,setC);box(2.5,0.55,0.16,MM.red,-4.9,5.45,-7.58,setC);
- for(let r=0;r<5;r++)for(let c=0;c<6;c++)box(0.3,0.3,0.05,(r*6+c)%7===0?MM.orange:MM.cream,-5.85+c*0.38,4.75-r*0.42,-7.5,setC);
+ box(2.5,3.1,0.14,MM.white,-3.6,4.15,-7.6,setC);box(2.5,0.55,0.16,MM.red,-3.6,5.45,-7.58,setC);
+ for(let r=0;r<5;r++)for(let c=0;c<6;c++)box(0.3,0.3,0.05,(r*6+c)%7===0?MM.orange:MM.cream,-4.55+c*0.38,4.75-r*0.42,-7.5,setC);
  const clock=cyl(0.85,0.85,0.14,MM.white,6.9,5.6,-9.9,setC,28);clock.rotation.x=Math.PI/2;
  const hand1=box(0.07,0.62,0.05,MM.black,6.9,5.82,-9.8,setC);hand1.rotation.z=-0.6;
  const hand2=box(0.06,0.45,0.05,MM.red,7.08,5.5,-9.8,setC);hand2.rotation.z=1.2;
@@ -254,8 +254,8 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
  board('UREA, NOT AMMONIA',0,7.1,-10.0,0,0.98,setC,'SAFER UNTIL RAIN')}
 // SET D x+120 hujan bangun
 const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
-{mudflat(setD,true);cocoon(setD,-3.9,-5.4,1.15);
- lungfish(setD,2.2,-3.9,1.25,-0.35,0.10,false);lungfish(setD,6.8,-6.6,0.7,0.6,0.05,false);
+{mudflat(setD,true);cocoon(setD,-4.3,-5.6,0.95);
+ lungfish(setD,1.6,-3.4,1.35,-0.35,0.10,false);lungfish(setD,6.8,-6.6,0.7,0.6,0.05,false);
  for(let i=0;i<90;i++){const r=cyl(0.012,0.012,0.85,MM.rain,-13+rnd()*26,2+rnd()*6.5,-8.5+rnd()*8,setD,5);
   r.rotation.z=0.16;r.castShadow=false;rains.push({r,y:r.position.y,ph:rnd()*6.28})}
  board('RAIN RETURNS',-6.9,4.1,-4.4,0.16,0.92,setD,'MUD SOFTENS');board('IT EMERGES',7.1,4.1,-4.4,-0.16,0.92,setD,'AND FEEDS AGAIN');
