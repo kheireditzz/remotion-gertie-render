@@ -236,7 +236,7 @@ function sapling(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z)
 // SET A x0 hutan basah + sungai + saola hero besar
 const setA=new THREE.Group();scene.add(setA);
 {forest(setA);
- saola(setA,-2.35,0,-4.0,2.3,0.5);saola(setA,5.6,0,-7.6,1.0,-0.55);
+ saola(setA,-2.35,0,-4.6,2.15,0.5);saola(setA,5.6,0,-7.6,1.0,-0.55);
  for(let r=0;r<3;r++){const ring=mesh(new THREE.TorusGeometry(0.45+r*0.34,0.035,8,36),
   new THREE.MeshBasicMaterial({color:'#ffe8a8',transparent:true,opacity:0.4,depthWrite:false}),3.9,0.16,-1.8-r*0.9,setA);
   ring.rotation.x=Math.PI/2;ring.castShadow=false;ripples.push({rip:ring,ph:r*0.9})}
@@ -308,7 +308,7 @@ function hideAll(){ALL.forEach(c=>c.root.visible=false);bangAt=null;cardAt=null;
 function duo(x1,z1,x2,z2,ry1,ry2){place(mara,x1,z1,ry1);place(theo,x2,z2,ry2)}
 const CARDS=[["HID UNTIL 1992?!", 285, 72, "#ffe36b"], ["A WHOLE MAMMAL?!", 285, 72, "#ffffff"], ["BECAUSE: REMOTE FOREST", 285, 60, "#7ff2e2"], ["MEET THE SAOLA", 285, 78, "#ffe36b"], ["AN ANTELOPE?", 285, 80, "#ffffff"], ["A CATTLE COUSIN", 285, 74, "#7ff2e2"], ["ANNAMITE FOREST", 285, 74, "#ffe36b"], ["PARALLEL HORNS?", 285, 72, "#ffffff"], ["FIFTY CENTIMETERS", 285, 68, "#7ff2e2"], ["WHITE FACE MARKS", 285, 72, "#ffe36b"], ["PAINTED EYEBROWS?", 285, 68, "#ffffff"], ["CHOCOLATE-BROWN FUR", 285, 62, "#7ff2e2"], ["85 CM TALL", 285, 84, "#ffe36b"], ["80-100 KILOS?", 285, 76, "#ffffff"], ["ALMOST NEVER SEEN", 285, 66, "#7ff2e2"], ["SKULLS FOUND 1992", 285, 68, "#ffe36b"], ["LOCALS KNEW FIRST?", 285, 64, "#ffffff"], ["KNOWLEDGE GUIDED IT", 285, 64, "#7ff2e2"], ["CAMERA TRAP PHOTOS", 285, 64, "#ffe36b"], ["MYSTERY SOLVED?", 285, 76, "#ffffff"], ["STILL EXTREMELY RARE", 285, 60, "#7ff2e2"], ["LAST CONFIRMED 2013", 285, 62, "#ffe36b"], ["FOREST SILENCE?", 285, 74, "#ffffff"], ["NO RECORD SINCE", 285, 72, "#7ff2e2"], ["POPULATION UNKNOWN", 285, 64, "#ffe36b"], ["ONLY DOZENS?!", 285, 80, "#ffffff"], ["EVERY FOREST MATTERS", 285, 60, "#7ff2e2"], ["SNARES KILL SAOLA", 285, 68, "#ffe36b"], ["NOT EVEN TARGETED?", 285, 62, "#ffffff"], ["SNARES CANNOT CHOOSE", 285, 60, "#7ff2e2"], ["HUNTING + HABITAT LOSS", 300, 56, "#ffe36b"], ["FOREST = LIVELIHOODS", 300, 62, "#ffffff"], ["COMMUNITIES LEAD", 300, 68, "#7ff2e2"], ["CRITICALLY ENDANGERED", 300, 56, "#ffe36b"], ["REMOVE SNARES", 300, 76, "#ffffff"], ["PROTECT THE SAOLA", 300, 64, "#7ff2e2"]];
 const OFFS=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 40, 40, 40, 40, 40, 40, 80, 80, 80, 80, 80, 80, 80, 80, 80, 120, 120, 120, 120, 120, 120, 120, 120, 0]
-const TYPES=["hero", "whip", "snap", "crane", "ots", "dolly", "hero", "snap", "ots", "crane", "hero", "snap", "dolly", "ots", "hero", "snap", "whip", "snap", "crane", "hero", "ots", "crane", "whip", "hero", "ots", "whip", "hero", "crane", "ots", "hero", "snap", "whip", "dolly", "crane", "hero", "crane"]
+const TYPES=["hero", "whip", "snap", "crane", "ots", "dolly", "hero", "snap", "ots", "crane", "hero", "snap", "dolly", "ots", "hero", "ots", "whip", "snap", "crane", "hero", "ots", "crane", "whip", "hero", "ots", "whip", "hero", "crane", "ots", "hero", "ots", "whip", "dolly", "crane", "hero", "crane"]
 // ===== ANTI-MONOTON VARIASI (Kondo 14 Des 2026 03:41 WIB) — SHOT-PLAN-TEMPLATE.md =====
 // Lokasi: anchor OFFS + excursion insert sub-lokasi lain tiap shot ke-3 (set sama <=2 berurutan, 4 sub-lokasi tersebar).
 // Staging 6 berputar + mirror, aksi fisik 8 berputar (walk/run/sneak/agree/headShake/sad + point/wave/hold), insert hewan/benda, kamera TYPES tanpa label sama berurutan + mirror x.
@@ -375,7 +375,7 @@ function bangDraw(t){if(!bangAt)return;const p=bangAt.clone().project(camera);if
 const CHARMAP={mara,theo};
 function dialogueFrame(t){const li=lineAt(t),sp=SPEAKER[li],c=CHARMAP[sp];window.__speaker=null;if(!c||!c.root.visible)return;
  c.root.updateMatrixWorld(true);const head=headC(c);const cam0=camera.position.clone(),fov=camera.fov;
- const tanF=Math.tan(fov*Math.PI/360),dNeed=0.60/(0.25*2*tanF*(WW/HH));
+ const tanF=Math.tan(fov*Math.PI/360),dNeed=0.72/(0.25*2*tanF*(WW/HH));
  const dir=cam0.clone().sub(head);const dist=dir.length();dir.normalize();dir.y=clamp(dir.y,-0.12,0.42);dir.normalize();
  camera.updateMatrixWorld(true);const hn0=head.clone().project(camera);
  // NO-GETAR (Kondo 13 Des 2026): boolean threshold reframe snapped wide<->close on alternate
@@ -383,7 +383,7 @@ function dialogueFrame(t){const li=lineAt(t),sp=SPEAKER[li],c=CHARMAP[sp];window
  // with how far the shot camera is from dialogue distance. No snap. (pola svalbard-vault)
  const excess=clamp((dist-dNeed*0.75)/(dNeed*0.35));
  const edge=clamp((Math.abs(hn0.x)-0.42)/0.3);
- const w=eio(clamp(prog(t,li)/0.22))*clamp(Math.max(excess,edge))*0.78;
+ const w=eio(clamp(prog(t,li)/0.22))*clamp(Math.max(excess,edge))*0.68;
  const need=w>0.02;
  if(need){const pos=head.clone().addScaledVector(dir,Math.min(dist,dNeed));pos.y=Math.max(pos.y,head.y-0.55);
   const upper=head.clone();upper.y-=0.30;look(vl(cam0,pos,w),vl(focus,upper,w),fov,(window.__cam&&window.__cam.roll)||0)}
