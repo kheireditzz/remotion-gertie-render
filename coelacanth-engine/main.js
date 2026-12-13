@@ -32,7 +32,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0005;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=1.22;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.42;U.uTeal.value=0.04;
+renderer.toneMappingExposure=1.14;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.42;U.uTeal.value=0.04;
 post.bloomPass.threshold=0.92;post.bloomPass.strength=0.3;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -85,7 +85,7 @@ const M={bark:mat('#ffffff',1,0,texBark),floor:mat('#ffffff',1,0,texFloor),leaf:
  white:mat('#e8e2d4',0.75),cream:mat('#d8cdb2',0.85),wood:mat('#7a5230',0.92),wood2:mat('#96602f',0.9),
  metal:mat('#8a9298',0.38,0.8),steel:mat('#5c646c',0.45,0.75),orange:mat('#e07a1e',0.65,0.1),
  red:mat('#c83a2a',0.6),gold:mat('#a87c22',0.45,0.8),rock:mat('#6e7a72',1),rock2:mat('#54645e',1),
- glass:new THREE.MeshStandardMaterial({color:'#bfe0ea',roughness:0.12,metalness:0.2,transparent:true,opacity:0.55}),
+ glass:new THREE.MeshStandardMaterial({color:'#bfe0ea',roughness:0.12,metalness:0.2,transparent:true,opacity:0.28}),
  farRed:new THREE.MeshBasicMaterial({color:'#ff5a3a',transparent:true,opacity:0.35,side:THREE.DoubleSide,depthWrite:false}),
  shaft:new THREE.MeshBasicMaterial({color:'#ffe9b0',transparent:true,opacity:0.10,side:THREE.DoubleSide,depthWrite:false}),
  eye:mat('#14100e',0.3,0.2)};
@@ -156,15 +156,15 @@ function coelacanth(parent,x,y,z,s=0.85,bodyCol='#2e4a72',fleckCol='#e8f0f2',fin
  for(const sd of[1,-1])for(let r=0;r<5;r++)for(let c=0;c<11;c++){
   const sx=-1.15+c*0.34+(r%2)*0.16,sy=0.42-r*0.21;
   const sz=sd*(0.47*Math.sqrt(Math.max(0.08,1-Math.pow(sx/2.05,2)-Math.pow(sy/0.72,2))));
-  const sc=sph(0.17,(r+c)%3?bodyM:darkM,sx,sy,sz,g);sc.scale.set(1.15,0.95,0.28);sc.rotation.y=sd>0?0:Math.PI}
- for(let i=0;i<42;i++){const fx=-1.3+rnd()*3.3,fy=(rnd()-0.5)*0.95;
+  const sc=sph(0.135,(r+c)%3?bodyM:darkM,sx,sy,sz*0.92,g);sc.scale.set(1.2,0.95,0.22);sc.rotation.y=sd>0?0:Math.PI}
+ for(let i=0;i<30;i++){const fx=-1.3+rnd()*3.3,fy=(rnd()-0.5)*0.95;
   const fz=0.48*Math.sqrt(Math.max(0.08,1-Math.pow(fx/2.05,2)-Math.pow(fy/0.72,2)));
-  const fl=sph(0.045+rnd()*0.05,fleckM,fx,fy,fz+0.015,g);fl.scale.set(1.3,0.8,0.3)}
+  const fl=sph(0.028+rnd()*0.035,fleckM,fx,fy,fz*0.94+0.01,g);fl.scale.set(1.3,0.8,0.25)}
  const fins=[];
  function lobeFin(fx,fy,fz,rz,len=0.85,fan=0.5){const fg=new THREE.Group();fg.position.set(fx,fy,fz);fg.rotation.z=rz;g.add(fg);
   const armM=cyl(0.13,0.17,len,bodyM,0,-len/2,0,fg,10);
-  const fanM=sph(fan,finM,0.08,-len-fan*0.55,0,fg);fanM.scale.set(1.25,0.95,0.16);
-  for(let i=0;i<5;i++)tube([V(0,-len,0.05),V(-fan*0.8+i*fan*0.4,-len-fan*1.25,0.05)],0.018,darkM,fg);
+  const fanM=sph(fan*0.62,finM,0.05,-len-fan*0.34,0,fg);fanM.scale.set(1.3,0.9,0.14);
+  for(let i=0;i<5;i++)tube([V(0,-len,0.04),V(-fan*0.5+i*fan*0.25,-len-fan*0.78,0.04)],0.014,darkM,fg);
   fins.push(fg);return fg}
  lobeFin(-1.05,-0.42,0.42,0.75,0.8,0.52);      // pectoral near
  lobeFin(-0.95,-0.45,-0.42,0.95,0.72,0.46);    // pectoral far
@@ -220,7 +220,7 @@ function dockDecor(parent,seaCol='#2e6e7e'){
  const gulls=[];
  for(let i=0;i<5;i++){const gu=new THREE.Group();gu.position.set(-8+i*4,5.6+(i%3)*0.8,-13-i);parent.add(gu);
   const bd=sph(0.22,M.white,0,0,0,gu);bd.scale.set(1.7,0.7,0.7);
-  const w1=box(0.95,0.04,0.3,M.white,-0.1,0.08,0.5,gu),w2=box(0.95,0.04,0.3,M.white,-0.1,0.08,-0.5,gu);
+  const w1=box(0.7,0.035,0.24,M.white,-0.05,0.1,0.38,gu),w2=box(0.7,0.035,0.24,M.white,-0.05,0.1,-0.38,gu);w1.rotation.x=0.5;w2.rotation.x=-0.5;
   sph(0.13,M.white,0.42,0.1,0,gu);const bk=mesh(new THREE.ConeGeometry(0.05,0.28,7),M.orange,0.66,0.08,0,gu);bk.rotation.z=-Math.PI/2;
   gulls.push({gu,w1,w2,ph:i*1.7,x:gu.position.x})}
  ANIM.push(t=>{gulls.forEach(o=>{o.gu.position.x=o.x+Math.sin(t*0.35+o.ph)*2.4;o.gu.position.y+=Math.sin(t*2+o.ph)*0.0016;
@@ -233,9 +233,9 @@ const setA=new THREE.Group();scene.add(setA);
  box(4.6,0.16,1.5,M.wood2,0,0.92,-3.55,setA);
  for(const dx of[-2.05,2.05])for(const dz of[-0.6,0.6])box(0.14,0.92,0.14,M.wood,dx,0.46,-3.55+dz,setA);
  box(4.3,0.07,1.25,mat('#d8cdb2',0.9),0,1.03,-3.55,setA);
- const heroFish=coelacanth(setA,0.15,1.62,-3.55,0.82,'#2e4a72','#eef4f4','#6a8a5e',0.06);
+ const heroFish=coelacanth(setA,0.45,1.58,-3.55,0.78,'#2e4a72','#eef4f4','#3d6e66',0.06);
  ANIM.push(t=>{heroFish.tail.rotation.y=Math.sin(t*2.4)*0.14;heroFish.fins.forEach((f,i)=>{f.rotation.x=Math.sin(t*2.4+i*1.57)*0.13});
-  heroFish.g.position.y=1.62+Math.sin(t*2.4)*0.018});
+  heroFish.g.position.y=1.58+Math.sin(t*2.4)*0.018});
  board('EXTINCT?',-3.15,2.6,-4.6,0.3,0.82,setA,'DECEMBER 1938');
  board('ALIVE!',3.15,2.55,-4.7,-0.3,0.82,setA,'EAST LONDON DOCK');}
 // SET B museum fossil x-40
@@ -254,31 +254,31 @@ const setB=new THREE.Group();setB.position.x=-40;scene.add(setB);
  box(3.6,0.14,1.3,M.wood2,0,0.75,-3.7,setB);
  for(const dx of[-1.65,1.65])box(0.13,0.75,1.1,M.wood,dx,0.37,-3.7,setB);
  const vit=box(3.5,1.25,1.15,M.glass,0,1.45,-3.7,setB);vit.castShadow=false;
- const spec=coelacanth(setB,0,1.42,-3.7,0.52,'#2e4a72','#eef4f4','#6a8a5e',0.05);
+ const spec=coelacanth(setB,0,1.42,-3.7,0.52,'#2e4a72','#eef4f4','#3d6e66',0.05);
  ANIM.push(t=>{spec.tail.rotation.y=Math.sin(t*1.6)*0.08});
  board('420M YEARS',-3.15,2.6,-4.6,0.3,0.82,setB,'FIRST FOSSILS');
  board('66M GONE',3.15,2.55,-4.7,-0.3,0.82,setB,'WITH THE DINOSAURS');}
 // SET C deep lava cave Comoros x+40
 const setC=new THREE.Group();setC.position.x=40;scene.add(setC);
-{const fl=mesh(new THREE.CircleGeometry(36,48),mat('#3a4a56',1),0,-0.02,-4,setC);fl.rotation.x=-Math.PI/2;fl.castShadow=false;
- box(22,12,0.6,mat('#24384a',1),0,4.6,-10.5,setC);
+{const fl=mesh(new THREE.CircleGeometry(36,48),mat('#5a707c',1),0,-0.02,-4,setC);fl.rotation.x=-Math.PI/2;fl.castShadow=false;
+ box(22,12,0.6,mat('#46657e',1),0,4.6,-10.5,setC);
  for(let i=0;i<34;i++){const a=(i/34)*Math.PI;const rx=Math.cos(a)*9.5,ry2=Math.sin(a)*6.4+0.4;
-  const rk=mesh(new THREE.IcosahedronGeometry(1.1+rnd()*1.3,0),i%2?mat('#33475a',1):mat('#42586a',1),rx,ry2,-7.6-rnd()*1.6,setC);
+  const rk=mesh(new THREE.IcosahedronGeometry(1.1+rnd()*1.3,0),i%2?mat('#527288',1):mat('#64849c',1),rx,ry2,-7.6-rnd()*1.6,setC);
   rk.scale.y=0.82;rk.rotation.set(rnd()*3,rnd()*3,rnd()*3)}
- for(let i=0;i<20;i++){const rk=mesh(new THREE.IcosahedronGeometry(0.35+rnd()*0.7,0),i%2?mat('#3d5468',1):mat('#2e4254',1),-8.5+rnd()*17,0.16,-1.2-rnd()*5.4,setC);
+ for(let i=0;i<20;i++){const rk=mesh(new THREE.IcosahedronGeometry(0.35+rnd()*0.7,0),i%2?mat('#5e7c92',1):mat('#4c687e',1),-8.5+rnd()*17,0.16,-1.2-rnd()*5.4,setC);
   rk.scale.y=0.62;rk.rotation.set(rnd()*3,rnd()*3,rnd()*3)}
  for(let i=0;i<9;i++){const cor=sph(0.22+rnd()*0.2,i%3?mat('#c86a4a',0.9):mat('#d8a83a',0.9),-7.5+i*1.85,0.24,-2.2-(i%3)*1.5,setC);cor.scale.y=0.7;
   cyl(0.05,0.09,0.55,mat('#a85438',0.9),-7.5+i*1.85,0.55,-2.2-(i%3)*1.5,setC,7)}
  const swimmers=[];
  [[-1.6,3.15,-5.6,0.72],[2.6,4.15,-6.6,0.6],[-4.6,4.5,-7.2,0.5]].forEach(([x,y,z,s],i)=>{
-  const f=coelacanth(setC,x,y,z,s,'#2e4a72','#eef4f4','#6a8a5e',i===1?Math.PI-0.15:0.12);swimmers.push({...f,ph:i*2.1})});
+  const f=coelacanth(setC,x,y,z,s,'#2e4a72','#eef4f4','#3d6e66',i===1?Math.PI-0.15:0.12);swimmers.push({...f,ph:i*2.1})});
  const bubbles=[];
  for(let i=0;i<36;i++){const b=sph(0.035+rnd()*0.07,new THREE.MeshStandardMaterial({color:'#cfeaf2',roughness:0.1,transparent:true,opacity:0.55}),-8+rnd()*16,rnd()*6,-2-rnd()*6,setC);
   b.castShadow=false;bubbles.push({m:b,ph:rnd()*9,sp:0.35+rnd()*0.5})}
  ANIM.push(t=>{swimmers.forEach(f=>{f.g.position.x=f.baseX+Math.sin(t*0.32+f.ph)*0.85;f.g.position.y=f.baseY+Math.sin(t*0.8+f.ph)*0.14;
    f.tail.rotation.y=Math.sin(t*2.1+f.ph)*0.22;f.fins.forEach((fn,i)=>{fn.rotation.x=Math.sin(t*2.1+f.ph+i*1.57)*0.2})});
   bubbles.forEach(b=>{b.m.position.y=0.3+((t*b.sp+b.ph)%6.2);b.m.position.x+=Math.sin(t*2+b.ph)*0.0012})});
- for(let i=0;i<3;i++){const ray=mesh(new THREE.ConeGeometry(1.15,9.5,10,1,true),new THREE.MeshBasicMaterial({color:'#9fd4e8',transparent:true,opacity:0.10,side:THREE.DoubleSide,depthWrite:false}),-4.5+i*4.5,4.9,-6.8,setC);
+ for(let i=0;i<3;i++){const ray=mesh(new THREE.ConeGeometry(1.15,9.5,10,1,true),new THREE.MeshBasicMaterial({color:'#9fd4e8',transparent:true,opacity:0.17,side:THREE.DoubleSide,depthWrite:false}),-4.5+i*4.5,4.9,-6.8,setC);
   ray.rotation.z=0.22;ray.castShadow=false;ray.receiveShadow=false}
  crate(setC,-4.4,0.38,-3.1,1.05,0.3);crate(setC,4.5,0.38,-3.2,1.0,-0.25);ropeCoil(setC,3.0,0.06,-1.6,0.9);
  board('DEEP CAVES',-3.15,2.6,-4.6,0.3,0.82,setC,'150-240 METRES');
@@ -300,7 +300,7 @@ const setD=new THREE.Group();setD.position.x=80;scene.add(setD);
  box(4.6,0.16,1.5,M.wood2,0,0.92,-3.55,setD);
  for(const dx of[-2.05,2.05])for(const dz of[-0.6,0.6])box(0.14,0.92,0.14,M.wood,dx,0.46,-3.55+dz,setD);
  box(4.3,0.07,1.25,mat('#e8dcc0',0.9),0,1.03,-3.55,setD);
- const brownFish=coelacanth(setD,0.15,1.62,-3.55,0.82,'#5e4a34','#e8dcc0','#7a6a44',0.06);
+ const brownFish=coelacanth(setD,0.45,1.58,-3.55,0.78,'#5e4a34','#e8dcc0','#7a6a44',0.06);
  ANIM.push(t=>{brownFish.tail.rotation.y=Math.sin(t*2.2)*0.13;brownFish.fins.forEach((f,i)=>{f.rotation.x=Math.sin(t*2.2+i*1.57)*0.12})});
  board('SULAWESI 1997',-3.15,2.6,-4.6,0.3,0.82,setD,'BROWN COELACANTH');
  board('RAJA LAUT',3.15,2.55,-4.7,-0.3,0.82,setD,'KING OF THE SEA');}
