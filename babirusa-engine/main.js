@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.72;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.86;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -115,14 +115,14 @@ const texSkin=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#9a8a7a';g.fillRect(0,0,w
  for(let i=0;i<2200;i++){g.fillStyle=['#a89a88','#8a7a68','#b8a894','#7a6a58','#c2b096'][i%5];g.globalAlpha=0.55;
   g.fillRect(rnd()*w,rnd()*h,18+rnd()*30,4+rnd()*7)}g.globalAlpha=1;
  g.strokeStyle='#6e5e4e';g.globalAlpha=0.5;for(let i=0;i<40;i++){g.beginPath();g.moveTo(rnd()*w,rnd()*h);g.lineTo(rnd()*w,rnd()*h);g.stroke()}g.globalAlpha=1},2,2);
-const texGround=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#5e4a32';g.fillRect(0,0,w,h);
+const texGround=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#4e3e2a';g.fillRect(0,0,w,h);
  for(let i=0;i<2800;i++){g.fillStyle=['#6e5a3e','#4e3e2a','#7e6a48','#3e6a34','#8a7a52'][i%5];g.globalAlpha=0.65;
   g.fillRect(rnd()*w,rnd()*h,4,8+rnd()*16)}g.globalAlpha=1},8,8);
 const texTusk=canvasTex(512,384,(g,w,h)=>{g.fillStyle='#f6ead2';g.fillRect(0,0,w,h);
  g.strokeStyle='#7a4c26';g.lineWidth=14;g.strokeRect(7,7,w-14,h-14);
  g.fillStyle='#9a8a7a';g.beginPath();g.ellipse(200,230,130,80,0,0,7);g.fill();
  g.fillStyle='#17141a';g.beginPath();g.ellipse(330,210,14,18,0,0,7);g.fill();
- g.strokeStyle='#e8dcc0';g.lineWidth=22;g.lineCap='round';
+ g.strokeStyle='#c9a86a';g.lineWidth=30;g.lineCap='round';
  g.beginPath();g.moveTo(360,250);g.quadraticCurveTo(370,110,285,95);g.stroke();
  g.strokeStyle='#8a6a3a';g.lineWidth=4;g.beginPath();g.moveTo(360,250);g.quadraticCurveTo(370,110,285,95);g.stroke();
  g.strokeStyle='#e8dcc0';g.lineWidth=16;g.beginPath();g.moveTo(385,275);g.quadraticCurveTo(410,200,395,165);g.stroke();
@@ -191,7 +191,7 @@ function forest(parent){box(40,0.3,24,MM.ground,0,-0.16,-4,parent);
  const wwater=cyl(1.55,1.7,0.16,MM.water,-2.6,0.07,-4.8,parent,24);wwater.scale.z=0.7;wwater.castShadow=false;
  for(let i=0;i<7;i++)bigTree(parent,-13+i*4.4+(rnd()-0.5)*1.6,-11.5-(i%2)*2.2,1.05+rnd()*0.5);
  bigTree(parent,-10.5,-6.5,0.95);bigTree(parent,10.8,-7,1.0);bigTree(parent,-12,-2.5,0.8);bigTree(parent,12.2,-3,0.85);
- for(let i=0;i<42;i++)fern(parent,-12+rnd()*24,1.0-rnd()*12,0.8+rnd()*0.9);
+ for(let i=0;i<42;i++)fern(parent,-12+rnd()*24,1.0-rnd()*12,0.55+rnd()*0.6);
  for(let i=0;i<14;i++){const r=sph(0.2+rnd()*0.4,i%2?MM.rock:MM.rock2,-11+rnd()*22,0.12,-1-rnd()*10,parent);r.scale.y=0.6}
  for(let i=0;i<18;i++){const fr=sph(0.14+rnd()*0.08,i%3===0?MM.yellow:i%2?MM.fruit:MM.fruit2,-8+rnd()*16,0.14,-2-rnd()*7,parent)}
  for(let i=0;i<6;i++){const hb=sph(0.35+rnd()*0.4,MM.mist,-8+rnd()*16,2.2+rnd()*2.2,-8-rnd()*4,parent);hb.castShadow=false;heatBalls.push({hb,x:hb.position.x,y:hb.position.y,ph:rnd()*6.28})}}
@@ -201,7 +201,7 @@ function fence(parent,x0,x1,z,gap=false){for(let x=x0;x<=x1;x+=1.6){if(gap&&x>-1
 // SET A x0 hutan kubangan + babirusa jantan hero taring besar
 const setA=new THREE.Group();scene.add(setA);
 {forest(setA);
- babirusa(setA,-2.5,0,-4.6,1.6,0.62,true);babirusa(setA,3.5,0,-6.4,1.0,-0.4,false);
+ babirusa(setA,-3.3,0,-3.7,1.75,0.88,true);babirusa(setA,3.5,0,-6.4,1.0,-0.4,false);
  babirusa(setA,-6.0,0,-7.8,0.85,0.7,true);babirusa(setA,6.0,0,-8.8,0.8,-0.6,false);babirusa(setA,0.4,0,-9.8,0.62,0.2,false,true);
  for(let r=0;r<3;r++){const ring=mesh(new THREE.TorusGeometry(0.55+r*0.4,0.04,8,36),
   new THREE.MeshBasicMaterial({color:'#ffe8a8',transparent:true,opacity:0.42,depthWrite:false}),-1.55,2.9,-2.6,setA);
@@ -213,7 +213,7 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 {forest(setB);
  const river=box(26,0.12,2.6,MM.water,0,0.04,-9.6,setB);river.castShadow=false;
  babirusa(setB,-3.2,0,-4.4,1.45,0.45,false);babirusa(setB,-1.2,0,-3.8,0.6,0.5,false,true);babirusa(setB,-0.4,0,-4.7,0.56,0.3,true,true);
- babirusa(setB,2.9,0,-5.8,1.15,-0.45,true);babirusa(setB,5.2,0,-7.4,0.9,-0.5,false);
+ babirusa(setB,-3.6,0,-4.3,1.4,0.8,true);babirusa(setB,5.2,0,-7.4,0.9,-0.5,false);
  babirusa(setB,-6.4,0,-8.0,0.85,0.6,true);babirusa(setB,0.6,0,-7.2,0.78,0.15,false);
  board('ONLY AROUND SULAWESI',-6.7,3.9,-4,0.18,0.92,setB,'NOWHERE ELSE WILD');board('FRUIT, FUNGI, NUTS',6.8,3.9,-4,-0.18,0.92,setB,'BARELY ROOTS AT ALL');
  board('RAINFOREST RIVERS + WALLOWS',0,6.4,-10.6,0,1.0,setB,'MUD COOLS HIS SKIN')}
@@ -228,7 +228,7 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 // SET D x+120 hutan terlindungi + pagar bercelah + kawanan
 const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 {forest(setD);fence(setD,-11,11,-8.4,true);
- babirusa(setD,1.9,0,-4.1,1.55,0.35,true);babirusa(setD,-3.1,0,-5.3,1.0,0.55,false);babirusa(setD,-1.6,0,-4.6,0.6,0.5,false,true);
+ babirusa(setD,-3.4,0,-3.9,1.65,0.75,true);babirusa(setD,-3.1,0,-5.3,1.0,0.55,false);babirusa(setD,-1.6,0,-4.6,0.6,0.5,false,true);
  babirusa(setD,4.8,0,-6.1,0.95,-0.45,true);babirusa(setD,-6.0,0,-7.1,0.85,0.65,true);babirusa(setD,6.7,0,-7.7,0.82,-0.55,false);
  babirusa(setD,-2.2,0,-6.9,0.72,0.3,false);babirusa(setD,0.2,0,-7.0,0.78,0.1,true);
  board('VULNERABLE',-6.7,3.9,-4,0.18,0.92,setD,'HUNTING + FOREST LOSS');board('<10,000 MATURE EST.',6.8,3.9,-4,-0.18,0.92,setD,'SULAWESI BABIRUSAS');
