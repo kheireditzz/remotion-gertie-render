@@ -128,10 +128,10 @@ const MM={leafTop:mat('#ffffff',0.72,0,texLeafTop),leafSide:new THREE.MeshStanda
  black:mat('#17141a',0.6),white:mat('#f8f2e4',0.65),petalW:mat('#fdf8ee',0.55),petalW2:mat('#f0e4d4',0.6),
  petalP:mat('#e87a9e',0.55),petalP2:mat('#d4527e',0.6),yellow:mat('#f2b81c',0.6),orange:mat('#e86a10',0.55),
  dark:mat('#3a2a1c',0.9),beetle:mat('#4a2c16',0.45,0.15),beetle2:mat('#6e4420',0.4,0.2),
- reed:mat('#3e7a34',0.95),reed2:mat('#5e9a44',0.95),cattail:mat('#6e4420',0.95),tan:mat('#c8a878',0.98),
+ reed:mat('#3e7a34',0.95),reed2:mat('#5e9a44',0.95),cattail:mat('#6e4420',0.95),tan:mat('#9a8a5c',0.98),
  gold:mat('#c9a227',0.35,0.7),steel:mat('#4a5258',0.4,0.75),red:mat('#d92323',0.5),
  glass:new THREE.MeshStandardMaterial({color:'#cfeaf2',transparent:true,opacity:0.3,roughness:0.08}),
- heat:new THREE.MeshStandardMaterial({color:'#ffb84d',transparent:true,opacity:0.4,roughness:1,emissive:'#cc6a10',emissiveIntensity:0.7}),
+ heat:new THREE.MeshStandardMaterial({color:'#ffb84d',transparent:true,opacity:0.28,roughness:1,emissive:'#cc6a10',emissiveIntensity:0.45}),
  lantern:new THREE.MeshStandardMaterial({color:'#ffd98a',roughness:0.4,emissive:'#ff9a20',emissiveIntensity:1.4})};
 const bobLeaves=[],beetles=[],ripples=[],heatBalls=[];
 function leaf(parent,x,z,r,ry=0){const g=new THREE.Group();g.position.set(x,-0.38,z);g.rotation.y=ry;parent.add(g);
@@ -150,8 +150,8 @@ function flower(parent,x,z,s=1,pink=false){const g=new THREE.Group();g.position.
  const rings=[[11,0.62,0.16,0.5],[9,0.44,0.34,0.85],[7,0.26,0.52,1.15]];
  rings.forEach(([n,rad,y,tilt],ri)=>{for(let i=0;i<n;i++){const a=i/n*6.283+ri*0.35,pg=new THREE.Group();pg.rotation.y=-a;g.add(pg);
    const pet=sph(0.5,(ri%2)?(pink?MM.petalP2:MM.petalW2):(pink?MM.petalP:MM.petalW),rad,y,0,pg);
-   pet.scale.set(0.78,0.16,0.42);pet.rotation.z=tilt-0.55}});
- const cen=sph(0.3,MM.yellow,0,0.42,0,g);cen.scale.y=0.62;
+   pet.scale.set(0.88,0.24,0.52);pet.rotation.z=tilt+0.18}});
+ const cen=sph(0.36,MM.yellow,0,0.48,0,g);cen.scale.y=0.62;
  for(let i=0;i<14;i++){const a=i/14*6.283,st=cyl(0.018,0.018,0.3,MM.orange,Math.cos(a)*0.24,0.62,Math.sin(a)*0.24,g,6);
   st.rotation.z=Math.cos(a)*0.5;st.rotation.x=-Math.sin(a)*0.5;sph(0.045,MM.yellow,Math.cos(a)*0.31,0.76,Math.sin(a)*0.31,g)}
  bobLeaves.push({g,y:-0.3,ph:rnd()*6.28});return g}
@@ -175,7 +175,7 @@ function pond(parent){box(36,0.35,19,MM.pond,0,-0.72,-3.2,parent);
  for(const px of[-6.8,-3.4,0,3.4,6.8]){cyl(0.11,0.13,1.5,MM.wood,px,-0.75,1.7,parent,10);cyl(0.11,0.13,1.5,MM.wood,px,-0.75,-0.75,parent,10)}
  for(const px of[-6.8,6.8]){cyl(0.06,0.07,2.3,MM.wood,px,1.1,1.55,parent,8);const la=sph(0.2,MM.lantern,px,2.42,1.55,parent);la.castShadow=false;
   mesh(new THREE.ConeGeometry(0.34,0.3,12),MM.dark,px,2.68,1.55,parent)}
- for(let i=0;i<9;i++)tree(parent,-14+i*3.5,-11.5-(i%3)*1.6,1.7+rnd()*0.9,-0.5);
+ for(let i=0;i<9;i++)tree(parent,-14+i*3.5,-13.2-(i%3)*1.6,1.05+rnd()*0.45,-0.5);
  reeds(parent,-8.2,-3.4,1.3);reeds(parent,8.4,-3.8,1.45);reeds(parent,-10.5,-6.5,1.6);reeds(parent,10.6,-6.8,1.5);
  reeds(parent,-5.2,-8.8,1.2);reeds(parent,5.8,-9,1.25);
  leaf(parent,-9.8,-8.6,1.5);leaf(parent,9.9,-8.9,1.65);leaf(parent,-3.4,-10.2,1.8);leaf(parent,3.8,-10.4,1.55)}
@@ -190,11 +190,11 @@ const setA=new THREE.Group();scene.add(setA);
 const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 {pond(setB);const hero=leaf(setB,-0.6,-4.9,2.7,0.1);
  const ply=box(3.5,0.13,2.3,MM.ply,-0.6,0.02,-4.9,setB);
- for(let i=0;i<6;i++){const bag=sph(0.52,MM.tan,-1.7+(i%3)*1.1,0.32+Math.floor(i/3)*0.42,-5.25+Math.floor(i/3)*0.7,setB);bag.scale.set(1.15,0.55,0.8);bag.rotation.y=(rnd()-0.5)*0.5}
+ for(let i=0;i<6;i++){const bag=sph(0.52,MM.tan,-1.7+(i%3)*1.1,0.32+Math.floor(i/3)*0.42,-5.25+Math.floor(i/3)*0.7,setB);bag.scale.set(1.2,0.42,0.85);bag.rotation.y=(rnd()-0.5)*0.5}
  for(let i=0;i<3;i++)cyl(0.42,0.42,0.16,MM.black,0.55,0.2+i*0.18,-4.35,setB,24);
  // daun terbalik miring: rusuk radial + cross-ribs + prickles terlihat
- const under=new THREE.Group();under.position.set(4.9,1.75,-6.4);under.rotation.x=1.12;under.rotation.z=0.25;setB.add(under);
- cyl(1.85,1.8,0.1,MM.rib,0,0,0,under,36);
+ const under=new THREE.Group();under.position.set(4.55,1.45,-7.0);under.rotation.x=1.12;under.rotation.z=0.25;setB.add(under);
+ cyl(1.55,1.5,0.1,MM.rib,0,0,0,under,36);
  for(let i=0;i<18;i++){const a=i/18*6.283,rb=box(1.72,0.17,0.11,MM.rib2,Math.cos(a)*0.88,-0.13,Math.sin(a)*0.88,under);rb.rotation.y=-a}
  for(const rr of[0.55,1.05,1.5]){const ring=mesh(new THREE.TorusGeometry(rr,0.07,8,40),MM.rib2,0,-0.16,0,under);ring.rotation.x=Math.PI/2}
  for(let i=0;i<26;i++){const a=rnd()*6.283,rr=0.4+rnd()*1.3,pr=mesh(new THREE.ConeGeometry(0.05,0.3,8),MM.dark,Math.cos(a)*rr,-0.3,Math.sin(a)*rr,under);pr.rotation.x=Math.PI}
@@ -208,7 +208,7 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
  flower(setC,0.2,-4.55,1.55,false);flower(setC,-6.3,-4.2,0.7,true);
  beetle(setC,-0.9,0.95,-3.9,0.95);beetle(setC,1.35,1.2,-4.2,0.9);beetle(setC,0.25,1.65,-4.9,0.85);
  beetle(setC,-1.8,1.5,-4.8,0.75);beetle(setC,2.1,0.8,-3.7,0.8);
- for(let i=0;i<10;i++){const hb=sph(0.16+rnd()*0.14,MM.heat,-0.7+rnd()*1.8,0.9+rnd()*1.6,-4.6+(rnd()-0.5)*0.9,setC);
+ for(let i=0;i<10;i++){const hb=sph(0.09+rnd()*0.08,MM.heat,-0.7+rnd()*1.8,0.9+rnd()*1.6,-4.6+(rnd()-0.5)*0.9,setC);
   hb.castShadow=false;heatBalls.push({hb,x:hb.position.x,y:hb.position.y,ph:rnd()*6.28})}
  board('WHITE = FEMALE',-6.7,3.9,-4.0,0.18,0.92,setC,'FIRST NIGHT');board('HEATS ITSELF +11C',6.8,3.9,-4.0,-0.18,0.92,setC,'FRUITY SCENT');
  board('BEETLES TRAPPED ALL DAY',0,6.4,-10.4,0,1.0,setC,'STARCHY DINNER INSIDE')}
