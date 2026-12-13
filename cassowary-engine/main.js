@@ -364,7 +364,7 @@ for(let li=0;li<36;li++){const off=OFFS[li];
     camCrane(t,li,V(off+0.4,4.6,9.0),V(off,3.0,7.2),V(off+0.2,1.5,-2.6),V(off+0.3,1.5,-3.0));}
   else if(narr&&nm===0){mode='ECU hewan insert';window.__keepWide=true;props=false;
     duo(A.x-2.6,-0.6,A.x+2.7,-0.9,2.75,-2.75);
-    camSnap(t,li,V(A.x+1.9,A.y+0.7,A.z+4.4),V(A.x+1.25,A.y+0.35,A.z+3.1),A.clone(),A.clone());}
+    camSnap(t,li,V(A.x+2.7,A.y+1.0,A.z+5.9),V(A.x+2.05,A.y+0.65,A.z+4.7),A.clone(),A.clone());}
   else if(narr&&nm===1){mode='WIDE habitat crane tinggi';window.__keepWide=true;walkA=walkB=true;props=false;
     ax=zx-2.2+(u-0.5)*2.4;az=-0.8;ary=1.35;bx=zx+2.3-(u-0.5)*2.4;bz=-1.5;bry=-1.35;
     duo(ax,az,bx,bz,ary,bry);
@@ -372,23 +372,23 @@ for(let li=0;li<36;li++){const off=OFFS[li];
   else if(narr&&nm===2){mode='INSERT tanah rendah kaki-cakar-paruh';window.__keepWide=true;props=false;
     duo(A.x-3.0,0.2,A.x+3.1,-0.3,2.6,-2.6);
     const low=V(A.x,Math.max(0.45,A.y-1.15),A.z);
-    camHero(t,li,V(A.x-2.3,0.38,A.z+4.6),V(A.x-1.7,0.5,A.z+3.6),low,low.clone());}
+    camHero(t,li,V(A.x-3.0,0.42,A.z+5.6),V(A.x-2.4,0.55,A.z+4.6),low,low.clone());}
   else if(narr&&nm===3){mode='OTS punggung duo ke hewan';window.__keepWide=true;props=false;
     duo(A.x-1.15,1.15,A.x+1.2,0.95,Math.PI-0.25,Math.PI+0.25);
-    camOTS(t,li,V(A.x+0.3,2.15,3.6),V(A.x+0.15,2.0,2.9),A.clone(),A.clone());}
+    camOTS(t,li,V(A.x+0.3,2.3,4.4),V(A.x+0.15,2.15,3.7),A.clone(),A.clone());}
   else if(narr&&nm===4){mode='TOP crane turun hewan+duo';window.__keepWide=true;walkA=true;props=false;
     ax=zx-1.6+(u-0.5)*2.0;az=-1.2;ary=1.2;bx=zx+1.7;bz=-0.4;bry=-0.5;
     duo(ax,az,bx,bz,ary,bry);
-    camCrane(t,li,V(off+0.6,9.0,2.2),V(off+0.3,7.0,3.4),V(A.x*0.4+off*0.6,0.8,-2.8),V(A.x*0.4+off*0.6,0.9,-3.1));}
+    camCrane(t,li,V(off+0.6,7.6,3.6),V(off+0.3,6.0,4.6),V(A.x*0.4+off*0.6,0.8,-2.8),V(A.x*0.4+off*0.6,0.9,-3.1));}
   else if(narr){mode='SIDE tracking hewan profil';window.__keepWide=true;walkA=walkB=true;props=false;
     ax=zx-2.4+(u-0.5)*2.6;az=-1.9;ary=1.45;bx=zx+2.5-(u-0.5)*2.6;bz=-2.3;bry=-1.45;
     duo(ax,az,bx,bz,ary,bry);
-    camWhip(t,li,V(A.x+6.2,A.y+0.5,A.z+1.6),V(A.x+5.4,A.y+0.3,A.z+2.4),A.clone(),A.clone());}
+    camWhip(t,li,V(A.x+7.6,A.y+0.7,A.z+2.2),V(A.x+6.7,A.y+0.45,A.z+3.0),A.clone(),A.clone());}
   else if(sm===0){mode='hero-low zona';duo(ax,az,bx,bz,ary,bry);
     camHero(t,li,V(zx-0.1,0.85,5.4),V(zx-0.15,1.0,4.65),V(zx+0.1,1.9,-2.0),V(zx+0.12,2.0,-2.3));}
   else if(sm===1){mode='side profil dua arah';window.__keepWide=true;props=false;
     ax=zx-1.9;az=-0.7;ary=1.05;bx=zx+1.9;bz=-0.9;bry=-1.05;duo(ax,az,bx,bz,ary,bry);
-    camOTS(t,li,V(zx+5.9,1.75,2.6),V(zx+5.2,1.65,2.0),V(zx,1.45,-1.1),V(zx,1.5,-1.3));}
+    camOTS(t,li,V(zx+6.8,1.85,3.2),V(zx+6.0,1.75,2.6),V(zx,1.45,-1.1),V(zx,1.5,-1.3));}
   else if(sm===2){mode='OTS non-pembicara ke hewan';window.__keepWide=true;
     const sx=sp==='maya'?zx-0.6:zx+0.7;
     duo(zx-0.6,0.35,zx+0.85,-0.55,sp==='maya'?0.35:Math.PI-0.3,sp==='finn'?-0.35:Math.PI+0.3);
@@ -397,25 +397,25 @@ for(let li=0;li<36;li++){const off=OFFS[li];
     ax=zx-1.4-(u-0.5)*2.2;az=-0.5;ary=-1.25;bx=zx+1.5+(u-0.5)*2.2;bz=-1.1;bry=1.25;duo(ax,az,bx,bz,ary,bry);
     camCrane(t,li,V(zx+0.6,6.4,8.6),V(zx+0.2,4.8,7.2),V(zx+0.2,1.1,-2.8),V(zx+0.3,1.2,-3.2));}
   else if(sm===4){mode='ground-low mendongak';duo(ax,az-0.4,bx,bz-0.4,ary,bry);
-    camHero(t,li,V(zx+1.6,0.32,4.9),V(zx+1.25,0.45,4.1),V(zx+0.1,2.15,-2.2),V(zx+0.1,2.25,-2.5));}
+    camHero(t,li,V(zx+1.9,0.36,5.8),V(zx+1.55,0.5,5.0),V(zx+0.1,2.0,-2.2),V(zx+0.1,2.1,-2.5));}
   else if(sm===5){mode='ECU pembicara kiri hewan blur';props=false;
     const sx=sp==='maya'?zx-0.9:zx+1.05,sz=sp==='maya'?0.45:-0.35;
     duo(ax,az,bx,bz,ary,bry);
-    camSnap(t,li,V(sx-1.55,1.95,sz+3.5),V(sx-1.25,1.85,sz+2.8),V(sx+0.25,1.72,sz-0.6),V(sx+0.28,1.76,sz-0.8));}
+    camSnap(t,li,V(sx-1.9,2.0,sz+4.4),V(sx-1.6,1.9,sz+3.7),V(sx+0.2,1.62,sz-0.6),V(sx+0.23,1.66,sz-0.8));}
   else if(sm===6){mode='dutch-close pembicara kanan';props=false;
     const sx=sp==='maya'?zx-0.9:zx+1.05,sz=sp==='maya'?0.45:-0.35;
     duo(ax,az,bx,bz,ary,bry);
-    camDollyZoom(t,li,V(sx+1.7,1.35,sz+3.1),V(sx+2.15,1.55,sz+4.0),V(sx-0.15,1.62,sz-0.7),V(sx-0.2,1.66,sz-0.9));}
+    camDollyZoom(t,li,V(sx+2.1,1.4,sz+4.0),V(sx+2.6,1.6,sz+4.9),V(sx-0.1,1.55,sz-0.7),V(sx-0.15,1.59,sz-0.9));}
   else if(sm===7){mode='wide duo jalan mendekat kamera';window.__keepWide=true;walkA=walkB=true;props=false;
     ax=zx-1.15;az=-1.7+u*2.1;ary=0.22;bx=zx+1.25;bz=-2.0+u*2.1;bry=-0.22;duo(ax,az,bx,bz,ary,bry);
     camCrane(t,li,V(zx-0.8,3.4,8.8),V(zx-0.4,2.7,7.6),V(zx+0.15,1.25,-1.6),V(zx+0.2,1.35,-1.9));}
   else if(sm===8){mode='reverse dari sisi hewan';window.__keepWide=true;
     duo(ax,az,bx,bz,ary+0.35,bry-0.35);
-    const cx=A.x+(A.x>off?-2.6:2.6);
-    camOTS(t,li,V(cx,A.y+0.55,A.z+3.0),V(cx*0.96+off*0.04,A.y+0.4,A.z+2.5),V(zx+0.1,1.55,0.2),V(zx+0.1,1.6,0.0));}
+    const cx=A.x+(A.x>off?-3.6:3.6);
+    camOTS(t,li,V(cx,A.y+0.8,A.z+4.4),V(cx*0.96+off*0.04,A.y+0.6,A.z+3.8),V(zx+0.1,1.5,0.2),V(zx+0.1,1.55,0.0));}
   else{mode='whip hewan ke reaksi duo';props=false;
     duo(ax,az,bx,bz,ary,bry);
-    camWhip(t,li,V(A.x-1.2,A.y+0.4,A.z+4.2),V(zx+2.4,1.65,4.0),A.clone(),V(zx-0.7,1.55,-0.9));}
+    camWhip(t,li,V(A.x-1.8,A.y+0.7,A.z+5.4),V(zx+2.9,1.75,4.8),A.clone(),V(zx-0.3,1.5,-0.7));}
   if(walkA)walkClip(maya,t);else idle(maya,t);
   if(walkB)walkClip(finn,t);else idle(finn,t);
   if((off===120||off===80)&&li!==35&&li%3===0){place(guide,zx-3.3,0.25,0.5);idle(guide,t);face(guide,'calm');holdStick(guide)}
