@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.98;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=1.0;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -152,26 +152,26 @@ function fern(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z);g.
  for(let i=0;i<11;i++){const a=i/11*6.28;const bl=box(0.1,1.2+rnd()*0.7,0.03,i%2?MM.leaf2:MM.leaf3,Math.cos(a)*0.4,0.6,Math.sin(a)*0.3,g);
   bl.rotation.z=Math.cos(a)*0.55;bl.rotation.x=-Math.sin(a)*0.4;bl.rotation.y=-a}return g}
 function deadTree(parent,x,y,z,s=1,tilt=0.2){const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);g.rotation.z=tilt;parent.add(g);
- cyl(0.09,0.17,2.6,MM.deadwood,0,1.3,0,g,9);
- for(let i=0;i<5;i++){const a=-1.2+i*0.6;const br=cyl(0.03,0.06,1.15,MM.dead2,Math.sin(a)*0.42,2.15+i*0.16,0,g,7);
+ cyl(0.13,0.24,2.9,MM.deadwood,0,1.45,0,g,9);
+ for(let i=0;i<5;i++){const a=-1.2+i*0.6;const br=cyl(0.045,0.085,1.35,MM.dead2,Math.sin(a)*0.5,2.35+i*0.18,0,g,7);
   br.rotation.z=a;br.rotation.x=(rnd()-0.5)*0.4}
  return g}
 function cloudBand(parent,cx,cy,cz,w=10.5){const g=new THREE.Group();g.position.set(cx,cy,cz);parent.add(g);
- const base=box(w,0.55,1.15,MM.cloud,0,0,0,g);base.castShadow=false;glowLayer=base;
- for(let i=0;i<26;i++){const p=sph(0.42+rnd()*0.5,MM.cloud,-w/2+0.4+i*(w-0.8)/25,(rnd()-0.5)*0.34,(rnd()-0.5)*0.7,g);
-  p.scale.y=0.55;p.castShadow=false;cloudPuffs.push({m:p,x:p.position.x,y:p.position.y,ph:rnd()*6.28})}
+ const base=box(w,0.42,1.15,MM.cloud,0,0,0,g);base.castShadow=false;glowLayer=base;
+ for(let i=0;i<26;i++){const p=sph(0.3+rnd()*0.34,MM.cloud,-w/2+0.4+i*(w-0.8)/25,(rnd()-0.5)*0.34,(rnd()-0.5)*0.7,g);
+  p.scale.y=0.45;p.castShadow=false;cloudPuffs.push({m:p,x:p.position.x,y:p.position.y,ph:rnd()*6.28})}
  return g}
 function cenoteShaft(parent,x,z,w=11){const g=new THREE.Group();g.position.set(x,0,z);parent.add(g);
  // dinding kapur kiri/kanan + belakang
  box(1.1,6.4,1.5,MM.lime,-w/2-0.4,3.2,0,g);box(1.1,6.4,1.5,MM.lime,w/2+0.4,3.2,0,g);
  box(w+1.9,6.4,0.35,MM.lime2,0,3.2,-0.85,g);
- for(let i=0;i<14;i++){const r=sph(0.3+rnd()*0.45,MM.lime,(i%2?-1:1)*(w/2+0.4)+(rnd()-0.5)*0.5,0.5+rnd()*5.6,0.55,g);r.scale.y=0.75}
+ for(let i=0;i<0;i++){const r=sph(0.3+rnd()*0.45,MM.lime,(i%2?-1:1)*(w/2+0.4)+(rnd()-0.5)*0.5,0.5+rnd()*5.6,0.55,g);r.scale.y=0.75}
  // lapisan: tawar atas, kabut, asin bawah
  const fr=box(w,2.15,1.15,MM.fresh,0,5.05,0,g);fr.castShadow=false;
  const sa=box(w,2.35,1.15,MM.salt,0,1.55,0,g);sa.castShadow=false;
  cloudBand(g,0,3.72,0.1,w);
- deadTree(g,-3.4,2.5,0.25,1.05,0.24);deadTree(g,-0.7,2.35,0.35,1.25,-0.14);
- deadTree(g,2.2,2.55,0.2,0.95,0.3);deadTree(g,4.3,2.4,0.3,1.15,-0.26);
+ deadTree(g,-3.4,2.15,0.55,1.2,0.24);deadTree(g,-0.7,2.0,0.65,1.45,-0.14);
+ deadTree(g,2.2,2.2,0.5,1.1,0.3);deadTree(g,4.3,2.05,0.6,1.3,-0.26);
  // permukaan kolam + daun jatuh
  const surf=box(w,0.1,1.25,MM.pool,0,6.16,0,g);surf.castShadow=false;
  for(let i=0;i<16;i++)box(0.3,0.03,0.22,i%2?MM.leaf2:mat('#c8a83a',0.9),-w/2+0.6+rnd()*(w-1.2),6.24,(rnd()-0.5)*0.9,g);
@@ -189,7 +189,7 @@ function jungleFloor(parent){box(32,0.5,17,MM.jungle,0,-0.25,-2.5,parent);
   mesh(new THREE.ConeGeometry(0.14,0.55+rnd()*0.4,7),i%2?MM.leaf2:MM.leaf3,gx,0.28,gz,parent)}
  fern(parent,-7.6,-3.4,1.35);fern(parent,8.2,-3.8,1.45);fern(parent,-10.2,-1.4,1.1);fern(parent,10.6,-1.6,1.2);
  jungleTree(parent,-9.5,-7.5,1.25);jungleTree(parent,9.8,-7.8,1.35);jungleTree(parent,-13,-5,1.0);jungleTree(parent,13.2,-5.2,1.05);
- for(let i=0;i<8;i++){const lf=box(0.22,0.02,0.3,i%2?MM.leaf2:mat('#c8a83a',0.9),-6+rnd()*12,2.8+rnd()*3.2,-4.5+rnd()*3.5,parent);
+ for(let i=0;i<5;i++){const lf=box(0.15,0.02,0.2,i%2?MM.leaf2:mat('#c8a83a',0.9),-6+rnd()*12,2.8+rnd()*3.2,-4.5+rnd()*3.5,parent);
   lf.castShadow=false;fallLeaves.push({m:lf,ph:rnd()*6.28,y:lf.position.y,x:lf.position.x})}
  for(let i=0;i<4;i++){const ray=box(0.55,10,0.06,new THREE.MeshBasicMaterial({color:'#ffe9b8',transparent:true,opacity:0.09,depthWrite:false}),-7+i*4.6,5,-8.8,parent);
   ray.rotation.z=0.32;ray.castShadow=false}}
@@ -261,9 +261,9 @@ const panel=new THREE.Group();scene.add(panel);let panelFace=null;
  box(1.1,1.35,0.06,MM.wood,0,0,-0.05,panel);
  for(const sx of[-0.44,0.44])cyl(0.035,0.035,0.3,MM.wood2,sx,-0.8,-0.02,panel,8)}
 function holdPanel(c){panel.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
- const P=c.root.position.clone().addScaledVector(f,0.52).addScaledVector(sd,0.62);P.y=1.02;
+ const P=c.root.position.clone().addScaledVector(f,0.52).addScaledVector(sd,0.5);P.y=0.98;
  panel.scale.setScalar(0.42);panel.position.copy(P);panel.rotation.set(0.05,c.root.rotation.y,0.05);
- arm(c,'Left',P.clone().add(V(0,-0.1,0)),dirW(c,1,-0.4,0.3))}
+ arm(c,'Left',P.clone().add(V(0,-0.3,0)),dirW(c,1,-0.4,0.3))}
 // senter selam digenggam Marco
 const magnifier=new THREE.Group();scene.add(magnifier);
 {cyl(0.11,0.13,0.72,MM.black,0,-0.05,0,magnifier,16);
@@ -271,9 +271,9 @@ const magnifier=new THREE.Group();scene.add(magnifier);
  const lens=cyl(0.15,0.15,0.04,MM.lens,0,0.57,0,magnifier,20);lens.castShadow=false;
  const grip=cyl(0.135,0.145,0.3,MM.red,0,-0.28,0,magnifier,16)}
 function holdMagnifier(c){magnifier.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
- const P=c.root.position.clone().addScaledVector(f,0.5).addScaledVector(sd,-0.34);P.y=1.22;
- magnifier.scale.setScalar(0.78);magnifier.position.copy(P);magnifier.rotation.set(-0.35,c.root.rotation.y,-0.15);
- arm(c,'Right',P.clone().add(V(0,-0.3,0)),dirW(c,-1,-0.3,0.4))}
+ const P=c.root.position.clone().addScaledVector(f,0.5).addScaledVector(sd,-0.42);P.y=1.05;
+ magnifier.scale.setScalar(0.52);magnifier.position.copy(P);magnifier.rotation.set(-0.2,c.root.rotation.y,-0.12);
+ arm(c,'Right',P.clone().add(V(0,-0.15,0)),dirW(c,-1,-0.3,0.4))}
 // tongkat kedalaman pemandu ketiga
 const stick=new THREE.Group();scene.add(stick);
 {cyl(0.035,0.045,2.5,MM.alu,0,0,0,stick,10);sph(0.075,MM.red,0,1.28,0,stick);
