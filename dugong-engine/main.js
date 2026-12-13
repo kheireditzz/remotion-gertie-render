@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.92;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.72;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -114,8 +114,8 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 // ===== Video 247 sets ref ref-photos/dugong.jpg: badan abu-coklat fusiform, kepala tumpul moncong menekuk ke bawah, flipper dayung, TANPA sirip dorsal, fluke bercabang segitiga =====
-const texSkin=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#7a6a5e';g.fillRect(0,0,w,h);
- for(let i=0;i<2600;i++){g.fillStyle=['#8a7a6c','#6a5a4e','#96887a','#5e5046'][i%4];g.globalAlpha=0.5;
+const texSkin=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#7d6f61';g.fillRect(0,0,w,h);
+ for(let i=0;i<2600;i++){g.fillStyle=['#847566','#776757','#8a7c6c','#716354'][i%4];g.globalAlpha=0.28;
   g.beginPath();g.ellipse(rnd()*w,rnd()*h,4+rnd()*14,3+rnd()*8,rnd()*3,0,7);g.fill()}g.globalAlpha=1},3,2);
 const texSand=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#c8b088';g.fillRect(0,0,w,h);
  for(let i=0;i<3200;i++){g.fillStyle=['#dcc49c','#b89c72','#e8d4ae','#a88c64'][i%4];g.globalAlpha=0.6;
@@ -125,7 +125,7 @@ const texSea=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#1e6a7a';g.fillRect(0,0,w,
   g.fillRect(rnd()*w,rnd()*h,i%4>=2?5:22,2)}g.globalAlpha=1},7,7);
 const texTusk=canvasTex(512,384,(g,w,h)=>{g.fillStyle='#eaf4ee';g.fillRect(0,0,w,h);
  g.strokeStyle='#14606e';g.lineWidth=14;g.strokeRect(7,7,w-14,h-14);
- g.fillStyle='#7a6a5e';g.beginPath();g.ellipse(220,215,160,62,0,0,7);g.fill();
+ g.fillStyle='#7d6f61';g.beginPath();g.ellipse(220,215,160,62,0,0,7);g.fill();
  g.beginPath();g.ellipse(385,190,55,48,0,0,7);g.fill();
  g.beginPath();g.moveTo(70,215);g.lineTo(8,160);g.lineTo(28,215);g.lineTo(8,272);g.closePath();g.fill();
  g.fillStyle='#5e5046';g.beginPath();g.ellipse(300,282,52,20,0.5,0,7);g.fill();
@@ -175,7 +175,7 @@ function manatee(parent,x,y,z,s=1,ry=0){const g=new THREE.Group();g.position.set
  const paddle=sph(0.55,MM.skin2,0,0.66,-1.95,g);paddle.scale.set(1.05,0.16,0.95);
  bobLeaves.push({g,y,ph:rnd()*6.28});return g}
 function seagrassTuft(parent,x,z,s=1,y=0){const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);parent.add(g);
- for(let i=0;i<13;i++){const a=(i/13)*6.28,b=cyl(0.012,0.035,0.85+rnd()*0.6,i%3?MM.grass:MM.grass2,Math.cos(a)*0.18,0.42,Math.sin(a)*0.18,g,5);
+ for(let i=0;i<13;i++){const a=(i/13)*6.28,b=cyl(0.006,0.018,0.7+rnd()*0.5,i%3?MM.grass:MM.grass2,Math.cos(a)*0.18,0.42,Math.sin(a)*0.18,g,5);
   b.rotation.z=Math.cos(a)*0.55;b.rotation.x=-Math.sin(a)*0.55}return g}
 function mangrove(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);parent.add(g);
  for(let i=0;i<6;i++){const a=i/6*6.28,root=cyl(0.035,0.06,1.5,MM.wood,Math.cos(a)*0.55,0.55,Math.sin(a)*0.55,g,7);
@@ -198,11 +198,11 @@ function boat(parent,x,z,s=1,ry=0){const g=new THREE.Group();g.position.set(x,0.
  return g}
 function shore(parent){box(42,0.3,9,MM.sand,0,-0.16,2.2,parent);
  const sea=box(42,0.14,20,MM.sea,0,-0.08,-11,parent);sea.castShadow=false;
- const foam=box(42,0.05,0.7,MM.foam,0,0.03,-2.1,parent);foam.castShadow=false;
+ const foam=box(42,0.04,0.35,MM.foam,0,0.02,-2.1,parent);foam.castShadow=false;
  for(let i=0;i<6;i++){const hill=sph(4.5+rnd()*2.5,i%2?MM.hill:MM.hill2,-16+i*6.4,0.2,-19-(i%2)*2.5,parent);hill.scale.y=0.4}
  mangrove(parent,-11,-3.5,1.15);mangrove(parent,11.5,-4,1.05);palmTree(parent,-13,0.5,0.9);palmTree(parent,13,0,0.95);
  for(let i=0;i<54;i++)seagrassTuft(parent,-13+rnd()*26,-2.8-rnd()*10,0.6+rnd()*0.7,-0.05);
- for(let i=0;i<14;i++){const r=sph(0.2+rnd()*0.42,i%2?MM.rock:MM.grey,-12+rnd()*24,0.1,-0.5-rnd()*6,parent);r.scale.y=0.6}
+ for(let i=0;i<14;i++){const r=sph(0.14+rnd()*0.28,i%2?MM.rock:MM.grey,-12+rnd()*24,0.02,-0.5-rnd()*6,parent);r.scale.y=0.6}
  for(let i=0;i<9;i++){const f=sph(0.14,MM.yellow,-8+rnd()*16,0.35,-4-rnd()*6,parent);f.scale.set(0.45,0.8,1.5);f.castShadow=false;
   beetles.push({g:f,x:f.position.x,y:0.35,z:f.position.z,ph:rnd()*6.28})}
  for(let i=0;i<5;i++){const hb=sph(0.4+rnd()*0.4,MM.mist,-9+rnd()*18,2.6+rnd()*2,-9-rnd()*4,parent);hb.castShadow=false;heatBalls.push({hb,x:hb.position.x,y:hb.position.y,ph:rnd()*6.28})}}
@@ -210,7 +210,7 @@ function trail(parent,x,z,ry=0){const t=box(1.1,0.05,6.5,MM.sand,x,0.02,z,parent
 // SET A x0 pantai + dugong hero besar di air dangkal
 const setA=new THREE.Group();scene.add(setA);
 {shore(setA);
- dugong(setA,-3.4,0.55,-4.2,1.65,0.95);dugong(setA,4.6,0.45,-7.6,1.0,-0.55);
+ dugong(setA,-4.4,0.5,-5.6,1.28,1.25);dugong(setA,4.6,0.45,-7.6,1.0,-0.55);
  dugong(setA,-7.0,0.4,-9.0,0.85,0.6);dugong(setA,7.0,0.4,-9.8,0.8,-0.6);
  manatee(setA,6.4,0.42,-5.2,0.82,-0.85);
  for(let r=0;r<3;r++){const ring=mesh(new THREE.TorusGeometry(0.6+r*0.42,0.04,8,36),
@@ -221,7 +221,7 @@ const setA=new THREE.Group();scene.add(setA);
 // SET B x+40 padang lamun + jejak makan
 const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 {shore(setB);trail(setB,-2.6,-6.5,0.35);trail(setB,3.2,-8.5,-0.3);
- dugong(setB,-3.0,0.5,-5.0,1.5,0.72);dugong(setB,5.2,0.45,-8.4,0.95,-0.55);dugong(setB,-7.2,0.4,-9.4,0.82,0.6);
+ dugong(setB,-3.8,0.48,-5.4,1.25,1.05);dugong(setB,5.2,0.45,-8.4,0.95,-0.55);dugong(setB,-7.2,0.4,-9.4,0.82,0.6);
  for(let r=0;r<3;r++){const ring=mesh(new THREE.TorusGeometry(0.7+r*0.5,0.04,8,36),
   new THREE.MeshBasicMaterial({color:'#ffe36b',transparent:true,opacity:0.45,depthWrite:false}),-0.8,1.4,-4.2,setB);
   ring.rotation.x=Math.PI/2.4;ring.castShadow=false;ripples.push({rip:ring,ph:r*1.1})}
@@ -230,7 +230,7 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 // SET C x+80 induk + anak menyusu
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 {shore(setC);
- dugong(setC,-3.2,0.55,-4.8,1.55,0.72);dugong(setC,-1.15,1.25,-4.15,0.62,0.72,true);
+ dugong(setC,-3.9,0.5,-5.4,1.28,1.05);dugong(setC,-2.0,1.12,-4.8,0.52,1.05,true);
  dugong(setC,4.4,0.45,-7.4,1.0,-0.55);dugong(setC,-7.2,0.4,-9.2,0.85,0.62);dugong(setC,7.0,0.4,-9.8,0.8,-0.6);
  board('CALF NURSES BY FLIPPER',-6.9,3.9,-4,0.18,0.92,setC,'ONE CALF, SLOW YEARS');board('VULNERABLE GLOBALLY',7.0,3.9,-4,-0.18,0.92,setC,'FAR WORSE IN PLACES');
  board('FUNCTIONALLY EXTINCT: CHINA 2022',0,6.5,-11,0,1.0,setC,'LOCAL LOSS IS FAST')}
@@ -241,7 +241,7 @@ const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
  const net=box(10.4,1.05,0.05,new THREE.MeshStandardMaterial({color:'#cfe0d8',transparent:true,opacity:0.32,roughness:0.9,side:THREE.DoubleSide}),-3.4,0.62,-9.6,setD);net.castShadow=false;
  const post=box(3.0,2.1,2.3,MM.wood2,8.0,1.05,-1.2,setD);const roof=box(3.6,0.18,2.9,MM.red,8.0,2.32,-1.2,setD);roof.rotation.z=0.08;
  box(0.85,1.5,0.08,MM.dark,7.5,0.8,0.0,setD);box(0.8,0.7,0.08,MM.glass,8.6,1.4,0.0,setD);
- dugong(setD,-3.5,0.55,-4.4,1.55,0.74);dugong(setD,-6.8,0.42,-7.4,0.9,0.6);dugong(setD,3.6,0.45,-7.6,0.92,-0.5);
+ dugong(setD,-4.2,0.5,-5.4,1.28,1.08);dugong(setD,-6.8,0.42,-7.4,0.9,0.6);dugong(setD,3.6,0.45,-7.6,0.92,-0.5);
  board('NETS + BOATS + LOST GRASS',-7.0,3.9,-4,0.18,0.92,setD,'THREE THREATS');board('RESPECT LOCAL KNOWLEDGE',7.0,3.9,-4,-0.18,0.92,setD,'SLOW BOATS, SAVE GRASS');
  board('NEVER TOUCH OR FEED',0,6.5,-11,0,1.0,setD,'WATCH QUIETLY')}
 
