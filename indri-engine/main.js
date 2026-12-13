@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.90;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.94;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -136,17 +136,17 @@ function indri(parent,x,y,z,s=1,ry=0,mode='cling'){const g=new THREE.Group();g.p
  const young=mode==='young', sing=mode==='sing', leap=mode==='leap';
  const bodyG=new THREE.Group();bodyG.position.set(0,0,0);bodyG.rotation.x=leap?-0.12:0.06;g.add(bodyG);
  // torso tegak: perut putih-abu, cape punggung/bahu hitam
- const torso=sph(0.62,MM.indriWhite,0,0,0,bodyG);torso.scale.set(0.92,1.25,0.85);
- const cape=sph(0.6,MM.indriBlack,0,0.34,-0.16,bodyG);cape.scale.set(1.0,0.95,0.8);
- const chest=sph(0.44,MM.indriGrey,0,-0.08,0.34,bodyG);chest.scale.set(0.85,1.15,0.6);
+ const torso=sph(0.62,MM.indriGrey,0,0,0,bodyG);torso.scale.set(0.88,1.18,0.82);
+ const cape=sph(0.6,MM.indriBlack,0,0.4,0.04,bodyG);cape.scale.set(1.04,0.94,0.9);
+ const chest=sph(0.44,MM.indriWhite,0,-0.34,0.36,bodyG);chest.scale.set(0.78,0.85,0.55);
  for(const sd of[-1,1]){const sh=sph(0.3,MM.indriBlack,sd*0.5,0.48,0.05,bodyG);sh.scale.set(0.75,1.1,0.8)}
  // ekor tunggul kecil
  const stub=sph(0.17,MM.stump,0,-0.78,-0.28,bodyG);stub.scale.set(0.8,0.9,0.8);
  // kepala hitam, mahkota putih, telinga bulat berumbai, mata pucat, moncong
  const headG=new THREE.Group();headG.position.set(0,1.02,0.14);headG.rotation.x=sing?-0.38:0.05;bodyG.add(headG);
- const head=sph(0.4,MM.indriBlack,0,0,0,headG);head.scale.set(0.95,0.92,0.9);
- const crown=sph(0.34,MM.indriWhite,0,0.24,-0.04,headG);crown.scale.set(0.85,0.5,0.85);
- for(const sd of[-1,1]){const ear=sph(0.21,MM.indriBlack,sd*0.42,0.16,-0.02,headG);ear.scale.set(0.55,1.05,0.9);
+ const head=sph(0.46,MM.indriBlack,0,0,0,headG);head.scale.set(0.95,0.92,0.9);
+ const crown=sph(0.38,MM.indriWhite,0,0.29,-0.04,headG);crown.scale.set(0.85,0.5,0.85);
+ for(const sd of[-1,1]){const ear=sph(0.24,MM.indriBlack,sd*0.48,0.18,-0.02,headG);ear.scale.set(0.55,1.05,0.9);
   for(let i=0;i<6;i++){const tu=sph(0.07,MM.indriBlack,sd*(0.5+Math.sin(i*1.1)*0.05),0.34-i*0.07,-0.02,headG);tu.scale.set(0.5,1.3,0.6)}
   const cheek=sph(0.16,MM.indriWhite,sd*0.3,-0.24,0.16,headG);cheek.scale.set(0.55,1.0,0.7);
   sph(0.062,MM.eyePale,sd*0.16,0.06,0.34,headG);sph(0.032,MM.black,sd*0.16,0.06,0.4,headG)}
@@ -156,7 +156,7 @@ function indri(parent,x,y,z,s=1,ry=0,mode='cling'){const g=new THREE.Group();g.p
  if(sing){const throat=sph(0.2,MM.indriWhite,0,-0.42,0.22,headG);throat.scale.set(0.8,0.9,0.6)}
  // lengan putih, tangan hitam menggenggam batang di belakang / terangkat saat leap
  for(const sd of[-1,1]){
-  const up=cyl(0.11,0.13,0.78,MM.indriWhite,sd*0.58,0.28,leap?0.1:-0.05,bodyG,10);
+  const up=cyl(0.11,0.13,0.78,MM.indriGrey,sd*0.58,0.28,leap?0.1:-0.05,bodyG,10);
   up.rotation.z=sd*(leap?2.45:0.55);up.rotation.x=leap?0:-0.35;
   const fore=cyl(0.09,0.11,0.66,MM.indriGrey,sd*(leap?0.85:0.72),leap?0.95:-0.05,leap?0.15:-0.3,bodyG,10);
   fore.rotation.z=sd*(leap?2.7:0.25);fore.rotation.x=leap?0:-0.5;
@@ -164,7 +164,7 @@ function indri(parent,x,y,z,s=1,ry=0,mode='cling'){const g=new THREE.Group();g.p
   for(let f=0;f<3;f++){const fg=cyl(0.028,0.035,0.3,MM.indriBlack,sd*(leap?1.02:0.66)+(f-1)*0.07,(leap?1.45:-0.52),leap?0.18:-0.55,bodyG,6);fg.rotation.x=leap?0:0.7}}
  // kaki belakang panjang: paha putih besar, betis abu, kaki hitam genggam
  for(const sd of[-1,1]){
-  const thigh=sph(0.34,MM.indriWhite,sd*0.42,-0.62,0.18,bodyG);thigh.scale.set(0.72,1.45,0.85);thigh.rotation.x=leap?0.5:-0.25;
+  const thigh=sph(0.34,MM.indriGrey,sd*0.42,-0.62,0.18,bodyG);thigh.scale.set(0.72,1.45,0.85);thigh.rotation.x=leap?0.5:-0.25;
   const shin=cyl(0.1,0.12,0.85,MM.indriGrey,sd*0.46,leap?-1.35:-1.05,leap?-0.05:-0.18,bodyG,10);
   shin.rotation.x=leap?0.25:-0.3;
   const foot=sph(0.14,MM.indriBlack,sd*0.46,leap?-1.82:-1.42,leap?-0.18:-0.42,bodyG);foot.scale.set(0.7,1.35,0.8);
@@ -185,7 +185,7 @@ function rainTrunk(parent,x,z,r=0.42,h=11,canopy=true){const g=new THREE.Group()
   for(let j=0;j<6;j++){const lf=sph(0.13,MM.leaf2,vx+(rnd()-0.5)*0.4,h*0.72+1.5-j*0.55,vz+(rnd()-0.5)*0.4,g);lf.scale.set(1.2,0.4,0.7)}}
  return g}
 function rainforest(parent,cleared=false){box(40,0.3,24,MM.ground,0,-0.16,-4,parent);
- const path=box(5.2,0.06,15,mat('#6e5c3a',0.98),0,0.02,-2.5,parent);path.rotation.y=0.05;
+ const path=box(5.2,0.06,15,mat('#4e5c34',0.98),0,0.02,-2.5,parent);path.rotation.y=0.05;
  for(let i=0;i<11;i++)rainTrunk(parent,-16+i*3.3,-12-(i%3)*1.9,0.4+rnd()*0.25,10.5+rnd()*2.5,!cleared||i%3!==0);
  rainTrunk(parent,-9.8,-7.2,0.5,11);rainTrunk(parent,10,-7.6,0.52,11.4);
  rainTrunk(parent,-7.4,-4.6,0.36,9.5);rainTrunk(parent,7.8,-4.9,0.38,9.8);
@@ -229,27 +229,27 @@ function forest(parent,fruit=false){box(38,0.3,22,MM.ground,0,-0.16,-4,parent);
 // SET A x0 hutan hujan indri pair cling batang hero
 const setA=new THREE.Group();scene.add(setA);
 {rainforest(setA);rainTrunk(setA,-2.6,-4.6,0.5,11);rainTrunk(setA,3.4,-5.8,0.44,10.5);
- indri(setA,-2.35,3.15,-3.95,1.28,0.32,'sing');indri(setA,3.15,2.75,-5.25,1.02,-0.4,'cling');
+ indri(setA,-2.05,2.65,-4.15,1.08,0.32,'sing');indri(setA,3.15,2.5,-5.25,0.95,-0.4,'cling');
  indri(setA,-5.9,3.6,-7.6,0.72,0.5,'young');
  board('SINGS IN RHYTHM!',-6.9,3.9,-3.8,0.2,0.95,setA,'DUETS 1:1 AND 1:2');board('BABAKOTO',7.1,3.9,-3.8,-0.2,0.95,setA,'LARGEST LIVING LEMUR');
  board('EASTERN MADAGASCAR',0,6.6,-10.6,0,1.05,setA,'RAINFOREST CANOPY')}
 // SET B x+40 lompat vertikal antar batang + ekor tunggul
 const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 {rainforest(setB);rainTrunk(setB,-3.6,-5.2,0.5,11);rainTrunk(setB,3.8,-5.4,0.5,11);
- indri(setB,-3.35,3.3,-4.55,1.15,0.4,'cling');indri(setB,0.3,4.15,-4.4,1.22,0.15,'leap');indri(setB,3.55,3.1,-4.75,1.05,-0.45,'cling');
+ indri(setB,-3.35,3.3,-4.55,1.15,0.4,'cling');indri(setB,0.3,3.85,-4.4,1.12,0.15,'leap');indri(setB,3.55,3.1,-4.75,1.05,-0.45,'cling');
  board('VERTICAL LEAP!',-6.7,3.9,-4,0.18,0.92,setB,'TRUNK TO TRUNK');board('TINY STUMP TAIL!',6.8,3.9,-4,-0.18,0.92,setB,'ALMOST NO TAIL');
  board('LONG HIND LEGS',0,6.6,-10.6,0,1.0,setB,'RARELY TOUCHES GROUND')}
 // SET C x+80 keluarga choir + ritme
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 {rainforest(setC);rainTrunk(setC,-3.4,-5.4,0.5,11);rainTrunk(setC,0.4,-6.4,0.46,10.5);rainTrunk(setC,4.2,-5.6,0.48,11);
- indri(setC,-3.15,3.25,-4.75,1.2,0.35,'sing');indri(setC,0.65,3.7,-5.75,1.05,-0.15,'sing');
- indri(setC,3.95,3.15,-4.95,1.12,-0.4,'sing');indri(setC,-0.9,2.5,-4.6,0.66,0.3,'young');
+ indri(setC,-3.15,2.95,-4.75,1.1,0.35,'sing');indri(setC,0.65,3.35,-5.75,0.98,-0.15,'sing');
+ indri(setC,3.95,2.9,-4.95,1.04,-0.4,'sing');indri(setC,-0.9,2.5,-4.6,0.66,0.3,'young');
  board('636 SONGS STUDIED!',-6.7,3.9,-4,0.18,0.92,setC,'39 ADULTS, 20 GROUPS');board('1:1 AND 1:2!',6.8,3.9,-4,-0.18,0.92,setC,'CATEGORICAL RHYTHM');
  board('RHYTHM, NOT LANGUAGE',0,6.6,-10.6,0,1.0,setC,'TEMPO DIFFERS, PATTERN STAYS')}
 // SET D x+120 koridor kanopi perlindungan
 const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 {rainforest(setD,true);rainTrunk(setD,2.4,-5.2,0.52,11.4);rainTrunk(setD,-3.9,-6.2,0.46,10.8);
- indri(setD,2.65,3.35,-4.55,1.24,-0.3,'sing');indri(setD,-3.65,3.0,-5.55,1.0,0.45,'cling');
+ indri(setD,2.65,3.0,-4.55,1.12,-0.3,'sing');indri(setD,-3.65,3.0,-5.55,1.0,0.45,'cling');
  box(1.5,1.0,0.09,MM.wood,-4.8,1.15,-3.7,setD);cyl(0.06,0.07,1.5,MM.wood2,-4.8,0.5,-3.75,setD,8);
  box(0.55,0.42,0.3,MM.black,4.9,0.95,-3.8,setD);cyl(0.05,0.06,0.95,MM.steel,4.9,0.48,-3.8,setD,8);
  const lens=cyl(0.13,0.13,0.12,MM.glass,4.9,0.98,-3.6,setD,16);lens.rotation.x=Math.PI/2;
