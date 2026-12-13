@@ -271,7 +271,7 @@ const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 
 // panel TAP digenggam Miora (grip mitten tepi panel)
 const panel=new THREE.Group();scene.add(panel);let panelFace=null;
-{panelFace=mesh(new THREE.PlaneGeometry(1.15,0.85),new THREE.MeshStandardMaterial({map:texWave,roughness:0.95,side:THREE.DoubleSide}),0,0,0,panel);
+{panelFace=mesh(new THREE.PlaneGeometry(1.15,0.85),new THREE.MeshStandardMaterial({map:texTap,roughness:0.95,side:THREE.DoubleSide}),0,0,0,panel);
  box(1.24,0.94,0.06,MM.wood,0,0,-0.05,panel);
  for(const sx of[-0.52,0.52])cyl(0.035,0.035,0.3,MM.wood2,sx,-0.58,-0.02,panel,8)}
 function holdPanel(c){panel.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
