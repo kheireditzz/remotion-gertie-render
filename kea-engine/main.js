@@ -114,6 +114,8 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 
+
+
 // ===== Video 249 sets ref ref-photos/: kea olive scalloped, paruh atas panjang melengkung,
 // bawah sayap oranye-merah, ekor biru-hijau ujung hitam, kaki abu zygodactyl =====
 const texOlive=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#6e6a3a';g.fillRect(0,0,w,h);
@@ -373,7 +375,7 @@ function camDollyZoom(t,li,pa,pb,ta,tb){const u=camU(t,li);dofAp=0.007;look(vl(p
 function hideAll(){ALL.forEach(c=>c.root.visible=false);bangAt=null;cardAt=null;stick.visible=false;panel.visible=false;magnifier.visible=false}
 function duo(x1,z1,x2,z2,ry1,ry2){place(maya,x1,z1,ry1);place(finn,x2,z2,ry2)}
 const CARDS=[["UNSCREWS CARS?!", 285, 76, "#ffe36b"], ["PARROT IN SNOW?!", 285, 76, "#ffffff"], ["BECAUSE: ALPINE PARROT", 285, 62, "#7ff2e2"], ["SOUTH ISLAND ONLY", 285, 76, "#ffe36b"], ["STRIPPING THE WIPER?", 285, 62, "#ffffff"], ["CURIOSITY, NOT CRIME", 285, 62, "#7ff2e2"], ["ORANGE UNDERWINGS!", 285, 62, "#ff9a5a"], ["JUST NAUGHTY?", 285, 76, "#ffffff"], ["EXPLORING = FOOD", 285, 76, "#7ff2e2"], ["OMNIVORE MENU", 285, 76, "#ffe36b"], ["SOLVES PUZZLES?!", 285, 76, "#ffffff"], ["PUSH PULL COOPERATE", 285, 62, "#7ff2e2"], ["MULTI-STEP PUZZLES", 285, 62, "#ffe36b"], ["STICK TOOL?!", 285, 76, "#ffffff"], ["CAPTIVE TOOLMAKERS", 285, 62, "#7ff2e2"], ["WILD: PROBE + DIG", 285, 76, "#ffe36b"], ["SHEEP STORIES?", 285, 76, "#ffffff"], ["RARE + HISTORICAL", 285, 76, "#ff9a7a"], ["SHEEP FAT, SOMETIMES", 285, 62, "#ffe36b"], ["A BOUNTY?!", 285, 76, "#ffffff"], ["150,000 KILLED", 285, 76, "#ff9a7a"], ["PROTECTED 1986", 285, 76, "#7ff2e2"], ["SAFE NOW?", 285, 76, "#ffffff"], ["IUCN: ENDANGERED", 285, 76, "#ff9a7a"], ["ONLY A FEW THOUSAND", 285, 62, "#ffe36b"], ["THREATENED BY WHAT?", 285, 62, "#ffffff"], ["STOATS + FERAL CATS", 285, 62, "#ff9a7a"], ["CHEWING LEAD?!", 285, 76, "#ffe36b"], ["LEAD POISONS KEA", 285, 76, "#ffffff"], ["REMOVE LEAD, SAVE KEA", 285, 62, "#7ff2e2"], ["BEGGING AT CARS", 285, 76, "#ffe36b"], ["FEEDING HELPS?", 285, 76, "#ffffff"], ["NEVER FEED KEA", 285, 76, "#7ff2e2"], ["KEEP THEM WILD", 285, 76, "#ffe36b"], ["NOT NAUGHTY!", 285, 76, "#ffffff"], ["SUBSCRIBE + SHARE!", 285, 62, "#ffe36b"]]
-const OFFS=[0,0,0,0,0,0,0,0,0,40,40,40,40,40,40,40,40,40,80,80,80,80,80,80,80,80,80,120,120,120,120,120,120,120,120,0]
+const OFFS=[0,0,0,0,0,0,0,0,0,40,40,40,40,40,40,40,80,80,80,80,80,80,120,120,120,120,120,120,120,120,120,120,120,120,0,0]
 const TYPES=["hero", "whip", "snap", "crane", "ots", "dolly", "hero", "snap", "ots", "crane", "hero", "snap", "dolly", "ots", "hero", "snap", "whip", "snap", "crane", "hero", "ots", "crane", "whip", "hero", "ots", "whip", "hero", "crane", "ots", "hero", "crane", "whip", "dolly", "crane", "hero", "crane"]
 // ===== ANTI-MONOTON VARIASI (Kondo 14 Des 2026 03:41 WIB) — SHOT-PLAN-TEMPLATE.md =====
 // Lokasi: anchor OFFS + excursion insert sub-lokasi lain tiap shot ke-3 (set sama <=2 berurutan, 4 sub-lokasi tersebar).
@@ -441,7 +443,7 @@ function bangDraw(t){if(!bangAt)return;const p=bangAt.clone().project(camera);if
 const CHARMAP={maya,finn};
 function dialogueFrame(t){const li=lineAt(t),sp=SPEAKER[li],c=CHARMAP[sp];window.__speaker=null;if(!c||!c.root.visible)return;
  c.root.updateMatrixWorld(true);const head=headC(c);const cam0=camera.position.clone(),fov=camera.fov;
- const tanF=Math.tan(fov*Math.PI/360),dNeed=0.48/(0.25*2*tanF*(WW/HH));
+ const tanF=Math.tan(fov*Math.PI/360),dNeed=0.66/(0.25*2*tanF*(WW/HH));
  const dir=cam0.clone().sub(head);const dist=dir.length();dir.normalize();dir.y=clamp(dir.y,-0.12,0.42);dir.normalize();
  camera.updateMatrixWorld(true);const hn0=head.clone().project(camera);
  // NO-GETAR (Kondo 13 Des 2026): boolean threshold reframe snapped wide<->close on alternate
