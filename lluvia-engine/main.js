@@ -123,7 +123,7 @@ const MM={wet:mat('#ffffff',0.55,0.05,texWet),roof:mat('#ffffff',0.9,0,texRoof),
  rock:mat('#ffffff',0.98,0,texRockC),wood:mat('#7a4c28',0.9),wood2:mat('#96602f',0.9),steel:mat('#8a9298',0.35,0.8),
  galv:mat('#a8b2b8',0.42,0.75),black:mat('#17141a',0.6),white:mat('#f6f0e2',0.7),red:mat('#d92323',0.5),
  orange:mat('#e86a10',0.55),dark:mat('#3a2a1c',0.9),cream:mat('#f0e2c8',0.8),gold:mat('#c9a227',0.35,0.7),
- fish:mat('#ffffff',0.32,0.55,texScale),fishPale:mat('#e6e2da',0.4,0.35,texScale),fin:mat('#c89878',0.55,0.2),
+ fish:mat('#ffffff',0.32,0.55,texScale),fishPale:mat('#e6e2da',0.4,0.35,texScale),fin:mat('#a8886a',0.55,0.2),
  glass:new THREE.MeshStandardMaterial({color:'#cfeaf2',transparent:true,opacity:0.3,roughness:0.08}),
  spout:new THREE.MeshStandardMaterial({color:'#eef2f4',transparent:true,opacity:0.62,roughness:0.9}),
  cloud:mat('#8a949e',1),cloud2:mat('#6e7882',1),sea:mat('#ffffff',0.22,0.08,texWater)};
@@ -131,7 +131,7 @@ const fishes=[],rains=[],spouts=[],buntings=[];
 function fish(parent,x,y,z,s=1,ry=0,blind=true){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;g.scale.setScalar(s);parent.add(g);
  const body=sph(0.5,blind?MM.fishPale:MM.fish,0,0,0,g);body.scale.set(1.55,0.78,0.34);
  const head=sph(0.34,blind?MM.fishPale:MM.fish,0.62,0.02,0,g);head.scale.set(1,0.85,0.5);
- for(const sd of[-1,1]){const tail=mesh(new THREE.ConeGeometry(0.3,0.62,4),MM.fin,-0.95,sd*0.14,0,g);
+ for(const sd of[-1,1]){const tail=mesh(new THREE.ConeGeometry(0.21,0.46,4),MM.fin,-0.92,sd*0.11,0,g);
   tail.rotation.z=Math.PI/2+sd*0.42;tail.scale.z=0.18;
   const pec=mesh(new THREE.ConeGeometry(0.13,0.34,4),MM.fin,0.42,-0.2,sd*0.2,g);pec.rotation.set(sd*0.9,0,2.4);pec.scale.z=0.25;
   const eye=sph(0.055,blind?mat('#d8d2c8',0.5):MM.black,0.78,0.12,sd*0.16,g);eye.scale.z=0.5}
@@ -176,13 +176,13 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
  spout.castShadow=false;spouts.push(spout);
  const spray=cyl(1.25,1.7,0.35,MM.spout,0.4,0.18,-6.4,setB,24);spray.castShadow=false;
  for(let i=0;i<10;i++)fish(setB,-2.5+rnd()*5,1.2+rnd()*4.6,-6.2+rnd()*1.2,0.4+rnd()*0.22,rnd()*6.28,false);
- const arrow=cyl(0.07,0.07,7.5,MM.red,0,2.1,-3.4,setB,8);arrow.rotation.z=Math.PI/2;
- const tip=mesh(new THREE.ConeGeometry(0.34,0.9,10),MM.red,4.1,2.1,-3.4,setB);tip.rotation.z=-Math.PI/2;
+ const arrow=cyl(0.05,0.05,7.5,MM.red,0,3.5,-3.4,setB,8);arrow.rotation.z=Math.PI/2;
+ const tip=mesh(new THREE.ConeGeometry(0.3,0.8,10),MM.red,4.1,3.5,-3.4,setB);tip.rotation.z=-Math.PI/2;
  board('WATERSPOUT?',-6.8,4.2,-4.8,0.16,0.95,setB,'TORNADO VACUUM');board('72 KM TO OCEAN',6.8,4.2,-4.8,-0.16,0.95,setB,'REMARKABLE AIM');
  board('SAME TOWN YEARLY?',0,6.5,-10.8,0,1.0,setB,'PATTERN PROBLEM')}
 // SET C x+80 gua sungai bawah tanah
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
-{box(30,0.5,17,MM.rock,0,-0.25,-2.5,setC);
+{box(30,0.5,17,MM.rock,0,-0.25,-2.5,setC);box(32,13,1.2,mat('#8a7460',0.98,0,texRockC),0,5.2,-11.5,setC);
  for(let i=0;i<14;i++){const r=sph(1.4+rnd()*1.8,MM.rock,-14+i*2.15,5.6+rnd()*1.6,-8.6-rnd()*2,setC);r.scale.y=0.75}
  for(let i=0;i<18;i++){const st=mesh(new THREE.ConeGeometry(0.32+rnd()*0.3,1.6+rnd()*1.8,7),MM.rock,-12+rnd()*24,5.9,-7.5-rnd()*2.5,setC);st.rotation.x=Math.PI}
  for(const sx of[-12.5,12.5])for(let i=0;i<6;i++){const r=sph(1.5+rnd(),MM.rock,sx+(rnd()-0.5)*1.6,0.8+i*0.95,-5.5-rnd()*2,setC);r.scale.y=0.8}
@@ -217,10 +217,10 @@ const bucket=new THREE.Group();scene.add(bucket);
  const water=cyl(0.315,0.315,0.04,MM.sea,0,0.2,0,bucket,22);
  const handlePts=[V(-0.34,0.24,0),V(-0.3,0.58,0),V(0,0.7,0),V(0.3,0.58,0),V(0.34,0.24,0)];
  mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(handlePts),24,0.026,8),MM.steel,0,0,0,bucket);
- fish(bucket,0.02,0.3,0.02,0.52,0.5,true);fish(bucket,-0.1,0.26,-0.08,0.4,2.8,true)}
+ fish(bucket,0.02,0.28,0.02,0.34,0.5,true);fish(bucket,-0.08,0.24,-0.06,0.27,2.8,true)}
 function holdBucket(c){bucket.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
  const P=c.root.position.clone().addScaledVector(f,0.48).addScaledVector(sd,0.55);P.y=0.62;
- bucket.scale.setScalar(0.85);bucket.position.copy(P);bucket.rotation.set(0.04,c.root.rotation.y,0.05);
+ bucket.scale.setScalar(0.72);bucket.position.copy(P);bucket.rotation.set(0.04,c.root.rotation.y,0.05);
  arm(c,'Left',P.clone().add(V(0,0.56,0)),dirW(c,1,-0.4,0.3))}
 // kaca pembesar Diego
 const magnifier=new THREE.Group();scene.add(magnifier);
@@ -230,7 +230,7 @@ const magnifier=new THREE.Group();scene.add(magnifier);
 function holdMagnifier(c){magnifier.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
  const P=c.root.position.clone().addScaledVector(f,0.5).addScaledVector(sd,-0.34);P.y=1.22;
  magnifier.scale.setScalar(0.72);magnifier.position.copy(P);magnifier.rotation.set(-0.1,c.root.rotation.y,-0.15);
- arm(c,'Right',P.clone().add(V(0,-0.34,0)),dirW(c,-1,-0.3,0.4))}
+ arm(c,'Right',P.clone().add(V(0,-0.3,0.06)),dirW(c,-1,-0.3,0.4))}
 const stick=new THREE.Group();scene.add(stick);
 {cyl(0.035,0.045,2.5,MM.wood,0,0,0,stick,10);sph(0.075,MM.wood2,0,1.28,0,stick);cyl(0.05,0.06,0.3,MM.black,0,-1.28,0,stick,8)}
 function holdStick(c){stick.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
