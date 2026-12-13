@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=1.22;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=1.3;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -136,8 +136,8 @@ function superb(parent,x,y,z,s=1,ry=0,mode='display'){const g=new THREE.Group();
   const cape=sph(0.78,MM.ant,0,0.78,0,g);cape.scale.set(1.18,1.02,0.52);
   const cape2=sph(0.7,MM.feather2,0,0.74,0.1,g);cape2.scale.set(1.12,0.96,0.5);
   // iridescent crown patch + breast shield crescent (the blue smile)
-  const crown=sph(0.3,MM.tealGlow,0,1.28,0.34,g);crown.scale.set(1.15,0.42,0.5);
-  const shield=sph(0.52,MM.tealGlow,0,0.52,0.36,g);shield.scale.set(1.05,0.62,0.42);
+  const crown=sph(0.3,MM.tealGlow,0,1.28,0.34,g);crown.scale.set(1.05,0.3,0.48);
+  const shield=sph(0.52,MM.tealGlow,0,0.52,0.36,g);shield.scale.set(1.02,0.44,0.4);
   const shield2=sph(0.4,MM.scale3,0,0.44,0.44,g);shield2.scale.set(1.0,0.5,0.36);
   sph(0.055,MM.eyeY,-0.17,1.12,0.42,g);sph(0.055,MM.eyeY,0.17,1.12,0.42,g);
   sph(0.018,MM.white,-0.15,1.16,0.47,g);sph(0.018,MM.white,0.19,1.16,0.47,g);
@@ -244,17 +244,17 @@ function forest(parent,fruit=false){box(38,0.3,22,MM.ground,0,-0.16,-4,parent);
 const setA=new THREE.Group();scene.add(setA);
 {rainforest(setA);
  displayLog(setA,0.4,1.55,-4.6,7.2,0.06);
- superb(setA,-0.9,2.05,-4.35,1.55,0.12,'display');
- superb(setA,2.9,2.15,-4.6,1.2,-0.85,'female');
+ superb(setA,-1.5,1.95,-4.5,1.02,0.12,'display');
+ superb(setA,2.7,2.05,-4.6,1.35,-0.85,'female');
  superb(setA,-4.6,2.2,-5.0,0.95,0.7,'perch');
  board('SWALLOWS 99.95% LIGHT?!',-6.9,4.1,-3.8,0.2,0.95,setA,'SUPER-BLACK CAPE');board('SUPERB BIRD-OF-PARADISE',7.1,4.1,-3.8,-0.2,0.95,setA,'LOPHORINA SUPERBA');
  board('SHE CHOOSES. HE DANCES.',0,6.6,-10.6,0,1.05,setA,'DISPLAY LOG, MOUNTAIN FOREST')}
 // SET B x+40 makro bulu barbule rongga cahaya
 const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 {rainforest(setB);
- macroFeather(setB,0.6,2.6,-5.2,1.15);
+ macroFeather(setB,0.9,2.35,-6.1,0.82);
  displayLog(setB,-3.6,1.3,-4.4,4.6,0.15);
- superb(setB,-3.7,1.85,-4.25,1.25,0.2,'display');
+ superb(setB,-3.7,1.8,-4.35,0.92,0.2,'display');
  superb(setB,4.6,2.0,-4.8,0.9,-0.7,'perch');
  board('REFLECTS 0.05-0.31%',-6.7,4.1,-4,0.18,0.92,setB,'FIVE SPECIES MEASURED 2018');board('BLUE NOT BRIGHTER!',6.8,4.1,-4,-0.18,0.92,setB,'YOUR EYES ARE FOOLED');
  board('DARKEST FROM HER VIEW',0,6.6,-10.6,0,1.0,setB,'EVOLVED OPTICAL ILLUSION')}
@@ -262,8 +262,8 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 {rainforest(setC);
  displayLog(setC,-2.8,1.45,-4.6,5.6,0.05);
- superb(setC,-3.0,2.0,-4.4,1.4,0.15,'display');
- superb(setC,0.6,2.05,-4.7,1.05,-0.8,'female');
+ superb(setC,-3.1,1.92,-4.5,1.0,0.15,'display');
+ superb(setC,0.6,2.0,-4.7,1.28,-0.8,'female');
  hatProp(setC,3.9,1.65,-4.3,1.25);
  board('DEEP CULTURAL VALUE',-6.7,4.1,-4,0.18,0.92,setC,'INDIGENOUS PAPUAN COMMUNITIES');board('PLUME TRADE HARMED THEM',6.8,4.1,-4,-0.18,0.92,setC,'OVERSEAS FASHION, 1900s');
  board('BANS + PROTECTION FOLLOWED',0,6.6,-10.6,0,1.0,setC,'HABITAT LOSS STILL THREATENS SOME')}
@@ -271,8 +271,8 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 {rainforest(setD);
  displayLog(setD,0.6,1.55,-4.6,7.4,-0.05);
- superb(setD,0.2,2.05,-4.35,1.6,0.1,'display');
- superb(setD,3.6,2.15,-4.65,1.2,-0.85,'female');
+ superb(setD,-0.6,1.95,-4.5,1.05,0.1,'display');
+ superb(setD,3.4,2.05,-4.65,1.35,-0.85,'female');
  superb(setD,-4.2,2.2,-5.0,0.9,0.65,'perch');
  board('PROTECT DISPLAY FORESTS',-6.7,4.1,-4,0.18,0.92,setD,'LOCAL GUIDES + COMMUNITIES');board('THE BLUE SMILE',6.8,4.1,-4,-0.18,0.92,setD,'SHADOW THAT SWALLOWS LIGHT');
  board('ONE JUDGE. ONE DANCE.',0,6.6,-10.6,0,1.0,setD,'SUPERB BIRD-OF-PARADISE')}
