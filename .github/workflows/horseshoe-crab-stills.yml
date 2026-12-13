@@ -1,0 +1,25 @@
+name: Probe HorseshoeCrab Stills 214
+on:
+  workflow_dispatch:
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: horseshoe-crab-engine/package-lock.json
+      - name: Install + stills
+        working-directory: horseshoe-crab-engine
+        run: |
+          npm ci --no-audit --no-fund
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          timeout 1200 node render.cjs out/still.mp4 540 960 30 1.56 4.39 6.81 9.62 12.45 15.1 17.83 20.61 23.55 26.52 29.67 32.67 35.57 38.29 41.11 43.85 46.58 49.57 52.75 55.76 58.5 61.71 64.6 67.44 70.25 72.69 75.49 78.63 81.52 84.3 87.06 89.47 92.34 95.78 98.94 101.73
+          ls -lh out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: horseshoe-crab-stills
+          path: horseshoe-crab-engine/out/still-*.jpg
+          retention-days: 2

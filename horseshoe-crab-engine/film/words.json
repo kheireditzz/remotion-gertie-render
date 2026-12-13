@@ -1,0 +1,1397 @@
+[
+ {
+  "w": "This",
+  "start": 0.05,
+  "end": 0.319
+ },
+ {
+  "w": "sea",
+  "start": 0.319,
+  "end": 0.521
+ },
+ {
+  "w": "animal",
+  "start": 0.521,
+  "end": 0.924
+ },
+ {
+  "w": "has",
+  "start": 0.924,
+  "end": 1.126
+ },
+ {
+  "w": "blue",
+  "start": 1.126,
+  "end": 1.395
+ },
+ {
+  "w": "blood,",
+  "start": 1.395,
+  "end": 1.731
+ },
+ {
+  "w": "and",
+  "start": 1.731,
+  "end": 1.933
+ },
+ {
+  "w": "medicine",
+  "start": 1.933,
+  "end": 2.471
+ },
+ {
+  "w": "borrows",
+  "start": 2.471,
+  "end": 2.942
+ },
+ {
+  "w": "it!",
+  "start": 2.942,
+  "end": 3.076
+ },
+ {
+  "w": "Blue",
+  "start": 3.226,
+  "end": 3.508
+ },
+ {
+  "w": "blood?",
+  "start": 3.508,
+  "end": 3.86
+ },
+ {
+  "w": "That",
+  "start": 3.86,
+  "end": 4.142
+ },
+ {
+  "w": "armored",
+  "start": 4.142,
+  "end": 4.635
+ },
+ {
+  "w": "crab",
+  "start": 4.635,
+  "end": 4.917
+ },
+ {
+  "w": "looks",
+  "start": 4.917,
+  "end": 5.269
+ },
+ {
+  "w": "fake!",
+  "start": 5.269,
+  "end": 5.551
+ },
+ {
+  "w": "Because",
+  "start": 5.701,
+  "end": 6.131
+ },
+ {
+  "w": "copper,",
+  "start": 6.131,
+  "end": 6.499
+ },
+ {
+  "w": "not",
+  "start": 6.499,
+  "end": 6.683
+ },
+ {
+  "w": "iron,",
+  "start": 6.683,
+  "end": 6.929
+ },
+ {
+  "w": "carries",
+  "start": 6.929,
+  "end": 7.358
+ },
+ {
+  "w": "its",
+  "start": 7.358,
+  "end": 7.543
+ },
+ {
+  "w": "oxygen.",
+  "start": 7.543,
+  "end": 7.911
+ },
+ {
+  "w": "Meet",
+  "start": 8.061,
+  "end": 8.339
+ },
+ {
+  "w": "Limulus",
+  "start": 8.339,
+  "end": 8.824
+ },
+ {
+  "w": "polyphemus,",
+  "start": 8.824,
+  "end": 9.518
+ },
+ {
+  "w": "the",
+  "start": 9.518,
+  "end": 9.726
+ },
+ {
+  "w": "Atlantic",
+  "start": 9.726,
+  "end": 10.281
+ },
+ {
+  "w": "horseshoe",
+  "start": 10.281,
+  "end": 10.905
+ },
+ {
+  "w": "crab.",
+  "start": 10.905,
+  "end": 11.183
+ },
+ {
+  "w": "So",
+  "start": 11.333,
+  "end": 11.519
+ },
+ {
+  "w": "it",
+  "start": 11.519,
+  "end": 11.704
+ },
+ {
+  "w": "is",
+  "start": 11.704,
+  "end": 11.89
+ },
+ {
+  "w": "a",
+  "start": 11.89,
+  "end": 12.076
+ },
+ {
+  "w": "crab",
+  "start": 12.076,
+  "end": 12.447
+ },
+ {
+  "w": "with",
+  "start": 12.447,
+  "end": 12.818
+ },
+ {
+  "w": "a",
+  "start": 12.818,
+  "end": 13.004
+ },
+ {
+  "w": "helmet?",
+  "start": 13.004,
+  "end": 13.561
+ },
+ {
+  "w": "Not",
+  "start": 13.711,
+  "end": 13.971
+ },
+ {
+  "w": "a",
+  "start": 13.971,
+  "end": 14.144
+ },
+ {
+  "w": "true",
+  "start": 14.144,
+  "end": 14.49
+ },
+ {
+  "w": "crab.",
+  "start": 14.49,
+  "end": 14.836
+ },
+ {
+  "w": "It",
+  "start": 14.836,
+  "end": 15.009
+ },
+ {
+  "w": "is",
+  "start": 15.009,
+  "end": 15.183
+ },
+ {
+  "w": "closer",
+  "start": 15.183,
+  "end": 15.702
+ },
+ {
+  "w": "to",
+  "start": 15.702,
+  "end": 15.875
+ },
+ {
+  "w": "spiders.",
+  "start": 15.875,
+  "end": 16.481
+ },
+ {
+  "w": "Chelicerates",
+  "start": 16.631,
+  "end": 17.348
+ },
+ {
+  "w": "also",
+  "start": 17.348,
+  "end": 17.587
+ },
+ {
+  "w": "include",
+  "start": 17.587,
+  "end": 18.005
+ },
+ {
+  "w": "scorpions",
+  "start": 18.005,
+  "end": 18.542
+ },
+ {
+  "w": "and",
+  "start": 18.542,
+  "end": 18.721
+ },
+ {
+  "w": "ticks.",
+  "start": 18.721,
+  "end": 19.02
+ },
+ {
+  "w": "A",
+  "start": 19.17,
+  "end": 19.314
+ },
+ {
+  "w": "spider",
+  "start": 19.314,
+  "end": 19.746
+ },
+ {
+  "w": "relative",
+  "start": 19.746,
+  "end": 20.323
+ },
+ {
+  "w": "guarding",
+  "start": 20.323,
+  "end": 20.899
+ },
+ {
+  "w": "hospital",
+  "start": 20.899,
+  "end": 21.476
+ },
+ {
+  "w": "medicine?",
+  "start": 21.476,
+  "end": 22.052
+ },
+ {
+  "w": "Watch",
+  "start": 22.202,
+  "end": 22.502
+ },
+ {
+  "w": "its",
+  "start": 22.502,
+  "end": 22.683
+ },
+ {
+  "w": "blood",
+  "start": 22.683,
+  "end": 22.983
+ },
+ {
+  "w": "cells.",
+  "start": 22.983,
+  "end": 23.284
+ },
+ {
+  "w": "They",
+  "start": 23.284,
+  "end": 23.524
+ },
+ {
+  "w": "sense",
+  "start": 23.524,
+  "end": 23.824
+ },
+ {
+  "w": "bacterial",
+  "start": 23.824,
+  "end": 24.365
+ },
+ {
+  "w": "endotoxin.",
+  "start": 24.365,
+  "end": 24.906
+ },
+ {
+  "w": "Endotoxin",
+  "start": 25.056,
+  "end": 25.594
+ },
+ {
+  "w": "is",
+  "start": 25.594,
+  "end": 25.714
+ },
+ {
+  "w": "a",
+  "start": 25.714,
+  "end": 25.834
+ },
+ {
+  "w": "fever",
+  "start": 25.834,
+  "end": 26.133
+ },
+ {
+  "w": "causing",
+  "start": 26.133,
+  "end": 26.551
+ },
+ {
+  "w": "fragment",
+  "start": 26.551,
+  "end": 27.03
+ },
+ {
+  "w": "from",
+  "start": 27.03,
+  "end": 27.269
+ },
+ {
+  "w": "some",
+  "start": 27.269,
+  "end": 27.508
+ },
+ {
+  "w": "bacteria.",
+  "start": 27.508,
+  "end": 27.987
+ },
+ {
+  "w": "Tiny",
+  "start": 28.137,
+  "end": 28.468
+ },
+ {
+  "w": "fragments",
+  "start": 28.468,
+  "end": 29.212
+ },
+ {
+  "w": "can",
+  "start": 29.212,
+  "end": 29.461
+ },
+ {
+  "w": "spoil",
+  "start": 29.461,
+  "end": 29.874
+ },
+ {
+  "w": "an",
+  "start": 29.874,
+  "end": 30.04
+ },
+ {
+  "w": "injectable",
+  "start": 30.04,
+  "end": 30.867
+ },
+ {
+  "w": "drug?",
+  "start": 30.867,
+  "end": 31.198
+ },
+ {
+  "w": "Yes.",
+  "start": 31.348,
+  "end": 31.525
+ },
+ {
+  "w": "Amebocytes",
+  "start": 31.525,
+  "end": 32.113
+ },
+ {
+  "w": "release",
+  "start": 32.113,
+  "end": 32.525
+ },
+ {
+  "w": "clotting",
+  "start": 32.525,
+  "end": 32.996
+ },
+ {
+  "w": "factors",
+  "start": 32.996,
+  "end": 33.408
+ },
+ {
+  "w": "around",
+  "start": 33.408,
+  "end": 33.761
+ },
+ {
+  "w": "them.",
+  "start": 33.761,
+  "end": 33.996
+ },
+ {
+  "w": "The",
+  "start": 34.146,
+  "end": 34.345
+ },
+ {
+  "w": "extract",
+  "start": 34.345,
+  "end": 34.809
+ },
+ {
+  "w": "is",
+  "start": 34.809,
+  "end": 34.942
+ },
+ {
+  "w": "called",
+  "start": 34.942,
+  "end": 35.34
+ },
+ {
+  "w": "Limulus",
+  "start": 35.34,
+  "end": 35.804
+ },
+ {
+  "w": "amebocyte",
+  "start": 35.804,
+  "end": 36.401
+ },
+ {
+  "w": "lysate,",
+  "start": 36.401,
+  "end": 36.799
+ },
+ {
+  "w": "LAL.",
+  "start": 36.799,
+  "end": 36.998
+ },
+ {
+  "w": "And",
+  "start": 37.148,
+  "end": 37.385
+ },
+ {
+  "w": "blue",
+  "start": 37.385,
+  "end": 37.7
+ },
+ {
+  "w": "gel",
+  "start": 37.7,
+  "end": 37.937
+ },
+ {
+  "w": "means",
+  "start": 37.937,
+  "end": 38.331
+ },
+ {
+  "w": "danger",
+  "start": 38.331,
+  "end": 38.805
+ },
+ {
+  "w": "detected?",
+  "start": 38.805,
+  "end": 39.436
+ },
+ {
+  "w": "Exactly.",
+  "start": 39.586,
+  "end": 40.121
+ },
+ {
+  "w": "In",
+  "start": 40.121,
+  "end": 40.274
+ },
+ {
+  "w": "test",
+  "start": 40.274,
+  "end": 40.58
+ },
+ {
+  "w": "tubes,",
+  "start": 40.58,
+  "end": 40.962
+ },
+ {
+  "w": "LAL",
+  "start": 40.962,
+  "end": 41.191
+ },
+ {
+  "w": "gels",
+  "start": 41.191,
+  "end": 41.497
+ },
+ {
+  "w": "around",
+  "start": 41.497,
+  "end": 41.955
+ },
+ {
+  "w": "endotoxin.",
+  "start": 41.955,
+  "end": 42.643
+ },
+ {
+  "w": "It",
+  "start": 42.793,
+  "end": 42.908
+ },
+ {
+  "w": "can",
+  "start": 42.908,
+  "end": 43.079
+ },
+ {
+  "w": "detect",
+  "start": 43.079,
+  "end": 43.423
+ },
+ {
+  "w": "less",
+  "start": 43.423,
+  "end": 43.652
+ },
+ {
+  "w": "than",
+  "start": 43.652,
+  "end": 43.881
+ },
+ {
+  "w": "one",
+  "start": 43.881,
+  "end": 44.053
+ },
+ {
+  "w": "part",
+  "start": 44.053,
+  "end": 44.282
+ },
+ {
+  "w": "per",
+  "start": 44.282,
+  "end": 44.454
+ },
+ {
+  "w": "trillion.",
+  "start": 44.454,
+  "end": 44.912
+ },
+ {
+  "w": "One",
+  "start": 45.062,
+  "end": 45.279
+ },
+ {
+  "w": "trillionth?",
+  "start": 45.279,
+  "end": 46.002
+ },
+ {
+  "w": "That",
+  "start": 46.002,
+  "end": 46.291
+ },
+ {
+  "w": "sounds",
+  "start": 46.291,
+  "end": 46.725
+ },
+ {
+  "w": "impossibly",
+  "start": 46.725,
+  "end": 47.447
+ },
+ {
+  "w": "sensitive!",
+  "start": 47.447,
+  "end": 48.098
+ },
+ {
+  "w": "That",
+  "start": 48.248,
+  "end": 48.455
+ },
+ {
+  "w": "sensitivity",
+  "start": 48.455,
+  "end": 49.023
+ },
+ {
+  "w": "helps",
+  "start": 49.023,
+  "end": 49.282
+ },
+ {
+  "w": "screen",
+  "start": 49.282,
+  "end": 49.592
+ },
+ {
+  "w": "many",
+  "start": 49.592,
+  "end": 49.799
+ },
+ {
+  "w": "injectables",
+  "start": 49.799,
+  "end": 50.367
+ },
+ {
+  "w": "and",
+  "start": 50.367,
+  "end": 50.522
+ },
+ {
+  "w": "devices.",
+  "start": 50.522,
+  "end": 50.884
+ },
+ {
+  "w": "Regulators",
+  "start": 51.034,
+  "end": 51.779
+ },
+ {
+  "w": "accepted",
+  "start": 51.779,
+  "end": 52.375
+ },
+ {
+  "w": "LAL",
+  "start": 52.375,
+  "end": 52.598
+ },
+ {
+  "w": "for",
+  "start": 52.598,
+  "end": 52.822
+ },
+ {
+  "w": "endotoxin",
+  "start": 52.822,
+  "end": 53.492
+ },
+ {
+  "w": "testing",
+  "start": 53.492,
+  "end": 54.014
+ },
+ {
+  "w": "in",
+  "start": 54.014,
+  "end": 54.163
+ },
+ {
+  "w": "1977.",
+  "start": 54.163,
+  "end": 54.461
+ },
+ {
+  "w": "So",
+  "start": 54.611,
+  "end": 54.77
+ },
+ {
+  "w": "every",
+  "start": 54.77,
+  "end": 55.168
+ },
+ {
+  "w": "vaccine",
+  "start": 55.168,
+  "end": 55.724
+ },
+ {
+  "w": "needs",
+  "start": 55.724,
+  "end": 56.122
+ },
+ {
+  "w": "this",
+  "start": 56.122,
+  "end": 56.44
+ },
+ {
+  "w": "animal?",
+  "start": 56.44,
+  "end": 56.917
+ },
+ {
+  "w": "No.",
+  "start": 57.067,
+  "end": 57.211
+ },
+ {
+  "w": "Not",
+  "start": 57.211,
+  "end": 57.426
+ },
+ {
+  "w": "every",
+  "start": 57.426,
+  "end": 57.785
+ },
+ {
+  "w": "product,",
+  "start": 57.785,
+  "end": 58.287
+ },
+ {
+  "w": "and",
+  "start": 58.287,
+  "end": 58.502
+ },
+ {
+  "w": "alternatives",
+  "start": 58.502,
+  "end": 59.364
+ },
+ {
+  "w": "now",
+  "start": 59.364,
+  "end": 59.579
+ },
+ {
+  "w": "exist.",
+  "start": 59.579,
+  "end": 59.938
+ },
+ {
+  "w": "Some",
+  "start": 60.088,
+  "end": 60.359
+ },
+ {
+  "w": "tests",
+  "start": 60.359,
+  "end": 60.697
+ },
+ {
+  "w": "still",
+  "start": 60.697,
+  "end": 61.036
+ },
+ {
+  "w": "use",
+  "start": 61.036,
+  "end": 61.239
+ },
+ {
+  "w": "LAL;",
+  "start": 61.239,
+  "end": 61.442
+ },
+ {
+  "w": "others",
+  "start": 61.442,
+  "end": 61.848
+ },
+ {
+  "w": "use",
+  "start": 61.848,
+  "end": 62.051
+ },
+ {
+  "w": "recombinant",
+  "start": 62.051,
+  "end": 62.796
+ },
+ {
+  "w": "Factor",
+  "start": 62.796,
+  "end": 63.202
+ },
+ {
+  "w": "C.",
+  "start": 63.202,
+  "end": 63.337
+ },
+ {
+  "w": "Then",
+  "start": 63.487,
+  "end": 63.741
+ },
+ {
+  "w": "why",
+  "start": 63.741,
+  "end": 63.931
+ },
+ {
+  "w": "catch",
+  "start": 63.931,
+  "end": 64.249
+ },
+ {
+  "w": "wild",
+  "start": 64.249,
+  "end": 64.503
+ },
+ {
+  "w": "horseshoe",
+  "start": 64.503,
+  "end": 65.074
+ },
+ {
+  "w": "crabs",
+  "start": 65.074,
+  "end": 65.392
+ },
+ {
+  "w": "at",
+  "start": 65.392,
+  "end": 65.519
+ },
+ {
+  "w": "all?",
+  "start": 65.519,
+  "end": 65.709
+ },
+ {
+  "w": "Demand",
+  "start": 65.859,
+  "end": 66.358
+ },
+ {
+  "w": "remains,",
+  "start": 66.358,
+  "end": 66.94
+ },
+ {
+  "w": "so",
+  "start": 66.94,
+  "end": 67.106
+ },
+ {
+  "w": "some",
+  "start": 67.106,
+  "end": 67.439
+ },
+ {
+  "w": "are",
+  "start": 67.439,
+  "end": 67.688
+ },
+ {
+  "w": "bled,",
+  "start": 67.688,
+  "end": 68.021
+ },
+ {
+  "w": "then",
+  "start": 68.021,
+  "end": 68.354
+ },
+ {
+  "w": "released.",
+  "start": 68.354,
+  "end": 69.019
+ },
+ {
+  "w": "About",
+  "start": 69.169,
+  "end": 69.479
+ },
+ {
+  "w": "a",
+  "start": 69.479,
+  "end": 69.602
+ },
+ {
+  "w": "third",
+  "start": 69.602,
+  "end": 69.912
+ },
+ {
+  "w": "of",
+  "start": 69.912,
+  "end": 70.036
+ },
+ {
+  "w": "blood",
+  "start": 70.036,
+  "end": 70.345
+ },
+ {
+  "w": "volume",
+  "start": 70.345,
+  "end": 70.717
+ },
+ {
+  "w": "may",
+  "start": 70.717,
+  "end": 70.903
+ },
+ {
+  "w": "be",
+  "start": 70.903,
+  "end": 71.026
+ },
+ {
+  "w": "taken.",
+  "start": 71.026,
+  "end": 71.336
+ },
+ {
+  "w": "Released",
+  "start": 71.486,
+  "end": 72.007
+ },
+ {
+  "w": "alive",
+  "start": 72.007,
+  "end": 72.333
+ },
+ {
+  "w": "means",
+  "start": 72.333,
+  "end": 72.659
+ },
+ {
+  "w": "nobody",
+  "start": 72.659,
+  "end": 73.05
+ },
+ {
+  "w": "is",
+  "start": 73.05,
+  "end": 73.18
+ },
+ {
+  "w": "harmed,",
+  "start": 73.18,
+  "end": 73.571
+ },
+ {
+  "w": "right?",
+  "start": 73.571,
+  "end": 73.897
+ },
+ {
+  "w": "Wrong.",
+  "start": 74.047,
+  "end": 74.382
+ },
+ {
+  "w": "Some",
+  "start": 74.382,
+  "end": 74.65
+ },
+ {
+  "w": "die",
+  "start": 74.65,
+  "end": 74.851
+ },
+ {
+  "w": "afterward,",
+  "start": 74.851,
+  "end": 75.454
+ },
+ {
+  "w": "and",
+  "start": 75.454,
+  "end": 75.654
+ },
+ {
+  "w": "estimates",
+  "start": 75.654,
+  "end": 76.257
+ },
+ {
+  "w": "are",
+  "start": 76.257,
+  "end": 76.458
+ },
+ {
+  "w": "debated.",
+  "start": 76.458,
+  "end": 76.927
+ },
+ {
+  "w": "Managers",
+  "start": 77.077,
+  "end": 77.49
+ },
+ {
+  "w": "often",
+  "start": 77.49,
+  "end": 77.749
+ },
+ {
+  "w": "assume",
+  "start": 77.749,
+  "end": 78.059
+ },
+ {
+  "w": "roughly",
+  "start": 78.059,
+  "end": 78.42
+ },
+ {
+  "w": "fifteen",
+  "start": 78.42,
+  "end": 78.782
+ },
+ {
+  "w": "percent",
+  "start": 78.782,
+  "end": 79.144
+ },
+ {
+  "w": "post",
+  "start": 79.144,
+  "end": 79.35
+ },
+ {
+  "w": "release",
+  "start": 79.35,
+  "end": 79.712
+ },
+ {
+  "w": "mortality.",
+  "start": 79.712,
+  "end": 80.177
+ },
+ {
+  "w": "And",
+  "start": 80.327,
+  "end": 80.515
+ },
+ {
+  "w": "independent",
+  "start": 80.515,
+  "end": 81.206
+ },
+ {
+  "w": "studies",
+  "start": 81.206,
+  "end": 81.646
+ },
+ {
+  "w": "can",
+  "start": 81.646,
+  "end": 81.834
+ },
+ {
+  "w": "estimate",
+  "start": 81.834,
+  "end": 82.336
+ },
+ {
+  "w": "higher?",
+  "start": 82.336,
+  "end": 82.713
+ },
+ {
+  "w": "Yes.",
+  "start": 82.863,
+  "end": 83.064
+ },
+ {
+  "w": "Handling",
+  "start": 83.064,
+  "end": 83.599
+ },
+ {
+  "w": "and",
+  "start": 83.599,
+  "end": 83.8
+ },
+ {
+  "w": "bleeding",
+  "start": 83.8,
+  "end": 84.336
+ },
+ {
+  "w": "can",
+  "start": 84.336,
+  "end": 84.537
+ },
+ {
+  "w": "also",
+  "start": 84.537,
+  "end": 84.805
+ },
+ {
+  "w": "reduce",
+  "start": 84.805,
+  "end": 85.206
+ },
+ {
+  "w": "spawning.",
+  "start": 85.206,
+  "end": 85.742
+ },
+ {
+  "w": "Atlantic",
+  "start": 85.892,
+  "end": 86.325
+ },
+ {
+  "w": "horseshoe",
+  "start": 86.325,
+  "end": 86.812
+ },
+ {
+  "w": "crabs",
+  "start": 86.812,
+  "end": 87.082
+ },
+ {
+  "w": "are",
+  "start": 87.082,
+  "end": 87.244
+ },
+ {
+  "w": "listed",
+  "start": 87.244,
+  "end": 87.569
+ },
+ {
+  "w": "as",
+  "start": 87.569,
+  "end": 87.677
+ },
+ {
+  "w": "vulnerable.",
+  "start": 87.677,
+  "end": 88.218
+ },
+ {
+  "w": "So",
+  "start": 88.368,
+  "end": 88.525
+ },
+ {
+  "w": "blue",
+  "start": 88.525,
+  "end": 88.839
+ },
+ {
+  "w": "blood",
+  "start": 88.839,
+  "end": 89.231
+ },
+ {
+  "w": "carries",
+  "start": 89.231,
+  "end": 89.78
+ },
+ {
+  "w": "a",
+  "start": 89.78,
+  "end": 89.937
+ },
+ {
+  "w": "real",
+  "start": 89.937,
+  "end": 90.251
+ },
+ {
+  "w": "cost.",
+  "start": 90.251,
+  "end": 90.565
+ },
+ {
+  "w": "Recombinant",
+  "start": 90.715,
+  "end": 91.443
+ },
+ {
+  "w": "Factor",
+  "start": 91.443,
+  "end": 91.84
+ },
+ {
+  "w": "C",
+  "start": 91.84,
+  "end": 91.972
+ },
+ {
+  "w": "copies",
+  "start": 91.972,
+  "end": 92.369
+ },
+ {
+  "w": "the",
+  "start": 92.369,
+  "end": 92.568
+ },
+ {
+  "w": "key",
+  "start": 92.568,
+  "end": 92.766
+ },
+ {
+  "w": "sensor",
+  "start": 92.766,
+  "end": 93.163
+ },
+ {
+  "w": "without",
+  "start": 93.163,
+  "end": 93.626
+ },
+ {
+  "w": "crabs.",
+  "start": 93.626,
+  "end": 93.957
+ },
+ {
+  "w": "Wider",
+  "start": 94.107,
+  "end": 94.396
+ },
+ {
+  "w": "adoption",
+  "start": 94.396,
+  "end": 94.857
+ },
+ {
+  "w": "could",
+  "start": 94.857,
+  "end": 95.146
+ },
+ {
+  "w": "ease",
+  "start": 95.146,
+  "end": 95.377
+ },
+ {
+  "w": "pressure,",
+  "start": 95.377,
+  "end": 95.838
+ },
+ {
+  "w": "but",
+  "start": 95.838,
+  "end": 96.011
+ },
+ {
+  "w": "transition",
+  "start": 96.011,
+  "end": 96.588
+ },
+ {
+  "w": "takes",
+  "start": 96.588,
+  "end": 96.877
+ },
+ {
+  "w": "validation.",
+  "start": 96.877,
+  "end": 97.454
+ },
+ {
+  "w": "Not",
+  "start": 97.604,
+  "end": 97.809
+ },
+ {
+  "w": "a",
+  "start": 97.809,
+  "end": 97.946
+ },
+ {
+  "w": "crab,",
+  "start": 97.946,
+  "end": 98.219
+ },
+ {
+  "w": "blue",
+  "start": 98.219,
+  "end": 98.492
+ },
+ {
+  "w": "blood,",
+  "start": 98.492,
+  "end": 98.834
+ },
+ {
+  "w": "still",
+  "start": 98.834,
+  "end": 99.175
+ },
+ {
+  "w": "guarding",
+  "start": 99.175,
+  "end": 99.722
+ },
+ {
+  "w": "medicine.",
+  "start": 99.722,
+  "end": 100.268
+ },
+ {
+  "w": "Subscribe,",
+  "start": 100.418,
+  "end": 100.993
+ },
+ {
+  "w": "like,",
+  "start": 100.993,
+  "end": 101.248
+ },
+ {
+  "w": "and",
+  "start": 101.248,
+  "end": 101.44
+ },
+ {
+  "w": "share",
+  "start": 101.44,
+  "end": 101.759
+ },
+ {
+  "w": "the",
+  "start": 101.759,
+  "end": 101.95
+ },
+ {
+  "w": "blue",
+  "start": 101.95,
+  "end": 102.206
+ },
+ {
+  "w": "blood",
+  "start": 102.206,
+  "end": 102.525
+ },
+ {
+  "w": "guardian.",
+  "start": 102.525,
+  "end": 103.036
+ }
+]
