@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.86;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.96;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -113,12 +113,12 @@ const texFeather=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#6e5230';g.fillRect(0,
  for(let r=0;r<9;r++)for(let c=0;c<9;c++){const x=c*64+(r%2)*32-32,y=r*58;g.fillStyle=['#8a6a3e','#75552e','#9a7a48','#5e4526'][(r+c)%4];
   g.strokeStyle='#3e2c16';g.lineWidth=5;g.beginPath();g.arc(x+32,y,34,0,Math.PI);g.closePath();g.fill();g.stroke();
   g.fillStyle='rgba(255,230,180,0.25)';g.beginPath();g.arc(x+32,y+4,24,0.15*Math.PI,0.85*Math.PI);g.fill()}},2,2);
-const texGround=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#5e6e34';g.fillRect(0,0,w,h);
+const texGround=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#4e6e34';g.fillRect(0,0,w,h);
  for(let i=0;i<2200;i++){g.fillStyle=['#5e843e','#3e5c28','#74a04c','#8a7a44'][i%4];g.globalAlpha=0.6;
   g.fillRect(rnd()*w,rnd()*h,3,8+rnd()*16)}g.globalAlpha=1},8,8);
 const texBark=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#5a4630';g.fillRect(0,0,w,h);
  for(let i=0;i<700;i++){g.fillStyle=['#6e5638','#463420','#82704a'][i%3];g.globalAlpha=0.6;g.fillRect(rnd()*w,0,3+rnd()*6,h)}g.globalAlpha=1},2,3);
-const MM={feather:mat('#ffffff',0.92,0,texFeather),feather2:mat('#8a6a3e',0.85),belly:mat('#d8bfa4',0.9),scale2:mat('#75552e',0.8),scale3:mat('#a88450',0.75),snout:mat('#cbb096',0.85),tongue:mat('#e86a8a',0.45),mound:mat('#9a6a3c',0.98),mound2:mat('#7a5028',0.98),ant:mat('#2a1a10',0.7),claw:mat('#e8dcc4',0.55),
+const MM={feather:mat('#ffffff',0.92,0,texFeather),feather2:mat('#7a5a34',0.82),belly:mat('#d8bfa4',0.9),scale2:mat('#75552e',0.8),scale3:mat('#b08a52',0.72),snout:mat('#cbb096',0.85),tongue:mat('#e86a8a',0.45),mound:mat('#9a6a3c',0.98),mound2:mat('#7a5028',0.98),ant:mat('#2a1a10',0.7),claw:mat('#e8dcc4',0.55),
  face:mat('#d8c090',0.9),beak:mat('#e8e0c8',0.55),beakTip:mat('#9aa0a4',0.5),black:mat('#17141a',0.5),
  ground:mat('#ffffff',0.98,0,texGround),bark:mat('#ffffff',0.95,0,texBark),wood:mat('#7a4c28',0.9),wood2:mat('#96602f',0.9),
  leaf:mat('#3e7a34',0.95),leaf2:mat('#5e9a44',0.95),leaf3:mat('#2e5c28',0.95),fern:mat('#4e9440',0.95),
@@ -134,16 +134,16 @@ function pangolin(parent,x,y,z,s=1,ry=0,mode='walk'){const g=new THREE.Group();g
  const plate=(px,py,pz,pr,rx,rz,matl)=>{const p=sph(pr,matl||MM.feather2,px,py,pz,g);p.scale.set(1,0.38,1.35);p.rotation.x=rx;p.rotation.z=rz;return p};
  if(mode==='curl'){
   const core=sph(0.88,MM.scale2,0,0.88,0,g);core.scale.set(1,0.96,1);
-  for(let i=0;i<90;i++){const ph=Math.acos(1-2*(i+0.5)/90),th=i*2.39996;
+  for(let i=0;i<140;i++){const ph=Math.acos(1-2*(i+0.5)/140),th=i*2.39996;
    const px=0.88*Math.sin(ph)*Math.cos(th),py=0.88+0.85*Math.cos(ph),pz=0.88*Math.sin(ph)*Math.sin(th);
-   if(py<0.18)continue;const p=plate(px,py,pz,0.21,0,0,i%3?MM.feather2:MM.scale3);
+   if(py<0.18)continue;const p=plate(px,py,pz,0.165,0,0,i%3?MM.feather2:MM.scale3);
    p.lookAt(g.localToWorld(V(px*2,py+0.6,pz*2)));p.rotateX(Math.PI/2)}
   const tailWrap=mesh(new THREE.TorusGeometry(0.82,0.17,10,36),MM.feather,0,0.62,0.28,g);tailWrap.rotation.x=1.15;
  }else{
   const body=sph(0.68,MM.scale2,0,0.66,-0.1,g);body.scale.set(0.82,0.78,1.35);
   const belly=sph(0.52,MM.belly,0,0.44,0.05,g);belly.scale.set(0.72,0.62,1.25);
   for(let i=0;i<12;i++){const zz=0.78-i*0.17,taper=1-Math.abs(i-4.5)*0.045;
-   for(let j=-2;j<=2;j++){plate(j*0.24*taper,1.08-Math.abs(j)*0.16-Math.max(0,i-7)*0.05,zz,0.19,-0.45,j*-0.38,(i+j)%3?MM.feather2:MM.scale3)}}
+   for(let j=-2;j<=2;j++){plate(j*0.24*taper,1.08-Math.abs(j)*0.16-Math.max(0,i-7)*0.05,zz,0.165,-0.45,j*-0.38,(i+j)%3?MM.feather2:MM.scale3)}}
   const head=sph(0.34,MM.snout,0,0.58,1.02,g);head.scale.set(0.72,0.68,1.15);
   const snout=mesh(new THREE.ConeGeometry(0.17,0.52,14),MM.snout,0,0.5,1.42,g);snout.rotation.x=Math.PI/2.15;snout.scale.set(0.85,1,0.8);
   sph(0.055,MM.black,0,0.47,1.68,g);
@@ -189,7 +189,7 @@ function rimu(parent,x,z,s=1,fruit=false){const g=new THREE.Group();g.position.s
   if(fruit)for(let f=0;f<9;f++)sph(0.09,f%2?MM.red:MM.orange,Math.cos(a)*2.5+(rnd()-0.5)*2,y-0.9-rnd()*0.7,Math.sin(a)*2.5+(rnd()-0.5)*2,g)}
  const top=sph(1.7,MM.leaf3,0,9.6,0,g);top.scale.set(1.2,0.65,1.2);return g}
 function forest(parent,fruit=false){box(38,0.3,22,MM.ground,0,-0.16,-4,parent);
- const path=box(5.4,0.06,15,mat('#8a7a4c',0.98),0,0.02,-2.5,parent);path.rotation.y=0.06;
+ const path=box(5.4,0.06,15,mat('#77683f',0.98),0,0.02,-2.5,parent);path.rotation.y=0.06;
  for(let i=0;i<10;i++)rimu(parent,-16+i*3.6,-12.5-(i%3)*2,0.95+rnd()*0.4,fruit);
  rimu(parent,-9.5,-7.5,0.8,fruit);rimu(parent,9.8,-7.8,0.85,fruit);
  fern(parent,-6.8,-2.6,1.5);fern(parent,7,-3,1.6);fern(parent,-8.6,-6,1.9);fern(parent,8.8,-6.4,1.8);
@@ -203,20 +203,20 @@ function forest(parent,fruit=false){box(38,0.3,22,MM.ground,0,-0.16,-4,parent);
  for(let i=0;i<46;i++){const st=sph(0.045,MM.white,-15+rnd()*30,6.5+rnd()*5,-17,parent);st.castShadow=false}}
 // SET A x0 hutan + pangolin bola hero + walk
 const setA=new THREE.Group();scene.add(setA);
-{forest(setA);pangolin(setA,-2.8,0,-3.6,1.55,0.35,'curl');pangolin(setA,2.5,0,-4.4,1.25,-0.55,'walk');
+{forest(setA);pangolin(setA,-2.0,0,-3.3,1.35,0.35,'curl');pangolin(setA,2.7,0,-3.9,1.35,-0.95,'walk');
  pangolin(setA,-5.2,0,-7,0.85,0.5,'walk');pangolin(setA,5.4,0,-7.2,0.8,-0.5,'curl');mound(setA,4.6,-8.6,0.9);
  board('FINGERNAIL ARMOR!',-6.9,3.9,-3.8,0.2,0.95,setA,'ROLLS INTO A BALL');board('PANGOLIN',7.1,3.9,-3.8,-0.2,0.95,setA,'ONLY SCALY MAMMAL');
  board('8 SPECIES: AFRICA + ASIA',0,6.4,-10.6,0,1.05,setA,'FOUR AND FOUR')}
 // SET B x+40 gunduk rayap + lidah + cakar
 const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
-{forest(setB);mound(setB,1.9,-6.4,1.25);const tg=pangolin(setB,-0.6,0,-3.9,1.35,0.55,'tongue');
+{forest(setB);mound(setB,1.9,-6.4,1.25);const tg=pangolin(setB,-1.4,0,-3.7,1.45,0.85,'tongue');
  pangolin(setB,-4.8,0,-6.8,0.9,0.4,'walk');pangolin(setB,5.6,0,-5.4,0.85,-0.6,'curl');
  for(let i=0;i<36;i++){sph(0.05,MM.ant,-2.5+i*0.14,0.07,-2.6+Math.sin(i*0.7)*0.35,setB)}
  board('NO TEETH AT ALL!',-6.7,3.9,-4,0.18,0.92,setB,'WATCH THE TONGUE');board('TONGUE: ABOUT 40 CM',6.8,3.9,-4,-0.18,0.92,setB,'STICKY SALIVA');
  board('ANTS + TERMITES BY THOUSANDS',0,6.4,-10.6,0,1.0,setB,'MUSCULAR STOMACH + GRIT')}
 // SET C x+80 bola vs predator + 8 spesies
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
-{forest(setC);pangolin(setC,0.1,0,-4.6,1.6,0.1,'curl');
+{forest(setC);pangolin(setC,-0.4,0,-4.4,1.45,0.1,'curl');
  for(let i=0;i<4;i++){pangolin(setC,-5.4+i*1.15,0,-7.6,0.52,0.3,'walk');pangolin(setC,2.2+i*1.15,0,-7.6,0.52,-0.3,'walk')}
  // singa siluet jauh di tepi (kecil, tidak grafis)
  const lion=new THREE.Group();lion.position.set(6.6,0,-8.8);lion.rotation.y=-0.8;setC.add(lion);
@@ -244,7 +244,7 @@ const panel=new THREE.Group();scene.add(panel);let panelFace=null;
  box(1.24,0.94,0.06,MM.wood,0,0,-0.05,panel);
  for(const sx of[-0.52,0.52])cyl(0.035,0.035,0.3,MM.wood2,sx,-0.58,-0.02,panel,8)}
 function holdPanel(c){panel.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
- const P=c.root.position.clone().addScaledVector(f,0.52).addScaledVector(sd,0.62);P.y=0.92;
+ const P=c.root.position.clone().addScaledVector(f,0.52).addScaledVector(sd,0.47);P.y=0.95;
  panel.scale.setScalar(0.46);panel.position.copy(P);panel.rotation.set(0.05,c.root.rotation.y,0.05);
  arm(c,'Left',P.clone().add(V(0,-0.08,0)),dirW(c,1,-0.4,0.3))}
 // kaca pembesar digenggam Finn
