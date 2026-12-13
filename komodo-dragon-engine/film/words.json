@@ -1,0 +1,1212 @@
+[
+ {
+  "w": "This",
+  "start": 0.05,
+  "end": 0.338
+ },
+ {
+  "w": "giant",
+  "start": 0.338,
+  "end": 0.698
+ },
+ {
+  "w": "lizard",
+  "start": 0.698,
+  "end": 1.131
+ },
+ {
+  "w": "can",
+  "start": 1.131,
+  "end": 1.347
+ },
+ {
+  "w": "grow",
+  "start": 1.347,
+  "end": 1.635
+ },
+ {
+  "w": "three",
+  "start": 1.635,
+  "end": 1.995
+ },
+ {
+  "w": "meters",
+  "start": 1.995,
+  "end": 2.428
+ },
+ {
+  "w": "long!",
+  "start": 2.428,
+  "end": 2.716
+ },
+ {
+  "w": "Three",
+  "start": 2.866,
+  "end": 3.191
+ },
+ {
+  "w": "meters?",
+  "start": 3.191,
+  "end": 3.58
+ },
+ {
+  "w": "That",
+  "start": 3.58,
+  "end": 3.84
+ },
+ {
+  "w": "sounds",
+  "start": 3.84,
+  "end": 4.229
+ },
+ {
+  "w": "like",
+  "start": 4.229,
+  "end": 4.489
+ },
+ {
+  "w": "a",
+  "start": 4.489,
+  "end": 4.618
+ },
+ {
+  "w": "living",
+  "start": 4.618,
+  "end": 5.008
+ },
+ {
+  "w": "dinosaur!",
+  "start": 5.008,
+  "end": 5.527
+ },
+ {
+  "w": "Because",
+  "start": 5.677,
+  "end": 6.179
+ },
+ {
+  "w": "on",
+  "start": 6.179,
+  "end": 6.322
+ },
+ {
+  "w": "these",
+  "start": 6.322,
+  "end": 6.681
+ },
+ {
+  "w": "islands,",
+  "start": 6.681,
+  "end": 7.183
+ },
+ {
+  "w": "giants",
+  "start": 7.183,
+  "end": 7.613
+ },
+ {
+  "w": "outgrow",
+  "start": 7.613,
+  "end": 8.115
+ },
+ {
+  "w": "rivals.",
+  "start": 8.115,
+  "end": 8.545
+ },
+ {
+  "w": "Meet",
+  "start": 8.695,
+  "end": 8.95
+ },
+ {
+  "w": "the",
+  "start": 8.95,
+  "end": 9.141
+ },
+ {
+  "w": "Komodo",
+  "start": 9.141,
+  "end": 9.524
+ },
+ {
+  "w": "dragon,",
+  "start": 9.524,
+  "end": 9.906
+ },
+ {
+  "w": "Earth's",
+  "start": 9.906,
+  "end": 10.352
+ },
+ {
+  "w": "largest",
+  "start": 10.352,
+  "end": 10.798
+ },
+ {
+  "w": "living",
+  "start": 10.798,
+  "end": 11.181
+ },
+ {
+  "w": "lizard.",
+  "start": 11.181,
+  "end": 11.563
+ },
+ {
+  "w": "Wait,",
+  "start": 11.713,
+  "end": 12.029
+ },
+ {
+  "w": "does",
+  "start": 12.029,
+  "end": 12.346
+ },
+ {
+  "w": "its",
+  "start": 12.346,
+  "end": 12.583
+ },
+ {
+  "w": "dirty",
+  "start": 12.583,
+  "end": 12.979
+ },
+ {
+  "w": "mouth",
+  "start": 12.979,
+  "end": 13.374
+ },
+ {
+  "w": "poison",
+  "start": 13.374,
+  "end": 13.849
+ },
+ {
+  "w": "prey?",
+  "start": 13.849,
+  "end": 14.165
+ },
+ {
+  "w": "That",
+  "start": 14.315,
+  "end": 14.626
+ },
+ {
+  "w": "famous",
+  "start": 14.626,
+  "end": 15.092
+ },
+ {
+  "w": "story",
+  "start": 15.092,
+  "end": 15.48
+ },
+ {
+  "w": "is",
+  "start": 15.48,
+  "end": 15.636
+ },
+ {
+  "w": "mostly",
+  "start": 15.636,
+  "end": 16.102
+ },
+ {
+  "w": "a",
+  "start": 16.102,
+  "end": 16.257
+ },
+ {
+  "w": "myth.",
+  "start": 16.257,
+  "end": 16.568
+ },
+ {
+  "w": "Research",
+  "start": 16.718,
+  "end": 17.242
+ },
+ {
+  "w": "found",
+  "start": 17.242,
+  "end": 17.569
+ },
+ {
+  "w": "venom",
+  "start": 17.569,
+  "end": 17.896
+ },
+ {
+  "w": "glands",
+  "start": 17.896,
+  "end": 18.289
+ },
+ {
+  "w": "in",
+  "start": 18.289,
+  "end": 18.419
+ },
+ {
+  "w": "its",
+  "start": 18.419,
+  "end": 18.616
+ },
+ {
+  "w": "jaw.",
+  "start": 18.616,
+  "end": 18.812
+ },
+ {
+  "w": "Real",
+  "start": 18.962,
+  "end": 19.272
+ },
+ {
+  "w": "venom?",
+  "start": 19.272,
+  "end": 19.66
+ },
+ {
+  "w": "Not",
+  "start": 19.66,
+  "end": 19.893
+ },
+ {
+  "w": "killer",
+  "start": 19.893,
+  "end": 20.358
+ },
+ {
+  "w": "mouth",
+  "start": 20.358,
+  "end": 20.746
+ },
+ {
+  "w": "bacteria?",
+  "start": 20.746,
+  "end": 21.366
+ },
+ {
+  "w": "Venom",
+  "start": 21.516,
+  "end": 21.856
+ },
+ {
+  "w": "slows",
+  "start": 21.856,
+  "end": 22.196
+ },
+ {
+  "w": "clotting",
+  "start": 22.196,
+  "end": 22.74
+ },
+ {
+  "w": "and",
+  "start": 22.74,
+  "end": 22.944
+ },
+ {
+  "w": "drops",
+  "start": 22.944,
+  "end": 23.284
+ },
+ {
+  "w": "blood",
+  "start": 23.284,
+  "end": 23.624
+ },
+ {
+  "w": "pressure.",
+  "start": 23.624,
+  "end": 24.168
+ },
+ {
+  "w": "Serrated",
+  "start": 24.318,
+  "end": 24.822
+ },
+ {
+  "w": "teeth",
+  "start": 24.822,
+  "end": 25.137
+ },
+ {
+  "w": "tear",
+  "start": 25.137,
+  "end": 25.389
+ },
+ {
+  "w": "deep",
+  "start": 25.389,
+  "end": 25.642
+ },
+ {
+  "w": "wounds",
+  "start": 25.642,
+  "end": 26.02
+ },
+ {
+  "w": "that",
+  "start": 26.02,
+  "end": 26.272
+ },
+ {
+  "w": "bleed.",
+  "start": 26.272,
+  "end": 26.587
+ },
+ {
+  "w": "So",
+  "start": 26.737,
+  "end": 26.927
+ },
+ {
+  "w": "teeth",
+  "start": 26.927,
+  "end": 27.403
+ },
+ {
+  "w": "plus",
+  "start": 27.403,
+  "end": 27.783
+ },
+ {
+  "w": "venom,",
+  "start": 27.783,
+  "end": 28.258
+ },
+ {
+  "w": "not",
+  "start": 28.258,
+  "end": 28.544
+ },
+ {
+  "w": "germs?",
+  "start": 28.544,
+  "end": 29.019
+ },
+ {
+  "w": "Exactly.",
+  "start": 29.169,
+  "end": 29.638
+ },
+ {
+  "w": "That",
+  "start": 29.638,
+  "end": 29.906
+ },
+ {
+  "w": "combined",
+  "start": 29.906,
+  "end": 30.442
+ },
+ {
+  "w": "arsenal",
+  "start": 30.442,
+  "end": 30.912
+ },
+ {
+  "w": "weakens",
+  "start": 30.912,
+  "end": 31.381
+ },
+ {
+  "w": "big",
+  "start": 31.381,
+  "end": 31.582
+ },
+ {
+  "w": "prey.",
+  "start": 31.582,
+  "end": 31.85
+ },
+ {
+  "w": "It",
+  "start": 32.0,
+  "end": 32.142
+ },
+ {
+  "w": "ambushes",
+  "start": 32.142,
+  "end": 32.71
+ },
+ {
+  "w": "deer,",
+  "start": 32.71,
+  "end": 32.994
+ },
+ {
+  "w": "wild",
+  "start": 32.994,
+  "end": 33.277
+ },
+ {
+  "w": "pigs,",
+  "start": 33.277,
+  "end": 33.561
+ },
+ {
+  "w": "and",
+  "start": 33.561,
+  "end": 33.774
+ },
+ {
+  "w": "buffalo.",
+  "start": 33.774,
+  "end": 34.271
+ },
+ {
+  "w": "It",
+  "start": 34.421,
+  "end": 34.564
+ },
+ {
+  "w": "hunts",
+  "start": 34.564,
+  "end": 34.92
+ },
+ {
+  "w": "animals",
+  "start": 34.92,
+  "end": 35.419
+ },
+ {
+  "w": "bigger",
+  "start": 35.419,
+  "end": 35.846
+ },
+ {
+  "w": "than",
+  "start": 35.846,
+  "end": 36.131
+ },
+ {
+  "w": "itself?",
+  "start": 36.131,
+  "end": 36.559
+ },
+ {
+  "w": "Patient",
+  "start": 36.709,
+  "end": 37.191
+ },
+ {
+  "w": "ambush",
+  "start": 37.191,
+  "end": 37.603
+ },
+ {
+  "w": "beats",
+  "start": 37.603,
+  "end": 37.947
+ },
+ {
+  "w": "chasing",
+  "start": 37.947,
+  "end": 38.429
+ },
+ {
+  "w": "every",
+  "start": 38.429,
+  "end": 38.773
+ },
+ {
+  "w": "meal.",
+  "start": 38.773,
+  "end": 39.048
+ },
+ {
+  "w": "Its",
+  "start": 39.198,
+  "end": 39.375
+ },
+ {
+  "w": "forked",
+  "start": 39.375,
+  "end": 39.73
+ },
+ {
+  "w": "yellow",
+  "start": 39.73,
+  "end": 40.084
+ },
+ {
+  "w": "tongue",
+  "start": 40.084,
+  "end": 40.438
+ },
+ {
+  "w": "tastes",
+  "start": 40.438,
+  "end": 40.793
+ },
+ {
+  "w": "the",
+  "start": 40.793,
+  "end": 40.97
+ },
+ {
+  "w": "air.",
+  "start": 40.97,
+  "end": 41.147
+ },
+ {
+  "w": "Tasting",
+  "start": 41.297,
+  "end": 41.852
+ },
+ {
+  "w": "smells?",
+  "start": 41.852,
+  "end": 42.328
+ },
+ {
+  "w": "How",
+  "start": 42.328,
+  "end": 42.566
+ },
+ {
+  "w": "can",
+  "start": 42.566,
+  "end": 42.804
+ },
+ {
+  "w": "tongues",
+  "start": 42.804,
+  "end": 43.359
+ },
+ {
+  "w": "smell?",
+  "start": 43.359,
+  "end": 43.755
+ },
+ {
+  "w": "Chemicals",
+  "start": 43.905,
+  "end": 44.435
+ },
+ {
+  "w": "reach",
+  "start": 44.435,
+  "end": 44.729
+ },
+ {
+  "w": "a",
+  "start": 44.729,
+  "end": 44.846
+ },
+ {
+  "w": "special",
+  "start": 44.846,
+  "end": 45.258
+ },
+ {
+  "w": "Jacobson's",
+  "start": 45.258,
+  "end": 45.847
+ },
+ {
+  "w": "organ.",
+  "start": 45.847,
+  "end": 46.141
+ },
+ {
+  "w": "Every",
+  "start": 46.291,
+  "end": 46.643
+ },
+ {
+  "w": "flick",
+  "start": 46.643,
+  "end": 46.995
+ },
+ {
+  "w": "samples",
+  "start": 46.995,
+  "end": 47.487
+ },
+ {
+  "w": "wind",
+  "start": 47.487,
+  "end": 47.769
+ },
+ {
+  "w": "for",
+  "start": 47.769,
+  "end": 47.98
+ },
+ {
+  "w": "carrion",
+  "start": 47.98,
+  "end": 48.473
+ },
+ {
+  "w": "scents.",
+  "start": 48.473,
+  "end": 48.895
+ },
+ {
+  "w": "A",
+  "start": 49.045,
+  "end": 49.212
+ },
+ {
+  "w": "nose",
+  "start": 49.212,
+  "end": 49.547
+ },
+ {
+  "w": "built",
+  "start": 49.547,
+  "end": 49.965
+ },
+ {
+  "w": "into",
+  "start": 49.965,
+  "end": 50.299
+ },
+ {
+  "w": "its",
+  "start": 50.299,
+  "end": 50.55
+ },
+ {
+  "w": "tongue?!",
+  "start": 50.55,
+  "end": 51.052
+ },
+ {
+  "w": "Exactly.",
+  "start": 51.202,
+  "end": 51.629
+ },
+ {
+  "w": "Smell",
+  "start": 51.629,
+  "end": 51.934
+ },
+ {
+  "w": "guides",
+  "start": 51.934,
+  "end": 52.3
+ },
+ {
+  "w": "this",
+  "start": 52.3,
+  "end": 52.544
+ },
+ {
+  "w": "patient",
+  "start": 52.544,
+  "end": 52.971
+ },
+ {
+  "w": "island",
+  "start": 52.971,
+  "end": 53.337
+ },
+ {
+  "w": "hunter.",
+  "start": 53.337,
+  "end": 53.703
+ },
+ {
+  "w": "Wild",
+  "start": 53.853,
+  "end": 54.16
+ },
+ {
+  "w": "Komodos",
+  "start": 54.16,
+  "end": 54.697
+ },
+ {
+  "w": "live",
+  "start": 54.697,
+  "end": 55.004
+ },
+ {
+  "w": "only",
+  "start": 55.004,
+  "end": 55.311
+ },
+ {
+  "w": "on",
+  "start": 55.311,
+  "end": 55.464
+ },
+ {
+  "w": "Indonesian",
+  "start": 55.464,
+  "end": 56.232
+ },
+ {
+  "w": "islands.",
+  "start": 56.232,
+  "end": 56.769
+ },
+ {
+  "w": "Komodo,",
+  "start": 56.919,
+  "end": 57.377
+ },
+ {
+  "w": "Rinca,",
+  "start": 57.377,
+  "end": 57.76
+ },
+ {
+  "w": "Flores,",
+  "start": 57.76,
+  "end": 58.218
+ },
+ {
+  "w": "plus",
+  "start": 58.218,
+  "end": 58.524
+ },
+ {
+  "w": "smaller",
+  "start": 58.524,
+  "end": 59.059
+ },
+ {
+  "w": "neighboring",
+  "start": 59.059,
+  "end": 59.899
+ },
+ {
+  "w": "islands.",
+  "start": 59.899,
+  "end": 60.434
+ },
+ {
+  "w": "Nowhere",
+  "start": 60.584,
+  "end": 61.138
+ },
+ {
+  "w": "else",
+  "start": 61.138,
+  "end": 61.455
+ },
+ {
+  "w": "wild",
+  "start": 61.455,
+  "end": 61.772
+ },
+ {
+  "w": "on",
+  "start": 61.772,
+  "end": 61.93
+ },
+ {
+  "w": "Earth?",
+  "start": 61.93,
+  "end": 62.326
+ },
+ {
+  "w": "Nowhere.",
+  "start": 62.476,
+  "end": 62.932
+ },
+ {
+  "w": "That",
+  "start": 62.932,
+  "end": 63.192
+ },
+ {
+  "w": "tiny",
+  "start": 63.192,
+  "end": 63.452
+ },
+ {
+  "w": "range",
+  "start": 63.452,
+  "end": 63.778
+ },
+ {
+  "w": "makes",
+  "start": 63.778,
+  "end": 64.103
+ },
+ {
+  "w": "protection",
+  "start": 64.103,
+  "end": 64.754
+ },
+ {
+  "w": "vital.",
+  "start": 64.754,
+  "end": 65.079
+ },
+ {
+  "w": "In",
+  "start": 65.229,
+  "end": 65.358
+ },
+ {
+  "w": "captivity,",
+  "start": 65.358,
+  "end": 65.939
+ },
+ {
+  "w": "females",
+  "start": 65.939,
+  "end": 66.391
+ },
+ {
+  "w": "sometimes",
+  "start": 66.391,
+  "end": 66.973
+ },
+ {
+  "w": "reproduce",
+  "start": 66.973,
+  "end": 67.554
+ },
+ {
+  "w": "without",
+  "start": 67.554,
+  "end": 68.006
+ },
+ {
+  "w": "males.",
+  "start": 68.006,
+  "end": 68.329
+ },
+ {
+  "w": "Virgin",
+  "start": 68.479,
+  "end": 68.928
+ },
+ {
+  "w": "births?",
+  "start": 68.928,
+  "end": 69.378
+ },
+ {
+  "w": "That",
+  "start": 69.378,
+  "end": 69.677
+ },
+ {
+  "w": "cannot",
+  "start": 69.677,
+  "end": 70.127
+ },
+ {
+  "w": "be",
+  "start": 70.127,
+  "end": 70.276
+ },
+ {
+  "w": "real!",
+  "start": 70.276,
+  "end": 70.576
+ },
+ {
+  "w": "Confirmed",
+  "start": 70.726,
+  "end": 71.27
+ },
+ {
+  "w": "in",
+  "start": 71.27,
+  "end": 71.391
+ },
+ {
+  "w": "zoos.",
+  "start": 71.391,
+  "end": 71.633
+ },
+ {
+  "w": "Those",
+  "start": 71.633,
+  "end": 71.935
+ },
+ {
+  "w": "offspring",
+  "start": 71.935,
+  "end": 72.479
+ },
+ {
+  "w": "were",
+  "start": 72.479,
+  "end": 72.721
+ },
+ {
+  "w": "male.",
+  "start": 72.721,
+  "end": 72.963
+ },
+ {
+  "w": "Scientists",
+  "start": 73.113,
+  "end": 73.741
+ },
+ {
+  "w": "have",
+  "start": 73.741,
+  "end": 73.993
+ },
+ {
+  "w": "not",
+  "start": 73.993,
+  "end": 74.181
+ },
+ {
+  "w": "proven",
+  "start": 74.181,
+  "end": 74.558
+ },
+ {
+  "w": "routine",
+  "start": 74.558,
+  "end": 74.998
+ },
+ {
+  "w": "wild",
+  "start": 74.998,
+  "end": 75.249
+ },
+ {
+  "w": "parthenogenesis.",
+  "start": 75.249,
+  "end": 76.192
+ },
+ {
+  "w": "Rare",
+  "start": 76.342,
+  "end": 76.671
+ },
+ {
+  "w": "backup",
+  "start": 76.671,
+  "end": 77.166
+ },
+ {
+  "w": "plan,",
+  "start": 77.166,
+  "end": 77.495
+ },
+ {
+  "w": "not",
+  "start": 77.495,
+  "end": 77.742
+ },
+ {
+  "w": "normal",
+  "start": 77.742,
+  "end": 78.237
+ },
+ {
+  "w": "life?",
+  "start": 78.237,
+  "end": 78.566
+ },
+ {
+  "w": "Exactly.",
+  "start": 78.716,
+  "end": 79.159
+ },
+ {
+  "w": "Respect",
+  "start": 79.159,
+  "end": 79.602
+ },
+ {
+  "w": "the",
+  "start": 79.602,
+  "end": 79.791
+ },
+ {
+  "w": "science,",
+  "start": 79.791,
+  "end": 80.234
+ },
+ {
+  "w": "skip",
+  "start": 80.234,
+  "end": 80.487
+ },
+ {
+  "w": "the",
+  "start": 80.487,
+  "end": 80.677
+ },
+ {
+  "w": "hype.",
+  "start": 80.677,
+  "end": 80.93
+ },
+ {
+  "w": "Today,",
+  "start": 81.08,
+  "end": 81.407
+ },
+ {
+  "w": "Komodo",
+  "start": 81.407,
+  "end": 81.8
+ },
+ {
+  "w": "dragons",
+  "start": 81.8,
+  "end": 82.258
+ },
+ {
+  "w": "are",
+  "start": 82.258,
+  "end": 82.455
+ },
+ {
+  "w": "officially",
+  "start": 82.455,
+  "end": 83.109
+ },
+ {
+  "w": "Endangered.",
+  "start": 83.109,
+  "end": 83.764
+ },
+ {
+  "w": "Endangered?",
+  "start": 83.914,
+  "end": 84.544
+ },
+ {
+  "w": "But",
+  "start": 84.544,
+  "end": 84.733
+ },
+ {
+  "w": "they",
+  "start": 84.733,
+  "end": 84.985
+ },
+ {
+  "w": "look",
+  "start": 84.985,
+  "end": 85.237
+ },
+ {
+  "w": "completely",
+  "start": 85.237,
+  "end": 85.867
+ },
+ {
+  "w": "unstoppable!",
+  "start": 85.867,
+  "end": 86.56
+ },
+ {
+  "w": "Habitat",
+  "start": 86.71,
+  "end": 87.107
+ },
+ {
+  "w": "loss",
+  "start": 87.107,
+  "end": 87.333
+ },
+ {
+  "w": "and",
+  "start": 87.333,
+  "end": 87.503
+ },
+ {
+  "w": "prey",
+  "start": 87.503,
+  "end": 87.73
+ },
+ {
+  "w": "hunting",
+  "start": 87.73,
+  "end": 88.127
+ },
+ {
+  "w": "threaten",
+  "start": 88.127,
+  "end": 88.58
+ },
+ {
+  "w": "them.",
+  "start": 88.58,
+  "end": 88.807
+ },
+ {
+  "w": "Local",
+  "start": 88.957,
+  "end": 89.265
+ },
+ {
+  "w": "rangers",
+  "start": 89.265,
+  "end": 89.696
+ },
+ {
+  "w": "protect",
+  "start": 89.696,
+  "end": 90.127
+ },
+ {
+  "w": "them.",
+  "start": 90.127,
+  "end": 90.374
+ },
+ {
+  "w": "Never",
+  "start": 90.374,
+  "end": 90.682
+ },
+ {
+  "w": "feed",
+  "start": 90.682,
+  "end": 90.928
+ },
+ {
+  "w": "dragons.",
+  "start": 90.928,
+  "end": 91.359
+ },
+ {
+  "w": "Subscribe,",
+  "start": 91.509,
+  "end": 92.207
+ },
+ {
+  "w": "like,",
+  "start": 92.207,
+  "end": 92.517
+ },
+ {
+  "w": "and",
+  "start": 92.517,
+  "end": 92.75
+ },
+ {
+  "w": "share",
+  "start": 92.75,
+  "end": 93.137
+ },
+ {
+  "w": "this",
+  "start": 93.137,
+  "end": 93.448
+ },
+ {
+  "w": "real",
+  "start": 93.448,
+  "end": 93.758
+ },
+ {
+  "w": "dragon.",
+  "start": 93.758,
+  "end": 94.223
+ }
+]
