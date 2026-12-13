@@ -117,9 +117,9 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 const texFur=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#b5ac9c';g.fillRect(0,0,w,h);
  for(let i=0;i<2400;i++){g.fillStyle=['#d8d2c2','#b8b0a0','#e4ded0','#a89e8c'][i%4];g.globalAlpha=0.55;
   g.fillRect(rnd()*w,rnd()*h,3+rnd()*4,8+rnd()*16)}g.globalAlpha=1;
- for(let i=0;i<190;i++){const x=rnd()*w,y=rnd()*h,r=13+rnd()*20;g.strokeStyle='#2e2a24';g.lineWidth=7+rnd()*6;g.globalAlpha=0.95;
+ for(let i=0;i<95;i++){const x=rnd()*w,y=rnd()*h,r=16+rnd()*22;g.strokeStyle='#2e2a24';g.lineWidth=7+rnd()*6;g.globalAlpha=0.95;
   g.beginPath();g.arc(x,y,r,rnd()*3,rnd()*3+3.6);g.stroke();
-  g.fillStyle='#4a4238';g.beginPath();g.arc(x+(rnd()-0.5)*r,y+(rnd()-0.5)*r,2.5+rnd()*3,0,7);g.fill()}g.globalAlpha=1},2,2);
+  g.fillStyle='#4a4238';g.beginPath();g.arc(x+(rnd()-0.5)*r,y+(rnd()-0.5)*r,2.5+rnd()*3,0,7);g.fill()}g.globalAlpha=1},1,1);
 const texGround=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#776c5c';g.fillRect(0,0,w,h);
  for(let i=0;i<2600;i++){g.fillStyle=['#877b68','#6a6052','#968a76','#5e6a52','#a29884'][i%5];g.globalAlpha=0.6;
   g.fillRect(rnd()*w,rnd()*h,5+rnd()*14,4+rnd()*9)}g.globalAlpha=1},8,8);
@@ -143,14 +143,14 @@ const texTusk=canvasTex(512,384,(g,w,h)=>{g.fillStyle='#f6ead2';g.fillRect(0,0,w
  g.fillStyle='#144a6a';g.font='54px Anton, sans-serif';g.textAlign='center';g.fillText('NO ROAR!',256,58);
  g.fillStyle='#3a2e26';g.font='40px Anton, sans-serif';g.fillText('CHUFF + YOWL',256,352)});
 const MM={fur:mat('#ffffff',0.96,0,texFur),fur2:mat('#b0a894',0.96),cream:mat('#ece6d8',0.96),dark:mat('#332e28',0.9),
- nose:mat('#6e4a44',0.55),black:mat('#14100c',0.4),eye:mat('#8fae8a',0.35),pink:mat('#c86a7a',0.6),
+ nose:mat('#6e4a44',0.55),black:mat('#14100c',0.4),eye:mat('#b9c4a4',0.35),pink:mat('#c86a7a',0.6),
  ground:mat('#ffffff',0.98,0,texGround),rock:mat('#ffffff',0.95,0,texRock),rock2:mat('#8a8274',0.95),
- snow:mat('#eef2f2',0.92),snow2:mat('#dfe8ea',0.95),peak:mat('#8a949c',0.95,0,texRock),peak2:mat('#9aa4ac',0.95,0,texRock),
+ snow:mat('#eef2f2',0.92),snow2:mat('#dfe8ea',0.95),peak:mat('#7c8a96',0.95),peak2:mat('#8c9aa4',0.95),
  wood:mat('#6a4c30',0.92),wood2:mat('#8a6a44',0.9),leaf:mat('#2e5a42',0.95),leaf2:mat('#3e6e4e',0.95),scrub:mat('#5e7256',0.98),
  white:mat('#f2ecdc',0.85),stone:mat('#9a8e7a',0.95),roof:mat('#7a4c36',0.9),goat:mat('#d8d0be',0.96),goat2:mat('#8a7a62',0.96),
  ibex:mat('#8a7458',0.96),horn:mat('#5c4a34',0.8),gold:mat('#c9a227',0.35,0.7),steel:mat('#4a5258',0.4,0.75),red:mat('#c83a2e',0.6),
  glass:new THREE.MeshStandardMaterial({color:'#cfeaf2',transparent:true,opacity:0.3,roughness:0.08}),
- mist:new THREE.MeshStandardMaterial({color:'#e8f0f0',transparent:true,opacity:0.16,roughness:1,emissive:'#aebec2',emissiveIntensity:0.35}),
+ mist:new THREE.MeshStandardMaterial({color:'#e8f0f0',transparent:true,opacity:0.07,roughness:1,emissive:'#aebec2',emissiveIntensity:0.35}),
  lantern:new THREE.MeshStandardMaterial({color:'#ffd98a',roughness:0.4,emissive:'#ff9a20',emissiveIntensity:1.2})};
 const bobLeaves=[],beetles=[],ripples=[],heatBalls=[];
 // snow leopard duduk/berdiri 3/4: badan tebal abu-asap roset, dada krem, kepala bulat telinga kecil, kaki depan lurus kaki lebar, ekor sangat panjang tebal melengkung di tanah cincin gelap
@@ -164,7 +164,7 @@ function snowLeopard(parent,x,y,z,s=1,ry=0){const g=new THREE.Group();g.position
  const mouth=mesh(new THREE.TorusGeometry(0.07,0.012,8,20,Math.PI*0.8),MM.dark,0,1.27,0.76,g);
  mouth.rotation.z=Math.PI*1.1;mouth.castShadow=false;
  for(const sd of[-1,1]){const eye=sph(0.055,MM.eye,sd*0.15,1.5,0.62,g);eye.castShadow=false;
-  const pup=sph(0.02,MM.black,sd*0.15,1.5,0.66,g);pup.scale.set(0.6,1.3,0.5);pup.castShadow=false;
+  const pup=sph(0.03,MM.black,sd*0.15,1.5,0.66,g);pup.scale.set(0.65,1.25,0.5);pup.castShadow=false;
   const ear=sph(0.085,MM.fur2,sd*0.26,1.68,0.24,g);ear.scale.set(0.9,0.75,0.45);ear.rotation.z=sd*0.3;
   const earBack=sph(0.065,MM.dark,sd*0.26,1.71,0.3,g);earBack.scale.set(0.8,0.85,0.35);earBack.castShadow=false;
   const leg=cyl(0.11,0.13,0.78,MM.fur,sd*0.24,0.4,0.42,g,12);
@@ -241,7 +241,7 @@ function cameraTrap(parent,x,z,ry=0){const g=new THREE.Group();g.position.set(x,
 // SET A x0 punggungan alpine + snow leopard hero besar
 const setA=new THREE.Group();scene.add(setA);
 {alpine(setA);
- snowLeopard(setA,-2.7,0,-3.4,1.9,0.5);snowLeopard(setA,4.2,0,-6.8,1.05,-0.45);
+ snowLeopard(setA,-3.0,0,-3.4,1.9,1.05);snowLeopard(setA,4.2,0,-6.8,1.05,-0.45);
  ibex(setA,6.6,-8.6,0.95,-0.6);ibex(setA,-6.8,-8.2,0.85,0.65);
  for(let r=0;r<3;r++){const ring=mesh(new THREE.TorusGeometry(0.5+r*0.38,0.04,8,36),
   new THREE.MeshBasicMaterial({color:'#ffe8a8',transparent:true,opacity:0.42,depthWrite:false}),-1.7,3.4,-2.8,setA);
@@ -252,7 +252,7 @@ const setA=new THREE.Group();scene.add(setA);
 const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 {alpine(setB);
  const ledge=sph(1.7,MM.rock,-2.8,0.32,-3.8,setB);ledge.scale.set(1.35,0.42,1.05);
- snowLeopard(setB,-2.8,0.62,-3.8,1.85,0.55);snowLeopard(setB,4.6,0,-6.6,1.0,-0.5);
+ snowLeopard(setB,-3.0,0.62,-3.8,1.85,1.05);snowLeopard(setB,4.6,0,-6.6,1.0,-0.5);
  for(let i=0;i<7;i++){const print=sph(0.2,MM.snow2,-0.6+i*0.75,0.06,-1.6-(i%2)*0.55,setB);
   print.scale.set(1,0.18,1.3);print.castShadow=false}
  board('TAIL = BALANCE + SCARF',-6.7,3.9,-4,0.18,0.92,setB,'UP TO ONE METER');board('SNOWSHOE PAWS',6.8,3.9,-4,-0.18,0.92,setB,'BROAD + FURRY');
@@ -261,7 +261,7 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 {alpine(setC);stoneHouse(setC,-7.8,-8.8,0.25);stoneHouse(setC,8.0,-9.2,-0.25);
  corral(setC,4.6,-5.4,0.3);
- snowLeopard(setC,-2.9,0,-3.6,1.85,0.55);
+ snowLeopard(setC,-3.1,0,-3.6,1.85,1.05);
  ibex(setC,-6.4,-6.4,1.0,0.6);ibex(setC,-4.9,-7.6,0.8,0.35);ibex(setC,0.8,-8.8,0.9,-0.3);
  board('WILD SHEEP + GOATS',-6.7,3.9,-4,0.18,0.92,setC,'BLUE SHEEP + IBEX');board('LIVESTOCK AT RISK',6.8,3.9,-4,-0.18,0.92,setC,'ONE LOSS HURTS');
  board('PREY DECLINE = CONFLICT',0,6.6,-11,0,1.0,setC,'RESPECT HERDERS')}
@@ -269,7 +269,7 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 {alpine(setD);stoneHouse(setD,0,-11.4,0);corral(setD,-5.6,-6.2,0.2);
  cameraTrap(setD,3.1,-3.2,-0.4);cameraTrap(setD,-1.8,-7.8,0.3);
- snowLeopard(setD,-2.8,0,-3.7,1.85,0.55);snowLeopard(setD,5.8,0,-7.4,0.95,-0.55);
+ snowLeopard(setD,-3.0,0,-3.7,1.85,1.05);snowLeopard(setD,5.8,0,-7.4,0.95,-0.55);
  ibex(setD,7.2,-8.8,0.85,-0.6);
  board('LISTED VULNERABLE',-6.7,3.9,-4,0.18,0.92,setD,'ESTIMATES VARY WIDELY');board('COMMUNITY CONSERVATION',6.8,3.9,-4,-0.18,0.92,setD,'CORRALS + INSURANCE');
  board('COUNTING A GHOST',0,6.6,-11,0,1.0,setD,'HARD ACROSS MOUNTAINS')}
