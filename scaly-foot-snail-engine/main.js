@@ -25,13 +25,13 @@ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();scene.background=new THREE.Color('#14384a');
 scene.fog=new THREE.Fog('#1d4a5a',34,120);
 const camera=new THREE.PerspectiveCamera(45,WW/HH,0.03,400);
-const hemi=new THREE.HemisphereLight('#d8e6f2','#7a6248',1.75);scene.add(hemi);
+const hemi=new THREE.HemisphereLight('#d8e6f2','#8a7258',2.7);scene.add(hemi);
 const sun=new THREE.DirectionalLight('#ffd29a',3.4);sun.castShadow=true;
 sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0005;sun.shadow.normalBias=0.02;scene.add(sun,sun.target);
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.95;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.42;U.uTeal.value=0.04;
+renderer.toneMappingExposure=1.42;U.uSat.value=1.2;U.uCon.value=1.22;U.uWarm.value=0.07;U.uVig.value=0.42;U.uTeal.value=0.04;
 post.bloomPass.threshold=0.92;post.bloomPass.strength=0.3;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -96,12 +96,12 @@ function mesh(geo,material,x=0,y=0,z=0,parent=scene){const m=new THREE.Mesh(geo,
 const box=(w,h,d,material,x,y,z,parent)=>mesh(new THREE.BoxGeometry(w,h,d),material,x,y,z,parent);
 const cyl=(r1,r2,h,material,x,y,z,parent,seg=16)=>mesh(new THREE.CylinderGeometry(r1,r2,h,seg),material,x,y,z,parent);
 const sph=(r,material,x,y,z,parent)=>mesh(new THREE.SphereGeometry(r,18,13),material,x,y,z,parent);
-{const skyTex=canvasTex(64,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#0d2c3c');gr.addColorStop(0.45,'#1d4a5a');gr.addColorStop(0.78,'#6a7a62');gr.addColorStop(1,'#e8b878');g.fillStyle=gr;g.fillRect(0,0,w,h)});
+{const skyTex=canvasTex(64,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#1d5a74');gr.addColorStop(0.45,'#2e7a8e');gr.addColorStop(0.78,'#9aa87e');gr.addColorStop(1,'#e8b878');g.fillStyle=gr;g.fillRect(0,0,w,h)});
  const sky=new THREE.Mesh(new THREE.SphereGeometry(180,24,16),new THREE.MeshBasicMaterial({map:skyTex,side:THREE.BackSide,fog:false}));sky.position.y=10;scene.add(sky);
  const sunBall=sph(3,new THREE.MeshBasicMaterial({color:'#ffe9b8',fog:false}),-48,26,-95,scene);sunBall.castShadow=false;}
 // ---- Scaly-foot snail world (ref: Chrysomallon Longqi photo) ----
 const ANIM=[];
-const texRock=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#4a423c';g.fillRect(0,0,w,h);
+const texRock=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#6e6154';g.fillRect(0,0,w,h);
  for(let i=0;i<260;i++){g.fillStyle=['#5c5248','#3a332e','#6e5a42','#2e2a26'][i%4];
   g.beginPath();g.ellipse(rnd()*w,rnd()*h,14+rnd()*46,10+rnd()*30,rnd()*3,0,7);g.fill()}
  for(let i=0;i<1600;i++){g.fillStyle=['rgba(200,150,90,.5)','rgba(20,18,16,.6)','rgba(240,220,190,.35)'][i%3];g.fillRect(rnd()*w,rnd()*h,3,2)}},10,10);
@@ -115,10 +115,10 @@ const texLab=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#7d9aa0';g.fillRect(0,0,w,
  for(let i=0;i<1200;i++){g.fillStyle='rgba(220,240,240,.25)';g.fillRect(rnd()*w,rnd()*h,3,2)}},8,8);
 M.rockFloor=mat('#ffffff',1,0,texRock);M.shellTex=mat('#ffffff',0.55,0.35,texShell);M.lab=mat('#ffffff',0.7,0.1,texLab);
 M.basalt=mat('#3a332e',1);M.basalt2=mat('#52463a',1);M.rust=mat('#9a5a28',0.9,0.15);M.rust2=mat('#c97e3a',0.85,0.2);
-M.scaleA=mat('#8a6428',0.5,0.55);M.scaleB=mat('#c9973a',0.45,0.6);M.scaleC=mat('#4a3820',0.55,0.5);
+M.scaleA=mat('#a87c34',0.45,0.55);M.scaleB=mat('#e0aa44',0.4,0.6);M.scaleC=mat('#6e5226',0.5,0.5);
 M.scalePale=mat('#e8dcc0',0.8,0.02);M.foot=mat('#a87c4a',0.75);M.sole=mat('#e8d8b8',0.85);
 M.eye=mat('#14100e',0.3,0.2);M.worm=mat('#f0e8da',0.8);M.wormTip=mat('#d8232a',0.6);
-M.mussel=mat('#2e3a4a',0.5,0.3);M.crab=mat('#e8e2d4',0.7);
+M.mussel=mat('#2e3a4a',0.5,0.3);M.crab=mat('#b8a888',0.7);
 M.smoke=new THREE.MeshStandardMaterial({color:'#2a2a2e',roughness:1,transparent:true,opacity:0.55});
 M.glow=new THREE.MeshStandardMaterial({color:'#ffca6a',emissive:'#ff7a1e',emissiveIntensity:2.2,roughness:0.4});
 M.bacteria=new THREE.MeshStandardMaterial({color:'#b8f0c8',emissive:'#3ac86a',emissiveIntensity:1.6,roughness:0.4});
@@ -141,7 +141,7 @@ function makeSmoker(parent,x,z,s=1,phase=0){const g=new THREE.Group();g.position
  ANIM.push(t=>{puffs.forEach(p=>{const u=(t*0.16+p.ph+phase)%1;p.m.position.set(p.dx*u*2.2,4.55+u*3.4,(rnd()-0.5)*0.02);p.m.scale.setScalar(0.7+u*1.9);p.m.material.opacity=0.6*(1-u)})});
  return g}
 function ventDecor(parent){ // distant chimneys, rocks, tube worms, mussels, crabs, marine snow
- for(let i=0;i<6;i++){const m=mesh(new THREE.ConeGeometry(3.5+rnd()*3,6+rnd()*5,7),M.basalt,-26+i*10.5,2.2,-26-rnd()*6,parent);m.castShadow=false}
+ for(let i=0;i<6;i++){const m=mesh(new THREE.ConeGeometry(2.2+rnd()*1.8,6+rnd()*5,7),mat('#2e3a42',1),-26+i*10.5,2.2,-26-rnd()*6,parent);m.castShadow=false}
  for(let i=0;i<14;i++){const x=-8+i*1.25+(rnd()-0.5),z=-1.7-rnd()*3.8;
   const rock=mesh(new THREE.IcosahedronGeometry(0.3+rnd()*0.45,0),i%2?M.basalt:M.basalt2,x,0.17,z,parent);rock.scale.y=0.62;rock.rotation.set(rnd()*3,rnd()*3,rnd()*3);
   if(i%3===0)for(let k=0;k<7;k++){const wx=x+(rnd()-0.5)*0.8,wz=z+(rnd()-0.5)*0.6,wh=0.5+rnd()*0.55;
@@ -162,18 +162,18 @@ function ventDecor(parent){ // distant chimneys, rocks, tube worms, mussels, cra
 }
 // Snail facing +x. Globose dark shell gold streaks, foot covered in overlapping sclerites (ref photo).
 function makeSnail(parent,x,y,z,ry,s=1,pale=false,phase=0){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;g.scale.setScalar(s);parent.add(g);
- const foot=sph(0.85,pale?M.scalePale:M.foot,0,0.42,0,g);foot.scale.set(1.85,0.62,0.92);
+ const foot=sph(0.85,pale?M.scalePale:M.foot,0,0.42,0,g);foot.scale.set(2.05,0.66,1.0);
  const sole=sph(0.8,M.sole,0,0.14,0,g);sole.scale.set(1.9,0.3,0.95);
  // sclerite plates: rows both sides, overlapping, tips pointing back-down
  const cols=pale?[M.scalePale,M.sole,M.scalePale]:[M.scaleA,M.scaleB,M.scaleC,M.scaleB];
  for(const sd of[-1,1])for(let row=0;row<4;row++)for(let col=0;col<13;col++){
   const px=1.25-col*0.21+(row%2)*0.09,py=0.78-row*0.17,pz=sd*(0.52+row*0.13);
-  const pl=mesh(new THREE.ConeGeometry(0.13,0.42,7),cols[(col+row)%cols.length],px,py,pz,g);
+  const pl=mesh(new THREE.ConeGeometry(0.19,0.6,7),cols[(col+row)%cols.length],px,py,pz,g);
   pl.scale.set(1,1,0.42);pl.rotation.z=1.15;pl.rotation.x=sd*0.55;}
- for(let col=0;col<11;col++){const pl=mesh(new THREE.ConeGeometry(0.13,0.44,7),cols[col%cols.length],1.05-col*0.22,0.92,0,g);
+ for(let col=0;col<11;col++){const pl=mesh(new THREE.ConeGeometry(0.19,0.62,7),cols[col%cols.length],1.05-col*0.22,0.95,0,g);
   pl.scale.set(1,1,0.5);pl.rotation.z=1.25}
  // shell: globose, dark with gold streaks (pale at Solitaire), spire whorls
- const shell=sph(0.95,pale?M.scalePale:M.shellTex,-0.35,1.28,0,g);shell.scale.set(1.05,0.98,0.92);shell.rotation.z=0.28;
+ const shell=sph(0.82,pale?M.scalePale:M.shellTex,-0.55,1.32,0,g);shell.scale.set(1.02,0.95,0.9);shell.rotation.z=0.28;
  for(let i=0;i<3;i++){const wh=sph(0.42-i*0.1,pale?M.sole:M.shellTex,-0.95-i*0.24,1.72+i*0.13,0,g);wh.scale.set(1,0.85,0.85)}
  const lip=mesh(new THREE.TorusGeometry(0.62,0.09,8,24),pale?M.sole:M.scaleC,0.32,1.02,0,g);lip.rotation.y=Math.PI/2-0.35;lip.scale.set(1,1.15,1);
  // head + tentacles at front
@@ -185,10 +185,10 @@ function makeSnail(parent,x,y,z,ry,s=1,pale=false,phase=0){const g=new THREE.Gro
 // SET A Kairei vent x0 — hook: giant armored snail + black smoker
 const setA=new THREE.Group();scene.add(setA);
 {groundRock(setA);ventDecor(setA);makeSmoker(setA,-3.4,-6.2,1.15,0);makeSmoker(setA,4.2,-7.5,0.85,0.4);
- makeSnail(setA,-0.5,0.02,-4.6,0.32,1.12,false,0.3);
+ makeSnail(setA,0.6,0.02,-4.8,0.32,1.25,false,0.3);
  makeSnail(setA,3.1,0.02,-3.1,-0.5,0.55,false,1.7);
- board('SCALY-FOOT SNAIL',-3.15,2.85,-3.9,0.32,0.8,setA,'REAL IRON ARMOR?');
- board('KAIREI VENT',3.15,2.8,-4.0,-0.3,0.8,setA,'FOUND 2001');}
+ board('SCALY-FOOT SNAIL',-2.65,2.85,-3.9,0.32,0.8,setA,'REAL IRON ARMOR?');
+ board('KAIREI VENT',2.65,2.8,-4.0,-0.3,0.8,setA,'FOUND 2001');}
 // SET B shell lab x-40 — three-layer cutaway model
 const setB=new THREE.Group();setB.position.x=-40;scene.add(setB);
 {const fl=mesh(new THREE.CircleGeometry(36,48),M.lab,0,-0.02,-4,setB);fl.rotation.x=-Math.PI/2;fl.castShadow=false;
@@ -198,8 +198,8 @@ const setB=new THREE.Group();setB.position.x=-40;scene.add(setB);
  cyl(0.09,0.13,0.8,M.dark,-0.5,1.42,-4.6,setB,10);
  const layers=[[1.05,M.shellTex,0],[0.88,mat('#d8b878',0.85),0.42],[0.7,M.white,0.8]];
  layers.forEach(([r,mt,dx],i)=>{const sh=sph(r,mt,-1.15+dx,2.62,-4.6,setB);sh.scale.set(0.72,1,0.92);sh.rotation.z=0.2});
- board('IRON SULFIDE',-3.15,3.1,-3.9,0.32,0.72,setB,'OUTER LAYER');
- board('ARAGONITE',3.15,3.1,-4.0,-0.3,0.72,setB,'INNER LAYER');
+ board('IRON SULFIDE',-2.65,3.1,-3.9,0.32,0.72,setB,'OUTER LAYER');
+ board('ARAGONITE',2.65,3.1,-4.0,-0.3,0.72,setB,'INNER LAYER');
  for(let i=0;i<3;i++){cyl(0.3,0.3,0.85,M.glass,1.9+i*0.85,1.5,-4.9,setB,14);
   sph(0.2,i%2?M.scaleB:M.rust2,1.9+i*0.85,1.3,-4.9,setB).scale.y=0.7;
   cyl(0.32,0.32,0.09,M.metal,1.9+i*0.85,1.96,-4.9,setB,14)}
@@ -211,18 +211,18 @@ const setC=new THREE.Group();setC.position.x=40;scene.add(setC);
  const heart=sph(0.34,M.heart,2.95,2.5,-4.9,setC);heart.scale.set(1,1.2,1);
  const bact=[];for(let i=0;i<22;i++){const b=sph(0.07+rnd()*0.06,M.bacteria,2.95+(rnd()-0.5)*1.5,1.55+(rnd()-0.5)*0.9,-4.9+(rnd()-0.5)*0.6,setC);b.castShadow=false;bact.push(b)}
  ANIM.push(t=>{heart.scale.setScalar(1+Math.sin(t*4.4)*0.13);bact.forEach((b,i)=>{b.position.y+=Math.sin(t*2.2+i)*0.0009})});
- board('300+ DEGREES',-3.15,2.9,-3.9,0.32,0.8,setC,'VENT FLUID ONLY');
- board('BACTERIA FARM',3.15,3.35,-4.0,-0.3,0.8,setC,'+ BIG HEART');}
+ board('300+ DEGREES',-2.65,2.9,-3.9,0.32,0.8,setC,'VENT FLUID ONLY');
+ board('BACTERIA FARM',2.65,3.35,-4.0,-0.3,0.8,setC,'+ BIG HEART');}
 // SET D Solitaire x+80 — pale unarmored vs dark armored, callback
 const setD=new THREE.Group();setD.position.x=80;scene.add(setD);
 {groundRock(setD);ventDecor(setD);makeSmoker(setD,4.3,-7.2,0.8,0.6);
  makeSnail(setD,-1.9,0.02,-4.4,0.38,0.95,true,0.9);
  makeSnail(setD,1.9,0.02,-4.6,-0.32,0.95,false,2.0);
- board('SOLITAIRE: PALE',-3.15,2.85,-3.9,0.32,0.8,setD,'LOW IRON, NO ARMOR');
- board('KAIREI: ARMORED',3.15,2.8,-4.0,-0.3,0.8,setD,'IRON SULFIDE SCALES');}
+ board('SOLITAIRE: PALE',-2.65,2.85,-3.9,0.32,0.8,setD,'LOW IRON, NO ARMOR');
+ board('KAIREI: ARMORED',2.65,2.8,-4.0,-0.3,0.8,setD,'IRON SULFIDE SCALES');}
 // held props — mitten at prop sides (real grip)
 const snailModel=new THREE.Group();scene.add(snailModel);snailModel.userData.hw=0.3;
-{const inner=makeSnail(snailModel,0,-0.55,0,0.5,0.34,false,0.5);}
+{const inner=makeSnail(snailModel,0,-0.42,0,0.9,0.25,false,0.5);}
 const magnet=new THREE.Group();scene.add(magnet);magnet.userData.hw=0.24;
 {const arc=mesh(new THREE.TorusGeometry(0.24,0.085,9,24,Math.PI),mat('#d8232a',0.45,0.3),0,0.05,0,magnet);
  for(const sd of[-1,1]){box(0.16,0.3,0.16,mat('#d8232a',0.45,0.3),sd*0.24,-0.12,0,magnet);
@@ -346,7 +346,7 @@ for(let li=0;li<34;li++){
    duo(off-1.05,0.2,off+1.1,-0.4,0.55,-0.8);
    place(nia,off+2.3,-1.1,-0.5);idle(nia,t);face(nia,'wide');
   }else{
-   duo(off-0.42+sway,0.55,off+0.95,-0.35,0.38,-0.55);
+   duo(off-0.12+sway,0.55,off+1.05,-0.35,0.38,-0.55);
    place(nia,off+2.05,-1.05,-0.5);idle(nia,t);face(nia,li%5===0?'wide':'calm');
   }
   idle(lina,t);idle(marco,t);
