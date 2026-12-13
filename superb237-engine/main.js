@@ -320,22 +320,96 @@ function duo(x1,z1,x2,z2,ry1,ry2){place(mara,x1,z1,ry1);place(theo,x2,z2,ry2)}
 const CARDS=[["SWALLOWS 99.95% LIGHT?!", 285, 58, "#ffe36b"], ["JUST A BLACK BIRD?!", 285, 64, "#ffffff"], ["SUPER-BLACK FEATHERS!", 285, 60, "#7ff2e2"], ["SUPERB BIRD-OF-PARADISE!", 285, 54, "#ffe36b"], ["SHADOW WITH A BLUE BIB?!", 285, 56, "#ffffff"], ["FEMALE ON THE LOG!", 285, 64, "#7ff2e2"], ["CAPE INTO AN OVAL!", 285, 64, "#ffe36b"], ["FLOATING SMILEY FACE?!", 285, 58, "#ffffff"], ["BLUE-GREEN GLOW!", 285, 72, "#7ff2e2"], ["HOPS, SNAPS, CLICKS!", 285, 64, "#ffe36b"], ["SHE IS UNIMPRESSED!", 285, 64, "#ffffff"], ["SHE CHOOSES!", 285, 84, "#7ff2e2"], ["FIVE SPECIES MEASURED!", 285, 58, "#ffe36b"], ["DARKNESS RULER?!", 285, 72, "#ffffff"], ["0.05 TO 0.31 PERCENT!", 285, 58, "#7ff2e2"], ["10-100x MORE REFLECTIVE!", 285, 52, "#ffe36b"], ["A LIGHT TRAP!", 285, 84, "#ffffff"], ["TILTED BARBULES!", 285, 72, "#7ff2e2"], ["BOUNCE AND ABSORB!", 285, 64, "#ffe36b"], ["FOREST OF BLACK HOLES?!", 285, 56, "#ffffff"], ["STRUCTURE TRAPS LIGHT!", 285, 58, "#7ff2e2"], ["BLUE NOT BRIGHTER!", 285, 64, "#ffe36b"], ["OPTICAL ILLUSION!", 285, 72, "#ffffff"], ["DARKEST FROM HER VIEW!", 285, 56, "#7ff2e2"], ["EVERY SPECIES DIFFERS!", 285, 58, "#ffe36b"], ["FAMOUS PLUMES?!", 285, 76, "#ffffff"], ["DEEP CULTURAL VALUE!", 285, 60, "#7ff2e2"], ["PLUME TRADE, 1900s!", 285, 64, "#ffe36b"], ["HATS DID THAT?!", 285, 80, "#ffffff"], ["BANS + PROTECTION!", 285, 64, "#7ff2e2"], ["FOREST MUST STAND!", 285, 68, "#ffe36b"], ["PROTECT THE SHOW!", 285, 72, "#ffffff"], ["SHADOW DANCING!", 285, 80, "#7ff2e2"], ["STILL UNBELIEVABLE!", 285, 64, "#ffe36b"], ["LOOK FOR THE BLUE SMILE!", 285, 54, "#ffffff"], ["LIGHT-SWALLOWING DANCER!", 285, 54, "#7ff2e2"]];
 const OFFS=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 80, 80, 80, 80, 80, 80, 120, 120, 120, 120, 120, 120]
 const TYPES=["hero", "whip", "snap", "crane", "ots", "dolly", "hero", "whip", "ots", "crane", "hero", "snap", "dolly", "whip", "hero", "snap", "whip", "snap", "crane", "hero", "ots", "crane", "whip", "hero", "ots", "whip", "hero", "crane", "ots", "hero", "crane", "whip", "dolly", "crane", "hero", "crane"]
-for(let li=0;li<36;li++){const off=OFFS[li],type=TYPES[li];
- shot(li,t=>{hideAll();const sp=SPEAKER[li];
-  duo(off-0.95,0.45,off+1.1,-0.35,0.1,-0.16);idle(mara,t);idle(theo,t);if(off===120||off===80){place(guide,off-3.4,0.25,0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
+
+// ===== ANTI-MONOTON 14 Des 2026 (Kondo 03:41, skill poin 15) =====
+// Akar lama: duo posisi sama tiap shot + dialogueFrame menarik semua ke medium sama.
+// Baru: 10 mode kamera bicara + 6 mode fokus-hewan (narator), zona sub-lokasi bergilir
+// (kiri/tengah/kanan x 4 set habitat), karakter jalan/berbalik/menunjuk, hewan ECU/insert/wide.
+const ANIMALF={0:V(-1.5,2.6,-4.5),40:V(-3.7,2.4,-4.35),80:V(-3.1,2.5,-4.5),120:V(-0.6,2.6,-4.5)};
+const ZONES=[-3.1,0.1,3.1,-1.7,1.8,-2.4,2.5,0.0];
+function walkClip(c,t){SR.clipAt(c,'walk',t*1.35+c.phase*3)}
+for(let li=0;li<36;li++){const off=OFFS[li];
+ shot(li,t=>{hideAll();const sp=SPEAKER[li];const u=prog(t,li);
+  const A=ANIMALF[off].clone();A.x+=off;
+  const zx=off+ZONES[li%ZONES.length];
+  const S=sp==='theo'?theo:mara;
+  window.__keepWide=false;
+  let mode='';
+  const narr=sp==='narr';
+  const nm=Math.floor(li/4)%6, sm=li%10;
+  let ax=zx-0.95,az=0.45,ary=0.12,bx=zx+1.1,bz=-0.35,bry=-0.18,walkA=false,walkB=false,props=true;
+  if(li===0){mode='HOOK hero-low hewan di belakang';
+    duo(off-0.7,0.7,off+1.25,-0.5,0.08,-0.2);camHero(t,li,V(off-0.15,0.82,5.0),V(off-0.2,0.95,4.35),V(off+0.05,1.75,-1.6),V(off+0.1,1.85,-1.9));}
+  else if(li===35){mode='CTA crane-wide kerumunan melambai';window.__keepWide=true;
+    duo(off-1.2,0.3,off+1.2,-0.2,0.1,-0.12);
+    crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');wave(c,t+i*0.22)});
+    place(guide,off+2.9,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4);
+    camCrane(t,li,V(off+0.4,4.6,9.0),V(off,3.0,7.2),V(off+0.2,1.5,-2.6),V(off+0.3,1.5,-3.0));}
+  else if(narr&&nm===0){mode='ECU hewan insert';window.__keepWide=true;props=false;
+    duo(A.x-2.6,-0.6,A.x+2.7,-0.9,2.75,-2.75);
+    camSnap(t,li,V(A.x+1.9,A.y+0.7,A.z+4.4),V(A.x+1.25,A.y+0.35,A.z+3.1),A.clone(),A.clone());}
+  else if(narr&&nm===1){mode='WIDE habitat crane tinggi';window.__keepWide=true;walkA=walkB=true;props=false;
+    ax=zx-2.2+(u-0.5)*2.4;az=-0.8;ary=1.35;bx=zx+2.3-(u-0.5)*2.4;bz=-1.5;bry=-1.35;
+    duo(ax,az,bx,bz,ary,bry);
+    camCrane(t,li,V(off-1.5,7.2,9.5),V(off+0.8,5.6,8.2),V(off+0.2,1.2,-3.4),V(off+0.3,1.3,-3.8));}
+  else if(narr&&nm===2){mode='INSERT tanah rendah kaki-cakar-paruh';window.__keepWide=true;props=false;
+    duo(A.x-3.0,0.2,A.x+3.1,-0.3,2.6,-2.6);
+    const low=V(A.x,Math.max(0.45,A.y-1.15),A.z);
+    camHero(t,li,V(A.x-2.3,0.38,A.z+4.6),V(A.x-1.7,0.5,A.z+3.6),low,low.clone());}
+  else if(narr&&nm===3){mode='OTS punggung duo ke hewan';window.__keepWide=true;props=false;
+    duo(A.x-1.15,1.15,A.x+1.2,0.95,Math.PI-0.25,Math.PI+0.25);
+    camOTS(t,li,V(A.x+0.3,2.15,3.6),V(A.x+0.15,2.0,2.9),A.clone(),A.clone());}
+  else if(narr&&nm===4){mode='TOP crane turun hewan+duo';window.__keepWide=true;walkA=true;props=false;
+    ax=zx-1.6+(u-0.5)*2.0;az=-1.2;ary=1.2;bx=zx+1.7;bz=-0.4;bry=-0.5;
+    duo(ax,az,bx,bz,ary,bry);
+    camCrane(t,li,V(off+0.6,9.0,2.2),V(off+0.3,7.0,3.4),V(A.x*0.4+off*0.6,0.8,-2.8),V(A.x*0.4+off*0.6,0.9,-3.1));}
+  else if(narr){mode='SIDE tracking hewan profil';window.__keepWide=true;walkA=walkB=true;props=false;
+    ax=zx-2.4+(u-0.5)*2.6;az=-1.9;ary=1.45;bx=zx+2.5-(u-0.5)*2.6;bz=-2.3;bry=-1.45;
+    duo(ax,az,bx,bz,ary,bry);
+    camWhip(t,li,V(A.x+6.2,A.y+0.5,A.z+1.6),V(A.x+5.4,A.y+0.3,A.z+2.4),A.clone(),A.clone());}
+  else if(sm===0){mode='hero-low zona';duo(ax,az,bx,bz,ary,bry);
+    camHero(t,li,V(zx-0.1,0.85,5.4),V(zx-0.15,1.0,4.65),V(zx+0.1,1.9,-2.0),V(zx+0.12,2.0,-2.3));}
+  else if(sm===1){mode='side profil dua arah';window.__keepWide=true;props=false;
+    ax=zx-1.9;az=-0.7;ary=1.05;bx=zx+1.9;bz=-0.9;bry=-1.05;duo(ax,az,bx,bz,ary,bry);
+    camOTS(t,li,V(zx+5.9,1.75,2.6),V(zx+5.2,1.65,2.0),V(zx,1.45,-1.1),V(zx,1.5,-1.3));}
+  else if(sm===2){mode='OTS non-pembicara ke hewan';window.__keepWide=true;
+    const sx=sp==='mara'?zx-0.6:zx+0.7;
+    duo(zx-0.6,0.35,zx+0.85,-0.55,sp==='mara'?0.35:Math.PI-0.3,sp==='theo'?-0.35:Math.PI+0.3);
+    camOTS(t,li,V(sx+(sp==='mara'?-2.5:2.5),1.85,3.3),V(sx+(sp==='mara'?-2.1:2.1),1.75,2.7),V(A.x*0.55+sx*0.45,1.9,-2.6),V(A.x*0.55+sx*0.45,1.95,-2.9));}
+  else if(sm===3){mode='crane tinggi duo berjalan berpisah';window.__keepWide=true;walkA=walkB=true;props=false;
+    ax=zx-1.4-(u-0.5)*2.2;az=-0.5;ary=-1.25;bx=zx+1.5+(u-0.5)*2.2;bz=-1.1;bry=1.25;duo(ax,az,bx,bz,ary,bry);
+    camCrane(t,li,V(zx+0.6,6.4,8.6),V(zx+0.2,4.8,7.2),V(zx+0.2,1.1,-2.8),V(zx+0.3,1.2,-3.2));}
+  else if(sm===4){mode='ground-low mendongak';duo(ax,az-0.4,bx,bz-0.4,ary,bry);
+    camHero(t,li,V(zx+1.6,0.32,4.9),V(zx+1.25,0.45,4.1),V(zx+0.1,2.15,-2.2),V(zx+0.1,2.25,-2.5));}
+  else if(sm===5){mode='ECU pembicara kiri hewan blur';props=false;
+    const sx=sp==='mara'?zx-0.9:zx+1.05,sz=sp==='mara'?0.45:-0.35;
+    duo(ax,az,bx,bz,ary,bry);
+    camSnap(t,li,V(sx-1.55,1.95,sz+3.5),V(sx-1.25,1.85,sz+2.8),V(sx+0.25,1.72,sz-0.6),V(sx+0.28,1.76,sz-0.8));}
+  else if(sm===6){mode='dutch-close pembicara kanan';props=false;
+    const sx=sp==='mara'?zx-0.9:zx+1.05,sz=sp==='mara'?0.45:-0.35;
+    duo(ax,az,bx,bz,ary,bry);
+    camDollyZoom(t,li,V(sx+1.7,1.35,sz+3.1),V(sx+2.15,1.55,sz+4.0),V(sx-0.15,1.62,sz-0.7),V(sx-0.2,1.66,sz-0.9));}
+  else if(sm===7){mode='wide duo jalan mendekat kamera';window.__keepWide=true;walkA=walkB=true;props=false;
+    ax=zx-1.15;az=-1.7+u*2.1;ary=0.22;bx=zx+1.25;bz=-2.0+u*2.1;bry=-0.22;duo(ax,az,bx,bz,ary,bry);
+    camCrane(t,li,V(zx-0.8,3.4,8.8),V(zx-0.4,2.7,7.6),V(zx+0.15,1.25,-1.6),V(zx+0.2,1.35,-1.9));}
+  else if(sm===8){mode='reverse dari sisi hewan';window.__keepWide=true;
+    duo(ax,az,bx,bz,ary+0.35,bry-0.35);
+    const cx=A.x+(A.x>off?-2.6:2.6);
+    camOTS(t,li,V(cx,A.y+0.55,A.z+3.0),V(cx*0.96+off*0.04,A.y+0.4,A.z+2.5),V(zx+0.1,1.55,0.2),V(zx+0.1,1.6,0.0));}
+  else{mode='whip hewan ke reaksi duo';props=false;
+    duo(ax,az,bx,bz,ary,bry);
+    camWhip(t,li,V(A.x-1.2,A.y+0.4,A.z+4.2),V(zx+2.4,1.65,4.0),A.clone(),V(zx-0.7,1.55,-0.9));}
+  if(walkA)walkClip(mara,t);else idle(mara,t);
+  if(walkB)walkClip(theo,t);else idle(theo,t);
+  if((off===120||off===80)&&li!==35&&li%3===0){place(guide,zx-3.3,0.25,0.5);idle(guide,t);face(guide,'calm');holdStick(guide)}
   face(mara,sp==='mara'?'grin':'wide');face(theo,sp==='theo'?'wide':'calm');
-  if(li===35){wave(mara,t);face(mara,'grin');face(theo,'grin')}else{pointAt(mara,V(off+0.4,2.2,-4.5));}
-  holdPanel(mara);if(li!==35)holdMagnifier(theo);
-  if(li===33||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
-  if(type==='hero')camHero(t,li,V(off-0.1,0.95,5.4),V(off-0.12,1.08,4.7),V(off+0.1,1.95,-2),V(off+0.12,2.05,-2.3));
-  else if(type==='ots')camOTS(t,li,V(off+2.1,1.6,2.9),V(off+1.85,1.55,2.25),V(off-0.5,1.5,-2.2),V(off-0.55,1.55,-2.5));
-  else if(type==='snap')camSnap(t,li,V(off+1.0,2.5,5.8),V(off+0.7,2.35,4.4),V(off+0.3,2.7,-3.2),V(off+0.32,2.75,-3.5));
-  else if(type==='crane')camCrane(t,li,V(off+0.5,4.2,8.2),V(off+0.1,2.7,6.1),V(off+0.3,1.65,-3.2),V(off+0.4,1.6,-3.6));
-  else if(type==='whip')camWhip(t,li,V(off-2.7,1.6,4.1),V(off+2.1,1.6,3.9),V(off-1.1,1.5,-1.4),V(off+0.8,1.5,-1.4));
-  else camDollyZoom(t,li,V(off+1.9,1.45,2.9),V(off+2.5,1.6,4.4),V(off,1.4,-1.6),V(off-0.1,1.45,-1.8));
-  shadowR=type==='crane'?16:11;
+  if(li===35){wave(mara,t);face(mara,'grin');face(theo,'grin')}
+  else if(props){pointAt(mara,A);holdPanel(mara);holdMagnifier(theo)}
+  else if(!walkA&&!walkB){pointAt(S,A)}
+  shadowR=(mode.includes('WIDE')||mode.includes('crane')||mode.includes('TOP'))?17:11;
   if(sp==='theo')bangAt=headC(theo).add(V(0.32,0.55,0));
-  cardAt=CARDS[li];});}
+  cardAt=CARDS[li];window.__shotMode=mode;});}
+
 const out2=document.createElement('canvas');out2.width=WW;out2.height=HH;const og=out2.getContext('2d');
 const backOut=x=>{x=clamp(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 const ALLW=FL.flatMap(l=>l.words);
@@ -363,7 +437,7 @@ function dialogueFrame(t){const li=lineAt(t),sp=SPEAKER[li],c=CHARMAP[sp];window
  // with how far the shot camera is from dialogue distance. No snap. (pola svalbard-vault)
  const excess=clamp((dist-dNeed*0.75)/(dNeed*0.35));
  const edge=clamp((Math.abs(hn0.x)-0.42)/0.3);
- const w=eio(clamp(prog(t,li)/0.22))*clamp(Math.max(excess,edge))*0.92;
+ const w=eio(clamp(prog(t,li)/0.22))*clamp(Math.max(excess,edge))*0.92*(window.__keepWide?0.15:1); // anti-monoton
  const need=w>0.02;
  if(need){const pos=head.clone().addScaledVector(dir,Math.min(dist,dNeed));pos.y=Math.max(pos.y,head.y-0.55);
   const upper=head.clone();upper.y-=0.30;look(vl(cam0,pos,w),vl(focus,upper,w),fov,(window.__cam&&window.__cam.roll)||0)}
