@@ -157,7 +157,7 @@ function komodo(parent,x,y,z,s=1,ry=0,juv=false){const g=new THREE.Group();g.pos
  const snout=sph(0.27,MM.snout,0,0.76,1.88,g);snout.scale.set(0.82,0.62,1.05);
  const jaw=sph(0.26,MM.belly,0,0.6,1.82,g);jaw.scale.set(0.74,0.4,1.1);
  const mouthLine=box(0.4,0.025,0.55,MM.mouth,0,0.7,1.88,g);mouthLine.castShadow=false;
- for(let i=0;i<7;i++){for(const sd of[-1,1]){const tooth=cyl(0.001,0.022,0.11,MM.ivory,sd*0.2,0.63,1.62+i*0.1,g,5);tooth.rotation.x=0.25;tooth.castShadow=false}}
+ for(let i=0;i<7;i++){for(const sd of[-1,1]){const tooth=cyl(0.001,0.018,0.07,MM.ivory,sd*0.2,0.63,1.62+i*0.1,g,5);tooth.rotation.x=0.25;tooth.castShadow=false}}
  for(const sd of[-1,1]){const nostril=sph(0.04,MM.black,sd*0.11,0.88,2.1,g);nostril.castShadow=false;
   const brow=sph(0.11,MM.skin2,sd*0.22,1.02,1.58,g);brow.scale.set(0.8,0.5,1.1);brow.castShadow=false;
   const eye=sph(0.055,MM.black,sd*0.24,0.98,1.66,g);eye.castShadow=false;
@@ -365,7 +365,7 @@ function render(t){
  for(const b of bobLeaves)b.g.position.y=b.y+Math.sin(t*1.25+b.ph)*0.045;
  for(const b of beetles){b.g.position.x=b.x+Math.sin(t*1.7+b.ph)*0.34;b.g.position.y=b.y+Math.sin(t*6.5+b.ph)*0.09;b.g.position.z=b.z+Math.cos(t*1.35+b.ph)*0.22;b.g.rotation.y=Math.sin(t*1.7+b.ph)*0.65;b.g.rotation.z=Math.sin(t*6.5+b.ph)*0.08}
  for(const r of ripples){const k=1+0.05*Math.sin(t*1.6+r.ph);r.rip.scale.set(k,k,1);r.rip.material.opacity=0.26+0.14*Math.sin(t*1.6+r.ph)}
- for(const h of heatBalls){const u=((t*0.22+h.ph)%1);h.hb.position.y=h.y+u*1.5;h.hb.position.x=h.x+Math.sin(t*2.4+h.ph)*0.16;const sc=0.75+u*0.9;h.hb.scale.set(sc,sc*1.25,sc);h.hb.material.opacity=0.4}
+ for(const h of heatBalls){const u=((t*0.22+h.ph)%1);h.hb.position.y=h.y+u*1.5;h.hb.position.x=h.x+Math.sin(t*2.4+h.ph)*0.16;const sc=0.75+u*0.9;h.hb.scale.set(sc,sc*1.25,sc);h.hb.material.opacity=0.06}
 
  const f=focus.clone();const texel=(2*shadowR)/4096;f.x=Math.round(f.x/texel)*texel;f.y=Math.round(f.y/texel)*texel;f.z=Math.round(f.z/texel)*texel; // texel snap: shadow edges must not crawl
  sun.target.position.copy(f);sun.position.copy(f).addScaledVector(SUNDIR,55);
