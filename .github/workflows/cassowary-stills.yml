@@ -1,0 +1,25 @@
+name: Probe Cassowary Stills 238
+on:
+  workflow_dispatch:
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: cassowary-engine/package-lock.json
+      - name: Install + stills
+        working-directory: cassowary-engine
+        run: |
+          npm ci --no-audit --no-fund
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          timeout 1200 node render.cjs out/still.mp4 540 960 30 1.23 3.61 6.19 9.14 12.00 14.49 17.22 19.99 22.38 25.09 27.78 30.10 32.66 35.41 37.92 40.57 43.15 45.79 48.97 52.16 54.97 57.59 60.29 62.85 65.66 68.40 70.89 73.41 76.00 78.92 82.08 84.99 87.79 90.78 93.62 96.54
+          ls -lh out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cassowary-stills
+          path: cassowary-engine/out/still-*.jpg
+          retention-days: 2
