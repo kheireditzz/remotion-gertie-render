@@ -114,14 +114,14 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 // ===== Video 246 sets ref ref-photos/: snow leopard abu-asap/krem, roset gelap, telinga bulat kecil punggung gelap, dada putih, ekor sangat panjang tebal cincin gelap, kaki lebar berbulu =====
-const texFur=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#c9c2b2';g.fillRect(0,0,w,h);
+const texFur=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#b5ac9c';g.fillRect(0,0,w,h);
  for(let i=0;i<2400;i++){g.fillStyle=['#d8d2c2','#b8b0a0','#e4ded0','#a89e8c'][i%4];g.globalAlpha=0.55;
   g.fillRect(rnd()*w,rnd()*h,3+rnd()*4,8+rnd()*16)}g.globalAlpha=1;
- for(let i=0;i<150;i++){const x=rnd()*w,y=rnd()*h,r=9+rnd()*16;g.strokeStyle='#3c3630';g.lineWidth=4+rnd()*4;g.globalAlpha=0.85;
+ for(let i=0;i<190;i++){const x=rnd()*w,y=rnd()*h,r=13+rnd()*20;g.strokeStyle='#2e2a24';g.lineWidth=7+rnd()*6;g.globalAlpha=0.95;
   g.beginPath();g.arc(x,y,r,rnd()*3,rnd()*3+3.6);g.stroke();
   g.fillStyle='#4a4238';g.beginPath();g.arc(x+(rnd()-0.5)*r,y+(rnd()-0.5)*r,2.5+rnd()*3,0,7);g.fill()}g.globalAlpha=1},2,2);
-const texGround=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#8a7e6c';g.fillRect(0,0,w,h);
- for(let i=0;i<2600;i++){g.fillStyle=['#9a8e7a','#7a6e5c','#a89a84','#6e7a5e','#b8ac96'][i%5];g.globalAlpha=0.6;
+const texGround=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#776c5c';g.fillRect(0,0,w,h);
+ for(let i=0;i<2600;i++){g.fillStyle=['#877b68','#6a6052','#968a76','#5e6a52','#a29884'][i%5];g.globalAlpha=0.6;
   g.fillRect(rnd()*w,rnd()*h,5+rnd()*14,4+rnd()*9)}g.globalAlpha=1},8,8);
 const texRock=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#7e7668';g.fillRect(0,0,w,h);
  for(let i=0;i<1800;i++){g.fillStyle=['#8e8676','#6c6456','#9c9484','#5c5548'][i%4];g.globalAlpha=0.6;
@@ -143,9 +143,9 @@ const texTusk=canvasTex(512,384,(g,w,h)=>{g.fillStyle='#f6ead2';g.fillRect(0,0,w
  g.fillStyle='#144a6a';g.font='54px Anton, sans-serif';g.textAlign='center';g.fillText('NO ROAR!',256,58);
  g.fillStyle='#3a2e26';g.font='40px Anton, sans-serif';g.fillText('CHUFF + YOWL',256,352)});
 const MM={fur:mat('#ffffff',0.96,0,texFur),fur2:mat('#b0a894',0.96),cream:mat('#ece6d8',0.96),dark:mat('#332e28',0.9),
- nose:mat('#8a5a52',0.55),black:mat('#14100c',0.4),eye:mat('#8fae8a',0.35),pink:mat('#c86a7a',0.6),
+ nose:mat('#6e4a44',0.55),black:mat('#14100c',0.4),eye:mat('#8fae8a',0.35),pink:mat('#c86a7a',0.6),
  ground:mat('#ffffff',0.98,0,texGround),rock:mat('#ffffff',0.95,0,texRock),rock2:mat('#8a8274',0.95),
- snow:mat('#eef2f2',0.92),snow2:mat('#dfe8ea',0.95),peak:mat('#6e7a84',0.95),peak2:mat('#7e8a92',0.95),
+ snow:mat('#eef2f2',0.92),snow2:mat('#dfe8ea',0.95),peak:mat('#8a949c',0.95,0,texRock),peak2:mat('#9aa4ac',0.95,0,texRock),
  wood:mat('#6a4c30',0.92),wood2:mat('#8a6a44',0.9),leaf:mat('#2e5a42',0.95),leaf2:mat('#3e6e4e',0.95),scrub:mat('#5e7256',0.98),
  white:mat('#f2ecdc',0.85),stone:mat('#9a8e7a',0.95),roof:mat('#7a4c36',0.9),goat:mat('#d8d0be',0.96),goat2:mat('#8a7a62',0.96),
  ibex:mat('#8a7458',0.96),horn:mat('#5c4a34',0.8),gold:mat('#c9a227',0.35,0.7),steel:mat('#4a5258',0.4,0.75),red:mat('#c83a2e',0.6),
@@ -157,15 +157,15 @@ const bobLeaves=[],beetles=[],ripples=[],heatBalls=[];
 function snowLeopard(parent,x,y,z,s=1,ry=0){const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);g.rotation.y=ry;parent.add(g);
  const hips=sph(0.52,MM.fur,0,0.52,-0.28,g);hips.scale.set(0.95,0.95,1.05);
  const body=sph(0.5,MM.fur,0,0.78,0.12,g);body.scale.set(0.88,1.0,0.95);body.rotation.x=-0.18;
- const chest=sph(0.36,MM.cream,0,0.72,0.48,g);chest.scale.set(0.72,1.05,0.5);chest.castShadow=false;
+ const chest=sph(0.3,MM.cream,0,0.66,0.44,g);chest.scale.set(0.58,0.92,0.42);chest.castShadow=false;
  const head=sph(0.34,MM.fur,0,1.42,0.34,g);head.scale.set(0.95,0.88,0.88);
- const muzzle=sph(0.19,MM.cream,0,1.32,0.62,g);muzzle.scale.set(0.9,0.68,0.75);muzzle.castShadow=false;
- const nose=sph(0.06,MM.nose,0,1.4,0.78,g);nose.scale.set(1.25,0.75,0.6);nose.castShadow=false;
+ const muzzle=sph(0.15,MM.cream,0,1.31,0.6,g);muzzle.scale.set(0.95,0.62,0.7);muzzle.castShadow=false;
+ const nose=sph(0.045,MM.nose,0,1.38,0.73,g);nose.scale.set(1.3,0.7,0.55);nose.castShadow=false;
  const mouth=mesh(new THREE.TorusGeometry(0.07,0.012,8,20,Math.PI*0.8),MM.dark,0,1.27,0.76,g);
  mouth.rotation.z=Math.PI*1.1;mouth.castShadow=false;
- for(const sd of[-1,1]){const eye=sph(0.045,MM.eye,sd*0.15,1.5,0.62,g);eye.castShadow=false;
+ for(const sd of[-1,1]){const eye=sph(0.055,MM.eye,sd*0.15,1.5,0.62,g);eye.castShadow=false;
   const pup=sph(0.02,MM.black,sd*0.15,1.5,0.66,g);pup.scale.set(0.6,1.3,0.5);pup.castShadow=false;
-  const ear=sph(0.1,MM.fur2,sd*0.25,1.7,0.26,g);ear.scale.set(0.85,0.9,0.5);ear.rotation.z=sd*0.3;
+  const ear=sph(0.085,MM.fur2,sd*0.26,1.68,0.24,g);ear.scale.set(0.9,0.75,0.45);ear.rotation.z=sd*0.3;
   const earBack=sph(0.065,MM.dark,sd*0.26,1.71,0.3,g);earBack.scale.set(0.8,0.85,0.35);earBack.castShadow=false;
   const leg=cyl(0.11,0.13,0.78,MM.fur,sd*0.24,0.4,0.42,g,12);
   const paw=sph(0.16,MM.cream,sd*0.24,0.08,0.56,g);paw.scale.set(1.05,0.55,1.35);
@@ -174,8 +174,8 @@ function snowLeopard(parent,x,y,z,s=1,ry=0){const g=new THREE.Group();g.position
   const hpaw=sph(0.15,MM.cream,sd*0.44,0.08,0.18,g);hpaw.scale.set(1,0.55,1.5)}
  // ekor sangat panjang tebal: ruas bola melengkung dari belakang melingkari sisi ke depan
  for(let i=0;i<16;i++){const u=i/15,a=-0.4+u*2.5;
-  const tx=Math.sin(a)*0.95,tz=-0.55+u*1.35-Math.sin(u*Math.PI)*0.25,ty=0.14+Math.sin(u*Math.PI)*0.1;
-  const seg=sph(0.13-u*0.02,i%4===3?MM.dark:MM.fur,tx,ty,tz,g);seg.scale.set(1,0.85,1.25)}
+  const tx=0.8-u*1.65+Math.sin(u*Math.PI)*0.35,tz=-0.6+u*1.55,ty=0.15+Math.sin(u*Math.PI)*0.08;
+  const seg=sph(0.14-u*0.02,i%3===2?MM.dark:MM.fur,tx,ty,tz,g);seg.scale.set(1,0.85,1.25)}
  const sh=mesh(new THREE.CircleGeometry(0.85,28),new THREE.MeshBasicMaterial({color:'#2a2e2a',transparent:true,opacity:0.36,depthWrite:false}),0,0.02,0.05,g);
  sh.rotation.x=-Math.PI/2;sh.scale.set(1.05,1.3,1);sh.castShadow=false;
  bobLeaves.push({g,y,ph:rnd()*6.28});return g}
