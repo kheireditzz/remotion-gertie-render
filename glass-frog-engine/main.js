@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.92;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=1.0;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -120,7 +120,7 @@ const MM={leaf:mat('#ffffff',0.75,0,texLeaf),leaf2:mat('#4a9a3e',0.8),leaf3:mat(
  wood:mat('#7a4c28',0.9),wood2:mat('#96602f',0.9),steel:mat('#4a5258',0.4,0.75),
  black:mat('#17141a',0.6),white:mat('#f6f0e2',0.7),red:mat('#d92323',0.45),darkred:mat('#9e1420',0.5),
  cream:mat('#f0e6c8',0.8),gold:mat('#c9a227',0.35,0.7),yellow:mat('#f2cf2c',0.6),
- mirror:new THREE.MeshStandardMaterial({color:'#dfe8ea',roughness:0.12,metalness:0.85}),
+ mirror:new THREE.MeshStandardMaterial({color:'#e9f2ee',roughness:0.22,metalness:0.25,emissive:'#5a6a62',emissiveIntensity:0.35}),
  glass:new THREE.MeshStandardMaterial({color:'#cfeaf2',transparent:true,opacity:0.3,roughness:0.08}),
  drop:new THREE.MeshStandardMaterial({color:'#e8f6fa',transparent:true,opacity:0.55,roughness:0.1}),
  frogBody:new THREE.MeshStandardMaterial({color:'#62c84a',transparent:true,opacity:0.86,roughness:0.32}),
@@ -134,8 +134,8 @@ function glassFrog(parent,x,y,z,s=1,ry=0){const g=new THREE.Group();g.position.s
  const liver=sph(0.34,MM.mirror,0.3,0.34,0.55,g);liver.scale.set(1.25,0.85,0.55);liverSacs.push(liver);
  const gut=mesh(new THREE.TorusGeometry(0.24,0.075,10,28),MM.cream,-0.3,0.3,0.58,g);gut.rotation.x=0.25;
  const head=sph(0.58,MM.frogBody,0,1.28,0.12,g);head.scale.set(1.18,0.78,0.9);
- for(const sd of[-1,1]){const eye=sph(0.21,mat('#d8a838',0.3),sd*0.42,1.5,0.42,g);
-  const pup=sph(0.13,MM.black,sd*0.42,1.5,0.6,g);pup.scale.set(1.25,0.72,0.45);
+ for(const sd of[-1,1]){const eye=sph(0.26,mat('#d8a838',0.3),sd*0.44,1.52,0.42,g);
+  const pup=sph(0.16,MM.black,sd*0.44,1.52,0.64,g);pup.scale.set(1.25,0.72,0.45);
   const shine=sph(0.045,MM.white,sd*0.36,1.6,0.68,g);shine.castShadow=false}
  for(let i=0;i<16;i++){const sp=sph(0.045,MM.yellow,(rnd()-0.5)*1.3,0.75+rnd()*0.75,-0.55+rnd()*0.35,g);sp.castShadow=false}
  for(const sd of[-1,1]){
@@ -178,7 +178,7 @@ function forest(parent,night=false){box(32,0.5,17,MM.moss,0,-0.25,-2.5,parent);
    f.castShadow=false;drops.push({b:f,ph:rnd()*6.28,y:f.position.y})}}}
 // SET A x0 daun + sungai, frog besar perut bening
 const setA=new THREE.Group();scene.add(setA);
-{forest(setA);bigLeaf(setA,0.4,1.32,-4.9,1.12,0.06);glassFrog(setA,0.4,1.52,-4.75,1.22,0.05);
+{forest(setA);bigLeaf(setA,0.4,1.32,-4.9,1.12,0.06);glassFrog(setA,0.4,1.52,-4.55,1.38,0.05);
  board('GLASS FROG',-6.9,4.0,-3.8,0.2,0.95,setA,'HEART VISIBLE');board('HIDES ITS BLOOD',7.0,4.0,-3.8,-0.2,0.95,setA,'TO VANISH');
  board('SLEEPS ON A LEAF',0,6.7,-10.5,0,1.02,setA,'DAY SHIFT')}
 // SET B x+40 aliran sel darah ke hati
