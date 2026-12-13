@@ -178,7 +178,7 @@ function forest(parent,night=false){box(32,0.5,17,MM.moss,0,-0.25,-2.5,parent);
    f.castShadow=false;drops.push({b:f,ph:rnd()*6.28,y:f.position.y})}}}
 // SET A x0 daun + sungai, frog besar perut bening
 const setA=new THREE.Group();scene.add(setA);
-{forest(setA);bigLeaf(setA,0.4,1.32,-4.9,1.12,0.06);glassFrog(setA,0.4,1.52,-4.55,1.38,0.05);
+{forest(setA);bigLeaf(setA,0.4,1.32,-4.9,1.12,0.06);glassFrog(setA,1.05,1.52,-4.7,1.18,0.05);
  board('GLASS FROG',-6.9,4.0,-3.8,0.2,0.95,setA,'HEART VISIBLE');board('HIDES ITS BLOOD',7.0,4.0,-3.8,-0.2,0.95,setA,'TO VANISH');
  board('SLEEPS ON A LEAF',0,6.7,-10.5,0,1.02,setA,'DAY SHIFT')}
 // SET B x+40 aliran sel darah ke hati
@@ -220,7 +220,7 @@ const panel=new THREE.Group();scene.add(panel);let panelFace=null;
  box(1.24,0.94,0.06,MM.wood,0,0,-0.05,panel);
  for(const sx of[-0.52,0.52])cyl(0.035,0.035,0.3,MM.wood2,sx,-0.58,-0.02,panel,8)}
 function holdPanel(c){panel.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
- const P=c.root.position.clone().addScaledVector(f,0.52).addScaledVector(sd,0.62);P.y=0.92;
+ const P=c.root.position.clone().addScaledVector(f,0.52).addScaledVector(sd,0.45);P.y=0.92;
  panel.scale.setScalar(0.46);panel.position.copy(P);panel.rotation.set(0.05,c.root.rotation.y,0.05);
  arm(c,'Left',P.clone().add(V(0,-0.08,0)),dirW(c,1,-0.4,0.3))}
 // kaca pembesar digenggam Marco
@@ -229,7 +229,7 @@ const magnifier=new THREE.Group();scene.add(magnifier);
  const lens=cyl(0.32,0.32,0.03,MM.glass,0,0.18,0,magnifier,28);lens.rotation.x=Math.PI/2;lens.castShadow=false;
  const handle=cyl(0.045,0.055,0.62,MM.wood,0,-0.42,0,magnifier,10)}
 function holdMagnifier(c){magnifier.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
- const P=c.root.position.clone().addScaledVector(f,0.5).addScaledVector(sd,-0.34);P.y=1.22;
+ const P=c.root.position.clone().addScaledVector(f,0.42).addScaledVector(sd,-0.2);P.y=1.22;
  magnifier.scale.setScalar(0.72);magnifier.position.copy(P);magnifier.rotation.set(-0.1,c.root.rotation.y,-0.15);
  arm(c,'Right',P.clone().add(V(0,-0.34,0)),dirW(c,-1,-0.3,0.4))}
 // tongkat penunjuk peneliti ketiga
