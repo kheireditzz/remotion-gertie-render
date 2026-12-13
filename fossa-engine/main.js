@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=1.0;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=1.12;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -109,7 +109,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 // ===== Video 223 sets ref ref-photos/: pangolin sisik coklat tumpang-tindih, moncong pucat, ekor panjang, hutan =====
-const texFeather=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#6e4a30';g.fillRect(0,0,w,h);
+const texFeather=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#8a6544';g.fillRect(0,0,w,h);
  for(let i=0;i<2600;i++){g.strokeStyle=['#7d5638','#5a3a24','#8a6544','#4a2e1c'][i%4];g.globalAlpha=0.55;g.lineWidth=2;
   const x=rnd()*w,y=rnd()*h;g.beginPath();g.moveTo(x,y);g.lineTo(x+6-rnd()*12,y+16+rnd()*22);g.stroke()}g.globalAlpha=1},2,2);
 const texGround=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#4a5c34';g.fillRect(0,0,w,h);
@@ -210,9 +210,9 @@ function rainforest(parent){box(40,0.3,24,MM.ground,0,-0.16,-4,parent);
  bigTree(parent,-7.6,-8.6,1.25,0.03);bigTree(parent,7.8,-9.0,1.3,-0.03);bigTree(parent,0.4,-12.4,1.45,0.02);
  bigTree(parent,-12.5,-5.5,1.05,0.05);bigTree(parent,12.6,-5.8,1.08,-0.05);bigTree(parent,-4.4,-11.2,1.15,-0.02);bigTree(parent,4.8,-11.4,1.18,0.02);
  for(let i=0;i<16;i++){const fx=-11+rnd()*22,fz=0.8-rnd()*10.5;
-  for(let j=0;j<6;j++){const a=j/6*6.28,fr=cyl(0.02,0.045,1.0+rnd()*0.5,j%2?MM.fern:MM.pap2,fx+Math.cos(a)*0.32,0.42,fz+Math.sin(a)*0.32,parent,5);
+  for(let j=0;j<6;j++){const a=j/6*6.28,fr=cyl(0.016,0.036,0.65+rnd()*0.35,j%2?MM.fern:MM.pap2,fx+Math.cos(a)*0.32,0.42,fz+Math.sin(a)*0.32,parent,5);
    fr.rotation.z=Math.cos(a)*0.85;fr.rotation.x=-Math.sin(a)*0.85}}
- for(let i=0;i<110;i++){const t=cyl(0.012,0.03,0.55+rnd()*0.95,i%2?MM.pap2:MM.fern,-11.5+rnd()*23,0.34,1.0-rnd()*11.5,parent,5);t.rotation.z=(rnd()-0.5)*0.4}
+ for(let i=0;i<110;i++){const t=cyl(0.01,0.022,0.32+rnd()*0.45,i%2?MM.pap2:MM.fern,-11.5+rnd()*23,0.34,1.0-rnd()*11.5,parent,5);t.rotation.z=(rnd()-0.5)*0.4}
  for(let i=0;i<12;i++){const r=sph(0.24+rnd()*0.4,i%2?MM.rock:MM.rock2,-10.5+rnd()*21,0.13,-0.8-rnd()*9.5,parent);r.scale.y=0.62}
  for(const px of[-6.9,6.9]){cyl(0.06,0.07,2.4,MM.wood,px,1.2,0.9,parent,8);const la=sph(0.2,MM.lantern,px,2.55,0.9,parent);la.castShadow=false;
   mesh(new THREE.ConeGeometry(0.34,0.3,12),MM.dark,px,2.82,0.9,parent)}}
@@ -248,29 +248,29 @@ const setA=new THREE.Group();scene.add(setA);
 {rainforest(setA);
  const trunkA=cyl(0.5,0.78,8.2,MM.bark,-3.1,4.1,-4.6,setA,16);
  for(let i=0;i<5;i++){const a=i/5*6.28,root=box(0.24,1.9,1.3,MM.bark,-3.1+Math.cos(a)*0.85,0.7,-4.6+Math.sin(a)*0.85,setA);root.rotation.y=-a}
- branch(setA,2.6,3.15,-4.9,6.4,0.12,0.05);branch(setA,-1.2,5.3,-6.2,7.5,-0.08,-0.04);
- fossa(setA,-3.0,2.15,-3.75,1.18,0.35,'headfirst');
- lemur(setA,3.4,3.45,-4.75,1.05,-0.7,'branch');lemur(setA,0.9,3.4,-5.15,0.8,-0.4,'sit');
+ branch(setA,2.6,2.72,-4.5,6.4,0.12,0.05);branch(setA,-1.2,5.3,-6.2,7.5,-0.08,-0.04);
+ fossa(setA,-2.55,1.55,-3.55,1.42,0.35,'headfirst');
+ lemur(setA,3.2,3.0,-4.3,1.25,-0.7,'branch');lemur(setA,0.9,2.95,-4.7,0.95,-0.4,'sit');
  fossa(setA,5.9,0.55,-3.4,0.85,-0.85,'branch');
  board('NOT A CAT?!',-6.9,4.1,-3.8,0.2,0.95,setA,'RUNS DOWN HEADFIRST');board('FOSSA',7.1,4.1,-3.8,-0.2,0.95,setA,'MADAGASCAR HUNTER');
  board('FLEXIBLE ANKLES GRIP BARK',0,6.6,-10.6,0,1.05,setA,'HIND FEET TURN')}
 // SET B x+40 kanopi kejar lemur ankle/cakar
 const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 {rainforest(setB);
- branch(setB,-0.6,3.3,-4.8,8.6,0.06,0.03);branch(setB,1.4,5.15,-6.4,7.6,-0.1,-0.05);
+ branch(setB,-0.6,2.85,-4.45,8.6,0.06,0.03);branch(setB,1.4,5.15,-6.4,7.6,-0.1,-0.05);
  const trunkB=cyl(0.48,0.74,8.2,MM.bark,4.6,4.1,-5.2,setB,16);
- fossa(setB,-2.2,3.62,-4.65,1.22,1.35,'leap');
- lemur(setB,2.9,3.62,-4.8,1.05,1.15,'leap');lemur(setB,-5.2,3.6,-5.0,0.78,0.9,'branch');
+ fossa(setB,-2.2,3.15,-4.25,1.45,1.35,'leap');
+ lemur(setB,2.9,3.15,-4.4,1.25,1.15,'leap');lemur(setB,-5.2,3.6,-5.0,0.78,0.9,'branch');
  fossa(setB,4.55,1.9,-4.35,0.95,-0.3,'headfirst');
  board('LEAP BETWEEN BRANCHES',-6.7,4.1,-4,0.18,0.92,setB,'TAIL = BALANCE');board('SEMI-RETRACTABLE CLAWS',6.8,4.1,-4,-0.18,0.92,setB,'EXTEND, NEVER VANISH');
  board('HEADFIRST, LIKE A SQUIRREL',0,6.6,-10.6,0,1.0,setB,'THEN RACE BACK UP')}
 // SET C x+80 pohon keluarga Eupleridae + betina muda
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 {rainforest(setC);
- branch(setC,0.2,3.2,-5.0,8.2,0.04,0.02);
- fossa(setC,-2.7,3.55,-4.85,1.12,0.95,'branch');
- fossa(setC,1.1,3.55,-4.95,0.72,0.75,'young');
- lemur(setC,4.3,3.55,-5.1,0.95,-0.8,'sit');lemur(setC,-5.4,3.5,-5.2,0.75,0.7,'branch');
+ branch(setC,0.2,2.75,-4.6,8.2,0.04,0.02);
+ fossa(setC,-2.7,3.05,-4.45,1.35,0.95,'branch');
+ fossa(setC,1.1,3.05,-4.55,0.88,0.75,'young');
+ lemur(setC,4.3,3.05,-4.7,1.15,-0.8,'sit');lemur(setC,-5.4,3.5,-5.2,0.75,0.7,'branch');
  // papan pohon keluarga kayu
  box(2.5,1.7,0.09,MM.wood,0.1,1.55,-4.1,setC);cyl(0.07,0.08,1.6,MM.wood2,-0.9,0.55,-4.15,setC,8);cyl(0.07,0.08,1.6,MM.wood2,1.1,0.55,-4.15,setC,8);
  const famTex=canvasTex(512,352,(g,w,h)=>{g.fillStyle='#f6ead2';g.fillRect(0,0,w,h);g.fillStyle='#144a3a';g.textAlign='center';
@@ -282,9 +282,9 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 // SET D x+120 hutan perlindungan Vulnerable
 const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 {rainforest(setD);
- branch(setD,0.8,3.25,-5.0,8.4,-0.05,-0.02);
- fossa(setD,2.4,3.6,-4.85,1.18,0.85,'branch');
- lemur(setD,-2.4,3.6,-4.95,1.0,0.75,'branch');lemur(setD,-4.6,3.55,-5.2,0.78,0.6,'sit');
+ branch(setD,0.8,2.8,-4.6,8.4,-0.05,-0.02);
+ fossa(setD,2.4,3.1,-4.45,1.42,0.85,'branch');
+ lemur(setD,-2.4,3.1,-4.55,1.2,0.75,'branch');lemur(setD,-4.6,3.55,-5.2,0.78,0.6,'sit');
  box(1.5,1.0,0.09,MM.wood,-4.8,1.15,-3.7,setD);cyl(0.06,0.07,1.5,MM.wood2,-4.8,0.5,-3.75,setD,8);
  box(0.55,0.42,0.3,MM.black,4.9,0.95,-3.8,setD);cyl(0.05,0.06,0.95,MM.steel,4.9,0.48,-3.8,setD,8);
  const lens=cyl(0.13,0.13,0.12,MM.glass,4.9,0.98,-3.6,setD,16);lens.rotation.x=Math.PI/2;
