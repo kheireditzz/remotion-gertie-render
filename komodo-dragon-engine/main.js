@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.86;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.78;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -141,7 +141,7 @@ const MM={skin:mat('#ffffff',0.9,0,texSkin),skin2:mat('#4a3828',0.92),belly:mat(
  white:mat('#f8f2e4',0.65),grey:mat('#8a9094',0.8),gold:mat('#c9a227',0.35,0.7),steel:mat('#4a5258',0.4,0.75),
  dark:mat('#241a14',0.9),red:mat('#c83a2e',0.6),orange:mat('#e86a10',0.6),egg:mat('#f0e6d2',0.75),
  glass:new THREE.MeshStandardMaterial({color:'#cfeaf2',transparent:true,opacity:0.3,roughness:0.08}),
- mist:new THREE.MeshStandardMaterial({color:'#f2e2c2',transparent:true,opacity:0.13,roughness:1,emissive:'#c8a868',emissiveIntensity:0.3}),
+ mist:new THREE.MeshStandardMaterial({color:'#f2e2c2',transparent:true,opacity:0.05,roughness:1,emissive:'#c8a868',emissiveIntensity:0.3}),
  lantern:new THREE.MeshStandardMaterial({color:'#ffd98a',roughness:0.4,emissive:'#ff9a20',emissiveIntensity:1.2})};
 const bobLeaves=[],beetles=[],ripples=[],heatBalls=[];
 // komodo: badan panjang rendah, leher tebal, kepala tumpul, rahang+gerigi, lidah bercabang kuning, kaki sprawl cakar besar, ekor sangat panjang menipis
@@ -156,13 +156,13 @@ function komodo(parent,x,y,z,s=1,ry=0,juv=false){const g=new THREE.Group();g.pos
  const head=sph(0.36,coat,0,0.86,1.48,g);head.scale.set(0.78,0.72,1.25);
  const snout=sph(0.27,MM.snout,0,0.76,1.88,g);snout.scale.set(0.82,0.62,1.05);
  const jaw=sph(0.26,MM.belly,0,0.6,1.82,g);jaw.scale.set(0.74,0.4,1.1);
- const mouthLine=box(0.46,0.035,0.62,MM.mouth,0,0.7,1.9,g);mouthLine.castShadow=false;
+ const mouthLine=box(0.4,0.025,0.55,MM.mouth,0,0.7,1.88,g);mouthLine.castShadow=false;
  for(let i=0;i<7;i++){for(const sd of[-1,1]){const tooth=cyl(0.001,0.022,0.11,MM.ivory,sd*0.2,0.63,1.62+i*0.1,g,5);tooth.rotation.x=0.25;tooth.castShadow=false}}
  for(const sd of[-1,1]){const nostril=sph(0.04,MM.black,sd*0.11,0.88,2.1,g);nostril.castShadow=false;
   const brow=sph(0.11,MM.skin2,sd*0.22,1.02,1.58,g);brow.scale.set(0.8,0.5,1.1);brow.castShadow=false;
   const eye=sph(0.055,MM.black,sd*0.24,0.98,1.66,g);eye.castShadow=false;
   const ear=sph(0.07,MM.dark,sd*0.28,0.9,1.28,g);ear.scale.set(0.35,0.8,0.8);ear.castShadow=false;
-  const tg=cyl(0.012,0.02,0.62,MM.tongue,sd*0.07,0.66,2.38,g,6);tg.rotation.x=Math.PI/2.15;tg.rotation.y=sd*0.22;tg.castShadow=false}
+  const tg=cyl(0.008,0.014,0.5,MM.tongue,sd*0.06,0.66,2.32,g,6);tg.rotation.x=Math.PI/2.15;tg.rotation.y=sd*0.22;tg.castShadow=false}
  const tongueBase=cyl(0.025,0.035,0.4,MM.tongue,0,0.68,2.22,g,6);tongueBase.rotation.x=Math.PI/2.15;tongueBase.castShadow=false;
  for(const [lx,lz,front] of [[-0.52,0.78,1],[0.52,0.78],[-0.54,-0.78],[0.54,-0.78]]){
   const upper=cyl(0.13,0.09,0.72,coat,lx,0.42,lz,g,10);upper.rotation.z=(lx<0?1:-1)*0.55;upper.rotation.x=front?-0.25:0.3;
@@ -223,7 +223,7 @@ function fence(parent,x0,x1,z,gap=false){for(let x=x0;x<=x1;x+=1.6){if(gap&&x>-1
 // SET A x0 savana kering + komodo hero besar lidah bercabang
 const setA=new THREE.Group();scene.add(setA);
 {savanna(setA);
- komodo(setA,-2.9,0,-4.1,1.55,0.78);komodo(setA,4.2,0,-7.0,1.0,-0.5);
+ komodo(setA,-3.6,0,-3.4,1.7,1.05);komodo(setA,4.2,0,-7.0,1.0,-0.5);
  komodo(setA,-6.8,0,-8.6,0.85,0.65);komodo(setA,6.8,0,-9.4,0.8,-0.6);komodo(setA,0.6,0,-10.2,0.55,0.25,true);
  for(let r=0;r<3;r++){const ring=mesh(new THREE.TorusGeometry(0.55+r*0.4,0.04,8,36),
   new THREE.MeshBasicMaterial({color:'#ffe8a8',transparent:true,opacity:0.42,depthWrite:false}),-1.4,2.9,-2.7,setA);
