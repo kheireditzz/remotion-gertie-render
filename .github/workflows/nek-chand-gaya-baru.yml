@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37]
       fail-fast: false
     steps:
       - name: Checkout
@@ -35,7 +35,7 @@ jobs:
           echo "CHROME=$CHROME"
           export T0=$(awk "BEGIN{print $CHUNK * 2.5}")
           export T1=$(awk "BEGIN{print $CHUNK * 2.5 + 2.5}")
-          if [ "$CHUNK" -eq 24 ]; then export T1=61.9; fi
+          if [ "$CHUNK" -eq 37 ]; then export T1=95.23; fi
           echo "chunk $CHUNK T0=$T0 T1=$T1"
           timeout 2700 node render.cjs out/chunk-$CHUNK.mp4 1080 1920 30
           ls -lh out/
@@ -64,7 +64,7 @@ jobs:
       - name: Jahit video + mux audio
         run: |
           : > concat.txt
-          for i in $(seq 0 24); do
+          for i in $(seq 0 37); do
             f="chunks/nek-chand-chunk-$i/chunk-$i.mp4"
             [ -f "$f" ] && echo "file '$f'" >> concat.txt
           done

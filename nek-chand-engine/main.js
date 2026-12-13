@@ -15,7 +15,7 @@ let WORDS=await getJ('./film/words.json'), LINES=await getJ('./film/lines.json')
 const FL=LINES.map(l=>({start:l.start,end:l.end,text:l.text,words:[]}));
 for(const w of WORDS){let i=FL.findIndex(l=>w.start>=l.start-0.06&&w.start<l.end+0.06); if(i<0)i=FL.length-1; FL[i].words.push({w:w.w,t:w.start,e:w.end});}
 const L=i=>FL[i].start, DUR=FL[FL.length-1].end+0.25;
-const SPEAKER=['nek','rao','nek','narr','rao','nek','narr','rao','nek','narr','rao','nek','narr','rao','nek','narr','rao','nek','narr','rao','nek','narr'];
+const SPEAKER=['nek','rao','nek','narr','rao','nek','narr','rao','nek','narr','rao','nek','narr','rao','nek','narr','rao','nek','narr','rao','nek','rao','nek','narr','rao','nek','narr','rao','nek','narr','rao','nek','narr'];
 const talking=(li,t)=>FL[li].words.some(w=>t>=w.t&&t<w.t+Math.max(0.09,(w.e-w.t)*0.6));
 const lineAt=t=>{let i=0;FL.forEach((l,k)=>{if(t>=l.start-0.08)i=k});return i};
 
@@ -29,7 +29,7 @@ scene.fog=new THREE.Fog('#a8c4d8',26,95);
 const camera=new THREE.PerspectiveCamera(45,WW/HH,0.03,400);
 const hemi=new THREE.HemisphereLight('#bcd2f0','#7d8a5c',0.95);scene.add(hemi);
 const sun=new THREE.DirectionalLight('#ffd29a',3.6);sun.castShadow=true;
-sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-0.0005;sun.shadow.normalBias=0.02;scene.add(sun,sun.target);
+sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=0.03;sun.shadow.radius=4;scene.add(sun,sun.target);
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
@@ -254,9 +254,9 @@ const bikeForest=bicycle(forest);
 
 // ---------- camera + shots (22, satu per baris) ----------
 let focus=V(0,1,0),shadowR=10,dofOn=null,bangAt=null,cardAt=null,EXP=0.78,HEMI=0.95;
-function look(p,tg,fov=45,roll=0){window.__roll=roll;camera.position.copy(p);camera.up.set(0,1,0);camera.lookAt(tg);if(roll)camera.rotateZ(roll);camera.fov=fov;camera.aspect=WW/HH;camera.updateProjectionMatrix();focus=tg.clone()}
+function look(p,tg,fov=45,roll=0){window.__roll=roll;camera.position.copy(p);camera.up.set(0,1,0);camera.lookAt(tg);if(roll)camera.rotateZ(roll);camera.fov=fov;camera.aspect=WW/HH;camera.updateProjectionMatrix();camera.updateMatrixWorld(true);focus=tg.clone()}
 const SHOTS=[];const shot=(li,fn)=>SHOTS.push({t0:li===0?0:L(li)-0.08,li,fn});
-function prog(t,li){const a=li===0?0:L(li)-0.08,b=li<21?L(li+1)-0.08:DUR;return clamp((t-a)/Math.max(0.1,b-a))}
+function prog(t,li){const a=li===0?0:L(li)-0.08,b=li<32?L(li+1)-0.08:DUR;return clamp((t-a)/Math.max(0.1,b-a))}
 function camMove(t,li,pa,pb,ta,tb,fov=44,roll=0){const u=eio(prog(t,li));look(vl(pa,pb,u),vl(ta,tb,u),fov,roll)}
 
 // ---- PERBAIKAN 13 Des 2026: framing kaki + kamera persis skill (director layer) ----
@@ -377,99 +377,112 @@ function auditState(t, li){
 
 function hideAll(){ALL.forEach(c=>c.root.visible=false);bangAt=null;cardAt=null;HEMI=0.95;EXP=0.78}
 function duo(x1,z1,x2,z2,ry1,ry2){place(nek,x1,z1,ry1);place(rao,x2,z2,ry2)}
-// 1 HOOK kerajaan
-shot(0,t=>{hideAll();place(nek,-0.55,-0.45,0.25);idle(nek,t);pointAt(nek,V(-2.6,2.4,-6));face(nek,'grin');
- crowd.slice(0,3).forEach((c,i)=>{place(c,-3.4+i*0.2,-3.4-i*1.1,0.4);idle(c,t);face(c,'calm')});
- camMove(t,0,V(0.25,1.1,3.15),V(0.05,1.22,2.65),V(-0.3,1.3,-0.8),V(-0.35,1.35,-0.9),46);shadowR=11;cardAt=['18 YEARS',300,120,'#ffe36b']});
-// 2 Rao mengejek OTS
-shot(1,t=>{hideAll();duo(-0.7,-1.3,0.55,-0.35,-0.45,2.15);idle(nek,t);idle(rao,t);face(rao,'smug');face(nek,'calm');pointAt(rao,V(-0.7,1.2,-1.3),'Left');
- camMove(t,1,V(1.7,1.5,2.6),V(1.35,1.45,2.1),V(0.1,1.3,-0.8),V(0,1.3,-0.9),42);shadowR=9;bangAt=headC(rao).add(V(0.3,0.5,0))});
-// 3 ECU gelang -> penari
-shot(2,t=>{hideAll();place(nek,-0.35,-0.7,0.35);idle(nek,t);face(nek,'grin');
- const hp=Lw(nek,-0.34,1.18,0.68);arm(nek,'Right',hp.clone().add(V(0,-0.13,0.02)),dirW(nek,-1,-0.4,0.2));pointAt(nek,V(-1.9,1.6,-3.6),'Left');
- if(!window.__bangles){window.__bangles=[];const cols=['#e5483a','#2fb3a6','#f2cf2c','#3f8de0','#9a6ad6'];
-  for(let i=0;i<6;i++){const b=bangleRing(0,0,0,cols[i%5],scene,0.68);b.rotation.set(0.18+i*0.13,i*0.22,0.12);window.__bangles.push(b)}}
- window.__bangles.forEach((b,i)=>{b.visible=true;b.position.copy(hp).add(V(Math.sin(i*2.1)*0.045,Math.cos(i*1.7)*0.04+Math.sin(t*3+i)*0.012,0.018*i))});
- place(rao,2.6,-3.2,-0.7);idle(rao,t);face(rao,'wide');
- camMove(t,2,V(0.9,1.6,2.5),V(0.45,1.55,1.65),V(-0.3,1.45,-0.7),V(-0.33,1.5,-0.7),40);shadowR=8;});
-// 4 kota jalan inspeksi
-shot(3,t=>{hideAll();EXP=1.35;HEMI=1.55;if(window.__bangles)window.__bangles.forEach(b=>b.visible=false);
- duo(39.3,1.3,40.8,0.2,0.5,-0.8);idle(nek,t);idle(rao,t);face(nek,'calm');face(rao,'calm');pointAt(nek,V(40,0.1,-6));
- crowd.slice(0,3).forEach((c,i)=>{place(c,38.35+i*0.25,-2.2-i*1.7,0.3);idle(c,t);face(c,'calm')});
- camMove(t,3,V(40.3,3.0,8.4),V(40.15,2.3,6.4),V(40,1.15,-1),V(40,1.2,-1.2),50);shadowR=13});
-// 5 Rao tanya rubble
-shot(4,t=>{hideAll();EXP=1.35;HEMI=1.55;duo(38.9,-0.5,40.15,0.55,0.75,-2.55);idle(nek,t);idle(rao,t);face(rao,'wide');face(nek,'calm');pointAt(rao,V(36,0.6,-0.5),'Left');
- camMove(t,4,V(42.2,1.7,3.4),V(41.8,1.6,2.8),V(39.6,1.25,-0.2),V(39.5,1.25,-0.3),44);shadowR=10;bangAt=headC(rao).add(V(0.3,0.5,0))});
-// 6 puing botol sink
-shot(5,t=>{hideAll();EXP=1.3;HEMI=1.5;place(nek,39.3,0.9,0.9);idle(nek,t);face(nek,'grin');pointAt(nek,V(42.9,0.9,0.9));
- place(rao,40.7,-0.9,-1.15);idle(rao,t);face(rao,'calm');
- camMove(t,5,V(40.6,1.35,4.4),V(40.3,1.3,3.5),V(40.1,1.05,-0.4),V(40.2,1.0,-0.5),46);shadowR=10});
-// 7 sepeda hutan
-shot(6,t=>{hideAll();EXP=1.6;HEMI=1.9;const u=eio(prog(t,6));const bx=lerp(-41.3,-39.6,u),bz=lerp(2.6,-1.4,u);
- // bikeForest child forest(x=-40): posisi lokal = dunia+40. Arah jalan dir=(0.39,-0.92).
- bikeForest.position.set(bx+40,0.06,bz);bikeForest.rotation.y=1.17;
- place(nek,bx+0.62,bz+0.3,2.74);SR.clipAt(nek,'walk',t*1.6);face(nek,'calm');
- const hb=V(bx+0.24,1.06,bz-0.57); // stang sepeda (depan), dua mitten menutup grip stang
- arm(nek,'Left',hb.clone().add(V(0.17,0,0.07)),dirW(nek,1,-0.4,0));arm(nek,'Right',hb.clone().add(V(-0.17,0,-0.07)),dirW(nek,-1,-0.4,0));
- camMove(t,6,V(-35.7,2.0,5.9),V(-35.5,2.1,2.1),V(-40.6,1.1,2.2),V(-39.7,1.1,-0.9),48);shadowR=12});
-// 8 Rao panik hutan whip
-shot(7,t=>{hideAll();EXP=1.55;HEMI=1.85;duo(-38.6,-3.6,-37.2,-2.2,0.9,-2.3);idle(nek,t);idle(rao,t);face(rao,'shout');face(nek,'calm');wave(rao,t);
- camMove(t,7,V(-35.2,1.8,1.6),V(-35.7,1.65,0.6),V(-38.2,1.3,-3.2),V(-38.0,1.3,-3.1),44,0.03);shadowR=10;bangAt=headC(rao).add(V(0.3,0.55,0))});
-// 9 Nek menyusun tile
-shot(8,t=>{hideAll();EXP=1.45;HEMI=1.7;place(nek,-37.15,-4.9,0.55);idle(nek,t);face(nek,'grin');
- const tp=V(-36.72,1.22+Math.sin(t*4)*0.04,-4.5);
- arm(nek,'Left',tp.clone().add(V(0.17,-0.1,0.06)),dirW(nek,1,-0.5,0));arm(nek,'Right',tp.clone().add(V(-0.17,-0.1,0.06)),dirW(nek,-1,-0.5,0));
- if(!window.__tile){window.__tile=box(0.42,0.05,0.42,mat('#2fb3a6',0.45),0,0,0,scene)}
- window.__tile.visible=true;window.__tile.position.copy(tp).add(V(0,0.09,-0.04));window.__tile.rotation.set(0.4,0.5,0.1);
- place(rao,-39.3,-2.6,1.15);idle(rao,t);face(rao,'calm');
- camMove(t,8,V(-34.2,2.0,-0.9),V(-34.7,1.9,-1.8),V(-37.2,1.2,-4.95),V(-37.15,1.25,-5.0),42);shadowR=10});
-// 10 reveal courtyard crane
-shot(9,t=>{hideAll();EXP=0.66;if(window.__tile)window.__tile.visible=false;duo(-0.6,0.7,0.8,0.2,0.2,-0.4);idle(nek,t);idle(rao,t);face(nek,'grin');face(rao,'wide');pointAt(nek,V(0,2.2,-7));
- camMove(t,9,V(0,2.2,8.6),V(0,5.2,10.5),V(0,1.3,-3.4),V(0,1.2,-4.2),50);shadowR=15});
-// 11 Rao orbit patung
-shot(10,t=>{hideAll();EXP=0.68;duo(-1.5,-1.8,0.65,-0.9,0.7,-0.9);idle(nek,t);idle(rao,t);face(rao,'wide');face(nek,'calm');
- const a=lerp(-0.55,0.35,eio(prog(t,10)));look(V(Math.sin(a)*5.2,2.0,Math.cos(a)*5.2-0.8),V(0,1.35,-2.2),46);shadowR=12;bangAt=headC(rao).add(V(0.3,0.5,0))});
-// 12 peacock push-in
-shot(11,t=>{hideAll();EXP=1.05;HEMI=1.15;place(nek,-1.65,-0.9,0.65);idle(nek,t);face(nek,'grin');pointAt(nek,V(-3.4,1.7,-2.2));
- place(rao,0.9,-1.6,-0.8);idle(rao,t);face(rao,'wide');
- camMove(t,11,V(-0.4,1.7,3.2),V(-1.1,1.65,1.7),V(-2.2,1.45,-1.8),V(-2.9,1.5,-2.1),44);shadowR=10;});
-// 13 discovery dolly-zoom
-shot(12,t=>{hideAll();EXP=0.6;duo(-1.7,-1.2,0.7,-0.5,0.8,-0.85);idle(nek,t);idle(rao,t);face(rao,'wide');face(nek,'calm');
- crowd.slice(0,2).forEach((c,i)=>{place(c,1.9+i*0.85,-1.9-i*0.5,-0.7);idle(c,t);face(c,'wide')});
- const u=eio(prog(t,12));look(V(lerp(0.2,0.1,u),lerp(1.7,1.55,u),lerp(5.4,3.6,u)),V(0.1,1.35,-1),lerp(38,52,u),lerp(0,0.045,u));shadowR=11;cardAt=['12 ACRES',300,125,'#ffe36b']});
-// 14 Rao shout ECU
-shot(13,t=>{hideAll();EXP=0.62;duo(-0.95,-1.5,0.5,-0.45,-0.55,2.7);idle(nek,t);idle(rao,t);face(rao,'shout');face(nek,'calm');pointAt(rao,V(-0.95,1.3,-1.5),'Left');
- camMove(t,13,V(1.85,1.55,2.3),V(1.45,1.5,1.75),V(0.05,1.35,-0.9),V(-0.05,1.35,-1),40,0.02);shadowR=9;bangAt=headC(rao).add(V(0.32,0.55,0));cardAt=['DEMOLISH?!',320,105,'#ff7a5c']});
-// 15 air terjun tilt
-shot(14,t=>{hideAll();EXP=1.45;HEMI=1.45;place(nek,2.7,-3.1,0.75);idle(nek,t);face(nek,'grin');pointAt(nek,V(5.2,2.6,-6.9));
- place(rao,1.15,-2.2,-0.9);idle(rao,t);face(rao,'wide');
- camMove(t,14,V(0.7,3.2,2.9),V(1.2,1.6,2.4),V(4.4,2.6,-6.4),V(3.9,1.6,-4.8),48);shadowR=12});
-// 16 publik amfiteater
-shot(15,t=>{hideAll();EXP=0.52;HEMI=0.9;duo(0.4,-0.8,1.7,-1.5,-0.3,-0.8);idle(nek,t);idle(rao,t);face(nek,'grin');face(rao,'wide');wave(nek,t);
- crowd.forEach((c,i)=>{place(c,-5.9+i*0.95,0.65-(i%2)*0.75,0.15);idle(c,t);face(c,i%2?'grin':'wide');wave(c,t+i*0.2)});
- camMove(t,15,V(-0.6,2.4,7.8),V(-0.2,3.4,9.6),V(-1.2,1.2,-1.6),V(-0.8,1.2,-2.2),50);shadowR=14});
-// 17 fifty workers?
-shot(16,t=>{hideAll();EXP=0.66;duo(-0.65,-1.0,0.75,-0.55,0.55,-0.75);idle(nek,t);idle(rao,t);face(rao,'wide');face(nek,'calm');
- crowd.slice(0,4).forEach((c,i)=>{place(c,-3.2+i*0.75,-3.9-(i%2)*0.8,0.3);SR.clipAt(c,'walk',t*1.3+i);face(c,'calm')});
- camMove(t,16,V(0.4,1.6,4.3),V(0.25,1.55,3.5),V(0,1.35,-1),V(0,1.35,-1.1),44);shadowR=11;bangAt=headC(rao).add(V(0.3,0.5,0))});
-// 18 permission pekerja bawa tile
-shot(17,t=>{hideAll();EXP=0.66;duo(-0.55,-0.7,0.85,-1.35,0.35,-0.6);idle(nek,t);idle(rao,t);face(nek,'grin');face(rao,'calm');wave(nek,t);
- crowd.slice(0,4).forEach((c,i)=>{place(c,-2.9+i*0.8,-3.3-(i%2)*0.7,0.25);idle(c,t);face(c,'grin');const hp=Lw(c,0,1.45,0.55);holdBoth(c,hp)});
- camMove(t,17,V(-1.8,1.75,4.0),V(-1.25,1.65,3.2),V(0.1,1.35,-1.4),V(0.05,1.35,-1.5),45);shadowR=11});
-// 19 1976 gerbang wide golden
-shot(18,t=>{hideAll();EXP=0.7;HEMI=0.9;duo(-0.7,0.5,0.75,0.1,0.25,-0.45);idle(nek,t);idle(rao,t);face(nek,'grin');face(rao,'grin');wave(nek,t);wave(rao,t);
- crowd.forEach((c,i)=>{place(c,-3.4+i*1.15,-0.6-(i%2)*1.1,0.1);idle(c,t);face(c,'grin');wave(c,t+i*0.25)});
- camMove(t,18,V(0,2.6,8.2),V(0,4.4,10.8),V(0,1.5,-3),V(0,1.4,-3.8),50);shadowR=15;cardAt=['1976',300,135,'#ffe36b']});
-// 20 Rao lunak callback gelang
-shot(19,t=>{hideAll();duo(-0.6,-0.9,0.7,-0.6,0.6,-0.8);idle(nek,t);idle(rao,t);face(rao,'grin');face(nek,'calm');pointAt(rao,V(-3.4,1.7,-2.2),'Left');
- camMove(t,19,V(1.9,1.5,3.1),V(1.45,1.5,2.5),V(0,1.35,-1),V(-0.1,1.35,-1.1),43);shadowR=10});
-// 21 hero low-angle kingdom waiting
-shot(20,t=>{hideAll();duo(-0.45,-0.75,0.95,-1.6,0.3,-0.55);idle(nek,t);idle(rao,t);face(nek,'grin');face(rao,'grin');pointAt(nek,V(0,2.6,-7));
- camMove(t,20,V(0.2,0.95,3.1),V(0.05,1.08,2.6),V(-0.3,1.45,-0.9),V(-0.35,1.5,-1),45);shadowR=11});
-// 22 payoff CTA pull-back
-shot(21,t=>{hideAll();EXP=0.72;HEMI=0.9;duo(-0.65,0.35,0.8,-0.15,0.2,-0.4);idle(nek,t);idle(rao,t);face(nek,'grin');face(rao,'grin');wave(nek,t);wave(rao,t);
- crowd.forEach((c,i)=>{place(c,-3.6+i*1.2,-0.9-(i%2)*1.0,0.12);idle(c,t);face(c,'grin');wave(c,t+i*0.22)});
- camMove(t,21,V(0,1.9,6.4),V(0,3.2,9.2),V(0,1.4,-2.2),V(0,1.35,-3),50);shadowR=14;cardAt=['SECRET KINGDOM',300,92,'#ffe36b']});
+
+// SET gerbang Rock Garden x+80 + buldoser ancaman + prop pegang (anti-monoton)
+const gate=new THREE.Group();gate.position.x=80;scene.add(gate);
+{const fl=mesh(new THREE.CircleGeometry(36,48),M.ground,0,-0.03,-4,gate);fl.rotation.x=-Math.PI/2;fl.castShadow=false;
+ box(3.2,0.16,14,M.stone,0,0.02,-3,gate);
+ for(const sd of[-1,1]){box(0.85,4.4,0.85,M.shard,sd*2.5,2.2,-4.6,gate);box(1.1,0.4,1.1,M.bangle,sd*2.5,4.55,-4.6,gate);
+  statue(sd*4.3,-3.4,sd*-0.4,1.1,4,gate);statue(sd*5.6,-5.6,sd*-0.3,1.0,1,gate);tree(sd*7.5,-6.5,1.25,gate);tree(sd*9.5,-3.5,1.1,gate)}
+ box(6.0,0.75,0.7,M.bangle,0,4.35,-4.6,gate);
+ board('ROCK GARDEN',0,3.35,-4.15,0,1.05,gate,'OPEN 1976');
+ board('FROM TRASH',-4.6,2.5,-2.6,0.35,0.85,gate,'SECRET KINGDOM');
+ board('PROTECTED',4.7,2.45,-2.7,-0.35,0.85,gate,'BY THE PEOPLE');
+ for(let i=0;i<7;i++)statue(-6.6+i*2.2,-8.6,0,0.95,i%4,gate);}
+{const dz=new THREE.Group();dz.position.set(6.3,0,-3.9);dz.rotation.y=-0.55;kingdom.add(dz);
+ const yel=mat('#e8a812',0.55,0.25);
+ for(const sd of[-1,1]){box(2.5,0.62,0.55,M.dark,0,0.34,sd*0.78,dz);
+  for(let i=0;i<5;i++){const w=cyl(0.24,0.24,0.58,M.metal,-0.95+i*0.48,0.34,sd*0.78,dz,14);w.rotation.x=Math.PI/2}}
+ box(2.3,0.85,1.5,yel,-0.1,1.05,0,dz);box(1.15,1.05,1.25,yel,-0.55,1.95,0,dz);
+ box(1.0,0.8,1.1,mat('#9fd4e8',0.2,0.3),-0.55,2.0,0,dz);
+ const blade=box(0.22,1.05,2.7,M.metal,1.85,0.62,0,dz);blade.rotation.z=-0.18;
+ cylBetween(V(0.9,1.15,0.6),V(1.8,0.85,0.9),0.07,M.metal,dz);cylBetween(V(0.9,1.15,-0.6),V(1.8,0.85,-0.9),0.07,M.metal,dz);
+ cyl(0.07,0.07,0.8,M.dark,0.55,1.85,0.45,dz,10);}
+const bangleProp=new THREE.Group();scene.add(bangleProp);
+{const cols=['#e5483a','#2fb3a6','#f2cf2c','#3f8de0','#9a6ad6'];
+ for(let i=0;i<6;i++){const b=bangleRing(0,0,0,cols[i%5],bangleProp,0.85);b.position.set(Math.sin(i*2.1)*0.05,Math.cos(i*1.7)*0.045,0.02*i);b.rotation.set(0.2+i*0.12,i*0.2,0.1)}}
+const tileProp=new THREE.Group();scene.add(tileProp);
+{box(0.46,0.05,0.46,mat('#2fb3a6',0.45),0,0,0,tileProp);box(0.34,0.06,0.34,mat('#f2cf2c',0.45),0,0.01,0,tileProp)}
+const bottleProp=new THREE.Group();scene.add(bottleProp);
+{bottle(0,-0.32,0,'#2fb3a6',bottleProp,1.0);bottle(0.22,-0.32,0.05,'#e5483a',bottleProp,0.85)}
+const sackProp=new THREE.Group();scene.add(sackProp);
+{const sk=sph(0.34,mat('#a8885e',0.95),0,0,0,sackProp);sk.scale.set(1,1.15,0.85);
+ cyl(0.13,0.2,0.22,mat('#8a6c44',0.95),0,0.42,0,sackProp,10);
+ for(let i=0;i<5;i++){const r=mesh(new THREE.DodecahedronGeometry(0.09),M.rock,(rnd()-0.5)*0.24,0.52,(rnd()-0.5)*0.2,sackProp)}}
+const VPROPS=[bangleProp,tileProp,bottleProp,sackProp];
+function holdProp(c,prop,dx=0,dy=1.05,dz=0.58){prop.visible=true;prop.scale.setScalar(0.9);
+ const P=Lw(c,dx,dy,dz);prop.position.copy(P);prop.rotation.set(0,c.root.rotation.y,0);
+ arm(c,'Left',P.clone().add(dirW(c,1,0,0).multiplyScalar(0.2)),dirW(c,0.4,-1,0.4));
+ arm(c,'Right',P.clone().add(dirW(c,-1,0,0).multiplyScalar(0.2)),dirW(c,-0.4,-1,0.4))}
+const VCARDS=['18 YEARS','GARBAGE KINGDOM?','BANGLES TO DANCERS','CHANDIGARH, INDIA','SECRET RUBBLE?','THROWN AWAY','FORBIDDEN FOREST','DEMOLISH IT ALL?!','BUILD FASTER, QUIETLY','COURTYARD BY COURTYARD','HUNDREDS OF STATUES?','PEACOCKS FROM TILES','12 ACRES FOUND!','ILLEGAL! DEMOLISH!','WATERFALLS OF WASTE','THE PUBLIC RALLIED','FIFTY WORKERS?','PERMISSION TO BUILD','1976: OPEN TO ALL','BANGLES TO KINGDOM?','A KINGDOM WAITING','ALONE, AT NIGHT?','ONE BICYCLE LOAD','PEACOCK FEATHERS','NOBODY NOTICED?','SILENCE HID MY HANDS','DEMOLITION ORDERED','TOO LOVED TO DESTROY?','HELPERS, NOT BULLDOZER','VISITORS WANDER IN','GARBAGE TO GARDEN?','TRASH TO KINGDOM','SECRET KINGDOM'];
+
+// ===== ANTI-MONOTON VARIETY DIRECTOR (14 Des 2026, poin 15 skill) =====
+try{dialogueFrame=function(t,li){window.__speaker=null}}catch(e){}
+try{director=function(t,li){if(typeof updateBlobs==='function')updateBlobs()}}catch(e){}
+function vPoint(c,P,s='Right'){const sh=SR.wp(c.bone(s+'Arm'));arm(c,s,sh.clone().add(P.clone().sub(sh).normalize().multiplyScalar(0.62)),dirW(c,s==='Left'?1:-1,-0.3,0))}
+function vAct(c,act,t,off){if(act==='walk')SR.clipAt(c,'walk',t*1.55+c.phase*2);
+ else if(act==='run')SR.clipAt(c,'run',t*1.7+c.phase*2);
+ else if(act==='sneak')SR.clipAt(c,'sneak_pose',0.45+Math.sin(t*2.2+c.phase)*0.12);
+ else if(act==='agree')SR.clipAt(c,'agree',t*0.9+c.phase);
+ else if(act==='shake')SR.clipAt(c,'headShake',t*0.9+c.phase);
+ else if(act==='sad')SR.clipAt(c,'sad_pose',0.5);
+ else idle(c,t);
+ if(act==='wave')wave(c,t);
+ if(act==='point')vPoint(c,V(off+0.6,2.35,-4.6));
+ if(act==='pointL')vPoint(c,V(off-2.6,2.1,-4.2),'Left');}
+const VPLAN=[[0,'hero'],[0,'ots'],[0,'ecu'],[40,'wide'],[40,'dutch'],[40,'work'],[-40,'profile'],[-40,'dutch'],[-40,'work'],[0,'wide'],[0,'orbit'],[0,'insert'],[0,'high'],[0,'close2'],[0,'insert'],[0,'crowd'],[0,'ots'],[0,'profile'],[80,'wide'],[0,'ecu'],[0,'heroR'],[0,'dutch'],[-40,'profile'],[0,'insert'],[40,'ots'],[-40,'back'],[0,'crowd'],[0,'close2'],[0,'hero'],[80,'profile'],[80,'ots'],[0,'ecu'],[80,'payoff']];
+function vStage(li){return t=>{hideAll();
+ const off=VPLAN[li][0],mode=VPLAN[li][1],sp=SPEAKER[li];
+ const H=nek,D=rao,S=(sp==='rao')?D:H,O=(S===H)?D:H;
+ const u=prog(t,li),eu=eio(u);
+ let sx=-0.55,sz=0.45,sry=0.3,sy=0,srx=0,ox=1.05,oz=-0.7,ory=-0.5,oy=0,orx=0;
+ let pa=[-0.2,0.85,4.3],pb=[-0.25,1.0,3.6],ta=[-0.35,1.45,-1],tb=[-0.4,1.5,-1.2],fov=44,fovB=null,roll=0;
+ let sAct='idle',oAct='idle',crowdN=0,crowdWave=false;
+ if(mode==='heroR'){sx=0.6;sry=-0.32;ox=-1.1;oz=-0.75;ory=0.55;pa=[0.25,0.85,4.3];pb=[0.3,1.0,3.6];ta=[0.4,1.45,-1];tb=[0.45,1.5,-1.2]}
+ else if(mode==='ecu'){sx=0.6;sz=0.35;sry=-0.28;ox=-1.7;oz=-1.5;ory=0.65;oAct='shake';pa=[1.55,1.78,2.75];pb=[1.2,1.66,2.12];ta=[0.5,1.38,-0.6];tb=[0.52,1.42,-0.8];fov=38}
+ else if(mode==='wide'){sx=-1.9;sz=-1.7;sry=0.55;sAct='walk';ox=1.7;oz=-2.4;ory=-0.6;oAct='walk';crowdN=4;pa=[0,5.4,9.0];pb=[0,3.5,7.0];ta=[0,1.15,-3.4];tb=[0,1.25,-3.8];fov=52}
+ else if(mode==='ots'){ox=1.0;oz=1.78;ory=2.95;sx=-0.6;sz=-0.95;sry=0.35;sAct='point';pa=[0.42,1.82,4.05];pb=[0.26,1.7,3.42];ta=[-0.55,1.42,-1.3];tb=[-0.6,1.45,-1.5];fov=42}
+ else if(mode==='profile'){sx=-1.95+u*2.3;sz=-0.55;sry=1.35;sAct='walk';ox=-3.2+u*2.3;oz=-1.65;ory=1.35;oAct='walk';pa=[-1.65+u*2.3,1.42,4.75];pb=[-1.45+u*2.3,1.36,4.35];ta=[sx+0.15,1.35,-1];tb=[sx+0.3,1.38,-1.2];fov=44}
+ else if(mode==='high'){sx=0.78;sz=-1.3;sry=-0.3;sAct='pointL';ox=-1.42;oz=-2.6;ory=0.7;oAct='walk';pa=[0.35,6.7,3.3];pb=[-0.45,5.6,4.5];ta=[0,0.45,-2.1];tb=[-0.1,0.6,-2.3];fov=50}
+ else if(mode==='low'){sx=-0.45;sz=0.28;sry=0.28;ox=1.5;oz=-1.85;ory=-0.7;oAct='shake';pa=[-1.05,0.3,3.55];pb=[-0.72,0.44,2.92];ta=[-0.25,1.66,-1];tb=[-0.3,1.7,-1.2];fov=46}
+ else if(mode==='orbit'){sx=0;sz=-0.85;sry=0.18;sAct='point';ox=1.95;oz=-2.1;ory=-0.85;oy=-0.36;oAct='sneak';const a=lerp(-0.78,0.62,eu);pa=[Math.sin(a)*4.55,1.98,Math.cos(a)*4.55-0.8];pb=pa;ta=[0,1.35,-1.25];tb=ta;fov=44}
+ else if(mode==='dutch'){sx=0.92;sz=0.35;sry=-0.36;sAct='shake';ox=-1.55;oz=-1.25;ory=0.65;oAct='point';pa=[0.28,1.55,4.12];pb=[0.42,1.4,3.36];ta=[0.56,1.45,-1];tb=[0.6,1.48,-1.2];fov=42;roll=0.1}
+ else if(mode==='insert'){sx=-1.78;sz=-0.3;sry=0.95;sAct='point';ox=1.88;oz=-0.72;ory=-0.9;oAct='shake';pa=[0.98,1.22,2.35];pb=[0.76,1.1,1.52];ta=[0.55,1.16,-3.4];tb=[0.5,1.12,-3.6];fov=40}
+ else if(mode==='climb'){sx=-1.18;sz=-1.72;sry=0.45;sy=1.18;sAct='point';ox=1.02;oz=0.22;ory=-0.55;oAct='shake';pa=[-0.25,0.68,4.25];pb=[-0.45,0.85,3.6];ta=[-0.72,2.05,-1.65];tb=[-0.78,2.1,-1.8];fov=45}
+ else if(mode==='work'){sx=-0.78;sz=-0.35;sry=0.42;sy=-0.36;sAct='sneak';ox=1.18;oz=-0.92;ory=-0.62;oAct='pointL';pa=[-1.95,0.88,3.45];pb=[-1.6,0.98,2.9];ta=[-0.42,0.95,-0.85];tb=[-0.46,1.0,-1.05];fov=44}
+ else if(mode==='crowd'){sx=-0.65;sz=0.5;sry=0.3;ox=0.95;oz=-0.45;ory=-0.55;oAct='walk';crowdN=6;pa=[3.95,2.75,5.75];pb=[3.05,2.32,4.95];ta=[-0.4,1.3,-1.7];tb=[-0.45,1.35,-1.9];fov=48}
+ else if(mode==='payoff'){sx=-0.65;sz=0.42;sry=0.25;sAct='wave';ox=0.88;oz=-0.2;ory=-0.45;oAct='wave';crowdN=6;crowdWave=true;pa=[0,2.0,6.6];pb=[0,3.45,9.45];ta=[0,1.45,-2.4];tb=[0,1.4,-3.1];fov=50}
+ else if(mode==='close2'){sx=-0.92;sz=0.55;sry=0.55;ox=1.02;oz=0.4;ory=-0.62;oAct='shake';pa=[0,1.64,3.22];pb=[0,1.58,2.66];ta=[0,1.46,-0.5];tb=[0,1.48,-0.7];fov=40}
+ else if(mode==='swim'){if(sp==='narr'){sx=-0.75;sz=-0.7;sy=0.42;srx=-1.16;sry=0.12;ox=0.95;oz=-2.3;oy=0.42;orx=-1.16;ory=-0.1}
+   else{sx=-0.55;sz=-0.25;sy=-0.58;sry=0.3;ox=1.12;oz=-2.15;oy=0.42;orx=-1.16;ory=-0.12}
+   pa=[-1.75,0.78,3.65];pb=[-1.25,0.92,2.95];ta=[-0.15,0.92,-1.45];tb=[-0.2,0.95,-1.65];fov=46}
+ else if(mode==='float'){sx=-0.55;sz=-0.85;sy=0.12;srx=-1.24;sry=0.15;ox=1.35;oz=-0.5;ory=-0.6;oAct='pointL';pa=[-1.85,1.05,3.5];pb=[-1.45,1.18,2.9];ta=[-0.2,0.72,-1.5];tb=[-0.25,0.75,-1.7];fov=45}
+ else if(mode==='waist'){sx=-0.72;sz=-0.55;sry=0.42;sy=-0.8;sAct='sneak';ox=1.25;oz=-1.15;ory=-0.62;oy=-0.55;pa=[-1.95,0.95,3.5];pb=[-1.6,1.05,2.95];ta=[-0.4,0.82,-0.95];tb=[-0.44,0.86,-1.15];fov=44}
+ else if(mode==='back'){sx=-0.42;sz=-0.35-u*1.7;sry=3.02;sAct='walk';ox=1.28;oz=0.32;ory=-0.52;oAct='shake';pa=[0.35,1.92,4.85];pb=[0.12,2.24,4.25];ta=[-0.32,1.3,-2.1];tb=[-0.36,1.32,-2.5];fov=46}
+ else if(mode==='sideL'){sx=-3.72;sz=0.5;sry=0.42;ox=-1.72;oz=-0.92;ory=0.62;oAct='point';pa=[-2.68,1.52,4.65];pb=[-2.92,1.42,3.85];ta=[-3.5,1.26,-0.65];tb=[-3.55,1.3,-0.85];fov=44}
+ else if(mode==='sideR'){sx=3.72;sz=0.5;sry=-0.42;ox=1.72;oz=-0.92;ory=-0.62;oAct='pointL';pa=[2.68,1.52,4.65];pb=[2.92,1.42,3.85];ta=[3.5,1.26,-0.65];tb=[3.55,1.3,-0.85];fov=44}
+ place(S,off+sx,sz,sry,sy);place(O,off+ox,oz,ory,oy);
+ if(srx)S.root.rotation.x=srx;if(orx)O.root.rotation.x=orx;
+ S.root.updateMatrixWorld(true);O.root.updateMatrixWorld(true);
+ vAct(S,sAct,t,off);vAct(O,oAct,t,off);
+ face(H,sp==='nek'?'grin':(sp==='narr'?'grin':'calm'));
+ face(D,sp==='rao'?'shout':'wide');
+ VPROPS.forEach(p=>p.visible=false);
+ const vprops=[bangleProp,sackProp,bangleProp,tileProp,sackProp,bottleProp,sackProp,tileProp,tileProp,bangleProp,tileProp,bangleProp,sackProp,tileProp,bottleProp,bangleProp,sackProp,tileProp,bangleProp,bangleProp,bangleProp,sackProp,sackProp,bangleProp,sackProp,tileProp,sackProp,bangleProp,tileProp,bangleProp,sackProp,bangleProp,bangleProp];
+ if(!['payoff','insert','back'].includes(mode))holdProp(S,vprops[li]);
+ if(!['payoff','ots','back'].includes(mode))holdProp(O,li%2?tileProp:bangleProp,0,0.98,0.52);
+ if(crowdN)crowd.slice(0,crowdN).forEach((c,i)=>{place(c,off-3.7+i*1.18,-1.35-(i%2)*1.05,0.28);face(c,i%2?'grin':'calm');
+   if(crowdWave)wave(c,t+i*0.22);else SR.clipAt(c,'walk',t*1.45+i*0.8)});
+ EXP=off===40?1.28:off===-40?1.3:off===80?0.92:0.86;HEMI=off===40?1.5:off===-40?1.65:off===80?1.05:1.0;
+ if(li===6||li===22){bikeForest.position.set(-1.95+u*2.3-0.62,0.06,-0.08);bikeForest.rotation.y=1.32}
+ if(li===17)crowd.slice(0,4).forEach((c,i)=>{place(c,-3.4+i*0.85,-3.6-(i%2)*0.8,0.3);SR.clipAt(c,'walk',t*1.4+i);face(c,'grin')});
+ const C=a=>V(off+a[0],a[1],a[2]);
+ look(vl(C(pa),C(pb),eu),vl(C(ta),C(tb),eu),fovB===null?fov:lerp(fov,fovB,eu),roll);
+ shadowR=(mode==='wide'||mode==='payoff'||mode==='high')?16:11;
+ if(sp==='rao')bangAt=headC(D).add(V(0.34,0.54,0));
+ cardAt=[VCARDS[li],300,li===0?120:88,li%3===0?'#ffe36b':li%3===1?'#ffffff':'#7fe8d8'];
+}}
+for(let li=0;li<VPLAN.length;li++)shot(li,vStage(li));
 
 // ---------- overlay caption Anton ----------
 const out2=document.createElement('canvas');out2.width=WW;out2.height=HH;const og=out2.getContext('2d');
@@ -496,7 +509,8 @@ function render(t){
  if(talking(li,t)){if(sp==='nek'&&nek.root.visible)face(nek,'talk');if(sp==='rao'&&rao.root.visible)face(rao,'talk')}
  ALL.forEach(c=>SR.updateLimbs(c)); /*PERBAIKAN 13Des: noodle tube karakter tersembunyi harus ikut hilang*/
  waterfallMats.forEach((m,j)=>{m.map.offset.y=-(t*(0.55+j*0.13))%1});
- const f=focus.clone();sun.target.position.copy(f);sun.position.copy(f).addScaledVector(SUNDIR,55);
+ const f=focus.clone();const texel=(2*shadowR)/4096;f.x=Math.round(f.x/texel)*texel;f.y=Math.round(f.y/texel)*texel;f.z=Math.round(f.z/texel)*texel; // texel snap: shadow edges must not crawl
+ sun.target.position.copy(f);sun.position.copy(f).addScaledVector(SUNDIR,55);
  const sc=sun.shadow.camera;sc.left=sc.bottom=-shadowR;sc.right=sc.top=shadowR;sc.near=1;sc.far=130;sc.updateProjectionMatrix();
  // DOF diatur director() per shot
  renderer.toneMappingExposure=EXP;hemi.intensity=HEMI;U.uTime.value=t;post.render();

@@ -6,7 +6,7 @@ import { EffectComposer, RenderPass, EffectPass, BloomEffect, DepthOfFieldEffect
 
 export function makePost({ renderer, scene, camera, W, H, RAYS_GLSL }) {
   renderer.toneMapping = THREE.NoToneMapping;   // tone mapping happens in the grade effect (HDR buffer before it)
-  const composer = new EffectComposer(renderer, { frameBufferType: THREE.HalfFloatType });
+  const composer = new EffectComposer(renderer, { frameBufferType: THREE.HalfFloatType, multisampling: 4 });
   composer.setSize(W, H);
   composer.addPass(new RenderPass(scene, camera));
   const dofE = new DepthOfFieldEffect(camera, { focusDistance: 2, focusRange: 1, bokehScale: 3.5, resolutionScale: 0.75 });
@@ -28,12 +28,11 @@ export function makePost({ renderer, scene, camera, W, H, RAYS_GLSL }) {
       c = mix(c, c * uShTint, (1.0 - l) * uTeal); c = mix(c, c * vec3(1.14, 1.0, 0.82), l * uWarm);
       c = (c - 0.5) * uCon + 0.5; c = mix(vec3(dot(c, vec3(0.299,0.587,0.114))), c, uSat);
       float v = smoothstep(1.05, 0.3, length((uv - 0.5) * vec2(1.0, 1.25))); c *= mix(uVig, 1.0, v);
-      c = c * 0.95 * uMul + uLift; c += (h(uv * uRes + uTime * 60.0) - 0.5) * 0.03; c *= 1.0 - uFade;
+      c = c * 0.95 * uMul + uLift; c += (h(uv * uRes) - 0.5) * 0.008; c *= 1.0 - uFade; // static grain only: time-varying grain = visible getar/shimmer (Kondo 13 Des 2026)
       outputColor = vec4(toL(clamp(c, 0.0, 1.0)), inputColor.a); }`;
   class GradeEffect extends Effect { constructor() { super('GradeEffect', frag, { blendFunction: BlendFunction.NORMAL, uniforms: U }); } }
   const gradeE = new GradeEffect();
-  composer.addPass(new EffectPass(camera, gradeE)); // bloom dropped for SwiftShader speed; grade carries look
-  // SMAA dropped for SwiftShader render speed (ink outlines carry edges)
+  composer.addPass(new EffectPass(camera, gradeE, new SMAAEffect({ preset: SMAAPreset.HIGH }))); // SMAA wajib: tanpa AA tepi bergetar/crawl saat kamera bergerak (Kondo 13 Des 2026)
   const uniforms = Object.fromEntries(U);
   const grade = { uniforms };
   const bloomPass = { set strength(v) { bloomE.intensity = v * 1.1; }, set radius(v) { bloomE.mipmapBlurPass.radius = Math.min(0.9, 0.4 + v * 0.4); }, set threshold(v) { bloomE.luminanceMaterial.threshold = Math.min(1.5, v * 1.05); } };
