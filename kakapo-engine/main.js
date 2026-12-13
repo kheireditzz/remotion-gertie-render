@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.92;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.80;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -109,7 +109,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 // ===== Video 220 sets ref ref-photos/: kakapo hijau lumut berbar, cakram wajah krem, paruh ivory, hutan rimu malam =====
-const texFeather=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#5e8a34';g.fillRect(0,0,w,h);
+const texFeather=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#4e7a2c';g.fillRect(0,0,w,h);
  for(let i=0;i<2600;i++){g.fillStyle=['#6e9a3e','#4a7428','#86b04e','#2e4a1c','#c8c078'][i%5];g.globalAlpha=0.55;
   g.fillRect(rnd()*w,rnd()*h,14+rnd()*22,4+rnd()*5)}g.globalAlpha=1},2,2);
 const texGround=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#4e6e34';g.fillRect(0,0,w,h);
@@ -117,11 +117,11 @@ const texGround=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#4e6e34';g.fillRect(0,0
   g.fillRect(rnd()*w,rnd()*h,3,8+rnd()*16)}g.globalAlpha=1},8,8);
 const texBark=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#5a4630';g.fillRect(0,0,w,h);
  for(let i=0;i<700;i++){g.fillStyle=['#6e5638','#463420','#82704a'][i%3];g.globalAlpha=0.6;g.fillRect(rnd()*w,0,3+rnd()*6,h)}g.globalAlpha=1},2,3);
-const MM={feather:mat('#ffffff',0.92,0,texFeather),feather2:mat('#7aa844',0.92),belly:mat('#a8b85e',0.92),
+const MM={feather:mat('#ffffff',0.92,0,texFeather),feather2:mat('#7aa844',0.92),belly:mat('#8aa84c',0.92),
  face:mat('#d8c090',0.9),beak:mat('#e8e0c8',0.55),beakTip:mat('#9aa0a4',0.5),black:mat('#17141a',0.5),
  ground:mat('#ffffff',0.98,0,texGround),bark:mat('#ffffff',0.95,0,texBark),wood:mat('#7a4c28',0.9),wood2:mat('#96602f',0.9),
  leaf:mat('#3e7a34',0.95),leaf2:mat('#5e9a44',0.95),leaf3:mat('#2e5c28',0.95),fern:mat('#4e9440',0.95),
- rock:mat('#8a8a7e',0.95),rock2:mat('#6e6e62',0.95),tan:mat('#c8b078',0.95),red:mat('#c83a2e',0.6),
+ rock:mat('#8a8a7e',0.95),rock2:mat('#6e6e62',0.95),tan:mat('#a8905c',0.95),red:mat('#c83a2e',0.6),
  orange:mat('#e86a10',0.6),yellow:mat('#f2b81c',0.6),white:mat('#f8f2e4',0.65),grey:mat('#8a9094',0.8),
  gold:mat('#c9a227',0.35,0.7),steel:mat('#4a5258',0.4,0.75),dark:mat('#3a2a1c',0.9),
  glass:new THREE.MeshStandardMaterial({color:'#cfeaf2',transparent:true,opacity:0.3,roughness:0.08}),
@@ -131,17 +131,17 @@ const MM={feather:mat('#ffffff',0.92,0,texFeather),feather2:mat('#7aa844',0.92),
 const bobLeaves=[],beetles=[],ripples=[],heatBalls=[];
 function kakapo(parent,x,y,z,s=1,ry=0,chick=false){const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);g.rotation.y=ry;parent.add(g);
  const body=sph(0.62,MM.feather,0,0.62,0,g);body.scale.set(0.92,1.05,0.88);
- const belly=sph(0.5,MM.belly,0,0.52,0.3,g);belly.scale.set(0.78,0.95,0.55);
+ const belly=sph(0.46,MM.belly,0,0.5,0.34,g);belly.scale.set(0.66,0.88,0.42);
  const head=sph(0.42,MM.feather,0,1.32,0.08,g);head.scale.set(0.95,0.92,0.9);
- const disc=sph(0.34,MM.face,0,1.3,0.34,g);disc.scale.set(0.92,0.95,0.45);
+ const disc=sph(0.31,MM.face,0,1.3,0.36,g);disc.scale.set(0.88,0.92,0.4);
  for(const sd of[-1,1]){const eye=sph(0.055,MM.black,sd*0.16,1.42,0.6,g);eye.castShadow=false;
   const wing=sph(0.42,MM.feather2,sd*0.52,0.72,-0.05,g);wing.scale.set(0.32,1.05,0.72);wing.rotation.z=sd*0.18;
   for(let f=0;f<4;f++){const fe=box(0.07,0.5,0.16,MM.leaf3,sd*(0.58+f*0.02),0.42-f*0.05,-0.12+f*0.05,g);fe.rotation.z=sd*0.25}
   const leg=cyl(0.07,0.08,0.34,MM.grey,sd*0.24,0.16,0.12,g,10);
   for(let toe=0;toe<4;toe++){const a=(toe-1.5)*0.5,t=cyl(0.028,0.02,0.34,MM.grey,sd*0.24+Math.sin(a)*0.16,0.035,0.3+Math.cos(a)*0.13,g,8);
    t.rotation.x=Math.PI/2.25;t.rotation.y=a;const claw=mesh(new THREE.ConeGeometry(0.028,0.13,8),MM.dark,sd*0.24+Math.sin(a)*0.28,0.03,0.48+Math.cos(a)*0.16,g);claw.rotation.x=Math.PI/2}}
- const beak=mesh(new THREE.ConeGeometry(0.17,0.52,14),chick?MM.yellow:MM.beak,0,1.24,0.62,g);beak.rotation.x=Math.PI/1.65;beak.scale.set(0.85,1,0.7);
- const tip=mesh(new THREE.ConeGeometry(0.09,0.3,12),MM.beakTip,0,1.08,0.72,g);tip.rotation.x=Math.PI/1.35;
+ const beak=mesh(new THREE.ConeGeometry(0.2,0.42,14),chick?MM.yellow:MM.beak,0,1.26,0.6,g);beak.rotation.x=Math.PI/1.7;beak.scale.set(0.95,1,0.75);
+ const tip=mesh(new THREE.ConeGeometry(0.1,0.24,12),MM.beakTip,0,1.12,0.68,g);tip.rotation.x=Math.PI/1.4;
  for(let i=0;i<10;i++){const a=(i/10-0.5)*1.6,br=cyl(0.006,0.006,0.3,MM.dark,Math.sin(a)*0.24,1.12,0.58,g,5);br.rotation.z=a;br.rotation.x=0.7}
  const tail=box(0.34,0.72,0.12,MM.feather2,0,0.42,-0.52,g);tail.rotation.x=0.5;
  const sh=mesh(new THREE.CircleGeometry(0.72,28),new THREE.MeshBasicMaterial({color:'#14240e',transparent:true,opacity:0.4,depthWrite:false}),0,0.02,0,g);
@@ -162,7 +162,7 @@ function rimu(parent,x,z,s=1,fruit=false){const g=new THREE.Group();g.position.s
   if(fruit)for(let f=0;f<9;f++)sph(0.09,f%2?MM.red:MM.orange,Math.cos(a)*2.5+(rnd()-0.5)*2,y-0.9-rnd()*0.7,Math.sin(a)*2.5+(rnd()-0.5)*2,g)}
  const top=sph(1.7,MM.leaf3,0,9.6,0,g);top.scale.set(1.2,0.65,1.2);return g}
 function forest(parent,fruit=false){box(38,0.3,22,MM.ground,0,-0.16,-4,parent);
- const path=box(7,0.06,15,MM.tan,0,0.02,-2.5,parent);path.rotation.y=0.06;
+ const path=box(5.4,0.06,15,mat('#8a7a4c',0.98),0,0.02,-2.5,parent);path.rotation.y=0.06;
  for(let i=0;i<10;i++)rimu(parent,-16+i*3.6,-12.5-(i%3)*2,0.95+rnd()*0.4,fruit);
  rimu(parent,-9.5,-7.5,0.8,fruit);rimu(parent,9.8,-7.8,0.85,fruit);
  fern(parent,-6.8,-2.6,1.5);fern(parent,7,-3,1.6);fern(parent,-8.6,-6,1.9);fern(parent,8.8,-6.4,1.8);
@@ -176,7 +176,7 @@ function forest(parent,fruit=false){box(38,0.3,22,MM.ground,0,-0.16,-4,parent);
  for(let i=0;i<46;i++){const st=sph(0.045,MM.white,-15+rnd()*30,6.5+rnd()*5,-17,parent);st.castShadow=false}}
 // SET A x0 hutan malam + kakapo hero
 const setA=new THREE.Group();scene.add(setA);
-{forest(setA);kakapo(setA,0.35,0,-4.6,1.55,0.12);kakapo(setA,-4.9,0,-6.4,0.95,0.5);kakapo(setA,5.2,0,-6.8,0.85,-0.5);
+{forest(setA);kakapo(setA,1.75,0,-3.7,1.6,0.12);kakapo(setA,-4.9,0,-6.4,0.95,0.5);kakapo(setA,5.2,0,-6.8,0.85,-0.5);
  kakapo(setA,-2.6,0,-8.8,0.75,0.3);kakapo(setA,3.1,0,-9.2,0.7,-0.3);
  board('4 KILOS, CANNOT FLY!',-6.9,3.9,-3.8,0.2,0.95,setA,'HEAVIEST PARROT');board('KAKAPO',7.1,3.9,-3.8,-0.2,0.95,setA,'NIGHT PARROT');
  board('AOTEAROA NEW ZEALAND',0,6.4,-10.6,0,1.05,setA,'NO GROUND MAMMALS')}
@@ -184,8 +184,8 @@ const setA=new THREE.Group();scene.add(setA);
 const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 {forest(setB);const climb=kakapo(setB,-3.4,2.5,-6.2,1.05,0.4);climb.rotation.x=-0.35;
  const glide=kakapo(setB,2.6,2.9,-5.2,1.15,-0.25);glide.rotation.x=0.55;beetles.push({g:glide,x:2.6,y:2.9,z:-5.2,ph:1.2});
- kakapo(setB,0.2,0,-4.7,1.35,0.1);kakapo(setB,-5.8,0,-7.6,0.8,0.6);
- for(let i=0;i<9;i++){const hb=sph(0.1+rnd()*0.09,MM.scent,-0.5+rnd()*1.7,1.4+rnd()*1.7,-4.7+(rnd()-0.5)*0.9,setB);
+ kakapo(setB,1.7,0,-3.9,1.4,0.1);kakapo(setB,-5.8,0,-7.6,0.8,0.6);
+ for(let i=0;i<9;i++){const hb=sph(0.06+rnd()*0.05,MM.scent,-0.5+rnd()*1.7,1.4+rnd()*1.7,-4.7+(rnd()-0.5)*0.9,setB);
   hb.castShadow=false;heatBalls.push({hb,x:hb.position.x,y:hb.position.y,ph:rnd()*6.28})}
  // stoat siluet jauh di tepi (kecil, tidak grafis)
  const stoat=new THREE.Group();stoat.position.set(6.4,0,-8.6);stoat.rotation.y=-0.7;setB.add(stoat);
@@ -210,7 +210,7 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 {forest(setD,true);
  const sea=box(38,0.24,5,mat('#2e6e7e',0.18,0.12),0,-0.05,-14.6,setD);
- kakapo(setD,0.2,0,-4.7,1.4,0.1);kakapo(setD,-3.2,0,-5.4,0.72,0.45,true);kakapo(setD,3.4,0,-5.6,0.68,-0.45,true);
+ kakapo(setD,1.7,0,-3.9,1.45,0.1);kakapo(setD,-3.2,0,-5.4,0.72,0.45,true);kakapo(setD,3.4,0,-5.6,0.68,-0.45,true);
  kakapo(setD,-5.6,0,-7.4,0.9,0.5);kakapo(setD,5.8,0,-7.6,0.88,-0.5);kakapo(setD,-1.8,0,-8.8,0.62,0.3,true);kakapo(setD,2,0,-9.1,0.6,-0.3,true);
  // sarang + telur + kamera ranger
  const nest=cyl(0.95,1.2,0.34,MM.tan,-4.4,0.14,-3.6,setD,24);
