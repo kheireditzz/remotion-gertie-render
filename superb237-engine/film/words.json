@@ -1,0 +1,1792 @@
+[
+ {
+  "w": "This",
+  "start": 0.05,
+  "end": 0.279
+ },
+ {
+  "w": "bird",
+  "start": 0.279,
+  "end": 0.508
+ },
+ {
+  "w": "swallows",
+  "start": 0.508,
+  "end": 0.966
+ },
+ {
+  "w": "ninety-nine",
+  "start": 0.966,
+  "end": 1.596
+ },
+ {
+  "w": "point",
+  "start": 1.596,
+  "end": 1.882
+ },
+ {
+  "w": "nine",
+  "start": 1.882,
+  "end": 2.111
+ },
+ {
+  "w": "five",
+  "start": 2.111,
+  "end": 2.34
+ },
+ {
+  "w": "percent",
+  "start": 2.34,
+  "end": 2.74
+ },
+ {
+  "w": "of",
+  "start": 2.74,
+  "end": 2.855
+ },
+ {
+  "w": "light!",
+  "start": 2.855,
+  "end": 3.141
+ },
+ {
+  "w": "Swallows",
+  "start": 3.291,
+  "end": 3.818
+ },
+ {
+  "w": "light?!",
+  "start": 3.818,
+  "end": 4.148
+ },
+ {
+  "w": "It",
+  "start": 4.148,
+  "end": 4.28
+ },
+ {
+  "w": "is",
+  "start": 4.28,
+  "end": 4.412
+ },
+ {
+  "w": "just",
+  "start": 4.412,
+  "end": 4.676
+ },
+ {
+  "w": "a",
+  "start": 4.676,
+  "end": 4.808
+ },
+ {
+  "w": "black",
+  "start": 4.808,
+  "end": 5.137
+ },
+ {
+  "w": "bird!",
+  "start": 5.137,
+  "end": 5.401
+ },
+ {
+  "w": "Because",
+  "start": 5.551,
+  "end": 5.937
+ },
+ {
+  "w": "its",
+  "start": 5.937,
+  "end": 6.103
+ },
+ {
+  "w": "super-black",
+  "start": 6.103,
+  "end": 6.71
+ },
+ {
+  "w": "feathers",
+  "start": 6.71,
+  "end": 7.152
+ },
+ {
+  "w": "trap",
+  "start": 7.152,
+  "end": 7.373
+ },
+ {
+  "w": "light",
+  "start": 7.373,
+  "end": 7.649
+ },
+ {
+  "w": "in",
+  "start": 7.649,
+  "end": 7.759
+ },
+ {
+  "w": "tiny",
+  "start": 7.759,
+  "end": 7.98
+ },
+ {
+  "w": "tilted",
+  "start": 7.98,
+  "end": 8.311
+ },
+ {
+  "w": "cavities.",
+  "start": 8.311,
+  "end": 8.753
+ },
+ {
+  "w": "Meet",
+  "start": 8.903,
+  "end": 9.125
+ },
+ {
+  "w": "the",
+  "start": 9.125,
+  "end": 9.291
+ },
+ {
+  "w": "superb",
+  "start": 9.291,
+  "end": 9.624
+ },
+ {
+  "w": "bird-of-paradise,",
+  "start": 9.624,
+  "end": 10.511
+ },
+ {
+  "w": "Lophorina",
+  "start": 10.511,
+  "end": 11.01
+ },
+ {
+  "w": "superba,",
+  "start": 11.01,
+  "end": 11.398
+ },
+ {
+  "w": "of",
+  "start": 11.398,
+  "end": 11.509
+ },
+ {
+  "w": "New",
+  "start": 11.509,
+  "end": 11.675
+ },
+ {
+  "w": "Guinea's",
+  "start": 11.675,
+  "end": 12.118
+ },
+ {
+  "w": "mountain",
+  "start": 12.118,
+  "end": 12.562
+ },
+ {
+  "w": "forests.",
+  "start": 12.562,
+  "end": 12.95
+ },
+ {
+  "w": "Superb?",
+  "start": 13.1,
+  "end": 13.505
+ },
+ {
+  "w": "It",
+  "start": 13.505,
+  "end": 13.641
+ },
+ {
+  "w": "looks",
+  "start": 13.641,
+  "end": 13.979
+ },
+ {
+  "w": "like",
+  "start": 13.979,
+  "end": 14.249
+ },
+ {
+  "w": "a",
+  "start": 14.249,
+  "end": 14.384
+ },
+ {
+  "w": "shadow",
+  "start": 14.384,
+  "end": 14.789
+ },
+ {
+  "w": "with",
+  "start": 14.789,
+  "end": 15.06
+ },
+ {
+  "w": "a",
+  "start": 15.06,
+  "end": 15.195
+ },
+ {
+  "w": "blue",
+  "start": 15.195,
+  "end": 15.465
+ },
+ {
+  "w": "bib.",
+  "start": 15.465,
+  "end": 15.668
+ },
+ {
+  "w": "Wait",
+  "start": 15.818,
+  "end": 16.054
+ },
+ {
+  "w": "until",
+  "start": 16.054,
+  "end": 16.349
+ },
+ {
+  "w": "a",
+  "start": 16.349,
+  "end": 16.467
+ },
+ {
+  "w": "female",
+  "start": 16.467,
+  "end": 16.821
+ },
+ {
+  "w": "lands",
+  "start": 16.821,
+  "end": 17.115
+ },
+ {
+  "w": "on",
+  "start": 17.115,
+  "end": 17.233
+ },
+ {
+  "w": "his",
+  "start": 17.233,
+  "end": 17.41
+ },
+ {
+  "w": "display",
+  "start": 17.41,
+  "end": 17.823
+ },
+ {
+  "w": "log.",
+  "start": 17.823,
+  "end": 18.0
+ },
+ {
+  "w": "He",
+  "start": 18.15,
+  "end": 18.266
+ },
+ {
+  "w": "fans",
+  "start": 18.266,
+  "end": 18.497
+ },
+ {
+  "w": "his",
+  "start": 18.497,
+  "end": 18.671
+ },
+ {
+  "w": "black",
+  "start": 18.671,
+  "end": 18.961
+ },
+ {
+  "w": "cape",
+  "start": 18.961,
+  "end": 19.192
+ },
+ {
+  "w": "into",
+  "start": 19.192,
+  "end": 19.424
+ },
+ {
+  "w": "a",
+  "start": 19.424,
+  "end": 19.54
+ },
+ {
+  "w": "perfect",
+  "start": 19.54,
+  "end": 19.945
+ },
+ {
+  "w": "oval.",
+  "start": 19.945,
+  "end": 20.177
+ },
+ {
+  "w": "He",
+  "start": 20.327,
+  "end": 20.455
+ },
+ {
+  "w": "turned",
+  "start": 20.455,
+  "end": 20.838
+ },
+ {
+  "w": "into",
+  "start": 20.838,
+  "end": 21.093
+ },
+ {
+  "w": "a",
+  "start": 21.093,
+  "end": 21.221
+ },
+ {
+  "w": "floating",
+  "start": 21.221,
+  "end": 21.732
+ },
+ {
+  "w": "smiley",
+  "start": 21.732,
+  "end": 22.115
+ },
+ {
+  "w": "face?!",
+  "start": 22.115,
+  "end": 22.371
+ },
+ {
+  "w": "His",
+  "start": 22.521,
+  "end": 22.692
+ },
+ {
+  "w": "blue-green",
+  "start": 22.692,
+  "end": 23.26
+ },
+ {
+  "w": "crown",
+  "start": 23.26,
+  "end": 23.545
+ },
+ {
+  "w": "and",
+  "start": 23.545,
+  "end": 23.715
+ },
+ {
+  "w": "breast",
+  "start": 23.715,
+  "end": 24.057
+ },
+ {
+  "w": "shield",
+  "start": 24.057,
+  "end": 24.398
+ },
+ {
+  "w": "glow",
+  "start": 24.398,
+  "end": 24.625
+ },
+ {
+  "w": "against",
+  "start": 24.625,
+  "end": 25.024
+ },
+ {
+  "w": "that",
+  "start": 25.024,
+  "end": 25.251
+ },
+ {
+  "w": "darkness.",
+  "start": 25.251,
+  "end": 25.706
+ },
+ {
+  "w": "Then",
+  "start": 25.856,
+  "end": 26.072
+ },
+ {
+  "w": "he",
+  "start": 26.072,
+  "end": 26.181
+ },
+ {
+  "w": "hops",
+  "start": 26.181,
+  "end": 26.397
+ },
+ {
+  "w": "side",
+  "start": 26.397,
+  "end": 26.613
+ },
+ {
+  "w": "to",
+  "start": 26.613,
+  "end": 26.721
+ },
+ {
+  "w": "side,",
+  "start": 26.721,
+  "end": 26.938
+ },
+ {
+  "w": "snapping",
+  "start": 26.938,
+  "end": 27.371
+ },
+ {
+  "w": "and",
+  "start": 27.371,
+  "end": 27.533
+ },
+ {
+  "w": "clicking,",
+  "start": 27.533,
+  "end": 27.965
+ },
+ {
+  "w": "keeping",
+  "start": 27.965,
+  "end": 28.344
+ },
+ {
+  "w": "his",
+  "start": 28.344,
+  "end": 28.506
+ },
+ {
+  "w": "best",
+  "start": 28.506,
+  "end": 28.723
+ },
+ {
+  "w": "angle",
+  "start": 28.723,
+  "end": 28.993
+ },
+ {
+  "w": "facing",
+  "start": 28.993,
+  "end": 29.318
+ },
+ {
+  "w": "her.",
+  "start": 29.318,
+  "end": 29.48
+ },
+ {
+  "w": "He",
+  "start": 29.63,
+  "end": 29.773
+ },
+ {
+  "w": "is",
+  "start": 29.773,
+  "end": 29.916
+ },
+ {
+  "w": "dancing,",
+  "start": 29.916,
+  "end": 30.418
+ },
+ {
+  "w": "and",
+  "start": 30.418,
+  "end": 30.632
+ },
+ {
+  "w": "she",
+  "start": 30.632,
+  "end": 30.847
+ },
+ {
+  "w": "looks",
+  "start": 30.847,
+  "end": 31.205
+ },
+ {
+  "w": "totally",
+  "start": 31.205,
+  "end": 31.706
+ },
+ {
+  "w": "unimpressed.",
+  "start": 31.706,
+  "end": 32.494
+ },
+ {
+  "w": "She",
+  "start": 32.644,
+  "end": 32.838
+ },
+ {
+  "w": "chooses.",
+  "start": 32.838,
+  "end": 33.291
+ },
+ {
+  "w": "Males",
+  "start": 33.291,
+  "end": 33.614
+ },
+ {
+  "w": "perform;",
+  "start": 33.614,
+  "end": 34.067
+ },
+ {
+  "w": "females",
+  "start": 34.067,
+  "end": 34.519
+ },
+ {
+  "w": "judge",
+  "start": 34.519,
+  "end": 34.843
+ },
+ {
+  "w": "every",
+  "start": 34.843,
+  "end": 35.166
+ },
+ {
+  "w": "detail.",
+  "start": 35.166,
+  "end": 35.554
+ },
+ {
+  "w": "In",
+  "start": 35.704,
+  "end": 35.794
+ },
+ {
+  "w": "twenty",
+  "start": 35.794,
+  "end": 36.065
+ },
+ {
+  "w": "eighteen,",
+  "start": 36.065,
+  "end": 36.427
+ },
+ {
+  "w": "scientists",
+  "start": 36.427,
+  "end": 36.879
+ },
+ {
+  "w": "measured",
+  "start": 36.879,
+  "end": 37.24
+ },
+ {
+  "w": "five",
+  "start": 37.24,
+  "end": 37.421
+ },
+ {
+  "w": "super-black",
+  "start": 37.421,
+  "end": 37.918
+ },
+ {
+  "w": "bird-of-paradise",
+  "start": 37.918,
+  "end": 38.641
+ },
+ {
+  "w": "species.",
+  "start": 38.641,
+  "end": 38.957
+ },
+ {
+  "w": "Measured",
+  "start": 39.107,
+  "end": 39.622
+ },
+ {
+  "w": "blackness?",
+  "start": 39.622,
+  "end": 40.202
+ },
+ {
+  "w": "With",
+  "start": 40.202,
+  "end": 40.46
+ },
+ {
+  "w": "what,",
+  "start": 40.46,
+  "end": 40.718
+ },
+ {
+  "w": "a",
+  "start": 40.718,
+  "end": 40.846
+ },
+ {
+  "w": "darkness",
+  "start": 40.846,
+  "end": 41.362
+ },
+ {
+  "w": "ruler?",
+  "start": 41.362,
+  "end": 41.684
+ },
+ {
+  "w": "Spectrophotometers.",
+  "start": 41.834,
+  "end": 42.775
+ },
+ {
+  "w": "These",
+  "start": 42.775,
+  "end": 43.037
+ },
+ {
+  "w": "feathers",
+  "start": 43.037,
+  "end": 43.455
+ },
+ {
+  "w": "reflected",
+  "start": 43.455,
+  "end": 43.926
+ },
+ {
+  "w": "only",
+  "start": 43.926,
+  "end": 44.135
+ },
+ {
+  "w": "zero",
+  "start": 44.135,
+  "end": 44.344
+ },
+ {
+  "w": "point",
+  "start": 44.344,
+  "end": 44.606
+ },
+ {
+  "w": "zero",
+  "start": 44.606,
+  "end": 44.815
+ },
+ {
+  "w": "five",
+  "start": 44.815,
+  "end": 45.024
+ },
+ {
+  "w": "to",
+  "start": 45.024,
+  "end": 45.129
+ },
+ {
+  "w": "zero",
+  "start": 45.129,
+  "end": 45.338
+ },
+ {
+  "w": "point",
+  "start": 45.338,
+  "end": 45.6
+ },
+ {
+  "w": "three",
+  "start": 45.6,
+  "end": 45.861
+ },
+ {
+  "w": "one",
+  "start": 45.861,
+  "end": 46.018
+ },
+ {
+  "w": "percent.",
+  "start": 46.018,
+  "end": 46.384
+ },
+ {
+  "w": "Normal",
+  "start": 46.534,
+  "end": 46.831
+ },
+ {
+  "w": "black",
+  "start": 46.831,
+  "end": 47.078
+ },
+ {
+  "w": "feathers",
+  "start": 47.078,
+  "end": 47.473
+ },
+ {
+  "w": "reflected",
+  "start": 47.473,
+  "end": 47.918
+ },
+ {
+  "w": "roughly",
+  "start": 47.918,
+  "end": 48.264
+ },
+ {
+  "w": "ten",
+  "start": 48.264,
+  "end": 48.412
+ },
+ {
+  "w": "to",
+  "start": 48.412,
+  "end": 48.511
+ },
+ {
+  "w": "one",
+  "start": 48.511,
+  "end": 48.659
+ },
+ {
+  "w": "hundred",
+  "start": 48.659,
+  "end": 49.005
+ },
+ {
+  "w": "times",
+  "start": 49.005,
+  "end": 49.252
+ },
+ {
+  "w": "more.",
+  "start": 49.252,
+  "end": 49.45
+ },
+ {
+  "w": "So",
+  "start": 49.6,
+  "end": 49.739
+ },
+ {
+  "w": "his",
+  "start": 49.739,
+  "end": 49.948
+ },
+ {
+  "w": "cape",
+  "start": 49.948,
+  "end": 50.226
+ },
+ {
+  "w": "is",
+  "start": 50.226,
+  "end": 50.365
+ },
+ {
+  "w": "basically",
+  "start": 50.365,
+  "end": 50.991
+ },
+ {
+  "w": "a",
+  "start": 50.991,
+  "end": 51.13
+ },
+ {
+  "w": "light",
+  "start": 51.13,
+  "end": 51.478
+ },
+ {
+  "w": "trap.",
+  "start": 51.478,
+  "end": 51.756
+ },
+ {
+  "w": "Exactly.",
+  "start": 51.906,
+  "end": 52.337
+ },
+ {
+  "w": "Microscopic",
+  "start": 52.337,
+  "end": 53.014
+ },
+ {
+  "w": "barbules",
+  "start": 53.014,
+  "end": 53.507
+ },
+ {
+  "w": "tilt",
+  "start": 53.507,
+  "end": 53.753
+ },
+ {
+  "w": "like",
+  "start": 53.753,
+  "end": 54.0
+ },
+ {
+  "w": "tiny",
+  "start": 54.0,
+  "end": 54.246
+ },
+ {
+  "w": "curved",
+  "start": 54.246,
+  "end": 54.616
+ },
+ {
+  "w": "spikes.",
+  "start": 54.616,
+  "end": 54.985
+ },
+ {
+  "w": "Light",
+  "start": 55.135,
+  "end": 55.387
+ },
+ {
+  "w": "bounces",
+  "start": 55.387,
+  "end": 55.741
+ },
+ {
+  "w": "between",
+  "start": 55.741,
+  "end": 56.094
+ },
+ {
+  "w": "deep",
+  "start": 56.094,
+  "end": 56.296
+ },
+ {
+  "w": "cavities",
+  "start": 56.296,
+  "end": 56.7
+ },
+ {
+  "w": "and",
+  "start": 56.7,
+  "end": 56.851
+ },
+ {
+  "w": "gets",
+  "start": 56.851,
+  "end": 57.053
+ },
+ {
+  "w": "absorbed",
+  "start": 57.053,
+  "end": 57.457
+ },
+ {
+  "w": "again",
+  "start": 57.457,
+  "end": 57.709
+ },
+ {
+  "w": "and",
+  "start": 57.709,
+  "end": 57.861
+ },
+ {
+  "w": "again.",
+  "start": 57.861,
+  "end": 58.113
+ },
+ {
+  "w": "Like",
+  "start": 58.263,
+  "end": 58.537
+ },
+ {
+  "w": "a",
+  "start": 58.537,
+  "end": 58.674
+ },
+ {
+  "w": "forest",
+  "start": 58.674,
+  "end": 59.086
+ },
+ {
+  "w": "of",
+  "start": 59.086,
+  "end": 59.223
+ },
+ {
+  "w": "black",
+  "start": 59.223,
+  "end": 59.565
+ },
+ {
+  "w": "holes",
+  "start": 59.565,
+  "end": 59.908
+ },
+ {
+  "w": "on",
+  "start": 59.908,
+  "end": 60.045
+ },
+ {
+  "w": "every",
+  "start": 60.045,
+  "end": 60.388
+ },
+ {
+  "w": "feather?",
+  "start": 60.388,
+  "end": 60.868
+ },
+ {
+  "w": "Almost.",
+  "start": 61.018,
+  "end": 61.36
+ },
+ {
+  "w": "Structure,",
+  "start": 61.36,
+  "end": 61.872
+ },
+ {
+  "w": "not",
+  "start": 61.872,
+  "end": 62.043
+ },
+ {
+  "w": "pigment",
+  "start": 62.043,
+  "end": 62.441
+ },
+ {
+  "w": "alone,",
+  "start": 62.441,
+  "end": 62.726
+ },
+ {
+  "w": "does",
+  "start": 62.726,
+  "end": 62.954
+ },
+ {
+  "w": "the",
+  "start": 62.954,
+  "end": 63.125
+ },
+ {
+  "w": "trapping.",
+  "start": 63.125,
+  "end": 63.58
+ },
+ {
+  "w": "The",
+  "start": 63.73,
+  "end": 63.877
+ },
+ {
+  "w": "blue",
+  "start": 63.877,
+  "end": 64.074
+ },
+ {
+  "w": "patches",
+  "start": 64.074,
+  "end": 64.417
+ },
+ {
+  "w": "are",
+  "start": 64.417,
+  "end": 64.565
+ },
+ {
+  "w": "not",
+  "start": 64.565,
+  "end": 64.712
+ },
+ {
+  "w": "brighter.",
+  "start": 64.712,
+  "end": 65.105
+ },
+ {
+  "w": "Your",
+  "start": 65.105,
+  "end": 65.301
+ },
+ {
+  "w": "eyes",
+  "start": 65.301,
+  "end": 65.498
+ },
+ {
+  "w": "think",
+  "start": 65.498,
+  "end": 65.743
+ },
+ {
+  "w": "they",
+  "start": 65.743,
+  "end": 65.939
+ },
+ {
+  "w": "glow",
+  "start": 65.939,
+  "end": 66.136
+ },
+ {
+  "w": "because",
+  "start": 66.136,
+  "end": 66.479
+ },
+ {
+  "w": "the",
+  "start": 66.479,
+  "end": 66.627
+ },
+ {
+  "w": "black",
+  "start": 66.627,
+  "end": 66.872
+ },
+ {
+  "w": "around",
+  "start": 66.872,
+  "end": 67.167
+ },
+ {
+  "w": "them",
+  "start": 67.167,
+  "end": 67.363
+ },
+ {
+  "w": "vanishes.",
+  "start": 67.363,
+  "end": 67.756
+ },
+ {
+  "w": "An",
+  "start": 67.906,
+  "end": 68.042
+ },
+ {
+  "w": "evolved",
+  "start": 68.042,
+  "end": 68.518
+ },
+ {
+  "w": "optical",
+  "start": 68.518,
+  "end": 68.994
+ },
+ {
+  "w": "illusion,",
+  "start": 68.994,
+  "end": 69.537
+ },
+ {
+  "w": "aimed",
+  "start": 69.537,
+  "end": 69.877
+ },
+ {
+  "w": "at",
+  "start": 69.877,
+  "end": 70.013
+ },
+ {
+  "w": "one",
+  "start": 70.013,
+  "end": 70.217
+ },
+ {
+  "w": "female.",
+  "start": 70.217,
+  "end": 70.625
+ },
+ {
+  "w": "And",
+  "start": 70.775,
+  "end": 70.955
+ },
+ {
+  "w": "it",
+  "start": 70.955,
+  "end": 71.075
+ },
+ {
+  "w": "appears",
+  "start": 71.075,
+  "end": 71.495
+ },
+ {
+  "w": "darkest",
+  "start": 71.495,
+  "end": 71.915
+ },
+ {
+  "w": "from",
+  "start": 71.915,
+  "end": 72.154
+ },
+ {
+  "w": "exactly",
+  "start": 72.154,
+  "end": 72.574
+ },
+ {
+  "w": "where",
+  "start": 72.574,
+  "end": 72.874
+ },
+ {
+  "w": "she",
+  "start": 72.874,
+  "end": 73.054
+ },
+ {
+  "w": "watches.",
+  "start": 73.054,
+  "end": 73.474
+ },
+ {
+  "w": "But",
+  "start": 73.624,
+  "end": 73.769
+ },
+ {
+  "w": "every",
+  "start": 73.769,
+  "end": 74.01
+ },
+ {
+  "w": "bird-of-paradise",
+  "start": 74.01,
+  "end": 74.783
+ },
+ {
+  "w": "is",
+  "start": 74.783,
+  "end": 74.879
+ },
+ {
+  "w": "different.",
+  "start": 74.879,
+  "end": 75.314
+ },
+ {
+  "w": "This",
+  "start": 75.314,
+  "end": 75.507
+ },
+ {
+  "w": "cape",
+  "start": 75.507,
+  "end": 75.7
+ },
+ {
+  "w": "dance",
+  "start": 75.7,
+  "end": 75.942
+ },
+ {
+  "w": "belongs",
+  "start": 75.942,
+  "end": 76.28
+ },
+ {
+  "w": "to",
+  "start": 76.28,
+  "end": 76.376
+ },
+ {
+  "w": "the",
+  "start": 76.376,
+  "end": 76.521
+ },
+ {
+  "w": "superb.",
+  "start": 76.521,
+  "end": 76.811
+ },
+ {
+  "w": "No",
+  "start": 76.961,
+  "end": 77.087
+ },
+ {
+  "w": "mixing",
+  "start": 77.087,
+  "end": 77.464
+ },
+ {
+  "w": "species,",
+  "start": 77.464,
+  "end": 77.904
+ },
+ {
+  "w": "got",
+  "start": 77.904,
+  "end": 78.093
+ },
+ {
+  "w": "it.",
+  "start": 78.093,
+  "end": 78.218
+ },
+ {
+  "w": "What",
+  "start": 78.218,
+  "end": 78.47
+ },
+ {
+  "w": "about",
+  "start": 78.47,
+  "end": 78.784
+ },
+ {
+  "w": "those",
+  "start": 78.784,
+  "end": 79.099
+ },
+ {
+  "w": "famous",
+  "start": 79.099,
+  "end": 79.476
+ },
+ {
+  "w": "plumes?",
+  "start": 79.476,
+  "end": 79.853
+ },
+ {
+  "w": "For",
+  "start": 80.003,
+  "end": 80.158
+ },
+ {
+  "w": "Indigenous",
+  "start": 80.158,
+  "end": 80.673
+ },
+ {
+  "w": "Papuan",
+  "start": 80.673,
+  "end": 80.983
+ },
+ {
+  "w": "communities,",
+  "start": 80.983,
+  "end": 81.55
+ },
+ {
+  "w": "these",
+  "start": 81.55,
+  "end": 81.808
+ },
+ {
+  "w": "birds",
+  "start": 81.808,
+  "end": 82.065
+ },
+ {
+  "w": "and",
+  "start": 82.065,
+  "end": 82.22
+ },
+ {
+  "w": "feathers",
+  "start": 82.22,
+  "end": 82.633
+ },
+ {
+  "w": "carry",
+  "start": 82.633,
+  "end": 82.89
+ },
+ {
+  "w": "deep",
+  "start": 82.89,
+  "end": 83.097
+ },
+ {
+  "w": "cultural",
+  "start": 83.097,
+  "end": 83.509
+ },
+ {
+  "w": "value.",
+  "start": 83.509,
+  "end": 83.767
+ },
+ {
+  "w": "In",
+  "start": 83.917,
+  "end": 84.02
+ },
+ {
+  "w": "the",
+  "start": 84.02,
+  "end": 84.174
+ },
+ {
+  "w": "early",
+  "start": 84.174,
+  "end": 84.431
+ },
+ {
+  "w": "nineteen",
+  "start": 84.431,
+  "end": 84.842
+ },
+ {
+  "w": "hundreds,",
+  "start": 84.842,
+  "end": 85.253
+ },
+ {
+  "w": "overseas",
+  "start": 85.253,
+  "end": 85.664
+ },
+ {
+  "w": "fashion",
+  "start": 85.664,
+  "end": 86.024
+ },
+ {
+  "w": "demand",
+  "start": 86.024,
+  "end": 86.332
+ },
+ {
+  "w": "drove",
+  "start": 86.332,
+  "end": 86.589
+ },
+ {
+  "w": "a",
+  "start": 86.589,
+  "end": 86.692
+ },
+ {
+  "w": "destructive",
+  "start": 86.692,
+  "end": 87.257
+ },
+ {
+  "w": "plume",
+  "start": 87.257,
+  "end": 87.514
+ },
+ {
+  "w": "trade.",
+  "start": 87.514,
+  "end": 87.771
+ },
+ {
+  "w": "Hats",
+  "start": 87.921,
+  "end": 88.192
+ },
+ {
+  "w": "did",
+  "start": 88.192,
+  "end": 88.396
+ },
+ {
+  "w": "that?",
+  "start": 88.396,
+  "end": 88.667
+ },
+ {
+  "w": "Hats",
+  "start": 88.667,
+  "end": 88.938
+ },
+ {
+  "w": "nearly",
+  "start": 88.938,
+  "end": 89.345
+ },
+ {
+  "w": "erased",
+  "start": 89.345,
+  "end": 89.752
+ },
+ {
+  "w": "this?",
+  "start": 89.752,
+  "end": 90.023
+ },
+ {
+  "w": "Trade",
+  "start": 90.173,
+  "end": 90.421
+ },
+ {
+  "w": "bans",
+  "start": 90.421,
+  "end": 90.62
+ },
+ {
+  "w": "and",
+  "start": 90.62,
+  "end": 90.769
+ },
+ {
+  "w": "protection",
+  "start": 90.769,
+  "end": 91.266
+ },
+ {
+  "w": "laws",
+  "start": 91.266,
+  "end": 91.465
+ },
+ {
+  "w": "followed,",
+  "start": 91.465,
+  "end": 91.863
+ },
+ {
+  "w": "but",
+  "start": 91.863,
+  "end": 92.012
+ },
+ {
+  "w": "habitat",
+  "start": 92.012,
+  "end": 92.36
+ },
+ {
+  "w": "loss",
+  "start": 92.36,
+  "end": 92.558
+ },
+ {
+  "w": "and",
+  "start": 92.558,
+  "end": 92.707
+ },
+ {
+  "w": "hunting",
+  "start": 92.707,
+  "end": 93.055
+ },
+ {
+  "w": "still",
+  "start": 93.055,
+  "end": 93.304
+ },
+ {
+  "w": "threaten",
+  "start": 93.304,
+  "end": 93.701
+ },
+ {
+  "w": "some",
+  "start": 93.701,
+  "end": 93.9
+ },
+ {
+  "w": "species.",
+  "start": 93.9,
+  "end": 94.248
+ },
+ {
+  "w": "So",
+  "start": 94.398,
+  "end": 94.522
+ },
+ {
+  "w": "the",
+  "start": 94.522,
+  "end": 94.709
+ },
+ {
+  "w": "blackest",
+  "start": 94.709,
+  "end": 95.207
+ },
+ {
+  "w": "dancer",
+  "start": 95.207,
+  "end": 95.581
+ },
+ {
+  "w": "still",
+  "start": 95.581,
+  "end": 95.892
+ },
+ {
+  "w": "needs",
+  "start": 95.892,
+  "end": 96.203
+ },
+ {
+  "w": "the",
+  "start": 96.203,
+  "end": 96.39
+ },
+ {
+  "w": "forest",
+  "start": 96.39,
+  "end": 96.763
+ },
+ {
+  "w": "standing.",
+  "start": 96.763,
+  "end": 97.261
+ },
+ {
+  "w": "Yes.",
+  "start": 97.411,
+  "end": 97.568
+ },
+ {
+  "w": "Local",
+  "start": 97.568,
+  "end": 97.829
+ },
+ {
+  "w": "guides",
+  "start": 97.829,
+  "end": 98.143
+ },
+ {
+  "w": "and",
+  "start": 98.143,
+  "end": 98.3
+ },
+ {
+  "w": "communities",
+  "start": 98.3,
+  "end": 98.875
+ },
+ {
+  "w": "who",
+  "start": 98.875,
+  "end": 99.032
+ },
+ {
+  "w": "protect",
+  "start": 99.032,
+  "end": 99.398
+ },
+ {
+  "w": "display",
+  "start": 99.398,
+  "end": 99.763
+ },
+ {
+  "w": "forests",
+  "start": 99.763,
+  "end": 100.129
+ },
+ {
+  "w": "protect",
+  "start": 100.129,
+  "end": 100.495
+ },
+ {
+  "w": "the",
+  "start": 100.495,
+  "end": 100.652
+ },
+ {
+  "w": "show",
+  "start": 100.652,
+  "end": 100.861
+ },
+ {
+  "w": "itself.",
+  "start": 100.861,
+  "end": 101.175
+ },
+ {
+  "w": "A",
+  "start": 101.325,
+  "end": 101.441
+ },
+ {
+  "w": "shadow",
+  "start": 101.441,
+  "end": 101.791
+ },
+ {
+  "w": "that",
+  "start": 101.791,
+  "end": 102.024
+ },
+ {
+  "w": "swallows",
+  "start": 102.024,
+  "end": 102.49
+ },
+ {
+  "w": "light,",
+  "start": 102.49,
+  "end": 102.781
+ },
+ {
+  "w": "dancing",
+  "start": 102.781,
+  "end": 103.188
+ },
+ {
+  "w": "for",
+  "start": 103.188,
+  "end": 103.363
+ },
+ {
+  "w": "one",
+  "start": 103.363,
+  "end": 103.538
+ },
+ {
+  "w": "judge.",
+  "start": 103.538,
+  "end": 103.829
+ },
+ {
+  "w": "Ninety-nine",
+  "start": 103.979,
+  "end": 104.63
+ },
+ {
+  "w": "point",
+  "start": 104.63,
+  "end": 104.926
+ },
+ {
+  "w": "nine",
+  "start": 104.926,
+  "end": 105.162
+ },
+ {
+  "w": "five",
+  "start": 105.162,
+  "end": 105.399
+ },
+ {
+  "w": "percent.",
+  "start": 105.399,
+  "end": 105.813
+ },
+ {
+  "w": "Still",
+  "start": 105.813,
+  "end": 106.109
+ },
+ {
+  "w": "unbelievable.",
+  "start": 106.109,
+  "end": 106.819
+ },
+ {
+  "w": "Believe",
+  "start": 106.969,
+  "end": 107.317
+ },
+ {
+  "w": "the",
+  "start": 107.317,
+  "end": 107.466
+ },
+ {
+  "w": "measurement.",
+  "start": 107.466,
+  "end": 108.012
+ },
+ {
+  "w": "Then",
+  "start": 108.012,
+  "end": 108.211
+ },
+ {
+  "w": "look",
+  "start": 108.211,
+  "end": 108.41
+ },
+ {
+  "w": "for",
+  "start": 108.41,
+  "end": 108.559
+ },
+ {
+  "w": "the",
+  "start": 108.559,
+  "end": 108.708
+ },
+ {
+  "w": "blue",
+  "start": 108.708,
+  "end": 108.907
+ },
+ {
+  "w": "smile.",
+  "start": 108.907,
+  "end": 109.155
+ },
+ {
+  "w": "Subscribe,",
+  "start": 109.305,
+  "end": 109.833
+ },
+ {
+  "w": "like,",
+  "start": 109.833,
+  "end": 110.067
+ },
+ {
+  "w": "and",
+  "start": 110.067,
+  "end": 110.243
+ },
+ {
+  "w": "share",
+  "start": 110.243,
+  "end": 110.536
+ },
+ {
+  "w": "this",
+  "start": 110.536,
+  "end": 110.77
+ },
+ {
+  "w": "light-swallowing",
+  "start": 110.77,
+  "end": 111.708
+ },
+ {
+  "w": "dancer.",
+  "start": 111.708,
+  "end": 112.06
+ }
+]
