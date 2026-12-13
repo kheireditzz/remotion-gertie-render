@@ -210,11 +210,11 @@ function lab(parent){box(38,0.5,18,MM.tile,0,-0.25,-2,parent);
   box(0.95,0.09,0.08,MM.black,-6.1+i*3.05,1.55,-5.45,parent)}}
 // SET A x0 lumpur kering hero
 const setA=new THREE.Group();scene.add(setA);
-{mudflat(setA,false);cocoon(setA,2.7,-4.7,1.18);
- lungfish(setA,-4.6,-5.6,0.72,0.5);lungfish(setA,6.9,-6.3,0.6,-0.7);
- box(1.5,0.9,1.5,MM.wood,-3.6,0.45,-3.2,setA);
- const jar=cyl(0.42,0.46,1.15,MM.glass,-3.6,1.48,-3.2,setA,22);jar.castShadow=false;
- cyl(0.38,0.42,0.5,MM.mudDark,-3.6,1.16,-3.2,setA,20);cyl(0.44,0.44,0.14,MM.red,-3.6,2.12,-3.2,setA,20);
+{mudflat(setA,false);cocoon(setA,-3.1,-3.9,1.28);
+ lungfish(setA,4.9,-5.4,0.72,0.5);lungfish(setA,6.9,-6.3,0.6,-0.7);
+ box(1.5,0.9,1.5,MM.wood,3.7,0.45,-3.2,setA);
+ const jar=cyl(0.42,0.46,1.15,MM.glass,3.7,1.48,-3.2,setA,22);jar.castShadow=false;
+ cyl(0.38,0.42,0.5,MM.mudDark,3.7,1.16,-3.2,setA,20);cyl(0.44,0.44,0.14,MM.red,3.7,2.12,-3.2,setA,20);
  board('SLEEPS IN MUD',-7.1,4.0,-4.2,0.2,0.95,setA,'FOR MONTHS');board('BREATHES AIR',7.3,4.0,-4.2,-0.2,0.95,setA,'TINY TUBE');
  board('WEST AFRICAN LUNGFISH',0,6.6,-10.4,0,1.05,setA,'PROTOPTERUS ANNECTENS')}
 // SET B x+40 penampang bawah tanah
