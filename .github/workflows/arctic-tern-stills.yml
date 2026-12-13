@@ -1,0 +1,26 @@
+name: Probe ArcticTern Stills 200
+on:
+  workflow_dispatch:
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: arctic-tern-engine/package-lock.json
+      - name: Install + stills
+        working-directory: arctic-tern-engine
+        run: |
+          npm ci --no-audit --no-fund
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1200 node render.cjs out/still.mp4 540 960 30 0.2 1.5 6.5 9 14 20 27 34 41 48 55 62 69 76 83 90 97 99.5
+          ls -lh out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arctic-tern-stills
+          path: arctic-tern-engine/out/still-*.jpg
+          retention-days: 2
