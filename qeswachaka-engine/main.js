@@ -167,8 +167,6 @@ function canyon(parent,boards,variant){const g=new THREE.Group();parent.add(g);
  for(let i=0;i<12;i++){const x=-8.5+i*1.55+(rnd()-0.5)*0.8;if(Math.abs(x)<2.2)continue;
   const b=sph(0.34+rnd()*0.3,i%2?M.bush:M.bush2,x,0.32,-2.55+(rnd()-0.5)*0.7,g);b.scale.y=0.72}
  grassTufts(g,0,0.4,60);rocks(g,0,0.2,18);
- board(boards[0],-2.2,3.05,-2.9,0.32,0.70,g,boards[1]);
- board(boards[2],2.2,3.0,-2.9,-0.32,0.70,g,boards[3]);
  if(variant==='metal'){ // distant metal truss bridge (set B)
   const mg=new THREE.Group();mg.position.set(0,2.6,-12.5);g.add(mg);
   box(17,0.22,1.1,M.steel,0,0,0,mg);box(17,0.16,0.16,M.metal,0,1.15,0.5,mg);box(17,0.16,0.16,M.metal,0,1.15,-0.5,mg);
@@ -235,7 +233,7 @@ function whipCam(t,li,pa,pb,ta,tb,roll=0.05){const u=prog(t,li);const w=u<0.35?0
  look(vl(pa,pb,w).add(drift),vl(ta,tb,w).add(V(0,u*0.06,0)),44,w>0&&w<1?roll:0)}
 const CARDS=['CUT IT DOWN?!','ONLY WAY ACROSS!','BECAUSE: FRESH GRASS','QESWACHAKA, PERU','HAY AND STRING?','CABLES THICK AS THIGHS','28 METRES, 1 WIDE','ABOVE THAT RIVER?','REBUILT EVERY JUNE','FOUR COMMUNITIES','BUILD METAL ONCE?','THIS CARRIES MEMORY','OVER FIVE CENTURIES','CUTTING IT DOWN?','KNOWLEDGE NEVER DIES','TWIST THE STRAW','THIN ROPES?','70 METRES LONG','TWO MASTER BUILDERS','GRASS TO CABLE?','SIX GREAT CABLES','120 THINNER ROPES','NO NAILS? NO MACHINES?','GRASS, STONE, COURAGE','ANCIENT STONE BASES','CUT IT LOOSE?','RIVER CARRIES IT','IT DECOMPOSES','FLOOR OVER AIR?','MEET IN THE MIDDLE','UNESCO, 2013','COLLAPSED IN 2021','WOVEN AGAIN','REBUILT FROM GRASS'];
 const SETOFF=[0,0,0,0,0,0,0,0,0,0,-40,-40,-40,-40,-40,40,40,40,40,40,40,40,40,40,80,80,80,80,80,80,80,80,80,0];
-const KINDS=['hero','whip','ecu','crane','whip','hero','ots','whip','hero','crane','whip','hero','crane','ots','hero','crane','whip','ecu','hero','whip','hero','crane','whip','ecu','crane','whip','hero','dolly','whip','hero','crane','whip','hero','payoff'];
+const KINDS=['hero','whip','ecu','crane','whip','hero','ots','whip','hero','crane','whip','hero','crane','whip','hero','crane','whip','ecu','hero','whip','hero','crane','whip','ecu','crane','whip','hero','dolly','whip','hero','crane','whip','hero','payoff'];
 function makeShot(li){
  const off=SETOFF[li],sp=SPEAKER[li],kind=KINDS[li];
  return t=>{hideAll();
