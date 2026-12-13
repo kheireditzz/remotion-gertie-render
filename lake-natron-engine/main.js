@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.58;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.52;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -177,9 +177,9 @@ function shore(parent){box(34,0.5,9,MM.dry,0,-0.25,2.5,parent);
 // SET A x0 tepi danau + flamingo pucat di dahan
 const setA=new THREE.Group();scene.add(setA);
 {shore(setA);
- const branch=cyl(0.07,0.1,3.4,MM.trunk,1.9,1.15,-3.4,setA,8);branch.rotation.z=Math.PI/2-0.14;
- const post=cyl(0.08,0.11,1.25,MM.trunk,0.8,0.6,-3.4,setA,8);
- const statue=flamingo(setA,2.05,-3.4,0.95,-0.5,true);statue.position.y=0.28;
+ const branch=cyl(0.07,0.1,3.4,MM.trunk,1.4,1.15,-3.2,setA,8);branch.rotation.z=Math.PI/2-0.3;
+ const post=cyl(0.08,0.11,1.25,MM.trunk,0.35,0.6,-3.2,setA,8);
+ const statue=flamingo(setA,1.5,-3.2,1.05,-0.5,true);statue.position.y=0.28;
  flamingo(setA,-4.6,-6.4,0.85,0.5,false,true);flamingo(setA,-6.1,-7.4,0.8,-0.4);flamingo(setA,6.4,-6.8,0.85,0.9,false,true);
  flamingo(setA,8.0,-8.0,0.78,-0.8);flamingo(setA,-8.6,-8.4,0.75,0.3);
  board('LAKE NATRON',-6.9,3.7,-3.4,0.2,0.95,setA,'TANZANIA');board('STATUE LAKE?',7.1,3.7,-3.4,-0.2,0.95,setA,'OR PRESERVED?');
@@ -240,7 +240,7 @@ const jar=new THREE.Group();scene.add(jar);
  cyl(0.33,0.33,0.13,MM.gold,0,0.45,0,jar,20);
  box(0.4,0.3,0.03,MM.white,0,0.02,0.3,jar)}
 function holdJar(c){jar.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
- const P=c.root.position.clone().addScaledVector(f,0.5).addScaledVector(sd,0.55);P.y=0.95;
+ const P=c.root.position.clone().addScaledVector(f,0.5).addScaledVector(sd,0.64);P.y=0.92;
  jar.scale.setScalar(0.55);jar.position.copy(P);jar.rotation.set(0.05,c.root.rotation.y,0.06);
  arm(c,'Left',P.clone().add(V(0,-0.1,0)),dirW(c,1,-0.4,0.3))}
 // strip pH digenggam Bram
