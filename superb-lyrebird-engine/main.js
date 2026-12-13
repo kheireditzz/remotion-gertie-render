@@ -172,7 +172,7 @@ function fern(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z);g.
   fr.rotation.z=Math.cos(a)*0.85;fr.rotation.x=-Math.sin(a)*0.85;
   const tip=sph(0.3,i%2?MM.leaf2:MM.fern,Math.cos(a)*0.85,0.78,Math.sin(a)*0.85,g);tip.scale.set(1,0.32,0.55);tip.rotation.y=-a}
  ferns.push({g,ph:rnd()*6.28});return g}
-function tree(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);parent.add(g);
+function eucTree(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);parent.add(g);
  const trunk=cyl(0.34,0.52,11,MM.bark,0,5.5,0,g,14);trunk.rotation.z=(rnd()-0.5)*0.07;
  for(let i=0;i<3;i++){const br=cyl(0.1,0.2,3.4,MM.bark,(i-1)*1.1,9.2+i*0.7,-0.3,g,8);br.rotation.z=(i-1)*0.75}
  for(let i=0;i<6;i++){const c=sph(1.7+rnd()*1.1,[MM.leaf,MM.leaf2,MM.leaf3][i%3],(rnd()-0.5)*4.4,10.4+rnd()*1.8,(rnd()-0.5)*2.4,g);c.scale.y=0.62}
@@ -180,7 +180,7 @@ function tree(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z);g.
 function forest(parent,mound=true){box(38,0.5,19,MM.floor,0,-0.25,-2,parent);
  if(mound){const m=sph(1,MM.soil,1.4,-0.28,-3.6,parent);m.scale.set(2.6,0.85,2.2);
   const m2=sph(1,MM.soil2,1.4,-0.12,-3.6,parent);m2.scale.set(1.9,0.55,1.6)}
- for(const[tx,tz,ts]of[[-11,-8.5,1.15],[-6.5,-9.5,1.3],[0,-10.5,1.2],[6.5,-9.5,1.35],[11.5,-8.5,1.1],[-13,-4.5,0.95],[13.5,-4.8,1.0],[-9,-11,1.4],[9.5,-11,1.45]])tree(parent,tx,tz,ts);
+ for(const[tx,tz,ts]of[[-11,-8.5,1.15],[-6.5,-9.5,1.3],[0,-10.5,1.2],[6.5,-9.5,1.35],[11.5,-8.5,1.1],[-13,-4.5,0.95],[13.5,-4.8,1.0],[-9,-11,1.4],[9.5,-11,1.45]])eucTree(parent,tx,tz,ts);
  fern(parent,-7.6,-4.2,1.35);fern(parent,8.2,-4.6,1.5);fern(parent,-10.5,-1.8,1.1);fern(parent,11,-2.2,1.2);
  fern(parent,-4.6,-7.4,1.25);fern(parent,5.8,-7.6,1.35);fern(parent,-8.8,-6.8,0.95);fern(parent,9.6,-6.6,1.0);
  for(let i=0;i<30;i++){const p=sph(0.1+rnd()*0.34,i%3?MM.rock:MM.soil2,-14+rnd()*28,0.05,-7.5+rnd()*8.5,parent);p.scale.y=0.45}
