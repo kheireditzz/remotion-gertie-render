@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=1.0;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=1.05;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -152,7 +152,7 @@ function fern(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z);g.
  for(let i=0;i<11;i++){const a=i/11*6.28;const bl=box(0.1,1.2+rnd()*0.7,0.03,i%2?MM.leaf2:MM.leaf3,Math.cos(a)*0.4,0.6,Math.sin(a)*0.3,g);
   bl.rotation.z=Math.cos(a)*0.55;bl.rotation.x=-Math.sin(a)*0.4;bl.rotation.y=-a}return g}
 function deadTree(parent,x,y,z,s=1,tilt=0.2){const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);g.rotation.z=tilt;parent.add(g);
- cyl(0.13,0.24,2.9,MM.deadwood,0,1.45,0,g,9);
+ cyl(0.1,0.18,2.7,MM.deadwood,0,1.35,0,g,9);
  for(let i=0;i<5;i++){const a=-1.2+i*0.6;const br=cyl(0.045,0.085,1.35,MM.dead2,Math.sin(a)*0.5,2.35+i*0.18,0,g,7);
   br.rotation.z=a;br.rotation.x=(rnd()-0.5)*0.4}
  return g}
@@ -170,8 +170,8 @@ function cenoteShaft(parent,x,z,w=11){const g=new THREE.Group();g.position.set(x
  const fr=box(w,2.15,1.15,MM.fresh,0,5.05,0,g);fr.castShadow=false;
  const sa=box(w,2.35,1.15,MM.salt,0,1.55,0,g);sa.castShadow=false;
  cloudBand(g,0,3.72,0.1,w);
- deadTree(g,-3.4,2.15,0.55,1.2,0.24);deadTree(g,-0.7,2.0,0.65,1.45,-0.14);
- deadTree(g,2.2,2.2,0.5,1.1,0.3);deadTree(g,4.3,2.05,0.6,1.3,-0.26);
+ deadTree(g,-3.4,2.3,0.3,0.9,0.24);deadTree(g,-0.7,2.2,0.35,1.05,-0.14);
+ deadTree(g,2.2,2.35,0.3,0.85,0.3);deadTree(g,4.3,2.25,0.35,0.95,-0.26);
  // permukaan kolam + daun jatuh
  const surf=box(w,0.1,1.25,MM.pool,0,6.16,0,g);surf.castShadow=false;
  for(let i=0;i<16;i++)box(0.3,0.03,0.22,i%2?MM.leaf2:mat('#c8a83a',0.9),-w/2+0.6+rnd()*(w-1.2),6.24,(rnd()-0.5)*0.9,g);
@@ -261,7 +261,7 @@ const panel=new THREE.Group();scene.add(panel);let panelFace=null;
  box(1.1,1.35,0.06,MM.wood,0,0,-0.05,panel);
  for(const sx of[-0.44,0.44])cyl(0.035,0.035,0.3,MM.wood2,sx,-0.8,-0.02,panel,8)}
 function holdPanel(c){panel.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
- const P=c.root.position.clone().addScaledVector(f,0.52).addScaledVector(sd,0.5);P.y=0.98;
+ const P=c.root.position.clone().addScaledVector(f,0.52).addScaledVector(sd,0.44);P.y=0.98;
  panel.scale.setScalar(0.42);panel.position.copy(P);panel.rotation.set(0.05,c.root.rotation.y,0.05);
  arm(c,'Left',P.clone().add(V(0,-0.3,0)),dirW(c,1,-0.4,0.3))}
 // senter selam digenggam Marco
