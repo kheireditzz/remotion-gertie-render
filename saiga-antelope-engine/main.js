@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.74;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.56;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -113,7 +113,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 const texCoat=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#c8a468';g.fillRect(0,0,w,h);
  for(let i=0;i<2400;i++){g.fillStyle=['#d8b478','#b89058','#e4c48c','#a87e4c'][i%4];g.globalAlpha=0.5;
   g.fillRect(rnd()*w,rnd()*h,16+rnd()*24,3+rnd()*4)}g.globalAlpha=1},2,2);
-const texGround=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#a89058';g.fillRect(0,0,w,h);
+const texGround=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#8a7444';g.fillRect(0,0,w,h);
  for(let i=0;i<2600;i++){g.fillStyle=['#b89e62','#96804a','#c8ae72','#7e8a48','#8a6e3e'][i%5];g.globalAlpha=0.6;
   g.fillRect(rnd()*w,rnd()*h,3,7+rnd()*15)}g.globalAlpha=1},8,8);
 const texSnow=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#e8e4da';g.fillRect(0,0,w,h);
@@ -135,7 +135,7 @@ const MM={coat:mat('#ffffff',0.92,0,texCoat),coat2:mat('#d8b478',0.92),belly:mat
  white:mat('#f8f2e4',0.65),grey:mat('#8a9094',0.8),gold:mat('#c9a227',0.35,0.7),steel:mat('#4a5258',0.4,0.75),
  dark:mat('#3a2a1c',0.9),yurt:mat('#efe6d2',0.85),yurtRoof:mat('#8a5a34',0.9),
  glass:new THREE.MeshStandardMaterial({color:'#cfeaf2',transparent:true,opacity:0.3,roughness:0.08}),
- dust:new THREE.MeshStandardMaterial({color:'#e8d0a0',transparent:true,opacity:0.3,roughness:1,emissive:'#a87e3c',emissiveIntensity:0.35}),
+ dust:new THREE.MeshStandardMaterial({color:'#e8d0a0',transparent:true,opacity:0.16,roughness:1,emissive:'#a87e3c',emissiveIntensity:0.35}),
  lantern:new THREE.MeshStandardMaterial({color:'#ffd98a',roughness:0.4,emissive:'#ff9a20',emissiveIntensity:1.2})};
 const bobLeaves=[],beetles=[],ripples=[],heatBalls=[];
 // saiga: badan horizontal tan, leher, kepala + hidung bulbous drooping besar, telinga, mata, tanduk ringed (jantan), 4 kaki ramping kuku
@@ -187,7 +187,7 @@ function fence(parent,x0,x1,z,gap=false){for(let x=x0;x<=x1;x+=1.6){if(gap&&x>-1
 // SET A x0 stepa kering + saiga hero hidung besar + debu + yurt
 const setA=new THREE.Group();scene.add(setA);
 {steppe(setA);yurt(setA,-8.6,-10.5,1.15);yurt(setA,9.2,-11.5,0.9);
- saiga(setA,-2.75,0,-3.6,1.75,0.5,true);saiga(setA,3.4,0,-6.2,1.0,-0.4,false);
+ saiga(setA,-2.35,0,-4.7,1.55,0.62,true);saiga(setA,3.4,0,-6.2,1.0,-0.4,false);
  saiga(setA,-5.6,0,-7.6,0.85,0.7,false);saiga(setA,5.8,0,-8.6,0.8,-0.6,true);saiga(setA,0.4,0,-9.6,0.72,0.2,false);
  dustCloud(setA,-2.4,-4.4,16);dustCloud(setA,3.2,-6.8,8);
  for(let r=0;r<3;r++){const ring=mesh(new THREE.TorusGeometry(0.55+r*0.4,0.04,8,36),
@@ -213,7 +213,7 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
  const th=new THREE.Group();th.position.set(-4.7,0,-4.6);setC.add(th);
  box(0.34,2.3,0.14,MM.white,0,1.35,0,th);box(0.13,1.55,0.16,MM.red,0,1.05,0.02,th);sph(0.24,MM.red,0,0.32,0.02,th);
  cyl(0.05,0.06,0.5,MM.wood,0,0.05,0,th,8);
- for(let i=0;i<5;i++){const cl=sph(0.85,MM.white,-3+i*1.5,5.4+((i%2)*0.35),-9.5,setC);cl.scale.set(1.35,0.5,0.8);cl.castShadow=false}
+ for(let i=0;i<5;i++){const cl=sph(0.55,MM.white,-3+i*1.5,6.2+((i%2)*0.3),-11,setC);cl.scale.set(1.35,0.45,0.8);cl.castShadow=false}
  board('200,000 DIED IN 2015',-6.7,3.9,-4,0.18,0.92,setC,'THREE WEEKS, KAZAKHSTAN');board('PASTEURELLA MULTOCIDA',6.8,3.9,-4,-0.18,0.92,setC,'BLOOD POISONING');
  board('WARM + HUMID TRIGGER?',0,6.4,-10.6,0,1.0,setC,'EVIDENCE POINTS THAT WAY')}
 // SET D x+120 pemulihan: kawanan besar + pagar bercelah + patroli
@@ -268,7 +268,7 @@ function hideAll(){ALL.forEach(c=>c.root.visible=false);bangAt=null;cardAt=null;
 function duo(x1,z1,x2,z2,ry1,ry2){place(mara,x1,z1,ry1);place(theo,x2,z2,ry2)}
 const CARDS=[["BUILT-IN DUST FILTER!", 285, 62, "#ffe36b"], ["TRUNK ON AN ANTELOPE?!", 285, 58, "#ffffff"], ["BECAUSE OF STEPPE DUST", 285, 64, "#7ff2e2"], ["SAIGA: ICE AGE SURVIVOR", 285, 60, "#ffe36b"], ["NOSE OVER ITS MOUTH?!", 285, 62, "#ffffff"], ["CHAMBERS TRAP DUST", 285, 68, "#7ff2e2"], ["FILTERS DUSTY AIR", 285, 72, "#ffe36b"], ["FREEZE SOLID?!", 285, 84, "#ffffff"], ["WARMS FREEZING AIR", 285, 68, "#7ff2e2"], ["ONE NOSE, TWO SEASONS", 285, 62, "#ffe36b"], ["SCARF + MASK?!", 285, 84, "#ffffff"], ["FILTER INSIDE ITS FACE", 285, 60, "#7ff2e2"], ["HUNDREDS OF KILOMETRES", 285, 58, "#ffe36b"], ["FOLLOW RAIN + GRASS?", 285, 62, "#ffffff"], ["SHIFTING ROUTES", 285, 76, "#7ff2e2"], ["MAY CALVING HERDS", 285, 72, "#ffe36b"], ["BABIES ALL AT ONCE?!", 285, 62, "#ffffff"], ["FLOOD OF CALVES", 285, 76, "#7ff2e2"], ["RINGED HORNS: MALES", 285, 66, "#ffe36b"], ["200,000 DIED IN 2015?!", 285, 60, "#ffffff"], ["HIDDEN BACTERIUM", 285, 72, "#7ff2e2"], ["PASTEURELLA MULTOCIDA", 285, 58, "#ffe36b"], ["60% WORLDWIDE?!", 285, 80, "#ffffff"], ["BETPAK-DALA VANISHED", 285, 62, "#7ff2e2"], ["WARM + HUMID TRIGGER", 285, 62, "#ffe36b"], ["LATENT TURNED KILLER?", 285, 60, "#ffffff"], ["NOT A NEW INVADER", 285, 70, "#7ff2e2"], ["THREE WEEKS OF SILENCE", 285, 60, "#ffe36b"], ["FINISHED FOREVER?", 285, 72, "#ffffff"], ["PATROLS FOUGHT BACK", 285, 66, "#7ff2e2"], ["2.83 MILLION IN 2024!", 300, 60, "#ffe36b"], ["SAFE NOW?!", 300, 104, "#ffffff"], ["NEAR THREATENED", 300, 92, "#7ff2e2"], ["FENCES CAN BLOCK", 300, 76, "#ffe36b"], ["OUTRAN EXTINCTION", 300, 70, "#ffffff"], ["SUPER-NOSE!", 300, 104, "#7ff2e2"]];
 const OFFS=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 40, 40, 40, 40, 40, 40, 40, 80, 80, 80, 80, 80, 80, 80, 80, 80, 120, 120, 120, 120, 120, 120, 0]
-const TYPES=["hero", "whip", "snap", "crane", "ots", "dolly", "hero", "whip", "ots", "crane", "hero", "snap", "dolly", "whip", "hero", "snap", "whip", "snap", "crane", "hero", "ots", "crane", "whip", "hero", "ots", "whip", "hero", "crane", "ots", "hero", "crane", "whip", "dolly", "crane", "hero", "crane"]
+const TYPES=["hero", "whip", "snap", "crane", "ots", "dolly", "hero", "whip", "ots", "crane", "hero", "snap", "dolly", "whip", "hero", "hero", "whip", "snap", "crane", "hero", "ots", "crane", "whip", "hero", "ots", "whip", "hero", "crane", "ots", "hero", "hero", "whip", "dolly", "crane", "hero", "crane"]
 for(let li=0;li<36;li++){const off=OFFS[li],type=TYPES[li];
  shot(li,t=>{hideAll();const sp=SPEAKER[li];
   duo(off-0.95,0.45,off+1.1,-0.35,0.1,-0.16);idle(mara,t);idle(theo,t);if(off===120||off===80){place(guide,off-3.4,0.25,0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}

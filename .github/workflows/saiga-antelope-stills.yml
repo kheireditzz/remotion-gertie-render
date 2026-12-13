@@ -1,4 +1,4 @@
-name: Probe Saiga Stills 220
+name: Probe Saiga Stills 225
 on:
   workflow_dispatch:
 jobs:
