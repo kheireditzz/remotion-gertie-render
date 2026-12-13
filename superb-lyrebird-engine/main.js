@@ -21,8 +21,8 @@ const canvas=document.createElement('canvas');canvas.width=WW;canvas.height=HH;d
 const renderer=new THREE.WebGLRenderer({canvas,antialias:false,preserveDrawingBuffer:true});
 renderer.setSize(WW,HH,false);renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-const scene=new THREE.Scene();scene.background=new THREE.Color('#b8d4c0');
-scene.fog=new THREE.Fog('#a8c4ae',45,150);
+const scene=new THREE.Scene();scene.background=new THREE.Color('#86b498');
+scene.fog=new THREE.Fog('#7aa88a',45,150);
 const camera=new THREE.PerspectiveCamera(45,WW/HH,0.03,400);
 const hemi=new THREE.HemisphereLight('#ffe8c8','#5a6a4a',1.9);scene.add(hemi);
 const sun=new THREE.DirectionalLight('#ffd29a',4.4);sun.castShadow=true;
@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.92;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.88;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -134,12 +134,12 @@ const MM={floor:mat('#ffffff',0.98,0,texFloor),bark:mat('#ffffff',0.95,0,texBark
  glass:new THREE.MeshStandardMaterial({color:'#d8f0f8',transparent:true,opacity:0.32,roughness:0.08})};
 const birds=[],tails=[],rings=[],ferns=[];
 function lyrebird(parent,x,z,s=1,ry=0,y=0,display=true,female=false){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;g.scale.setScalar(s);parent.add(g);
- const body=sph(0.62,MM.body,0,0.78,0,g);body.scale.set(0.82,0.78,1.25);
+ const body=sph(0.62,MM.body,0,0.78,0,g);body.scale.set(0.74,0.76,1.3);
  const breast=sph(0.5,MM.breast,0,0.72,0.42,g);breast.scale.set(0.72,0.72,0.8);
  for(const sd of[-1,1]){const wing=sph(0.52,MM.wing,sd*0.42,0.88,-0.08,g);wing.scale.set(0.28,0.62,1.15);wing.rotation.x=0.25}
  const neck=cyl(0.16,0.22,0.5,MM.head,0,1.22,0.55,g,14);neck.rotation.x=0.35;
- const head=sph(0.27,MM.head,0,1.48,0.72,g);head.scale.set(0.85,0.9,1.05);
- const beak=mesh(new THREE.ConeGeometry(0.09,0.42,10),MM.black,0,1.44,1.08,g);beak.rotation.x=Math.PI/2+0.18;
+ const head=sph(0.34,MM.head,0,1.52,0.72,g);head.scale.set(0.85,0.92,1.05);
+ const beak=mesh(new THREE.ConeGeometry(0.1,0.55,10),MM.black,0,1.48,1.18,g);beak.rotation.x=Math.PI/2+0.18;
  for(const sd of[-1,1])sph(0.05,MM.black,sd*0.19,1.56,0.88,g);
  for(const sd of[-1,1]){const leg=cyl(0.045,0.055,0.85,MM.leg,sd*0.22,0.42,0.12,g,8);
   for(let ti=-1;ti<=1;ti++){const toe=cyl(0.025,0.03,0.34,MM.leg,sd*0.22+ti*0.1,0.04,0.34,g,6);toe.rotation.x=Math.PI/2;toe.rotation.y=ti*0.5}
@@ -148,13 +148,13 @@ function lyrebird(parent,x,z,s=1,ry=0,y=0,display=true,female=false){const g=new
  if(female){for(let i=0;i<7;i++){const f=cyl(0.035,0.07,1.5,MM.wing,(i-3)*0.09,0.62,-0.42,tail,6);
    f.rotation.x=-0.75;f.rotation.z=(i-3)*0.1}}
  else{
-  for(const sd of[-1,1]){const arc=mesh(new THREE.TorusGeometry(1.02,0.085,8,28,Math.PI*0.92),MM.bar,sd*0.34,0.72,-0.28,tail);
+  for(const sd of[-1,1]){const arc=mesh(new THREE.TorusGeometry(1.02,0.055,8,28,Math.PI*0.92),MM.bar,sd*0.34,0.72,-0.28,tail);
    arc.rotation.set(0.15,sd*0.32,sd>0?-0.25:Math.PI+0.25);arc.scale.set(1,1.25,1);
    const tip=sph(0.16,MM.black,sd*1.08,1.62,-0.5,tail);tip.scale.set(0.7,1.15,0.45)}
-  for(let i=0;i<13;i++){const a=(i-6)/6;const pl=cyl(0.012,0.028,2.15,i%2?MM.plume:MM.plume2,a*0.78,0.98,-0.42,tail,5);
+  for(let i=0;i<13;i++){const a=(i-6)/6;const pl=cyl(0.008,0.02,2.45,i%2?MM.plume:MM.plume2,a*0.92,1.05,-0.42,tail,5);
    pl.rotation.z=-a*0.62;pl.rotation.x=-0.22;pl.castShadow=false}
   for(const sd of[-1,1]){const wire=cyl(0.018,0.018,2.3,MM.black,sd*0.14,1.0,-0.4,tail,5);wire.rotation.z=-sd*0.14;wire.rotation.x=-0.2}
-  if(display)tail.rotation.x=1.92; else tail.rotation.x=0.35;}
+  if(display)tail.rotation.x=1.62; else tail.rotation.x=0.35;}
  const shadow=mesh(new THREE.CircleGeometry(1.25,26),new THREE.MeshBasicMaterial({color:'#1c2416',transparent:true,opacity:0.34,depthWrite:false}),0,0.03,-0.2,g);
  shadow.rotation.x=-Math.PI/2;shadow.scale.set(1.15,1.35,1);shadow.castShadow=false;
  birds.push({g,y,ph:rnd()*6.28,head});tails.push({tail,base:tail.rotation.x,ph:rnd()*6.28});return g}
@@ -175,12 +175,13 @@ function fern(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z);g.
 function eucTree(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);parent.add(g);
  const trunk=cyl(0.34,0.52,11,MM.bark,0,5.5,0,g,14);trunk.rotation.z=(rnd()-0.5)*0.07;
  for(let i=0;i<3;i++){const br=cyl(0.1,0.2,3.4,MM.bark,(i-1)*1.1,9.2+i*0.7,-0.3,g,8);br.rotation.z=(i-1)*0.75}
- for(let i=0;i<6;i++){const c=sph(1.7+rnd()*1.1,[MM.leaf,MM.leaf2,MM.leaf3][i%3],(rnd()-0.5)*4.4,10.4+rnd()*1.8,(rnd()-0.5)*2.4,g);c.scale.y=0.62}
+ for(let i=0;i<6;i++){const c=sph(1.7+rnd()*1.1,[MM.leaf,MM.leaf2,MM.leaf3][i%3],(rnd()-0.5)*4.4,8.3+rnd()*1.6,(rnd()-0.5)*2.4,g);c.scale.y=0.62}
  return g}
 function forest(parent,mound=true){box(38,0.5,19,MM.floor,0,-0.25,-2,parent);
- if(mound){const m=sph(1,MM.soil,1.4,-0.28,-3.6,parent);m.scale.set(2.6,0.85,2.2);
-  const m2=sph(1,MM.soil2,1.4,-0.12,-3.6,parent);m2.scale.set(1.9,0.55,1.6)}
+ if(mound){const m=sph(1,MM.soil,2.6,-0.28,-2.7,parent);m.scale.set(2.6,0.85,2.2);
+  const m2=sph(1,MM.soil2,2.6,-0.12,-2.7,parent);m2.scale.set(1.9,0.55,1.6)}
  for(const[tx,tz,ts]of[[-11,-8.5,1.15],[-6.5,-9.5,1.3],[0,-10.5,1.2],[6.5,-9.5,1.35],[11.5,-8.5,1.1],[-13,-4.5,0.95],[13.5,-4.8,1.0],[-9,-11,1.4],[9.5,-11,1.45]])eucTree(parent,tx,tz,ts);
+ for(let i=0;i<10;i++){const bush=sph(1.1+rnd()*0.9,[MM.leaf,MM.leaf2,MM.leaf3][i%3],-13+i*2.9,1.1+rnd()*0.7,-8.6-rnd()*1.2,parent);bush.scale.y=0.72}
  fern(parent,-7.6,-4.2,1.35);fern(parent,8.2,-4.6,1.5);fern(parent,-10.5,-1.8,1.1);fern(parent,11,-2.2,1.2);
  fern(parent,-4.6,-7.4,1.25);fern(parent,5.8,-7.6,1.35);fern(parent,-8.8,-6.8,0.95);fern(parent,9.6,-6.6,1.0);
  for(let i=0;i<30;i++){const p=sph(0.1+rnd()*0.34,i%3?MM.rock:MM.soil2,-14+rnd()*28,0.05,-7.5+rnd()*8.5,parent);p.scale.y=0.45}
@@ -191,19 +192,19 @@ function soundRings(parent,x,y,z){for(let i=0;i<3;i++){const r=mesh(new THREE.To
   r.castShadow=false;rings.push({r,ph:i*0.33,x,y,z})}}
 // SET A x0 hutan gundukan
 const setA=new THREE.Group();scene.add(setA);
-{forest(setA);lyrebird(setA,1.4,-3.6,1.55,-0.35,0.42,true);
+{forest(setA);lyrebird(setA,2.6,-2.7,1.65,-0.35,0.42,true);
  lyrebird(setA,-8.6,-6.6,0.8,0.6,0,false);lyrebird(setA,9.4,-6.9,0.72,-0.7,0,true);
  const branch=cyl(0.09,0.13,4.6,MM.wood,-6.2,3.6,-6.4,setA,10);branch.rotation.z=Math.PI/2.15;
  smallBird(setA,-6.9,3.95,-6.4,1.15,MM.breast,MM.white,0.4);
  const branch2=cyl(0.07,0.1,3.8,MM.wood,6.8,3.9,-6.8,setA,10);branch2.rotation.z=-Math.PI/2.2;
  smallBird(setA,6.2,4.22,-6.8,0.95,MM.blue,MM.red,-0.4);smallBird(setA,7.6,4.35,-6.9,0.8,MM.teal,MM.pink,-0.2);
- soundRings(setA,2.1,2.6,-3.2);
+ soundRings(setA,3.3,2.7,-2.4);
  board('ONE BIRD',-6.9,4.6,-4.6,0.2,0.95,setA,'WHOLE FOREST?');board('DISPLAY MOUND',7.1,4.6,-4.6,-0.2,0.95,setA,'TAIL FORWARD');
  board('SUPERB LYREBIRD',0,7.0,-10.6,0,1.05,setA,'MENURA NOVAEHOLLANDIAE')}
 // SET B x+40 syrinx
 const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 {forest(setB,false);lyrebird(setB,2.2,-3.8,1.45,-0.3,0,true);
- const sy=new THREE.Group();sy.position.set(-3.6,0.4,-4.6);sy.scale.setScalar(1.25);setB.add(sy);
+ const sy=new THREE.Group();sy.position.set(-4.4,0.2,-5.0);sy.scale.setScalar(0.95);setB.add(sy);
  const tra=cyl(0.34,0.4,2.6,MM.pink,0,2.9,0,sy,20);
  for(let i=0;i<7;i++){const ring=mesh(new THREE.TorusGeometry(0.39,0.05,8,24),MM.red,0,1.95+i*0.32,0,sy);ring.rotation.x=Math.PI/2}
  const syr=sph(0.62,MM.red,0,1.62,0,sy);syr.scale.set(1,0.85,0.9);
@@ -223,7 +224,7 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
  for(let i=0;i<11;i++){cyl(0.07,0.09,3.1,MM.steel,-12.5+i*2.5,1.55,-8.6,setC,10)}
  for(const ry of[1.0,2.1,3.0]){const rail=cyl(0.045,0.045,26,MM.steel2,0,ry,-8.6,setC,8);rail.rotation.z=Math.PI/2}
  // kamera tripod
- const cam=new THREE.Group();cam.position.set(-5.6,0,-3.2);cam.rotation.y=0.55;setC.add(cam);
+ const cam=new THREE.Group();cam.position.set(-4.6,0,-2.9);cam.scale.setScalar(1.15);cam.rotation.y=0.55;setC.add(cam);
  box(1.25,0.85,0.8,MM.black,0,2.15,0,cam);box(1.35,0.2,0.9,MM.dark,0,2.68,0,cam);
  const lens=cyl(0.34,0.4,0.95,MM.black,0,2.15,0.85,cam,24);lens.rotation.x=Math.PI/2;
  const glassC=cyl(0.28,0.28,0.06,MM.teal,0,2.15,1.34,cam,24);glassC.rotation.x=Math.PI/2;
@@ -231,8 +232,8 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
  for(let i=0;i<3;i++){const a=i/3*6.28;const leg=cyl(0.05,0.06,2.1,MM.steel,Math.cos(a)*0.55,0.9,Math.sin(a)*0.55,cam,8);
   leg.rotation.z=Math.cos(a)*0.5;leg.rotation.x=-Math.sin(a)*0.5}
  // chainsaw di tunggul
- const stump=cyl(0.85,1.0,0.95,MM.bark,5.4,0.48,-3.4,setC,18);
- const saw=new THREE.Group();saw.position.set(5.4,1.12,-3.4);saw.rotation.y=-0.5;setC.add(saw);
+ const stump=cyl(0.85,1.0,0.95,MM.bark,4.7,0.48,-2.8,setC,18);
+ const saw=new THREE.Group();saw.position.set(4.7,1.12,-2.8);saw.scale.setScalar(1.2);saw.rotation.y=-0.5;setC.add(saw);
  box(1.35,0.72,0.62,MM.orange,0,0.36,0,saw);box(0.9,0.4,0.5,MM.black,-0.15,0.82,0,saw);
  const barS=box(2.3,0.34,0.09,MM.steel2,1.75,0.3,0,saw);
  for(let i=0;i<12;i++){const tooth=mesh(new THREE.ConeGeometry(0.055,0.16,6),MM.steel,0.75+i*0.19,0.08,0,saw);tooth.rotation.x=Math.PI}
@@ -246,7 +247,7 @@ const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 {forest(setD,false);lyrebird(setD,1.8,-3.4,1.35,-0.35,0,false,true);
  const nest=new THREE.Group();nest.position.set(-3.4,0,-4.2);setD.add(nest);
  const stump2=cyl(1.15,1.35,1.15,MM.bark,0,0.58,0,nest,18);
- const dome=sph(1.15,MM.wood,0,1.55,0,nest);dome.scale.set(1.15,0.82,1.05);
+ const dome=sph(1.15,MM.dark,0,1.55,0,nest);dome.scale.set(1.05,0.75,0.95);
  for(let i=0;i<14;i++){const a=i/14*6.28;const tw=cyl(0.035,0.05,1.7,i%2?MM.wood:MM.wood2,Math.cos(a)*0.95,1.62,Math.sin(a)*0.88,nest,6);
   tw.rotation.z=Math.cos(a)*1.15;tw.rotation.x=-Math.sin(a)*1.15}
  const hole=sph(0.44,MM.black,0,1.5,0.98,nest);hole.scale.set(0.85,1.0,0.4);
