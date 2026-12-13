@@ -1,0 +1,1582 @@
+[
+ {
+  "w": "This",
+  "start": 0.05,
+  "end": 0.285
+ },
+ {
+  "w": "giant",
+  "start": 0.285,
+  "end": 0.567
+ },
+ {
+  "w": "leaf",
+  "start": 0.567,
+  "end": 0.803
+ },
+ {
+  "w": "can",
+  "start": 0.803,
+  "end": 0.991
+ },
+ {
+  "w": "hold",
+  "start": 0.991,
+  "end": 1.226
+ },
+ {
+  "w": "forty-five",
+  "start": 1.226,
+  "end": 1.743
+ },
+ {
+  "w": "kilos,",
+  "start": 1.743,
+  "end": 2.073
+ },
+ {
+  "w": "spread",
+  "start": 2.073,
+  "end": 2.402
+ },
+ {
+  "w": "out!",
+  "start": 2.402,
+  "end": 2.637
+ },
+ {
+  "w": "Forty-five?",
+  "start": 2.787,
+  "end": 3.37
+ },
+ {
+  "w": "It",
+  "start": 3.37,
+  "end": 3.516
+ },
+ {
+  "w": "looks",
+  "start": 3.516,
+  "end": 3.807
+ },
+ {
+  "w": "like",
+  "start": 3.807,
+  "end": 4.05
+ },
+ {
+  "w": "a",
+  "start": 4.05,
+  "end": 4.147
+ },
+ {
+  "w": "floating",
+  "start": 4.147,
+  "end": 4.585
+ },
+ {
+  "w": "dinner",
+  "start": 4.585,
+  "end": 4.925
+ },
+ {
+  "w": "plate!",
+  "start": 4.925,
+  "end": 5.265
+ },
+ {
+  "w": "Because",
+  "start": 5.415,
+  "end": 5.765
+ },
+ {
+  "w": "air-filled",
+  "start": 5.765,
+  "end": 6.246
+ },
+ {
+  "w": "ribs",
+  "start": 6.246,
+  "end": 6.465
+ },
+ {
+  "w": "underneath",
+  "start": 6.465,
+  "end": 6.947
+ },
+ {
+  "w": "spread",
+  "start": 6.947,
+  "end": 7.253
+ },
+ {
+  "w": "the",
+  "start": 7.253,
+  "end": 7.428
+ },
+ {
+  "w": "load",
+  "start": 7.428,
+  "end": 7.647
+ },
+ {
+  "w": "like",
+  "start": 7.647,
+  "end": 7.866
+ },
+ {
+  "w": "beams.",
+  "start": 7.866,
+  "end": 8.172
+ },
+ {
+  "w": "Meet",
+  "start": 8.322,
+  "end": 8.604
+ },
+ {
+  "w": "Victoria",
+  "start": 8.604,
+  "end": 9.111
+ },
+ {
+  "w": "amazonica,",
+  "start": 9.111,
+  "end": 9.731
+ },
+ {
+  "w": "the",
+  "start": 9.731,
+  "end": 9.956
+ },
+ {
+  "w": "Amazon's",
+  "start": 9.956,
+  "end": 10.463
+ },
+ {
+  "w": "giant",
+  "start": 10.463,
+  "end": 10.801
+ },
+ {
+  "w": "waterlily.",
+  "start": 10.801,
+  "end": 11.421
+ },
+ {
+  "w": "Three",
+  "start": 11.571,
+  "end": 11.868
+ },
+ {
+  "w": "metres",
+  "start": 11.868,
+  "end": 12.214
+ },
+ {
+  "w": "wide?",
+  "start": 12.214,
+  "end": 12.511
+ },
+ {
+  "w": "That",
+  "start": 12.511,
+  "end": 12.759
+ },
+ {
+  "w": "is",
+  "start": 12.759,
+  "end": 12.907
+ },
+ {
+  "w": "practically",
+  "start": 12.907,
+  "end": 13.501
+ },
+ {
+  "w": "a",
+  "start": 13.501,
+  "end": 13.6
+ },
+ {
+  "w": "tiny",
+  "start": 13.6,
+  "end": 13.847
+ },
+ {
+  "w": "island!",
+  "start": 13.847,
+  "end": 14.243
+ },
+ {
+  "w": "Up",
+  "start": 14.393,
+  "end": 14.519
+ },
+ {
+  "w": "to",
+  "start": 14.519,
+  "end": 14.645
+ },
+ {
+  "w": "three",
+  "start": 14.645,
+  "end": 14.897
+ },
+ {
+  "w": "metres",
+  "start": 14.897,
+  "end": 15.191
+ },
+ {
+  "w": "across,",
+  "start": 15.191,
+  "end": 15.528
+ },
+ {
+  "w": "with",
+  "start": 15.528,
+  "end": 15.738
+ },
+ {
+  "w": "a",
+  "start": 15.738,
+  "end": 15.822
+ },
+ {
+  "w": "rim",
+  "start": 15.822,
+  "end": 15.99
+ },
+ {
+  "w": "turned",
+  "start": 15.99,
+  "end": 16.284
+ },
+ {
+  "w": "upward.",
+  "start": 16.284,
+  "end": 16.62
+ },
+ {
+  "w": "Kew",
+  "start": 16.77,
+  "end": 16.939
+ },
+ {
+  "w": "says",
+  "start": 16.939,
+  "end": 17.15
+ },
+ {
+  "w": "a",
+  "start": 17.15,
+  "end": 17.234
+ },
+ {
+  "w": "mature",
+  "start": 17.234,
+  "end": 17.53
+ },
+ {
+  "w": "leaf",
+  "start": 17.53,
+  "end": 17.741
+ },
+ {
+  "w": "supports",
+  "start": 17.741,
+  "end": 18.121
+ },
+ {
+  "w": "forty-five",
+  "start": 18.121,
+  "end": 18.585
+ },
+ {
+  "w": "kilos,",
+  "start": 18.585,
+  "end": 18.881
+ },
+ {
+  "w": "evenly",
+  "start": 18.881,
+  "end": 19.176
+ },
+ {
+  "w": "distributed.",
+  "start": 19.176,
+  "end": 19.725
+ },
+ {
+  "w": "So",
+  "start": 19.875,
+  "end": 20.031
+ },
+ {
+  "w": "I",
+  "start": 20.031,
+  "end": 20.136
+ },
+ {
+  "w": "can",
+  "start": 20.136,
+  "end": 20.344
+ },
+ {
+  "w": "stand",
+  "start": 20.344,
+  "end": 20.657
+ },
+ {
+  "w": "on",
+  "start": 20.657,
+  "end": 20.814
+ },
+ {
+  "w": "it",
+  "start": 20.814,
+  "end": 20.97
+ },
+ {
+  "w": "like",
+  "start": 20.97,
+  "end": 21.231
+ },
+ {
+  "w": "a",
+  "start": 21.231,
+  "end": 21.335
+ },
+ {
+  "w": "little",
+  "start": 21.335,
+  "end": 21.7
+ },
+ {
+  "w": "boat?",
+  "start": 21.7,
+  "end": 22.013
+ },
+ {
+  "w": "No!",
+  "start": 22.163,
+  "end": 22.345
+ },
+ {
+  "w": "Bare",
+  "start": 22.345,
+  "end": 22.573
+ },
+ {
+  "w": "feet",
+  "start": 22.573,
+  "end": 22.801
+ },
+ {
+  "w": "concentrate",
+  "start": 22.801,
+  "end": 23.348
+ },
+ {
+  "w": "your",
+  "start": 23.348,
+  "end": 23.576
+ },
+ {
+  "w": "weight.",
+  "start": 23.576,
+  "end": 23.941
+ },
+ {
+  "w": "Never",
+  "start": 23.941,
+  "end": 24.215
+ },
+ {
+  "w": "stand",
+  "start": 24.215,
+  "end": 24.488
+ },
+ {
+  "w": "freely.",
+  "start": 24.488,
+  "end": 24.853
+ },
+ {
+  "w": "Historic",
+  "start": 25.003,
+  "end": 25.422
+ },
+ {
+  "w": "tests",
+  "start": 25.422,
+  "end": 25.702
+ },
+ {
+  "w": "spread",
+  "start": 25.702,
+  "end": 26.028
+ },
+ {
+  "w": "heavy",
+  "start": 26.028,
+  "end": 26.307
+ },
+ {
+  "w": "loads",
+  "start": 26.307,
+  "end": 26.586
+ },
+ {
+  "w": "on",
+  "start": 26.586,
+  "end": 26.726
+ },
+ {
+  "w": "boards",
+  "start": 26.726,
+  "end": 27.052
+ },
+ {
+  "w": "across",
+  "start": 27.052,
+  "end": 27.378
+ },
+ {
+  "w": "whole",
+  "start": 27.378,
+  "end": 27.657
+ },
+ {
+  "w": "leaves.",
+  "start": 27.657,
+  "end": 28.03
+ },
+ {
+  "w": "A",
+  "start": 28.18,
+  "end": 28.273
+ },
+ {
+  "w": "board,",
+  "start": 28.273,
+  "end": 28.597
+ },
+ {
+  "w": "not",
+  "start": 28.597,
+  "end": 28.783
+ },
+ {
+  "w": "boots.",
+  "start": 28.783,
+  "end": 29.107
+ },
+ {
+  "w": "Understood.",
+  "start": 29.107,
+  "end": 29.664
+ },
+ {
+  "w": "Mostly",
+  "start": 29.664,
+  "end": 29.989
+ },
+ {
+  "w": "understood.",
+  "start": 29.989,
+  "end": 30.545
+ },
+ {
+  "w": "Underneath,",
+  "start": 30.695,
+  "end": 31.276
+ },
+ {
+  "w": "strong",
+  "start": 31.276,
+  "end": 31.615
+ },
+ {
+  "w": "radial",
+  "start": 31.615,
+  "end": 31.954
+ },
+ {
+  "w": "ribs",
+  "start": 31.954,
+  "end": 32.196
+ },
+ {
+  "w": "and",
+  "start": 32.196,
+  "end": 32.389
+ },
+ {
+  "w": "cross-ribs",
+  "start": 32.389,
+  "end": 32.922
+ },
+ {
+  "w": "trap",
+  "start": 32.922,
+  "end": 33.164
+ },
+ {
+  "w": "buoyant",
+  "start": 33.164,
+  "end": 33.551
+ },
+ {
+  "w": "air.",
+  "start": 33.551,
+  "end": 33.793
+ },
+ {
+  "w": "That",
+  "start": 33.943,
+  "end": 34.144
+ },
+ {
+  "w": "lattice",
+  "start": 34.144,
+  "end": 34.465
+ },
+ {
+  "w": "gives",
+  "start": 34.465,
+  "end": 34.706
+ },
+ {
+  "w": "huge",
+  "start": 34.706,
+  "end": 34.907
+ },
+ {
+  "w": "stiffness",
+  "start": 34.907,
+  "end": 35.309
+ },
+ {
+  "w": "for",
+  "start": 35.309,
+  "end": 35.469
+ },
+ {
+  "w": "very",
+  "start": 35.469,
+  "end": 35.67
+ },
+ {
+  "w": "little",
+  "start": 35.67,
+  "end": 35.951
+ },
+ {
+  "w": "plant",
+  "start": 35.951,
+  "end": 36.192
+ },
+ {
+  "w": "material.",
+  "start": 36.192,
+  "end": 36.594
+ },
+ {
+  "w": "And",
+  "start": 36.744,
+  "end": 36.932
+ },
+ {
+  "w": "those",
+  "start": 36.932,
+  "end": 37.214
+ },
+ {
+  "w": "sharp",
+  "start": 37.214,
+  "end": 37.496
+ },
+ {
+  "w": "prickles",
+  "start": 37.496,
+  "end": 37.919
+ },
+ {
+  "w": "underneath?",
+  "start": 37.919,
+  "end": 38.482
+ },
+ {
+  "w": "Decoration",
+  "start": 38.482,
+  "end": 38.999
+ },
+ {
+  "w": "for",
+  "start": 38.999,
+  "end": 39.187
+ },
+ {
+  "w": "enemies?",
+  "start": 39.187,
+  "end": 39.61
+ },
+ {
+  "w": "Prickles",
+  "start": 39.76,
+  "end": 40.13
+ },
+ {
+  "w": "underneath",
+  "start": 40.13,
+  "end": 40.583
+ },
+ {
+  "w": "help",
+  "start": 40.583,
+  "end": 40.789
+ },
+ {
+  "w": "discourage",
+  "start": 40.789,
+  "end": 41.241
+ },
+ {
+  "w": "hungry",
+  "start": 41.241,
+  "end": 41.529
+ },
+ {
+  "w": "grazing",
+  "start": 41.529,
+  "end": 41.859
+ },
+ {
+  "w": "animals.",
+  "start": 41.859,
+  "end": 42.229
+ },
+ {
+  "w": "Its",
+  "start": 42.379,
+  "end": 42.534
+ },
+ {
+  "w": "stalk",
+  "start": 42.534,
+  "end": 42.766
+ },
+ {
+  "w": "can",
+  "start": 42.766,
+  "end": 42.921
+ },
+ {
+  "w": "stretch",
+  "start": 42.921,
+  "end": 43.231
+ },
+ {
+  "w": "seven",
+  "start": 43.231,
+  "end": 43.463
+ },
+ {
+  "w": "or",
+  "start": 43.463,
+  "end": 43.579
+ },
+ {
+  "w": "eight",
+  "start": 43.579,
+  "end": 43.811
+ },
+ {
+  "w": "metres",
+  "start": 43.811,
+  "end": 44.082
+ },
+ {
+  "w": "to",
+  "start": 44.082,
+  "end": 44.199
+ },
+ {
+  "w": "the",
+  "start": 44.199,
+  "end": 44.353
+ },
+ {
+  "w": "mud.",
+  "start": 44.353,
+  "end": 44.547
+ },
+ {
+  "w": "Wait.",
+  "start": 44.697,
+  "end": 45.009
+ },
+ {
+  "w": "The",
+  "start": 45.009,
+  "end": 45.216
+ },
+ {
+  "w": "flower",
+  "start": 45.216,
+  "end": 45.58
+ },
+ {
+  "w": "really",
+  "start": 45.58,
+  "end": 45.944
+ },
+ {
+  "w": "changes",
+  "start": 45.944,
+  "end": 46.359
+ },
+ {
+  "w": "colour",
+  "start": 46.359,
+  "end": 46.723
+ },
+ {
+  "w": "overnight?",
+  "start": 46.723,
+  "end": 47.294
+ },
+ {
+  "w": "White",
+  "start": 47.444,
+  "end": 47.721
+ },
+ {
+  "w": "and",
+  "start": 47.721,
+  "end": 47.905
+ },
+ {
+  "w": "female",
+  "start": 47.905,
+  "end": 48.228
+ },
+ {
+  "w": "the",
+  "start": 48.228,
+  "end": 48.412
+ },
+ {
+  "w": "first",
+  "start": 48.412,
+  "end": 48.689
+ },
+ {
+  "w": "night.",
+  "start": 48.689,
+  "end": 49.012
+ },
+ {
+  "w": "Pink",
+  "start": 49.012,
+  "end": 49.243
+ },
+ {
+  "w": "and",
+  "start": 49.243,
+  "end": 49.427
+ },
+ {
+  "w": "male",
+  "start": 49.427,
+  "end": 49.658
+ },
+ {
+  "w": "the",
+  "start": 49.658,
+  "end": 49.842
+ },
+ {
+  "w": "second.",
+  "start": 49.842,
+  "end": 50.211
+ },
+ {
+  "w": "At",
+  "start": 50.361,
+  "end": 50.503
+ },
+ {
+  "w": "dusk,",
+  "start": 50.503,
+  "end": 50.788
+ },
+ {
+  "w": "the",
+  "start": 50.788,
+  "end": 50.977
+ },
+ {
+  "w": "big",
+  "start": 50.977,
+  "end": 51.167
+ },
+ {
+  "w": "white",
+  "start": 51.167,
+  "end": 51.451
+ },
+ {
+  "w": "flower",
+  "start": 51.451,
+  "end": 51.783
+ },
+ {
+  "w": "opens",
+  "start": 51.783,
+  "end": 52.068
+ },
+ {
+  "w": "and",
+  "start": 52.068,
+  "end": 52.257
+ },
+ {
+  "w": "heats",
+  "start": 52.257,
+  "end": 52.542
+ },
+ {
+  "w": "itself.",
+  "start": 52.542,
+  "end": 52.921
+ },
+ {
+  "w": "A",
+  "start": 53.071,
+  "end": 53.169
+ },
+ {
+  "w": "flower",
+  "start": 53.169,
+  "end": 53.512
+ },
+ {
+  "w": "with",
+  "start": 53.512,
+  "end": 53.756
+ },
+ {
+  "w": "its",
+  "start": 53.756,
+  "end": 53.952
+ },
+ {
+  "w": "own",
+  "start": 53.952,
+  "end": 54.148
+ },
+ {
+  "w": "built-in",
+  "start": 54.148,
+  "end": 54.588
+ },
+ {
+  "w": "heater?!",
+  "start": 54.588,
+  "end": 55.029
+ },
+ {
+  "w": "Thermogenesis",
+  "start": 55.179,
+  "end": 55.737
+ },
+ {
+  "w": "can",
+  "start": 55.737,
+  "end": 55.896
+ },
+ {
+  "w": "raise",
+  "start": 55.896,
+  "end": 56.135
+ },
+ {
+  "w": "it",
+  "start": 56.135,
+  "end": 56.254
+ },
+ {
+  "w": "about",
+  "start": 56.254,
+  "end": 56.493
+ },
+ {
+  "w": "eleven",
+  "start": 56.493,
+  "end": 56.772
+ },
+ {
+  "w": "degrees",
+  "start": 56.772,
+  "end": 57.091
+ },
+ {
+  "w": "above",
+  "start": 57.091,
+  "end": 57.33
+ },
+ {
+  "w": "the",
+  "start": 57.33,
+  "end": 57.489
+ },
+ {
+  "w": "air.",
+  "start": 57.489,
+  "end": 57.688
+ },
+ {
+  "w": "That",
+  "start": 57.838,
+  "end": 58.076
+ },
+ {
+  "w": "heat",
+  "start": 58.076,
+  "end": 58.314
+ },
+ {
+  "w": "helps",
+  "start": 58.314,
+  "end": 58.6
+ },
+ {
+  "w": "spread",
+  "start": 58.6,
+  "end": 58.934
+ },
+ {
+  "w": "a",
+  "start": 58.934,
+  "end": 59.029
+ },
+ {
+  "w": "fruity,",
+  "start": 59.029,
+  "end": 59.41
+ },
+ {
+  "w": "pineapple-like",
+  "start": 59.41,
+  "end": 60.125
+ },
+ {
+  "w": "scent.",
+  "start": 60.125,
+  "end": 60.458
+ },
+ {
+  "w": "So",
+  "start": 60.608,
+  "end": 60.785
+ },
+ {
+  "w": "beetles",
+  "start": 60.785,
+  "end": 61.256
+ },
+ {
+  "w": "smell",
+  "start": 61.256,
+  "end": 61.609
+ },
+ {
+  "w": "dessert",
+  "start": 61.609,
+  "end": 62.081
+ },
+ {
+  "w": "and",
+  "start": 62.081,
+  "end": 62.316
+ },
+ {
+  "w": "come",
+  "start": 62.316,
+  "end": 62.611
+ },
+ {
+  "w": "flying",
+  "start": 62.611,
+  "end": 63.023
+ },
+ {
+  "w": "in?",
+  "start": 63.023,
+  "end": 63.259
+ },
+ {
+  "w": "Cyclocephala",
+  "start": 63.409,
+  "end": 64.022
+ },
+ {
+  "w": "scarab",
+  "start": 64.022,
+  "end": 64.352
+ },
+ {
+  "w": "beetles",
+  "start": 64.352,
+  "end": 64.729
+ },
+ {
+  "w": "arrive",
+  "start": 64.729,
+  "end": 65.058
+ },
+ {
+  "w": "carrying",
+  "start": 65.058,
+  "end": 65.483
+ },
+ {
+  "w": "pollen",
+  "start": 65.483,
+  "end": 65.812
+ },
+ {
+  "w": "from",
+  "start": 65.812,
+  "end": 66.048
+ },
+ {
+  "w": "older",
+  "start": 66.048,
+  "end": 66.331
+ },
+ {
+  "w": "flowers.",
+  "start": 66.331,
+  "end": 66.755
+ },
+ {
+  "w": "They",
+  "start": 66.905,
+  "end": 67.106
+ },
+ {
+  "w": "deliver",
+  "start": 67.106,
+  "end": 67.427
+ },
+ {
+  "w": "that",
+  "start": 67.427,
+  "end": 67.627
+ },
+ {
+  "w": "pollen",
+  "start": 67.627,
+  "end": 67.908
+ },
+ {
+  "w": "to",
+  "start": 67.908,
+  "end": 68.028
+ },
+ {
+  "w": "the",
+  "start": 68.028,
+  "end": 68.189
+ },
+ {
+  "w": "receptive",
+  "start": 68.189,
+  "end": 68.59
+ },
+ {
+  "w": "female",
+  "start": 68.59,
+  "end": 68.871
+ },
+ {
+  "w": "flower.",
+  "start": 68.871,
+  "end": 69.192
+ },
+ {
+  "w": "Then",
+  "start": 69.342,
+  "end": 69.632
+ },
+ {
+  "w": "dawn",
+  "start": 69.632,
+  "end": 69.922
+ },
+ {
+  "w": "comes,",
+  "start": 69.922,
+  "end": 70.328
+ },
+ {
+  "w": "and",
+  "start": 70.328,
+  "end": 70.56
+ },
+ {
+  "w": "the",
+  "start": 70.56,
+  "end": 70.793
+ },
+ {
+  "w": "beetles",
+  "start": 70.793,
+  "end": 71.257
+ },
+ {
+  "w": "simply",
+  "start": 71.257,
+  "end": 71.663
+ },
+ {
+  "w": "leave?",
+  "start": 71.663,
+  "end": 72.069
+ },
+ {
+  "w": "No.",
+  "start": 72.219,
+  "end": 72.418
+ },
+ {
+  "w": "The",
+  "start": 72.418,
+  "end": 72.618
+ },
+ {
+  "w": "flower",
+  "start": 72.618,
+  "end": 72.967
+ },
+ {
+  "w": "closes",
+  "start": 72.967,
+  "end": 73.316
+ },
+ {
+  "w": "and",
+  "start": 73.316,
+  "end": 73.515
+ },
+ {
+  "w": "traps",
+  "start": 73.515,
+  "end": 73.814
+ },
+ {
+  "w": "them",
+  "start": 73.814,
+  "end": 74.063
+ },
+ {
+  "w": "inside",
+  "start": 74.063,
+  "end": 74.412
+ },
+ {
+  "w": "all",
+  "start": 74.412,
+  "end": 74.612
+ },
+ {
+  "w": "day.",
+  "start": 74.612,
+  "end": 74.861
+ },
+ {
+  "w": "Inside,",
+  "start": 75.011,
+  "end": 75.376
+ },
+ {
+  "w": "starchy",
+  "start": 75.376,
+  "end": 75.741
+ },
+ {
+  "w": "tissue",
+  "start": 75.741,
+  "end": 76.061
+ },
+ {
+  "w": "feeds",
+  "start": 76.061,
+  "end": 76.335
+ },
+ {
+  "w": "the",
+  "start": 76.335,
+  "end": 76.517
+ },
+ {
+  "w": "captive",
+  "start": 76.517,
+  "end": 76.882
+ },
+ {
+  "w": "beetles.",
+  "start": 76.882,
+  "end": 77.293
+ },
+ {
+  "w": "A",
+  "start": 77.443,
+  "end": 77.563
+ },
+ {
+  "w": "warm",
+  "start": 77.563,
+  "end": 77.864
+ },
+ {
+  "w": "hotel,",
+  "start": 77.864,
+  "end": 78.285
+ },
+ {
+  "w": "free",
+  "start": 78.285,
+  "end": 78.585
+ },
+ {
+  "w": "dinner,",
+  "start": 78.585,
+  "end": 79.066
+ },
+ {
+  "w": "and",
+  "start": 79.066,
+  "end": 79.306
+ },
+ {
+  "w": "locked",
+  "start": 79.306,
+  "end": 79.727
+ },
+ {
+  "w": "doors?",
+  "start": 79.727,
+  "end": 80.148
+ },
+ {
+  "w": "Exactly.",
+  "start": 80.298,
+  "end": 80.71
+ },
+ {
+  "w": "Meanwhile,",
+  "start": 80.71,
+  "end": 81.213
+ },
+ {
+  "w": "anthocyanin",
+  "start": 81.213,
+  "end": 81.761
+ },
+ {
+  "w": "pigments",
+  "start": 81.761,
+  "end": 82.173
+ },
+ {
+  "w": "slowly",
+  "start": 82.173,
+  "end": 82.493
+ },
+ {
+  "w": "turn",
+  "start": 82.493,
+  "end": 82.722
+ },
+ {
+  "w": "the",
+  "start": 82.722,
+  "end": 82.905
+ },
+ {
+  "w": "petals",
+  "start": 82.905,
+  "end": 83.225
+ },
+ {
+  "w": "pink.",
+  "start": 83.225,
+  "end": 83.499
+ },
+ {
+  "w": "On",
+  "start": 83.649,
+  "end": 83.797
+ },
+ {
+  "w": "the",
+  "start": 83.797,
+  "end": 83.993
+ },
+ {
+  "w": "second",
+  "start": 83.993,
+  "end": 84.337
+ },
+ {
+  "w": "evening,",
+  "start": 84.337,
+  "end": 84.78
+ },
+ {
+  "w": "it",
+  "start": 84.78,
+  "end": 84.927
+ },
+ {
+  "w": "reopens",
+  "start": 84.927,
+  "end": 85.321
+ },
+ {
+  "w": "in",
+  "start": 85.321,
+  "end": 85.468
+ },
+ {
+  "w": "its",
+  "start": 85.468,
+  "end": 85.665
+ },
+ {
+  "w": "male",
+  "start": 85.665,
+  "end": 85.911
+ },
+ {
+  "w": "phase.",
+  "start": 85.911,
+  "end": 86.255
+ },
+ {
+  "w": "And",
+  "start": 86.405,
+  "end": 86.625
+ },
+ {
+  "w": "dusts",
+  "start": 86.625,
+  "end": 86.954
+ },
+ {
+  "w": "the",
+  "start": 86.954,
+  "end": 87.174
+ },
+ {
+  "w": "escaping",
+  "start": 87.174,
+  "end": 87.669
+ },
+ {
+  "w": "beetles",
+  "start": 87.669,
+  "end": 88.108
+ },
+ {
+  "w": "with",
+  "start": 88.108,
+  "end": 88.383
+ },
+ {
+  "w": "fresh",
+  "start": 88.383,
+  "end": 88.712
+ },
+ {
+  "w": "pollen?",
+  "start": 88.712,
+  "end": 89.152
+ },
+ {
+  "w": "Yes.",
+  "start": 89.302,
+  "end": 89.558
+ },
+ {
+  "w": "Then",
+  "start": 89.558,
+  "end": 89.814
+ },
+ {
+  "w": "they",
+  "start": 89.814,
+  "end": 90.07
+ },
+ {
+  "w": "seek",
+  "start": 90.07,
+  "end": 90.326
+ },
+ {
+  "w": "another",
+  "start": 90.326,
+  "end": 90.736
+ },
+ {
+  "w": "white",
+  "start": 90.736,
+  "end": 91.044
+ },
+ {
+  "w": "first-night",
+  "start": 91.044,
+  "end": 91.658
+ },
+ {
+  "w": "flower.",
+  "start": 91.658,
+  "end": 92.068
+ },
+ {
+  "w": "Cross-pollination,",
+  "start": 92.218,
+  "end": 93.015
+ },
+ {
+  "w": "engineered",
+  "start": 93.015,
+  "end": 93.477
+ },
+ {
+  "w": "by",
+  "start": 93.477,
+  "end": 93.602
+ },
+ {
+  "w": "heat,",
+  "start": 93.602,
+  "end": 93.854
+ },
+ {
+  "w": "scent,",
+  "start": 93.854,
+  "end": 94.148
+ },
+ {
+  "w": "and",
+  "start": 94.148,
+  "end": 94.316
+ },
+ {
+  "w": "perfect",
+  "start": 94.316,
+  "end": 94.651
+ },
+ {
+  "w": "timing.",
+  "start": 94.651,
+  "end": 94.987
+ },
+ {
+  "w": "A",
+  "start": 95.137,
+  "end": 95.247
+ },
+ {
+  "w": "floating",
+  "start": 95.247,
+  "end": 95.743
+ },
+ {
+  "w": "leaf",
+  "start": 95.743,
+  "end": 96.018
+ },
+ {
+  "w": "raft",
+  "start": 96.018,
+  "end": 96.294
+ },
+ {
+  "w": "and",
+  "start": 96.294,
+  "end": 96.514
+ },
+ {
+  "w": "a",
+  "start": 96.514,
+  "end": 96.624
+ },
+ {
+  "w": "beetle",
+  "start": 96.624,
+  "end": 97.01
+ },
+ {
+  "w": "hotel.",
+  "start": 97.01,
+  "end": 97.395
+ },
+ {
+  "w": "Incredible.",
+  "start": 97.395,
+  "end": 98.056
+ },
+ {
+  "w": "Subscribe,",
+  "start": 98.206,
+  "end": 98.785
+ },
+ {
+  "w": "like,",
+  "start": 98.785,
+  "end": 99.1
+ },
+ {
+  "w": "and",
+  "start": 99.1,
+  "end": 99.311
+ },
+ {
+  "w": "share",
+  "start": 99.311,
+  "end": 99.626
+ },
+ {
+  "w": "the",
+  "start": 99.626,
+  "end": 99.837
+ },
+ {
+  "w": "flower",
+  "start": 99.837,
+  "end": 100.205
+ },
+ {
+  "w": "that",
+  "start": 100.205,
+  "end": 100.468
+ },
+ {
+  "w": "traps",
+  "start": 100.468,
+  "end": 100.784
+ },
+ {
+  "w": "beetles.",
+  "start": 100.784,
+  "end": 101.257
+ }
+]
