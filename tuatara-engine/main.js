@@ -138,7 +138,7 @@ const MM={feather:mat('#ffffff',0.92,0,texFeather),feather2:mat('#6e7a4a',0.88),
 const bobLeaves=[],beetles=[],ripples=[],heatBalls=[];
 function tuatara(parent,x,y,z,s=1,ry=0,mode='walk'){const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);g.rotation.y=ry;parent.add(g);
  const body=sph(0.62,MM.scale2,0,0.54,-0.15,g);body.scale.set(0.9,0.72,1.5);
- const belly=sph(0.46,MM.belly,0,0.36,0.02,g);belly.scale.set(0.72,0.55,1.25);
+ const belly=sph(0.46,MM.belly,0,0.36,0.02,g);belly.scale.set(0.64,0.46,1.18);
  // granular scale bumps on flanks/back
  for(let i=0;i<70;i++){const zz=0.75-(i%14)*0.14,sd=i<35?-1:1,row=Math.floor(i/14)%3;
   const b=sph(0.075,((i+row)%3)?MM.feather2:MM.scale3,sd*(0.42-row*0.1),0.62+row*0.2,zz,g);b.scale.set(0.7,0.55,1)}
@@ -146,7 +146,7 @@ function tuatara(parent,x,y,z,s=1,ry=0,mode='walk'){const g=new THREE.Group();g.
  const head=sph(0.35,MM.snout,0,0.66,0.95,g);head.scale.set(0.85,0.76,1.18);
  const snout=mesh(new THREE.ConeGeometry(0.22,0.68,14),MM.snout,0,0.6,1.45,g);snout.rotation.x=Math.PI/2.1;snout.scale.set(0.95,1,0.72);
  const beak=mesh(new THREE.ConeGeometry(0.13,0.3,10),MM.belly,0,0.56,1.62,g);beak.rotation.x=Math.PI/2.05;beak.scale.set(0.9,1,0.6);
- const throat=sph(0.34,MM.belly,0,0.38,0.85,g);throat.scale.set(0.85,0.9,0.8);
+ const throat=sph(0.3,MM.feather2,0,0.4,0.82,g);throat.scale.set(0.8,0.8,0.75);
  for(const sd of[-1,1]){const eye=sph(0.085,MM.black,sd*0.27,0.84,1.08,g);eye.scale.set(0.75,1,1);
   sph(0.028,MM.white,sd*0.3,0.9,1.14,g);
   const brow=sph(0.11,MM.scale3,sd*0.27,0.96,1.04,g);brow.scale.set(1,0.45,1.1);
@@ -155,8 +155,8 @@ function tuatara(parent,x,y,z,s=1,ry=0,mode='walk'){const g=new THREE.Group();g.
  const par=sph(mode==='hatch'?0.09:0.055,MM.parietal,0,1.04,0.82,g);par.scale.set(1,0.4,1);
  if(mode==='hatch'){const ring=mesh(new THREE.TorusGeometry(0.13,0.028,8,24),MM.yellow,0,1.06,0.82,g);ring.rotation.x=Math.PI/2}
  // pale crest spines: neck -> back -> tail (peaks on the back)
- for(let i=0;i<16;i++){const zz=0.72-i*0.17,hh=0.3-Math.abs(i-3)*0.014;
-  const sp=mesh(new THREE.ConeGeometry(0.095,Math.max(0.18,hh+0.1),7),MM.crest,0,1.04-Math.max(0,i-8)*0.045,zz,g);
+ for(let i=0;i<16;i++){const zz=0.72-i*0.17,hh=0.22-Math.abs(i-3)*0.01;
+  const sp=mesh(new THREE.ConeGeometry(0.07,Math.max(0.13,hh),7),MM.crest,0,0.99-Math.max(0,i-8)*0.045,zz,g);
   sp.scale.z=0.45;sp.rotation.x=-0.25}
  // long tapered segmented tail
  for(let i=0;i<9;i++){const zz=-1.15-i*0.26,rr=0.3-i*0.028;
@@ -207,7 +207,7 @@ function forest(parent,fruit=false){box(38,0.3,22,MM.ground,0,-0.16,-4,parent);
  for(let i=0;i<46;i++){const st=sph(0.045,MM.white,-15+rnd()*30,6.5+rnd()*5,-17,parent);st.castShadow=false}}
 // SET A x0 hutan pulau Aotearoa + tuatara hero + anak parietal
 const setA=new THREE.Group();scene.add(setA);
-{forest(setA);tuatara(setA,-2.75,0,-3.15,1.62,0.55,'walk');tuatara(setA,2.8,0,-4.0,0.95,-0.65,'hatch');
+{forest(setA);tuatara(setA,-2.9,0,-3.15,1.62,1.05,'walk');tuatara(setA,2.8,0,-4.0,0.95,-0.65,'hatch');
  tuatara(setA,-5.4,0,-7.2,0.85,0.5,'walk');tuatara(setA,5.6,0,-7.4,0.8,-0.5,'walk');mound(setA,4.8,-9.0,0.85);
  board('THIRD EYE ON TOP!',-6.9,3.9,-3.8,0.2,0.95,setA,'PARIETAL EYE');board('TUATARA',7.1,3.9,-3.8,-0.2,0.95,setA,'AOTEAROA GUARDIAN');
  board('NEW ZEALAND LARGEST REPTILE',0,6.4,-10.6,0,1.05,setA,'PEAKS ON THE BACK')}
