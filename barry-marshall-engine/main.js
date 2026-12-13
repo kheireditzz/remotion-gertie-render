@@ -103,8 +103,8 @@ const beaker=new THREE.Group();scene.add(beaker);let brothMesh=null;
  const spout=box(0.10,0.03,0.08,M.glass,0.22,0.45,0,beaker);spout.rotation.z=-0.3;
  for(let i=0;i<4;i++)box(0.07,0.012,0.012,M.white,-0.10,0.12+i*0.08,0.175,beaker);}
 function holdBeaker(c,lift=1.05,tilt=0){beaker.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
- const P=c.root.position.clone().addScaledVector(f,0.44).addScaledVector(sd,-0.34);P.y=lift;
- beaker.scale.setScalar(0.68);beaker.position.copy(P);beaker.rotation.set(tilt,c.root.rotation.y,tilt*0.4);
+ const P=c.root.position.clone().addScaledVector(f,0.44).addScaledVector(sd,-0.18);P.y=lift;
+ beaker.scale.setScalar(1.05);beaker.position.copy(P);beaker.rotation.set(tilt,c.root.rotation.y,tilt*0.4);
  arm(c,'Right',P.clone().add(V(0,0.17,0)),dirW(c,-1,-0.3,0.4));}
 function petri(parent,x,y,z,s=1){const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);parent.add(g);
  cyl(0.30,0.30,0.045,M.glass,0,0.02,0,g,24);cyl(0.27,0.27,0.03,M.agar,0,0.035,0,g,24);
@@ -213,8 +213,8 @@ function camWhip(t,li,pa,pb,ta,tb){const u=prog(t,li),w0=0.40,w1=w0+0.28/shotDur
 function camDollyZoom(t,li,pa,pb,ta,tb){const u=camU(t,li);dofAp=0.007;look(vl(pa,pb,u),vl(ta,tb,u),lerp(47,32,u),0.055)}
 function hideAll(){ALL.forEach(c=>c.root.visible=false);bangAt=null;cardAt=null;beaker.visible=false}
 function trio(x1,z1,x2,z2,x3,z3){place(marshall,x1,z1,0.25);place(senior,x2,z2,-0.25);place(warren,x3,z3,0.15)}
-shot(0,t=>{hideAll();trio(-0.55,0.4,1.15,-0.9,-2.0,-1.1);idle(marshall,t);idle(senior,t);idle(warren,t);face(marshall,'grin');face(senior,'wide');face(warren,'calm');holdBeaker(marshall,1.02);
- camHero(t,0,V(-0.05,0.95,5.3),V(-0.08,1.05,4.7),V(0.05,1.75,-1.6),V(0.08,1.85,-1.9));shadowR=11;cardAt=['DRANK BACTERIA!',300,104,'#ffe36b']});
+shot(0,t=>{hideAll();trio(-0.25,0.55,1.35,-1.0,-2.2,-1.2);idle(marshall,t);idle(senior,t);idle(warren,t);face(marshall,'grin');face(senior,'wide');face(warren,'calm');holdBeaker(marshall,1.22);
+ camHero(t,0,V(-0.05,0.95,3.9),V(-0.08,1.05,3.45),V(0.0,1.55,-1.4),V(0.02,1.62,-1.7));shadowR=11;cardAt=['DRANK BACTERIA!',300,104,'#ffe36b']});
 shot(1,t=>{hideAll();trio(-1.5,-0.8,0.85,-0.2,-2.6,-1.4);idle(marshall,t);idle(senior,t);idle(warren,t);face(senior,'smug');face(marshall,'calm');pointAt(senior,V(4.9,3.3,-5.2),'Left');
  camOTS(t,1,V(2.05,1.6,2.8),V(1.8,1.55,2.2),V(-0.5,1.35,-2.2),V(-0.55,1.4,-2.5));shadowR=9;bangAt=headC(senior).add(V(0.3,0.5,0));cardAt=['STRESS, NOT GERMS!',290,84,'#ffffff']});
 shot(2,t=>{hideAll();trio(-1.35,-0.3,1.6,-1.2,0.55,-1.55);idle(marshall,t);idle(senior,t);idle(warren,t);face(marshall,'grin');face(warren,'calm');face(senior,'wide');pointAt(marshall,V(2.35,1.9,-3.15));
@@ -357,11 +357,11 @@ function amStage(t,li){const mode=AMMODE[li];window.__amMode=mode;
    else{c.root.position.x+=(u-0.5)*dir*span;c.root.position.z+=(k-1)*0.55}amWalk(c,t+k*0.4,dir)};
  if(['wide-walk','side-walk','crane-env','top','orbit','low-env'].includes(mode)){
   hideProps();vis.slice(0,3).forEach((c,k)=>walkMove(c,k,2.7-k*0.55));
-  if(mode==='wide-walk')look(V(cx-dir*1.1,1.9,6.3-u*0.9),V(cx,1.45,cz-2.4),50);
+  if(mode==='wide-walk')look(V(cx-dir*1.0,1.85,5.3-u*0.7),V(cx,1.45,cz-2.2),50);
   else if(mode==='side-walk')look(V(cx+dir*3.6,1.7,cz+3.2-u*0.7),V(cx,1.4,cz-0.8),46);
   else if(mode==='crane-env')look(V(cx-dir*2.6,5.4-u*1.7,9.6-u*1.7),V(cx,1.25,cz-3.4),52);
   else if(mode==='top')look(V(cx+dir*1.5,8.4-u*1.1,cz+4.8),V(cx,0.5,cz-1.6),50);
-  else if(mode==='low-env')look(V(cx-dir*0.8,0.42,5.4-u*0.8),V(cx,1.95,cz-2.4),52);
+  else if(mode==='low-env')look(V(cx-dir*0.7,0.42,4.7-u*0.6),V(cx,1.95,cz-2.2),52);
   else{const a=-0.75+u*1.5,R=4.6;look(V(cx+Math.sin(a)*R,2.7+u*0.9,cz+Math.cos(a)*R),V(cx,1.45,cz-1.4),48)}
   shadowR=16;return}
  let sp=vis[0];
