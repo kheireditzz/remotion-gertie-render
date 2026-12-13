@@ -1,0 +1,25 @@
+name: Probe Babirusa Stills 229
+on:
+  workflow_dispatch:
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: babirusa-engine/package-lock.json
+      - name: Install + stills
+        working-directory: babirusa-engine
+        run: |
+          npm ci --no-audit --no-fund
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          timeout 1200 node render.cjs out/still.mp4 540 960 30 1.34 3.84 6.21 9.12 12.08 14.61 17.03 19.46 22.29 25.05 27.60 30.17 33.26 36.12 38.52 41.16 43.72 46.27 48.76 51.30 53.91 56.40 58.84 61.23 63.92 66.70 69.08 71.43 74.23 77.23 80.36 83.38 86.09 88.49 90.62 93.52
+          ls -lh out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: babirusa-stills
+          path: babirusa-engine/out/still-*.jpg
+          retention-days: 2
