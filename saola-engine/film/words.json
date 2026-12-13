@@ -1,0 +1,1197 @@
+[
+ {
+  "w": "This",
+  "start": 0.05,
+  "end": 0.436
+ },
+ {
+  "w": "rare",
+  "start": 0.436,
+  "end": 0.821
+ },
+ {
+  "w": "mammal",
+  "start": 0.821,
+  "end": 1.4
+ },
+ {
+  "w": "hid",
+  "start": 1.4,
+  "end": 1.689
+ },
+ {
+  "w": "from",
+  "start": 1.689,
+  "end": 2.075
+ },
+ {
+  "w": "science",
+  "start": 2.075,
+  "end": 2.749
+ },
+ {
+  "w": "until",
+  "start": 2.749,
+  "end": 3.231
+ },
+ {
+  "w": "1992!",
+  "start": 3.231,
+  "end": 3.617
+ },
+ {
+  "w": "A",
+  "start": 3.767,
+  "end": 3.949
+ },
+ {
+  "w": "whole",
+  "start": 3.949,
+  "end": 4.405
+ },
+ {
+  "w": "mammal,",
+  "start": 4.405,
+  "end": 4.951
+ },
+ {
+  "w": "hiding",
+  "start": 4.951,
+  "end": 5.498
+ },
+ {
+  "w": "that",
+  "start": 5.498,
+  "end": 5.863
+ },
+ {
+  "w": "long?",
+  "start": 5.863,
+  "end": 6.227
+ },
+ {
+  "w": "Because",
+  "start": 6.377,
+  "end": 6.932
+ },
+ {
+  "w": "its",
+  "start": 6.932,
+  "end": 7.169
+ },
+ {
+  "w": "wet",
+  "start": 7.169,
+  "end": 7.407
+ },
+ {
+  "w": "mountain",
+  "start": 7.407,
+  "end": 8.041
+ },
+ {
+  "w": "forest",
+  "start": 8.041,
+  "end": 8.516
+ },
+ {
+  "w": "is",
+  "start": 8.516,
+  "end": 8.675
+ },
+ {
+  "w": "remote.",
+  "start": 8.675,
+  "end": 9.15
+ },
+ {
+  "w": "Meet",
+  "start": 9.3,
+  "end": 9.68
+ },
+ {
+  "w": "the",
+  "start": 9.68,
+  "end": 9.966
+ },
+ {
+  "w": "saola,",
+  "start": 9.966,
+  "end": 10.441
+ },
+ {
+  "w": "Pseudoryx",
+  "start": 10.441,
+  "end": 11.297
+ },
+ {
+  "w": "nghetinhensis.",
+  "start": 11.297,
+  "end": 12.534
+ },
+ {
+  "w": "It",
+  "start": 12.684,
+  "end": 12.862
+ },
+ {
+  "w": "looks",
+  "start": 12.862,
+  "end": 13.308
+ },
+ {
+  "w": "like",
+  "start": 13.308,
+  "end": 13.665
+ },
+ {
+  "w": "an",
+  "start": 13.665,
+  "end": 13.843
+ },
+ {
+  "w": "antelope,",
+  "start": 13.843,
+  "end": 14.556
+ },
+ {
+  "w": "right?",
+  "start": 14.556,
+  "end": 15.002
+ },
+ {
+  "w": "Close,",
+  "start": 15.152,
+  "end": 15.737
+ },
+ {
+  "w": "but",
+  "start": 15.737,
+  "end": 16.088
+ },
+ {
+  "w": "it",
+  "start": 16.088,
+  "end": 16.322
+ },
+ {
+  "w": "is",
+  "start": 16.322,
+  "end": 16.556
+ },
+ {
+  "w": "a",
+  "start": 16.556,
+  "end": 16.791
+ },
+ {
+  "w": "cattle",
+  "start": 16.791,
+  "end": 17.493
+ },
+ {
+  "w": "cousin.",
+  "start": 17.493,
+  "end": 18.195
+ },
+ {
+  "w": "Only",
+  "start": 18.345,
+  "end": 18.677
+ },
+ {
+  "w": "Annamite",
+  "start": 18.677,
+  "end": 19.342
+ },
+ {
+  "w": "forests",
+  "start": 19.342,
+  "end": 19.924
+ },
+ {
+  "w": "in",
+  "start": 19.924,
+  "end": 20.09
+ },
+ {
+  "w": "Laos",
+  "start": 20.09,
+  "end": 20.422
+ },
+ {
+  "w": "and",
+  "start": 20.422,
+  "end": 20.671
+ },
+ {
+  "w": "Vietnam.",
+  "start": 20.671,
+  "end": 21.253
+ },
+ {
+  "w": "Two",
+  "start": 21.403,
+  "end": 21.68
+ },
+ {
+  "w": "long",
+  "start": 21.68,
+  "end": 22.05
+ },
+ {
+  "w": "horns,",
+  "start": 22.05,
+  "end": 22.512
+ },
+ {
+  "w": "almost",
+  "start": 22.512,
+  "end": 23.067
+ },
+ {
+  "w": "perfectly",
+  "start": 23.067,
+  "end": 23.899
+ },
+ {
+  "w": "parallel?",
+  "start": 23.899,
+  "end": 24.639
+ },
+ {
+  "w": "Yes,",
+  "start": 24.789,
+  "end": 25.045
+ },
+ {
+  "w": "up",
+  "start": 25.045,
+  "end": 25.215
+ },
+ {
+  "w": "to",
+  "start": 25.215,
+  "end": 25.386
+ },
+ {
+  "w": "fifty",
+  "start": 25.386,
+  "end": 25.812
+ },
+ {
+  "w": "centimeters,",
+  "start": 25.812,
+  "end": 26.749
+ },
+ {
+  "w": "both",
+  "start": 26.749,
+  "end": 27.09
+ },
+ {
+  "w": "sexes.",
+  "start": 27.09,
+  "end": 27.516
+ },
+ {
+  "w": "White",
+  "start": 27.666,
+  "end": 28.031
+ },
+ {
+  "w": "face",
+  "start": 28.031,
+  "end": 28.323
+ },
+ {
+  "w": "markings",
+  "start": 28.323,
+  "end": 28.906
+ },
+ {
+  "w": "flash",
+  "start": 28.906,
+  "end": 29.271
+ },
+ {
+  "w": "through",
+  "start": 29.271,
+  "end": 29.782
+ },
+ {
+  "w": "dark",
+  "start": 29.782,
+  "end": 30.073
+ },
+ {
+  "w": "forest.",
+  "start": 30.073,
+  "end": 30.511
+ },
+ {
+  "w": "Like",
+  "start": 30.661,
+  "end": 30.987
+ },
+ {
+  "w": "painted",
+  "start": 30.987,
+  "end": 31.558
+ },
+ {
+  "w": "eyebrows",
+  "start": 31.558,
+  "end": 32.21
+ },
+ {
+  "w": "and",
+  "start": 32.21,
+  "end": 32.455
+ },
+ {
+  "w": "a",
+  "start": 32.455,
+  "end": 32.618
+ },
+ {
+  "w": "muzzle",
+  "start": 32.618,
+  "end": 33.107
+ },
+ {
+  "w": "band?",
+  "start": 33.107,
+  "end": 33.433
+ },
+ {
+  "w": "Exactly,",
+  "start": 33.583,
+  "end": 34.047
+ },
+ {
+  "w": "with",
+  "start": 34.047,
+  "end": 34.313
+ },
+ {
+  "w": "chocolate-brown",
+  "start": 34.313,
+  "end": 35.308
+ },
+ {
+  "w": "fur",
+  "start": 35.308,
+  "end": 35.507
+ },
+ {
+  "w": "and",
+  "start": 35.507,
+  "end": 35.706
+ },
+ {
+  "w": "back",
+  "start": 35.706,
+  "end": 35.971
+ },
+ {
+  "w": "stripe.",
+  "start": 35.971,
+  "end": 36.369
+ },
+ {
+  "w": "Adults",
+  "start": 36.519,
+  "end": 36.877
+ },
+ {
+  "w": "stand",
+  "start": 36.877,
+  "end": 37.176
+ },
+ {
+  "w": "about",
+  "start": 37.176,
+  "end": 37.474
+ },
+ {
+  "w": "eighty-five",
+  "start": 37.474,
+  "end": 38.131
+ },
+ {
+  "w": "centimeters",
+  "start": 38.131,
+  "end": 38.788
+ },
+ {
+  "w": "tall.",
+  "start": 38.788,
+  "end": 39.027
+ },
+ {
+  "w": "And",
+  "start": 39.177,
+  "end": 39.47
+ },
+ {
+  "w": "weigh",
+  "start": 39.47,
+  "end": 39.958
+ },
+ {
+  "w": "eighty",
+  "start": 39.958,
+  "end": 40.544
+ },
+ {
+  "w": "to",
+  "start": 40.544,
+  "end": 40.739
+ },
+ {
+  "w": "one",
+  "start": 40.739,
+  "end": 41.032
+ },
+ {
+  "w": "hundred",
+  "start": 41.032,
+  "end": 41.716
+ },
+ {
+  "w": "kilos?",
+  "start": 41.716,
+  "end": 42.204
+ },
+ {
+  "w": "Yes,",
+  "start": 42.354,
+  "end": 42.649
+ },
+ {
+  "w": "yet",
+  "start": 42.649,
+  "end": 42.944
+ },
+ {
+  "w": "almost",
+  "start": 42.944,
+  "end": 43.534
+ },
+ {
+  "w": "nobody",
+  "start": 43.534,
+  "end": 44.123
+ },
+ {
+  "w": "sees",
+  "start": 44.123,
+  "end": 44.517
+ },
+ {
+  "w": "one",
+  "start": 44.517,
+  "end": 44.811
+ },
+ {
+  "w": "alive.",
+  "start": 44.811,
+  "end": 45.303
+ },
+ {
+  "w": "Scientists",
+  "start": 45.453,
+  "end": 46.345
+ },
+ {
+  "w": "first",
+  "start": 46.345,
+  "end": 46.79
+ },
+ {
+  "w": "found",
+  "start": 46.79,
+  "end": 47.236
+ },
+ {
+  "w": "skulls",
+  "start": 47.236,
+  "end": 47.771
+ },
+ {
+  "w": "and",
+  "start": 47.771,
+  "end": 48.038
+ },
+ {
+  "w": "horns",
+  "start": 48.038,
+  "end": 48.484
+ },
+ {
+  "w": "in",
+  "start": 48.484,
+  "end": 48.662
+ },
+ {
+  "w": "1992.",
+  "start": 48.662,
+  "end": 49.019
+ },
+ {
+  "w": "Local",
+  "start": 49.169,
+  "end": 49.61
+ },
+ {
+  "w": "people",
+  "start": 49.61,
+  "end": 50.139
+ },
+ {
+  "w": "already",
+  "start": 50.139,
+  "end": 50.756
+ },
+ {
+  "w": "knew",
+  "start": 50.756,
+  "end": 51.109
+ },
+ {
+  "w": "it",
+  "start": 51.109,
+  "end": 51.285
+ },
+ {
+  "w": "existed?",
+  "start": 51.285,
+  "end": 51.902
+ },
+ {
+  "w": "Yes.",
+  "start": 52.052,
+  "end": 52.283
+ },
+ {
+  "w": "Their",
+  "start": 52.283,
+  "end": 52.667
+ },
+ {
+  "w": "knowledge",
+  "start": 52.667,
+  "end": 53.359
+ },
+ {
+  "w": "guided",
+  "start": 53.359,
+  "end": 53.82
+ },
+ {
+  "w": "the",
+  "start": 53.82,
+  "end": 54.051
+ },
+ {
+  "w": "discovery.",
+  "start": 54.051,
+  "end": 54.743
+ },
+ {
+  "w": "Camera",
+  "start": 54.893,
+  "end": 55.33
+ },
+ {
+  "w": "traps",
+  "start": 55.33,
+  "end": 55.694
+ },
+ {
+  "w": "later",
+  "start": 55.694,
+  "end": 56.058
+ },
+ {
+  "w": "photographed",
+  "start": 56.058,
+  "end": 56.932
+ },
+ {
+  "w": "living",
+  "start": 56.932,
+  "end": 57.369
+ },
+ {
+  "w": "saola.",
+  "start": 57.369,
+  "end": 57.733
+ },
+ {
+  "w": "So",
+  "start": 57.883,
+  "end": 58.053
+ },
+ {
+  "w": "cameras",
+  "start": 58.053,
+  "end": 58.649
+ },
+ {
+  "w": "solved",
+  "start": 58.649,
+  "end": 59.16
+ },
+ {
+  "w": "the",
+  "start": 59.16,
+  "end": 59.415
+ },
+ {
+  "w": "mystery,",
+  "start": 59.415,
+  "end": 60.011
+ },
+ {
+  "w": "right?",
+  "start": 60.011,
+  "end": 60.437
+ },
+ {
+  "w": "No.",
+  "start": 60.587,
+  "end": 60.753
+ },
+ {
+  "w": "Confirmed",
+  "start": 60.753,
+  "end": 61.497
+ },
+ {
+  "w": "records",
+  "start": 61.497,
+  "end": 62.077
+ },
+ {
+  "w": "stayed",
+  "start": 62.077,
+  "end": 62.573
+ },
+ {
+  "w": "extremely",
+  "start": 62.573,
+  "end": 63.318
+ },
+ {
+  "w": "rare.",
+  "start": 63.318,
+  "end": 63.649
+ },
+ {
+  "w": "The",
+  "start": 63.799,
+  "end": 64.085
+ },
+ {
+  "w": "last",
+  "start": 64.085,
+  "end": 64.467
+ },
+ {
+  "w": "widely",
+  "start": 64.467,
+  "end": 65.04
+ },
+ {
+  "w": "confirmed",
+  "start": 65.04,
+  "end": 65.899
+ },
+ {
+  "w": "photo",
+  "start": 65.899,
+  "end": 66.376
+ },
+ {
+  "w": "was",
+  "start": 66.376,
+  "end": 66.662
+ },
+ {
+  "w": "2013.",
+  "start": 66.662,
+  "end": 67.044
+ },
+ {
+  "w": "Since",
+  "start": 67.194,
+  "end": 67.662
+ },
+ {
+  "w": "then,",
+  "start": 67.662,
+  "end": 68.037
+ },
+ {
+  "w": "silence",
+  "start": 68.037,
+  "end": 68.692
+ },
+ {
+  "w": "in",
+  "start": 68.692,
+  "end": 68.879
+ },
+ {
+  "w": "the",
+  "start": 68.879,
+  "end": 69.16
+ },
+ {
+  "w": "forest?",
+  "start": 69.16,
+  "end": 69.722
+ },
+ {
+  "w": "No",
+  "start": 69.872,
+  "end": 70.023
+ },
+ {
+  "w": "confirmed",
+  "start": 70.023,
+  "end": 70.702
+ },
+ {
+  "w": "record",
+  "start": 70.702,
+  "end": 71.155
+ },
+ {
+  "w": "since,",
+  "start": 71.155,
+  "end": 71.532
+ },
+ {
+  "w": "despite",
+  "start": 71.532,
+  "end": 72.06
+ },
+ {
+  "w": "searching.",
+  "start": 72.06,
+  "end": 72.739
+ },
+ {
+  "w": "Its",
+  "start": 72.889,
+  "end": 73.178
+ },
+ {
+  "w": "population",
+  "start": 73.178,
+  "end": 74.143
+ },
+ {
+  "w": "is",
+  "start": 74.143,
+  "end": 74.336
+ },
+ {
+  "w": "unknown,",
+  "start": 74.336,
+  "end": 75.012
+ },
+ {
+  "w": "perhaps",
+  "start": 75.012,
+  "end": 75.687
+ },
+ {
+  "w": "only",
+  "start": 75.687,
+  "end": 76.073
+ },
+ {
+  "w": "dozens.",
+  "start": 76.073,
+  "end": 76.652
+ },
+ {
+  "w": "Dozens",
+  "start": 76.802,
+  "end": 77.3
+ },
+ {
+  "w": "left,",
+  "start": 77.3,
+  "end": 77.632
+ },
+ {
+  "w": "in",
+  "start": 77.632,
+  "end": 77.798
+ },
+ {
+  "w": "the",
+  "start": 77.798,
+  "end": 78.047
+ },
+ {
+  "w": "whole",
+  "start": 78.047,
+  "end": 78.462
+ },
+ {
+  "w": "world?",
+  "start": 78.462,
+  "end": 78.877
+ },
+ {
+  "w": "Possibly.",
+  "start": 79.027,
+  "end": 79.659
+ },
+ {
+  "w": "That",
+  "start": 79.659,
+  "end": 79.975
+ },
+ {
+  "w": "is",
+  "start": 79.975,
+  "end": 80.133
+ },
+ {
+  "w": "why",
+  "start": 80.133,
+  "end": 80.37
+ },
+ {
+  "w": "every",
+  "start": 80.37,
+  "end": 80.766
+ },
+ {
+  "w": "forest",
+  "start": 80.766,
+  "end": 81.24
+ },
+ {
+  "w": "matters.",
+  "start": 81.24,
+  "end": 81.793
+ },
+ {
+  "w": "Wire",
+  "start": 81.943,
+  "end": 82.25
+ },
+ {
+  "w": "snares",
+  "start": 82.25,
+  "end": 82.711
+ },
+ {
+  "w": "set",
+  "start": 82.711,
+  "end": 82.941
+ },
+ {
+  "w": "for",
+  "start": 82.941,
+  "end": 83.171
+ },
+ {
+  "w": "other",
+  "start": 83.171,
+  "end": 83.555
+ },
+ {
+  "w": "animals",
+  "start": 83.555,
+  "end": 84.092
+ },
+ {
+  "w": "kill",
+  "start": 84.092,
+  "end": 84.399
+ },
+ {
+  "w": "saola.",
+  "start": 84.399,
+  "end": 84.783
+ },
+ {
+  "w": "Even",
+  "start": 84.933,
+  "end": 85.31
+ },
+ {
+  "w": "when",
+  "start": 85.31,
+  "end": 85.687
+ },
+ {
+  "w": "nobody",
+  "start": 85.687,
+  "end": 86.252
+ },
+ {
+  "w": "targets",
+  "start": 86.252,
+  "end": 86.911
+ },
+ {
+  "w": "saola",
+  "start": 86.911,
+  "end": 87.382
+ },
+ {
+  "w": "directly?",
+  "start": 87.382,
+  "end": 88.136
+ },
+ {
+  "w": "Exactly.",
+  "start": 88.286,
+  "end": 88.817
+ },
+ {
+  "w": "Snares",
+  "start": 88.817,
+  "end": 89.272
+ },
+ {
+  "w": "cannot",
+  "start": 89.272,
+  "end": 89.727
+ },
+ {
+  "w": "choose",
+  "start": 89.727,
+  "end": 90.183
+ },
+ {
+  "w": "their",
+  "start": 90.183,
+  "end": 90.562
+ },
+ {
+  "w": "victim.",
+  "start": 90.562,
+  "end": 91.017
+ },
+ {
+  "w": "Hunting",
+  "start": 91.167,
+  "end": 91.696
+ },
+ {
+  "w": "and",
+  "start": 91.696,
+  "end": 91.922
+ },
+ {
+  "w": "habitat",
+  "start": 91.922,
+  "end": 92.451
+ },
+ {
+  "w": "loss",
+  "start": 92.451,
+  "end": 92.753
+ },
+ {
+  "w": "add",
+  "start": 92.753,
+  "end": 92.98
+ },
+ {
+  "w": "more",
+  "start": 92.98,
+  "end": 93.282
+ },
+ {
+  "w": "pressure.",
+  "start": 93.282,
+  "end": 93.886
+ },
+ {
+  "w": "So",
+  "start": 94.036,
+  "end": 94.197
+ },
+ {
+  "w": "protecting",
+  "start": 94.197,
+  "end": 95.001
+ },
+ {
+  "w": "forest",
+  "start": 95.001,
+  "end": 95.484
+ },
+ {
+  "w": "protects",
+  "start": 95.484,
+  "end": 96.127
+ },
+ {
+  "w": "local",
+  "start": 96.127,
+  "end": 96.529
+ },
+ {
+  "w": "livelihoods",
+  "start": 96.529,
+  "end": 97.414
+ },
+ {
+  "w": "too?",
+  "start": 97.414,
+  "end": 97.655
+ },
+ {
+  "w": "Yes,",
+  "start": 97.805,
+  "end": 98.054
+ },
+ {
+  "w": "with",
+  "start": 98.054,
+  "end": 98.387
+ },
+ {
+  "w": "communities",
+  "start": 98.387,
+  "end": 99.301
+ },
+ {
+  "w": "leading",
+  "start": 99.301,
+  "end": 99.883
+ },
+ {
+  "w": "safer,",
+  "start": 99.883,
+  "end": 100.299
+ },
+ {
+  "w": "fairer",
+  "start": 100.299,
+  "end": 100.798
+ },
+ {
+  "w": "solutions.",
+  "start": 100.798,
+  "end": 101.546
+ },
+ {
+  "w": "Critically",
+  "start": 101.696,
+  "end": 102.474
+ },
+ {
+  "w": "Endangered",
+  "start": 102.474,
+  "end": 103.252
+ },
+ {
+  "w": "means",
+  "start": 103.252,
+  "end": 103.642
+ },
+ {
+  "w": "time",
+  "start": 103.642,
+  "end": 103.953
+ },
+ {
+  "w": "is",
+  "start": 103.953,
+  "end": 104.109
+ },
+ {
+  "w": "almost",
+  "start": 104.109,
+  "end": 104.576
+ },
+ {
+  "w": "out.",
+  "start": 104.576,
+  "end": 104.809
+ },
+ {
+  "w": "Respect",
+  "start": 104.959,
+  "end": 105.53
+ },
+ {
+  "w": "local",
+  "start": 105.53,
+  "end": 105.938
+ },
+ {
+  "w": "knowledge,",
+  "start": 105.938,
+  "end": 106.672
+ },
+ {
+  "w": "remove",
+  "start": 106.672,
+  "end": 107.161
+ },
+ {
+  "w": "snares,",
+  "start": 107.161,
+  "end": 107.651
+ },
+ {
+  "w": "guard",
+  "start": 107.651,
+  "end": 108.059
+ },
+ {
+  "w": "forest.",
+  "start": 108.059,
+  "end": 108.548
+ },
+ {
+  "w": "Subscribe,",
+  "start": 108.698,
+  "end": 109.352
+ },
+ {
+  "w": "like,",
+  "start": 109.352,
+  "end": 109.643
+ },
+ {
+  "w": "and",
+  "start": 109.643,
+  "end": 109.862
+ },
+ {
+  "w": "share.",
+  "start": 109.862,
+  "end": 110.225
+ },
+ {
+  "w": "Protect",
+  "start": 110.225,
+  "end": 110.734
+ },
+ {
+  "w": "the",
+  "start": 110.734,
+  "end": 110.952
+ },
+ {
+  "w": "saola.",
+  "start": 110.952,
+  "end": 111.316
+ }
+]
