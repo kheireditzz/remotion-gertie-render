@@ -178,7 +178,7 @@ function forest(parent,night=false){box(32,0.5,17,MM.moss,0,-0.25,-2.5,parent);
    f.castShadow=false;drops.push({b:f,ph:rnd()*6.28,y:f.position.y})}}}
 // SET A x0 daun + sungai, frog besar perut bening
 const setA=new THREE.Group();scene.add(setA);
-{forest(setA);bigLeaf(setA,0.4,1.32,-4.9,1.12,0.06);glassFrog(setA,1.05,1.52,-4.7,1.18,0.05);
+{forest(setA);bigLeaf(setA,0.4,1.32,-4.9,1.12,0.06);glassFrog(setA,-0.2,1.52,-4.85,1.28,0.05);
  board('GLASS FROG',-6.9,4.0,-3.8,0.2,0.95,setA,'HEART VISIBLE');board('HIDES ITS BLOOD',7.0,4.0,-3.8,-0.2,0.95,setA,'TO VANISH');
  board('SLEEPS ON A LEAF',0,6.7,-10.5,0,1.02,setA,'DAY SHIFT')}
 // SET B x+40 aliran sel darah ke hati
