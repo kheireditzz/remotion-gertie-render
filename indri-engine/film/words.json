@@ -1,0 +1,1482 @@
+[
+ {
+  "w": "This",
+  "start": 0.05,
+  "end": 0.302
+ },
+ {
+  "w": "giant",
+  "start": 0.302,
+  "end": 0.617
+ },
+ {
+  "w": "lemur",
+  "start": 0.617,
+  "end": 0.933
+ },
+ {
+  "w": "sings",
+  "start": 0.933,
+  "end": 1.248
+ },
+ {
+  "w": "duets",
+  "start": 1.248,
+  "end": 1.563
+ },
+ {
+  "w": "in",
+  "start": 1.563,
+  "end": 1.689
+ },
+ {
+  "w": "human-like",
+  "start": 1.689,
+  "end": 2.32
+ },
+ {
+  "w": "rhythm!",
+  "start": 2.32,
+  "end": 2.698
+ },
+ {
+  "w": "Human",
+  "start": 2.848,
+  "end": 3.124
+ },
+ {
+  "w": "rhythm?!",
+  "start": 3.124,
+  "end": 3.456
+ },
+ {
+  "w": "Next",
+  "start": 3.456,
+  "end": 3.676
+ },
+ {
+  "w": "it",
+  "start": 3.676,
+  "end": 3.787
+ },
+ {
+  "w": "will",
+  "start": 3.787,
+  "end": 4.008
+ },
+ {
+  "w": "ask",
+  "start": 4.008,
+  "end": 4.174
+ },
+ {
+  "w": "for",
+  "start": 4.174,
+  "end": 4.339
+ },
+ {
+  "w": "a",
+  "start": 4.339,
+  "end": 4.45
+ },
+ {
+  "w": "microphone!",
+  "start": 4.45,
+  "end": 5.002
+ },
+ {
+  "w": "Because",
+  "start": 5.152,
+  "end": 5.53
+ },
+ {
+  "w": "its",
+  "start": 5.53,
+  "end": 5.692
+ },
+ {
+  "w": "notes",
+  "start": 5.692,
+  "end": 5.961
+ },
+ {
+  "w": "fall",
+  "start": 5.961,
+  "end": 6.177
+ },
+ {
+  "w": "into",
+  "start": 6.177,
+  "end": 6.393
+ },
+ {
+  "w": "one-to-one",
+  "start": 6.393,
+  "end": 6.933
+ },
+ {
+  "w": "and",
+  "start": 6.933,
+  "end": 7.095
+ },
+ {
+  "w": "one-to-two",
+  "start": 7.095,
+  "end": 7.634
+ },
+ {
+  "w": "patterns.",
+  "start": 7.634,
+  "end": 8.066
+ },
+ {
+  "w": "Meet",
+  "start": 8.216,
+  "end": 8.474
+ },
+ {
+  "w": "the",
+  "start": 8.474,
+  "end": 8.667
+ },
+ {
+  "w": "indri,",
+  "start": 8.667,
+  "end": 8.99
+ },
+ {
+  "w": "one",
+  "start": 8.99,
+  "end": 9.183
+ },
+ {
+  "w": "of",
+  "start": 9.183,
+  "end": 9.312
+ },
+ {
+  "w": "Madagascar's",
+  "start": 9.312,
+  "end": 10.086
+ },
+ {
+  "w": "largest",
+  "start": 10.086,
+  "end": 10.537
+ },
+ {
+  "w": "living",
+  "start": 10.537,
+  "end": 10.924
+ },
+ {
+  "w": "lemurs.",
+  "start": 10.924,
+  "end": 11.311
+ },
+ {
+  "w": "Wait,",
+  "start": 11.461,
+  "end": 11.758
+ },
+ {
+  "w": "where",
+  "start": 11.758,
+  "end": 12.129
+ },
+ {
+  "w": "is",
+  "start": 12.129,
+  "end": 12.277
+ },
+ {
+  "w": "its",
+  "start": 12.277,
+  "end": 12.5
+ },
+ {
+  "w": "long",
+  "start": 12.5,
+  "end": 12.797
+ },
+ {
+  "w": "lemur",
+  "start": 12.797,
+  "end": 13.168
+ },
+ {
+  "w": "tail?",
+  "start": 13.168,
+  "end": 13.465
+ },
+ {
+  "w": "Almost",
+  "start": 13.615,
+  "end": 13.976
+ },
+ {
+  "w": "gone.",
+  "start": 13.976,
+  "end": 14.216
+ },
+ {
+  "w": "Just",
+  "start": 14.216,
+  "end": 14.456
+ },
+ {
+  "w": "a",
+  "start": 14.456,
+  "end": 14.577
+ },
+ {
+  "w": "tiny",
+  "start": 14.577,
+  "end": 14.817
+ },
+ {
+  "w": "stump",
+  "start": 14.817,
+  "end": 15.118
+ },
+ {
+  "w": "remains",
+  "start": 15.118,
+  "end": 15.538
+ },
+ {
+  "w": "behind.",
+  "start": 15.538,
+  "end": 15.899
+ },
+ {
+  "w": "Indris",
+  "start": 16.049,
+  "end": 16.352
+ },
+ {
+  "w": "cling",
+  "start": 16.352,
+  "end": 16.605
+ },
+ {
+  "w": "upright",
+  "start": 16.605,
+  "end": 16.959
+ },
+ {
+  "w": "to",
+  "start": 16.959,
+  "end": 17.06
+ },
+ {
+  "w": "trunks",
+  "start": 17.06,
+  "end": 17.363
+ },
+ {
+  "w": "in",
+  "start": 17.363,
+  "end": 17.464
+ },
+ {
+  "w": "eastern",
+  "start": 17.464,
+  "end": 17.818
+ },
+ {
+  "w": "rainforests.",
+  "start": 17.818,
+  "end": 18.374
+ },
+ {
+  "w": "Upright?",
+  "start": 18.524,
+  "end": 19.003
+ },
+ {
+  "w": "Like",
+  "start": 19.003,
+  "end": 19.277
+ },
+ {
+  "w": "tiny",
+  "start": 19.277,
+  "end": 19.551
+ },
+ {
+  "w": "singers",
+  "start": 19.551,
+  "end": 20.031
+ },
+ {
+  "w": "hugging",
+  "start": 20.031,
+  "end": 20.51
+ },
+ {
+  "w": "giant",
+  "start": 20.51,
+  "end": 20.853
+ },
+ {
+  "w": "trees?",
+  "start": 20.853,
+  "end": 21.195
+ },
+ {
+  "w": "Exactly,",
+  "start": 21.345,
+  "end": 21.718
+ },
+ {
+  "w": "then",
+  "start": 21.718,
+  "end": 21.931
+ },
+ {
+  "w": "they",
+  "start": 21.931,
+  "end": 22.144
+ },
+ {
+  "w": "launch",
+  "start": 22.144,
+  "end": 22.463
+ },
+ {
+  "w": "between",
+  "start": 22.463,
+  "end": 22.836
+ },
+ {
+  "w": "trunks",
+  "start": 22.836,
+  "end": 23.156
+ },
+ {
+  "w": "with",
+  "start": 23.156,
+  "end": 23.369
+ },
+ {
+  "w": "powerful",
+  "start": 23.369,
+  "end": 23.795
+ },
+ {
+  "w": "legs.",
+  "start": 23.795,
+  "end": 24.008
+ },
+ {
+  "w": "Vertical",
+  "start": 24.158,
+  "end": 24.522
+ },
+ {
+  "w": "leaping",
+  "start": 24.522,
+  "end": 24.841
+ },
+ {
+  "w": "carries",
+  "start": 24.841,
+  "end": 25.159
+ },
+ {
+  "w": "them",
+  "start": 25.159,
+  "end": 25.341
+ },
+ {
+  "w": "through",
+  "start": 25.341,
+  "end": 25.66
+ },
+ {
+  "w": "the",
+  "start": 25.66,
+  "end": 25.796
+ },
+ {
+  "w": "canopy,",
+  "start": 25.796,
+  "end": 26.069
+ },
+ {
+  "w": "rarely",
+  "start": 26.069,
+  "end": 26.342
+ },
+ {
+  "w": "touching",
+  "start": 26.342,
+  "end": 26.706
+ },
+ {
+  "w": "ground.",
+  "start": 26.706,
+  "end": 26.979
+ },
+ {
+  "w": "No",
+  "start": 27.129,
+  "end": 27.278
+ },
+ {
+  "w": "tail,",
+  "start": 27.278,
+  "end": 27.577
+ },
+ {
+  "w": "no",
+  "start": 27.577,
+  "end": 27.726
+ },
+ {
+  "w": "ground,",
+  "start": 27.726,
+  "end": 28.174
+ },
+ {
+  "w": "just",
+  "start": 28.174,
+  "end": 28.473
+ },
+ {
+  "w": "flying",
+  "start": 28.473,
+  "end": 28.92
+ },
+ {
+  "w": "hugs?",
+  "start": 28.92,
+  "end": 29.219
+ },
+ {
+  "w": "Because",
+  "start": 29.369,
+  "end": 29.742
+ },
+ {
+  "w": "long",
+  "start": 29.742,
+  "end": 29.955
+ },
+ {
+  "w": "hind",
+  "start": 29.955,
+  "end": 30.169
+ },
+ {
+  "w": "legs",
+  "start": 30.169,
+  "end": 30.382
+ },
+ {
+  "w": "do",
+  "start": 30.382,
+  "end": 30.489
+ },
+ {
+  "w": "the",
+  "start": 30.489,
+  "end": 30.649
+ },
+ {
+  "w": "travelling",
+  "start": 30.649,
+  "end": 31.182
+ },
+ {
+  "w": "for",
+  "start": 31.182,
+  "end": 31.342
+ },
+ {
+  "w": "them.",
+  "start": 31.342,
+  "end": 31.555
+ },
+ {
+  "w": "Family",
+  "start": 31.705,
+  "end": 32.025
+ },
+ {
+  "w": "groups",
+  "start": 32.025,
+  "end": 32.346
+ },
+ {
+  "w": "sing",
+  "start": 32.346,
+  "end": 32.56
+ },
+ {
+  "w": "coordinated",
+  "start": 32.56,
+  "end": 33.147
+ },
+ {
+  "w": "duets",
+  "start": 33.147,
+  "end": 33.414
+ },
+ {
+  "w": "and",
+  "start": 33.414,
+  "end": 33.574
+ },
+ {
+  "w": "choruses",
+  "start": 33.574,
+  "end": 34.002
+ },
+ {
+  "w": "together.",
+  "start": 34.002,
+  "end": 34.429
+ },
+ {
+  "w": "A",
+  "start": 34.579,
+  "end": 34.703
+ },
+ {
+  "w": "family",
+  "start": 34.703,
+  "end": 35.073
+ },
+ {
+  "w": "choir",
+  "start": 35.073,
+  "end": 35.382
+ },
+ {
+  "w": "in",
+  "start": 35.382,
+  "end": 35.506
+ },
+ {
+  "w": "the",
+  "start": 35.506,
+  "end": 35.691
+ },
+ {
+  "w": "treetops?",
+  "start": 35.691,
+  "end": 36.186
+ },
+ {
+  "w": "Who",
+  "start": 36.186,
+  "end": 36.371
+ },
+ {
+  "w": "starts?",
+  "start": 36.371,
+  "end": 36.742
+ },
+ {
+  "w": "Adults",
+  "start": 36.892,
+  "end": 37.229
+ },
+ {
+  "w": "lead,",
+  "start": 37.229,
+  "end": 37.453
+ },
+ {
+  "w": "youngsters",
+  "start": 37.453,
+  "end": 38.015
+ },
+ {
+  "w": "join,",
+  "start": 38.015,
+  "end": 38.239
+ },
+ {
+  "w": "and",
+  "start": 38.239,
+  "end": 38.408
+ },
+ {
+  "w": "neighbours",
+  "start": 38.408,
+  "end": 38.969
+ },
+ {
+  "w": "answer",
+  "start": 38.969,
+  "end": 39.306
+ },
+ {
+  "w": "across",
+  "start": 39.306,
+  "end": 39.643
+ },
+ {
+  "w": "the",
+  "start": 39.643,
+  "end": 39.811
+ },
+ {
+  "w": "forest.",
+  "start": 39.811,
+  "end": 40.148
+ },
+ {
+  "w": "Their",
+  "start": 40.298,
+  "end": 40.558
+ },
+ {
+  "w": "haunting",
+  "start": 40.558,
+  "end": 40.975
+ },
+ {
+  "w": "songs",
+  "start": 40.975,
+  "end": 41.235
+ },
+ {
+  "w": "can",
+  "start": 41.235,
+  "end": 41.391
+ },
+ {
+  "w": "carry",
+  "start": 41.391,
+  "end": 41.651
+ },
+ {
+  "w": "about",
+  "start": 41.651,
+  "end": 41.911
+ },
+ {
+  "w": "two",
+  "start": 41.911,
+  "end": 42.068
+ },
+ {
+  "w": "kilometres.",
+  "start": 42.068,
+  "end": 42.588
+ },
+ {
+  "w": "Two",
+  "start": 42.738,
+  "end": 42.927
+ },
+ {
+  "w": "kilometres?!",
+  "start": 42.927,
+  "end": 43.556
+ },
+ {
+  "w": "That",
+  "start": 43.556,
+  "end": 43.808
+ },
+ {
+  "w": "is",
+  "start": 43.808,
+  "end": 43.934
+ },
+ {
+  "w": "a",
+  "start": 43.934,
+  "end": 44.06
+ },
+ {
+  "w": "serious",
+  "start": 44.06,
+  "end": 44.5
+ },
+ {
+  "w": "forest",
+  "start": 44.5,
+  "end": 44.878
+ },
+ {
+  "w": "loudspeaker!",
+  "start": 44.878,
+  "end": 45.57
+ },
+ {
+  "w": "Yes,",
+  "start": 45.72,
+  "end": 45.889
+ },
+ {
+  "w": "songs",
+  "start": 45.889,
+  "end": 46.171
+ },
+ {
+  "w": "claim",
+  "start": 46.171,
+  "end": 46.453
+ },
+ {
+  "w": "territory",
+  "start": 46.453,
+  "end": 46.961
+ },
+ {
+  "w": "and",
+  "start": 46.961,
+  "end": 47.13
+ },
+ {
+  "w": "keep",
+  "start": 47.13,
+  "end": 47.355
+ },
+ {
+  "w": "families",
+  "start": 47.355,
+  "end": 47.806
+ },
+ {
+  "w": "connected.",
+  "start": 47.806,
+  "end": 48.314
+ },
+ {
+  "w": "Researchers",
+  "start": 48.464,
+  "end": 49.03
+ },
+ {
+  "w": "analysed",
+  "start": 49.03,
+  "end": 49.442
+ },
+ {
+  "w": "six",
+  "start": 49.442,
+  "end": 49.596
+ },
+ {
+  "w": "hundred",
+  "start": 49.596,
+  "end": 49.956
+ },
+ {
+  "w": "thirty-six",
+  "start": 49.956,
+  "end": 50.471
+ },
+ {
+  "w": "songs",
+  "start": 50.471,
+  "end": 50.728
+ },
+ {
+  "w": "from",
+  "start": 50.728,
+  "end": 50.934
+ },
+ {
+  "w": "twenty",
+  "start": 50.934,
+  "end": 51.242
+ },
+ {
+  "w": "groups.",
+  "start": 51.242,
+  "end": 51.551
+ },
+ {
+  "w": "Six",
+  "start": 51.701,
+  "end": 51.904
+ },
+ {
+  "w": "hundred",
+  "start": 51.904,
+  "end": 52.379
+ },
+ {
+  "w": "songs",
+  "start": 52.379,
+  "end": 52.718
+ },
+ {
+  "w": "just",
+  "start": 52.718,
+  "end": 52.99
+ },
+ {
+  "w": "to",
+  "start": 52.99,
+  "end": 53.125
+ },
+ {
+  "w": "check",
+  "start": 53.125,
+  "end": 53.464
+ },
+ {
+  "w": "the",
+  "start": 53.464,
+  "end": 53.668
+ },
+ {
+  "w": "beat?",
+  "start": 53.668,
+  "end": 53.939
+ },
+ {
+  "w": "Thirty-nine",
+  "start": 54.089,
+  "end": 54.637
+ },
+ {
+  "w": "adults,",
+  "start": 54.637,
+  "end": 54.936
+ },
+ {
+  "w": "and",
+  "start": 54.936,
+  "end": 55.086
+ },
+ {
+  "w": "the",
+  "start": 55.086,
+  "end": 55.235
+ },
+ {
+  "w": "rhythm",
+  "start": 55.235,
+  "end": 55.534
+ },
+ {
+  "w": "categories",
+  "start": 55.534,
+  "end": 56.032
+ },
+ {
+  "w": "kept",
+  "start": 56.032,
+  "end": 56.232
+ },
+ {
+  "w": "appearing.",
+  "start": 56.232,
+  "end": 56.68
+ },
+ {
+  "w": "Equal",
+  "start": 56.83,
+  "end": 57.124
+ },
+ {
+  "w": "gaps",
+  "start": 57.124,
+  "end": 57.359
+ },
+ {
+  "w": "made",
+  "start": 57.359,
+  "end": 57.595
+ },
+ {
+  "w": "one-to-one;",
+  "start": 57.595,
+  "end": 58.183
+ },
+ {
+  "w": "doubled",
+  "start": 58.183,
+  "end": 58.594
+ },
+ {
+  "w": "gaps",
+  "start": 58.594,
+  "end": 58.83
+ },
+ {
+  "w": "made",
+  "start": 58.83,
+  "end": 59.065
+ },
+ {
+  "w": "one-to-two.",
+  "start": 59.065,
+  "end": 59.653
+ },
+ {
+  "w": "Like",
+  "start": 59.803,
+  "end": 60.129
+ },
+ {
+  "w": "metronome",
+  "start": 60.129,
+  "end": 60.861
+ },
+ {
+  "w": "ticks,",
+  "start": 60.861,
+  "end": 61.268
+ },
+ {
+  "w": "then",
+  "start": 61.268,
+  "end": 61.594
+ },
+ {
+  "w": "short,",
+  "start": 61.594,
+  "end": 62.0
+ },
+ {
+  "w": "short,",
+  "start": 62.0,
+  "end": 62.407
+ },
+ {
+  "w": "long?",
+  "start": 62.407,
+  "end": 62.733
+ },
+ {
+  "w": "Exactly,",
+  "start": 62.883,
+  "end": 63.322
+ },
+ {
+  "w": "though",
+  "start": 63.322,
+  "end": 63.698
+ },
+ {
+  "w": "this",
+  "start": 63.698,
+  "end": 63.949
+ },
+ {
+  "w": "is",
+  "start": 63.949,
+  "end": 64.074
+ },
+ {
+  "w": "rhythm,",
+  "start": 64.074,
+  "end": 64.45
+ },
+ {
+  "w": "not",
+  "start": 64.45,
+  "end": 64.638
+ },
+ {
+  "w": "human",
+  "start": 64.638,
+  "end": 64.952
+ },
+ {
+  "w": "language.",
+  "start": 64.952,
+  "end": 65.453
+ },
+ {
+  "w": "Males",
+  "start": 65.603,
+  "end": 65.9
+ },
+ {
+  "w": "and",
+  "start": 65.9,
+  "end": 66.078
+ },
+ {
+  "w": "females",
+  "start": 66.078,
+  "end": 66.494
+ },
+ {
+  "w": "used",
+  "start": 66.494,
+  "end": 66.732
+ },
+ {
+  "w": "different",
+  "start": 66.732,
+  "end": 67.266
+ },
+ {
+  "w": "tempos,",
+  "start": 67.266,
+  "end": 67.623
+ },
+ {
+  "w": "but",
+  "start": 67.623,
+  "end": 67.801
+ },
+ {
+  "w": "the",
+  "start": 67.801,
+  "end": 67.979
+ },
+ {
+  "w": "same",
+  "start": 67.979,
+  "end": 68.217
+ },
+ {
+  "w": "categories.",
+  "start": 68.217,
+  "end": 68.811
+ },
+ {
+  "w": "Songs",
+  "start": 68.961,
+  "end": 69.238
+ },
+ {
+  "w": "could",
+  "start": 69.238,
+  "end": 69.515
+ },
+ {
+  "w": "even",
+  "start": 69.515,
+  "end": 69.736
+ },
+ {
+  "w": "slow",
+  "start": 69.736,
+  "end": 69.957
+ },
+ {
+  "w": "down,",
+  "start": 69.957,
+  "end": 70.179
+ },
+ {
+  "w": "like",
+  "start": 70.179,
+  "end": 70.4
+ },
+ {
+  "w": "a",
+  "start": 70.4,
+  "end": 70.511
+ },
+ {
+  "w": "musical",
+  "start": 70.511,
+  "end": 70.898
+ },
+ {
+  "w": "ritardando.",
+  "start": 70.898,
+  "end": 71.452
+ },
+ {
+  "w": "They",
+  "start": 71.602,
+  "end": 71.88
+ },
+ {
+  "w": "slow",
+  "start": 71.88,
+  "end": 72.157
+ },
+ {
+  "w": "the",
+  "start": 72.157,
+  "end": 72.366
+ },
+ {
+  "w": "ending",
+  "start": 72.366,
+  "end": 72.782
+ },
+ {
+  "w": "on",
+  "start": 72.782,
+  "end": 72.921
+ },
+ {
+  "w": "purpose",
+  "start": 72.921,
+  "end": 73.407
+ },
+ {
+  "w": "too?",
+  "start": 73.407,
+  "end": 73.615
+ },
+ {
+  "w": "The",
+  "start": 73.765,
+  "end": 73.943
+ },
+ {
+  "w": "pattern",
+  "start": 73.943,
+  "end": 74.358
+ },
+ {
+  "w": "is",
+  "start": 74.358,
+  "end": 74.477
+ },
+ {
+  "w": "real,",
+  "start": 74.477,
+  "end": 74.714
+ },
+ {
+  "w": "but",
+  "start": 74.714,
+  "end": 74.892
+ },
+ {
+  "w": "nobody",
+  "start": 74.892,
+  "end": 75.248
+ },
+ {
+  "w": "claims",
+  "start": 75.248,
+  "end": 75.604
+ },
+ {
+  "w": "they",
+  "start": 75.604,
+  "end": 75.841
+ },
+ {
+  "w": "compose",
+  "start": 75.841,
+  "end": 76.257
+ },
+ {
+  "w": "like",
+  "start": 76.257,
+  "end": 76.494
+ },
+ {
+  "w": "humans.",
+  "start": 76.494,
+  "end": 76.85
+ },
+ {
+  "w": "So",
+  "start": 77.0,
+  "end": 77.151
+ },
+ {
+  "w": "not",
+  "start": 77.151,
+  "end": 77.377
+ },
+ {
+  "w": "tiny",
+  "start": 77.377,
+  "end": 77.679
+ },
+ {
+  "w": "humans",
+  "start": 77.679,
+  "end": 78.132
+ },
+ {
+  "w": "in",
+  "start": 78.132,
+  "end": 78.283
+ },
+ {
+  "w": "black-and-white",
+  "start": 78.283,
+  "end": 79.416
+ },
+ {
+  "w": "coats?",
+  "start": 79.416,
+  "end": 79.793
+ },
+ {
+  "w": "Right.",
+  "start": 79.943,
+  "end": 80.287
+ },
+ {
+  "w": "Locally",
+  "start": 80.287,
+  "end": 80.77
+ },
+ {
+  "w": "babakoto,",
+  "start": 80.77,
+  "end": 81.321
+ },
+ {
+  "w": "a",
+  "start": 81.321,
+  "end": 81.459
+ },
+ {
+  "w": "name",
+  "start": 81.459,
+  "end": 81.734
+ },
+ {
+  "w": "tied",
+  "start": 81.734,
+  "end": 82.01
+ },
+ {
+  "w": "to",
+  "start": 82.01,
+  "end": 82.148
+ },
+ {
+  "w": "ancestor",
+  "start": 82.148,
+  "end": 82.699
+ },
+ {
+  "w": "legends.",
+  "start": 82.699,
+  "end": 83.181
+ },
+ {
+  "w": "Indris",
+  "start": 83.331,
+  "end": 83.646
+ },
+ {
+  "w": "are",
+  "start": 83.646,
+  "end": 83.804
+ },
+ {
+  "w": "Critically",
+  "start": 83.804,
+  "end": 84.33
+ },
+ {
+  "w": "Endangered",
+  "start": 84.33,
+  "end": 84.856
+ },
+ {
+  "w": "as",
+  "start": 84.856,
+  "end": 84.961
+ },
+ {
+  "w": "their",
+  "start": 84.961,
+  "end": 85.224
+ },
+ {
+  "w": "rainforest",
+  "start": 85.224,
+  "end": 85.749
+ },
+ {
+  "w": "disappears.",
+  "start": 85.749,
+  "end": 86.275
+ },
+ {
+  "w": "The",
+  "start": 86.425,
+  "end": 86.621
+ },
+ {
+  "w": "choir",
+  "start": 86.621,
+  "end": 86.948
+ },
+ {
+  "w": "is",
+  "start": 86.948,
+  "end": 87.079
+ },
+ {
+  "w": "losing",
+  "start": 87.079,
+  "end": 87.472
+ },
+ {
+  "w": "its",
+  "start": 87.472,
+  "end": 87.668
+ },
+ {
+  "w": "concert",
+  "start": 87.668,
+  "end": 88.126
+ },
+ {
+  "w": "hall?",
+  "start": 88.126,
+  "end": 88.388
+ },
+ {
+  "w": "Yes.",
+  "start": 88.538,
+  "end": 88.71
+ },
+ {
+  "w": "Clearing,",
+  "start": 88.71,
+  "end": 89.168
+ },
+ {
+  "w": "fragmentation,",
+  "start": 89.168,
+  "end": 89.912
+ },
+ {
+  "w": "and",
+  "start": 89.912,
+  "end": 90.083
+ },
+ {
+  "w": "hunting",
+  "start": 90.083,
+  "end": 90.484
+ },
+ {
+  "w": "threaten",
+  "start": 90.484,
+  "end": 90.942
+ },
+ {
+  "w": "them.",
+  "start": 90.942,
+  "end": 91.171
+ },
+ {
+  "w": "Protect",
+  "start": 91.321,
+  "end": 91.659
+ },
+ {
+  "w": "connected",
+  "start": 91.659,
+  "end": 92.093
+ },
+ {
+  "w": "canopy,",
+  "start": 92.093,
+  "end": 92.383
+ },
+ {
+  "w": "and",
+  "start": 92.383,
+  "end": 92.528
+ },
+ {
+  "w": "the",
+  "start": 92.528,
+  "end": 92.673
+ },
+ {
+  "w": "duets",
+  "start": 92.673,
+  "end": 92.914
+ },
+ {
+  "w": "can",
+  "start": 92.914,
+  "end": 93.059
+ },
+ {
+  "w": "continue.",
+  "start": 93.059,
+  "end": 93.445
+ },
+ {
+  "w": "A",
+  "start": 93.595,
+  "end": 93.716
+ },
+ {
+  "w": "tailless",
+  "start": 93.716,
+  "end": 94.201
+ },
+ {
+  "w": "giant",
+  "start": 94.201,
+  "end": 94.505
+ },
+ {
+  "w": "keeping",
+  "start": 94.505,
+  "end": 94.929
+ },
+ {
+  "w": "time",
+  "start": 94.929,
+  "end": 95.172
+ },
+ {
+  "w": "above",
+  "start": 95.172,
+  "end": 95.475
+ },
+ {
+  "w": "Madagascar.",
+  "start": 95.475,
+  "end": 96.081
+ },
+ {
+  "w": "Unbelievable.",
+  "start": 96.081,
+  "end": 96.809
+ },
+ {
+  "w": "Subscribe,",
+  "start": 96.959,
+  "end": 97.623
+ },
+ {
+  "w": "like,",
+  "start": 97.623,
+  "end": 97.918
+ },
+ {
+  "w": "and",
+  "start": 97.918,
+  "end": 98.14
+ },
+ {
+  "w": "share",
+  "start": 98.14,
+  "end": 98.509
+ },
+ {
+  "w": "this",
+  "start": 98.509,
+  "end": 98.804
+ },
+ {
+  "w": "singing",
+  "start": 98.804,
+  "end": 99.321
+ },
+ {
+  "w": "babakoto.",
+  "start": 99.321,
+  "end": 99.911
+ }
+]
