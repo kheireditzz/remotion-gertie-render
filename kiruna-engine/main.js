@@ -121,7 +121,6 @@ function church(g,x,z,s=1,onTrailer=true){const c=new THREE.Group();c.position.s
  const win2=mesh(new THREE.PlaneGeometry(0.75,1.15),M.grid,-1.6,baseY+1.35,1.73,c);win2.castShadow=false;
  const win3=mesh(new THREE.PlaneGeometry(0.75,1.15),M.grid,1.6,baseY+1.35,1.73,c);win3.castShadow=false;
  // snow strips on roof + gold dormer finials
- const sn1=box(0.5,3.6,3.45,M.white,-1.05,baseY+2.55,0,c);sn1.rotation.z=0.815;sn1.castShadow=false;
  for(let i=0;i<5;i++){sph(0.09,M.gold,-1.6+i*0.8,baseY+1.28,1.95,c);cyl(0.02,0.02,0.3,M.gold,-1.6+i*0.8,baseY+1.05,1.95,c,6)}
  // central spire + gold ball
  cyl(0.05,0.30,1.15,M.redDark,0,baseY+4.85,0,c,10);sph(0.11,M.gold,0,baseY+5.55,0,c);
@@ -149,7 +148,6 @@ function house(g,x,z,col='#c8a028',s=1,onTrailer=false,tilt=0){const h=new THREE
  if(onTrailer)spmt(h,0,0,3.4);
  box(2.7,1.7,2.1,mat(col,0.9),0,baseY+0.85,0,h);
  prism(3.05,1.25,2.35,M.redDark,0,baseY+1.7,0,h);
- const sn=box(1.7,0.1,2.4,M.white,-0.72,baseY+2.32,0,h);sn.rotation.z=0.68;sn.castShadow=false;
  for(const wx of[-0.8,0,0.8]){const w=box(0.42,0.55,0.06,M.glass,wx,baseY+0.95,1.07,h);w.castShadow=false}
  box(0.55,1.05,0.07,M.dark,0.55,baseY+0.52,1.07,h);
  cyl(0.11,0.11,0.7,M.stone,-0.85,baseY+2.45,0,h,8);
