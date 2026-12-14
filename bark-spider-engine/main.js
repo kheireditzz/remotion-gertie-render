@@ -204,11 +204,11 @@ function limbTube(parent,pts,r,material){const curve=new THREE.CatmullRomCurve3(
 function lynx(parent,x,y,z,s=1,ry=0,mode='ground'){
  const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);g.rotation.y=ry;parent.add(g);
  // river strip under the web + far bank + ripples + rocks
- const river=mesh(new THREE.BoxGeometry(7.5,0.12,2.6),new THREE.MeshStandardMaterial({color:'#2e7a8c',roughness:0.18,metalness:0.05}),0,0.06,-0.9,g);
+ const river=mesh(new THREE.BoxGeometry(8.5,0.14,3.4),new THREE.MeshStandardMaterial({color:'#1e8ab0',roughness:0.18,metalness:0.05}),0,0.17,-0.9,g);
  river.receiveShadow=true;
- for(let i=0;i<12;i++){const rip=mesh(new THREE.BoxGeometry(0.55+rnd()*0.5,0.03,0.07),MM.white,-3.2+i*0.58,0.14,-1.7+rnd()*1.5,g);rip.castShadow=false;rip.rotation.y=(rnd()-0.5)*0.5}
+ for(let i=0;i<12;i++){const rip=mesh(new THREE.BoxGeometry(0.55+rnd()*0.5,0.03,0.07),MM.white,-3.2+i*0.58,0.26,-1.7+rnd()*1.5,g);rip.castShadow=false;rip.rotation.y=(rnd()-0.5)*0.5}
  const farBank=sph(1.0,mat('#4c8c44',0.95),0,0.12,-2.5,g);farBank.scale.set(4.2,0.35,0.9);
- const nearBank=sph(1.0,mat('#5c9c4c',0.95),0,0.1,0.75,g);nearBank.scale.set(4.2,0.32,0.8);
+ const nearBank=sph(1.0,mat('#5c9c4c',0.95),0,0.0,1.05,g);nearBank.scale.set(4.2,0.2,0.65);
  for(let i=0;i<7;i++){const rock=sph(0.22+rnd()*0.16,MM.rock,-2.9+i*0.95,0.16,0.55-((i*37)%3)*0.5,g);rock.scale.y=0.65}
  for(let i=0;i<16;i++){const reed=limbTube(g,[[-3.3+i*0.44,0.1,0.42],[-3.25+i*0.44,0.85+rnd()*0.4,0.36]],0.028,mat(i%2?'#3c7c34':'#6cae4c',0.95));reed.castShadow=false}
  // anchor posts/trees both banks + bridge lines
