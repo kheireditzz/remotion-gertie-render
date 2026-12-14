@@ -1,0 +1,25 @@
+name: Probe Stitchbird Stills 262
+on:
+  workflow_dispatch:
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: stitchbird-engine/package-lock.json
+      - name: Install + stills
+        working-directory: stitchbird-engine
+        run: |
+          npm ci --no-audit --no-fund
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          timeout 1200 node render.cjs out/still.mp4 540 960 30 0.97 3.04 5.65 9.15 12.23 14.91 18.37 21.64 24.62 27.9 30.75 33.37 36.62 39.87 42.98 46.57 49.52 51.94 55.25 58.6 62.14 66.07 69.07 71.81 75.51 78.67 80.97 84.13 87.02 89.46 93.2 96.56 99.59 103.55 106.91 109.42
+          ls -lh out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stitchbird-stills
+          path: stitchbird-engine/out/still-*.jpg
+          retention-days: 2
