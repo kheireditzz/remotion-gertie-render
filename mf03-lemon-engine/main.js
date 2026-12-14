@@ -237,11 +237,11 @@ function makeGlass(x,z,label){
  card.rotation.x=-0.25;
  return {g,juice};
 }
-const glassCold=makeGlass(-0.84,1.30,'COLD');glassCold.g.scale.setScalar(0.74);glassCold.g.position.y=0.62;
-const glassWarm=makeGlass(0.84,1.30,'WARM');glassWarm.g.scale.setScalar(0.74);glassWarm.g.position.y=0.62;
+const glassCold=makeGlass(-0.60,1.42,'COLD');glassCold.g.scale.setScalar(0.68);glassCold.g.position.y=0.62;
+const glassWarm=makeGlass(0.60,1.42,'WARM');glassWarm.g.scale.setScalar(0.68);glassWarm.g.position.y=0.62;
 function setJuice(gl,frac){const h=Math.max(0.02,0.7*frac);gl.juice.scale.y=h/0.7;gl.juice.position.y=0.05+h/2;}
 setJuice(glassCold,0.28);setJuice(glassWarm,0.92);
-for(const px of[-0.84,0.84]){cyl(0.34,0.42,0.62,M.teal,px,0.31,1.30,kitchen,20);cyl(0.44,0.44,0.07,M.wood,px,0.65,1.30,kitchen,20);}
+for(const px of[-0.60,0.60]){cyl(0.30,0.38,0.62,M.teal,px,0.31,1.42,kitchen,20);cyl(0.40,0.40,0.07,M.wood,px,0.65,1.42,kitchen,20);}
 // hero lemon prop (held / rolled / cut) + halves
 const heroLemon=makeLemon(1.05);kitchen.add(heroLemon);
 const halfA=makeHalfLemon(1.0);kitchen.add(halfA);
