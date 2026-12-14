@@ -13,8 +13,8 @@ const talkAt = (who, f) => { const t = f / FPS;
   return 0; };
 const blinkAt = (f, seed) => { const per = 41 + (seed * 17) % 29, ph = (f + seed * 13) % per; return ph < 3 ? 1 : 0; };
 export const LIGHTS = {
-  day:    { az: 135, el: 48, sky: '#c4d6f2', ground: '#8a8262', hemi: 0.98, sun: '#fff1dc', sunI: 2.2, fog: '#cadcf0', fogNear: 55, fogFar: 420, skyTop: '#3f80d4', skyHor: '#c3daf2', sat: 1.12, vig: 0.27, shadowExt: 16, rimI: 1.15, bounceI: 0.4 },
-  golden: { az: 25, el: 20, sky: '#b8a8d8', ground: '#7a5c48', hemi: 0.92, sun: '#ffb46c', sunI: 2.45, fog: '#f0c49c', fogNear: 50, fogFar: 400, skyTop: '#6f7fc0', skyHor: '#ffc98e', sunDisc: '#fff0c8', sunSize: 0.0035, sat: 1.14, vig: 0.3, shadowExt: 16, rimI: 1.25, bounceI: 0.45 },
+  day:    { az: 135, el: 48, sky: '#c4d6f2', ground: '#8a8262', hemi: 0.98, sun: '#fff1dc', sunI: 2.2, fog: '#cadcf0', fogNear: 55, fogFar: 420, skyTop: '#3f80d4', skyHor: '#c3daf2', sat: 1.16, vig: 0.30, shadowExt: 16, rimI: 1.35, bounceI: 0.52 },
+  golden: { az: 25, el: 20, sky: '#b8a8d8', ground: '#7a5c48', hemi: 0.92, sun: '#ffb46c', sunI: 2.45, fog: '#f0c49c', fogNear: 50, fogFar: 400, skyTop: '#6f7fc0', skyHor: '#ffc98e', sunDisc: '#fff0c8', sunSize: 0.0035, sat: 1.18, vig: 0.33, shadowExt: 16, rimI: 1.45, bounceI: 0.55 },
   indoor: { az: 120, el: 55, sky: '#ffe6c4', ground: '#8a6a4e', hemi: 1.02, sun: '#ffe2b8', sunI: 1.95, fog: '#e8d8bc', fogNear: 30, fogFar: 220, skyTop: '#8a6a4e', skyHor: '#e8d0a8', sat: 1.1, vig: 0.32, shadowExt: 11, rimI: 0.95, bounceI: 0.55 },
   dusk:   { az: 200, el: 30, sky: '#8a7ac8', ground: '#5c4a5c', hemi: 1.0, sun: '#ffb4d8', sunI: 2.0, fog: '#7a6aa8', fogNear: 40, fogFar: 320, skyTop: '#3c3a7a', skyHor: '#e89ac0', sat: 1.16, vig: 0.32, shadowExt: 15, rimI: 1.35, rim: '#ff9ad5', bounceI: 0.4, bounce: '#ff8a5c' },
 };
@@ -75,26 +75,30 @@ const focusOf = (S) => [SETX[S.set] + S.focus[0], S.focus[1], S.focus[2]];
 function camRaw(S, f) {
   const t = smooth(clamp((f - S.a) / Math.max(1, S.b - S.a)));
   const F = focusOf(S), c = S.cam;
-  const r = lerp(c.r[0], c.r[1], t), ang = lerp(c.ang[0], c.ang[1], t) * Math.PI / 180, h = lerp(c.h[0], c.h[1], t);
-  const drift = Math.sin(f * 0.021) * 0.05, bob = Math.sin(f * 0.017 + 1.3) * 0.035;
+  const r = lerp(c.r[0], c.r[1], t), angMid=(c.ang[0]+c.ang[1])/2, ang = (angMid + (lerp(c.ang[0], c.ang[1], t)-angMid)*0.45) * Math.PI / 180, h = lerp(c.h[0], c.h[1], t); // swing pelan elegan (Kondo 02:57 kamera jangan cepat)
+  const drift = Math.sin(f * 0.014) * 0.04, bob = Math.sin(f * 0.011 + 1.3) * 0.028;
   const shake = ['ring','humming','snoring','standingup','yawn'].includes(S.id) ? Math.sin(f*1.7)*0.03 : 0;
   return { pos: [F[0] + Math.sin(ang) * r + drift, h + bob + shake, F[2] + Math.cos(ang) * r],
     look: [F[0] + Math.sin(f * 0.013) * 0.04, F[1] + Math.sin(f * 0.019) * 0.02, F[2]],
-    fov: lerp(c.fov[0], c.fov[1], t), roll: lerp((c.roll || [0, 0])[0], (c.roll || [0, 0])[1], t) + Math.sin(f * 0.015) * 0.7,
+    fov: lerp(c.fov[0], c.fov[1], t), roll: lerp((c.roll || [0, 0])[0], (c.roll || [0, 0])[1], t) + Math.sin(f * 0.010) * 0.35,
     shadowAt: F };
 }
 export const camAt = (f) => {
   const S = shotAt(f), i = SHOTS.indexOf(S), c = camRaw(S, f);
-  const TRANS = 12;
-  if (i > 0 && f - S.a < TRANS) {
-    const p = camRaw(SHOTS[i - 1], SHOTS[i - 1].b), t = smooth((f - S.a + 1) / TRANS);
-    const arcPos = lerp3(p.pos, c.pos, t); arcPos[1] += Math.sin(t * Math.PI) * 11;
-    const arcLook = lerp3(p.look, c.look, t); const w = Math.pow(Math.sin(t * Math.PI), 0.7);
-    arcLook[0] = arcLook[0] * (1 - w) + arcPos[0] * w; arcLook[1] = arcLook[1] * (1 - w);
-    arcLook[2] = arcLook[2] * (1 - w) + (arcPos[2] + 3) * w;
-    return { pos: arcPos, look: arcLook,
-      fov: lerp(p.fov, c.fov, t) + Math.sin(t * Math.PI) * 16, roll: lerp(p.roll, c.roll, t) + Math.sin(t * Math.PI) * 5,
-      shadowAt: lerp3(p.shadowAt, c.shadowAt, t), whip: Math.sin(t * Math.PI) };
+  if (i > 0) {
+    const p = camRaw(SHOTS[i - 1], SHOTS[i - 1].b);
+    const dist = Math.hypot(c.pos[0]-p.pos[0], c.pos[2]-p.pos[2]);
+    const TRANS = dist > 25 ? 26 : 18; // jauh: terbang pelan menyorot rumah sepanjang jalan; dekat: biasa
+    if (f - S.a < TRANS) {
+      const t = smooth((f - S.a + 1) / TRANS), bell = Math.sin(t * Math.PI);
+      const arcPos = lerp3(p.pos, c.pos, t);
+      arcPos[1] += bell * Math.min(27, Math.max(7, dist * 0.42)); // naik di atas atap, jalur benar no nembus dinding
+      const ahead = [arcPos[0] + (c.pos[0]-p.pos[0]) * 0.16, 1.2, arcPos[2] + (c.pos[2]-p.pos[2]) * 0.16];
+      const arcLook = lerp3(lerp3(p.look, c.look, t), ahead, Math.pow(bell, 0.8) * 0.85);
+      return { pos: arcPos, look: arcLook,
+        fov: lerp(p.fov, c.fov, t) + bell * 7, roll: lerp(p.roll, c.roll, t) + bell * 2.2,
+        shadowAt: lerp3(p.shadowAt, c.shadowAt, t), whip: bell };
+    }
   }
   return c;
 };
