@@ -215,6 +215,7 @@ function grassTufts(g, n, seed, area = 9, zc = 0, snow = false) {
   const mat = snow ? M.snow : M.leaf2;
   for (let i = 0; i < n; i++) { const x = (r() - 0.5) * area * 2, z = zc + (r() - 0.5) * 9;
     if (Math.abs(x) < 2.2 && Math.abs(z) < 1.6) continue;
+    if (Math.abs(x) < 1.85 && z > -0.5 && z < 5.6) continue;
     const t = add(geo, mat, x, 0.18, z, g, { cast: false }); t.rotation.z = (r() - 0.5) * 0.35; t.scale.setScalar(0.7 + r() * 0.9); } }
 function fence(g, x0, x1, z, col = M.white) {
   for (let x = x0; x <= x1; x += 0.42) { add(box(0.11, 0.95, 0.05), col, x, 0.48, z, g);
@@ -378,7 +379,7 @@ function buildKipling() {
   const walk = add(new THREE.PlaneGeometry(3.2, 7), M.stone, 0.15, 0.01, 3.4, g, { cast: false }); walk.rotation.x = -Math.PI / 2;
   kiplingHouse(g, 0, -3.4, 1);
   // giant paperclip sculpture Bell Park (ref 11b)
-  const sculpt = grp(g, 4.6, 0, -1.2); add(cyl(0.85, 1.0, 0.5, 20), M.stone, 0, 0.25, 0, sculpt);
+  const sculpt = grp(g, 3.55, 0, -0.5); add(cyl(0.85, 1.0, 0.5, 20), M.stone, 0, 0.25, 0, sculpt);
   const big = paperclip(3.1); big.position.y = 2.15; big.rotation.z = 0.1; sculpt.add(big);
   sign(sculpt, ['KIPLING'], 1.5, 0.42, 0, 0.28, 0.92, { bg: '#24222a', fg: '#ffd94e', border: '#ffd94e' });
   fence(g, -7.5, -1.6, 2.6); fence(g, 1.9, 7.5, 2.6);
@@ -502,7 +503,7 @@ function buildWorkshop() {
   add(box(0.16, 0.11, 0.11), M.iron, 0.34, 0.05, 0, hammer);
   sign(g, ['WORKSHOP'], 2.2, 0.6, 0.4, 4.6, -4.42, { bg: '#5a3d22', fg: '#ffd94e', border: '#ffd94e' });
   chair(g, 2.2, -0.7, Math.PI + 0.3); lampPost(g, -4.6, -3.2, true);
-  const knobBig = doorknob(); knobBig.position.set(1.35, 1.35, 0.9); knobBig.scale.setScalar(1.75); g.add(knobBig);
+  const knobBig = doorknob(); knobBig.position.set(1.15, 1.35, 0.9); knobBig.scale.setScalar(1.75); g.add(knobBig);
   anim((W2, f) => { knobBig.visible = W2.shot === 'knobjoke'; knobBig.rotation.y = Math.sin(f * 0.04) * 0.5;
     knobBig.position.y = 1.35 + Math.sin(f * 0.07) * 0.08; });
 }
@@ -648,7 +649,7 @@ function buildYahk() {
   const suit = grp(g, 1.85, 0, -1.3); suit.rotation.y = -0.4;
   add(tbox(0.72, 0.95, 0.3, 1), toon({ color: '#2e5aa8' }), 0, 0.48, 0, suit);
   add(new THREE.TorusGeometry(0.16, 0.03, 8, 16, Math.PI), M.black, 0, 0.98, 0, suit);
-  const vanObj = cubeVan(g, 4.7, 0.02, -2.3, Math.PI - 0.32); vanObj.scale.setScalar(0.94);
+  const vanObj = cubeVan(g, 3.55, 0.02, -1.35, Math.PI - 0.25); vanObj.scale.setScalar(0.94);
   bush(g, -3.4, -2.8, 1.1); bush(g, 4.8, -3.0, 1); rock(g, -5.2, 0.8, 0.9); grassTufts(g, 90, 61, 12, -1);
 }
 function buildStudio() {

@@ -19,11 +19,11 @@ const blinkAt = (f, seed) => { const per = 41 + (seed * 17) % 29, ph = (f + seed
 
 // ---------- lights ----------
 export const LIGHTS = {
-  day:    { az: 135, el: 48, sky: '#c4d6f2', ground: '#8a8262', hemi: 0.98, sun: '#fff1dc', sunI: 2.2, fog: '#cadcf0', fogNear: 55, fogFar: 420, skyTop: '#3f80d4', skyHor: '#c3daf2', sat: 1.1, vig: 0.2, shadowExt: 15, rimI: 0.9, bounceI: 0.4 },
-  golden: { az: 25, el: 20, sky: '#b8a8d8', ground: '#7a5c48', hemi: 0.92, sun: '#ffb46c', sunI: 2.45, fog: '#f0c49c', fogNear: 50, fogFar: 400, skyTop: '#6f7fc0', skyHor: '#ffc98e', sunDisc: '#fff0c8', sunSize: 0.0035, sat: 1.12, vig: 0.24, shadowExt: 15, rimI: 1.0, bounceI: 0.45 },
-  indoor: { az: 120, el: 55, sky: '#ffe6c4', ground: '#8a6a4e', hemi: 1.02, sun: '#ffe2b8', sunI: 1.95, fog: '#e8d8bc', fogNear: 30, fogFar: 220, skyTop: '#8a6a4e', skyHor: '#e8d0a8', sat: 1.08, vig: 0.26, shadowExt: 11, rimI: 0.7, bounceI: 0.55 },
+  day:    { az: 135, el: 48, sky: '#c4d6f2', ground: '#8a8262', hemi: 0.98, sun: '#fff1dc', sunI: 2.2, fog: '#cadcf0', fogNear: 55, fogFar: 420, skyTop: '#3f80d4', skyHor: '#c3daf2', sat: 1.1, vig: 0.27, shadowExt: 15, rimI: 1.15, bounceI: 0.4 },
+  golden: { az: 25, el: 20, sky: '#b8a8d8', ground: '#7a5c48', hemi: 0.92, sun: '#ffb46c', sunI: 2.45, fog: '#f0c49c', fogNear: 50, fogFar: 400, skyTop: '#6f7fc0', skyHor: '#ffc98e', sunDisc: '#fff0c8', sunSize: 0.0035, sat: 1.12, vig: 0.3, shadowExt: 15, rimI: 1.25, bounceI: 0.45 },
+  indoor: { az: 120, el: 55, sky: '#ffe6c4', ground: '#8a6a4e', hemi: 1.02, sun: '#ffe2b8', sunI: 1.95, fog: '#e8d8bc', fogNear: 30, fogFar: 220, skyTop: '#8a6a4e', skyHor: '#e8d0a8', sat: 1.08, vig: 0.32, shadowExt: 11, rimI: 0.95, bounceI: 0.55 },
   night:  { az: 200, el: 38, sky: '#5a6aa8', ground: '#3c3450', hemi: 1.08, sun: '#b8c8ff', sunI: 1.85, fog: '#3a4470', fogNear: 35, fogFar: 300, skyTop: '#1c2450', skyHor: '#5a5a94', sat: 1.14, vig: 0.3, shadowExt: 14, rimI: 1.3, rim: '#ff9ad5', bounceI: 0.35, bounce: '#ff8a5c' },
-  stage:  { az: 160, el: 60, sky: '#8a7ac8', ground: '#4a3a5c', hemi: 1.3, sun: '#ffd9f2', sunI: 2.55, fog: '#2e2450', fogNear: 30, fogFar: 260, skyTop: '#241a4a', skyHor: '#6a4a94', sat: 1.16, vig: 0.3, shadowExt: 14, rimI: 1.5, rim: '#7ce8ff', bounceI: 0.4, bounce: '#ff9a6c' },
+  stage:  { az: 160, el: 60, sky: '#8a7ac8', ground: '#4a3a5c', hemi: 1.52, sun: '#ffd9f2', sunI: 2.7, fog: '#2e2450', fogNear: 30, fogFar: 260, skyTop: '#241a4a', skyHor: '#6a4a94', sat: 1.16, vig: 0.3, shadowExt: 14, rimI: 1.5, rim: '#7ce8ff', bounceI: 0.4, bounce: '#ff9a6c' },
   snow:   { az: 130, el: 42, sky: '#d8e8f8', ground: '#c8d4e4', hemi: 1.02, sun: '#fff4e0', sunI: 2.15, fog: '#dceaf6', fogNear: 45, fogFar: 380, skyTop: '#4a90d8', skyHor: '#d8ecfa', sat: 1.06, vig: 0.18, shadowExt: 16, rimI: 0.9, bounceI: 0.5 },
 };
 export const lightFor = (S) => ({ ...LIGHTS[S.light] });
@@ -32,11 +32,11 @@ export const lightFor = (S) => ({ ...LIGHTS[S.light] });
 // a,b detik (dari timing voice asli). focus: [dx, fy, dz] relatif set. cam: r/ang(deg)/h/fov [dari,ke]
 const SH = (id, a, b, set, light, focus, cam, extra = {}) => ({ id, a: Math.round(a * FPS), b: Math.round(b * FPS) - 1, set, light, focus, cam, ...extra });
 export const SHOTS = [
-  SH('hook',     0.00, 1.90, 'kipling',   'day',    [-0.1, 1.35, 1.9],   { r: [4.35, 4.75], ang: [-16, 7],   h: [1.75, 1.55], fov: [41, 43] }, { dof: 7 }),
+  SH('hook',     0.00, 1.90, 'kipling',   'day',    [-0.1, 1.35, 1.9],   { r: [4.05, 4.45], ang: [-16, 7],   h: [1.75, 1.55], fov: [41, 43] }, { dof: 7 }),
   SH('crumb',    1.90, 4.10, 'apartment', 'indoor', [0.1, 1.42, 0],      { r: [3.1, 2.75], ang: [14, -6],  h: [1.7, 1.6],   fov: [40, 38] }, { dof: 10 }),
   SH('icons',    4.10, 5.64, 'apartment', 'indoor', [0, 1.62, -0.4],     { r: [8.6, 7.6],  ang: [-20, 12], h: [2.5, 2.1],   fov: [46, 44] }, { dof: 4 }),
   SH('desk',     5.64, 7.60, 'apartment', 'indoor', [0.1, 1.3, -0.6],    { r: [6.8, 5.8],  ang: [26, 12],  h: [2.1, 1.8],   fov: [44, 42] }, { dof: 7 }),
-  SH('map',      7.60, 9.44, 'apartment', 'indoor', [0.4, 1.55, -1.2],   { r: [6.4, 5.4],  ang: [-24, -8], h: [1.95, 1.75], fov: [43, 41] }, { dof: 8 }),
+  SH('map',      7.60, 9.44, 'apartment', 'indoor', [0.15, 1.55, -1.2],  { r: [6.9, 5.9],  ang: [-24, -8], h: [1.95, 1.75], fov: [43, 41] }, { dof: 8 }),
   SH('because',  9.44, 11.84,'apartment', 'indoor', [0, 1.32, 0],        { r: [7.2, 6.4],  ang: [-14, 10], h: [1.35, 1.7],  fov: [43, 42] }, { dof: 6 }),
   SH('supplies',11.84, 13.40,'apartment', 'indoor', [0.15, 1.45, 0],     { r: [2.9, 2.6],  ang: [-12, 8],  h: [1.65, 1.58], fov: [39, 37] }, { dof: 11 }),
   SH('fishpen', 13.40, 15.80,'vancouver', 'day',    [0.1, 1.3, 0],       { r: [8.0, 7.1],  ang: [18, -10], h: [1.9, 1.65],  fov: [45, 43] }, { dof: 5 }),
@@ -47,10 +47,10 @@ export const SHOTS = [
   SH('bigger',  25.30, 26.83,'driveway',  'day',    [0.85, 1.45, 0.4],   { r: [3.4, 2.7],  ang: [-10, 4],  h: [1.7, 1.62],  fov: [46, 36] }, { dof: 10 }),
   SH('neon',    26.83, 29.83,'queens',    'night',  [0, 1.5, -0.6],      { r: [8.2, 6.8],  ang: [-18, 12], h: [2.4, 1.9],   fov: [46, 44] }, { dof: 5 }),
   SH('snowmobile',29.83,31.73,'snowfield','snow',   [-0.2, 1.25, 0],     { r: [7.4, 6.4],  ang: [30, -14], h: [2.3, 1.9],   fov: [46, 44] }, { dof: 4 }),
-  SH('slip',    31.73, 33.33,'snowfield', 'snow',   [0, 1.2, 0.6],       { r: [6.2, 5.5],  ang: [-16, 6],  h: [1.9, 1.6],   fov: [43, 41], roll: [0, -4] }, { dof: 7 }),
+  SH('slip',    31.73, 33.33,'snowfield', 'snow',   [-0.3, 1.2, 0.6],    { r: [6.6, 5.9],  ang: [-16, 6],  h: [1.9, 1.6],   fov: [43, 41], roll: [0, -4] }, { dof: 7 }),
   SH('faces',   33.33, 35.73,'vancouver', 'golden', [0, 1.35, 0],        { r: [9.4, 8.2],  ang: [-24, 16], h: [2.6, 2.1],   fov: [47, 45] }, { dof: 3 }),
-  SH('yahk',    35.73, 38.43,'yahk',      'day',    [-0.4, 1.55, -0.6],  { r: [10.8, 9.2], ang: [-20, 10], h: [4.6, 3.2],   fov: [48, 46] }, { dof: 2 }),
-  SH('van',     38.43, 40.85,'yahk',      'day',    [0.2, 1.5, 0.2],     { r: [10.8, 9.4],  ang: [26, 4],   h: [2.6, 2.1],   fov: [46, 44] }, { dof: 3 }),
+  SH('yahk',    35.73, 38.43,'yahk',      'day',    [0.2, 1.55, -0.8],   { r: [11.2, 9.6], ang: [-20, 10], h: [4.6, 3.2],   fov: [48, 46] }, { dof: 2 }),
+  SH('van',     38.43, 40.85,'yahk',      'day',    [0.6, 1.5, -0.2],    { r: [10.2, 9.0],  ang: [26, 4],   h: [2.6, 2.1],   fov: [46, 44] }, { dof: 3 }),
   SH('studio',  40.85, 42.75,'studio',    'stage',  [0, 1.32, -0.4],     { r: [7.6, 6.5],  ang: [-20, 8],  h: [2.1, 1.75],  fov: [44, 42] }, { dof: 6 }),
   SH('record',  42.75, 44.65,'studio',    'stage',  [0.8, 1.45, 0.3],    { r: [3.3, 2.65], ang: [12, -5],  h: [1.72, 1.62], fov: [44, 36] }, { dof: 10 }),
   SH('phoenix', 44.65, 47.85,'phoenix',   'golden', [0.1, 1.5, -0.6],    { r: [9.6, 8.1],  ang: [-28, 14], h: [2.7, 2.0],   fov: [46, 44] }, { dof: 4 }),
@@ -72,7 +72,7 @@ export const SHOTS = [
   SH('calendar',83.61, 86.30,'kipling',   'day',    [0.3, 1.62, 1.5],    { r: [8.4, 7.2],  ang: [-20, 8],  h: [2.3, 2.0],   fov: [45, 43] }, { dof: 5 }),
   SH('porch',   86.30, 87.91,'kipling',   'golden', [0, 1.5, 1.5],       { r: [9.6, 8.7],  ang: [12, -6],  h: [2.2, 2.0],   fov: [45, 44] }, { dof: 4 }),
   SH('elbow',   87.91, 89.77,'kipling',   'golden', [0.1, 1.4, 2.0],     { r: [6.6, 5.9],  ang: [-16, 6],  h: [1.85, 1.7],  fov: [43, 41] }, { dof: 7 }),
-  SH('callback',89.77, 94.33,'kipling',   'golden', [-0.1, 1.36, 1.9],   { r: [5.3, 4.55], ang: [14, -7],  h: [1.85, 1.58], fov: [43, 41] }, { dof: 7 }),
+  SH('callback',89.77, 94.33,'kipling',   'golden', [-0.1, 1.35, 1.9],   { r: [6.1, 4.4],  ang: [12, -15], h: [2.05, 1.72], fov: [44, 41] }, { dof: 7 }),
 ];
 export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
 const focusOf = (S) => [SETX[S.set] + S.focus[0], S.focus[1], S.focus[2]];
@@ -92,8 +92,9 @@ export const camAt = (f) => {
   const TRANS = 12; // whip-flight antar komposisi: transisi = gerakan kamera, hard cut 0
   if (i > 0 && f - S.a < TRANS) {
     const p = camRaw(SHOTS[i - 1], SHOTS[i - 1].b), t = smooth((f - S.a + 1) / TRANS);
-    const arcPos = lerp3(p.pos, c.pos, t); arcPos[1] += Math.sin(t * Math.PI) * 7.5;
-    return { pos: arcPos, look: lerp3(p.look, c.look, t),
+    const arcPos = lerp3(p.pos, c.pos, t); arcPos[1] += Math.sin(t * Math.PI) * 11;
+    const arcLook = lerp3(p.look, c.look, t); arcLook[1] -= Math.sin(t * Math.PI) * 1.1;
+    return { pos: arcPos, look: arcLook,
       fov: lerp(p.fov, c.fov, t) + Math.sin(t * Math.PI) * 16, roll: lerp(p.roll, c.roll, t) + Math.sin(t * Math.PI) * 5,
       shadowAt: lerp3(p.shadowAt, c.shadowAt, t), whip: Math.sin(t * Math.PI) };
   }
@@ -205,7 +206,7 @@ function castAt(S, f) {
       ex(11, 0.8, -0.2, { expr: 'smile', L: 'wave', R: 'hold', look: -0.4 });
       ex(0, 2.0, -0.9, { expr: 'grin', R: 'wave', s: 0.94 }); break;
     case 'stage': ex(5, 0.4, -1.7, { expr: 'grin', pose: 'stand', ground: 0.85, R: 'up', L: 'point', s: 1.05 });
-      kyle(-1.5, 0.5, { expr: 'shock', L: 'mouth', R: 'hang', look: 0.5 });
+      kyle(-1.15, 0.5, { expr: 'shock', L: 'mouth', R: 'hang', look: 0.5 });
       ex(7, 2.2, 1.5, { expr: 'laugh', L: 'up', R: 'up', bob: Math.abs(Math.sin(f * 0.3)) * 0.07 });
       ex(10, -2.5, 1.5, { expr: 'grin', R: 'wave', bob: Math.abs(Math.sin(f * 0.28 + 2)) * 0.07 }); break;
     case 'giantclip': kyle(0.15, -0.9, { expr: 'grin', ground: 0.85, R: 'up', L: 'up', bob: Math.abs(Math.sin(f * 0.2)) * 0.05 });
