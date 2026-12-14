@@ -924,7 +924,7 @@ function bucketProp(col, scale = 1) {
     add(sph(0.14, 12, 10), pbr({ color: CANDY_COLS[(i + 2) % 7], roughness: 0.2 }), Math.sin(i * 2.2) * 0.2, 0.66, Math.cos(i * 2.2) * 0.2, g, { cast: false });
   g.scale.setScalar(scale); return g;
 }
-const CANDY_MAKERS = [(c) => lollipop(c, 0.85), (c) => wrappedCandy(c, 0.8), (c) => gummyBear(c, 0.8), () => candyCane(0.85)];
+const CANDY_MAKERS = [(c) => lollipop(c, 0.46), (c) => wrappedCandy(c, 0.44), (c) => gummyBear(c, 0.44), () => candyCane(0.46)];
 function candyScene(setName, shots, x, z, opts = {}) {
   const g = grp(SETS[setName], 0, 0, 0);
   const rain = [];
@@ -935,7 +935,7 @@ function candyScene(setName, shots, x, z, opts = {}) {
   }
   for (let i = 0; i < 8; i++) {  // tumpukan permen di tanah (kontak+shadow)
     const c = CANDY_MAKERS[(i + 1) % 4](CANDY_COLS[(i + 3) % 7]);
-    c.position.set(x + Math.sin(i * 2.7) * 1.9, 0.28, z + 0.9 + Math.cos(i * 2.1) * 0.7);
+    c.position.set(x + Math.sin(i * 2.7) * 2.1, 0.16, z + 0.35 + Math.cos(i * 2.1) * 0.55);
     c.rotation.set(0.4, i * 1.3, 0.9); g.add(c);
   }
   const jar = candyJar(1.15); jar.position.set(opts.jx ?? x + 1.85, 0, opts.jz ?? z - 0.3); g.add(jar);
@@ -973,7 +973,7 @@ const HELD_PROPS = {
   cake: () => cakeProp(0.92), soup: () => soupProp(), phone: () => { const p = phoneProp(); p.scale.setScalar(0.78); return p; },
   icepack: () => icePackProp(), money: () => moneyProp(),
   homework: () => paperProp(['CANDY', 'RAIN'], '#fdfaf2', '#24222a'),
-  mic: () => micProp(1.05), lollipop: () => lollipop('#ff5a8a', 0.95),
+  mic: () => micProp(1.05), lollipop: () => lollipop('#ff5a8a', 0.55),
   apple: () => appleProp(),
 };
 const heldObjs = {};
