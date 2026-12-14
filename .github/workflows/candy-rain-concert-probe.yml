@@ -1,0 +1,32 @@
+name: Probe stills candy-rain-concert
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: candy-rain-concert
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: candy-rain-concert
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,39,126,212,299,385,467,549,630,717,803,885,966,1048,1129,1211,1293,1374,1456,1537,1619,1700,1782,1869,1955,2037,2118,2200,2281,2363,2445,2526,2608,2689,2771,2852,2934,89,181,262,354,435,517,599"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: candy-rain-concert-stills
+          path: |
+            candy-rain-concert/stills
+            candy-rain-concert/seq
+          retention-days: 3
