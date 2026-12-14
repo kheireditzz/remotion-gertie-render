@@ -102,7 +102,7 @@ const SPEAKER={"s0": "hero", "s1": "skep", "s2": "hero", "s3": "hero", "s4": "sk
 function castAt(S,f){const A=[];const sp=SPEAKER[S.id]||'hero';
  const push=(kind,dx,dz,o={})=>A.push([kind,dx,dz,o]);
  const close=S.cam.r[0]<=3.7;
- if(close){push(sp,-0.15,0.9,{expr:sp==='skep'?'shock':'grin',R:'holdUp',L:gest(f,'hang','point',0.14),look:0.2,s:1.05});
+ if(close){push(sp,0.08,0.9,{expr:sp==='skep'?'shock':'grin',R:'holdUp',L:gest(f,'hang','point',0.14),look:0.2,s:1.05});
    push(sp==='hero'?'skep':'hero',sp==='hero'?1.15:-1.15,0.1,{expr:'shock',L:'mouth',s:0.9,look:sp==='hero'?-0.5:0.5});}
  else{push('hero',-0.85,0.55,{expr:'grin',R:'holdUp',L:gest(f,'hang','point',0.14),look:0.45});
    push('skep',0.95,0.35,{expr:sp==='skep'?'shock':'think',L:sp==='skep'?'mouth':'chin',R:'hip',look:-0.5,s:0.96});

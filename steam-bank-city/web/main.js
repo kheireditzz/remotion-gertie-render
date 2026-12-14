@@ -323,7 +323,7 @@ function buildCallback(){const g=forestBase('callback',66,['FACE GLUE','RECYCLED
 
 // ---- Vaporia steam-bank city (pivot 307) ----
 function steamCloud(g,x,y,z,s=1,seed=1){const c=grp(g,x,y,z);c.scale.setScalar(s);const r=P.rng(seed*17+3);
- const sm=new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:0.82});
+ const sm=new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:0.52});
  for(let i=0;i<9;i++){const b=add(sph(0.28+r()*0.25,14,10),sm,(r()-0.5)*1.1,(r()-0.5)*0.45,(r()-0.5)*0.5,c,{cast:false});b.userData.ndSkip=true;b.scale.y=0.72;}
  anim((W2,f)=>{c.position.y=y+Math.sin(f*0.045+seed)*0.10;c.rotation.y=Math.sin(f*0.02+seed)*0.12;});return c;}
 function steamJar(g,x,y,z,s=1,gold=false){const j=grp(g,x,y,z);j.scale.setScalar(s);
@@ -343,7 +343,7 @@ function cityBase(name,seed,signLines){const g=setGroup(name);ground(g,texM(P.di
  grassTufts(g,55,seed*13,11,0);
  // plaza paving + steam jars foreground
  for(let i=0;i<5;i++)steamJar(g,-4.4+i*2.2,0,3.15,0.72,i%2===0);
- steamCloud(g,-3.2,2.7,-2.4,1.25,seed+3);steamCloud(g,3.4,3.1,-2.8,1.45,seed+7);
+ steamCloud(g,-3.2,2.9,-2.8,0.8,seed+3);steamCloud(g,3.4,3.3,-3.1,0.9,seed+7);
  if(signLines){add(box(0.13,1.7,0.13),M.woodD,-3.5,0.85,-2.7,g);sign(g,signLines,2.5,1.05,-3.5,2.05,-2.62,{bg:'#fdfaf2',fg:'#24222a'});}
  return g;}
 function bankBuilding(g,x,z,s=1){const b=grp(g,x,0,z);b.scale.setScalar(s);
@@ -355,7 +355,7 @@ function bankBuilding(g,x,z,s=1){const b=grp(g,x,0,z);b.scale.setScalar(s);
  const coin=add(cyl(0.52,0.52,0.09,26),M.gold,0,3.05,1.9,b,{cast:false});coin.rotation.x=Math.PI/2;
  steamCloud(b,-2.2,5.65,-0.4,1.1,31);steamCloud(b,2.4,5.85,-0.6,1.3,37);return b;}
 function buildPlaza(){const g=cityBase('log',11,['VAPORIA','YAWN = MONEY']);bankBuilding(g,2.8,-4.6,0.92);
- steamCloud(g,0,2.45,0.7,1.65,41);steamJar(g,1.65,0,1.15,1.05,true);}
+ steamCloud(g,0.6,2.7,-0.6,1.0,41);steamJar(g,1.65,0,1.15,1.05,true);}
 function buildStreet(){const g=cityBase('litter',22,['STEAM','FOR SALE']);
  for(let i=0;i<4;i++){const st=grp(g,-5.4+i*3.6,0,-2.9);table(st,0,0,2.3,1.1,0.88);
   const awn=add(box(2.6,0.09,1.5),toon({color:['#c22e2e','#159a8c','#e0a81c','#7a5fd0'][i]}),0,2.05,0,st);awn.rotation.x=0.28;
@@ -392,7 +392,7 @@ function buildTreasury(){const g=cityBase('status',55,['TREASURY','AUDIT']);
  sign(g,['TRUST =','CURRENCY'],2.7,1.15,-4.2,2.5,-3.0,{bg:'#e8f4e4',fg:'#1e4a2e'});
  sign(g,['NO FAKE','STEAM'],2.5,1.15,4.35,2.5,-3.0,{bg:'#ffe2c4',fg:'#6a2e12'});}
 function buildCallbackCity(){const g=cityBase('callback',66,['FIRST YAWN','RICHEST!']);bankBuilding(g,2.9,-4.7,0.92);
- steamCloud(g,0,3.0,0.4,2.15,97);steamCloud(g,-2.8,3.8,-1.8,1.6,101);steamCloud(g,3.0,4.1,-2.0,1.8,103);
+ steamCloud(g,0,3.2,-0.8,1.35,97);steamCloud(g,-2.8,3.8,-1.8,1.6,101);steamCloud(g,3.0,4.1,-2.0,1.8,103);
  for(let i=0;i<7;i++)steamJar(g,-4.8+i*1.6,0,1.7,0.82,i%2===0);}
 
 buildPlaza();buildStreet();buildBank();buildVault();buildMarket();buildCouncil();buildFactory();buildTreasury();buildCallbackCity();
@@ -556,7 +556,7 @@ function applyLight(L) {
   scene.fog.color.set(L.fog); scene.fog.near = L.fogNear; scene.fog.far = L.fogFar;
   skyU.top.value.set(L.skyTop); skyU.hor.value.set(L.skyHor);
   skyU.sunCol.value.set(L.sunDisc || '#000'); skyU.sunSize.value = L.sunSize || 0;
-  inkU.sat.value = L.sat; inkU.gain.value.setScalar(1.5); inkU.lift.value.setRGB(0.035,0.03,0.025);
+  inkU.sat.value = L.sat; inkU.gain.value.setScalar(1.15); inkU.lift.value.setRGB(0.035,0.03,0.025);
   inkU.vig.value = L.vig ?? 0.22;
   rim.color.set(L.rim || '#cfe4ff'); rim.intensity = L.rimI ?? 0.9;
   bounce.color.set(L.bounce || '#ffd9b0'); bounce.intensity = L.bounceI ?? 0.4;
