@@ -33,7 +33,7 @@ const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const fill=new THREE.PointLight('#ffe0b0',18,14,1.8);fill.position.set(0,3.4,2.5);scene.add(fill);
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.80;U.uSat.value=1.22;U.uCon.value=1.18;U.uWarm.value=0.09;U.uVig.value=0.5;U.uTeal.value=0.04;
+renderer.toneMappingExposure=0.78;U.uSat.value=1.22;U.uCon.value=1.18;U.uWarm.value=0.09;U.uVig.value=0.5;U.uTeal.value=0.04;
 post.bloomPass.threshold=0.95;post.bloomPass.strength=0.22;
 if(post.addAO)try{await post.addAO({aoRadius:0.7,intensity:2.2})}catch(e){console.log('AO skip',e.message)}
 
@@ -208,18 +208,18 @@ const table=new THREE.Group();table.position.set(-1.75,0,0.75);kitchen.add(table
  const knife=new THREE.Group();knife.position.set(-0.55,1.14,0.28);knife.rotation.y=-0.5;table.add(knife);
  box(0.55,0.02,0.11,M.metal,0,0,0,knife);box(0.3,0.045,0.07,M.dark,0.42,0,0,knife);
  // small bowls, spoon, towel
- cyl(0.24,0.15,0.16,M.teal,1.25,1.13,-0.3,table,20);cyl(0.2,0.13,0.14,M.orange,1.3,1.12,0.28,table,20);
- box(0.55,0.03,0.4,mat('#f8f4ec',1),0.95,1.07,0.32,table);
+ cyl(0.24,0.15,0.16,M.teal,0.55,1.13,-0.3,table,20);cyl(0.2,0.13,0.14,M.orange,0.6,1.12,0.28,table,20);
+ box(0.55,0.03,0.4,mat('#f8f4ec',1),0.35,1.07,0.32,table);
 }
 // hinged squeezer (ref: two handles + bowl) center table
 const squeezer=new THREE.Group();squeezer.position.set(1.35,1.02,0.85);squeezer.scale.setScalar(0.78);kitchen.add(squeezer);
 let sqTop;
 {const bowl=cyl(0.34,0.20,0.22,mat('#d7dde2',0.35,0.35),0,0.11,0,squeezer,24);
  const juiceIn=cyl(0.28,0.24,0.05,M.juice,0,0.20,0,squeezer,24);
- const h1=box(0.85,0.06,0.13,M.metal,0.62,0.10,0,squeezer);h1.rotation.z=-0.06;
+ const h1=box(0.52,0.06,0.13,M.metal,0.48,0.10,0,squeezer);h1.rotation.z=-0.06;
  sqTop=new THREE.Group();sqTop.position.set(-0.32,0.24,0);squeezer.add(sqTop);
  const dome=sph(0.30,mat('#e8c33a',0.4,0.25),0.32,0.02,0,sqTop);dome.scale.set(1,0.55,1);
- const h2=box(0.9,0.06,0.13,M.steel,0.95,0.05,0,sqTop);
+ const h2=box(0.55,0.06,0.13,M.steel,0.72,0.05,0,sqTop);
  cyl(0.05,0.05,0.2,M.dark,0,0,0,squeezer,10).rotation.x=Math.PI/2;}
 const halfInSq=makeHalfLemon(0.85);halfInSq.position.set(1.35,1.24,0.85);halfInSq.scale.setScalar(0.72);halfInSq.rotation.x=0.25;kitchen.add(halfInSq);
 // measuring glasses (setup D): cold little vs warm full
@@ -237,11 +237,11 @@ function makeGlass(x,z,label){
  card.rotation.x=-0.25;
  return {g,juice};
 }
-const glassCold=makeGlass(-1.18,1.55,'COLD');glassCold.g.scale.setScalar(0.74);glassCold.g.position.y=0.62;
-const glassWarm=makeGlass(1.18,1.55,'WARM');glassWarm.g.scale.setScalar(0.74);glassWarm.g.position.y=0.62;
+const glassCold=makeGlass(-0.84,1.30,'COLD');glassCold.g.scale.setScalar(0.74);glassCold.g.position.y=0.62;
+const glassWarm=makeGlass(0.84,1.30,'WARM');glassWarm.g.scale.setScalar(0.74);glassWarm.g.position.y=0.62;
 function setJuice(gl,frac){const h=Math.max(0.02,0.7*frac);gl.juice.scale.y=h/0.7;gl.juice.position.y=0.05+h/2;}
 setJuice(glassCold,0.28);setJuice(glassWarm,0.92);
-for(const px of[-1.18,1.18]){cyl(0.34,0.42,0.62,M.teal,px,0.31,1.55,kitchen,20);cyl(0.44,0.44,0.07,M.wood,px,0.65,1.55,kitchen,20);}
+for(const px of[-0.84,0.84]){cyl(0.34,0.42,0.62,M.teal,px,0.31,1.30,kitchen,20);cyl(0.44,0.44,0.07,M.wood,px,0.65,1.30,kitchen,20);}
 // hero lemon prop (held / rolled / cut) + halves
 const heroLemon=makeLemon(1.05);kitchen.add(heroLemon);
 const halfA=makeHalfLemon(1.0);kitchen.add(halfA);
@@ -299,8 +299,8 @@ function stage(li){return t=>{
  };
  if(mode==='hook'){ // two glasses foreground + hero shocked big 60-70%
    sx=0.05;sz=0.05;sry=0.08;ox=1.45;oz=-1.35;ory=-0.5;oAct='shake';
-   pa=[0,1.45,4.15];pb=[0.05,1.55,3.55];ta=[0,1.35,-0.2];tb=[0.02,1.38,-0.3];fov=46;
-   heroLemon.visible=true;heroLemon.position.set(-0.68,1.66,0.55);heroLemon.rotation.z=0.4+Math.sin(t*3)*0.08;
+   pa=[0,1.72,4.75];pb=[0.05,1.66,4.15];ta=[0,1.22,-0.1];tb=[0.02,1.26,-0.2];fov=47;
+   heroLemon.visible=true;heroLemon.position.set(-0.58,1.62,0.55);heroLemon.rotation.z=0.4+Math.sin(t*3)*0.08;
    setJuice(glassCold,0.24);setJuice(glassWarm,0.95);
  }else if(mode==='ots'){ox=1.05;oz=1.15;ory=2.85;sx=-0.62;sz=-0.15;sry=0.35;sAct='point';
    pa=[0.5,1.95,4.1];pb=[0.32,1.85,3.5];ta=[-0.5,1.5,-1.1];tb=[-0.55,1.52,-1.2];fov=42;
@@ -329,7 +329,7 @@ function stage(li){return t=>{
    pa=[-1.55+u*2.0,1.6,4.5];pb=[-1.35+u*2.0,1.55,3.95];ta=[sx+0.2,1.45,-0.9];tb=[sx+0.35,1.47,-1.0];fov=44;
  }else if(mode==='lemonInsert'){sx=-1.05;sz=0.1;sry=0.75;sAct='point';ox=1.35;oz=-0.9;ory=-0.75;oAct='shake';
    pa=[0.65,1.7,3.6];pb=[0.5,1.62,2.95];ta=[0.05,1.35,0.1];tb=[0.02,1.37,0.0];fov=42;
-   halfA.visible=true;halfA.position.set(0.1,1.32,0.55);halfA.rotation.x=-0.9;halfA.rotation.z=Math.sin(t*2)*0.1;
+   halfA.visible=true;halfA.position.set(0.1,1.32,0.55);halfA.rotation.x=0.95;halfA.rotation.z=Math.sin(t*2)*0.1;
    squeezeFx(0.1,0.55,0.55);
  }else if(mode==='micro'||mode==='timer'||mode==='dutch'||mode==='timerECU'||mode==='timer2'||mode==='safety'){
    sx=1.55;sz=-0.1;sry=-0.35;ox=-0.75;oz=-1.15;ory=0.45;oAct='point';
@@ -354,12 +354,12 @@ function stage(li){return t=>{
  }else if(mode==='cut'){sx=-0.85;sz=0.15;sry=0.5;ox=1.0;oz=-0.95;ory=-0.45;
    pa=[-1.7,2.15,3.7];pb=[-1.4,2.05,3.05];ta=[-0.6,1.2,0.0];tb=[-0.55,1.22,-0.1];fov=43;
    halfA.visible=true;halfB.visible=true;
-   halfA.position.set(-0.95-u*0.22,1.28,0.6);halfA.rotation.z=0.5+u*0.5;halfA.rotation.x=-0.6;
-   halfB.position.set(-0.95+u*0.22,1.28,0.6);halfB.rotation.z=-0.5-u*0.5;halfB.rotation.x=-0.6;
+   halfA.position.set(-0.95-u*0.22,1.28,0.6);halfA.rotation.z=0.5+u*0.5;halfA.rotation.x=0.65;
+   halfB.position.set(-0.95+u*0.22,1.28,0.6);halfB.rotation.z=-0.5-u*0.5;halfB.rotation.x=0.65;
    sAct='cut';
  }else if(mode==='glossy'){sx=0.5;sz=0.22;sry=-0.3;ox=-1.45;oz=-1.3;ory=0.58;
    pa=[1.05,1.8,3.3];pb=[0.85,1.74,2.75];ta=[0.25,1.5,-0.6];tb=[0.27,1.52,-0.72];fov=40;
-   halfA.visible=true;halfA.position.set(-0.12,1.58,0.18);halfA.rotation.x=-1.05;halfA.rotation.y=Math.sin(t*1.8)*0.25;
+   halfA.visible=true;halfA.position.set(-0.12,1.58,0.18);halfA.rotation.x=1.0;halfA.rotation.y=Math.sin(t*1.8)*0.25;
    steamFx(-0.12,1.78,0.18);
  }else if(mode==='mechanism'){sx=-1.35;sz=-0.1;sry=0.62;sAct='point';ox=1.45;oz=-1.05;ory=-0.6;oAct='shake';
    pa=[0,2.15,4.35];pb=[0.08,2.05,3.65];ta=[0,1.8,-1.2];tb=[0.02,1.82,-1.3];fov=44;
@@ -373,7 +373,7 @@ function stage(li){return t=>{
    halfInSq.visible=true;halfInSq.rotation.y=t*3.2;sqTop.rotation.z=0.14+Math.abs(Math.sin(t*6))*0.3;
    squeezeFx(1.35,0.85,1.15);sAct='squeeze';
  }else if(mode==='compare'||mode==='payoff'){sx=-0.95;sz=0.05;sry=0.5;sAct='point';ox=1.25;oz=-0.85;ory=-0.55;
-   pa=[0,1.65,4.55];pb=[0.05,1.75,3.85];ta=[0,1.35,-0.3];tb=[0.02,1.37,-0.4];fov=46;
+   pa=[0,1.78,4.95];pb=[0.05,1.72,4.3];ta=[0,1.25,-0.2];tb=[0.02,1.28,-0.3];fov=47;
    if(mode==='payoff'){sAct='wave';oAct='wave';}
  }else if(mode==='honest'){sx=0.55;sz=0.2;sry=-0.32;ox=-1.35;oz=-1.2;ory=0.55;
    pa=[1.15,1.7,3.75];pb=[0.95,1.76,3.1];ta=[0.35,1.5,-0.7];tb=[0.37,1.52,-0.8];fov=42;
@@ -453,7 +453,7 @@ function render(t){
  const sc=sun.shadow.camera;sc.left=sc.bottom=-shadowR;sc.right=sc.top=shadowR;sc.near=1;sc.far=90;sc.updateProjectionMatrix();
  // dissolve-dip transition (Ricks dominant dissolve): brief fade at shot change
  const dt=t-S.t0;U.uFade.value=(i>0&&dt<0.16)?0.38*Math.sin(Math.PI*dt/0.16):0;
- renderer.toneMappingExposure=0.80;hemi.intensity=1.05;U.uTime.value=t;post.render();
+ renderer.toneMappingExposure=0.78;hemi.intensity=1.05;U.uTime.value=t;post.render();
  og.clearRect(0,0,WW,HH);og.drawImage(canvas,0,0);
  cardDraw(t);bangDraw(t);caption(t);
  return out2.toDataURL('image/jpeg',0.92);
