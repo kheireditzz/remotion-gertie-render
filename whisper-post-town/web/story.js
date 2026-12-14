@@ -73,22 +73,20 @@ function camRaw(S, f) {
 }
 export const camAt = (f) => {
   const S = shotAt(f), i = SHOTS.indexOf(S), c = camRaw(S, f);
-  const TRANS = 9;
+  const TRANS = 21; // 0,7 dtk flight pelan satisfying (QA perketat 15 Des)
   if (i > 0 && f - S.a < TRANS) {
-    // Exposure-matched whip (repair 15 Des): arc rendah 1,6 (dulu 7,5 -> frame langit/void
-    // luma 198, jump >40 di dtk 17/35/93), fov/roll bump kecil, look diturunkan ke bangunan/
-    // tanah, dip warna tengah + blend cahaya prev->baru di main.js agar luma mulus <=40.
-    const p = camRaw(SHOTS[i - 1], SHOTS[i - 1].b), t = smooth((f - S.a + 1) / TRANS);
-    const arcPos = lerp3(p.pos, c.pos, t); arcPos[1] += Math.sin(t * Math.PI) * 1.6;
-    const look = lerp3(p.look, c.look, t); look[1] -= Math.sin(t * Math.PI) * 0.35;
-    // dip plateau berbasis u mentah (probe 49390208993: dip sin terlalu sempit, void terang
-    // lolos di awal/akhir transisi luma 182-207). Naik 18% pertama, tahan, turun 18% terakhir.
-    const u = (f - S.a + 1) / TRANS;
-    const dr = clamp(Math.min(u / 0.18, (1 - u) / 0.18, 1));
+    const P = SHOTS[i - 1], p = camRaw(P, P.b), t = smooth((f - S.a + 1) / TRANS);
+    // Antar-set: kamera prev DITRANSLASI ke set baru lalu terbang pelan menyorot
+    // rumah/lingkungan set baru menuju karakter. Jalur benar, tanpa frame kosong
+    // tanah/dinding/langit (cacat final lama dtk 11/14/17/32/35/41/93), tanpa dip gelap.
+    const Fp = focusOf(P), Fc = focusOf(S), d = [Fc[0] - Fp[0], 0, Fc[2] - Fp[2]];
+    const from = [p.pos[0] + d[0], Math.max(p.pos[1], c.pos[1]) + 0.9, p.pos[2] + d[2]];
+    const arcPos = lerp3(from, c.pos, t); arcPos[1] += Math.sin(t * Math.PI) * 0.55;
+    const look = lerp3([p.look[0] + d[0], p.look[1], p.look[2] + d[2]], c.look, t);
     return { pos: arcPos, look,
-      fov: lerp(p.fov, c.fov, t) + Math.sin(t * Math.PI) * 6, roll: lerp(p.roll, c.roll, t) + Math.sin(t * Math.PI) * 3,
-      shadowAt: lerp3(p.shadowAt, c.shadowAt, t), whip: Math.sin(t * Math.PI),
-      dip: dr * dr * (3 - 2 * dr), transT: t, prevLight: SHOTS[i - 1].light };
+      fov: lerp(p.fov, c.fov, t) + Math.sin(t * Math.PI) * 5, roll: lerp(p.roll, c.roll, t) + Math.sin(t * Math.PI) * 2.5,
+      shadowAt: lerp3([p.shadowAt[0] + d[0], p.shadowAt[1], p.shadowAt[2] + d[2]], c.shadowAt, t),
+      whip: Math.sin(t * Math.PI), transT: t, prevLight: P.light };
   }
   return c;
 };
