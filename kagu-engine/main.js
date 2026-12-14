@@ -445,7 +445,7 @@ function bangDraw(t){if(!bangAt)return;const p=bangAt.clone().project(camera);if
  og.save();og.translate(x,y);og.scale(S*s,S*s);og.font='120px Anton, sans-serif';og.textAlign='center';og.textBaseline='middle';og.lineWidth=18;og.strokeStyle='#000';og.strokeText('!',0,0);og.fillStyle='#ffe14d';og.fillText('!',0,0);og.restore()}
 // Gerbang dialog 02:38: pembicara medium-closeup, wajah utuh margin aman.
 const CHARMAP={maya,finn};
-function dialogueFrame(t){const li=lineAt(t),sp=SPEAKER[li],c=CHARMAP[sp];window.__speaker=null;if(!c||!c.root.visible)return;
+function dialogueFrame(t){const li=lineAt(t),sp=SPEAKER[li],c=CHARMAP[sp];window.__speaker=null;if(!c||!c.root.visible||li===0||li===35)return; // hook+CTA: framing hero utuh Maya+kagu/grup, jangan zoom dialog
  c.root.updateMatrixWorld(true);const head=headC(c);const cam0=camera.position.clone(),fov=camera.fov;
  const tanF=Math.tan(fov*Math.PI/360),dNeed=0.48/(0.20*2*tanF*(WW/HH));
  const dir=cam0.clone().sub(head);const dist=dir.length();dir.normalize();dir.y=clamp(dir.y,-0.12,0.42);dir.normalize();
