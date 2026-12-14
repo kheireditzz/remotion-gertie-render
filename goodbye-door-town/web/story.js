@@ -220,7 +220,7 @@ function castAt(S, f) {
       neigh(1.75, 0.55, { expr: 'shock', ear: 0.35, L: 'mouth', R: 'mouth', blink: 0 }); break; }
     case 'fly': doc(lerp(-1.6, 0.6, smooth(k)), 0.3, { expr: 'laugh', ear: 0.35, earFlap: 0,
         ground: 0, L: 'up', R: 'up', bob: 0, roll: Math.sin(f * 0.08) * 0.08, s: 1.12 }); break;
-    case 'laugh': neigh(1.05, 0.35, { expr: 'smile', R: 'point', L: 'hip', look: -0.5 }); doc(-0.55, 0.3, { expr: 'laugh', ear: 0.35, earFlap: 0, ground: 0,
+    case 'laugh': neigh(0.72, 0.35, { expr: 'smile', R: 'point', L: 'hip', look: -0.5 }); doc(-0.55, 0.3, { expr: 'laugh', ear: 0.35, earFlap: 0, ground: 0,
         L: 'up', R: 'wave', bob: 0, s: 1.22 }); break;
     case 'callback': { const down = smooth(clamp(k / 0.85));
       doc(-0.55, 0.85, { expr: 'laugh', ear: 0.35, earFlap: 0, ground: 0,
