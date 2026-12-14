@@ -1,0 +1,32 @@
+name: Probe stills red-paperclip-house
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: red-paperclip-house
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + 30 frame berurutan hook
+        working-directory: red-paperclip-house
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,28,90,146,198,255,319,378,438,519,588,652,726,781,849,923,975,1035,1112,1189,1254,1311,1387,1471,1540,1602,1664,1731,1793,1854,1916,1997,2099,2177,2253,2330,2400,2475,2548,2613,2665,2761,2829"
+          timeout 900 node render.mjs seq "40-69"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: red-paperclip-house-stills
+          path: |
+            red-paperclip-house/stills
+            red-paperclip-house/seq
+          retention-days: 3
