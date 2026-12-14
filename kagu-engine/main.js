@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.68;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.75;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -103,6 +103,7 @@ function tree(parent,x,z,s=1,y=0){const tr=new THREE.Group();tr.position.set(x,y
  return tr}
 function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){const r=cyl(0.03,0.03,len,M.steel2,(x0+x1)/2,y+dy,z,parent,8);r.rotation.z=Math.PI/2}
  for(let x=x0;x<=x1+0.01;x+=1.1)cyl(0.025,0.025,0.85,M.steel,x,y-0.0,z,parent,6)}
+
 
 
 
@@ -206,8 +207,8 @@ function kagu(parent,x,z,s=1,ry=0,mode='walk',y=0){
  // wings: folded grey sides, or DISPLAY spread barred fans
  for(const sd of[-1,1]){
   if(display){
-   const w=sph(0.62,MM.barred,sd*0.78,bodyY+0.42,-0.18,g);w.scale.set(1.45,1.05,0.2);w.rotation.z=sd*0.62;w.rotation.y=-sd*0.24;
-   const w2=sph(0.46,MM.barred,sd*0.62,bodyY+0.1,-0.3,g);w2.scale.set(1.3,0.9,0.18);w2.rotation.z=sd*0.3;
+   const w=sph(0.55,MM.barred,sd*0.68,bodyY+0.3,-0.2,g);w.scale.set(1.2,0.92,0.2);w.rotation.z=sd*0.5;w.rotation.y=-sd*0.24;
+   const w2=sph(0.42,MM.barred,sd*0.55,bodyY+0.02,-0.32,g);w2.scale.set(1.15,0.82,0.18);w2.rotation.z=sd*0.3;
    for(let fI=0;fI<5;fI++){const fe=sph(0.2,fI%2?MM.dark:MM.pale,sd*(1.08+fI*0.1),bodyY+0.72-fI*0.2,-0.34,g);
     fe.scale.set(1.5,0.34,0.16);fe.rotation.z=sd*(0.8-fI*0.22)}
   }else{
@@ -259,8 +260,8 @@ function forestTree(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0
  return g}
 function forest(parent,wet=false){
  const ground=box(26,0.4,16,MM.soil,0,-0.22,-3.5,parent);ground.castShadow=false;
- for(let i=0;i<22;i++)fern(parent,-11+rnd()*22,-1.9-rnd()*6.2,0.8+rnd()*0.9);
- for(let i=0;i<9;i++)fern(parent,(i%2?1:-1)*(5.0+rnd()*5),1.5+rnd()*1.8,0.7+rnd()*0.6);
+ for(let i=0;i<22;i++)fern(parent,-11+rnd()*22,-2.6-rnd()*5.6,0.5+rnd()*0.55);
+ for(let i=0;i<9;i++)fern(parent,(i%2?1:-1)*(5.4+rnd()*5),1.5+rnd()*1.8,0.45+rnd()*0.4);
  for(let i=0;i<12;i++){const r=sph(0.2+rnd()*0.42,i%2?MM.rock:MM.moss,-10+rnd()*20,0.1,-2-rnd()*5.5,parent);r.scale.y=0.6}
  forestTree(parent,-5.2,-11.5,1.15);forestTree(parent,5.6,-12,1.25);forestTree(parent,-11,-10.5,0.95);
  forestTree(parent,11.2,-11,1.0);forestTree(parent,0.2,-13,1.35);
@@ -293,8 +294,8 @@ function dogCat(parent,x,z,s,kind){const g=new THREE.Group();g.position.set(x,0,
 // SET A x0 dawn forest, hero kagu DISPLAY barred wings
 const setA=new THREE.Group();scene.add(setA);
 {forest(setA,false);
- kagu(setA,-2.4,-3.0,1.18,0.3,'display');
- kagu(setA,3.6,-5.0,0.88,-0.28,'walk');
+ kagu(setA,-1.7,-2.5,1.32,0.3,'display');
+ kagu(setA,3.2,-4.4,0.95,-0.28,'walk');
  prey(setA,-0.4,-2.1,'worm');
  board('BARKS AT DAWN?!',-6.9,5.2,-4.2,0.18,0.95,setA,'GHOST-GREY BIRD');
  board('NOT A DOG',7.0,5.2,-4.2,-0.18,0.92,setA,'A REAL BIRD');
@@ -302,7 +303,7 @@ const setA=new THREE.Group();scene.add(setA);
 // SET B x+40 leaf litter probing, nasal corns, diet
 const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 {forest(setB,true);
- kagu(setB,-1.9,-2.8,1.12,0.34,'probe');
+ kagu(setB,-1.5,-2.4,1.25,0.34,'probe');
  kagu(setB,3.9,-5.1,0.85,-0.3,'walk');
  prey(setB,-0.9,-1.9,'worm');prey(setB,1.1,-2.3,'snail');prey(setB,4.9,-3.6,'lizard');
  board('NOSE COVERS?!',-6.9,5.3,-4.2,0.18,0.92,setB,'NASAL CORNS');
@@ -311,8 +312,8 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 // SET C x+80 dawn duet pair + chick territory
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 {forest(setC,false);
- kagu(setC,-2.5,-3.3,1.08,0.42,'duet');
- kagu(setC,1.4,-4.4,1.0,-0.4,'duet');
+ kagu(setC,-1.9,-2.8,1.18,0.42,'duet');
+ kagu(setC,1.6,-3.9,1.05,-0.4,'duet');
  kagu(setC,4.1,-3.2,0.62,-0.2,'chick');
  prey(setC,-0.2,-2.0,'snail');
  board('DAWN DUET!',-6.9,5.3,-4.2,0.18,0.92,setC,'PAIRS BARK');
@@ -321,7 +322,7 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 // SET D x+120 Grande Terre map + introduced threats + Endangered
 const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 {forest(setD,true);
- kagu(setD,3.0,-4.2,1.05,0.05,'display');
+ kagu(setD,2.4,-3.5,1.18,0.05,'display');
  kagu(setD,-3.6,-5.4,0.8,-0.1,'walk');
  dogCat(setD,6.3,-6.6,0.95,'dog');dogCat(setD,7.6,-5.6,0.72,'cat');
  for(let i=0;i<7;i++){cyl(0.045,0.055,1.25,MM.wood,4.9+i*0.62,0.62,-4.55,setD,8)}
