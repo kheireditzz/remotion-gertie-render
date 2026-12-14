@@ -41,7 +41,7 @@ export const SHOTS = [
   SH('supplies',11.84, 13.40,'apartment', 'indoor', [0.15, 1.45, 0],     { r: [2.9, 2.6],  ang: [-12, 8],  h: [1.65, 1.58], fov: [39, 37] }, { dof: 11 }),
   SH('fishpen', 13.40, 15.80,'vancouver', 'day',    [0.1, 1.3, 0],       { r: [8.0, 7.1],  ang: [18, -10], h: [1.9, 1.65],  fov: [45, 43] }, { dof: 5 }),
   SH('knob',    15.80, 18.80,'workshop',  'indoor', [0, 1.32, 0],        { r: [7.0, 6.0],  ang: [-22, 6],  h: [2.0, 1.7],   fov: [44, 42] }, { dof: 7 }),
-  SH('knobjoke',18.80, 20.40,'workshop',  'indoor', [0.1, 1.4, 0],       { r: [5.4, 4.8],  ang: [16, -4],  h: [1.75, 1.62], fov: [42, 40] }, { dof: 9 }),
+  SH('knobjoke',18.80, 20.40,'workshop',  'indoor', [0.05, 1.4, 0],      { r: [6.1, 5.5],  ang: [16, -4],  h: [1.75, 1.62], fov: [42, 40] }, { dof: 9 }),
   SH('stove',   20.40, 23.10,'campsite',  'golden', [0, 1.22, -0.3],     { r: [7.6, 6.5],  ang: [-26, 8],  h: [2.2, 1.7],   fov: [45, 43] }, { dof: 5 }),
   SH('generator',23.10,25.30,'driveway',  'day',    [0, 1.18, -0.3],     { r: [7.8, 6.6],  ang: [24, -8],  h: [1.15, 1.6],  fov: [44, 42] }, { dof: 6 }),
   SH('bigger',  25.30, 26.83,'driveway',  'day',    [0.85, 1.45, 0.4],   { r: [3.4, 2.7],  ang: [-10, 4],  h: [1.7, 1.62],  fov: [46, 36] }, { dof: 10 }),
@@ -50,7 +50,7 @@ export const SHOTS = [
   SH('slip',    31.73, 33.33,'snowfield', 'snow',   [-0.3, 1.2, 0.6],    { r: [6.6, 5.9],  ang: [-16, 6],  h: [1.9, 1.6],   fov: [43, 41], roll: [0, -4] }, { dof: 7 }),
   SH('faces',   33.33, 35.73,'vancouver', 'golden', [0, 1.35, 0],        { r: [9.4, 8.2],  ang: [-24, 16], h: [2.6, 2.1],   fov: [47, 45] }, { dof: 3 }),
   SH('yahk',    35.73, 38.43,'yahk',      'day',    [0.2, 1.55, -0.8],   { r: [11.2, 9.6], ang: [-20, 10], h: [4.6, 3.2],   fov: [48, 46] }, { dof: 2 }),
-  SH('van',     38.43, 40.85,'yahk',      'day',    [0.6, 1.5, -0.2],    { r: [10.2, 9.0],  ang: [26, 4],   h: [2.6, 2.1],   fov: [46, 44] }, { dof: 3 }),
+  SH('van',     38.43, 40.85,'yahk',      'day',    [0, 1.5, -0.2],      { r: [10.4, 9.2],  ang: [26, 4],   h: [2.6, 2.1],   fov: [46, 44] }, { dof: 3 }),
   SH('studio',  40.85, 42.75,'studio',    'stage',  [0, 1.32, -0.4],     { r: [7.6, 6.5],  ang: [-20, 8],  h: [2.1, 1.75],  fov: [44, 42] }, { dof: 6 }),
   SH('record',  42.75, 44.65,'studio',    'stage',  [0.8, 1.45, 0.3],    { r: [3.3, 2.65], ang: [12, -5],  h: [1.72, 1.62], fov: [44, 36] }, { dof: 10 }),
   SH('phoenix', 44.65, 47.85,'phoenix',   'golden', [0.1, 1.5, -0.6],    { r: [9.6, 8.1],  ang: [-28, 14], h: [2.7, 2.0],   fov: [46, 44] }, { dof: 4 }),
@@ -93,7 +93,9 @@ export const camAt = (f) => {
   if (i > 0 && f - S.a < TRANS) {
     const p = camRaw(SHOTS[i - 1], SHOTS[i - 1].b), t = smooth((f - S.a + 1) / TRANS);
     const arcPos = lerp3(p.pos, c.pos, t); arcPos[1] += Math.sin(t * Math.PI) * 11;
-    const arcLook = lerp3(p.look, c.look, t); arcLook[1] -= Math.sin(t * Math.PI) * 1.1;
+    const arcLook = lerp3(p.look, c.look, t); const w = Math.pow(Math.sin(t * Math.PI), 0.7);
+    arcLook[0] = arcLook[0] * (1 - w) + arcPos[0] * w; arcLook[1] = arcLook[1] * (1 - w);
+    arcLook[2] = arcLook[2] * (1 - w) + (arcPos[2] + 3) * w;
     return { pos: arcPos, look: arcLook,
       fov: lerp(p.fov, c.fov, t) + Math.sin(t * Math.PI) * 16, roll: lerp(p.roll, c.roll, t) + Math.sin(t * Math.PI) * 5,
       shadowAt: lerp3(p.shadowAt, c.shadowAt, t), whip: Math.sin(t * Math.PI) };
@@ -151,7 +153,7 @@ function castAt(S, f) {
   const ex = (i, dx, dz, o = {}) => A.push(['ex' + i, dx, dz, o]);
   switch (S.id) {
     case 'hook': kyle(-0.5, 1.9, { expr: 'grin', R: 'holdUp', L: gest(f, 'hang', 'point', 0.12), look: 0.2 });
-      skep(0.95, 1.45, { expr: 'shock', L: 'mouth', R: 'hang', s: 0.92, look: -0.5 }); break;
+      skep(0.78, 1.45, { expr: 'shock', L: 'mouth', R: 'hang', s: 0.92, look: -0.5 }); break;
     case 'crumb': skep(0.1, 0, { expr: 'laugh', L: gest(f, 'point', 'hang', 0.2), R: 'hip', tilt: -5 });
       kyle(-1.05, -0.7, { expr: 'smirk', R: 'holdUp', s: 0.9, look: 0.6 }); break;
     case 'icons': kyle(-0.72, 0.15, { expr: 'grin', R: 'up', L: 'point' });
@@ -196,7 +198,7 @@ function castAt(S, f) {
     case 'yahk': kyle(-0.8, 0.2, { expr: 'grin', R: 'holdUp', L: 'point' });
       ex(11, 0.75, -0.15, { expr: 'smile', L: 'wave', R: 'hold', look: -0.4 });
       skep(1.95, -0.7, { expr: 'shock', L: 'mouth', s: 0.94 }); break;
-    case 'van': kyle(-1.7, 0.95, { expr: 'grin', R: gest(f, 'point', 'hold', 0.15), L: 'hip', look: 0.4 });
+    case 'van': kyle(-1.3, 0.95, { expr: 'grin', R: gest(f, 'point', 'hold', 0.15), L: 'hip', look: 0.4 });
       ex(4, 2.3, -0.1, { expr: 'smile', R: 'thumb', L: 'hang', look: -0.5 }); break;
     case 'studio': kyle(-0.7, 0.25, { expr: 'grin', R: 'holdUp', L: gest(f, 'hold', 'point', 0.2) });
       ex(9, 0.8, -0.25, { expr: 'smile', L: 'hold', R: 'thumb', look: -0.4 }); break;
