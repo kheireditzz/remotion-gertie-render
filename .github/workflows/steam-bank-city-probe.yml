@@ -1,0 +1,32 @@
+name: Probe stills steam-bank-city
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: steam-bank-city
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 37 shot + frame 0 + 30 frame berurutan hook
+        working-directory: steam-bank-city
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,40,220,420,650,900,1150,1400,1650,1900,2150,2400,2650,2900,3092"
+          timeout 900 node render.mjs seq "40-69"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: steam-bank-city-stills
+          path: |
+            steam-bank-city/stills
+            steam-bank-city/seq
+          retention-days: 3
