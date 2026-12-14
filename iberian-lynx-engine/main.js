@@ -211,8 +211,8 @@ function lynx(parent,x,z,s=1,ry=0,coat='grey',pose='stand',y=0){
  // spots / rosettes on flanks (all coats)
  for(const sd of[-1,1])for(let i=0;i<24;i++){
   const zz=-0.62+(i%6)*0.24, yy=bodyY-0.22+((i/6)|0)*0.26;
-  if(i%3===0){const ring=mesh(new THREE.TorusGeometry(0.07,0.026,6,14),MM.dark,sd*0.4,yy,zz,g);ring.rotation.y=Math.PI/2;ring.scale.set(1,1,0.5)}
-  else{const sp=sph(0.075,MM.dark,sd*0.4,yy,zz,g);sp.scale.set(0.3,1,1.3)}}
+  if(i%3===0){const ring=mesh(new THREE.TorusGeometry(0.04,0.016,6,14),MM.dark,sd*0.4,yy,zz,g);ring.rotation.y=Math.PI/2;ring.scale.set(1,1,0.5)}
+  else{const sp=sph(0.042,MM.dark,sd*0.4,yy,zz,g);sp.scale.set(0.3,1,1.3)}}
  // short stub tail with black tip
  limbTube(g,[[0,bodyY+0.16,-0.8],[0.03,bodyY+0.28,-1.02],[0.03,bodyY+0.44,-1.06]],0.12,bodyM);
  limbTube(g,[[0.03,bodyY+0.4,-1.06],[0.03,bodyY+0.56,-1.05]],0.11,MM.black);
@@ -222,7 +222,7 @@ function lynx(parent,x,z,s=1,ry=0,coat='grey',pose='stand',y=0){
  const head=sph(0.36,bodyM,0,0,0,headG);head.scale.set(0.82,0.88,1.02);
  // cheek ruffs both sides
  for(const sd of[-1,1]){
-  const ruff=mesh(new THREE.ConeGeometry(0.22,0.72,8),lightM,sd*0.3,-0.28,0.02,headG);
+  const ruff=mesh(new THREE.ConeGeometry(0.15,0.46,8),lightM,sd*0.3,-0.28,0.02,headG);
   ruff.rotation.x=Math.PI;ruff.rotation.z=sd*0.35;ruff.scale.set(0.55,1,0.9);
   const ruff2=mesh(new THREE.ConeGeometry(0.15,0.4,8),bodyM,sd*0.26,-0.2,0.14,headG);
   ruff2.rotation.x=Math.PI;ruff2.rotation.z=sd*0.2;ruff2.scale.set(0.5,1,0.85)}
@@ -258,7 +258,7 @@ function pineTree(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z
  cyl(0.14,0.3,3.2,MM.bark,0,1.6,0,g,9);
  for(let i=0;i<4;i++){const cone=mesh(new THREE.ConeGeometry(1.55-i*0.3,1.7,10),[MM.leaf,MM.leaf2,MM.leaf3][i%3],0,3.1+i*0.95,0,g);
   cone.scale.z=0.85}
- const snowTop=mesh(new THREE.ConeGeometry(0.42,0.6,9),MM.snow,0,6.35,0,g);snowTop.castShadow=false;
+ const snowTop=mesh(new THREE.ConeGeometry(0.42,0.6,9),MM.leaf3,0,6.35,0,g);snowTop.castShadow=false;
  return g}
 function beechTree(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);parent.add(g);
  cyl(0.18,0.38,3.6,MM.bark,0,1.8,0,g,10);
@@ -300,7 +300,7 @@ function euroForest(parent,kind='beech'){
   beechTree(parent,-6.8,-11.5,1.4);pineTree(parent,6.4,-11.8,1.35)}
  for(let i=0;i<5;i++){const px=-22+i*11,ph=(kind==='alpine'?9.5:6.5)+((i*53)%3);
   const hill=mesh(new THREE.ConeGeometry(8.2,ph*0.78,8),i%2?MM.hill:MM.hill2,px,ph*0.39-1.6,-24-i*1.3,parent);hill.castShadow=false;hill.scale.z=0.7;
-  const cap=mesh(new THREE.ConeGeometry(2.6,ph*0.3,8),MM.snow,px,ph*0.72-1.6,-24-i*1.3,parent);cap.castShadow=false;cap.scale.z=0.7;
+  const cap=mesh(new THREE.ConeGeometry(2.6,ph*0.3,8),MM.hill2,px,ph*0.72-1.6,-24-i*1.3,parent);cap.castShadow=false;cap.scale.z=0.7;
   for(let k=0;k<4;k++){const c=sph(0.8+rnd()*0.5,MM.leaf2,px-2.4+k*1.6,ph*0.42+rnd()*0.8,-22.6-i*1.3,parent);c.scale.y=0.6;c.castShadow=false}}
  for(let i=0;i<6;i++){const cl=new THREE.Group();cl.position.set(-20+i*8+(rnd()-0.5)*3,14.5+rnd()*3.5,-34-rnd()*8);parent.add(cl);
   for(let k=0;k<5;k++){const s=sph(1.0+rnd()*0.9,MM.white,k*1.2-2.4,rnd()*0.7,rnd()*1.0,cl);s.scale.y=0.55;s.castShadow=false}}
@@ -358,7 +358,7 @@ function warren(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z);
 // SET A Sierra Morena semak+warren hook
 const setA=new THREE.Group();scene.add(setA);
 {euroForest(setA,'beech');
- lynx(setA,2.05,-3.95,1.45,-1.25,'grey','stand',0);
+ lynx(setA,1.55,-3.95,1.35,-1.25,'grey','stand',0);
  lynx(setA,-5.2,-6.4,0.95,1.2,'reddish','walk',0);
  lynx(setA,6.0,-6.8,0.9,-1.1,'pale','sit',0);
  warren(setA,4.9,-3.2,1.1);rabbit(setA,4.2,-2.7,1.15,-0.7);rabbit(setA,5.6,-3.6,0.95,0.9);rabbit(setA,-4.4,-3.4,1.0,1.1);cameraTrap(setA,-3.2,-4.4,0.5);cameraTrap(setA,4.6,-5.4,-0.6);
@@ -500,7 +500,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(off===120||off===80||li%4===1){place(guide,off+(li%8<4?-3.4:3.4),0.25,li%8<4?0.45:-0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}
   else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   if(li===30||li===33||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
-  if(li===0){place(maya,-0.55,2.95,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.55,1.15,-3.55));panel.visible=false;camHero(t,li,V(0.05,1.0,7.2),V(0.1,1.08,6.5),V(0.35,1.35,-2.6),V(0.4,1.4,-2.8))}
+  if(li===0){place(maya,-0.18,2.55,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.55,1.15,-3.55));panel.visible=false;camHero(t,li,V(0.05,1.0,7.2),V(0.1,1.08,6.5),V(0.35,1.35,-2.6),V(0.4,1.4,-2.8))}
   else if(li===21){camCrane(t,li,V(off-2.2,5.2,7.2),V(off-1.2,4.2,5.2),V(off+0.9,1.2,-4.6),V(off+1.1,1.3,-4.9))}
   else if(li===15){camSnap(t,li,V(off-5.7,2.9,4.7),V(off-5.2,2.6,3.9),V(off-1.9,0.8,-3.9),V(off-1.85,0.85,-4.0))}
   else if(excursion)camSnap(t,li,V(off-mx*0.6,1.9,3.4),V(off-mx*0.9,1.7,2.6),V(off-mx*2.2,1.3,-3.6),V(off-mx*2.3,1.25,-3.8));
