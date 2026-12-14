@@ -360,15 +360,15 @@ const setA=new THREE.Group();scene.add(setA);
 {euroForest(setA,'beech');
  lynx(setA,1.55,-3.95,1.35,-1.25,'grey','stand',0);
  lynx(setA,-5.2,-6.4,0.95,1.2,'reddish','walk',0);
- lynx(setA,6.0,-6.8,0.9,-1.1,'pale','sit',0);
+ lynx(setA,6.0,-6.8,0.9,-1.1,'yellowish','sit',0);
  warren(setA,4.9,-3.2,1.1);rabbit(setA,4.2,-2.7,1.15,-0.7);rabbit(setA,5.6,-3.6,0.95,0.9);rabbit(setA,-4.4,-3.4,1.0,1.1);cameraTrap(setA,-3.2,-4.4,0.5);cameraTrap(setA,4.6,-5.4,-0.6);
  board('ONE MENU MIRACLE?!',-6.9,5.4,-4.2,0.18,0.82,setA,'IBERIAN LYNX');
  board('LINCE IBERICO',7.0,5.4,-4.2,-0.18,0.92,setA,'SIERRA MORENA SCRUB');
  board('RABBITS = LIFE',0,8.2,-11.0,0,0.95,setA,'ONE A DAY - MOTHER THREE')}
 // SET B x+40 Alpine conifer snow
 const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
-{euroForest(setB,'alpine');
- lynx(setB,-2.0,-3.9,1.4,-1.05,'pale','stand',0);
+{euroForest(setB,'beech');
+ lynx(setB,-2.0,-3.9,1.4,-1.05,'yellowish','stand',0);
  lynx(setB,4.6,-5.6,1.05,1.2,'grey','walk',0);
  lynx(setB,-5.8,-6.6,0.9,-1.1,'reddish','stand',0);
  warren(setB,-4.8,-3.3,1.0);rabbit(setB,-4.1,-2.8,1.1,0.8);rabbit(setB,5.2,-3.8,0.95,-1.0);cameraTrap(setB,2.8,-4.6,-0.5);
@@ -389,7 +389,7 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 {euroForest(setD,'beech');
  lynx(setD,2.2,-4.4,1.2,-1.15,'grey','stand',0);
- lynx(setD,-4.9,-6.2,0.95,1.2,'pale','walk',0);
+ lynx(setD,-4.9,-6.2,0.95,1.2,'yellowish','walk',0);
  warren(setD,-4.7,-3.2,1.0);rabbit(setD,-4.0,-2.7,1.05,0.9);alpineHut(setD,5.8,-6.4,-0.4);cameraTrap(setD,-2.4,-3.2,0.5);
  const mapTex=canvasTex(640,768,(g,w,h)=>{g.fillStyle='#2a6e9e';g.fillRect(0,0,w,h);
   g.fillStyle='#7a9a52';
