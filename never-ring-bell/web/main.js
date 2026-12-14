@@ -632,29 +632,7 @@ function buildSquare() {
   const g = setGroup('square'); townBase(g, 370, 'BELLMERE');
   shopBuilding(g, -5.2, -3.8, 5.2, 5.4, '#f6e3ec', ['NEVER RING!'], '#b8285c', '#e2453c', { seed: 71, hue: 330, doorCol: '#b8285c' });
   shopBuilding(g, 5.4, -3.9, 5.0, 5.2, '#e2f0dc', ['BAKERY'], '#3f7a3a', '#4f9a5c', { seed: 93, hue: 100 });
-  // bunga matahari raksasa: tumbuh di shot tree, jadi payung teduh di shade
-  giantSun = grp(g, 0.4, 0, -2.2);
-  const stem = add(cyl(0.14, 0.24, 5.6, 12), toon({ color: '#3f7a3a' }), 0, 2.8, 0, giantSun);
-  for (const sd of [-1, 1]) { const leaf = add(sph(0.85, 14, 10), M.leaf, sd * 0.95, 1.7 + (sd > 0 ? 0.9 : 0), 0.1, giantSun);
-    leaf.scale.set(1.6, 0.32, 0.75); leaf.rotation.z = sd * 0.42; }
-  const head = grp(giantSun, 0, 5.85, 0.25); head.rotation.x = 0.32;
-  for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2;
-    const p = add(sph(0.52, 12, 9), pbr({ color: '#f7c948', roughness: 0.55 }), Math.cos(a) * 1.28, Math.sin(a) * 1.28, 0, head);
-    p.scale.set(1.45, 0.5, 0.22); p.rotation.z = a; }
-  const disc = add(cyl(1.05, 1.05, 0.3, 26), pbr({ color: '#6a4520', roughness: 0.85 }), 0, 0, 0.05, head);
-  disc.rotation.x = Math.PI / 2;
-  const r = P.rng(371);
-  for (let i = 0; i < 46; i++) { const a = r() * Math.PI * 2, rr = Math.sqrt(r()) * 0.92;
-    add(sph(0.075, 8, 6), toon({ color: i % 2 ? '#4a2f16' : '#8a5f2e' }),
-      Math.cos(a) * rr, Math.sin(a) * rr, 0.22, head, { cast: false }); }
-  giantSun.scale.setScalar(0.02);
-  anim((W2, f) => {
-    let s = 0.02;
-    if (W2.shot === 'tree') s = 0.02 + 0.98 * smooth(Math.min(1, W2.lt / 2.6));
-    else if (W2.shot === 'shade') s = 1;
-    giantSun.scale.setScalar(Math.max(0.02, s));
-    giantSun.rotation.z = Math.sin(f * 0.018) * 0.02;
-  });
+  giantTurtle(g); bellTower(g, -7.2, -4.6, 0.66);
   sign(g, ['BELLMERE','EST. 1726'], 3.4, 1.15, -3.2, 2.0, -0.7, { bg: '#fdfaf2', fg: '#8a5a1e', border: '#8a5a1e' });
   bucket(g, 3.1, 0.9); bucket(g, -4.3, 0.7, ['#f2c14e', '#ffffff']);
   for (const bx of [-2.2, 2.4]) { add(box(1.9, 0.09, 0.55), M.wood, bx, 0.52, 1.9, g);
