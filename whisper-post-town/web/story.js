@@ -73,7 +73,7 @@ function camRaw(S, f) {
 }
 export const camAt = (f) => {
   const S = shotAt(f), i = SHOTS.indexOf(S), c = camRaw(S, f);
-  const TRANS = 12;
+  const TRANS = 9;
   if (i > 0 && f - S.a < TRANS) {
     // Exposure-matched whip (repair 15 Des): arc rendah 1,6 (dulu 7,5 -> frame langit/void
     // luma 198, jump >40 di dtk 17/35/93), fov/roll bump kecil, look diturunkan ke bangunan/
@@ -81,10 +81,14 @@ export const camAt = (f) => {
     const p = camRaw(SHOTS[i - 1], SHOTS[i - 1].b), t = smooth((f - S.a + 1) / TRANS);
     const arcPos = lerp3(p.pos, c.pos, t); arcPos[1] += Math.sin(t * Math.PI) * 1.6;
     const look = lerp3(p.look, c.look, t); look[1] -= Math.sin(t * Math.PI) * 0.35;
+    // dip plateau berbasis u mentah (probe 49390208993: dip sin terlalu sempit, void terang
+    // lolos di awal/akhir transisi luma 182-207). Naik 18% pertama, tahan, turun 18% terakhir.
+    const u = (f - S.a + 1) / TRANS;
+    const dr = clamp(Math.min(u / 0.18, (1 - u) / 0.18, 1));
     return { pos: arcPos, look,
       fov: lerp(p.fov, c.fov, t) + Math.sin(t * Math.PI) * 6, roll: lerp(p.roll, c.roll, t) + Math.sin(t * Math.PI) * 3,
       shadowAt: lerp3(p.shadowAt, c.shadowAt, t), whip: Math.sin(t * Math.PI),
-      dip: Math.pow(Math.sin(t * Math.PI), 1.5), transT: t, prevLight: SHOTS[i - 1].light };
+      dip: dr * dr * (3 - 2 * dr), transT: t, prevLight: SHOTS[i - 1].light };
   }
   return c;
 };

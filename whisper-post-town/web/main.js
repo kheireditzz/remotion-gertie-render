@@ -1130,7 +1130,7 @@ window.renderFrame = (f) => {
   const L = (C.transT !== undefined && C.prevLight && LIGHTS[C.prevLight])
     ? blendLight(LIGHTS[C.prevLight], LIGHTS[S.light], C.transT) : lightFor(S);
   applyLight(L);
-  inkU.dipAmt.value = (C.dip || 0) * 0.88;
+  inkU.dipAmt.value = (C.dip || 0) * 0.94;
   inkU.exposure.value = GRADE.exposure * (1 - 0.18 * (C.dip || 0));
   camera.position.set(...C.pos); camera.up.set(0, 1, 0); camera.lookAt(...C.look); camera.rotateZ(rx(C.roll || 0));
   camera.fov = C.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
