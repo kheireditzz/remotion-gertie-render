@@ -143,6 +143,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 
+
 // ===== Video 298 sets ref ref-photos/: kucing hutan Afrika profil stocky, kepala kecil muzzle besar,
 // telinga kecil bulat, kaki panjang paw besar, ekor pendek ujung hitam, perut putih bintik gelap, fase merah vs abu =====
 const texGrassW=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#8f7f3f';g.fillRect(0,0,w,h);
@@ -200,7 +201,7 @@ const MM={fur:mat('#ffffff',0.95,0,texFur),gold:mat('#c8ab72',0.95),goldD:mat('#
 const swimmers=[],bubbles=[],snowflakes=[],TARHEADS=[],LEAPERS=[],HOPPERS=[];let glowLayer=null;
 function limbTube(parent,pts,r,material){const curve=new THREE.CatmullRomCurve3(pts.map(p=>V(...p)));
  const m=mesh(new THREE.TubeGeometry(curve,16,r,7),material,0,0,0,parent);return m}
-const COATS={wild:[MM.cinnamon,MM.goldD,MM.goldL],grey:[MM.grey,MM.greyD,MM.cream],
+const COATS={wild:[MM.gold,MM.goldD,MM.goldL],grey:[MM.grey,MM.greyD,MM.cream],
  black:[MM.black,MM.dark,MM.greyD],hybrid:[MM.spotted,MM.goldD,MM.cream]};
 function goldencat(parent,x,z,s=1,ry=0,coat='wild',pose='stand',y=0){
  const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);g.rotation.y=ry;parent.add(g);
@@ -339,7 +340,7 @@ const setA=new THREE.Group();scene.add(setA);
 // SET B x+40 bamboo/montane mist: fase abu+hitam+spotted
 const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 {jungle(setB,'montane');
- goldencat(setB,-2.0,-3.9,1.4,-1.05,'black','stand',0);
+ goldencat(setB,-2.0,-3.9,1.4,-1.05,'grey','stand',0);
  goldencat(setB,4.6,-5.6,1.05,1.2,'hybrid','walk',0);
  goldencat(setB,-5.8,-6.6,0.9,-1.1,'grey','stand',0);
  cameraTrap(setB,2.8,-4.6,-0.5);
@@ -360,7 +361,7 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 {jungle(setD,'trail');
  goldencat(setD,2.2,-4.4,1.2,-1.15,'wild','stand',0);
- goldencat(setD,-4.9,-6.2,0.95,1.2,'black','walk',0);
+ goldencat(setD,-4.9,-6.2,0.95,1.2,'grey','walk',0);
  rangerPost(setD,5.8,-6.4,-0.4);cameraTrap(setD,-2.4,-3.2,0.5);
  const mapTex=canvasTex(640,768,(g,w,h)=>{g.fillStyle='#2a6e9e';g.fillRect(0,0,w,h);
   g.fillStyle='#7a9a52';
