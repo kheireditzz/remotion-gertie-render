@@ -19,12 +19,12 @@ const blinkAt = (f, seed) => { const per = 41 + (seed * 17) % 29, ph = (f + seed
 
 // ---------- lights ----------
 export const LIGHTS = {
-  day:    { az: 135, el: 48, sky: '#c4d6f2', ground: '#8a8262', hemi: 1.12, sun: '#fff1dc', sunI: 2.45, fog: '#cadcf0', fogNear: 55, fogFar: 420, skyTop: '#3f80d4', skyHor: '#c3daf2', sat: 1.1, vig: 0.2, shadowExt: 15, rimI: 0.9, bounceI: 0.4 },
-  golden: { az: 25, el: 20, sky: '#b8a8d8', ground: '#7a5c48', hemi: 1.02, sun: '#ffb46c', sunI: 2.7, fog: '#f0c49c', fogNear: 50, fogFar: 400, skyTop: '#6f7fc0', skyHor: '#ffc98e', sunDisc: '#fff0c8', sunSize: 0.0035, sat: 1.12, vig: 0.24, shadowExt: 15, rimI: 1.0, bounceI: 0.45 },
-  indoor: { az: 120, el: 55, sky: '#ffe6c4', ground: '#8a6a4e', hemi: 1.18, sun: '#ffe2b8', sunI: 2.1, fog: '#e8d8bc', fogNear: 30, fogFar: 220, skyTop: '#8a6a4e', skyHor: '#e8d0a8', sat: 1.08, vig: 0.26, shadowExt: 11, rimI: 0.7, bounceI: 0.55 },
-  night:  { az: 200, el: 38, sky: '#5a6aa8', ground: '#3c3450', hemi: 0.95, sun: '#b8c8ff', sunI: 1.7, fog: '#3a4470', fogNear: 35, fogFar: 300, skyTop: '#1c2450', skyHor: '#5a5a94', sat: 1.14, vig: 0.3, shadowExt: 14, rimI: 1.3, rim: '#ff9ad5', bounceI: 0.35, bounce: '#ff8a5c' },
-  stage:  { az: 160, el: 60, sky: '#8a7ac8', ground: '#4a3a5c', hemi: 1.0, sun: '#ffd9f2', sunI: 2.2, fog: '#2e2450', fogNear: 30, fogFar: 260, skyTop: '#241a4a', skyHor: '#6a4a94', sat: 1.16, vig: 0.3, shadowExt: 14, rimI: 1.5, rim: '#7ce8ff', bounceI: 0.4, bounce: '#ff9a6c' },
-  snow:   { az: 130, el: 42, sky: '#d8e8f8', ground: '#c8d4e4', hemi: 1.22, sun: '#fff4e0', sunI: 2.5, fog: '#dceaf6', fogNear: 45, fogFar: 380, skyTop: '#4a90d8', skyHor: '#d8ecfa', sat: 1.06, vig: 0.18, shadowExt: 16, rimI: 0.9, bounceI: 0.5 },
+  day:    { az: 135, el: 48, sky: '#c4d6f2', ground: '#8a8262', hemi: 0.98, sun: '#fff1dc', sunI: 2.2, fog: '#cadcf0', fogNear: 55, fogFar: 420, skyTop: '#3f80d4', skyHor: '#c3daf2', sat: 1.1, vig: 0.2, shadowExt: 15, rimI: 0.9, bounceI: 0.4 },
+  golden: { az: 25, el: 20, sky: '#b8a8d8', ground: '#7a5c48', hemi: 0.92, sun: '#ffb46c', sunI: 2.45, fog: '#f0c49c', fogNear: 50, fogFar: 400, skyTop: '#6f7fc0', skyHor: '#ffc98e', sunDisc: '#fff0c8', sunSize: 0.0035, sat: 1.12, vig: 0.24, shadowExt: 15, rimI: 1.0, bounceI: 0.45 },
+  indoor: { az: 120, el: 55, sky: '#ffe6c4', ground: '#8a6a4e', hemi: 1.02, sun: '#ffe2b8', sunI: 1.95, fog: '#e8d8bc', fogNear: 30, fogFar: 220, skyTop: '#8a6a4e', skyHor: '#e8d0a8', sat: 1.08, vig: 0.26, shadowExt: 11, rimI: 0.7, bounceI: 0.55 },
+  night:  { az: 200, el: 38, sky: '#5a6aa8', ground: '#3c3450', hemi: 1.08, sun: '#b8c8ff', sunI: 1.85, fog: '#3a4470', fogNear: 35, fogFar: 300, skyTop: '#1c2450', skyHor: '#5a5a94', sat: 1.14, vig: 0.3, shadowExt: 14, rimI: 1.3, rim: '#ff9ad5', bounceI: 0.35, bounce: '#ff8a5c' },
+  stage:  { az: 160, el: 60, sky: '#8a7ac8', ground: '#4a3a5c', hemi: 1.3, sun: '#ffd9f2', sunI: 2.55, fog: '#2e2450', fogNear: 30, fogFar: 260, skyTop: '#241a4a', skyHor: '#6a4a94', sat: 1.16, vig: 0.3, shadowExt: 14, rimI: 1.5, rim: '#7ce8ff', bounceI: 0.4, bounce: '#ff9a6c' },
+  snow:   { az: 130, el: 42, sky: '#d8e8f8', ground: '#c8d4e4', hemi: 1.02, sun: '#fff4e0', sunI: 2.15, fog: '#dceaf6', fogNear: 45, fogFar: 380, skyTop: '#4a90d8', skyHor: '#d8ecfa', sat: 1.06, vig: 0.18, shadowExt: 16, rimI: 0.9, bounceI: 0.5 },
 };
 export const lightFor = (S) => ({ ...LIGHTS[S.light] });
 
@@ -32,47 +32,47 @@ export const lightFor = (S) => ({ ...LIGHTS[S.light] });
 // a,b detik (dari timing voice asli). focus: [dx, fy, dz] relatif set. cam: r/ang(deg)/h/fov [dari,ke]
 const SH = (id, a, b, set, light, focus, cam, extra = {}) => ({ id, a: Math.round(a * FPS), b: Math.round(b * FPS) - 1, set, light, focus, cam, ...extra });
 export const SHOTS = [
-  SH('hook',     0.00, 1.90, 'kipling',   'day',    [-0.15, 1.32, 0],    { r: [4.55, 4.9], ang: [-16, 7],   h: [1.75, 1.55], fov: [41, 43] }, { dof: 7 }),
+  SH('hook',     0.00, 1.90, 'kipling',   'day',    [-0.1, 1.35, 1.9],   { r: [4.35, 4.75], ang: [-16, 7],   h: [1.75, 1.55], fov: [41, 43] }, { dof: 7 }),
   SH('crumb',    1.90, 4.10, 'apartment', 'indoor', [0.1, 1.42, 0],      { r: [3.1, 2.75], ang: [14, -6],  h: [1.7, 1.6],   fov: [40, 38] }, { dof: 10 }),
-  SH('icons',    4.10, 5.64, 'apartment', 'indoor', [0, 1.5, -0.4],      { r: [7.6, 6.6],  ang: [-20, 12], h: [2.5, 2.1],   fov: [46, 44] }, { dof: 4 }),
-  SH('desk',     5.64, 7.60, 'apartment', 'indoor', [-0.2, 1.25, -0.5],  { r: [5.6, 4.4],  ang: [26, 12],  h: [2.1, 1.8],   fov: [44, 42] }, { dof: 7 }),
-  SH('map',      7.60, 9.44, 'apartment', 'indoor', [0.55, 1.45, -1.5],  { r: [4.6, 3.6],  ang: [-24, -8], h: [1.95, 1.75], fov: [43, 41] }, { dof: 8 }),
-  SH('because',  9.44, 11.84,'apartment', 'indoor', [0, 1.3, 0],         { r: [6.4, 5.7],  ang: [-14, 10], h: [1.35, 1.7],  fov: [43, 42] }, { dof: 6 }),
+  SH('icons',    4.10, 5.64, 'apartment', 'indoor', [0, 1.62, -0.4],     { r: [8.6, 7.6],  ang: [-20, 12], h: [2.5, 2.1],   fov: [46, 44] }, { dof: 4 }),
+  SH('desk',     5.64, 7.60, 'apartment', 'indoor', [0.1, 1.3, -0.6],    { r: [6.8, 5.8],  ang: [26, 12],  h: [2.1, 1.8],   fov: [44, 42] }, { dof: 7 }),
+  SH('map',      7.60, 9.44, 'apartment', 'indoor', [0.4, 1.55, -1.2],   { r: [6.4, 5.4],  ang: [-24, -8], h: [1.95, 1.75], fov: [43, 41] }, { dof: 8 }),
+  SH('because',  9.44, 11.84,'apartment', 'indoor', [0, 1.32, 0],        { r: [7.2, 6.4],  ang: [-14, 10], h: [1.35, 1.7],  fov: [43, 42] }, { dof: 6 }),
   SH('supplies',11.84, 13.40,'apartment', 'indoor', [0.15, 1.45, 0],     { r: [2.9, 2.6],  ang: [-12, 8],  h: [1.65, 1.58], fov: [39, 37] }, { dof: 11 }),
-  SH('fishpen', 13.40, 15.80,'vancouver', 'day',    [0, 1.28, 0],        { r: [7.4, 6.5],  ang: [18, -10], h: [1.9, 1.65],  fov: [45, 43] }, { dof: 5 }),
-  SH('knob',    15.80, 18.80,'workshop',  'indoor', [0, 1.3, 0],         { r: [6.2, 5.0],  ang: [-22, 6],  h: [2.0, 1.7],   fov: [44, 42] }, { dof: 7 }),
-  SH('knobjoke',18.80, 20.40,'workshop',  'indoor', [0.2, 1.4, 0],       { r: [4.4, 3.9],  ang: [16, -4],  h: [1.75, 1.62], fov: [42, 40] }, { dof: 9 }),
-  SH('stove',   20.40, 23.10,'campsite',  'golden', [0, 1.15, 0],        { r: [7.0, 5.9],  ang: [-26, 8],  h: [2.2, 1.7],   fov: [45, 43] }, { dof: 5 }),
-  SH('generator',23.10,25.30,'driveway',  'day',    [0, 1.05, 0],        { r: [6.6, 5.4],  ang: [24, -8],  h: [1.15, 1.6],  fov: [44, 42] }, { dof: 6 }),
+  SH('fishpen', 13.40, 15.80,'vancouver', 'day',    [0.1, 1.3, 0],       { r: [8.0, 7.1],  ang: [18, -10], h: [1.9, 1.65],  fov: [45, 43] }, { dof: 5 }),
+  SH('knob',    15.80, 18.80,'workshop',  'indoor', [0, 1.32, 0],        { r: [7.0, 6.0],  ang: [-22, 6],  h: [2.0, 1.7],   fov: [44, 42] }, { dof: 7 }),
+  SH('knobjoke',18.80, 20.40,'workshop',  'indoor', [0.1, 1.4, 0],       { r: [5.4, 4.8],  ang: [16, -4],  h: [1.75, 1.62], fov: [42, 40] }, { dof: 9 }),
+  SH('stove',   20.40, 23.10,'campsite',  'golden', [0, 1.22, -0.3],     { r: [7.6, 6.5],  ang: [-26, 8],  h: [2.2, 1.7],   fov: [45, 43] }, { dof: 5 }),
+  SH('generator',23.10,25.30,'driveway',  'day',    [0, 1.18, -0.3],     { r: [7.8, 6.6],  ang: [24, -8],  h: [1.15, 1.6],  fov: [44, 42] }, { dof: 6 }),
   SH('bigger',  25.30, 26.83,'driveway',  'day',    [0.85, 1.45, 0.4],   { r: [3.4, 2.7],  ang: [-10, 4],  h: [1.7, 1.62],  fov: [46, 36] }, { dof: 10 }),
   SH('neon',    26.83, 29.83,'queens',    'night',  [0, 1.5, -0.6],      { r: [8.2, 6.8],  ang: [-18, 12], h: [2.4, 1.9],   fov: [46, 44] }, { dof: 5 }),
-  SH('snowmobile',29.83,31.73,'snowfield','snow',   [0, 1.25, 0],        { r: [8.6, 7.4],  ang: [30, -14], h: [2.3, 1.9],   fov: [46, 44] }, { dof: 4 }),
-  SH('slip',    31.73, 33.33,'snowfield', 'snow',   [0.7, 1.2, 0.6],     { r: [5.2, 4.6],  ang: [-16, 6],  h: [1.9, 1.6],   fov: [43, 41], roll: [0, -4] }, { dof: 7 }),
+  SH('snowmobile',29.83,31.73,'snowfield','snow',   [-0.2, 1.25, 0],     { r: [7.4, 6.4],  ang: [30, -14], h: [2.3, 1.9],   fov: [46, 44] }, { dof: 4 }),
+  SH('slip',    31.73, 33.33,'snowfield', 'snow',   [0, 1.2, 0.6],       { r: [6.2, 5.5],  ang: [-16, 6],  h: [1.9, 1.6],   fov: [43, 41], roll: [0, -4] }, { dof: 7 }),
   SH('faces',   33.33, 35.73,'vancouver', 'golden', [0, 1.35, 0],        { r: [9.4, 8.2],  ang: [-24, 16], h: [2.6, 2.1],   fov: [47, 45] }, { dof: 3 }),
-  SH('yahk',    35.73, 38.43,'yahk',      'day',    [0, 1.5, -0.8],      { r: [11.5, 9.6], ang: [-20, 10], h: [4.6, 3.2],   fov: [48, 46] }, { dof: 2 }),
-  SH('van',     38.43, 40.85,'yahk',      'day',    [0.4, 1.45, 0],      { r: [9.8, 8.4],  ang: [26, 4],   h: [2.6, 2.1],   fov: [46, 44] }, { dof: 3 }),
-  SH('studio',  40.85, 42.75,'studio',    'stage',  [0, 1.3, -0.4],      { r: [6.8, 5.6],  ang: [-20, 8],  h: [2.1, 1.75],  fov: [44, 42] }, { dof: 6 }),
+  SH('yahk',    35.73, 38.43,'yahk',      'day',    [-0.4, 1.55, -0.6],  { r: [10.8, 9.2], ang: [-20, 10], h: [4.6, 3.2],   fov: [48, 46] }, { dof: 2 }),
+  SH('van',     38.43, 40.85,'yahk',      'day',    [0.2, 1.5, 0.2],     { r: [10.8, 9.4],  ang: [26, 4],   h: [2.6, 2.1],   fov: [46, 44] }, { dof: 3 }),
+  SH('studio',  40.85, 42.75,'studio',    'stage',  [0, 1.32, -0.4],     { r: [7.6, 6.5],  ang: [-20, 8],  h: [2.1, 1.75],  fov: [44, 42] }, { dof: 6 }),
   SH('record',  42.75, 44.65,'studio',    'stage',  [0.8, 1.45, 0.3],    { r: [3.3, 2.65], ang: [12, -5],  h: [1.72, 1.62], fov: [44, 36] }, { dof: 10 }),
-  SH('phoenix', 44.65, 47.85,'phoenix',   'golden', [0, 1.4, -0.6],      { r: [8.8, 7.2],  ang: [-28, 14], h: [2.7, 2.0],   fov: [46, 44] }, { dof: 4 }),
-  SH('stage',   47.85, 50.25,'stage',     'stage',  [0, 1.7, -1.2],      { r: [10.5, 8.8], ang: [16, -12], h: [1.5, 2.2],   fov: [47, 45] }, { dof: 3 }),
-  SH('giantclip',50.25,52.45,'stage',     'stage',  [0, 1.75, -0.8],     { r: [9.2, 7.8],  ang: [-14, 10], h: [2.3, 2.0],   fov: [46, 44] }, { dof: 4 }),
+  SH('phoenix', 44.65, 47.85,'phoenix',   'golden', [0.1, 1.5, -0.6],    { r: [9.6, 8.1],  ang: [-28, 14], h: [2.7, 2.0],   fov: [46, 44] }, { dof: 4 }),
+  SH('stage',   47.85, 50.25,'stage',     'stage',  [0.2, 1.8, -1.2],    { r: [8.4, 7.4], ang: [16, -12], h: [1.5, 2.2],   fov: [47, 45] }, { dof: 3 }),
+  SH('giantclip',50.25,52.45,'stage',     'stage',  [0.2, 1.8, -0.8],    { r: [8.2, 7.2],  ang: [-14, 10], h: [2.3, 2.0],   fov: [46, 44] }, { dof: 4 }),
   SH('nailbite',52.45, 54.35,'stage',     'stage',  [1.9, 1.42, 1.6],    { r: [3.2, 2.8],  ang: [-12, 5],  h: [1.7, 1.62],  fov: [40, 38] }, { dof: 10 }),
-  SH('globe',   54.35, 56.62,'director',  'indoor', [0, 1.32, 0],        { r: [5.4, 4.3],  ang: [20, -6],  h: [1.95, 1.7],  fov: [43, 41] }, { dof: 8 }),
-  SH('fall',    56.62, 58.82,'director',  'indoor', [0.75, 1.25, 0.4],   { r: [6.0, 5.2],  ang: [-18, 8],  h: [2.0, 1.7],   fov: [44, 42] }, { dof: 6 }),
-  SH('director',58.82, 60.72,'director',  'indoor', [0, 1.35, -0.6],     { r: [7.8, 6.6],  ang: [22, -10], h: [2.4, 2.0],   fov: [45, 43] }, { dof: 5 }),
-  SH('film',    60.72, 62.93,'director',  'golden', [0, 1.35, 0.8],      { r: [7.2, 6.0],  ang: [-24, 6],  h: [2.2, 1.85],  fov: [45, 43] }, { dof: 5 }),
-  SH('value',   62.93, 64.83,'kipling',   'day',    [-0.3, 1.45, 1.2],   { r: [5.8, 4.7],  ang: [18, -8],  h: [2.0, 1.75],  fov: [43, 41] }, { dof: 7 }),
-  SH('snack',   64.83, 68.33,'cafeteria', 'indoor', [0, 1.2, 0],         { r: [7.6, 6.4],  ang: [-20, 12], h: [2.3, 1.9],   fov: [45, 43] }, { dof: 5 }),
-  SH('chain',   68.33, 71.63,'kipling',   'golden', [0, 1.35, 1.6],      { r: [11.0, 9.4], ang: [24, -16], h: [3.0, 2.4],   fov: [47, 45] }, { dof: 3 }),
-  SH('treasure',71.63, 73.53,'kipling',   'golden', [0.55, 1.38, 1.4],   { r: [4.8, 4.15], ang: [-14, 7],  h: [1.8, 1.66],  fov: [42, 40] }, { dof: 8 }),
-  SH('stories', 73.53, 76.73,'kipling',   'golden', [0, 1.5, 1.2],       { r: [8.6, 7.0],  ang: [-30, 18], h: [2.8, 2.2],   fov: [46, 44] }, { dof: 4 }),
-  SH('phone',   76.73, 78.63,'apartment', 'indoor', [-0.3, 1.3, -0.4],   { r: [5.4, 4.2],  ang: [22, 6],   h: [2.0, 1.72],  fov: [43, 41] }, { dof: 8 }),
-  SH('mayor',   78.63, 81.41,'kipling',   'day',    [0, 1.6, 0.6],       { r: [10.8, 8.6], ang: [-16, 10], h: [4.8, 2.6],   fov: [47, 45] }, { dof: 3 }),
-  SH('roof',    81.41, 83.61,'kipling',   'day',    [0.7, 2.2, 0.8],     { r: [6.4, 5.6],  ang: [14, -6],  h: [1.5, 2.6],   fov: [44, 42] }, { dof: 5 }),
-  SH('calendar',83.61, 86.30,'kipling',   'day',    [0, 1.55, 1.0],      { r: [7.4, 6.2],  ang: [-20, 8],  h: [2.3, 2.0],   fov: [45, 43] }, { dof: 5 }),
-  SH('porch',   86.30, 87.91,'kipling',   'golden', [0, 1.45, 0.8],      { r: [8.8, 7.9],  ang: [12, -6],  h: [2.2, 2.0],   fov: [45, 44] }, { dof: 4 }),
-  SH('elbow',   87.91, 89.77,'kipling',   'golden', [0.35, 1.38, 1.2],   { r: [5.6, 4.9],  ang: [-16, 6],  h: [1.85, 1.7],  fov: [43, 41] }, { dof: 7 }),
-  SH('callback',89.77, 94.33,'kipling',   'golden', [-0.15, 1.34, 0.6],  { r: [5.4, 4.35], ang: [14, -7],  h: [1.85, 1.58], fov: [43, 41] }, { dof: 7 }),
+  SH('globe',   54.35, 56.62,'director',  'indoor', [0.1, 1.35, 0],      { r: [6.2, 5.2],  ang: [20, -6],  h: [1.95, 1.7],  fov: [43, 41] }, { dof: 8 }),
+  SH('fall',    56.62, 58.82,'director',  'indoor', [0, 1.28, 0.4],      { r: [7.0, 6.2],  ang: [-18, 8],  h: [2.0, 1.7],   fov: [44, 42] }, { dof: 6 }),
+  SH('director',58.82, 60.72,'director',  'indoor', [-0.1, 1.4, -0.6],   { r: [8.8, 7.6],  ang: [22, -10], h: [2.4, 2.0],   fov: [45, 43] }, { dof: 5 }),
+  SH('film',    60.72, 62.93,'director',  'golden', [0.1, 1.38, 0.6],    { r: [8.2, 7.0],  ang: [-24, 6],  h: [2.2, 1.85],  fov: [45, 43] }, { dof: 5 }),
+  SH('value',   62.93, 64.83,'kipling',   'day',    [-0.1, 1.42, 1.7],   { r: [6.8, 5.9],  ang: [18, -8],  h: [2.0, 1.75],  fov: [43, 41] }, { dof: 7 }),
+  SH('snack',   64.83, 68.33,'cafeteria', 'indoor', [0.2, 1.28, 0.3],    { r: [7.0, 6.1],  ang: [-20, 12], h: [2.3, 1.9],   fov: [45, 43] }, { dof: 5 }),
+  SH('chain',   68.33, 71.63,'kipling',   'golden', [0, 1.45, 1.9],      { r: [11.8, 10.2], ang: [24, -16], h: [3.0, 2.4],   fov: [47, 45] }, { dof: 3 }),
+  SH('treasure',71.63, 73.53,'kipling',   'golden', [0, 1.4, 1.9],       { r: [5.8, 5.1], ang: [-14, 7],  h: [1.8, 1.66],  fov: [42, 40] }, { dof: 8 }),
+  SH('stories', 73.53, 76.73,'kipling',   'golden', [0.2, 1.55, 1.7],    { r: [9.6, 8.2],  ang: [-30, 18], h: [2.8, 2.2],   fov: [46, 44] }, { dof: 4 }),
+  SH('phone',   76.73, 78.63,'apartment', 'indoor', [0, 1.35, -0.4],     { r: [6.4, 5.4],  ang: [22, 6],   h: [2.0, 1.72],  fov: [43, 41] }, { dof: 8 }),
+  SH('mayor',   78.63, 81.41,'kipling',   'day',    [0.2, 1.7, 1.0],     { r: [11.8, 9.8], ang: [-16, 10], h: [4.8, 2.6],   fov: [47, 45] }, { dof: 3 }),
+  SH('roof',    81.41, 83.61,'kipling',   'day',    [0, 2.3, 1.3],       { r: [7.8, 7.0],  ang: [14, -6],  h: [1.5, 2.6],   fov: [44, 42] }, { dof: 5 }),
+  SH('calendar',83.61, 86.30,'kipling',   'day',    [0.3, 1.62, 1.5],    { r: [8.4, 7.2],  ang: [-20, 8],  h: [2.3, 2.0],   fov: [45, 43] }, { dof: 5 }),
+  SH('porch',   86.30, 87.91,'kipling',   'golden', [0, 1.5, 1.5],       { r: [9.6, 8.7],  ang: [12, -6],  h: [2.2, 2.0],   fov: [45, 44] }, { dof: 4 }),
+  SH('elbow',   87.91, 89.77,'kipling',   'golden', [0.1, 1.4, 2.0],     { r: [6.6, 5.9],  ang: [-16, 6],  h: [1.85, 1.7],  fov: [43, 41] }, { dof: 7 }),
+  SH('callback',89.77, 94.33,'kipling',   'golden', [-0.1, 1.36, 1.9],   { r: [5.3, 4.55], ang: [14, -7],  h: [1.85, 1.58], fov: [43, 41] }, { dof: 7 }),
 ];
 export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
 const focusOf = (S) => [SETX[S.set] + S.focus[0], S.focus[1], S.focus[2]];
@@ -92,7 +92,8 @@ export const camAt = (f) => {
   const TRANS = 12; // whip-flight antar komposisi: transisi = gerakan kamera, hard cut 0
   if (i > 0 && f - S.a < TRANS) {
     const p = camRaw(SHOTS[i - 1], SHOTS[i - 1].b), t = smooth((f - S.a + 1) / TRANS);
-    return { pos: lerp3(p.pos, c.pos, t), look: lerp3(p.look, c.look, t),
+    const arcPos = lerp3(p.pos, c.pos, t); arcPos[1] += Math.sin(t * Math.PI) * 7.5;
+    return { pos: arcPos, look: lerp3(p.look, c.look, t),
       fov: lerp(p.fov, c.fov, t) + Math.sin(t * Math.PI) * 16, roll: lerp(p.roll, c.roll, t) + Math.sin(t * Math.PI) * 5,
       shadowAt: lerp3(p.shadowAt, c.shadowAt, t), whip: Math.sin(t * Math.PI) };
   }
@@ -131,7 +132,7 @@ function actor(T, f, outfit, who, set, dx, dz, o = {}) {
   const bob = o.bob ?? Math.abs(Math.sin(f * 0.09 + seed * 2.1)) * 0.018;
   const opts = { expr: o.expr || 'neutral', look: o.look ?? 0, L: o.L || 'hang', R: o.R || 'hang',
     headTilt: q(o.tilt ?? Math.sin(f * 0.05 + seed) * 2.2, 1), blink: o.blink ?? blinkAt(f, seed),
-    talk, pose: o.pose || 'stand', walk: o.walk, squash: o.squash || 0 };
+    talk, pose: o.pose || 'stand', walk: o.walk, squash: o.squash || 0, weight: 1.38 };
   const key = JSON.stringify([outfit, opts, o.flip || 0]);
   return { key, x: SETX[set] + dx, y: (o.ground ?? 0) + bob + (o.yOff || 0), z: dz, s: o.s || 1,
     ground: o.ground ?? 0, roll: o.roll || 0, order: o.order || 2, tint: o.tint,
@@ -148,8 +149,8 @@ function castAt(S, f) {
   const mayor = (dx, dz, o = {}) => A.push(['mayor', dx, dz, o]);
   const ex = (i, dx, dz, o = {}) => A.push(['ex' + i, dx, dz, o]);
   switch (S.id) {
-    case 'hook': kyle(-0.42, 0, { expr: 'grin', R: 'holdUp', L: gest(f, 'hang', 'point', 0.12), look: 0.2 });
-      skep(0.85, -0.55, { expr: 'shock', L: 'mouth', R: 'hang', s: 0.92, look: -0.5 }); break;
+    case 'hook': kyle(-0.5, 1.9, { expr: 'grin', R: 'holdUp', L: gest(f, 'hang', 'point', 0.12), look: 0.2 });
+      skep(0.95, 1.45, { expr: 'shock', L: 'mouth', R: 'hang', s: 0.92, look: -0.5 }); break;
     case 'crumb': skep(0.1, 0, { expr: 'laugh', L: gest(f, 'point', 'hang', 0.2), R: 'hip', tilt: -5 });
       kyle(-1.05, -0.7, { expr: 'smirk', R: 'holdUp', s: 0.9, look: 0.6 }); break;
     case 'icons': kyle(-0.72, 0.15, { expr: 'grin', R: 'up', L: 'point' });
@@ -178,14 +179,14 @@ function castAt(S, f) {
     case 'neon': kyle(-0.75, 0.3, { expr: 'grin', R: 'up', L: gest(f, 'wave', 'hang', 0.2), bob: Math.abs(Math.sin(f * 0.24)) * 0.06 });
       ex(7, 0.55, -0.15, { expr: 'laugh', L: 'up', R: 'up', bob: Math.abs(Math.sin(f * 0.26 + 1)) * 0.06 });
       ex(10, 1.5, -0.6, { expr: 'grin', R: 'wave', L: 'hip' }); break;
-    case 'snowmobile': { const mx = lerp(-2.6, 1.8, smooth(k));
-      kyle(mx, 0, { expr: 'grin', pose: 'sit', ground: 0.62, L: 'hold', R: 'hold', bob: Math.sin(f * 0.9) * 0.02 });
+    case 'snowmobile': { const mx = lerp(-2.2, 1.4, smooth(k));
+      kyle(mx, 0, { expr: 'grin', pose: 'sit', ground: 0.98, L: 'hold', R: 'hold', bob: Math.sin(f * 0.9) * 0.02 });
       ex(8, 2.6, -1.3, { expr: 'grin', R: 'wave', L: 'hang' });
       ex(3, -3.1, -1.5, { expr: 'smile', L: 'wave', R: 'hip' }); break; }
     case 'slip': { const fall = smooth(clamp((lt - 0.55) / 0.45));
-      skep(0.7, 0.6, { expr: fall > 0.4 ? 'shock' : 'smirk', L: fall > 0.4 ? 'up' : 'point', R: fall > 0.4 ? 'up' : 'hip',
+      skep(0.15, 1.05, { expr: fall > 0.4 ? 'shock' : 'smirk', L: fall > 0.4 ? 'up' : 'point', R: fall > 0.4 ? 'up' : 'hip',
         roll: fall * 0.5, yOff: -fall * 0.55, bob: 0 });
-      kyle(-0.85, -0.2, { expr: 'laugh', R: 'point', L: 'hip', look: 0.5 }); break; }
+      kyle(-1.15, 0.3, { expr: 'laugh', R: 'point', L: 'hip', look: 0.5 }); break; }
     case 'faces': kyle(0, 0.35, { expr: 'grin', R: 'holdUp', L: gest(f, 'wave', 'hang', 0.15) });
       ex(0, -1.7, -0.5, { expr: 'laugh', L: 'point', R: 'hip', look: 0.5 });
       ex(2, 1.7, -0.55, { expr: 'grin', R: 'wave', L: 'hold', look: -0.5 });
@@ -194,8 +195,8 @@ function castAt(S, f) {
     case 'yahk': kyle(-0.8, 0.2, { expr: 'grin', R: 'holdUp', L: 'point' });
       ex(11, 0.75, -0.15, { expr: 'smile', L: 'wave', R: 'hold', look: -0.4 });
       skep(1.95, -0.7, { expr: 'shock', L: 'mouth', s: 0.94 }); break;
-    case 'van': kyle(-0.6, 0.55, { expr: 'grin', R: gest(f, 'point', 'hold', 0.15), L: 'hip', look: 0.4 });
-      ex(4, 1.65, -0.3, { expr: 'smile', R: 'thumb', L: 'hang', look: -0.5 }); break;
+    case 'van': kyle(-1.7, 0.95, { expr: 'grin', R: gest(f, 'point', 'hold', 0.15), L: 'hip', look: 0.4 });
+      ex(4, 2.3, -0.1, { expr: 'smile', R: 'thumb', L: 'hang', look: -0.5 }); break;
     case 'studio': kyle(-0.7, 0.25, { expr: 'grin', R: 'holdUp', L: gest(f, 'hold', 'point', 0.2) });
       ex(9, 0.8, -0.25, { expr: 'smile', L: 'hold', R: 'thumb', look: -0.4 }); break;
     case 'record': skep(0.8, 0.3, { expr: 'shock', L: 'mouth', R: 'mouth', blink: 0 });
@@ -205,56 +206,56 @@ function castAt(S, f) {
       ex(0, 2.0, -0.9, { expr: 'grin', R: 'wave', s: 0.94 }); break;
     case 'stage': ex(5, 0.4, -1.7, { expr: 'grin', pose: 'stand', ground: 0.85, R: 'up', L: 'point', s: 1.05 });
       kyle(-1.5, 0.5, { expr: 'shock', L: 'mouth', R: 'hang', look: 0.5 });
-      ex(7, 1.9, 0.9, { expr: 'laugh', L: 'up', R: 'up', bob: Math.abs(Math.sin(f * 0.3)) * 0.07 });
-      ex(10, -2.7, 1.1, { expr: 'grin', R: 'wave', bob: Math.abs(Math.sin(f * 0.28 + 2)) * 0.07 }); break;
-    case 'giantclip': kyle(-0.35, -0.9, { expr: 'grin', ground: 0.85, R: 'up', L: 'up', bob: Math.abs(Math.sin(f * 0.2)) * 0.05 });
+      ex(7, 2.2, 1.5, { expr: 'laugh', L: 'up', R: 'up', bob: Math.abs(Math.sin(f * 0.3)) * 0.07 });
+      ex(10, -2.5, 1.5, { expr: 'grin', R: 'wave', bob: Math.abs(Math.sin(f * 0.28 + 2)) * 0.07 }); break;
+    case 'giantclip': kyle(0.15, -0.9, { expr: 'grin', ground: 0.85, R: 'up', L: 'up', bob: Math.abs(Math.sin(f * 0.2)) * 0.05 });
       ex(5, 1.35, -1.15, { expr: 'laugh', ground: 0.85, L: 'up', R: 'point', s: 1.05, look: -0.4 });
-      ex(7, 1.8, 1.2, { expr: 'laugh', L: 'up', R: 'up', bob: Math.abs(Math.sin(f * 0.32)) * 0.08 });
-      ex(0, -2.1, 1.3, { expr: 'grin', R: 'wave', bob: Math.abs(Math.sin(f * 0.3 + 1)) * 0.08 }); break;
+      ex(7, 2.1, 1.5, { expr: 'laugh', L: 'up', R: 'up', bob: Math.abs(Math.sin(f * 0.32)) * 0.08 });
+      ex(0, -2.3, 1.5, { expr: 'grin', R: 'wave', bob: Math.abs(Math.sin(f * 0.3 + 1)) * 0.08 }); break;
     case 'nailbite': skep(1.9, 1.6, { expr: 'nervous', L: 'mouth', R: 'cross', tilt: 5 });
       kyle(0.2, -0.6, { expr: 'grin', ground: 0.85, R: 'up', L: 'up', s: 0.92 }); break;
     case 'globe': kyle(-0.35, 0.15, { expr: 'smirk', R: 'holdUp', L: 'point', look: 0.3 });
       skep(0.95, -0.35, { expr: 'shock', L: 'mouth', R: 'point', look: -0.5 }); break;
     case 'fall': { const fall = smooth(clamp((lt - 0.7) / 0.5));
-      skep(0.75, 0.4, { expr: 'shock', L: 'up', R: 'up', roll: -fall * 1.15, yOff: -fall * 0.75, bob: 0, blink: 0 });
+      skep(0.6, 0.55, { expr: 'shock', L: 'up', R: 'up', roll: -fall * 1.15, yOff: -fall * 0.75, bob: 0, blink: 0 });
       kyle(-0.85, -0.1, { expr: 'grin', R: 'holdUp', L: 'hip', look: 0.5 }); break; }
     case 'director': ex(6, 0.55, -0.35, { expr: 'beam', L: 'hold', R: 'hold', look: -0.3 });
       kyle(-0.95, 0.25, { expr: 'grin', R: 'point', L: 'hip', look: 0.4 }); break;
     case 'film': kyle(-0.55, 0.8, { expr: 'grin', ground: 0, R: gest(f, 'point', 'wave', 0.14), L: 'hip' });
-      ex(6, 1.15, 0.35, { expr: 'smile', L: 'holdUp', R: 'point', look: -0.5 });
+      ex(6, 1.4, 0.2, { expr: 'smile', L: 'holdUp', R: 'point', look: -0.5 });
       ex(9, -1.95, 0.1, { expr: 'neutral', R: 'hold', L: 'hang', look: 0.5 }); break;
-    case 'value': kyle(-0.65, 1.2, { expr: 'smirk', R: 'point', L: 'hip', look: 0.3 });
-      skep(0.75, 0.85, { expr: 'think', L: 'chin', R: 'cross', look: -0.4 }); break;
-    case 'snack': A.push(['kid1', -0.75, 0.15, { expr: 'grin', R: 'holdUp', L: 'hang', look: 0.5 }]);
-      A.push(['kid2', 0.75, 0.1, { expr: 'laugh', L: 'holdUp', R: 'hang', look: -0.5 }]);
-      kyle(2.05, -0.7, { expr: 'smile', R: 'point', s: 0.95, look: -0.5 }); break;
+    case 'value': kyle(-0.7, 1.9, { expr: 'smirk', R: 'point', L: 'hip', look: 0.3 });
+      skep(0.8, 1.6, { expr: 'think', L: 'chin', R: 'cross', look: -0.4 }); break;
+    case 'snack': A.push(['kid1', -0.8, 0.55, { expr: 'grin', R: 'holdUp', L: 'hang', look: 0.5, s: 1.14 }]);
+      A.push(['kid2', 0.8, 0.5, { expr: 'laugh', L: 'holdUp', R: 'hang', look: -0.5, s: 1.14 }]);
+      kyle(2.1, -0.4, { expr: 'smile', R: 'point', s: 0.95, look: -0.5 }); break;
     case 'chain': { const people = [[-3.4, 'ex0'], [-2.3, 'ex2'], [-1.15, 'ex3'], [0, 'kyle'], [1.15, 'ex7'], [2.3, 'ex10'], [3.4, 'skep']];
       people.forEach(([dx, kind], i) => { const pass = Math.sin(f * 0.14 - i * 0.9) > 0.2;
-        A.push([kind, dx, 1.6 - Math.abs(i - 3) * 0.22, { expr: i === 3 ? 'grin' : 'smile', R: pass ? 'holdUp' : 'hang',
+        A.push([kind, dx, 2.2 - Math.abs(i - 3) * 0.22, { expr: i === 3 ? 'grin' : 'smile', R: pass ? 'holdUp' : 'hang',
           L: pass ? 'hang' : 'hold', bob: Math.abs(Math.sin(f * 0.18 + i)) * 0.04, s: 0.96 }]); }); break; }
-    case 'treasure': skep(0.55, 1.4, { expr: 'smile', R: 'holdUp', L: 'hold', look: -0.2 });
-      kyle(-0.75, 1.0, { expr: 'grin', L: 'hip', R: 'hang', look: 0.5 }); break;
-    case 'stories': kyle(-0.4, 1.2, { expr: 'grin', R: 'up', L: gest(f, 'wave', 'point', 0.16) });
-      ex(0, 1.35, 0.7, { expr: 'laugh', L: 'up', R: 'wave', bob: Math.abs(Math.sin(f * 0.26)) * 0.06 });
-      ex(2, -2.0, 0.6, { expr: 'grin', R: 'up', bob: Math.abs(Math.sin(f * 0.24 + 1)) * 0.06 });
-      skep(2.6, 0.2, { expr: 'smile', L: 'wave', s: 0.95 }); break;
+    case 'treasure': skep(0.6, 2.0, { expr: 'smile', R: 'holdUp', L: 'hold', look: -0.2 });
+      kyle(-0.8, 1.75, { expr: 'grin', L: 'hip', R: 'hang', look: 0.5 }); break;
+    case 'stories': kyle(-0.45, 2.0, { expr: 'grin', R: 'up', L: gest(f, 'wave', 'point', 0.16) });
+      ex(0, 1.4, 1.5, { expr: 'laugh', L: 'up', R: 'wave', bob: Math.abs(Math.sin(f * 0.26)) * 0.06 });
+      ex(2, -2.1, 1.4, { expr: 'grin', R: 'up', bob: Math.abs(Math.sin(f * 0.24 + 1)) * 0.06 });
+      skep(2.7, 1.0, { expr: 'smile', L: 'wave', s: 0.95 }); break;
     case 'phone': kyle(-0.5, 0.15, { expr: 'shock', R: 'mouth', L: 'point', look: 0.4, blink: 0 });
       skep(0.85, -0.3, { expr: 'think', L: 'chin', R: 'cross', look: -0.5 }); break;
-    case 'mayor': mayor(-0.85, 0.75, { expr: 'grin', R: 'holdUp', L: 'wave', look: 0.4 });
-      kyle(0.55, 0.85, { expr: 'shock', L: 'mouth', R: 'hang', look: -0.4, blink: 0 });
-      ex(0, -2.15, 0.2, { expr: 'laugh', R: 'wave', bob: Math.abs(Math.sin(f * 0.28)) * 0.06 });
-      ex(2, 1.95, 0.3, { expr: 'grin', L: 'up', R: 'up', bob: Math.abs(Math.sin(f * 0.3 + 1)) * 0.06 });
-      skep(3.05, -0.3, { expr: 'shock', L: 'mouth', s: 0.95 }); break;
-    case 'roof': skep(0.7, 0.85, { expr: 'shock', R: gest(f, 'point', 'up', 0.22), L: 'mouth', look: 0.2, blink: 0 });
-      kyle(-0.75, 0.6, { expr: 'grin', L: 'hip', R: 'thumb', look: 0.4 }); break;
-    case 'calendar': kyle(-0.8, 1.0, { expr: 'grin', R: 'point', L: 'hip', look: 0.4 });
-      skep(0.85, 0.85, { expr: 'shock', L: 'mouth', R: 'point', look: -0.4 }); break;
-    case 'porch': kyle(-0.62, 0.85, { expr: 'grin', R: 'wave', L: 'hip' });
-      skep(0.68, 0.8, { expr: 'smile', L: 'wave', R: 'hip', look: -0.3 }); break;
-    case 'elbow': skep(0.72, 1.2, { expr: 'smirk', L: gest(f, 'point', 'hold', 0.2), R: 'hip', look: -0.6, tilt: -4 });
-      kyle(-0.55, 1.15, { expr: 'grin', R: 'holdUp', L: 'hip', look: 0.4 }); break;
-    case 'callback': kyle(-0.42, 0.65, { expr: 'wink', R: 'holdUp', L: gest(f, 'hang', 'wave', 0.12), look: 0.1 });
-      skep(0.88, 0.25, { expr: 'laugh', L: 'up', R: 'up', s: 0.94, bob: Math.abs(Math.sin(f * 0.24)) * 0.06 }); break;
+    case 'mayor': mayor(-0.9, 1.7, { expr: 'grin', R: 'holdUp', L: 'wave', look: 0.4 });
+      kyle(0.6, 1.8, { expr: 'shock', L: 'mouth', R: 'hang', look: -0.4, blink: 0 });
+      ex(0, -2.3, 1.1, { expr: 'laugh', R: 'wave', bob: Math.abs(Math.sin(f * 0.28)) * 0.06 });
+      ex(2, 2.05, 1.2, { expr: 'grin', L: 'up', R: 'up', bob: Math.abs(Math.sin(f * 0.3 + 1)) * 0.06 });
+      skep(3.15, 0.5, { expr: 'shock', L: 'mouth', s: 0.95 }); break;
+    case 'roof': skep(0.75, 1.9, { expr: 'shock', R: gest(f, 'point', 'up', 0.22), L: 'mouth', look: 0.2, blink: 0 });
+      kyle(-0.8, 1.7, { expr: 'grin', L: 'hip', R: 'thumb', look: 0.4 }); break;
+    case 'calendar': kyle(-0.85, 1.9, { expr: 'grin', R: 'point', L: 'hip', look: 0.4 });
+      skep(0.9, 1.75, { expr: 'shock', L: 'mouth', R: 'point', look: -0.4 }); break;
+    case 'porch': kyle(-0.65, 1.9, { expr: 'grin', R: 'wave', L: 'hip' });
+      skep(0.72, 1.85, { expr: 'smile', L: 'wave', R: 'hip', look: -0.3 }); break;
+    case 'elbow': skep(0.75, 2.1, { expr: 'smirk', L: gest(f, 'point', 'hold', 0.2), R: 'hip', look: -0.6, tilt: -4 });
+      kyle(-0.6, 2.05, { expr: 'grin', R: 'holdUp', L: 'hip', look: 0.4 }); break;
+    case 'callback': kyle(-0.48, 1.9, { expr: 'wink', R: 'holdUp', L: gest(f, 'hang', 'wave', 0.12), look: 0.1 });
+      skep(0.95, 1.5, { expr: 'laugh', L: 'up', R: 'up', s: 0.94, bob: Math.abs(Math.sin(f * 0.24)) * 0.06 }); break;
     default: kyle(0, 0, { expr: 'grin', R: 'holdUp' });
   }
   return A;

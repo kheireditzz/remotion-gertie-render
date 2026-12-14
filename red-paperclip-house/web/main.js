@@ -14,7 +14,7 @@ renderer.setPixelRatio(1); renderer.setSize(W, H, false);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.NoToneMapping;
-const GRADE = { exposure: 1.02, acesMix: 0.72, warm: [1.045, 1.0, 0.94], bloom: 0.32, bloomThresh: 0.72, ao: 0.55 };
+const GRADE = { exposure: 0.94, acesMix: 0.72, warm: [1.045, 1.0, 0.94], bloom: 0.32, bloomThresh: 0.72, ao: 0.55 };
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(42, W / H, 0.08, 900);
 const rx = (a) => a * Math.PI / 180;
@@ -251,8 +251,8 @@ function interior(g, wallMat, floorMat, w = 17, hgt = 6.4) {
     add(box(1.65, 2.25, 0.06), emissive('#ffe9c0', 0.95), wx, 3.5, -4.38, g, { cast: false });
     add(box(0.07, 2.25, 0.08), M.woodD, wx, 3.5, -4.35, g, { cast: false });
     add(box(1.65, 0.07, 0.08), M.woodD, wx, 3.5, -4.35, g, { cast: false }); }
-  const rug = add(cyl(2.6, 2.6, 0.03, 28), toon({ color: '#a83a4a' }), 0, 0.015, 0.6, g, { cast: false }); rug.scale.z = 0.72;
-  add(cyl(2.15, 2.15, 0.035, 28), toon({ color: '#d8a84a' }), 0, 0.02, 0.6, g, { cast: false }).scale.z = 0.72; }
+  const rug = add(cyl(1.95, 1.95, 0.03, 28), toon({ color: '#b8564e' }), 0, 0.015, 0.6, g, { cast: false }); rug.scale.z = 0.72;
+  add(cyl(1.6, 1.6, 0.035, 28), toon({ color: '#e0c090' }), 0, 0.02, 0.6, g, { cast: false }).scale.z = 0.72; }
 function table(g, x, z, w = 2.2, d = 1.0, h = 0.82, mat = M.wood) {
   const t = grp(g, x, 0, z); add(tbox(w, 0.09, d, 1.2), mat, 0, h, 0, t);
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) add(box(0.09, h, 0.09), M.woodD, sx * (w / 2 - 0.12), h / 2, sz * (d / 2 - 0.12), t);
@@ -391,7 +391,7 @@ function buildKipling() {
   sign(g, ['MAIN ST'], 1.7, 0.45, -4.6, 2.6, 3.2, { bg: '#1e6a3e', fg: '#ffffff', border: '#ffffff' });
   add(cyl(0.04, 0.04, 2.6, 8), M.iron, -4.6, 1.3, 3.18, g);
   // kalender raksasa di porch (shot calendar)
-  const cal = grp(g, 2.45, 0, 0.9); cal.rotation.y = -0.28;
+  const cal = grp(g, 2.75, 0, 1.25); cal.rotation.y = -0.28;
   add(box(1.5, 1.9, 0.08), M.woodD, 0, 1.45, -0.05, cal);
   sign(cal, ['JULY', '12, 2006'], 1.34, 1.7, 0, 1.45, 0.01, { bg: '#fdfaf2', fg: '#b8282b', border: '#b8282b' });
   const page = grp(cal, 0, 2.38, 0.03); add(box(1.34, 1.7, 0.02), M.paper, 0, -0.85, 0, page, { cast: false });
@@ -450,14 +450,14 @@ function buildApartment() {
   add(tbox(2.6, 0.95, 0.32, 1.6), toon({ color: '#356a7a' }), 0, 0.95, -0.42, sofa);
   for (const sx of [-1, 1]) add(tbox(0.34, 0.5, 1.1, 1.2), toon({ color: '#356a7a' }), sx * 1.28, 0.85, 0, sofa);
   add(tbox(0.62, 0.62, 0.16, 1), toon({ color: '#e0a81c' }), -0.7, 0.95, -0.2, sofa).rotation.z = 0.2;
-  chair(g, -0.75, -0.75, Math.PI); chair(g, 1.6, -0.6, Math.PI + 0.4);
+  chair(g, -2.4, -0.8, Math.PI); chair(g, 2.7, -0.7, Math.PI + 0.4);
   lampPost(g, -3.6, -3.4, true);
   // ring 14 ikon trade melayang (shot icons)
-  const ring = grp(g, 0, 3.1, -0.7);
+  const ring = grp(g, 0, 2.8, -0.7);
   const mini = [() => paperclip(0.5), () => fishPen(), () => doorknob(), () => keyProp(0.9), () => snowGlobe(), () => appleProp(), () => cookieProp()];
   for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2; const m = mini[i % mini.length]();
     m.position.set(Math.cos(a) * 2.5, Math.sin(a * 2) * 0.4, Math.sin(a) * 1.1); m.scale.multiplyScalar(0.85); ring.add(m); }
-  anim((W2, f) => { ring.visible = W2.shot === 'icons'; ring.rotation.y = f * 0.035; ring.position.y = 3.1 + Math.sin(f * 0.06) * 0.1; });
+  anim((W2, f) => { ring.visible = W2.shot === 'icons'; ring.rotation.y = f * 0.035; ring.position.y = 2.8 + Math.sin(f * 0.06) * 0.1; });
   // kalender dinding 2005
   sign(g, ['2005', 'JULY 12'], 1.15, 1.45, -2.9, 3.5, -4.42, { bg: '#fdfaf2', fg: '#b8282b', border: '#24222a' });
   // remah roti + pensil di meja (shot crumb/supplies)
@@ -502,7 +502,7 @@ function buildWorkshop() {
   add(box(0.16, 0.11, 0.11), M.iron, 0.34, 0.05, 0, hammer);
   sign(g, ['WORKSHOP'], 2.2, 0.6, 0.4, 4.6, -4.42, { bg: '#5a3d22', fg: '#ffd94e', border: '#ffd94e' });
   chair(g, 2.2, -0.7, Math.PI + 0.3); lampPost(g, -4.6, -3.2, true);
-  const knobBig = doorknob(); knobBig.position.set(1.55, 1.35, 0.9); knobBig.scale.setScalar(2.1); g.add(knobBig);
+  const knobBig = doorknob(); knobBig.position.set(1.35, 1.35, 0.9); knobBig.scale.setScalar(1.75); g.add(knobBig);
   anim((W2, f) => { knobBig.visible = W2.shot === 'knobjoke'; knobBig.rotation.y = Math.sin(f * 0.04) * 0.5;
     knobBig.position.y = 1.35 + Math.sin(f * 0.07) * 0.08; });
 }
@@ -522,7 +522,7 @@ function buildCampsite() {
   add(cyl(0.03, 0.03, 3.0, 8), M.iron, 0, 1.92, 0, tent).rotation.x = Math.PI / 2;
   // meja piknik + kompor di atasnya
   const pic = table(g, 0.1, -1.15, 3.0, 1.25, 0.8, M.wood);
-  colemanStove(g, 0.1, 0.85, -1.2, 0.06);
+  const stoveObj = colemanStove(g, 0.1, 0.85, -1.15, 0.06); stoveObj.scale.setScalar(1.32);
   add(box(2.6, 0.08, 0.42), M.wood, 0.1, 0.48, -0.28, g); add(box(2.6, 0.08, 0.42), M.wood, 0.1, 0.48, -2.02, g);
   // api unggun + batu + kayu
   const fire = grp(g, 3.1, 0, 0.9);
@@ -613,11 +613,11 @@ function buildSnowfield() {
   grassTufts(g, 50, 55, 12, -2, true);
   sign(g, ['QUEBEC'], 2.2, 0.65, -4.7, 2.0, -2.2, { bg: '#1c4a7a', fg: '#ffffff', border: '#ffffff', ry: 0.35 });
   add(cyl(0.05, 0.05, 2.0, 8), M.woodD, -4.7, 1.0, -2.25, g);
-  const sled = snowmobile(g, -2.6, 0.02, 0, 0);
+  const sled = snowmobile(g, -2.2, 0.02, 0, -0.55);
   anim((W2, f) => { if (W2.shot === 'snowmobile') { const k = Math.min(1, W2.lt / 1.9), e = k * k * (3 - 2 * k);
-      sled.position.x = -2.6 + e * 4.4; sled.position.y = 0.02 + Math.abs(Math.sin(f * 0.9)) * 0.03; sled.rotation.z = Math.sin(f * 0.7) * 0.02; }
-    else if (W2.shot === 'slip') { sled.position.x = 1.8; sled.position.y = 0.02; }
-    else { sled.position.x = -2.6; sled.position.y = 0.02; } });
+      sled.position.x = -2.2 + e * 3.6; sled.position.y = 0.02 + Math.abs(Math.sin(f * 0.9)) * 0.03; sled.rotation.z = Math.sin(f * 0.7) * 0.02; }
+    else if (W2.shot === 'slip') { sled.position.x = 1.55; sled.position.y = 0.02; }
+    else { sled.position.x = -2.2; sled.position.y = 0.02; } });
   // salju jatuh
   const snowPts = new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({ color: '#ffffff', size: 0.07, transparent: true, opacity: 0.9 }));
   { const r = P.rng(77), pos = []; for (let i = 0; i < 420; i++) pos.push((r() - 0.5) * 26, r() * 9, -6 + r() * 12);
@@ -648,7 +648,7 @@ function buildYahk() {
   const suit = grp(g, 1.85, 0, -1.3); suit.rotation.y = -0.4;
   add(tbox(0.72, 0.95, 0.3, 1), toon({ color: '#2e5aa8' }), 0, 0.48, 0, suit);
   add(new THREE.TorusGeometry(0.16, 0.03, 8, 16, Math.PI), M.black, 0, 0.98, 0, suit);
-  cubeVan(g, 2.3, 0.02, 1.35, Math.PI); // pintu belakang menghadap kamera-kiri
+  const vanObj = cubeVan(g, 4.7, 0.02, -2.3, Math.PI - 0.32); vanObj.scale.setScalar(0.94);
   bush(g, -3.4, -2.8, 1.1); bush(g, 4.8, -3.0, 1); rock(g, -5.2, 0.8, 0.9); grassTufts(g, 90, 61, 12, -1);
 }
 function buildStudio() {
@@ -749,7 +749,7 @@ function buildStage() {
     add(tbox(1.25, 1.05, 0.95, 1.4), M.black, 0, 0.55 + i * 1.08, 0, sp);
     add(cyl(0.36, 0.42, 0.09, 20), toon({ color: '#3c3c46' }), 0, 0.55 + i * 1.08, 0.5, sp, { cast: false }).rotation.x = Math.PI / 2; }
   const gt = guitar(); gt.position.set(2.15, 1.75, -1.55); gt.rotation.z = 0.15; g.add(gt);
-  const giant = paperclip(2.55); giant.position.set(-0.35, 2.85, -1.75); giant.rotation.z = 0.08; g.add(giant);
+  const giant = paperclip(2.55); giant.position.set(-1.15, 2.85, -1.75); giant.rotation.z = 0.08; g.add(giant);
   anim((W2, f) => { giant.visible = ['giantclip', 'nailbite'].includes(W2.shot);
     giant.position.y = 2.85 + Math.sin(f * 0.06) * 0.09; giant.rotation.y = Math.sin(f * 0.04) * 0.3; });
   const micStand = grp(g, 0.95, 0.95, -1.5);
@@ -803,7 +803,7 @@ function buildCafeteria() {
     const food = add(sph(0.42, 14, 10), toon({ color: foodCols[i % 5] }), -3.6 + i * 1.45, 1.42, 0, counter, { cast: false }); food.scale.set(1.1, 0.42, 0.8); }
   sign(g, ['MENU', 'APPLE  COOKIE  MILK'], 2.6, 1.15, -4.9, 3.9, -4.42, { bg: '#24222a', fg: '#7dffb0', border: '#7dffb0' });
   // meja kantin panjang + bangku + nampan
-  for (const tz of [-0.55, 1.55]) { const t = table(g, 0, tz, 5.6, 1.15, 0.82, toon({ color: '#e8e2d4' }));
+  for (const tz of [-0.95]) { const t = table(g, 0, tz, 5.6, 1.15, 0.82, toon({ color: '#e8e2d4' }));
     add(box(5.2, 0.09, 0.42), toon({ color: '#3f7a8c' }), 0, 0.48, tz - 0.85, g);
     add(box(5.2, 0.09, 0.42), toon({ color: '#3f7a8c' }), 0, 0.48, tz + 0.85, g);
     for (let i = 0; i < 4; i++) { const tray = add(box(0.62, 0.04, 0.45), toon({ color: foodCols[(i + (tz > 0 ? 2 : 0)) % 5] }),
@@ -818,10 +818,10 @@ buildStage(); buildDirector(); buildCafeteria();
 
 // ---------- benda di tangan (grip 3D menutup mitten) ----------
 const HELD_PROPS = {
-  paperclip: () => paperclip(0.92), fishpen: () => fishPen(), doorknob: () => doorknob(),
-  ticket: () => paperProp(['YAHK', 'TRIP FOR 2'], '#ffe9b0', '#7a3a1e'),
+  paperclip: () => paperclip(0.64), fishpen: () => fishPen(), doorknob: () => { const d = doorknob(); d.scale.setScalar(1.3); return d; },
+  ticket: () => { const t = paperProp(['YAHK', 'TRIP FOR 2'], '#ffe9b0', '#7a3a1e'); t.scale.setScalar(1.3); return t; },
   contract: () => paperProp(['RECORD', 'CONTRACT', '★'], '#fdfaf2', '#24222a'),
-  key: () => keyProp(1.25), snowglobe: () => snowGlobe(), clapper: () => clapper(),
+  key: () => keyProp(1.65), snowglobe: () => snowGlobe(), clapper: () => clapper(),
   apple: () => appleProp(), cookie: () => cookieProp(),
 };
 const heldObjs = {};
@@ -832,8 +832,8 @@ function placeHeld(obj, info, f) {
   const toCam = new THREE.Vector3(Math.sin(yaw), 0, Math.cos(yaw));
   const s = info.s || 1;
   obj.position.set(info.x, info.ground, info.z)
-    .addScaledVector(right, info.side * info.hx * s)
-    .addScaledVector(toCam, 0.16 * s);
+    .addScaledVector(right, info.side * (info.hx + 0.06) * s)
+    .addScaledVector(toCam, 0.2 * s);
   obj.position.y += info.hy * s + Math.abs(Math.sin(f * 0.09)) * 0.018;
   obj.rotation.set(0, yaw, Math.sin(f * 0.05) * 0.07);
   obj.visible = true;
@@ -1020,7 +1020,7 @@ window.renderFrame = (f) => {
   const held = heldAt(f);
   if (held && heldObjs[held.prop]) placeHeld(heldObjs[held.prop], held, f);
   if (S.id === 'snack') placeHeld(heldObjs.cookie,
-    { x: SETX.cafeteria + 0.75, z: 0.1, ground: 0, s: 1, side: -1, hx: 0.30, hy: 1.28 }, f);
+    { x: SETX.cafeteria + 0.8, z: 0.5, ground: 0, s: 1.14, side: -1, hx: 0.30, hy: 1.28 }, f);
   sky.position.copy(camera.position);
   for (const c of clouds) c.quaternion.copy(camera.quaternion);
   renderer.setRenderTarget(rtColor); renderer.setClearColor(0x000000, 1); renderer.clear(); renderer.render(scene, camera);
