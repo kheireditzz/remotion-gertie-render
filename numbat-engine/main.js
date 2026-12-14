@@ -146,6 +146,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 
+
 // ===== Video 264 sets ref ref-photos/: numbat profil garis putih-hitam rump, moncong runcing,
 // garis mata gelap, telinga tegak, ekor bottlebrush melengkung, lidah lengket ke galeri rayap =====
 const texSand=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#b89a6e';g.fillRect(0,0,w,h);
@@ -349,11 +350,11 @@ function nestPanel(parent,x,z,ry=0){const g=new THREE.Group();g.position.set(x,0
 // SET A x0 woodland hook: numbat diagonal tongue to gallery
 const setA=new THREE.Group();scene.add(setA);
 {woodland(setA,'camp');
- numbat(setA,1.12,-3.25,1.15,-1.85,'forage',0);
+ numbat(setA,1.28,-3.3,1.18,-0.85,'forage',0);
  gallery(setA,0.55,-1.95,0.4);
  hollowLog(setA,-4.4,-5.6,0.5,1.0);
- numbat(setA,-4.9,-6.8,1.0,1.9,'alert',0);
- numbat(setA,6.0,-7.2,0.92,-2.1,'forage',0);
+ numbat(setA,-4.9,-6.8,1.0,0.55,'alert',0);
+ numbat(setA,6.0,-7.2,0.92,-0.9,'forage',0);
  gallery(setA,5.2,-5.9,-0.3);
  board('20,000 TERMITES A DAY?!',-3.9,4.6,-5.4,0.18,0.95,setA,'NUMBAT');
  board('AWAKE BY DAY!',4.0,4.6,-5.4,-0.18,1.0,setA,'DIURNAL MARSUPIAL');
@@ -361,11 +362,11 @@ const setA=new THREE.Group();scene.add(setA);
 // SET B x+40 gallery close + hollow log
 const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 {woodland(setB,'floor');
- numbat(setB,-1.5,-3.6,1.15,-2.2,'forage',0);
+ numbat(setB,-1.5,-3.6,1.15,-0.9,'forage',0);
  gallery(setB,-2.55,-2.05,0.2);
  gallery(setB,2.8,-4.6,-0.5);
  hollowLog(setB,4.8,-6.4,-0.4,1.1);
- numbat(setB,3.6,-7.4,0.95,1.95,'alert',0);
+ numbat(setB,3.6,-7.4,0.95,0.55,'alert',0);
  termites(setB,0.6,-2.6,20,1.4);
  board('STICKY TONGUE FISHING',-3.9,4.6,-5.4,0.18,0.85,setB,'SHALLOW GALLERIES');
  board('50-52 TINY TEETH',4.0,4.6,-5.4,-0.18,0.85,setB,'LITTLE CHEWING');
@@ -374,10 +375,10 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 {woodland(setC,'camp');
  hollowLog(setC,1.1,-3.9,0.35,1.25);
- numbat(setC,1.15,-2.55,1.05,-2.3,'alert',0);
+ numbat(setC,1.15,-2.55,1.05,0.5,'alert',0);
  nestPanel(setC,-4.7,-5.4,0.3);
  ausMap(setC,6.4,3.6,-8.8,-0.15);
- numbat(setC,-4.0,-7.2,0.92,2.0,'forage',0);
+ numbat(setC,-4.0,-7.2,0.92,-0.9,'forage',0);
  gallery(setC,-3.1,-5.9,0.3);
  board('NO TRUE POUCH',-3.9,4.6,-5.4,0.18,0.9,setC,'YOUNG WAIT IN NEST');
  board('NOOMBAT + WALPURTI',4.0,4.6,-5.4,-0.18,0.85,setC,'RESPECT THE NAMES');
@@ -386,10 +387,10 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 {woodland(setD,'camp');
  fence(setD,0.6,-6.6,0.06);
- numbat(setD,-1.7,-3.5,1.1,-2.2,'forage',0);
+ numbat(setD,-1.7,-3.5,1.1,-0.9,'forage',0);
  gallery(setD,-2.7,-2.0,0.25);
  hollowLog(setD,4.6,-4.8,-0.5,1.0);
- numbat(setD,5.4,-7.4,0.9,1.9,'alert',0);
+ numbat(setD,5.4,-7.4,0.9,0.55,'alert',0);
  board('FOXES + FERAL CATS',-3.9,4.6,-5.4,0.18,0.85,setD,'INTRODUCED PREDATORS');
  board('NEAR THREATENED 2026',4.0,4.6,-5.4,-0.18,0.82,setD,'IUCN RECOVERY');
  board('STILL ENDANGERED IN AUSTRALIA',0,8.5,-11.0,0,0.82,setD,'RECOVERY NOT FINISHED')}
@@ -482,7 +483,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(off===120||off===80||li%4===1){place(guide,off+(li%8<4?-3.4:3.4),0.25,li%8<4?0.45:-0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}
   else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   if(li===30||li===33||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
-  if(li===0){place(maya,-0.28,2.45,0.18);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.12,0.8,-3.25));panel.visible=false;camHero(t,li,V(-0.10,1.0,6.5),V(-0.05,1.05,6.05),V(0.12,1.10,-2.6),V(0.16,1.12,-2.8))}
+  if(li===0){place(maya,-0.28,2.45,0.18);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.28,0.8,-3.3));panel.visible=false;camHero(t,li,V(-0.10,1.0,6.5),V(-0.05,1.05,6.05),V(0.12,1.10,-2.6),V(0.16,1.12,-2.8))}
   else if(li===21){camCrane(t,li,V(off-2.2,5.2,7.2),V(off-1.2,4.2,5.2),V(off+0.9,1.2,-4.6),V(off+1.1,1.3,-4.9))}
   else if(li===15){place(maya,off-1.35,1.25,0.30);idle(maya,t);face(maya,'wide');pointAt(maya,V(off-1.5,0.9,-3.6));holdPanel(maya);place(finn,off+1.35,0.75,-0.30);idle(finn,t);face(finn,'wide');holdMagnifier(finn);camSnap(t,li,V(off-0.15,1.62,5.6),V(off-0.30,1.55,4.8),V(off-0.85,1.02,-3.3),V(off-0.90,1.05,-3.5))}
   else if(excursion)camSnap(t,li,V(off-mx*0.6,1.9,3.4),V(off-mx*0.9,1.7,2.6),V(off-mx*2.2,1.3,-3.6),V(off-mx*2.3,1.25,-3.8));
