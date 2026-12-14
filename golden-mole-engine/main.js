@@ -146,6 +146,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 
+
 // ===== Video 267 sets ref ref-photos/: mole domed pucat emas kilau perak, kepala turun ke pasir
 // oranye-merah, ridge wake; gumuk Namib, rumput gumuk, interdune =====
 const texSand=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#c47a3e';g.fillRect(0,0,w,h);
@@ -285,7 +286,7 @@ function desert(parent,kind='day'){
   const hillB=sph(5.8,i%2?MM.duneD:MM.dune,px+3.8,-ph*0.46,-24.6-i*1.4,parent);hillB.castShadow=false;hillB.scale.set(1.1,ph*0.15,0.46)}
  for(let i=0;i<6;i++){const cl=new THREE.Group();cl.position.set(-20+i*8+(rnd()-0.5)*3,14.5+rnd()*3.5,-34-rnd()*8);parent.add(cl);
   for(let k=0;k<5;k++){const s=sph(1.0+rnd()*0.9,MM.white,k*1.2-2.4,rnd()*0.7,rnd()*1.0,cl);s.scale.y=0.55;s.castShadow=false}}
- if(kind==='night'){const nb=box(44,17,0.3,mat('#24365c',1),0,7.5,-19,parent);nb.castShadow=false;nb.receiveShadow=false;const moon=sph(1.0,MM.cream,7.5,9.5,-18.2,parent);moon.castShadow=false;
+ if(kind==='night'){const nb=box(44,17,0.3,new THREE.MeshBasicMaterial({color:'#5a6c96',fog:false}),0,7.5,-19,parent);nb.castShadow=false;nb.receiveShadow=false;const moon=sph(1.0,MM.cream,7.5,9.5,-18.2,parent);moon.castShadow=false;
   for(let i=0;i<26;i++){const st=sph(0.09,MM.white,-18+rnd()*36,9+rnd()*8,-32-rnd()*6,parent);st.castShadow=false}}
  for(let i=0;i<12;i++){const lf=sph(0.045,MM.sandL,-7+rnd()*14,1.2+rnd()*3.2,-4.5+rnd()*4,parent);
   lf.scale.set(1.6,0.35,0.8);lf.castShadow=false;snowflakes.push({m:lf,ph:rnd()*6.28,y:lf.position.y,x:lf.position.x})}
