@@ -121,7 +121,7 @@ export const flightCam = (tr, f) => {
     roll: lerp(A.roll, B.roll, e) + Math.sin(p * Math.PI) * 3.5 * Math.sign(B.pos[0] - A.pos[0] || 1),
     shadowAt: look, flight: Math.sin(p * Math.PI) };
 };
-export const camAt = (f) => camFor(shotAt(f), f);
+export const camAt = (f) => camRaw(shotAt(f), f);
 export const dofFor = (S, C) => { const F = focusOf(S);
   return { focus: Math.hypot(C.pos[0] - F[0], C.pos[1] - F[1], C.pos[2] - F[2]), cinf: S.dof ?? 5, near: 1 }; };
 export const dofAt = (f) => dofFor(shotAt(f), camAt(f));
