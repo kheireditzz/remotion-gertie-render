@@ -68,8 +68,8 @@ function camRaw(S,f){const t=smooth(clamp((f-S.a)/Math.max(1,S.b-S.a)));const F=
   fov:lerp(c.fov[0],c.fov[1],t),roll:lerp((c.roll||[0,0])[0],(c.roll||[0,0])[1],t)+Math.sin(f*0.015)*0.7,shadowAt:F};}
 export const camAt=f=>{const S=shotAt(f),i=SHOTS.indexOf(S),c=camRaw(S,f);const TRANS=12;
  if(i>0&&f-S.a<TRANS){const p=camRaw(SHOTS[i-1],SHOTS[i-1].b),t=smooth((f-S.a+1)/TRANS);
-  const arcPos=lerp3(p.pos,c.pos,t);arcPos[1]+=Math.sin(t*Math.PI)*4.5;
-  const arcLook=lerp3(p.look,c.look,t);const w=Math.pow(Math.sin(t*Math.PI),0.7);
+  const arcPos=lerp3(p.pos,c.pos,t);arcPos[1]+=Math.sin(t*Math.PI)*2.8;
+  const arcLook=lerp3(p.look,c.look,t);const w=Math.pow(Math.sin(t*Math.PI),0.7)*0.35;
   arcLook[0]=arcLook[0]*(1-w)+arcPos[0]*w;arcLook[1]=arcLook[1]*(1-w);arcLook[2]=arcLook[2]*(1-w)+(arcPos[2]+3)*w;
   return{pos:arcPos,look:arcLook,fov:lerp(p.fov,c.fov,t)+Math.sin(t*Math.PI)*14,roll:lerp(p.roll,c.roll,t)+Math.sin(t*Math.PI)*4,shadowAt:lerp3(p.shadowAt,c.shadowAt,t),whip:Math.sin(t*Math.PI)};}
  return c;};
@@ -102,7 +102,7 @@ const SPEAKER={hook:'hero',mess:'skep',feet:'hero',because:'hero',noodle:'skep',
 function castAt(S,f){const A=[];const sp=SPEAKER[S.id]||'hero';
  const push=(kind,dx,dz,o={})=>A.push([kind,dx,dz,o]);
  const close=S.cam.r[0]<=3.7;
- if(close){push(sp,-0.42,0.9,{expr:sp==='skep'?'shock':'grin',R:'holdUp',L:gest(f,'hang','point',0.14),look:0.2,s:1.05});
+ if(close){push(sp,-0.15,0.9,{expr:sp==='skep'?'shock':'grin',R:'holdUp',L:gest(f,'hang','point',0.14),look:0.2,s:1.05});
    push(sp==='hero'?'skep':'hero',sp==='hero'?1.15:-1.15,0.1,{expr:'shock',L:'mouth',s:0.9,look:sp==='hero'?-0.5:0.5});}
  else{push('hero',-0.85,0.55,{expr:'grin',R:'holdUp',L:gest(f,'hang','point',0.14),look:0.45});
    push('skep',0.95,0.35,{expr:sp==='skep'?'shock':'think',L:sp==='skep'?'mouth':'chin',R:'hip',look:-0.5,s:0.96});

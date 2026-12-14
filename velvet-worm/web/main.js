@@ -185,10 +185,10 @@ function velvetWorm(g,x,y,z,ry=0,s=1,opts={}){
  const segs=26, pts=[];
  for(let i=0;i<=segs;i++){const t=i/segs;pts.push(new THREE.Vector3((t-0.5)*3.4,Math.sin(t*Math.PI)*0.12+Math.sin(t*9)*0.02,Math.sin(t*5.2)*0.16));}
  const curve=new THREE.CatmullRomCurve3(pts);
- const body=add(new THREE.TubeGeometry(curve,72,0.30,18),indigoMat,0,0.34,0,w);
+ const body=add(new THREE.TubeGeometry(curve,72,0.36,18),indigoMat,0,0.34,0,w);
  body.scale.set(1,0.88,0.92);
  // annulations (fine rings like ref photo)
- for(let i=2;i<segs;i++){const p=curve.getPoint(i/segs);const ring=add(new THREE.TorusGeometry(0.295,0.012,6,20),indigoLight,p.x,0.34+p.y,p.z,w,{cast:false});ring.rotation.y=Math.PI/2;ring.scale.set(1,0.88,1);}
+ for(let i=2;i<segs;i++){const p=curve.getPoint(i/segs);const ring=add(new THREE.TorusGeometry(0.355,0.012,6,20),indigoLight,p.x,0.34+p.y,p.z,w,{cast:false});ring.rotation.y=Math.PI/2;ring.scale.set(1,0.88,1);}
  // head at +x end: antennae, simple eyes, oral papillae
  const hp=curve.getPoint(1);
  for(const sd of[-1,1]){
@@ -201,9 +201,9 @@ function velvetWorm(g,x,y,z,ry=0,s=1,opts={}){
  // 15 pairs lobopods with paired claws, feet planted
  const legs=[];
  for(let i=0;i<15;i++){const t=0.06+i*(0.88/14);const p=curve.getPoint(t);
-  for(const sd of[-1,1]){const leg=grp(w,p.x,0.30+p.y,p.z+sd*0.24);
-   const limb=add(cyl(0.09,0.125,0.30,10),indigoLight,0,-0.11,sd*0.10,leg);limb.rotation.x=sd*0.45;
-   for(const cs of[-1,1]){const claw=add(new THREE.ConeGeometry(0.028,0.13,7),M.black,cs*0.045,-0.29,sd*0.20,leg,{cast:false});claw.rotation.x=sd*0.7+cs*0.25;}
+  for(const sd of[-1,1]){const leg=grp(w,p.x,0.26+p.y,p.z+sd*0.20);
+   const limb=add(cyl(0.065,0.09,0.20,10),indigoMat,0,-0.07,sd*0.07,leg);limb.rotation.x=sd*0.45;
+   for(const cs of[-1,1]){const claw=add(new THREE.ConeGeometry(0.028,0.13,7),M.black,cs*0.04,-0.20,sd*0.15,leg,{cast:false});claw.rotation.x=sd*0.7+cs*0.25;}
    legs.push(leg);}}
  anim((W2,f)=>{const walk=opts.walk?1:0.25;legs.forEach((leg,i)=>{leg.rotation.z=Math.sin(f*0.16+i*1.7)*0.10*walk;});
    w.position.y=y+Math.sin(f*0.05)*0.012;});
@@ -291,7 +291,7 @@ function buildMap(){const g=setGroup('map');ground(g,texM(P.grass(6),22,22),52,3
  for(const[t,x,y,c]of lands){const blob=add(sph(0.85,16,12),toon({color:c}),x,y,0.16,board,{cast:false});blob.scale.set(1.25,0.75,0.18);
   sign(board,[t],1.85,0.42,x,y,0.34,{bg:'#ffffff',fg:'#24222a',border:null});}
  velvetWorm(g,-2.4,0.02,0.9,0.4,0.8,{walk:true});cricket(g,2.8,0.02,0.7,-0.6,0.7,false);}
-function buildLab(){const g=setGroup('lab');interior(g,texM(P.plaster(8),3,3,'#e8f0e4'),texM(P.planks(1),8,8),18,6.8);
+function buildLab(){const g=setGroup('lab');interior(g,texM(P.plaster(8),3,3,'#b8a888'),texM(P.planks(1),8,8,'#9a7a52'),18,6.8);
  table(g,0,-1.5,5.2,1.7,0.92);chair(g,-2.2,-0.2,0.4);chair(g,2.3,-0.3,-0.4);
  // microscope, jars, slime dish on table
  const mic=grp(g,-1.7,0.97,-1.6);add(box(0.55,0.09,0.4),M.iron,0,0.05,0,mic);
@@ -480,7 +480,7 @@ function applyLight(L) {
   scene.fog.color.set(L.fog); scene.fog.near = L.fogNear; scene.fog.far = L.fogFar;
   skyU.top.value.set(L.skyTop); skyU.hor.value.set(L.skyHor);
   skyU.sunCol.value.set(L.sunDisc || '#000'); skyU.sunSize.value = L.sunSize || 0;
-  inkU.sat.value = L.sat; inkU.gain.value.set(L.gain || '#ffffff'); inkU.lift.value.set(L.lift || '#000000');
+  inkU.sat.value = L.sat; inkU.gain.value.setScalar(1.5); inkU.lift.value.setRGB(0.035,0.03,0.025);
   inkU.vig.value = L.vig ?? 0.22;
   rim.color.set(L.rim || '#cfe4ff'); rim.intensity = L.rimI ?? 0.9;
   bounce.color.set(L.bounce || '#ffd9b0'); bounce.intensity = L.bounceI ?? 0.4;
