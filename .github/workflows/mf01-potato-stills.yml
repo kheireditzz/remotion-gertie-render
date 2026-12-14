@@ -1,0 +1,26 @@
+name: Probe MF01 Potato Stills
+on:
+  workflow_dispatch:
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: mf01-potato-engine/package-lock.json
+      - name: Install + stills
+        working-directory: mf01-potato-engine
+        run: |
+          npm ci --no-audit --no-fund
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1200 node render.cjs out/still.mp4 540 960 30 1.22 4.01 6.77 9.32 11.93 15.14 18.33 20.74 22.97 25.58 28.19 30.59 33.17 35.69 38.3 40.84 43.09 45.72 48.65 51.33 53.95 56.66 59.42 61.87 64.26 66.61 69.05 71.82 74.73 77.43 80.09 82.88 85.33 87.56 89.68 91.62
+          ls -lh out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mf01-potato-stills
+          path: mf01-potato-engine/out/still-*.jpg
+          retention-days: 2
