@@ -123,7 +123,7 @@ const texWingE=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#5a4632';g.fillRect(0,0,
  for(let rI=0;rI<10;rI++)for(let cI=0;cI<8;cI++){const x=cI*64+(rI%2)*32,y=rI*52;
   g.fillStyle=['#6a543c','#4c3a28','#7a6248','#3e2f20'][(rI+cI)%4];
   g.beginPath();g.ellipse(x,y,36,30,0,0,7);g.fill();
-  g.strokeStyle='#e8dcc4';g.lineWidth=5;g.beginPath();g.ellipse(x,y,36,30,0,0.15,2.9);g.stroke()}},2,2);
+  g.strokeStyle='#e8dcc4';g.lineWidth=5;g.beginPath();g.ellipse(x,y,36,30,0,0.15,2.9);g.stroke()}},4,4);
 const texCrest=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#c8a878';g.fillRect(0,0,w,h);
  for(let i=0;i<260;i++){g.strokeStyle=['#8a6a42','#e0c898','#5c4630','#a8845c'][i%4];g.lineWidth=5;g.globalAlpha=0.8;
   const x=rnd()*w,y=rnd()*h;g.beginPath();g.moveTo(x,y);g.lineTo(x+(rnd()-0.5)*24,y-34-rnd()*30);g.stroke()}g.globalAlpha=1},2,2);
@@ -167,7 +167,7 @@ function limbTube(parent,pts,r,material){const curve=new THREE.CatmullRomCurve3(
 function eagle(parent,x,z,s=1,ry=0,mode='perch',y=0){
  const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);g.rotation.y=ry;parent.add(g);
  const body=sph(0.55,MM.wingE,0,0.78,-0.08,g);body.scale.set(0.85,0.95,1.15);
- const breast=sph(0.42,MM.white,0,0.62,0.3,g);breast.scale.set(0.6,0.9,0.68);
+ const breast=sph(0.42,MM.cream,0,0.62,0.3,g);breast.scale.set(0.52,0.88,0.64);
  const throat=sph(0.3,MM.white,0,1.06,0.36,g);throat.scale.set(0.68,0.85,0.62);
  for(const sd of[-1,1]){
   const spread=mode==='fly';
@@ -192,8 +192,8 @@ function eagle(parent,x,z,s=1,ry=0,mode='perch',y=0){
   spike.rotation.z=a-Math.PI/2;spike.rotation.x=-0.35}
  for(let i=0;i<9;i++){const spike=mesh(new THREE.ConeGeometry(0.05,0.5,6),MM.buff,
    (i-4)*0.09,0.02-Math.abs(i-4)*0.04,-0.34,headG);spike.rotation.x=1.15;spike.rotation.z=(i-4)*0.16}
- limbTube(headG,[[0,0.16,0.28],[0,0.04,0.46],[0,-0.14,0.5],[0,-0.34,0.4]],0.13,MM.beak);
- const btip=mesh(new THREE.ConeGeometry(0.085,0.3,10),MM.beakTip,0,-0.42,0.38,headG);btip.rotation.x=2.85;
+ limbTube(headG,[[0,0.16,0.26],[0,0.05,0.42],[0,-0.1,0.45],[0,-0.3,0.36]],0.16,MM.beak);
+ const btip=mesh(new THREE.ConeGeometry(0.09,0.28,10),MM.beakTip,0,-0.38,0.34,headG);btip.rotation.x=2.85;
  limbTube(headG,[[0,-0.16,0.3],[0,-0.26,0.44],[0,-0.32,0.42]],0.065,MM.beakTip);
  for(const sd of[-1,1]){
   sph(0.062,MM.eyeBlue,sd*0.19,0.1,0.27,headG);
@@ -248,8 +248,8 @@ function perchBranch(parent,x,y,z,ry=0){const g=new THREE.Group();g.position.set
 // SET A x0 rainforest perch hook
 const setA=new THREE.Group();scene.add(setA);
 {forestFloor(setA);
- perchBranch(setA,2.0,1.05,-3.5,-0.25);
- eagle(setA,2.0,-3.5,1.35,-0.35,'perch',1.22);
+ perchBranch(setA,0.2,1.15,-4.4,-0.1);
+ eagle(setA,0.2,-4.4,1.5,-0.2,'perch',1.32);
  eagle(setA,-4.9,-6.2,0.95,0.5,'perch',0.85);
  perchBranch(setA,-4.9,0.68,-6.2,0.4);
  board('ONE CHICK / 2 YEARS?!',-6.9,5.4,-4.2,0.18,0.95,setA,'BOTH PARENTS ALL-IN');
@@ -391,8 +391,8 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(off===120||off===80||li%4===1){place(guide,off+(li%8<4?-3.4:3.4),0.25,li%8<4?0.45:-0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}
   else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   if(li===30||li===33||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
-  if(excursion)camSnap(t,li,V(off-mx*0.6,2.3,3.6),V(off-mx*0.9,2.1,2.8),V(off-mx*1.6,2.0,-3.6),V(off-mx*1.7,1.95,-3.8));
-  else if(type==='hero')camHero(t,li,V(off-mx*0.1,0.95,5.4),V(off-mx*0.12,1.08,4.7),V(off+mx*0.1,1.95,-2),V(off+mx*0.12,2.05,-2.3));
+  if(excursion)camSnap(t,li,V(off-mx*0.6,1.9,3.4),V(off-mx*0.9,1.7,2.6),V(off-mx*2.2,1.3,-3.6),V(off-mx*2.3,1.25,-3.8));
+  else if(type==='hero')camHero(t,li,V(off-mx*0.1,0.95,4.7),V(off-mx*0.12,1.08,4.15),V(off+mx*0.1,1.95,-2),V(off+mx*0.12,2.05,-2.3));
   else if(type==='ots')camOTS(t,li,V(off+mx*2.1,1.6,2.9),V(off+mx*1.85,1.55,2.25),V(off-mx*0.5,1.5,-2.2),V(off-mx*0.55,1.55,-2.5));
   else if(type==='snap')camSnap(t,li,V(off+mx*1.0,2.5,5.8),V(off+mx*0.7,2.35,4.4),V(off+mx*0.3,2.7,-3.2),V(off+mx*0.32,2.75,-3.5));
   else if(type==='crane')camCrane(t,li,V(off+mx*0.5,4.2,8.2),V(off+mx*0.1,2.7,6.1),V(off+mx*0.3,1.65,-3.2),V(off+mx*0.4,1.6,-3.6));
