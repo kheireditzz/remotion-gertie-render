@@ -123,6 +123,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 
+
 // ===== Video 255 sets ref ref-photos/: badan abu pucat, sayap+paha hitam, kaki pink-abu sangat
 // panjang, wajah oranye-merah, paruh melengkung pucat, jambul bulu hitam kipas, ekor panjang =====
 const texSav=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#b89a58';g.fillRect(0,0,w,h);
@@ -302,7 +303,7 @@ function savanna(parent,edge=false){
 const setA=new THREE.Group();scene.add(setA);
 {savanna(setA);
  secBird(setA,-1.55,-4.7,1.22,1.18,'kick',0);
- snake(setA,1.6,-2.15,1.65,0.9);
+ snake(setA,1.2,-2.55,1.4,0.9);
  secBird(setA,-5.0,-6.2,1.0,1.25,'walk',0);
  secBird(setA,5.6,-7.0,0.85,-1.15,'stand',0);
  board('KICKS SNAKES?!',-6.9,5.4,-4.2,0.18,0.95,setA,'ON FOOT!');
