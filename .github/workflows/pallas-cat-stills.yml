@@ -1,0 +1,25 @@
+name: Probe PallasCat Stills 295
+on:
+  workflow_dispatch:
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: pallas-cat-engine/package-lock.json
+      - name: Install + stills
+        working-directory: pallas-cat-engine
+        run: |
+          npm ci --no-audit --no-fund
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          timeout 1200 node render.cjs out/still.mp4 540 960 30 1.64 4.38 7.1 10.16 12.81 15.56 18.61 21.09 23.29 26.12 28.76 31.49 34.46 36.6 38.7 41.17 43.4 45.86 48.51 50.39 52.68 55.6 57.8 60.16 63.24 65.66 67.71 70.67 73.54 76.48 79.94 82.72 85.31 88.5 91.25 93.45
+          ls -lh out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pallas-cat-stills
+          path: pallas-cat-engine/out/still-*.jpg
+          retention-days: 2
