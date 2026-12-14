@@ -185,7 +185,7 @@ function eagle(parent,x,z,s=1,ry=0,mode='perch',y=0){
  const headG=new THREE.Group();headG.position.set(0,1.32,0.48);headG.scale.setScalar(1.18);g.add(headG);TARHEADS.push({g:headG,ph:rnd()*6.28});
  if(mode==='hunt')headG.rotation.x=0.35;
  const head=sph(0.34,MM.cream,0,0.02,0,headG);head.scale.set(0.9,0.95,0.95);
- const faceM=sph(0.26,MM.beak,0,0.0,0.16,headG);faceM.scale.set(0.78,0.9,0.72);
+ const faceM=sph(0.22,MM.beak,0,0.02,0.14,headG);faceM.scale.set(0.55,0.72,0.55);
  for(let i=0;i<22;i++){const a=Math.PI*(0.02+0.96*i/21);
   const spike=mesh(new THREE.ConeGeometry(0.055,0.42,6),i%2?MM.crest:MM.buff,
    Math.cos(a)*0.34,0.1+Math.sin(a)*0.34,-0.1,headG);
