@@ -14,7 +14,7 @@ renderer.setPixelRatio(1); renderer.setSize(W, H, false);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.NoToneMapping;
-const GRADE = { exposure: 0.86, acesMix: 0.72, warm: [1.045, 1.0, 0.94], bloom: 0.32, bloomThresh: 0.72, ao: 0.55 };
+const GRADE = { exposure: 0.72, acesMix: 0.72, warm: [1.045, 1.0, 0.94], bloom: 0.32, bloomThresh: 0.72, ao: 0.55 };
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(42, W / H, 0.08, 900);
 const rx = (a) => a * Math.PI / 180;
@@ -887,27 +887,27 @@ function echoScene(setName, shots, x, z, opts = {}) {
   const rings = [];
   for (let i = 0; i < 3; i++) {
     const mat = new THREE.MeshBasicMaterial({ color: i ? '#ffd94e' : '#ff5a4e', transparent: true, opacity: 0, fog: true });
-    const r = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.045, 10, 40), mat);
+    const r = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.018, 8, 40), mat);
     r.position.set(x, 1.75, z); g.add(r); rings.push(r);
   }
   const box1 = postBox(); box1.position.set(opts.bx ?? x + 1.55, 0, opts.bz ?? z - 0.5); g.add(box1);
   const mega = megaphone(opts.ms ?? 1.15); mega.position.set(x - 1.35, 1.55, z + 0.35); mega.rotation.y = 0.5; g.add(mega);
-  const env1 = envelope(1.25); env1.position.set(x + 0.85, 2.35, z + 0.2); g.add(env1);
+  const env1 = envelope(0.8); env1.position.set(x + 1.05, 2.15, z + 0.2); g.add(env1);
   const clock = alarmClock(0.95); clock.position.set(opts.cx ?? x - 1.9, 0, opts.cz ?? z + 0.75); g.add(clock);
   anim((W2, f) => {
     const on = shots.includes(W2.shot);
     g.visible = on; if (!on) return;
     rings.forEach((r, i) => {
       const ph = ((W2.lt * 0.85 + i / 3) % 1);
-      const s = 0.55 + ph * 3.1;
+      const s = 0.45 + ph * 1.55;
       r.scale.set(s, s, 1);
-      r.material.opacity = Math.sin(ph * Math.PI) * 0.85;
+      r.material.opacity = Math.sin(ph * Math.PI) * 0.55 * Math.max(0, Math.min(1, (1.9 - W2.lt) / 0.7));
       r.position.y = 1.75 + Math.sin(f * 0.06 + i) * 0.05;
     });
     mega.rotation.z = Math.sin(f * 0.07) * 0.10;
     mega.position.y = 1.55 + Math.abs(Math.sin(f * 0.09)) * 0.07;
     env1.rotation.set(Math.sin(f * 0.05) * 0.18, Math.sin(f * 0.04) * 0.4, Math.sin(f * 0.06) * 0.14);
-    env1.position.y = 2.35 + Math.sin(f * 0.08) * 0.10;
+    env1.position.y = 2.15 + Math.sin(f * 0.08) * 0.08;
     clock.rotation.z = Math.sin(f * 0.55) * 0.045; // getar weker sunrise
   });
 }
