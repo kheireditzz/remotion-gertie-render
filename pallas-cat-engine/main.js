@@ -149,7 +149,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 // ===== Video 282 sets ref ref-photos/: marbled cat ramping blotch marmer tepi gelap, ekor sangat
 // panjang tebal horizontal sepanjang badan, kepala/telinga bulat bar putih, hutan Asia penuh =====
-const texCoat=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#a89a86';g.fillRect(0,0,w,h);
+const texCoat=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#bcb096';g.fillRect(0,0,w,h);
  for(let i=0;i<9000;i++){g.strokeStyle=['#c4b8a2','#96876e','#ddd2bc','#7e6f58'][i%4];g.globalAlpha=0.6;g.lineWidth=2;
   const x=rnd()*w,y=rnd()*h;g.beginPath();g.moveTo(x,y);g.lineTo(x+(rnd()-0.5)*6,y+12+rnd()*18);g.stroke()}
  g.globalAlpha=0.35;
@@ -358,8 +358,8 @@ const setA=new THREE.Group();scene.add(setA);
 {forest(setA,'day');
  bigTree(setA,5.2,-6.2,0.95);bigTree(setA,-5.6,-6.8,0.85);
  drift(setA,1.4,-4.4,1.5);drift(setA,-3.4,-3.4,1.1);drift(setA,4.4,-2.8,0.9);
- manul(setA,0.45,0.14,-3.3,0.92,1.35,'ground');
- pika(setA,-1.55,0.05,-3.3,1.25,-1.2);
+ manul(setA,0.55,0.14,-3.1,1.18,1.35,'ground');
+ pika(setA,-1.7,0.05,-3.1,1.5,-1.2);
  tracks(setA,2.6,-1.6,0.5);
  board('THICKEST COAT?!',-6.9,5.4,-4.2,0.18,0.9,setA,"PALLAS'S CAT");
  board('ROUND PUPILS?!',7.0,5.4,-4.2,-0.18,0.85,setA,'NOT SLITS');
@@ -371,7 +371,7 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
  rulerModel(setB,4.6,-3.6,-0.35);
  bigTree(setB,0.6,-6.4,0.9);
  drift(setB,-0.6,-4.4,1.3);drift(setB,3.2,-5.2,1.0);
- manul(setB,-0.7,0.14,-4.1,1.08,-1.5,'ground');
+ manul(setB,-0.7,0.14,-4.1,1.25,-1.5,'ground');
  pika(setB,2.2,0.05,-4.8,0.9,1.3);
  tracks(setB,-2.4,-1.4,-0.4);
  board('LOW ROUND EARS',-6.9,5.5,-4.2,0.18,0.9,setB,'PEEK OVER ROCKS');
@@ -382,7 +382,7 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 {forest(setC,'night');
  bigTree(setC,-4.8,-7.5,1.0);bigTree(setC,5.2,-8,1.08);
  drift(setC,0.4,-4.6,1.6);drift(setC,-4.0,-3.6,1.0);
- manul(setC,1.9,0.16,-4.1,1.12,-1.55,'ground');
+ manul(setC,1.9,0.16,-4.1,1.3,-1.55,'ground');
  pika(setC,-2.3,0.05,-4.5,1.0,1.35);pika(setC,-3.6,0.05,-5.6,0.8,1.1);
  const stream=box(13,0.08,1.5,MM.water,0,0.03,-7.8,setC);stream.castShadow=false;
  board('PIKAS = MAIN PREY',-6.9,5.9,-4.2,0.18,0.85,setC,'AMBUSH AT BURROWS');
@@ -394,7 +394,7 @@ const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
  rangeMap(setD,3.9,-5.2,-0.22);
  bigTree(setD,-5.4,-6.6,0.95);
  drift(setD,-1.9,-4.5,1.4);
- manul(setD,-1.9,0.16,-4.15,1.05,1.5,'ground');
+ manul(setD,-1.9,0.16,-4.15,1.22,1.5,'ground');
  pika(setD,-4.6,0.05,-4.2,0.85,-1.3);
  board('LEAST CONCERN',6.9,5.7,-4.2,-0.15,0.88,setD,'GLOBAL IUCN');
  board('LOCAL: PROTECT',-6.9,6.1,-4.2,0.15,0.8,setD,'RESPECT LOCAL PEOPLE');
