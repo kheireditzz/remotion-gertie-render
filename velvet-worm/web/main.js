@@ -14,7 +14,7 @@ renderer.setPixelRatio(1); renderer.setSize(W, H, false);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.NoToneMapping;
-const GRADE = { exposure: 0.94, acesMix: 0.72, warm: [1.045, 1.0, 0.94], bloom: 0.32, bloomThresh: 0.72, ao: 0.55 };
+const GRADE = { exposure: 1.22, acesMix: 0.72, warm: [1.045, 1.0, 0.94], bloom: 0.32, bloomThresh: 0.72, ao: 0.42 };
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(42, W / H, 0.08, 900);
 const rx = (a) => a * Math.PI / 180;
@@ -202,8 +202,8 @@ function velvetWorm(g,x,y,z,ry=0,s=1,opts={}){
  const legs=[];
  for(let i=0;i<15;i++){const t=0.06+i*(0.88/14);const p=curve.getPoint(t);
   for(const sd of[-1,1]){const leg=grp(w,p.x,0.30+p.y,p.z+sd*0.24);
-   const limb=add(cyl(0.075,0.11,0.42,10),indigoLight,0,-0.16,sd*0.10,leg);limb.rotation.x=sd*0.45;
-   for(const cs of[-1,1]){const claw=add(new THREE.ConeGeometry(0.028,0.13,7),M.black,cs*0.045,-0.38,sd*0.20,leg,{cast:false});claw.rotation.x=sd*0.7+cs*0.25;}
+   const limb=add(cyl(0.09,0.125,0.30,10),indigoLight,0,-0.11,sd*0.10,leg);limb.rotation.x=sd*0.45;
+   for(const cs of[-1,1]){const claw=add(new THREE.ConeGeometry(0.028,0.13,7),M.black,cs*0.045,-0.29,sd*0.20,leg,{cast:false});claw.rotation.x=sd*0.7+cs*0.25;}
    legs.push(leg);}}
  anim((W2,f)=>{const walk=opts.walk?1:0.25;legs.forEach((leg,i)=>{leg.rotation.z=Math.sin(f*0.16+i*1.7)*0.10*walk;});
    w.position.y=y+Math.sin(f*0.05)*0.012;});
@@ -260,7 +260,7 @@ function forestBase(name,seed,signLines){
  const r=P.rng(seed*7+1);
  for(let i=0;i<13;i++){const x=-13+i*2.2+(r()-0.5)*1.4;tree(g,x,-7.5-r()*5,1.25+r()*0.9,i%3===0,seed+i);}
  for(let i=0;i<8;i++)fern(g,-8+i*2.3+(r()-0.5),-3.6-r()*2.2,0.9+r()*0.7,seed*3+i);
- for(let i=0;i<7;i++){bush(g,-9+i*3+(r()-0.5)*1.5,-5.2-r()*2,0.9+r()*0.8);rock(g,-8+i*2.7+(r()-0.5),2.8+r()*1.6,0.7+r()*0.8);}
+ for(let i=0;i<7;i++){bush(g,-9+i*3+(r()-0.5)*1.5,-5.2-r()*2,0.9+r()*0.8);rock(g,-8+i*2.7+(r()-0.5),-4.9-r()*1.2,0.55+r()*0.6);}
  grassTufts(g,90,seed*11,11,-1);
  // leaf litter 3D
  for(let i=0;i<70;i++){const lf=add(sph(0.20,8,5),toon({color:['#a8642e','#7a4a22','#c8863a','#5c7a34'][i%4]}),(r()-0.5)*17,0.035,-3.5+r()*8,g,{cast:false});lf.scale.set(1.6,0.14,0.9);lf.rotation.y=r()*3;}
@@ -270,17 +270,17 @@ function forestBase(name,seed,signLines){
  return g;
 }
 function buildLog(){const g=forestBase('log',11,['NGAOKEOKE','VELVET WORM']);
- rottingLog(g,0.2,-1.7,0.12,1.05);velvetWorm(g,-0.4,1.28,-1.55,0.10,0.92,{walk:true});
- cricket(g,2.55,1.30,-1.45,-0.5,0.72,false);glueNet(g,2.35,1.28,-1.45,0.95);}
+ rottingLog(g,0.2,-1.7,0.12,1.05);velvetWorm(g,-0.9,1.34,-0.85,0.42,1.08,{walk:true});
+ cricket(g,2.35,1.34,-0.75,-0.5,0.72,false);glueNet(g,2.1,1.32,-0.75,1.0);}
 function buildLitter(){const g=forestBase('litter',22,['DAMP LOG','HOME']);
  rottingLog(g,-1.4,-2.4,-0.18,0.95);velvetWorm(g,0.4,0.02,-0.9,0.35,1.0,{walk:true});
  cricket(g,2.7,0.02,-0.55,-0.7,0.85,true);glueNet(g,2.45,0.02,-0.55,1.05);
  for(let i=0;i<8;i++){const d=add(sph(0.07,10,8),M.glass,-3+i*0.9,0.10,1.6+(i%3)*0.5,g,{cast:false});d.scale.y=0.55;}}
 function buildHead(){const g=forestBase('head',33,['ORAL','PAPILLAE']);
- rottingLog(g,0,-2.6,0.05,1.15);velvetWorm(g,-0.7,0.55,-0.7,0.22,1.45,{walk:false});
+ rottingLog(g,0,-2.6,0.05,1.15);velvetWorm(g,-0.9,0.62,-0.55,0.38,1.5,{walk:false});
  cricket(g,2.9,0.35,-0.45,-0.6,0.95,true);glueNet(g,2.6,0.35,-0.45,1.2);}
 function buildLegs(){const g=forestBase('legs',44,['15 PAIRS','LOBOPODS']);
- rottingLog(g,0,-2.8,-0.08,1.1);velvetWorm(g,-0.3,0.30,-0.8,0.16,1.55,{walk:true});
+ rottingLog(g,0,-2.8,-0.08,1.1);velvetWorm(g,-0.5,0.38,-0.6,0.30,1.6,{walk:true});
  sign(g,['CLAWS'],1.5,0.65,3.3,1.35,-2.2,{bg:'#ffe9b0',fg:'#5c3a12'});add(box(0.1,1.1,0.1),M.woodD,3.3,0.55,-2.25,g);}
 function buildMap(){const g=setGroup('map');ground(g,texM(P.grass(6),22,22),52,38);
  for(let i=0;i<9;i++)tree(g,-12+i*3,-8-(i%3),1.3,i%3===0,60+i);
@@ -337,7 +337,7 @@ function cameraProp(){const g=new THREE.Group();add(box(0.52,0.36,0.20),M.black,
  const lens=add(cyl(0.13,0.15,0.16,18),M.iron,0,0,0.16,g);lens.rotation.x=Math.PI/2;
  add(sph(0.085,14,10),M.window,0,0,0.25,g,{cast:false});add(box(0.16,0.07,0.06),M.red,0.14,0.21,0,g);return g;}
 
-const HELD_PROPS={torch:()=>torchProp(),notebook:()=>notebookProp(),magnifier:()=>magnifierProp(),ruler:()=>rulerProp(),camera:()=>cameraProp()};
+const HELD_PROPS={torch:()=>{const t=torchProp();t.scale.setScalar(0.72);return t;},notebook:()=>notebookProp(),magnifier:()=>magnifierProp(),ruler:()=>rulerProp(),camera:()=>cameraProp()};
 const heldObjs={};
 for(const[name,make]of Object.entries(HELD_PROPS)){const o=make();o.visible=false;scene.add(o);heldObjs[name]=o;}
 function placeHeld(obj,info,f){
