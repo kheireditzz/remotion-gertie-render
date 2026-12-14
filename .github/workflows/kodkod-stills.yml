@@ -1,0 +1,25 @@
+name: Probe Kodkod Stills 281
+on:
+  workflow_dispatch:
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: kodkod-engine/package-lock.json
+      - name: Install + stills
+        working-directory: kodkod-engine
+        run: |
+          npm ci --no-audit --no-fund
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          timeout 1200 node render.cjs out/still.mp4 540 960 30 1.14 3.4 5.75 8.67 11.54 14.5 17.87 20.43 23.03 26.63 29.88 32.83 36.09 38.68 41.02 44.28 47.19 49.39 52.39 55.29 57.96 61.28 64.05 66.22 69.52 72.74 75.29 78.44 81.16 83.52 86.98 90.0 92.52 95.97 98.84 101.13
+          ls -lh out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kodkod-stills
+          path: kodkod-engine/out/still-*.jpg
+          retention-days: 2
