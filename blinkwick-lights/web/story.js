@@ -20,7 +20,7 @@ const blinkAt = (f, seed) => { const per = 41 + (seed * 17) % 29, ph = (f + seed
 export const LIGHTS = {
   night:  { az: 200, el: 40, sky: '#8a9ad8', ground: '#5a4a52', hemi: 1.12, sun: '#c8d4ff', sunI: 1.45, fog: '#4a5488', fogNear: 38, fogFar: 320, skyTop: '#27336e', skyHor: '#8a76a8', sat: 1.14, vig: 0.3, shadowExt: 14, rimI: 1.25, rim: '#ffd9a0', bounceI: 0.55, bounce: '#ff9a5c' },
   dawn:   { az: 35, el: 22, sky: '#c8b8e0', ground: '#8a6a52', hemi: 1.05, sun: '#ffb46c', sunI: 2.3, fog: '#e8b898', fogNear: 45, fogFar: 380, skyTop: '#5a6ab8', skyHor: '#ffb98a', sunDisc: '#fff0c8', sunSize: 0.0035, sat: 1.12, vig: 0.28, shadowExt: 15, rimI: 1.2, bounceI: 0.5 },
-  indoor: { az: 120, el: 55, sky: '#ffe6c4', ground: '#8a6a4e', hemi: 1.08, sun: '#ffe2b8', sunI: 1.95, fog: '#e8d8bc', fogNear: 30, fogFar: 220, skyTop: '#8a6a4e', skyHor: '#e8d0a8', sat: 1.08, vig: 0.32, shadowExt: 11, rimI: 0.95, bounceI: 0.55 },
+  indoor: { az: 120, el: 55, sky: '#ffe6c4', ground: '#8a6a4e', hemi: 0.88, sun: '#ffe2b8', sunI: 1.5, fog: '#e8d8bc', fogNear: 30, fogFar: 220, skyTop: '#8a6a4e', skyHor: '#e8d0a8', sat: 1.08, vig: 0.32, shadowExt: 11, rimI: 0.95, bounceI: 0.55 },
   fest:   { az: 190, el: 42, sky: '#9aa8e0', ground: '#6a5048', hemi: 1.3, sun: '#d4dcff', sunI: 1.8, fog: '#55609a', fogNear: 40, fogFar: 340, skyTop: '#2c3876', skyHor: '#a87e9e', sat: 1.16, vig: 0.28, shadowExt: 15, rimI: 1.35, rim: '#ffe2a8', bounceI: 0.65, bounce: '#ffb46c' },
 };
 export const lightFor = (S) => ({ ...LIGHTS[S.light] });
@@ -161,8 +161,8 @@ function castAt(S, f) {
   switch (S.id) {
     case 's0': milo(-0.5, 1.6, { expr: 'shock', R: 'up', L: 'mouth', blink: 0, look: 0.3 });
       nora(0.68, 1.15, { expr: 'shock', L: 'mouth', R: 'hang', s: 0.92, blink: lt > 0.55 && lt < 0.85 ? 1 : 0 }); break;
-    case 's1': nora(0.85, 1.2, { expr: 'smirk', L: gest(f, 'point', 'hang', 0.2), R: 'hip', tilt: -5 });
-      milo(-0.9, 0.4, { expr: 'nervous', L: 'mouth', R: 'hang', s: 0.9 }); break;
+    case 's1': nora(0.72, 1.18, { expr: 'smirk', L: gest(f, 'point', 'hang', 0.2), R: 'hip', tilt: -5 });
+      milo(-0.58, 0.9, { expr: 'nervous', L: 'mouth', R: 'hang', s: 0.9 }); break;
     case 's2': milo(-0.7, 1.3, { expr: 'shock', R: 'point', L: 'up', blink: 0 });
       nora(0.9, 0.9, { expr: 'shock', L: 'mouth', R: 'up', s: 0.94 }); crowd(5, -1.6); break;
     case 's3': milo(-0.45, 1.25, { expr: 'grin', R: 'holdUp', L: gest(f, 'hang', 'point', 0.14), look: 0.3 });
