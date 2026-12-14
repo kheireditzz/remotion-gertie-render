@@ -1,5 +1,5 @@
 # Render flat-headed-cat Video 283 GAYA BARU 1080x1920 30fps 103.985dtk 42 chunk + stitch + mix -14LUFS TANPA MUSIK
-name: Render MarbledCat GayaBaru 1080p
+name: Render FlatHeadedCat GayaBaru 1080p
 on:
   workflow_dispatch:
 jobs:

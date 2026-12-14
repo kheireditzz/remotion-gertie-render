@@ -1,4 +1,4 @@
-name: Probe MarbledCat Stills 283
+name: Probe FlatHeadedCat Stills 283
 on:
   workflow_dispatch:
 jobs:
