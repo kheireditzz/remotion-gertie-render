@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.75;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.82;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -141,7 +141,7 @@ const layerTex=canvasTex(512,640,(g,w,h)=>{
  g.strokeStyle='#c97a6a';g.lineWidth=13;g.lineCap='round';g.beginPath();
  g.moveTo(w*0.62,512);g.quadraticCurveTo(w*0.72,478,w*0.82,508);g.quadraticCurveTo(w*0.9,532,w*0.94,500);g.stroke();
  // kagu head profile: grey, crest strands back, red eye, orange bill, nasal corns
- g.strokeStyle='#8fa4a9';g.lineWidth=11;
+ g.strokeStyle='#5f767f';g.lineWidth=13;
  for(let i=0;i<9;i++){g.beginPath();g.moveTo(w*0.42,150+i*10);
   g.quadraticCurveTo(w*0.2,90+i*16,w*0.07,60+i*30);g.stroke()}
  g.fillStyle='#b9c6c9';g.strokeStyle='#2a1c10';g.lineWidth=7;
@@ -161,7 +161,7 @@ const layerTex=canvasTex(512,640,(g,w,h)=>{
  g.textAlign='center';g.font='56px Anton, sans-serif';g.fillStyle='#8a3a1e';g.fillText('NOSE COVERS?!',w/2,h*0.88);
  g.font='40px Anton, sans-serif';g.fillStyle='#1e5a2e';g.fillText('NASAL CORNS',w/2,h*0.955);});
 const MM={feather:mat('#ffffff',0.95,0,texFeather),grey:mat('#b9c6c9',0.95),grey2:mat('#97aab0',0.95),
- pale:mat('#d8e2e2',0.95),barred:mat('#ffffff',0.92,0,texBarred),dark:mat('#1c2226',0.95),
+ pale:mat('#eef2f2',0.95),crest:mat('#71868e',0.95),crest2:mat('#576e77',0.95),dark:mat('#1c2226',0.95),
  pupil:mat('#120c08',0.25),redeye:mat('#d43a2a',0.3),orange:mat('#e8641e',0.55),orange2:mat('#f08a4a',0.6),
  leaf:mat('#ffffff',0.95,0,texLeaf),leaf2:mat('#4f8442',0.95),leaf3:mat('#335c2c',0.95),fern:mat('#5f9a4e',0.95),
  soil:mat('#ffffff',0.98,0,texLitter),wood:mat('#6e4a26',0.92),wood2:mat('#8a5e30',0.92),
@@ -174,7 +174,7 @@ const MM={feather:mat('#ffffff',0.95,0,texFeather),grey:mat('#b9c6c9',0.95),grey
  glass:new THREE.MeshStandardMaterial({color:'#cfeaf2',transparent:true,opacity:0.3,roughness:0.08}),
  glow:new THREE.MeshStandardMaterial({color:'#ffe36b',emissive:'#c89a1e',emissiveIntensity:0.8,roughness:0.4}),
  ring:new THREE.MeshStandardMaterial({color:'#7ff2e2',emissive:'#1e8a7a',emissiveIntensity:0.9,transparent:true,opacity:0.9,roughness:0.3})};
-const swimmers=[],bubbles=[],snowflakes=[],TARHEADS=[],LEAPERS=[],HOPPERS=[];let glowLayer=null;
+const swimmers=[],bubbles=[],snowflakes=[],TARHEADS=[],LEAPERS=[],HOPPERS=[],WINGS=[];let glowLayer=null;
 function limbTube(parent,pts,r,material){const curve=new THREE.CatmullRomCurve3(pts.map(p=>V(...p)));
  const m=mesh(new THREE.TubeGeometry(curve,14,r,7),material,0,0,0,parent);return m}
 function fern(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);parent.add(g);
@@ -207,13 +207,22 @@ function kagu(parent,x,z,s=1,ry=0,mode='walk',y=0){
  // wings: folded grey sides, or DISPLAY spread barred fans
  for(const sd of[-1,1]){
   if(display){
-   const w=sph(0.55,MM.barred,sd*0.68,bodyY+0.3,-0.2,g);w.scale.set(1.2,0.92,0.2);w.rotation.z=sd*0.5;w.rotation.y=-sd*0.24;
-   const w2=sph(0.42,MM.barred,sd*0.55,bodyY+0.02,-0.32,g);w2.scale.set(1.15,0.82,0.18);w2.rotation.z=sd*0.3;
-   for(let fI=0;fI<5;fI++){const fe=sph(0.2,fI%2?MM.dark:MM.pale,sd*(1.08+fI*0.1),bodyY+0.72-fI*0.2,-0.34,g);
-    fe.scale.set(1.5,0.34,0.16);fe.rotation.z=sd*(0.8-fI*0.22)}
+   // Sayap display NYATA (ref: sayap lebar membulat, bulu primer bergaris hitam-putih):
+   // grup sayap berporos di bahu, covert abu membulat + 8 bulu primer memancar,
+   // tiap bulu bersegmen putih/hitam bergantian = barring melintang, ujung meruncing.
+   const wg=new THREE.Group();wg.position.set(sd*0.3,bodyY+0.24,-0.16);g.add(wg);
+   WINGS.push({g:wg,sd,ph:rnd()*6.28});
+   const cov=sph(0.34,MM.feather,sd*0.22,0.1,-0.02,wg);cov.scale.set(1.25,0.72,0.34);cov.rotation.z=sd*0.35;
+   const cov2=sph(0.26,MM.grey,sd*0.34,-0.08,-0.06,wg);cov2.scale.set(1.3,0.66,0.3);cov2.rotation.z=sd*0.12;
+   for(let fI=0;fI<8;fI++){const k=fI/7,ang=sd*(0.95-k*1.55),len=0.78+Math.sin(k*Math.PI)*0.34-k*0.1;
+    const fg=new THREE.Group();fg.position.set(sd*0.1,0.06-k*0.1,-0.05-k*0.03);fg.rotation.z=ang;wg.add(fg);
+    for(let sI=0;sI<5;sI++){const t0=sI/5,seg=sph(0.085, sI%2?MM.dark:MM.pale, sd*len*(t0+0.1), 0, 0, fg);
+     seg.scale.set(len*1.35,0.92-t0*0.45,0.34);seg.rotation.z=0}
+    const tip=mesh(new THREE.ConeGeometry(0.062,0.24,9),MM.dark,sd*(len+0.08),0,0,fg);
+    tip.rotation.z=sd*-Math.PI/2;tip.scale.z=0.4}
   }else{
    const w=sph(0.42,MM.feather,sd*0.4,bodyY+0.08,-0.14,g);w.scale.set(0.34,0.78,1.28);w.rotation.x=0.18;
-   const wt=sph(0.3,MM.barred,sd*0.44,bodyY-0.12,-0.42,g);wt.scale.set(0.26,0.6,1.0);wt.rotation.x=0.24;
+   const wt=sph(0.28,MM.grey2,sd*0.43,bodyY-0.14,-0.44,g);wt.scale.set(0.24,0.55,1.05);wt.rotation.x=0.24;
   }}
  // neck + head
  const neckY=probe?bodyY+0.3:bodyY+0.52,neckZ=probe?0.66:0.52;
@@ -223,9 +232,13 @@ function kagu(parent,x,z,s=1,ry=0,mode='walk',y=0){
  const head=sph(0.29,MM.feather,0,0,0,headG);head.scale.set(0.86,0.9,1.0);
  const cheek=sph(0.2,MM.pale,0,-0.1,0.14,headG);cheek.scale.set(0.85,0.75,0.9);
  // shaggy grey crest strands swept back (erect in display/duet)
- const lift=(display||duet)?0.34:0.1;
- for(let i=0;i<11;i++){const a=(i/10-0.5)*1.15;
-  limbTube(headG,[[Math.sin(a)*0.12,0.2,-0.1],[Math.sin(a)*0.3,0.42+lift,-0.42],[Math.sin(a)*0.42,0.3+lift*0.7,-0.78-Math.abs(a)*0.14]],0.032,i%2?MM.grey2:MM.grey)}
+ // Jambul NYATA (ref-1..4): abu-abu gelap, helai panjang menyapu ke BELAKANG kepala
+ // mengikuti leher, bukan kipas putih tegak. Display/duet hanya sedikit terangkat.
+ const lift=(display||duet)?0.16:0.04;
+ const crestBase=sph(0.2,MM.crest,0,0.14,-0.16,headG);crestBase.scale.set(0.82,0.72,1.15);
+ for(let i=0;i<13;i++){const a=(i/12-0.5)*0.95;
+  limbTube(headG,[[Math.sin(a)*0.1,0.2,-0.08],[Math.sin(a)*0.24,0.3+lift,-0.46],[Math.sin(a)*0.34,0.1+lift*0.5,-0.88-Math.abs(a)*0.1]],0.04,i%2?MM.crest2:MM.crest);
+  limbTube(headG,[[Math.sin(a)*0.08,0.24,-0.1],[Math.sin(a)*0.2,0.34+lift,-0.44],[Math.sin(a)*0.28,0.18+lift*0.5,-0.8]],0.022,i%2?MM.crest:MM.grey2)}
  // red eyes
  for(const sd of[-1,1]){sph(0.052,MM.redeye,sd*0.17,0.05,0.2,headG);
   sph(0.028,MM.pupil,sd*0.185,0.05,0.24,headG);
@@ -294,8 +307,8 @@ function dogCat(parent,x,z,s,kind){const g=new THREE.Group();g.position.set(x,0,
 // SET A x0 dawn forest, hero kagu DISPLAY barred wings
 const setA=new THREE.Group();scene.add(setA);
 {forest(setA,false);
- kagu(setA,-1.7,-2.5,1.32,0.3,'display');
- kagu(setA,3.2,-4.4,0.95,-0.28,'walk');
+ kagu(setA,0.15,-3.3,0.92,0.12,'display');
+ kagu(setA,3.4,-4.8,0.66,-0.28,'walk');
  prey(setA,-0.4,-2.1,'worm');
  board('BARKS AT DAWN?!',-6.9,5.2,-4.2,0.18,0.95,setA,'GHOST-GREY BIRD');
  board('NOT A DOG',7.0,5.2,-4.2,-0.18,0.92,setA,'A REAL BIRD');
@@ -303,8 +316,8 @@ const setA=new THREE.Group();scene.add(setA);
 // SET B x+40 leaf litter probing, nasal corns, diet
 const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 {forest(setB,true);
- kagu(setB,-1.5,-2.4,1.25,0.34,'probe');
- kagu(setB,3.9,-5.1,0.85,-0.3,'walk');
+ kagu(setB,0.0,-3.1,0.9,0.3,'probe');
+ kagu(setB,3.9,-5.1,0.62,-0.3,'walk');
  prey(setB,-0.9,-1.9,'worm');prey(setB,1.1,-2.3,'snail');prey(setB,4.9,-3.6,'lizard');
  board('NOSE COVERS?!',-6.9,5.3,-4.2,0.18,0.92,setB,'NASAL CORNS');
  board('PROBES LEAF LITTER',6.9,5.3,-4.2,-0.18,0.9,setB,'WORMS + SNAILS');
@@ -312,9 +325,9 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 // SET C x+80 dawn duet pair + chick territory
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 {forest(setC,false);
- kagu(setC,-1.9,-2.8,1.18,0.42,'duet');
- kagu(setC,1.6,-3.9,1.05,-0.4,'duet');
- kagu(setC,4.1,-3.2,0.62,-0.2,'chick');
+ kagu(setC,-1.35,-3.3,0.86,0.38,'duet');
+ kagu(setC,1.45,-3.9,0.78,-0.36,'duet');
+ kagu(setC,3.1,-2.9,0.5,-0.2,'chick');
  prey(setC,-0.2,-2.0,'snail');
  board('DAWN DUET!',-6.9,5.3,-4.2,0.18,0.92,setC,'PAIRS BARK');
  board('ONE TERRITORY',6.9,5.3,-4.2,-0.18,0.92,setC,'FAMILY GROUND');
@@ -322,8 +335,8 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 // SET D x+120 Grande Terre map + introduced threats + Endangered
 const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 {forest(setD,true);
- kagu(setD,2.4,-3.5,1.18,0.05,'display');
- kagu(setD,-3.6,-5.4,0.8,-0.1,'walk');
+ kagu(setD,0.5,-3.7,0.88,0.05,'display');
+ kagu(setD,-3.8,-5.6,0.6,-0.1,'walk');
  dogCat(setD,6.3,-6.6,0.95,'dog');dogCat(setD,7.6,-5.6,0.72,'cat');
  for(let i=0;i<7;i++){cyl(0.045,0.055,1.25,MM.wood,4.9+i*0.62,0.62,-4.55,setD,8)}
  for(const fy of[0.55,1.05]){const rail=cyl(0.035,0.035,4.1,MM.wood2,6.75,fy,-4.55,setD,8);rail.rotation.z=Math.PI/2}
@@ -347,9 +360,9 @@ const panel=new THREE.Group();scene.add(panel);let panelFace=null;
  box(1.1,1.35,0.06,MM.wood,0,0,-0.05,panel);
  for(const sx of[-0.44,0.44])cyl(0.035,0.035,0.3,MM.wood2,sx,-0.8,-0.02,panel,8)}
 function holdPanel(c){panel.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
- const P=c.root.position.clone().addScaledVector(f,0.46).addScaledVector(sd,0.34);P.y=0.98;
+ const P=c.root.position.clone().addScaledVector(f,0.52).addScaledVector(sd,0.3);P.y=1.0;
  panel.scale.setScalar(0.42);panel.position.copy(P);panel.rotation.set(0.05,c.root.rotation.y,0.05);
- arm(c,'Left',P.clone().add(V(0,-0.3,0)),dirW(c,1,-0.4,0.3))}
+ arm(c,'Left',P.clone().addScaledVector(sd,-0.19).addScaledVector(f,0.07).add(V(0,-0.33,0)),dirW(c,1,-0.4,0.3))}
 // kamera digenggam Finn (var magnifier)
 const magnifier=new THREE.Group();scene.add(magnifier);
 {box(0.78,0.52,0.34,MM.black,0,0.05,0,magnifier);
@@ -360,9 +373,9 @@ const magnifier=new THREE.Group();scene.add(magnifier);
  box(0.2,0.34,0.26,MM.wood2,0.44,-0.12,0,magnifier);
  cyl(0.09,0.11,0.3,MM.wood2,0,-0.42,0,magnifier,12)}
 function holdMagnifier(c){magnifier.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
- const P=c.root.position.clone().addScaledVector(f,0.44).addScaledVector(sd,-0.33);P.y=1.05;
+ const P=c.root.position.clone().addScaledVector(f,0.5).addScaledVector(sd,-0.3);P.y=1.05;
  magnifier.scale.setScalar(0.52);magnifier.position.copy(P);magnifier.rotation.set(-0.15,c.root.rotation.y,-0.1);
- arm(c,'Right',P.clone().add(V(0,-0.28,0)),dirW(c,-1,-0.3,0.4))}
+ arm(c,'Right',P.clone().addScaledVector(sd,0.2).addScaledVector(f,0.06).add(V(0,-0.2,0)),dirW(c,-1,-0.3,0.4))}
 // tongkat ukur ranger
 const stick=new THREE.Group();scene.add(stick);
 {cyl(0.035,0.045,2.5,MM.alu,0,0,0,stick,10);sph(0.075,MM.red,0,1.28,0,stick);
@@ -375,13 +388,22 @@ function holdStick(c){stick.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
 
 let focus=V(0,1,0),dofAp=0.004,camDist=5,shadowR=10,bangAt=null,cardAt=null;
 function look(p,tg,fov=45,roll=0){camera.position.copy(p);camera.up.set(0,1,0);camera.lookAt(tg);if(roll)camera.rotateZ(roll);camera.fov=fov;camera.aspect=WW/HH;camera.updateProjectionMatrix();focus=tg.clone();camDist=p.distanceTo(tg);window.__cam={p:p.toArray(),tg:tg.toArray(),fov,roll}}
-const SHOTS=[];const shot=(li,fn)=>SHOTS.push({t0:li===0?0:L(li)-0.08,li,fn});
-function prog(t,li){const a=li===0?0:L(li)-0.08,b=li<35?L(li+1)-0.08:DUR;return clamp((t-a)/Math.max(0.1,b-a))}
+const SHOTS=[];const shot=(t0,fn)=>SHOTS.push({t0,fn});
+// Batas shot v2: gabung baris pendek + belah baris narator panjang di tengah kalimat,
+// target tiap shot 2.0-3.5 dtk median >=2.5 (v1 median 2.28 = potongan per baris).
+const BOUNDS=[0];{let t0=0;const starts=FL.slice(1).map(l=>l.start-0.08);
+ while(DUR-t0>3.5){const target=t0+2.7;let best=target,bd=9;
+  for(const s of starts){if(s>=t0+2.0&&s<=t0+3.5&&Math.abs(s-target)<bd){bd=Math.abs(s-target);best=s}}
+  if(DUR-best<1.8)best=t0+(DUR-t0)/2;
+  BOUNDS.push(+best.toFixed(3));t0=best}}
+const shotAt=t=>{let i=0;BOUNDS.forEach((b,k)=>{if(t>=b)i=k});return i};
+function prog(t,si){const a=BOUNDS[si],b=si+1<BOUNDS.length?BOUNDS[si+1]:DUR;return clamp((t-a)/Math.max(0.1,b-a))}
+function lineProg(t,li){const a=li===0?0:L(li)-0.08,b=li<35?L(li+1)-0.08:DUR;return clamp((t-a)/Math.max(0.1,b-a))}
 const camU=(t,li)=>{const p=prog(t,li);return 0.18*p+0.82*eio(p)};
 function camCrane(t,li,pa,pb,ta,tb){const u=camU(t,li);dofAp=0.0022;look(vl(pa,pb,u),vl(ta,tb,u),lerp(56,50,u))}
 function camHero(t,li,pa,pb,ta,tb){const u=camU(t,li);dofAp=0.0075;look(vl(pa,pb,u),vl(ta,tb,u),40)}
 function camOTS(t,li,pa,pb,ta,tb){const u=camU(t,li);dofAp=0.008;look(vl(pa,pb,u),vl(ta,tb,u),42)}
-function shotDur(li){const a=li===0?0:L(li)-0.08,b=li<35?L(li+1)-0.08:DUR;return Math.max(0.5,b-a)}
+function shotDur(si){const a=BOUNDS[si],b=si+1<BOUNDS.length?BOUNDS[si+1]:DUR;return Math.max(0.5,b-a)}
 function camSnap(t,li,pa,pb,ta,tb){const u=prog(t,li),s=1-Math.pow(1-clamp(u/0.22),3);dofAp=0.009;look(vl(pa,pb,camU(t,li)),vl(ta,tb,camU(t,li)),lerp(52,33,s))}
 function camWhip(t,li,pa,pb,ta,tb){const u=prog(t,li),w0=0.40,w1=w0+0.28/shotDur(li);let w=clamp((u-w0)/(w1-w0));w=w*w*(3-2*w);const k=Math.min(1,w*0.9+0.1*camU(t,li));dofAp=0.006;look(vl(pa,pb,k),vl(ta,tb,k),43,Math.sin(w*Math.PI)*0.05)}
 function camDollyZoom(t,li,pa,pb,ta,tb){const u=camU(t,li);dofAp=0.007;look(vl(pa,pb,u),vl(ta,tb,u),lerp(47,32,u),0.055)}
@@ -390,23 +412,22 @@ function duo(x1,z1,x2,z2,ry1,ry2){place(maya,x1,z1,ry1);place(finn,x2,z2,ry2)}
 const CARDS=[["BARKS AT DAWN?!", 285, 64, "#ffe36b"], ["BARKING LIKE A DOG?!", 285, 58, "#ffffff"], ["BECAUSE: THE KAGU", 285, 62, "#7ff2e2"], ["ONLY IN NEW CALEDONIA", 285, 56, "#ffe36b"], ["IT FLIES AWAY?", 285, 66, "#ffffff"], ["BARELY. IT WALKS!", 285, 64, "#7ff2e2"], ["ALMOST FLIGHTLESS", 285, 62, "#ffe36b"], ["STRIPED WINGS WHY?", 285, 60, "#ffffff"], ["DISPLAY FLAG!", 285, 70, "#7ff2e2"], ["BLACK-AND-WHITE BARRING", 285, 52, "#ffe36b"], ["ORANGE BEAK?!", 285, 68, "#ffffff"], ["RED EYES, ORANGE LEGS", 285, 56, "#7ff2e2"], ["FREEZE, LISTEN, STAB!", 285, 56, "#ffe36b"], ["DIRT ALL DAY?", 285, 68, "#ffffff"], ["NOSTRILS WEAR COVERS!", 285, 56, "#7ff2e2"], ["NASAL CORNS: UNIQUE", 285, 58, "#ffe36b"], ["TINY NOSE LIDS?!", 285, 64, "#ffffff"], ["PROBABLY KEEPS SOIL OUT", 285, 52, "#7ff2e2"], ["THINK, NOT PROVE", 285, 64, "#ff9a7a"], ["JUST SHOWING OFF?", 285, 62, "#ffffff"], ["PAIRS DUET AT DAWN", 285, 58, "#7ff2e2"], ["BARKING DUET CARRIES", 285, 56, "#ffe36b"], ["EVEN THE CHICK HELPS?", 285, 56, "#ffffff"], ["FAMILY TERRITORY", 285, 64, "#7ff2e2"], ["SINGLE CHICK", 285, 70, "#ffe36b"], ["NO PREDATORS?", 285, 66, "#ffffff"], ["THEN DOGS ARRIVED", 285, 62, "#ff9a7a"], ["NO LAND MAMMALS BEFORE", 285, 54, "#ffe36b"], ["INTRODUCED PREDATORS?!", 285, 54, "#ffffff"], ["DOGS, CATS, RATS", 285, 64, "#ff9a7a"], ["HABITAT LOSS TOO", 285, 62, "#ffe36b"], ["DISAPPEARING?", 285, 70, "#ffffff"], ["ENDANGERED, PROTECTED", 285, 56, "#7ff2e2"], ["RESPECT KANAK + LOCAL", 285, 56, "#ffe36b"], ["BARKING GHOST BIRD!", 285, 60, "#ffffff"], ["SUBSCRIBE + SHARE!", 300, 80, "#ffe36b"]]
 const OFFS=[0, 0, 40, 0, 0, 80, 0, 80, 80, 40, 0, 40, 40, 0, 40, 40, 0, 80, 40, 80, 80, 0, 80, 80, 40, 120, 120, 0, 120, 120, 40, 120, 0, 120, 0, 0]
 const TYPES=["hero", "whip", "snap", "crane", "ots", "dolly", "hero", "whip", "ots", "crane", "hero", "snap", "dolly", "whip", "hero", "crane", "whip", "snap", "crane", "hero", "ots", "crane", "whip", "hero", "ots", "whip", "hero", "crane", "ots", "hero", "crane", "whip", "dolly", "crane", "hero", "crane"]
-for(let li=0;li<36;li++){const off=OFFS[li],type=TYPES[li];
- shot(li,t=>{hideAll();const sp=SPEAKER[li];
-  duo(off-0.95,0.45,off+1.1,-0.35,0.1,-0.16);if(li===15)duo(off-0.6,0.3,off+0.66,-0.05,0.08,-0.12);idle(maya,t);idle(finn,t);if(off===120||off===80){place(guide,off-3.4,0.25,0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
+const TYPES2=["hero","whip","snap","crane","ots","dolly","hero","ots","whip","crane","snap","hero","dolly","whip","crane","ots"];
+for(let si=0;si<BOUNDS.length;si++){const li=lineAt(BOUNDS[si]+0.02),off=OFFS[li],type=si===0?"hero":TYPES2[si%TYPES2.length],vx=(si%2?0.38:-0.38);
+ shot(BOUNDS[si],t=>{hideAll();const sp=SPEAKER[lineAt(t)];
+  duo(off-0.95+vx,0.45,off+1.1+vx,-0.35,0.1,-0.16);if(li===15)duo(off-0.6,0.3,off+0.66,-0.05,0.08,-0.12);idle(maya,t);idle(finn,t);if(off===120||off===80){place(guide,off-3.4,0.25,0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   face(maya,sp==='maya'?'grin':'wide');face(finn,sp==='finn'?'wide':'calm');
   if(li===35){wave(maya,t);face(maya,'grin');face(finn,'grin')}else{pointAt(maya,V(off+0.4,2.2,-4.5));}
   holdPanel(maya);if(li!==35)holdMagnifier(finn);
   if(li===33||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
-  if(type==='hero')camHero(t,li,V(off-0.1,0.95,5.4),V(off-0.12,1.08,4.7),V(off+0.1,1.95,-2),V(off+0.12,2.05,-2.3));
-  else if(type==='ots')camOTS(t,li,V(off+2.1,1.6,2.9),V(off+1.85,1.55,2.25),V(off-0.5,1.5,-2.2),V(off-0.55,1.55,-2.5));
-  else if(type==='snap')camSnap(t,li,V(off+1.0,2.5,5.8),V(off+0.7,2.35,4.4),V(off+0.3,2.7,-3.2),V(off+0.32,2.75,-3.5));
-  else if(type==='crane'&&li===15)camCrane(t,li,V(off+0.12,2.45,5.7),V(off-0.1,1.9,4.85),V(off+0.02,1.45,-1.1),V(off-0.02,1.42,-1.35));
-  else if(type==='crane')camCrane(t,li,V(off+0.45,3.5,6.6),V(off+0.05,2.35,5.1),V(off+0.1,1.55,-1.7),V(off+0.2,1.5,-2.0));
-  else if(type==='whip')camWhip(t,li,V(off-2.7,1.6,4.1),V(off+2.1,1.6,3.9),V(off-1.1,1.5,-1.4),V(off+0.8,1.5,-1.4));
-  else camDollyZoom(t,li,V(off+1.9,1.45,2.9),V(off+2.5,1.6,4.4),V(off,1.4,-1.6),V(off-0.1,1.45,-1.8));
-  shadowR=type==='crane'?16:11;
-  if(sp==='finn')bangAt=headC(finn).add(V(0.32,0.55,0));
-  cardAt=li===35?null:CARDS[li];});}
+  if(type==='hero')camHero(t,si,V(off-0.1,0.95,5.4),V(off-0.12,1.08,4.7),V(off+0.1,1.95,-2),V(off+0.12,2.05,-2.3));
+  else if(type==='ots')camOTS(t,si,V(off+2.1,1.6,2.9),V(off+1.85,1.55,2.25),V(off-0.5,1.5,-2.2),V(off-0.55,1.55,-2.5));
+  else if(type==='snap')camSnap(t,si,V(off+1.0,2.5,5.8),V(off+0.7,2.35,4.4),V(off+0.3,2.7,-3.2),V(off+0.32,2.75,-3.5));
+  else if(type==='crane'&&li===15)camCrane(t,si,V(off+0.12,2.45,5.7),V(off-0.1,1.9,4.85),V(off+0.02,1.45,-1.1),V(off-0.02,1.42,-1.35));
+  else if(type==='crane')camCrane(t,si,V(off+0.45,3.5,6.6),V(off+0.05,2.35,5.1),V(off+0.1,1.55,-1.7),V(off+0.2,1.5,-2.0));
+  else if(type==='whip')camWhip(t,si,V(off-2.7,1.6,4.1),V(off+2.1,1.6,3.9),V(off-1.1,1.5,-1.4),V(off+0.8,1.5,-1.4));
+  else camDollyZoom(t,si,V(off+1.9,1.45,2.9),V(off+2.5,1.6,4.4),V(off,1.4,-1.6),V(off-0.1,1.45,-1.8));
+  shadowR=type==='crane'?16:11;});}
 const out2=document.createElement('canvas');out2.width=WW;out2.height=HH;const og=out2.getContext('2d');
 const backOut=x=>{x=clamp(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 const ALLW=FL.flatMap(l=>l.words);
@@ -426,7 +447,7 @@ function bangDraw(t){if(!bangAt)return;const p=bangAt.clone().project(camera);if
 const CHARMAP={maya,finn};
 function dialogueFrame(t){const li=lineAt(t),sp=SPEAKER[li],c=CHARMAP[sp];window.__speaker=null;if(!c||!c.root.visible)return;
  c.root.updateMatrixWorld(true);const head=headC(c);const cam0=camera.position.clone(),fov=camera.fov;
- const tanF=Math.tan(fov*Math.PI/360),dNeed=0.48/(0.25*2*tanF*(WW/HH));
+ const tanF=Math.tan(fov*Math.PI/360),dNeed=0.48/(0.20*2*tanF*(WW/HH));
  const dir=cam0.clone().sub(head);const dist=dir.length();dir.normalize();dir.y=clamp(dir.y,-0.12,0.42);dir.normalize();
  camera.updateMatrixWorld(true);const hn0=head.clone().project(camera);
  // NO-GETAR (Kondo 13 Des 2026): boolean threshold reframe snapped wide<->close on alternate
@@ -434,10 +455,10 @@ function dialogueFrame(t){const li=lineAt(t),sp=SPEAKER[li],c=CHARMAP[sp];window
  // with how far the shot camera is from dialogue distance. No snap. (pola svalbard-vault)
  const excess=clamp((dist-dNeed*0.75)/(dNeed*0.35));
  const edge=clamp((Math.abs(hn0.x)-0.42)/0.3);
- const w=eio(clamp(prog(t,li)/0.22))*clamp(Math.max(excess,edge))*0.92;
+ const w=eio(clamp(lineProg(t,li)/0.22))*clamp(Math.max(excess,edge))*0.92;
  const need=w>0.02;
  if(need){const pos=head.clone().addScaledVector(dir,Math.min(dist,dNeed));pos.y=Math.max(pos.y,head.y-0.55);
-  const upper=head.clone();upper.y-=0.30;look(vl(cam0,pos,w),vl(focus,upper,w),fov,(window.__cam&&window.__cam.roll)||0)}
+  const upper=head.clone();upper.y-=0.52;look(vl(cam0,pos,w),vl(focus,upper,w),fov,(window.__cam&&window.__cam.roll)||0)}
  camera.updateMatrixWorld(true);const right=V(1,0,0).applyQuaternion(camera.quaternion);
  const a=head.clone().addScaledVector(right,-0.24).project(camera),bb=head.clone().addScaledVector(right,0.24).project(camera);
  const top=head.clone();top.y+=0.26;const tp=top.project(camera),fp=c.root.position.clone().project(camera),hn=head.clone().project(camera);
@@ -449,6 +470,7 @@ window.__auditAt=t=>{let i=0;for(let k=0;k<SHOTS.length;k++)if(t>=SHOTS[k].t0)i=
 function render(t){
  let i=0;for(let k=0;k<SHOTS.length;k++)if(t>=SHOTS[k].t0)i=k;SHOTS[i].fn(t);dialogueFrame(t);
  const li=lineAt(t),sp=SPEAKER[li];
+ cardAt=li===35?null:CARDS[li];bangAt=(sp==='finn'&&finn.root.visible)?headC(finn).add(V(0.32,0.55,0)):null;
  if(talking(li,t)){if(sp==='maya'&&maya.root.visible)face(maya,'talk');if(sp==='finn'&&finn.root.visible)face(finn,'talk')}
  ALL.forEach(c=>{if(c.root.visible)SR.updateLimbs(c)});
  for(const s of swimmers){s.g.position.y=s.y+Math.sin(t*0.8+s.ph)*(s.fish?0.07:0.11);s.g.rotation.z=Math.sin(t*0.6+s.ph)*0.03}
@@ -456,7 +478,8 @@ function render(t){
  if(glowLayer)glowLayer.material.emissiveIntensity=0.6+0.3*Math.sin(t*1.8);
  for(const h of TARHEADS){h.g.rotation.y=Math.sin(t*0.55+h.ph)*0.3;h.g.rotation.z=Math.sin(t*0.8+h.ph)*0.06}
  for(const lp of LEAPERS){const k=(Math.sin(t*0.9+lp.ph)+1)/2;lp.g.position.x=lp.x+(k-0.5)*2.2;lp.g.position.y=lp.y+Math.sin(k*Math.PI)*0.6;lp.g.rotation.z=(k-0.5)*-0.4}
- for(const hp of HOPPERS){hp.g.position.x=hp.x+Math.sin(t*0.7+hp.ph)*0.22;hp.g.position.y=hp.y+Math.abs(Math.sin(t*2.2+hp.ph))*0.035;hp.g.rotation.z=Math.sin(t*2.2+hp.ph)*0.02}
+ for(const wg of WINGS){wg.g.rotation.z=wg.sd*(0.05+0.07*Math.sin(t*1.7+wg.ph));wg.g.rotation.y=-wg.sd*0.08*Math.sin(t*1.7+wg.ph+0.6)}
+ for(const hp of HOPPERS){hp.g.position.x=hp.x+Math.sin(t*0.7+hp.ph)*0.1;hp.g.position.y=hp.y+Math.abs(Math.sin(t*2.2+hp.ph))*0.035;hp.g.rotation.z=Math.sin(t*2.2+hp.ph)*0.02}
  for(const lf of snowflakes){lf.m.position.y=lf.y-((t*0.32+lf.ph)%2.6);lf.m.position.x=lf.x+Math.sin(t*1.3+lf.ph)*0.35}
  const f=focus.clone();const texel=(2*shadowR)/4096;f.x=Math.round(f.x/texel)*texel;f.y=Math.round(f.y/texel)*texel;f.z=Math.round(f.z/texel)*texel; // texel snap: shadow edges must not crawl
  sun.target.position.copy(f);sun.position.copy(f).addScaledVector(SUNDIR,55);
