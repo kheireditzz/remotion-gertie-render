@@ -34,13 +34,13 @@ renderer.toneMappingExposure=0.72;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.va
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
-const ringEyes=g=>{for(const sd of[-1,1]){g.fillStyle='#fff';g.strokeStyle=IK;g.lineWidth=20;g.beginPath();g.ellipse(sd*EX,-6,68,82,0,0,7);g.fill();g.stroke();g.fillStyle=IK;g.beginPath();g.arc(sd*EX,0,20,0,7);g.fill();}};
+const ringEyes=g=>{for(const sd of[-1,1]){g.fillStyle='#fff';g.strokeStyle=IK;g.lineWidth=20;g.beginPath();g.ellipse(sd*EX,-6,68,82,0,0,7);g.fill();g.stroke();g.fillStyle=IK;g.beginPath();g.arc(sd*EX,0,31,0,7);g.fill();}};
 const brows=(g,tilt=0,y=-100)=>{g.strokeStyle=IK;g.lineWidth=32;g.lineCap='round';for(const sd of[-1,1]){g.beginPath();g.moveTo(sd*110,y+tilt*30);g.quadraticCurveTo(sd*180,y-14,sd*250,y-tilt*30);g.stroke();}};
 const mFrownS=g=>{g.strokeStyle=IK;g.lineWidth=15;g.beginPath();g.moveTo(-22,100);g.quadraticCurveTo(2,84,26,102);g.stroke();};
 const mOpen=(g,w=52,h=62,y=195)=>{g.fillStyle='#5c1212';g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.ellipse(0,y,w*0.75,h*0.55,0,0,7);g.fill();g.stroke();};
 const mO=g=>{g.strokeStyle=IK;g.lineWidth=24;g.beginPath();g.ellipse(0,225,26,32,0,0,7);g.stroke();};
 const mSmile=g=>{g.strokeStyle=IK;g.lineWidth=26;g.beginPath();g.moveTo(-70,190);g.quadraticCurveTo(0,250,70,190);g.stroke();};
-const FACES={calm:g=>{lidEyes(g);mFrownS(g)},talk:g=>{ringEyes(g);brows(g,0.05,-150);mOpen(g)},
+const FACES={calm:g=>{lidEyes(g);mFrownS(g)},talk:g=>{ringEyes(g);brows(g,0.05,-150);mOpen(g,72,88,198)},
  wide:g=>{ringEyes(g);brows(g,-0.5,-150);mO(g)},shout:g=>{lidEyes(g);brows(g,0.7,-92);mOpen(g,80,95,180)},
  smug:g=>{lidEyes(g);brows(g,0.2,-86);g.strokeStyle=IK;g.lineWidth=26;g.beginPath();g.moveTo(-55,205);g.quadraticCurveTo(10,240,75,180);g.stroke();},
  grin:g=>{ringEyes(g);brows(g,-0.2,-150);mSmile(g)}};
@@ -133,7 +133,7 @@ const texTusk=canvasTex(512,384,(g,w,h)=>{g.fillStyle='#eaf4f2';g.fillRect(0,0,w
  g.fillStyle='#7e8a92';g.beginPath();g.ellipse(256,215,150,92,0,0,7);g.fill();
  g.fillStyle='#5e6e78';g.beginPath();g.ellipse(256,178,150,58,0,Math.PI,0);g.fill();
  g.fillStyle='#e8ecec';g.beginPath();g.ellipse(256,262,128,48,0,0,7);g.fill();
- g.fillStyle='#4e5e68';g.beginPath();g.moveTo(256,128);g.lineTo(300,58);g.lineTo(318,132);g.closePath();g.fill();
+ g.fillStyle='#4e5e68';g.beginPath();g.moveTo(238,132);g.lineTo(282,82);g.lineTo(322,134);g.closePath();g.fill();
  g.fillStyle='#7e8a92';g.beginPath();g.ellipse(150,215,62,66,0,0,7);g.fill();
  for(const sd of[-1,1]){g.fillStyle='#22262a';g.beginPath();g.ellipse(150+sd*34,198,21,25,0,0,7);g.fill();
   g.fillStyle='#10141a';g.beginPath();g.ellipse(150+sd*34,198,9,11,0,0,7);g.fill();
@@ -142,7 +142,7 @@ const texTusk=canvasTex(512,384,(g,w,h)=>{g.fillStyle='#eaf4f2';g.fillRect(0,0,w
  g.strokeStyle='#3a444c';g.lineWidth=7;g.lineCap='round';g.beginPath();g.moveTo(118,258);g.quadraticCurveTo(150,272,182,258);g.stroke();
  g.fillStyle='#14506a';g.font='48px Anton, sans-serif';g.textAlign='center';g.fillText('DARK EYE RINGS',256,52);
  g.fillStyle='#3a2e26';g.font='38px Anton, sans-serif';g.fillText('SMALLEST PORPOISE',256,356)});
-const texHill=canvasTex(512,512,(g,w,h)=>{const bands=['#8a6a4c','#75563c','#9a7c58','#6b4e36','#a8895f','#7e6248'];
+const texHill=canvasTex(512,512,(g,w,h)=>{const bands=['#8d7460','#77604e','#9c8468','#6b5747','#a89172','#7f6a56'];
  for(let i=0;i<12;i++){g.fillStyle=bands[i%6];g.fillRect(0,i*h/12,w,h/12+2)}
  for(let i=0;i<2600;i++){g.fillStyle=bands[i%6];g.globalAlpha=0.45;g.fillRect(rnd()*w,rnd()*h,8+rnd()*30,3+rnd()*7)}g.globalAlpha=1},3,2);
 const MM={skin:mat('#ffffff',0.55,0,texSkin),skin2:mat('#6e7c86',0.55),belly:mat('#dfe6e6',0.6),dark:mat('#22262a',0.7),
@@ -254,16 +254,16 @@ function crate(parent,x,z,ry=0){const g=new THREE.Group();g.position.set(x,0,z);
 // SET A x0 pantai Teluk utara + vaquita hero muncul + panga
 const setA=new THREE.Group();scene.add(setA);
 {shore(setA);dock(setA,0,-1.4,0);panga(setA,6.4,-5.4,0.5);panga(setA,-8.6,-7.6,-0.4);
- vaquita(setA,-2.05,-0.06,-3.05,2.35,0.32);vaquita(setA,3.9,-0.08,-5.6,1.45,-0.4);
+ vaquita(setA,-1.88,-0.06,-2.95,2.05,0.55);vaquita(setA,3.9,-0.08,-5.6,1.45,-0.4);
  board('DARK EYE RINGS!',-5.5,3.05,-4.2,0.16,0.85,setA,'VAQUITA');board('NORTHERN GULF',7.1,3.9,-3.8,-0.2,0.95,setA,'CALIFORNIA, MEXICO');
- board('SMALLEST PORPOISE',0,5.15,-10.5,0,0.95,setA,'ONLY HERE')}
+ board('SMALLEST PORPOISE',3.2,5.15,-10.5,0,0.95,setA,'ONLY HERE')}
 // SET B x40 jaring insang ilegal diangkat/dipotong + totoaba (tanpa jeratan grafis)
 const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 {shore(setB);dock(setB,0,-1.4,0);netPanel(setB,-3.4,-3.4,0.35);netPanel(setB,4.8,-4.6,-0.3);
  totoaba(setB,2.6,-0.1,-5.0,1.5,-0.5);vaquita(setB,-3.6,-0.06,-4.3,1.9,0.42);
  for(let i=0;i<5;i++)sph(0.16,i%2?MM.orange:MM.white,-5+i*2.4,0.1,-3.1-(i%2)*0.7,setB);
  board('ILLEGAL GILLNETS',-5.5,3.05,-4.2,0.16,0.85,setB,'SET FOR TOTOABA');board('NOBODY HUNTS VAQUITA',5.6,3.05,-4.2,-0.16,0.85,setB,'BYCATCH KILLS');
- board('SURFACE TO BREATHE',0,5.15,-10.5,0,0.95,setB,'ENTANGLED = DROWNS')}
+ board('SURFACE TO BREATHE',3.2,5.15,-10.5,0,0.95,setB,'ENTANGLED = DROWNS')}
 // SET C x80 survei: binokular, hydrophone, vaquita+anak, angka hati-hati
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 {shore(setC);dock(setC,0,-1.4,0);binoculars(setC,3.1,-1.8,-0.4);binoculars(setC,-4.6,-2.4,0.35);
@@ -272,7 +272,7 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
  const cable=cyl(0.03,0.03,3.4,MM.dark,1.8,0.7,-3.4,setC,8);cable.rotation.x=0.9;cable.rotation.z=0.35;
  cyl(0.14,0.14,0.55,MM.yellow,2.5,0.12,-4.7,setC,12);
  board('SEPT 2025 SURVEY',-5.5,3.05,-4.2,0.16,0.85,setC,'LIKELY 7-10 SEEN');board('NOT AN EXACT COUNT',5.6,3.05,-4.2,-0.16,0.85,setC,'PART OF RANGE');
- board('AT LEAST ONE CALF',0,5.15,-10.5,0,0.95,setC,'HOPE, NOT PROOF')}
+ board('AT LEAST ONE CALF',3.2,5.15,-10.5,0,0.95,setC,'HOPE, NOT PROOF')}
 // SET D x120 desa nelayan lokal + alat aman + larangan/zona lindung
 const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 {shore(setD);dock(setD,0,-1.4,0);house(setD,-7.4,-1.5,0.3,MM.white);house(setD,7.6,-2.2,-0.3,MM.yellow);house(setD,-4.2,3.4,0.15,MM.teal);
@@ -280,7 +280,7 @@ const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
  netPanel(setD,5.9,-5.2,-0.35);panga(setD,-6.8,-6,0.4);
  vaquita(setD,2.3,-0.06,-4.2,1.95,-0.38);vaquita(setD,4.0,-0.1,-5.2,1.1,-0.3);
  board('SUPPORT LOCAL FISHERS',-5.5,3.05,-4.2,0.16,0.85,setD,'SAFE LEGAL GEAR');board('STOP TRAFFICKING',5.6,3.05,-4.2,-0.16,0.85,setD,'NOT EVERY FAMILY');
- board('CRITICALLY ENDANGERED',0,5.15,-10.5,0,0.95,setD,'RECOVER WITHOUT NETS')}
+ board('CRITICALLY ENDANGERED',3.2,5.15,-10.5,0,0.95,setD,'RECOVER WITHOUT NETS')}
 
 // panel bulu digenggam Nia (grip mitten tepi panel) digenggam Maya (grip mitten tepi panel)
 const panel=new THREE.Group();scene.add(panel);let panelFace=null;
@@ -342,8 +342,8 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(ak===3)x1+=(1-eu)*-1.35*mx;
   if(ak===4)x2+=(1-eio(Math.min(1,u*1.8)))*1.45*mx;
   if(ak===5)z1-=eu*0.55;
-  if(li===0){x1=off-0.55;z1=0.55;x2=off+1.18;z2=-0.12}
-  duo(x1,z1,x2,z2,li===0?0.12:mx*s[4],li===0?-0.18:mx*s[5]);
+  if(li===0){x1=off-0.12;z1=0.55;x2=off+1.3;z2=-0.2}
+  duo(x1,z1,x2,z2,li===0?0.1:mx*s[4],li===0?-0.18:mx*s[5]);if(li===0)theo.root.visible=false;
   idle(mara,t);idle(theo,t);
   if(ak===3)SR.clipAt(mara,'walk',t*1.5);
   if(ak===4&&u<0.55)SR.clipAt(theo,'run',t*1.8);
@@ -357,19 +357,19 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   else if(ak===0||ak===5)pointAt(mara,V(off-mx*2.6,1.3,-4.2));
   else pointAt(mara,V(off+mx*0.4,2.2,-4.5));
   if(ak!==1&&li!==35)holdPanel(mara);
-  if(li!==35&&ak!==6)holdMagnifier(theo);
+  if(li!==35&&li!==0&&ak!==6)holdMagnifier(theo);
   if(off===120||off===80||li%4===1){place(guide,off+(li%8<4?-2.0:2.0),-0.85,li%8<4?0.22:-0.22);idle(guide,t);face(guide,'calm');holdStick(guide)}
   else if(li===35){place(guide,off+2.05,0.0,-0.22);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   if(li===30||li===33||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-2.25+i*1.12,-1.05-(i%2)*0.55,0.1);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
   const spX=sp==='mara'?x1:sp==='theo'?x2:off,spZ=sp==='mara'?z1:sp==='theo'?z2:0.2;
   const otX=sp==='mara'?x2:x1;
-  if(li===0)camHero(t,li,V(off-0.28,1.0,4.62),V(off-0.2,1.1,4.18),V(off-0.38,1.0,-0.4),V(off-0.34,1.04,-0.5));
-  else if(excursion)camSnap(t,li,V(spX-mx*0.95,1.6,5.05),V(spX-mx*0.68,1.48,4.5),V(spX+mx*0.3,1.02,-1.1),V(spX+mx*0.26,1.04,-1.25));
+  if(li===0)camHero(t,li,V(off+0.02,1.0,4.66),V(off+0.08,1.1,4.22),V(off-0.08,1.0,-0.4),V(off-0.04,1.04,-0.5));
+  else if(excursion)camSnap(t,li,V(spX-mx*0.95,1.62,5.4),V(spX-mx*0.68,1.5,4.88),V(spX+mx*0.3,1.02,-1.1),V(spX+mx*0.26,1.04,-1.25));
   else if(type==='hero')camHero(t,li,V(spX-mx*0.55,0.82,5.05),V(spX-mx*0.36,0.96,4.5),V(spX,1.02,-0.3),V(spX,1.05,-0.4));
   else if(type==='ots')camOTS(t,li,V(spX+mx*1.75,1.58,4.0),V(spX+mx*1.5,1.52,3.68),V(spX-mx*0.18,1.04,-0.4),V(spX-mx*0.2,1.06,-0.5));
   else if(type==='snap')camSnap(t,li,V(spX+mx*1.05,2.05,5.7),V(spX+mx*0.72,1.82,4.95),V(spX,1.02,-0.4),V(spX,1.05,-0.5));
   else if(type==='crane'&&li===35)camCrane(t,li,V(off,3.3,7.8),V(off,2.25,6.3),V(off,1.05,-0.6),V(off,1.05,-0.7));
-  else if(type==='crane')camCrane(t,li,V(off+mx*1.25,4.7,8.8),V(off+mx*0.55,3.05,6.9),V(off,1.1,-2.2),V(off+mx*0.15,1.08,-2.4));
+  else if(type==='crane')camCrane(t,li,V(off+mx*1.25,4.4,8.2),V(off+mx*0.55,2.75,6.25),V(off,1.1,-2.2),V(off+mx*0.15,1.08,-2.4));
   else if(type==='whip')camWhip(t,li,V(otX-mx*0.3,1.38,4.95),V(spX+mx*0.42,1.32,4.55),V(otX,1.05,-0.35),V(spX,1.05,-0.4));
   else camDollyZoom(t,li,V(spX+mx*1.5,1.28,3.95),V(spX+mx*2.05,1.48,5.05),V(spX,1.04,-0.35),V(spX,1.06,-0.45));
   shadowR=type==='crane'?16:11;
