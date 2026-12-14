@@ -1,0 +1,25 @@
+name: Probe ForgottenNameCity Stills 309
+on:
+  workflow_dispatch:
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: forgotten-name-city-engine/package-lock.json
+      - name: Install + stills
+        working-directory: forgotten-name-city-engine
+        run: |
+          npm ci --no-audit --no-fund
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          timeout 1200 node render.cjs out/still.mp4 540 960 30 1.46 4.06 6.5 9.09 11.58 13.81 16.27 18.85 21.25 23.79 26.47 29.25 31.74 33.89 36.2 38.86 41.6 44.24 46.71 49.22 51.87 54.61 57.46 60.14 62.59 65.16 68.05 70.89 73.55 76.18 78.71 81.19 83.4 85.63 88.16 91.5
+          ls -lh out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: forgotten-name-city-stills
+          path: forgotten-name-city-engine/out/still-*.jpg
+          retention-days: 2
