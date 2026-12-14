@@ -140,7 +140,6 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 
-
 // ===== Video 268 sets ref ref-photos/: binturong profil di cabang, bulu shaggy hitam-abu ujung pucat,
 // kumis putih panjang, telinga berjambul, mata amber, ekor bushy prehensil melilit cabang =====
 const texGrassW=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#4e7038';g.fillRect(0,0,w,h);
@@ -154,7 +153,7 @@ const texFur=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#2c2c30';g.fillRect(0,0,w,
 const texBarkW=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#5d4a36';g.fillRect(0,0,w,h);
  for(let i=0;i<900;i++){g.strokeStyle=['#3e2f22','#75604a','#8a7458','#2e2318','#5e7038'][i%5];g.globalAlpha=0.6;g.lineWidth=3+rnd()*5;
   const x=rnd()*w,y=rnd()*h;g.beginPath();g.moveTo(x,y);g.lineTo(x+(rnd()-0.5)*22,y+40+rnd()*80);g.stroke()}g.globalAlpha=1},3,3);
-const texLitter=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#4a3a28';g.fillRect(0,0,w,h);
+const texLitter=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#6e583c';g.fillRect(0,0,w,h);
  for(let i=0;i<900;i++){g.fillStyle=['#5d4a30','#3a2c1e','#6e5836','#7a6038','#33502a'][i%5];g.globalAlpha=0.7;
   g.beginPath();g.ellipse(rnd()*w,rnd()*h,8+rnd()*20,4+rnd()*9,rnd()*3,0,7);g.fill()}g.globalAlpha=1},6,6);
 const layerTex=canvasTex(512,640,(g,w,h)=>{
@@ -192,7 +191,7 @@ const layerTex=canvasTex(512,640,(g,w,h)=>{
   g.beginPath();g.arc(x,y,r,0,7);g.arc(x+r*0.7,y+8,r*0.7,0,7);g.arc(x-r*0.7,y+10,r*0.65,0,7);g.fill();g.stroke()}
  g.textAlign='center';g.font='74px Anton, sans-serif';g.fillStyle='#2c2c30';g.fillText('BINTURONG',w/2,h*0.90);
  g.font='46px Anton, sans-serif';g.fillStyle='#c83a10';g.fillText('SMELLS LIKE POPCORN?!',w/2,h*0.97);});
-const MM={fur:mat('#6e6e72',0.98,0,texFur),furD:mat('#242428',0.98),furL:mat('#3d3d42',0.98),
+const MM={fur:mat('#a8a8ae',0.98,0,texFur),furD:mat('#242428',0.98),furL:mat('#5c5c62',0.98),
  muzzle:mat('#6e6e68',0.95),cream:mat('#e8e2d2',0.9),nose:mat('#141416',0.45),
  eyeA:new THREE.MeshStandardMaterial({color:'#c8862a',emissive:'#6e4208',emissiveIntensity:0.5,roughness:0.25}),
  eye:mat('#14100c',0.25),white:mat('#ffffff',0.85),black:mat('#22262a',0.8),
@@ -268,7 +267,7 @@ function binturong(parent,x,z,s=1,ry=0,mode='climb',y=0){
  for(const sd of[-1,1]){
   const ear=sph(0.13,MM.furD,-0.12,0.3,sd*0.2,headG);ear.scale.set(0.8,1.0,0.55);
   const inner=sph(0.07,MM.cream,-0.08,0.3,sd*0.27,headG);inner.scale.set(0.7,0.9,0.4);
-  limbTube(headG,[[-0.14,0.38,sd*0.2],[-0.22,0.56,sd*0.24],[-0.27,0.7,sd*0.26]],0.04,MM.furD);
+  limbTube(headG,[[-0.14,0.38,sd*0.2],[-0.22,0.56,sd*0.24],[-0.25,0.62,sd*0.26]],0.04,MM.furD);
   if(mode==='sleep'){const lid=box(0.16,0.03,0.05,MM.furD,0.24,0.08,sd*0.26,headG);lid.rotation.y=sd*0.5}
   else{sph(0.062,MM.eyeA,0.24,0.08,sd*0.26,headG);sph(0.03,MM.eye,0.28,0.08,sd*0.3,headG);
    const hi=sph(0.014,MM.white,0.29,0.12,sd*0.32,headG);hi.castShadow=false}
@@ -473,9 +472,9 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(off===120||off===80||li%4===1){place(guide,off+(li%8<4?-3.4:3.4),0.25,li%8<4?0.45:-0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}
   else if(li===35){guide.root.visible=false;stick.visible=false}
   if(li===30||li===33){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
-  if(li===0){place(maya,-0.15,2.55,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.6,2.4,-3.7));panel.visible=false;camHero(t,li,V(0.2,1.05,6.6),V(0.25,1.1,6.0),V(0.7,1.5,-3.2),V(0.75,1.55,-3.4))}
+  if(li===0){place(maya,-0.15,2.55,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.6,2.4,-3.7));panel.visible=false;camHero(t,li,V(0.05,1.0,7.0),V(0.1,1.08,6.4),V(0.5,1.45,-3.0),V(0.55,1.5,-3.2))}
   else if(li===21){camCrane(t,li,V(off-2.2,5.2,7.2),V(off-1.2,4.2,5.2),V(off+0.9,1.2,-4.6),V(off+1.1,1.3,-4.9))}
-  else if(li===15){camSnap(t,li,V(off+0.1,2.7,3.8),V(off+0.4,2.5,3.0),V(off+1.0,2.1,-3.8),V(off+1.05,2.15,-3.9))}
+  else if(li===15){camSnap(t,li,V(off-0.7,2.9,5.4),V(off-0.3,2.7,4.6),V(off+1.0,2.1,-3.8),V(off+1.05,2.15,-3.9))}
   else if(excursion)camSnap(t,li,V(off-mx*0.6,1.9,3.4),V(off-mx*0.9,1.7,2.6),V(off-mx*2.2,1.3,-3.6),V(off-mx*2.3,1.25,-3.8));
   else if(type==='hero')camHero(t,li,V(off-mx*0.1,0.95,4.7),V(off-mx*0.12,1.08,4.15),V(off+mx*0.1,1.95,-2),V(off+mx*0.12,2.05,-2.3));
   else if(type==='ots')camOTS(t,li,V(off+mx*2.1,1.6,2.9),V(off+mx*1.85,1.55,2.25),V(off-mx*0.5,1.5,-2.2),V(off-mx*0.55,1.55,-2.5));
