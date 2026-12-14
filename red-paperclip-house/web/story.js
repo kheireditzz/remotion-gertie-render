@@ -76,8 +76,10 @@ export const SHOTS = [
 ];
 export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
 const focusOf = (S) => [SETX[S.set] + S.focus[0], S.focus[1], S.focus[2]];
+// easing flight: kecepatan TIDAK pernah nol di awal/akhir shot (no start-stop, no jitter)
+const easeFlight = (t) => { t = clamp(t); return t - 0.18 * Math.sin(t * Math.PI * 2) / (Math.PI * 2); };
 function camRaw(S, f) {
-  const t = smooth(clamp((f - S.a) / Math.max(1, S.b - S.a)));
+  const t = easeFlight(clamp((f - S.a) / Math.max(1, S.b - S.a)));
   const F = focusOf(S), c = S.cam;
   const r = lerp(c.r[0], c.r[1], t), ang = lerp(c.ang[0], c.ang[1], t) * Math.PI / 180, h = lerp(c.h[0], c.h[1], t);
   // creep drift supaya tidak pernah diam
@@ -87,25 +89,45 @@ function camRaw(S, f) {
     fov: lerp(c.fov[0], c.fov[1], t), roll: lerp((c.roll || [0, 0])[0], (c.roll || [0, 0])[1], t) + Math.sin(f * 0.015) * 0.7,
     shadowAt: F };
 }
-export const camAt = (f) => {
-  const S = shotAt(f), i = SHOTS.indexOf(S), c = camRaw(S, f);
-  const TRANS = 15; // whip-flight antar komposisi: transisi = gerakan kamera, hard cut 0
-  if (i > 0 && f - S.a < TRANS) {
-    const p = camRaw(SHOTS[i - 1], SHOTS[i - 1].b), t = smooth((f - S.a + 1) / TRANS);
-    const arcPos = lerp3(p.pos, c.pos, t); arcPos[1] += Math.sin(t * Math.PI) * 6.5;
-    const arcLook = lerp3(p.look, c.look, t); const w = Math.pow(Math.sin(t * Math.PI), 1.6) * 0.75;
-    arcLook[0] = arcLook[0] * (1 - w) + arcPos[0] * w; arcLook[1] = arcLook[1] * (1 - w);
-    arcLook[2] = arcLook[2] * (1 - w) + (arcPos[2] + 3) * w;
-    return { pos: arcPos, look: arcLook,
-      fov: lerp(p.fov, c.fov, t) + Math.sin(t * Math.PI) * 16, roll: lerp(p.roll, c.roll, t) + Math.sin(t * Math.PI) * 5,
-      shadowAt: lerp3(p.shadowAt, c.shadowAt, t), whip: Math.sin(t * Math.PI) };
+// Transisi JALUR KAMERA BENAR (Kondo 15 Des 02:25 burik + 02:31 jalur benar):
+// AKAR burik lama: lerp fisik 60 unit/15 frame menatap tanah -> frame kosong.
+// Sekarang kamera TERBANG kontinu 30 frame (15 sebelum + 15 sesudah batas shot):
+// naik + mundur ke sisi terbuka (pintu/jendela depan set interior, bukan nembus
+// dinding samping/atap), arc tinggi di atas kota menatap tujuan, turun masuk lewat
+// sisi terbuka ke framing shot berikut. No teleport, no nembus dinding, no burik.
+export const TRANS = 30;
+export const transAt = (f) => {
+  for (let i = 1; i < SHOTS.length; i++) {
+    const S = SHOTS[i];
+    if (f >= S.a - TRANS / 2 && f < S.a + TRANS / 2)
+      return { prev: SHOTS[i - 1], cur: S, p: (f - (S.a - TRANS / 2)) / TRANS };
   }
-  return c;
+  return null;
 };
-export const dofAt = (f) => { const S = shotAt(f), C = camAt(f), F = focusOf(S);
-  return { focus: Math.hypot(C.pos[0] - F[0], C.pos[1] - F[1], C.pos[2] - F[2]), cinf: C.whip ? 0 : (S.dof ?? 5), near: 1 }; };
-export const worldAt = (f) => { const S = shotAt(f);
-  return { shot: S.id, set: S.set, t: f / FPS, lt: (f - S.a) / FPS, k: clamp((f - S.a) / Math.max(1, S.b - S.a)) }; };
+export const focusOfShot = (S) => focusOf(S);
+export const flightCam = (tr, f) => {
+  const { prev, cur, p } = tr;
+  const A = camRaw(prev, cur.a - TRANS / 2), B = camRaw(cur, cur.a + TRANS / 2);
+  const dist = Math.hypot(B.pos[0] - A.pos[0], B.pos[2] - A.pos[2]);
+  const far = dist > 20;
+  const ctrl = [(A.pos[0] + B.pos[0]) / 2,
+    Math.max(A.pos[1], B.pos[1]) + (far ? 16 : 3.2),
+    Math.max(A.pos[2], B.pos[2]) + (far ? 12 : 2.2)];
+  const e = smooth(p), u = 1 - e;
+  const pos = [0, 1, 2].map((i) => u * u * A.pos[i] + 2 * u * e * ctrl[i] + e * e * B.pos[i]);
+  const FA = focusOf(prev), FB = focusOf(cur);
+  const look = lerp3(FA, FB, smooth(clamp(p * 1.15)));
+  return { pos, look, fov: lerp(A.fov, B.fov, e) + Math.sin(p * Math.PI) * (far ? 9 : 5),
+    roll: lerp(A.roll, B.roll, e) + Math.sin(p * Math.PI) * 3.5 * Math.sign(B.pos[0] - A.pos[0] || 1),
+    shadowAt: look, flight: Math.sin(p * Math.PI) };
+};
+export const camAt = (f) => camFor(shotAt(f), f);
+export const dofFor = (S, C) => { const F = focusOf(S);
+  return { focus: Math.hypot(C.pos[0] - F[0], C.pos[1] - F[1], C.pos[2] - F[2]), cinf: S.dof ?? 5, near: 1 }; };
+export const dofAt = (f) => dofFor(shotAt(f), camAt(f));
+export const worldFor = (S, f) => ({ shot: S.id, set: S.set, t: f / FPS,
+  lt: (f - S.a) / FPS, k: clamp((f - S.a) / Math.max(1, S.b - S.a)) });
+export const worldAt = (f) => worldFor(shotAt(f), f);
 
 // ---------- cast (bean-head kartu, kit rick.js) ----------
 const KYLE = { hat: 'cap', hatCol: '#d92b2b', outfit: 'hoodie', top: '#159a8c', pants: '#7a5230', shoes: '#2b2b33' };
@@ -266,7 +288,7 @@ function castAt(S, f) {
 const OUTFIT_OF = (kind) => kind === 'kyle' ? KYLE : kind === 'skep' ? SKEP : kind === 'mayor' ? MAYOR
   : kind === 'kid1' ? KID1 : kind === 'kid2' ? KID2 : EXTRAS[+kind.slice(2) % EXTRAS.length];
 const WHO_OF = (kind) => kind === 'kyle' ? 'hero' : kind === 'skep' ? 'skeptic' : kind === 'mayor' ? 'mayor' : null;
-export const actorsAt = (f, T) => { const S = shotAt(f);
+export const actorsFor = (S, f, T) => {
   return castAt(S, f).map(([kind, dx, dz, o], i) =>
     actor(T, f, OUTFIT_OF(kind), WHO_OF(kind), S.set, dx, dz, { seed: 3 + i * 7, ...o })); };
 
@@ -283,7 +305,7 @@ const HELD = { hook: ['paperclip', 'kyle', 'R', 'holdUp'], crumb: ['paperclip', 
   mayor: ['key', 'mayor', 'R', 'holdUp'], elbow: ['paperclip', 'kyle', 'R', 'holdUp'],
   callback: ['paperclip', 'kyle', 'R', 'holdUp'] };
 const HAND = { holdUp: [0.30, 1.28], hold: [0.11, 1.08], point: [0.55, 1.32], up: [0.30, 1.78], hang: [0.34, 0.92] };
-export const heldAt = (f) => { const S = shotAt(f), h = HELD[S.id]; if (!h) return null;
+export const heldFor = (S, f) => { const h = HELD[S.id]; if (!h) return null;
   const cast = castAt(S, f).find(([kind]) => kind === h[1]); if (!cast) return null;
   const [, dx, dz, o] = cast, [hx, hy] = HAND[h[3]] || HAND.holdUp;
   return { prop: h[0], x: SETX[S.set] + dx, z: dz, ground: o.ground ?? 0, s: o.s || 1,
@@ -291,8 +313,8 @@ export const heldAt = (f) => { const S = shotAt(f), h = HELD[S.id]; if (!h) retu
 
 // ---------- efek 2D ----------
 const FX = (key, draw, pos, s, extra = {}) => ({ key, draw, x: pos[0], y: pos[1], z: pos[2], s, blob: false, shadow: false, order: 5, ...extra });
-export const fxAt = (f, T) => {
-  const S = shotAt(f), X = SETX[S.set], out = [], lt = (f - S.a) / FPS;
+export const fxFor = (S, f, T) => {
+  const X = SETX[S.set], out = [], lt = (f - S.a) / FPS;
   const sparkle = (n, cx, cy, cz, spread = 1.6) => { for (let i = 0; i < n; i++) {
     const t = ((f * 0.02 + i / n) % 1), a = i * 2.4 + f * 0.01;
     out.push(FX('star' + q(t, 1), (p) => T.fxStars(p, t), [X + cx + Math.cos(a) * spread, cy + Math.sin(t * 6.28) * 0.5, cz + Math.sin(a) * 0.7], 0.34)); } };
@@ -313,3 +335,7 @@ export const fxAt = (f, T) => {
     out.push(FX('burst' + t, (p) => T.fxBurst(p, t), [X + 1.15, 2.0, 0.6], 0.55)); }
   return out;
 };
+
+export const actorsAt = (f, T) => actorsFor(shotAt(f), f, T);
+export const heldAt = (f) => heldFor(shotAt(f), f);
+export const fxAt = (f, T) => fxFor(shotAt(f), f, T);
