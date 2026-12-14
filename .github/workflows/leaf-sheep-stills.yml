@@ -1,0 +1,25 @@
+name: Probe LeafSheep Stills 304
+on:
+  workflow_dispatch:
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: leaf-sheep-engine/package-lock.json
+      - name: Install + stills
+        working-directory: leaf-sheep-engine
+        run: |
+          npm ci --no-audit --no-fund
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          timeout 1200 node render.cjs out/still.mp4 540 960 30 1.17 3.57 6.07 8.46 10.78 13.97 17.52 20.49 23.51 26.8 29.78 32.41 35.27 37.9 40.25 42.75 45.71 49.02 52.05 54.85 57.66 61.19 64.52 67.5 70.62 73.25 76.19 79.75 82.93 85.56 88.57 91.44 93.87 96.91 100.13 103.47
+          ls -lh out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: leaf-sheep-stills
+          path: leaf-sheep-engine/out/still-*.jpg
+          retention-days: 2
