@@ -370,7 +370,7 @@ function giantTurtle(g) {
       pbr({ color: i % 2 ? '#6e8f46' : '#4e6e34', roughness: 0.8 }), px, py, pz, t);
     plate.rotation.set(pz * 0.055, r() * 3, -px * 0.04); }
   // kepala raksasa di kanan, mata membuka saat reveal
-  const head = grp(g, -7.4, 1.2, 0.9); head.rotation.y = 0.55;
+  const head = grp(g, -4.7, 1.15, 1.7); head.scale.setScalar(0.92); head.rotation.y = 0.55;
   const skull = add(sph(2.5, 28, 20), pbr({ color: '#7a9a52', roughness: 0.7 }), 0, 0, 0, head);
   skull.scale.set(1.25, 0.92, 1.0);
   const snout = add(sph(1.55, 22, 16), pbr({ color: '#8aa862', roughness: 0.7 }), 2.2, -0.55, 0.35, head);
@@ -387,7 +387,7 @@ function giantTurtle(g) {
   lid.scale.set(1.05, 0.95, 0.72);
   // kaki raksasa
   const legs = [];
-  for (const [lx, lz] of [[-8.8, -0.6], [8.8, -0.6], [-11.5, -21], [11.5, -21]]) {
+  for (const [lx, lz] of [[-6.4, -0.8], [6.4, -0.8], [-11.5, -21], [11.5, -21]]) {
     const leg = grp(g, lx, 0, lz);
     add(cyl(1.55, 1.95, 4.6, 16), pbr({ color: '#7a9a52', roughness: 0.75 }), 0, 0.6, 0, leg);
     const foot = add(sph(1.9, 18, 12), pbr({ color: '#6e8f46', roughness: 0.8 }), 0.5, -1.55, 0.3, leg);
