@@ -24,13 +24,13 @@ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();scene.background=new THREE.Color('#a8c8dc');
 scene.fog=new THREE.Fog('#cfe0ea',45,150);
 const camera=new THREE.PerspectiveCamera(45,WW/HH,0.03,400);
-const hemi=new THREE.HemisphereLight('#ffe8c8','#7a8a9a',1.55);scene.add(hemi);
+const hemi=new THREE.HemisphereLight('#ffe8c8','#7a8a9a',1.22);scene.add(hemi);
 const sun=new THREE.DirectionalLight('#ffd29a',3.7);sun.castShadow=true;
 sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=0.03;sun.shadow.radius=4;scene.add(sun,sun.target);
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.80;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.62;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -231,13 +231,13 @@ function lynx(parent,x,y,z,s=1,ry=0,mode='ground'){
  const headG=new THREE.Group();headG.position.set(0,1.02,1.22);inner.add(headG);
  TARHEADS.push({g:headG,ph:rnd()*6.28});
  // facial ruff: flattened cheek fans
- for(const sd of[-1,1]){const ruff=sph(0.34,MM.cream,sd*0.34,-0.18,-0.05,headG);ruff.scale.set(0.42,1.15,0.85);ruff.rotation.z=sd*0.35}
- const head=sph(0.37,MM.coat,0,0,0,headG);head.scale.set(0.95,0.88,1.0);
+ for(const sd of[-1,1]){const ruff=sph(0.4,MM.cream,sd*0.4,-0.2,-0.05,headG);ruff.scale.set(0.45,1.25,0.9);ruff.rotation.z=sd*0.38}
+ const head=sph(0.45,MM.coat,0,0,0,headG);head.scale.set(0.98,0.9,1.0);
  const muzzle=sph(0.22,MM.cream,0,-0.14,0.32,headG);muzzle.scale.set(0.95,0.66,0.95);
  const nose=sph(0.075,MM.pink,0,-0.05,0.52,headG);nose.scale.set(1.25,0.7,0.6);
  for(const sd of[-1,1]){
-  const ear=mesh(new THREE.ConeGeometry(0.17,0.42,10),MM.coatD,sd*0.26,0.42,-0.06,headG);ear.scale.z=0.55;ear.rotation.z=sd*-0.14;
-  const tuft=mesh(new THREE.ConeGeometry(0.035,0.34,6),MM.black,sd*0.3,0.78,-0.06,headG);tuft.rotation.z=sd*-0.1;
+  const ear=mesh(new THREE.ConeGeometry(0.2,0.34,10),MM.coatD,sd*0.3,0.44,-0.06,headG);ear.scale.z=0.5;ear.rotation.z=sd*-0.2;
+  const tuft=mesh(new THREE.ConeGeometry(0.022,0.26,6),MM.black,sd*0.36,0.72,-0.06,headG);tuft.rotation.z=sd*-0.16;
   const eye=sph(0.07,MM.amber,sd*0.19,0.07,0.32,headG);eye.scale.set(0.8,1.1,0.55);
   const pupil=sph(0.03,MM.black,sd*0.2,0.07,0.38,headG);pupil.scale.set(0.6,1.5,0.4);
   for(let wi=0;wi<3;wi++)limbTube(headG,[[sd*0.15,-0.15+wi*0.05,0.46],[sd*0.52,-0.09+wi*0.09,0.68]],0.008,MM.white)}
@@ -247,7 +247,7 @@ function lynx(parent,x,y,z,s=1,ry=0,mode='ground'){
  legPos.forEach(([lx,lz,hind])=>{
   if(hind){const thigh=sph(0.3,MM.coat,lx,0.72,lz-0.08,inner);thigh.scale.set(0.62,1.25,0.95)}
   limbTube(inner,[[lx,hind?0.78:0.62,lz],[lx*1.08,0.4,lz+(hind?-0.14:0.03)],[lx*1.05,0.12,lz+(hind?-0.02:0.1)]],hind?0.13:0.115,MM.coat);
-  const paw=sph(0.24,MM.cream,lx*1.05,0.07,lz+(hind?0.08:0.2),inner);paw.scale.set(1.35,0.38,1.65);
+  const paw=sph(0.29,mat('#cbb894',0.95),lx*1.05,0.08,lz+(hind?0.1:0.24),inner);paw.scale.set(1.45,0.4,1.8);
   for(let tI=0;tI<3;tI++){const toe=sph(0.07,MM.coatD,lx*1.05+(tI-1)*0.15,0.06,lz+(hind?0.42:0.54),inner);toe.scale.set(1,0.5,1.1)}});
  // SHORT tail, solid black tip
  limbTube(inner,[[0,0.98,-1.22],[0.03,1.02,-1.52]],0.13,MM.coat);
@@ -312,10 +312,10 @@ function forest(parent,kind='day'){
  bigTree(parent,-10.5,-10.5,1.05);bigTree(parent,11,-11,1.18);bigTree(parent,-5.5,-13.5,1.25);bigTree(parent,5.8,-14,1.3);
  bigTree(parent,-15,-8,0.95);bigTree(parent,15.5,-8.5,1.0);
  for(let i=0;i<5;i++){const px=-24+i*12,ph=7+((i*53)%3);
-  const hill=sph(8.5,i%2?MM.snow:MM.cream,px,-ph*0.42,-27-i*1.4,parent);hill.castShadow=false;hill.scale.set(1.2,ph*0.2,0.5)}
+  const hill=sph(8.5,i%2?MM.leaf3:MM.leaf,px,-ph*0.55,-30-i*1.4,parent);hill.castShadow=false;hill.scale.set(1.2,ph*0.16,0.5)}
  for(let i=0;i<6;i++){const cl=new THREE.Group();cl.position.set(-20+i*8+(rnd()-0.5)*3,15+rnd()*3.5,-35-rnd()*8);parent.add(cl);
   for(let k=0;k<5;k++){const s=sph(1.0+rnd()*0.9,MM.white,k*1.2-2.4,rnd()*0.7,rnd()*1.0,cl);s.scale.y=0.55;s.castShadow=false}}
- if(kind==='night'){const nb=box(46,18,0.3,new THREE.MeshBasicMaterial({color:'#2c4a6e',fog:false}),0,8,-20,parent);nb.castShadow=false;nb.receiveShadow=false;
+ if(kind==='night'){const nb=box(46,18,0.3,new THREE.MeshBasicMaterial({color:'#6e9ab8',fog:false}),0,8,-20,parent);nb.castShadow=false;nb.receiveShadow=false;
   const moon=sph(1.0,MM.cream,7.5,10,-19,parent);moon.castShadow=false;
   for(let i=0;i<26;i++){const st=sph(0.09,MM.white,-18+rnd()*36,9.5+rnd()*8,-33-rnd()*6,parent);st.castShadow=false}}
  for(let i=0;i<12;i++){const lf=sph(0.055,MM.white,-7+rnd()*14,1.4+rnd()*3.4,-4.5+rnd()*4,parent);
@@ -356,8 +356,8 @@ const setA=new THREE.Group();scene.add(setA);
 {forest(setA,'day');
  bigTree(setA,5.2,-6.2,0.95);bigTree(setA,-5.6,-6.8,0.85);
  drift(setA,1.4,-4.4,1.5);drift(setA,-3.4,-3.4,1.1);drift(setA,4.4,-2.8,0.9);
- lynx(setA,1.15,0.18,-4.35,1.02,1.45,'ground');
- hare(setA,-1.7,0.05,-3.9,0.95,-1.2);
+ lynx(setA,1.05,0.16,-3.55,1.28,1.45,'ground');
+ hare(setA,-1.55,0.05,-3.3,1.25,-1.2);
  tracks(setA,2.6,-1.6,0.5);
  board('SNOWSHOE PAWS?!',-6.9,5.4,-4.2,0.18,0.9,setA,'CANADA LYNX');
  board('BUILT-IN SNOWSHOES',7.0,5.4,-4.2,-0.18,0.85,setA,'SPREADS ITS WEIGHT');
@@ -369,7 +369,7 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
  rulerModel(setB,4.6,-3.6,-0.35);
  bigTree(setB,0.6,-6.4,0.9);
  drift(setB,-0.6,-4.4,1.3);drift(setB,3.2,-5.2,1.0);
- lynx(setB,-0.7,0.16,-4.4,1.05,-1.5,'ground');
+ lynx(setB,-0.7,0.16,-3.9,1.25,-1.5,'ground');
  hare(setB,2.2,0.05,-4.8,0.9,1.3);
  tracks(setB,-2.4,-1.4,-0.4);
  board('HARE CYCLE ~10 YRS',-6.9,5.5,-4.2,0.18,0.9,setB,'BOOM THEN CRASH');
@@ -380,7 +380,7 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 {forest(setC,'night');
  bigTree(setC,-4.8,-7.5,1.0);bigTree(setC,5.2,-8,1.08);
  drift(setC,0.4,-4.6,1.6);drift(setC,-4.0,-3.6,1.0);
- lynx(setC,1.9,0.18,-4.3,1.12,-1.55,'ground');
+ lynx(setC,1.9,0.18,-3.9,1.3,-1.55,'ground');
  hare(setC,-2.3,0.05,-4.5,1.0,1.35);hare(setC,-3.6,0.05,-5.6,0.8,1.1);
  const stream=box(13,0.08,1.5,MM.water,0,0.03,-7.8,setC);stream.castShadow=false;
  board('HARES = MOST OF DIET',-6.9,5.9,-4.2,0.18,0.85,setC,'SPECIALIST HUNTER');
@@ -392,7 +392,7 @@ const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
  rangeMap(setD,3.9,-5.2,-0.22);
  bigTree(setD,-5.4,-6.6,0.95);
  drift(setD,-1.9,-4.5,1.4);
- lynx(setD,-1.9,0.18,-4.45,1.0,1.5,'ground');
+ lynx(setD,-1.9,0.18,-3.95,1.22,1.5,'ground');
  hare(setD,-4.6,0.05,-4.2,0.85,-1.3);
  board('LEAST CONCERN',6.9,5.7,-4.2,-0.15,0.88,setD,'GLOBAL IUCN');
  board('SOUTH: PROTECT LOCALLY',-6.9,6.1,-4.2,0.15,0.8,setD,'RESPECT INDIGENOUS PEOPLES');
@@ -486,7 +486,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(off===120||off===80||li%4===1){place(guide,off+(li%8<4?-3.4:3.4),0.25,li%8<4?0.45:-0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}
   else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   if(li===30||li===33){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
-  if(li===0){place(maya,-0.05,2.6,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.2,2.2,-4.4));panel.visible=false;camHero(t,li,V(0.35,1.35,7.1),V(0.4,1.42,6.5),V(0.55,1.55,-2.9),V(0.6,1.6,-3.1))}
+  if(li===0){place(maya,-0.05,2.6,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.2,2.2,-4.4));panel.visible=false;camHero(t,li,V(0.3,1.3,6.1),V(0.35,1.36,5.6),V(0.45,1.45,-2.4),V(0.5,1.5,-2.6))}
   else if(li===35){place(maya,-0.3,2.1,0.12);idle(maya,t);wave(maya,t);face(maya,'grin');place(finn,0.95,0.9,-0.15);idle(finn,t);face(finn,'grin');holdMagnifier(finn);place(guide,2.1,0.2,-0.4);idle(guide,t);wave(guide,t+0.4);panel.visible=false;stick.visible=false;camHero(t,li,V(0.1,1.25,6.2),V(0.15,1.32,5.6),V(0.25,1.5,-2.4),V(0.3,1.55,-2.6))}
   else if(li===35){place(maya,-0.3,2.1,0.12);idle(maya,t);wave(maya,t);face(maya,'grin');place(finn,0.95,0.9,-0.15);idle(finn,t);face(finn,'grin');holdMagnifier(finn);place(guide,2.1,0.2,-0.4);idle(guide,t);wave(guide,t+0.4);panel.visible=false;stick.visible=false;camHero(t,li,V(0.1,1.25,6.2),V(0.15,1.32,5.6),V(0.25,1.5,-2.4),V(0.3,1.55,-2.6))}
   else if(li===35){place(maya,-0.3,2.1,0.12);idle(maya,t);wave(maya,t);face(maya,'grin');place(finn,0.95,0.9,-0.15);idle(finn,t);face(finn,'grin');holdMagnifier(finn);place(guide,2.1,0.2,-0.4);idle(guide,t);wave(guide,t+0.4);panel.visible=false;stick.visible=false;camHero(t,li,V(0.1,1.25,6.2),V(0.15,1.32,5.6),V(0.25,1.5,-2.4),V(0.3,1.55,-2.6))}
