@@ -184,7 +184,7 @@ const layerTex=canvasTex(512,640,(g,w,h)=>{
  g.textAlign='center';g.font='62px Anton, sans-serif';g.fillStyle='#17301e';g.fillText('FLAT-HEADED CAT',w/2,h*0.13);
  g.font='64px Anton, sans-serif';g.fillStyle='#c83a10';g.fillText('HEAD UNDERWATER?!',w/2,h*0.23);});
 const MM={coat:new THREE.MeshStandardMaterial({map:texCoat,roughness:0.92}),
- coatD:mat('#5a4230',0.95),red:mat('#8a5f3a',0.92),redD:mat('#6e4a2c',0.95),mud:mat('#5e4630',1),peat:new THREE.MeshStandardMaterial({color:'#4a3a26',transparent:true,opacity:0.9,roughness:0.12}),cream:mat('#e8dcc0',0.92),dark:mat('#33261a',0.95),black:mat('#14161a',0.9),
+ coatD:mat('#5a4230',0.95),headMat:mat('#8a5f3a',0.92),headD:mat('#6e4a2c',0.95),mud:mat('#5e4630',1),peat:new THREE.MeshStandardMaterial({color:'#4a3a26',transparent:true,opacity:0.9,roughness:0.12}),cream:mat('#e8dcc0',0.92),dark:mat('#33261a',0.95),black:mat('#14161a',0.9),
  white:mat('#ffffff',0.85),pink:mat('#c46a6a',0.55),amber:new THREE.MeshStandardMaterial({color:'#e8a33a',emissive:'#7a4a08',emissiveIntensity:0.55,roughness:0.3}),
  fang:mat('#f6efdc',0.32),floor:mat('#ffffff',1,0,texLeafFloor),bark:mat('#ffffff',0.98,0,texBark),
  barkD:mat('#463622',0.98),leaf:mat('#4c8442',0.95),leaf2:mat('#689c54',0.95),leaf3:mat('#3c6c34',0.95),
@@ -213,13 +213,13 @@ function flatcat(parent,x,y,z,s=1,ry=0,mode='ground'){
  const headG=new THREE.Group();headG.position.set(0,mode==='dunk'?0.62:0.78,1.18);inner.add(headG);
  if(mode==='dunk')headG.rotation.x=0.55;
  TARHEADS.push({g:headG,ph:rnd()*6.28});
- const skull=sph(0.4,MM.red,0,0,0.02,headG);skull.scale.set(0.82,0.74,1.5);
- const flatTop=sph(0.3,MM.redD,0,0.17,0.1,headG);flatTop.scale.set(0.72,0.34,1.5);flatTop.rotation.x=0.22;
- const slope=box(0.34,0.1,0.72,MM.red,0,0.1,0.42,headG);slope.rotation.x=0.42;slope.castShadow=false;
+ const skull=sph(0.4,MM.headMat,0,0,0.02,headG);skull.scale.set(0.82,0.74,1.5);
+ const flatTop=sph(0.3,MM.headD,0,0.17,0.1,headG);flatTop.scale.set(0.72,0.34,1.5);flatTop.rotation.x=0.22;
+ const slope=box(0.34,0.1,0.72,MM.headMat,0,0.1,0.42,headG);slope.rotation.x=0.42;slope.castShadow=false;
  const muzzle=sph(0.21,MM.cream,0,-0.15,0.52,headG);muzzle.scale.set(0.85,0.62,1.15);
  const nose=sph(0.075,MM.pink,0,-0.06,0.74,headG);nose.scale.set(1.2,0.7,0.6);
  for(const sd of[-1,1]){
-  const ear=sph(0.13,MM.redD,sd*0.24,0.2,-0.3,headG);ear.scale.set(1.0,1.0,0.45);ear.rotation.z=sd*-0.25;
+  const ear=sph(0.13,MM.headD,sd*0.24,0.2,-0.3,headG);ear.scale.set(1.0,1.0,0.45);ear.rotation.z=sd*-0.25;
   const spot=sph(0.055,MM.white,sd*0.24,0.24,-0.38,headG);spot.scale.set(1,1,0.4);spot.castShadow=false;
   const earIn=sph(0.07,MM.cream,sd*0.24,0.19,-0.22,headG);earIn.scale.set(0.9,1,0.4);
   // close-set forward eyes with pale rings (ref-1)
