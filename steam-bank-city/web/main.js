@@ -14,7 +14,7 @@ renderer.setPixelRatio(1); renderer.setSize(W, H, false);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.NoToneMapping;
-const GRADE = { exposure: 1.04, acesMix: 0.78, warm: [1.045, 1.0, 0.94], bloom: 0.16, bloomThresh: 0.82, ao: 0.46 }; // repair307: luma median 135.9->target 115-125
+const GRADE = { exposure: 1.08, acesMix: 0.78, warm: [1.045, 1.0, 0.94], bloom: 0.16, bloomThresh: 0.82, ao: 0.46 }; // repair307: luma median 135.9->target 115-125
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(42, W / H, 0.08, 900);
 const rx = (a) => a * Math.PI / 180;
@@ -556,7 +556,7 @@ function applyLight(L) {
   scene.fog.color.set(L.fog); scene.fog.near = L.fogNear; scene.fog.far = L.fogFar;
   skyU.top.value.set(L.skyTop); skyU.hor.value.set(L.skyHor);
   skyU.sunCol.value.set(L.sunDisc || '#000'); skyU.sunSize.value = L.sunSize || 0;
-  inkU.sat.value = L.sat; inkU.gain.value.setScalar(0.78); inkU.lift.value.setRGB(0.018,0.015,0.012); // repair307 gain/lift
+  inkU.sat.value = L.sat; inkU.gain.value.setScalar(0.83); inkU.lift.value.setRGB(0.018,0.015,0.012); // repair307 gain/lift
   inkU.vig.value = L.vig ?? 0.22;
   rim.color.set(L.rim || '#cfe4ff'); rim.intensity = L.rimI ?? 0.9;
   bounce.color.set(L.bounce || '#ffd9b0'); bounce.intensity = L.bounceI ?? 0.4;
