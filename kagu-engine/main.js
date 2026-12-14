@@ -161,7 +161,7 @@ const layerTex=canvasTex(512,640,(g,w,h)=>{
  g.textAlign='center';g.font='56px Anton, sans-serif';g.fillStyle='#8a3a1e';g.fillText('NOSE COVERS?!',w/2,h*0.88);
  g.font='40px Anton, sans-serif';g.fillStyle='#1e5a2e';g.fillText('NASAL CORNS',w/2,h*0.955);});
 const MM={feather:mat('#ffffff',0.95,0,texFeather),grey:mat('#b9c6c9',0.95),grey2:mat('#97aab0',0.95),
- pale:mat('#eef2f2',0.95),crest:mat('#71868e',0.95),crest2:mat('#576e77',0.95),dark:mat('#1c2226',0.95),
+ pale:mat('#eef2f2',0.95),crest:mat('#5d727b',0.95),crest2:mat('#465c64',0.95),dark:mat('#1c2226',0.95),
  pupil:mat('#120c08',0.25),redeye:mat('#d43a2a',0.3),orange:mat('#e8641e',0.55),orange2:mat('#f08a4a',0.6),
  leaf:mat('#ffffff',0.95,0,texLeaf),leaf2:mat('#4f8442',0.95),leaf3:mat('#335c2c',0.95),fern:mat('#5f9a4e',0.95),
  soil:mat('#ffffff',0.98,0,texLitter),wood:mat('#6e4a26',0.92),wood2:mat('#8a5e30',0.92),
@@ -214,11 +214,11 @@ function kagu(parent,x,z,s=1,ry=0,mode='walk',y=0){
    WINGS.push({g:wg,sd,ph:rnd()*6.28});
    const cov=sph(0.34,MM.feather,sd*0.22,0.1,-0.02,wg);cov.scale.set(1.25,0.72,0.34);cov.rotation.z=sd*0.35;
    const cov2=sph(0.26,MM.grey,sd*0.34,-0.08,-0.06,wg);cov2.scale.set(1.3,0.66,0.3);cov2.rotation.z=sd*0.12;
-   for(let fI=0;fI<8;fI++){const k=fI/7,ang=sd*(0.95-k*1.55),len=0.78+Math.sin(k*Math.PI)*0.34-k*0.1;
+   for(let fI=0;fI<8;fI++){const k=fI/7,ang=sd*(0.68-k*1.32),len=0.95+Math.sin(k*Math.PI)*0.3-k*0.08;
     const fg=new THREE.Group();fg.position.set(sd*0.1,0.06-k*0.1,-0.05-k*0.03);fg.rotation.z=ang;wg.add(fg);
-    for(let sI=0;sI<5;sI++){const t0=sI/5,seg=sph(0.085, sI%2?MM.dark:MM.pale, sd*len*(t0+0.1), 0, 0, fg);
-     seg.scale.set(len*1.35,0.92-t0*0.45,0.34);seg.rotation.z=0}
-    const tip=mesh(new THREE.ConeGeometry(0.062,0.24,9),MM.dark,sd*(len+0.08),0,0,fg);
+    for(let sI=0;sI<5;sI++){const t0=sI/5,seg=sph(0.09, sI%2?MM.dark:MM.pale, sd*len*(t0+0.1), 0, 0, fg);
+     seg.scale.set(len*2.9,1.75-t0*0.75,0.45);seg.rotation.z=0}
+    const tip=mesh(new THREE.ConeGeometry(0.055,0.2,9),MM.dark,sd*(len+0.05),0,0,fg);
     tip.rotation.z=sd*-Math.PI/2;tip.scale.z=0.4}
   }else{
    const w=sph(0.42,MM.feather,sd*0.4,bodyY+0.08,-0.14,g);w.scale.set(0.34,0.78,1.28);w.rotation.x=0.18;
@@ -236,7 +236,7 @@ function kagu(parent,x,z,s=1,ry=0,mode='walk',y=0){
  // mengikuti leher, bukan kipas putih tegak. Display/duet hanya sedikit terangkat.
  const lift=(display||duet)?0.16:0.04;
  const crestBase=sph(0.2,MM.crest,0,0.14,-0.16,headG);crestBase.scale.set(0.82,0.72,1.15);
- for(let i=0;i<13;i++){const a=(i/12-0.5)*0.95;
+ for(let i=0;i<13;i++){const a=(i/12-0.5)*0.7;
   limbTube(headG,[[Math.sin(a)*0.1,0.2,-0.08],[Math.sin(a)*0.24,0.3+lift,-0.46],[Math.sin(a)*0.34,0.1+lift*0.5,-0.88-Math.abs(a)*0.1]],0.04,i%2?MM.crest2:MM.crest);
   limbTube(headG,[[Math.sin(a)*0.08,0.24,-0.1],[Math.sin(a)*0.2,0.34+lift,-0.44],[Math.sin(a)*0.28,0.18+lift*0.5,-0.8]],0.022,i%2?MM.crest:MM.grey2)}
  // red eyes
@@ -247,8 +247,8 @@ function kagu(parent,x,z,s=1,ry=0,mode='walk',y=0){
  const bill=mesh(new THREE.ConeGeometry(0.085,0.72,12),MM.orange,0,-0.08,0.55,headG);
  bill.rotation.x=Math.PI/2+0.22;bill.scale.set(0.72,1,1);
  const bill2=mesh(new THREE.ConeGeometry(0.06,0.6,10),MM.orange2,0,-0.14,0.5,headG);
- bill2.rotation.x=Math.PI/2+0.3;bill2.scale.set(0.7,1,1);
- for(const sd of[-1,1]){const corn=sph(0.075,MM.orange2,sd*0.075,0.02,0.3,headG);
+ bill2.rotation.x=Math.PI/2+0.23;bill2.scale.set(0.7,1,1);
+ for(const sd of[-1,1]){const corn=sph(0.06,MM.orange2,sd*0.07,0.02,0.3,headG);
   corn.scale.set(0.85,0.6,1.5);corn.rotation.x=0.35;
   const corn2=sph(0.055,MM.orange,sd*0.08,-0.03,0.36,headG);corn2.scale.set(0.8,0.55,1.3)}
  // long orange legs + toes on ground
@@ -307,7 +307,7 @@ function dogCat(parent,x,z,s,kind){const g=new THREE.Group();g.position.set(x,0,
 // SET A x0 dawn forest, hero kagu DISPLAY barred wings
 const setA=new THREE.Group();scene.add(setA);
 {forest(setA,false);
- kagu(setA,0.15,-3.3,0.92,0.12,'display');
+ kagu(setA,-0.85,-3.1,1.0,0.12,'display');
  kagu(setA,3.4,-4.8,0.66,-0.28,'walk');
  prey(setA,-0.4,-2.1,'worm');
  board('BARKS AT DAWN?!',-6.9,5.2,-4.2,0.18,0.95,setA,'GHOST-GREY BIRD');
@@ -316,7 +316,7 @@ const setA=new THREE.Group();scene.add(setA);
 // SET B x+40 leaf litter probing, nasal corns, diet
 const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 {forest(setB,true);
- kagu(setB,0.0,-3.1,0.9,0.3,'probe');
+ kagu(setB,-0.25,-3.1,0.92,0.3,'probe');
  kagu(setB,3.9,-5.1,0.62,-0.3,'walk');
  prey(setB,-0.9,-1.9,'worm');prey(setB,1.1,-2.3,'snail');prey(setB,4.9,-3.6,'lizard');
  board('NOSE COVERS?!',-6.9,5.3,-4.2,0.18,0.92,setB,'NASAL CORNS');
@@ -335,7 +335,7 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 // SET D x+120 Grande Terre map + introduced threats + Endangered
 const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 {forest(setD,true);
- kagu(setD,0.5,-3.7,0.88,0.05,'display');
+ kagu(setD,-0.15,-3.7,0.9,0.05,'display');
  kagu(setD,-3.8,-5.6,0.6,-0.1,'walk');
  dogCat(setD,6.3,-6.6,0.95,'dog');dogCat(setD,7.6,-5.6,0.72,'cat');
  for(let i=0;i<7;i++){cyl(0.045,0.055,1.25,MM.wood,4.9+i*0.62,0.62,-4.55,setD,8)}
@@ -422,7 +422,7 @@ for(let si=0;si<BOUNDS.length;si++){const li=lineAt(BOUNDS[si]+0.02),off=OFFS[li
   if(li===33||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
   if(type==='hero')camHero(t,si,V(off-0.1,0.95,5.4),V(off-0.12,1.08,4.7),V(off+0.1,1.95,-2),V(off+0.12,2.05,-2.3));
   else if(type==='ots')camOTS(t,si,V(off+2.1,1.6,2.9),V(off+1.85,1.55,2.25),V(off-0.5,1.5,-2.2),V(off-0.55,1.55,-2.5));
-  else if(type==='snap')camSnap(t,si,V(off+1.0,2.5,5.8),V(off+0.7,2.35,4.4),V(off+0.3,2.7,-3.2),V(off+0.32,2.75,-3.5));
+  else if(type==='snap')camSnap(t,si,V(off+1.0,2.2,5.8),V(off+0.7,2.05,4.4),V(off+0.1,1.85,-3.2),V(off+0.12,1.9,-3.5));
   else if(type==='crane'&&li===15)camCrane(t,si,V(off+0.12,2.45,5.7),V(off-0.1,1.9,4.85),V(off+0.02,1.45,-1.1),V(off-0.02,1.42,-1.35));
   else if(type==='crane')camCrane(t,si,V(off+0.45,3.5,6.6),V(off+0.05,2.35,5.1),V(off+0.1,1.55,-1.7),V(off+0.2,1.5,-2.0));
   else if(type==='whip')camWhip(t,si,V(off-2.7,1.6,4.1),V(off+2.1,1.6,3.9),V(off-1.1,1.5,-1.4),V(off+0.8,1.5,-1.4));
@@ -454,7 +454,7 @@ function dialogueFrame(t){const li=lineAt(t),sp=SPEAKER[li],c=CHARMAP[sp];window
  // frames. Continuous seek-safe blend instead: weight eases in over the line and scales
  // with how far the shot camera is from dialogue distance. No snap. (pola svalbard-vault)
  const excess=clamp((dist-dNeed*0.75)/(dNeed*0.35));
- const edge=clamp((Math.abs(hn0.x)-0.42)/0.3);
+ const edge=clamp((Math.max(Math.abs(hn0.x),Math.abs(hn0.y))-0.42)/0.3);
  const w=eio(clamp(lineProg(t,li)/0.22))*clamp(Math.max(excess,edge))*0.92;
  const need=w>0.02;
  if(need){const pos=head.clone().addScaledVector(dir,Math.min(dist,dNeed));pos.y=Math.max(pos.y,head.y-0.55);
