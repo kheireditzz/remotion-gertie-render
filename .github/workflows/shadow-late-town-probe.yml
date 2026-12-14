@@ -1,0 +1,32 @@
+name: Probe stills shadow-late-town
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: shadow-late-town
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: shadow-late-town
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,22,79,148,213,275,349,428,496,566,637,711,780,850,924,989,1059,1120,1194,1264,1334,1403,1477,1559,1638,1708,1782,1857,1938,2008,2087,2160,2230,2305,2375,2449,2525,2596,2685,2761,2834,2907"
+          timeout 900 node render.mjs seq "0-44"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shadow-late-town-stills
+          path: |
+            shadow-late-town/stills
+            shadow-late-town/seq
+          retention-days: 3

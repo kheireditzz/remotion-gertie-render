@@ -1,0 +1,74 @@
+name: Render shadow-late-town 1080p
+on:
+  workflow_dispatch:
+env:
+  SLUG: shadow-late-town
+  TOTAL: 2950
+  PER: 185
+  NCHUNK: 16
+jobs:
+  render:
+    name: Render chunk ${{ matrix.chunk }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+      fail-fast: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core + ffmpeg
+        working-directory: ${{ env.SLUG }}
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+      - name: Render chunk frames
+        working-directory: ${{ env.SLUG }}
+        env:
+          CHUNK: ${{ matrix.chunk }}
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          A=$((CHUNK*PER)); B=$((A+PER-1)); LAST=$((TOTAL-1)); if [ "$B" -gt "$LAST" ]; then B=$LAST; fi
+          echo "chunk $CHUNK frames $A-$B"
+          timeout 4800 node render.mjs frames "$A-$B"
+          ls frames | wc -l
+          ffmpeg -v error -y -framerate 30 -start_number $A -i frames/f%04d.jpg -c:v libx264 -preset medium -crf 17 -pix_fmt yuv420p chunk-$CHUNK.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shadow-late-town-chunk-${{ matrix.chunk }}
+          path: ${{ env.SLUG }}/chunk-${{ matrix.chunk }}.mp4
+          retention-days: 2
+  stitch:
+    name: Jahit + loudnorm + caption Anton BESAR
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shadow-late-town-chunk-*
+          path: chunks
+      - name: Jahit + loudnorm -14 + bakar caption (TANPA MUSIK)
+        working-directory: ${{ env.SLUG }}
+        run: |
+          : > concat.txt
+          for i in $(seq 0 $((NCHUNK-1))); do echo "file '../chunks/shadow-late-town-chunk-$i/chunk-$i.mp4'" >> concat.txt; done
+          ffmpeg -v error -y -f concat -safe 0 -i concat.txt -c copy stitched.mp4
+          ffmpeg -v error -y -i mix_raw.flac -af "loudnorm=I=-14:TP=-1.5:LRA=7" -ar 48000 -ac 2 mix.wav
+          ffmpeg -v error -y -i stitched.mp4 -i mix.wav -vf "ass=captions.ass:fontsdir=." -map 0:v -map 1:a -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -ar 48000 -ac 2 -shortest -movflags +faststart shadow-late-town-1080p-final-subbed.mp4
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 shadow-late-town-1080p-final-subbed.mp4
+          ffmpeg -i shadow-late-town-1080p-final-subbed.mp4 -af ebur128 -f null - 2>&1 | grep -E "^\s+I:" | tail -1
+          ffmpeg -i shadow-late-town-1080p-final-subbed.mp4 -vf "freezedetect=n=0.0005:d=0.4,blackdetect=d=0.05:pix_th=0.10" -an -f null - 2>&1 | grep -E "freeze_start|black_start" || echo "freeze/black bersih"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shadow-late-town-1080p
+          path: ${{ env.SLUG }}/shadow-late-town-1080p-final-subbed.mp4
+          retention-days: 3
