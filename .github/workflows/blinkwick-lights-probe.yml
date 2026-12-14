@@ -1,0 +1,32 @@
+name: Probe stills blinkwick-lights
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: blinkwick-lights
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 36 shot + frame 0 + 30 frame berurutan hook
+        working-directory: blinkwick-lights
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,36,110,191,281,364,447,529,615,706,793,879,964,1050,1132,1217,1310,1400,1486,1575,1665,1760,1858,1952,2042,2136,2230,2317,2404,2486,2567,2661,2754,2844,2934,3024,3110,3160"
+          timeout 1200 node render.mjs seq "30-75,2400-2445,2985-3030"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blinkwick-lights-stills
+          path: |
+            blinkwick-lights/stills
+            blinkwick-lights/seq
+          retention-days: 3
