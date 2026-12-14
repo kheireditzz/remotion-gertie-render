@@ -143,6 +143,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 
+
 // ===== Video 262 sets ref ref-photos/: hihi jantan kepala hitam, jambul telinga+bahu putih,
 // dada/sisi kuning emas, perut pucat bergaris, ekor panjang tegak; betina olive-cokelat garis sayap putih =====
 const texGrassW=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#5e7a3e';g.fillRect(0,0,w,h);
@@ -497,7 +498,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
  const st=li%6,ak=li%8,mx=li%2?-1:1;
  const fokus=li===0?'karakter+hewan-hook':excursion?'hewan/benda-insert':(type==='crane'?'lingkungan-wide':(type==='ots'||type==='snap')?'benda/hewan':'karakter');
  VARIASI.push({shot:li+1,lokasi:off,sudut:excursion?'ECU-insert':type,staging:st,aksi:AKSI[ak],fokus});
- shot(li,t=>{hideAll();maya.root.scale.setScalar(li===0?0.84:0.8);maya.root.scale.setScalar(li===0?0.94:0.8);const sp=SPEAKER[li];const u=prog(t,li),eu=eio(u);
+ shot(li,t=>{hideAll();maya.root.scale.setScalar(li===0?0.84:0.8);const sp=SPEAKER[li];const u=prog(t,li),eu=eio(u);
   const s=STAGE[st];let x1=off+mx*s[0],z1=s[1],x2=off+mx*s[2],z2=s[3];
   if(ak===3)x1+=(1-eu)*-2.6*mx;
   if(ak===4)x2+=(1-eio(Math.min(1,u*1.8)))*2.8*mx;
