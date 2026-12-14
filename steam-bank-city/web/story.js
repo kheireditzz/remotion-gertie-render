@@ -20,7 +20,7 @@ export const lightFor=S=>({...LIGHTS[S.light]});
 const SH=(id,a,b,set,light,focus,cam,extra={})=>({id,a:Math.round(a*FPS),b:Math.round(b*FPS)-1,set,light,focus,cam,...extra});
 // 37 shot = 37 baris, median ~2,37 dtk, 9 sub-lokasi, sudut berganti tiap shot
 export const SHOTS=[
- SH('s0',0,3.205,'log','golden',[0,1.3,0.5],{r:[4.0, 4.6],ang:[-18, 10],h:[1.8,1.55],fov:[42,40]},{dof:9}),
+ SH('s0',0,3.205,'log','golden',[0,1.3,0.5],{r:[3.5, 3.9],ang:[-18, 10],h:[1.8,1.55],fov:[42,40]},{dof:9}),
  SH('s1',3.205,5.515,'log','golden',[0,1.3,0.5],{r:[3.4, 3.1],ang:[20, -12],h:[1.8,1.55],fov:[42,40]},{dof:9}),
  SH('s2',5.515,7.526,'litter','night',[0,1.3,0.5],{r:[3.4, 3.1],ang:[-18, 10],h:[1.8,1.55],fov:[42,40]},{dof:9}),
  SH('s3',7.526,10.134,'litter','night',[0,1.3,0.5],{r:[6.8, 5.8],ang:[20, -12],h:[1.8,1.55],fov:[42,40]},{dof:6}),
@@ -54,9 +54,9 @@ export const SHOTS=[
  SH('s31',85.924,88.234,'callback','golden',[0,1.3,0.5],{r:[3.4, 3.1],ang:[20, -12],h:[1.8,1.55],fov:[42,40]},{dof:9}),
  SH('s32',88.234,91.738,'callback','night',[0,1.3,0.5],{r:[3.4, 3.1],ang:[-18, 10],h:[1.8,1.55],fov:[42,40]},{dof:9}),
  SH('s33',91.738,94.346,'callback','golden',[0,1.3,0.5],{r:[6.8, 5.8],ang:[20, -12],h:[1.8,1.55],fov:[42,40]},{dof:6}),
- SH('s34',94.346,97.849,'callback','golden',[0,1.3,0.5],{r:[4.0, 4.6],ang:[-18, 10],h:[1.8,1.55],fov:[42,40]},{dof:9}),
+ SH('s34',94.346,97.849,'callback','golden',[0,1.3,0.5],{r:[3.5, 3.9],ang:[-18, 10],h:[1.8,1.55],fov:[42,40]},{dof:9}),
  SH('s35',97.849,100.159,'callback','day',[0,1.3,0.5],{r:[3.4, 3.1],ang:[20, -12],h:[1.8,1.55],fov:[42,40]},{dof:9}),
- SH('s36',100.159,102.767,'callback','day',[0,1.3,0.5],{r:[4.0, 4.6],ang:[-18, 10],h:[1.8,1.55],fov:[42,40]},{dof:6}),
+ SH('s36',100.159,102.767,'callback','day',[0,1.3,0.5],{r:[3.5, 3.9],ang:[-18, 10],h:[1.8,1.55],fov:[42,40]},{dof:6}),
 ];
 export const shotAt=f=>SHOTS.find(s=>f>=s.a&&f<=s.b)||SHOTS[SHOTS.length-1];
 const focusOf=S=>[SETX[S.set]+S.focus[0],S.focus[1],S.focus[2]];
