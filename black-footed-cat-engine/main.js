@@ -137,6 +137,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 
+
 // ===== Video 294 sets ref ref-photos/: black-footed cat profil, tawny spot hitam tegas,
 // bar kaki hitam, sol hitam, ekor pendek ujung hitam, mata besar, telinga membulat tanpa tuft =====
 const texGrassW=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#a88a4e';g.fillRect(0,0,w,h);
@@ -340,7 +341,7 @@ function rangerHut(parent,x,z,ry=0){const g=new THREE.Group();g.position.set(x,0
 // SET A x0 Kalahari grassland termite mound dusk hook: cat profil utuh kanan
 const setA=new THREE.Group();scene.add(setA);
 {kalahari(setA,'grass');
- bfcat(setA,2.05,-3.95,1.25,-1.25,'tawny','stand',0);
+ bfcat(setA,1.45,-3.55,1.12,-1.35,'tawny','stand',0);
  bfcat(setA,-5.2,-6.4,0.85,1.2,'cinnamon','walk',0);
  bfcat(setA,6.0,-6.8,0.8,-1.1,'buff','sit',0);
  cameraTrap(setA,-3.2,-4.4,0.5);cameraTrap(setA,4.6,-5.4,-0.6);
