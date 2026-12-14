@@ -325,7 +325,7 @@ function buildStreet() {
   shopHouse(g, -4.6, -3.4, 4.6, 6.2, texM(P.plaster(8), 2, 2, '#e8b8a0'), 'BLINKWICK', '#5a3a6e', '#b8282b', 1);
   shopHouse(g, 0.2, -3.8, 4.8, 7.0, texM(P.plaster(18, 28), 2, 2, '#a8c8e0'), 'HOTEL MOON', '#2e4a6e', '#2e5aa8', 2);
   shopHouse(g, 5.0, -3.4, 4.4, 5.8, texM(P.plaster(8), 2, 2, '#f2d8a0'), 'CAFE LUX', '#7a3a1e', '#e8762b', 3);
-  streetLamp(g, -1.32, 0.15, 1.02); streetLamp(g, 1.72, 0.1, 0.96); streetLamp(g, -6.4, 0.6, 0.95); streetLamp(g, 6.6, 0.4, 0.95);
+  streetLamp(g, -1.05, -0.7, 0.92); streetLamp(g, 0.98, -0.75, 0.88); streetLamp(g, -6.4, 0.6, 0.95); streetLamp(g, 6.6, 0.4, 0.95);
   tree(g, -7.6, -1.2, 1.15, false, 4); tree(g, 7.8, -1.4, 1.05, true, 5); bush(g, -3.4, -1.8, 1); bush(g, 3.6, -1.9, 0.9);
   carProp(g, -5.4, 5.2, 0.06, '#2e5aa8'); carProp(g, 6.2, 5.6, Math.PI + 0.04, '#b8282b');
   sign(g, ['NO BLINKING', 'AFTER DARK!'], 1.7, 1.05, 3.3, 1.55, -0.9, { bg: '#f2c14e', fg: '#24222a' });
