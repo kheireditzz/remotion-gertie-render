@@ -235,9 +235,9 @@ function kagu(parent,x,z,s=1,ry=0,mode='walk',y=0){
  // Jambul NYATA (ref-1..4): abu-abu gelap, helai panjang menyapu ke BELAKANG kepala
  // mengikuti leher, bukan kipas putih tegak. Display/duet hanya sedikit terangkat.
  const lift=(display||duet)?0.16:0.04;
- const crestBase=sph(0.2,MM.crest,0,0.14,-0.16,headG);crestBase.scale.set(0.82,0.72,1.15);
+ const crestBase=sph(0.17,MM.crest,0,0.1,-0.18,headG);crestBase.scale.set(0.78,0.5,1.25);
  for(let i=0;i<13;i++){const a=(i/12-0.5)*0.7;
-  limbTube(headG,[[Math.sin(a)*0.1,0.2,-0.08],[Math.sin(a)*0.24,0.3+lift,-0.46],[Math.sin(a)*0.34,0.1+lift*0.5,-0.88-Math.abs(a)*0.1]],0.04,i%2?MM.crest2:MM.crest);
+  limbTube(headG,[[Math.sin(a)*0.1,0.18,-0.08],[Math.sin(a)*0.26,0.28+lift,-0.5],[Math.sin(a)*0.36,0.02+lift*0.5,-0.95-Math.abs(a)*0.1]],0.05,i%2?MM.crest2:MM.crest);
   limbTube(headG,[[Math.sin(a)*0.08,0.24,-0.1],[Math.sin(a)*0.2,0.34+lift,-0.44],[Math.sin(a)*0.28,0.18+lift*0.5,-0.8]],0.022,i%2?MM.crest:MM.grey2)}
  // red eyes
  for(const sd of[-1,1]){sph(0.052,MM.redeye,sd*0.17,0.05,0.2,headG);
@@ -307,7 +307,7 @@ function dogCat(parent,x,z,s,kind){const g=new THREE.Group();g.position.set(x,0,
 // SET A x0 dawn forest, hero kagu DISPLAY barred wings
 const setA=new THREE.Group();scene.add(setA);
 {forest(setA,false);
- kagu(setA,-0.85,-3.1,1.0,0.12,'display');
+ kagu(setA,-0.45,-3.45,0.96,0.12,'display');
  kagu(setA,3.4,-4.8,0.66,-0.28,'walk');
  prey(setA,-0.4,-2.1,'worm');
  board('BARKS AT DAWN?!',-6.9,5.2,-4.2,0.18,0.95,setA,'GHOST-GREY BIRD');
@@ -362,7 +362,7 @@ const panel=new THREE.Group();scene.add(panel);let panelFace=null;
 function holdPanel(c){panel.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
  const P=c.root.position.clone().addScaledVector(f,0.52).addScaledVector(sd,0.3);P.y=1.0;
  panel.scale.setScalar(0.42);panel.position.copy(P);panel.rotation.set(0.05,c.root.rotation.y,0.05);
- arm(c,'Left',P.clone().addScaledVector(sd,-0.19).addScaledVector(f,0.07).add(V(0,-0.33,0)),dirW(c,1,-0.4,0.3))}
+ arm(c,'Left',P.clone().addScaledVector(sd,-0.29).addScaledVector(f,0.1).add(V(0,-0.3,0)),dirW(c,1,-0.4,0.3))}
 // kamera digenggam Finn (var magnifier)
 const magnifier=new THREE.Group();scene.add(magnifier);
 {box(0.78,0.52,0.34,MM.black,0,0.05,0,magnifier);
@@ -454,8 +454,8 @@ function dialogueFrame(t){const li=lineAt(t),sp=SPEAKER[li],c=CHARMAP[sp];window
  // frames. Continuous seek-safe blend instead: weight eases in over the line and scales
  // with how far the shot camera is from dialogue distance. No snap. (pola svalbard-vault)
  const excess=clamp((dist-dNeed*0.75)/(dNeed*0.35));
- const edge=clamp((Math.max(Math.abs(hn0.x),Math.abs(hn0.y))-0.42)/0.3);
- const w=eio(clamp(lineProg(t,li)/0.22))*clamp(Math.max(excess,edge))*0.92;
+ const edge=clamp((Math.max(Math.abs(hn0.x),Math.abs(hn0.y))-0.3)/0.3);
+ const w=eio(clamp(lineProg(t,li)/0.22))*clamp(Math.max(excess,edge));
  const need=w>0.02;
  if(need){const pos=head.clone().addScaledVector(dir,Math.min(dist,dNeed));pos.y=Math.max(pos.y,head.y-0.55);
   const upper=head.clone();upper.y-=0.52;look(vl(cam0,pos,w),vl(focus,upper,w),fov,(window.__cam&&window.__cam.roll)||0)}
