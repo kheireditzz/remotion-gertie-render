@@ -17,7 +17,7 @@ renderer.toneMapping = THREE.NoToneMapping;
 const GRADE = { exposure: 0.99, acesMix: 0.86, warm: [1.06, 1.0, 0.93], bloom: 0.36, bloomThresh: 0.70, ao: 0.62 }; // RTX6000-look WebGL: ACES penuh, terang hangat pas, lebih cinema
 const scene = new THREE.Scene();
 { const gnd = new THREE.Mesh(new THREE.PlaneGeometry(1100, 90), new THREE.MeshStandardMaterial({ color: '#7fae56', roughness: 1 }));
-  gnd.rotation.x = -Math.PI / 2; gnd.position.set(390, -0.03, 0); gnd.receiveShadow = true; scene.add(gnd); }
+  gnd.rotation.x = -Math.PI / 2; gnd.position.set(112, -0.03, 0); gnd.receiveShadow = true; scene.add(gnd); }
 const camera = new THREE.PerspectiveCamera(42, W / H, 0.08, 900);
 const rx = (a) => a * Math.PI / 180;
 const grad = (() => { const d = new Uint8Array([90, 90, 90, 255, 255, 255, 255, 255]); const t = new THREE.DataTexture(d, 2, 1); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; })();
@@ -104,7 +104,7 @@ const clouds = [];
     const c = document.createElement('canvas'); c.width = 600; c.height = 400; const pen = new T.Pen(c.getContext('2d')); pen.ol = 0;
     pen.g.translate(300, 200); pen.g.scale(1.4, 1.2); pen.g.translate(-300, -200); T.fxCloud(pen, i + 1);
     const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 0.667), new THREE.MeshBasicMaterial({ map: P.tex(c), transparent: true, fog: false, depthWrite: false }));
-    const a = r() * Math.PI * 2, d = 380 + r() * 160; m.position.set(390 + Math.cos(a) * d, 90 + r() * 90, Math.sin(a) * d); m.scale.setScalar(110 + r() * 90);
+    const a = r() * Math.PI * 2, d = 380 + r() * 160; m.position.set(112 + Math.cos(a) * d, 90 + r() * 90, Math.sin(a) * d); m.scale.setScalar(110 + r() * 90);
     m.userData.ndSkip = true; m.renderOrder = -1; scene.add(m); clouds.push(m); } }
 
 // ---------- prop builders (realistis ikut ref-photos) ----------
@@ -197,7 +197,7 @@ function guitar() {
 
 // ---------- pembangun set umum ----------
 const SETS = {};
-function setGroup(name) { const g = grp(scene, SETX[name], 0, 0); SETS[name] = g; return g; }
+function setGroup(name) { const g = grp(scene, SETX[name], Object.keys(SETS).length * 0.006, 0); SETS[name] = g; return g; } // y offset anti z-fighting ground tumpang tindih
 function ground(g, mat, w = 46, d = 34, y = -0.02) {
   const m = add(new THREE.PlaneGeometry(w, d), mat, 0, y, -4, g, { cast: false }); m.rotation.x = -Math.PI / 2; return m; }
 function tree(g, x, z, s = 1, pine = false, seed = 1) {
@@ -836,7 +836,7 @@ window.renderFrame = (f) => {
   camera.fov = C.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   // culling set jauh (SwiftShader): hanya set dekat kamera / shot aktif
   for (const [name, g] of Object.entries(SETS))
-    g.visible = name === S.set || Math.abs(SETX[name] - camera.position.x) < 78;
+    g.visible = name === S.set || Math.abs(SETX[name] - camera.position.x) < 48;
   for (const fn of ANIM) fn(W2, f);
   placeSun(L, new THREE.Vector3(...(C.shadowAt || C.look)));
   drawActors([...actorsAt(f, TT), ...fxAt(f, TT)], camera);

@@ -2,7 +2,7 @@
 // VISUAL KEJADIAN BENERAN: kota penuh layar, tiap baris aksinya TERLIHAT terjadi.
 // TANPA MUSIK. Caption Anton besar 0,00 dtk. Dialog beda voice lip-sync per kata.
 export const FPS = 30, TOTAL = 2925; // 97.5 dtk
-export const SETX = { street: 0, shopfront: 60, shopin: 120, market: 180, wedding: 240, fountain: 300, rival: 360, square: 420 };
+export const SETX = { street: 0, shopfront: 32, shopin: 64, market: 96, wedding: 128, fountain: 160, rival: 192, square: 224 }; // set rapat: kota kontinu, transisi tidak lewat tanah kosong
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 export const smooth = (t) => { t = clamp(t); return t * t * t * (t * (t * 6 - 15) + 10); };
 const lerp = (a, b, t) => a + (b - a) * t, lerp3 = (a, b, t) => a.map((v, i) => lerp(v, b[i], t));
@@ -88,11 +88,11 @@ export const camAt = (f) => {
   if (i > 0) {
     const p = camRaw(SHOTS[i - 1], SHOTS[i - 1].b);
     const dist = Math.hypot(c.pos[0]-p.pos[0], c.pos[2]-p.pos[2]);
-    const TRANS = dist > 25 ? 26 : 18; // jauh: terbang pelan menyorot rumah sepanjang jalan; dekat: biasa
+    const TRANS = dist > 25 ? 19 : 14; // jauh: terbang pelan menyorot rumah sepanjang jalan; dekat: biasa
     if (f - S.a < TRANS) {
       const t = smooth((f - S.a + 1) / TRANS), bell = Math.sin(t * Math.PI);
       const arcPos = lerp3(p.pos, c.pos, t);
-      arcPos[1] += bell * Math.min(19, Math.max(6, dist * 0.30)); // naik di atas atap, jalur benar no nembus dinding
+      arcPos[1] += bell * Math.min(12, Math.max(5, dist * 0.24)); // naik di atas atap, jalur benar no nembus dinding
       // DILARANG kamera ke tanah/dinding kosong (Kondo 03:49 screenshot dtk 5 BECAUSE):
       // look selalu ke karakter tujuan / rumah beraksi, tidak pernah ke tanah kosong.
       const ahead = [arcPos[0] + (c.look[0]-arcPos[0]) * 0.55, 2.4, arcPos[2] + (c.look[2]-arcPos[2]) * 0.55];
