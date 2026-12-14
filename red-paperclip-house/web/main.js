@@ -838,6 +838,11 @@ function placeHeld(obj, info, f) {
     .addScaledVector(right, info.side * (info.hx + 0.06) * s)
     .addScaledVector(toCam, 0.2 * s);
   obj.position.y += info.hy * s + Math.abs(Math.sin(f * 0.09)) * 0.018;
+  // serah-terima terlihat: benda meluncur dari pihak lawan ke tangan pemegang di awal shot tukar
+  const S = shotAt(f), TRADE = ['fishpen','knob','yahk','studio','phoenix','globe','mayor','treasure'];
+  if (TRADE.includes(S.id)) { const lt = (f - S.a) / 30, k = Math.min(1, lt / 0.85), e = 1 - Math.pow(1 - k, 3);
+    obj.position.addScaledVector(right, (1 - e) * 1.25 * s);
+    obj.position.y += Math.sin(e * Math.PI) * 0.28 * s; }
   obj.rotation.set(0, yaw, Math.sin(f * 0.05) * 0.07);
   obj.visible = true;
 }
