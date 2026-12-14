@@ -92,13 +92,12 @@ export const camAt = (f) => {
     if (f - S.a < TRANS) {
       const t = smooth((f - S.a + 1) / TRANS), bell = Math.sin(t * Math.PI);
       const arcPos = lerp3(p.pos, c.pos, t);
-      arcPos[1] += bell * Math.min(12, Math.max(5, dist * 0.24)); // naik di atas atap, jalur benar no nembus dinding
+      arcPos[1] += bell * Math.min(8, Math.max(4, dist * 0.16)); // naik di atas atap, jalur benar no nembus dinding
       // DILARANG kamera ke tanah/dinding kosong (Kondo 03:49 screenshot dtk 5 BECAUSE):
       // look selalu ke karakter tujuan / rumah beraksi, tidak pernah ke tanah kosong.
-      const ahead = [arcPos[0] + (c.look[0]-arcPos[0]) * 0.55, 2.4, arcPos[2] + (c.look[2]-arcPos[2]) * 0.55];
-      const arcLook = lerp3(lerp3(p.look, c.look, t), ahead, Math.pow(bell, 0.8) * 0.45);
+      const arcLook = lerp3(p.look, c.look, t); arcLook[1] = Math.max(arcLook[1], 1.6); // selalu karakter tujuan, bukan tanah
       return { pos: arcPos, look: arcLook,
-        fov: lerp(p.fov, c.fov, t) + bell * 7, roll: lerp(p.roll, c.roll, t) + bell * 2.2,
+        fov: lerp(p.fov, c.fov, t) + bell * 3, roll: lerp(p.roll, c.roll, t) + bell * 2.2,
         shadowAt: lerp3(p.shadowAt, c.shadowAt, t), whip: bell };
     }
   }
