@@ -151,6 +151,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 
+
 // ===== Video 284 sets ref ref-photos/ref-1: bay cat profil chestnut polos, kaki panjang,
 // ekor sangat panjang pucat-bawah, telinga bulat kecil, strip wajah samar, varian abu, hutan Borneo =====
 const texMoss=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#4e6e38';g.fillRect(0,0,w,h);
