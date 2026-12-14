@@ -143,6 +143,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 
+
 // ===== Video 263 sets ref ref-photos/: mole badan cokelat beludru memanjang, bintang pink 22 ray,
 // cakar depan pink lebar, ekor panjang; rawa cattail, lumpur, kolam =====
 const texGrassW=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#5e7a3e';g.fillRect(0,0,w,h);
@@ -193,7 +194,7 @@ const layerTex=canvasTex(512,640,(g,w,h)=>{
 const MM={fur:mat('#ffffff',0.98,0,texFur),furD:mat('#33261a',0.98),pink:mat('#f2a0b5',0.55),pinkL:mat('#f7c4d2',0.55),
  paw:mat('#d89aa8',0.65),claw:mat('#e8dcc8',0.4),eye:mat('#0e0c0a',0.25),tail:mat('#8a6a5a',0.8),
  black:mat('#14161a',0.9),white:mat('#ffffff',0.85),cream:mat('#e8e2cc',0.9),red:mat('#e83a3a',0.6),
- grass:mat('#ffffff',1,0,texGrassW),mud:mat('#ffffff',0.95,0,texMud),soil:new THREE.MeshStandardMaterial({map:texSoilW,roughness:0.98,emissive:'#4a3418',emissiveIntensity:0.85}),soilD:mat('#4a3826',0.98),
+ grass:mat('#ffffff',1,0,texGrassW),mud:mat('#ffffff',0.95,0,texMud),soil:new THREE.MeshStandardMaterial({map:texSoilW,roughness:0.98,emissive:'#4a3418',emissiveIntensity:1.2}),soilD:mat('#4a3826',0.98),
  bark:mat('#4e3a28',0.95),leaf:mat('#3e6e34',0.98),leaf2:mat('#4e7f3e',0.98),leaf3:mat('#6a9448',0.98),reed:mat('#7a9a4e',0.95),
  cattail:mat('#6e4526',0.95),wood:mat('#7a5630',0.92),wood2:mat('#966e3c',0.92),
  rock:mat('#8a8f94',0.95),rockD:mat('#6e767e',0.95),hill:mat('#4e6e42',0.98),hill2:mat('#5d7f4c',0.98),
@@ -324,7 +325,7 @@ function tunnelWall(parent,x,z,ry=0){const g=new THREE.Group();g.position.set(x,
 function starModel(parent,x,z,ry=0){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;parent.add(g);
  cyl(0.07,0.09,1.7,MM.steel,0,0.85,0,g,10);
  box(1.5,0.14,0.9,MM.wood,0,0.07,0,g);
- star(g,0,2.15,0.25,1.75);
+ star(g,0,2.0,0.25,1.12);
  const labelTex=canvasTex(512,160,(c,w,h)=>{c.fillStyle='#f6ead2';c.fillRect(0,0,w,h);c.strokeStyle='#7a4c26';c.lineWidth=10;c.strokeRect(5,5,w-10,h-10);
   c.fillStyle='#14161a';c.textAlign='center';c.font='62px Anton, sans-serif';c.fillText('22 RAYS = TOUCH',w/2,102)});
  mesh(new THREE.PlaneGeometry(1.9,0.6),new THREE.MeshStandardMaterial({map:labelTex,roughness:0.85}),0,1.05,0.3,g);
@@ -466,6 +467,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   if(li===30||li===33){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
   if(li===0){place(maya,-0.18,2.15,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(0.6,1.0,-1.2));panel.visible=false;camHero(t,li,V(0.0,1.15,6.0),V(0.05,1.22,5.4),V(0.4,1.45,-2.7),V(0.45,1.5,-2.9))}
+  else if(li===35){place(maya,-0.55,1.6,0.12);idle(maya,t);wave(maya,t);face(maya,'grin');place(finn,0.95,0.9,-0.15);idle(finn,t);face(finn,'grin');holdMagnifier(finn);place(guide,2.1,0.2,-0.4);idle(guide,t);wave(guide,t+0.4);panel.visible=false;stick.visible=false;camHero(t,li,V(0.1,1.25,6.2),V(0.15,1.32,5.6),V(0.25,1.5,-2.4),V(0.3,1.55,-2.6))}
   else if(li===35){place(maya,-0.55,1.6,0.12);idle(maya,t);wave(maya,t);face(maya,'grin');place(finn,0.95,0.9,-0.15);idle(finn,t);face(finn,'grin');holdMagnifier(finn);place(guide,2.1,0.2,-0.4);idle(guide,t);wave(guide,t+0.4);panel.visible=false;stick.visible=false;camHero(t,li,V(0.1,1.25,6.2),V(0.15,1.32,5.6),V(0.25,1.5,-2.4),V(0.3,1.55,-2.6))}
   else if(li===35){place(maya,-0.55,1.6,0.12);idle(maya,t);wave(maya,t);face(maya,'grin');place(finn,0.95,0.9,-0.15);idle(finn,t);face(finn,'grin');holdMagnifier(finn);place(guide,2.1,0.2,-0.4);idle(guide,t);wave(guide,t+0.4);panel.visible=false;stick.visible=false;camHero(t,li,V(0.1,1.25,6.2),V(0.15,1.32,5.6),V(0.25,1.5,-2.4),V(0.3,1.55,-2.6))}
   else if(li===21){camCrane(t,li,V(off-2.2,5.2,7.2),V(off-1.2,4.2,5.2),V(off+0.9,1.2,-4.6),V(off+1.1,1.3,-4.9))}
