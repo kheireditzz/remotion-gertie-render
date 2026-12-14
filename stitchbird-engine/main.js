@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.86;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.79;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -139,13 +139,14 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 
+
 // ===== Video 262 sets ref ref-photos/: hihi jantan kepala hitam, jambul telinga+bahu putih,
 // dada/sisi kuning emas, perut pucat bergaris, ekor panjang tegak; betina olive-cokelat garis sayap putih =====
 const texGrassW=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#5e7a3e';g.fillRect(0,0,w,h);
  for(let i=0;i<5200;i++){g.strokeStyle=['#6e8a48','#4e6a34','#86a058','#3e5a2c','#9ab06a'][i%5];g.globalAlpha=0.65;g.lineWidth=2;
   const x=rnd()*w,y=rnd()*h;g.beginPath();g.moveTo(x,y);g.lineTo(x+(rnd()-0.5)*12,y-10-rnd()*20);g.stroke()}g.globalAlpha=1},7,7);
-const texStreak=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#ddd8c4';g.fillRect(0,0,w,h);
- for(let i=0;i<700;i++){g.strokeStyle=['#8a8474','#6e6858','#a8a28e','#4e4a3e'][i%4];g.globalAlpha=0.75;g.lineWidth=3;
+const texStreak=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#b8b096';g.fillRect(0,0,w,h);
+ for(let i=0;i<900;i++){g.strokeStyle=['#8a8474','#6e6858','#a8a28e','#4e4a3e'][i%4];g.globalAlpha=0.75;g.lineWidth=3;
   const x=rnd()*w,y=rnd()*h;g.beginPath();g.moveTo(x,y);g.lineTo(x+(rnd()-0.5)*8,y+16+rnd()*26);g.stroke()}g.globalAlpha=1},4,4);
 const texOlive=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#6e6e42';g.fillRect(0,0,w,h);
  for(let rI=0;rI<14;rI++)for(let cI=0;cI<10;cI++){const x=cI*54+(rI%2)*27,y=rI*38;
@@ -160,32 +161,35 @@ const texLitter=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#5a4630';g.fillRect(0,0
   g.beginPath();g.ellipse(rnd()*w,rnd()*h,8+rnd()*20,4+rnd()*9,rnd()*3,0,7);g.fill()}g.globalAlpha=1},6,6);
 const layerTex=canvasTex(512,640,(g,w,h)=>{
  g.fillStyle='#eef2e2';g.fillRect(0,0,w,h);g.strokeStyle='#1c2a3a';g.lineWidth=10;g.strokeRect(5,5,w-10,h-10);
- // branch
- g.strokeStyle='#5a4630';g.lineWidth=20;g.lineCap='round';
- g.beginPath();g.moveTo(30,470);g.quadraticCurveTo(260,430,490,395);g.stroke();
- // tail cocked up
- g.fillStyle='#3a3f42';g.strokeStyle='#1a1c1e';g.lineWidth=6;
- g.beginPath();g.moveTo(330,330);g.lineTo(430,120);g.lineTo(478,140);g.lineTo(400,350);g.closePath();g.fill();g.stroke();
- // body streaked pale + gold side
- g.fillStyle='#ddd8c4';g.beginPath();g.ellipse(255,345,140,105,-0.15,0,7);g.fill();g.stroke();
- g.strokeStyle='#8a8474';g.lineWidth=5;
- for(let i=0;i<9;i++){g.beginPath();g.moveTo(180+i*18,330);g.lineTo(185+i*18,405);g.stroke()}
- g.fillStyle='#f2c41e';g.strokeStyle='#1a1c1e';g.lineWidth=6;
- g.beginPath();g.ellipse(300,300,78,88,0.25,0,7);g.fill();g.stroke();
- // folded wing dark + white shoulder
- g.fillStyle='#2e3236';g.beginPath();g.ellipse(330,285,86,52,0.5,0,7);g.fill();g.stroke();
- g.fillStyle='#ffffff';g.beginPath();g.ellipse(300,252,52,26,0.45,0,7);g.fill();g.stroke();
- // black head + white ear tuft + slender bill
- g.fillStyle='#14161a';g.beginPath();g.ellipse(150,240,82,88,0.15,0,7);g.fill();g.stroke();
- g.fillStyle='#ffffff';g.beginPath();g.ellipse(185,190,34,16,0.4,0,7);g.fill();
- g.fillStyle='#14161a';g.beginPath();g.moveTo(82,258);g.lineTo(8,282);g.lineTo(86,292);g.closePath();g.fill();
- g.fillStyle='#ffffff';g.beginPath();g.arc(128,232,10,0,7);g.fill();
- g.fillStyle='#14161a';g.beginPath();g.arc(126,233,6,0,7);g.fill();
- // legs + red band gripping branch
- g.strokeStyle='#6e5a4a';g.lineWidth=11;
- for(const dx of[-38,36]){g.beginPath();g.moveTo(255+dx,438);g.lineTo(255+dx,468);g.stroke();
-  g.lineWidth=7;for(const tx of[-20,0,20]){g.beginPath();g.moveTo(255+dx,468);g.lineTo(255+dx+tx,486);g.stroke()}g.lineWidth=11}
- g.strokeStyle='#e83a3a';g.lineWidth=13;g.beginPath();g.moveTo(293,452);g.lineTo(293,462);g.stroke();
+ g.strokeStyle='#5a4630';g.lineWidth=18;g.lineCap='round';
+ g.beginPath();g.moveTo(20,500);g.quadraticCurveTo(260,462,500,428);g.stroke();
+ // long tail diagonal down-left, layered
+ g.fillStyle='#3a3f42';g.strokeStyle='#1a1c1e';g.lineWidth=5;
+ g.beginPath();g.moveTo(300,360);g.lineTo(70,470);g.lineTo(96,502);g.lineTo(330,402);g.closePath();g.fill();g.stroke();
+ g.strokeStyle='#6e767e';g.lineWidth=4;g.beginPath();g.moveTo(310,378);g.lineTo(100,478);g.stroke();
+ // slim elongated body diagonal, streaked belly
+ g.fillStyle='#c9c2a6';g.strokeStyle='#1a1c1e';g.lineWidth=6;
+ g.beginPath();g.ellipse(300,340,150,78,-0.32,0,7);g.fill();g.stroke();
+ g.strokeStyle='#7a7462';g.lineWidth=4;
+ for(let i=0;i<8;i++){g.beginPath();g.moveTo(230+i*20,352-i*6);g.lineTo(238+i*20,398-i*7);g.stroke()}
+ // gold chest band sweeping from throat along flank (not round blob)
+ g.fillStyle='#f2c41e';g.strokeStyle='#1a1c1e';g.lineWidth=5;
+ g.beginPath();g.moveTo(392,262);g.quadraticCurveTo(360,340,300,392);g.quadraticCurveTo(330,330,352,272);g.closePath();g.fill();g.stroke();
+ // dark folded wing elongated + white shoulder streak
+ g.fillStyle='#2e3236';g.beginPath();g.ellipse(292,322,128,44,-0.38,0,7);g.fill();g.stroke();
+ g.fillStyle='#ffffff';g.beginPath();g.ellipse(348,300,58,17,-0.38,0,7);g.fill();g.stroke();
+ // black head merged to throat + white ear streak + slender downcurved bill
+ g.fillStyle='#14161a';g.beginPath();g.ellipse(408,252,62,70,0.2,0,7);g.fill();g.stroke();
+ g.beginPath();g.moveTo(378,300);g.lineTo(430,318);g.lineTo(398,368);g.lineTo(362,330);g.closePath();g.fill();
+ g.fillStyle='#ffffff';g.beginPath();g.ellipse(392,222,30,10,-0.3,0,7);g.fill();
+ g.strokeStyle='#14161a';g.lineWidth=11;g.beginPath();g.moveTo(462,258);g.quadraticCurveTo(492,268,506,286);g.stroke();
+ g.fillStyle='#ffffff';g.beginPath();g.arc(424,240,9,0,7);g.fill();
+ g.fillStyle='#14161a';g.beginPath();g.arc(426,241,5,0,7);g.fill();
+ // slim legs + toes gripping branch + red band
+ g.strokeStyle='#6e5a4a';g.lineWidth=10;
+ for(const dx of[-34,34]){g.beginPath();g.moveTo(300+dx,410);g.lineTo(300+dx,468-dx*0.25);g.stroke();
+  g.lineWidth=6;for(const tx of[-18,0,18]){g.beginPath();g.moveTo(300+dx,468-dx*0.25);g.lineTo(300+dx+tx,486-dx*0.25);g.stroke()}g.lineWidth=10}
+ g.strokeStyle='#e83a3a';g.lineWidth=12;g.beginPath();g.moveTo(334,448);g.lineTo(334,458);g.stroke();
  g.textAlign='center';g.font='84px Anton, sans-serif';g.fillStyle='#14161a';g.fillText('HIHI',w/2,h*0.90);
  g.font='46px Anton, sans-serif';g.fillStyle='#c83a10';g.fillText('VANISHED?!',w/2,h*0.97);});
 const MM={streak:mat('#ffffff',0.95,0,texStreak),olive:mat('#ffffff',0.95,0,texOlive),
@@ -222,42 +226,50 @@ function branch(parent,x,y,z,ry=0,len=4.6,flowers=true){const g=new THREE.Group(
 function stitchbird(parent,x,z,s=1,ry=0,mode='male',y=1.6){
  const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);g.rotation.y=ry;parent.add(g);
  const female=(mode==='female'||mode==='nectar');
+ // REPAIR v3 ref profile: slim elongated body diagonal, NOT round pale ball (bee-like).
  const bodyM=female?MM.olive:MM.streak, headM=female?MM.olive:MM.black;
- const body=sph(0.44,bodyM,0,0.58,0,g);body.scale.set(0.76,0.88,1.18);body.rotation.x=-0.32;
- const breast=sph(0.3,female?MM.cream:MM.streak,0,0.5,0.3,g);breast.scale.set(0.6,0.85,0.65);breast.rotation.x=-0.25;
- if(!female)for(const sd of[-1,1]){const side=sph(0.22,MM.gold,sd*0.27,0.7,0.14,g);side.scale.set(0.4,0.8,0.95)}
- const back=sph(0.4,female?MM.oliveD:MM.dark,0,0.82,-0.14,g);back.scale.set(0.72,0.55,1.05);back.rotation.x=-0.3;
- // folded wings + bold white shoulder tuft / wing bar
+ const body=sph(0.42,bodyM,0,0.55,0,g);body.scale.set(0.60,0.70,1.48);body.rotation.x=-0.20;
+ const belly=sph(0.34,female?MM.cream:MM.streak,0,0.42,0.10,g);belly.scale.set(0.52,0.55,1.25);belly.rotation.x=-0.18;
+ const back=sph(0.38,female?MM.oliveD:MM.dark,0,0.74,-0.12,g);back.scale.set(0.58,0.42,1.35);back.rotation.x=-0.20;
+ if(!female){
+  // gold chest band: flattened sweep under black throat + thin flank streaks
+  const chest=sph(0.26,MM.gold,0,0.58,0.46,g);chest.scale.set(0.62,0.95,0.55);chest.rotation.x=-0.35;
+  for(const sd of[-1,1]){const sweep=sph(0.20,MM.gold,sd*0.215,0.62,0.20,g);
+   sweep.scale.set(0.20,0.52,1.65);sweep.rotation.x=-0.28}}
+ else for(const sd of[-1,1]){const wash=sph(0.18,MM.goldD,sd*0.21,0.58,0.28,g);
+  wash.scale.set(0.16,0.4,0.9);wash.rotation.x=-0.25}
+ // folded wings elongated along flank + white shoulder streak / wing bar
  for(const sd of[-1,1]){
-  const wg=new THREE.Group();wg.position.set(sd*0.3,0.82,0.08);g.add(wg);wg.rotation.z=sd*0.14;
-  const cov=sph(0.3,female?MM.oliveD:MM.dark,sd*0.06,-0.14,-0.22,wg);cov.scale.set(0.3,0.72,1.15);cov.rotation.x=0.35;
-  const tuft=sph(0.17,MM.white,sd*0.13,0.02,-0.05,wg);tuft.scale.set(0.32,0.55,1.25);tuft.rotation.x=0.3;
-  for(let f=0;f<4;f++){const prim=box(0.13,0.03,0.72,f%2?MM.dark:MM.oliveD,sd*(0.1+f*0.045),-0.38-f*0.04,-0.48-f*0.05,wg);
-   prim.rotation.x=0.45;prim.rotation.y=sd*f*0.07}}
- // long tail cocked up (ref male) layered
- const tailG=new THREE.Group();tailG.position.set(0,0.62,-0.48);g.add(tailG);tailG.rotation.x=mode==='sing'?-0.95:-0.62;
- for(let f=-2;f<=2;f++){const tf=box(0.09,0.028,1.15,f%2?MM.dark:MM.oliveD,f*0.085,0,-0.44,tailG);tf.rotation.y=f*0.09}
- // head
- const headG=new THREE.Group();headG.position.set(0,1.02,0.4);g.add(headG);
+  const wg=new THREE.Group();wg.position.set(sd*0.24,0.74,0.10);g.add(wg);wg.rotation.z=sd*0.10;
+  const cov=sph(0.28,female?MM.oliveD:MM.dark,sd*0.04,-0.10,-0.26,wg);cov.scale.set(0.24,0.52,1.55);cov.rotation.x=0.28;
+  const tuft=sph(0.15,MM.white,sd*0.10,0.03,-0.02,wg);tuft.scale.set(0.26,0.34,1.7);tuft.rotation.x=0.25;
+  for(let f=0;f<4;f++){const prim=box(0.10,0.025,0.85,f%2?MM.dark:MM.oliveD,sd*(0.07+f*0.035),-0.30-f*0.03,-0.58-f*0.04,wg);
+   prim.rotation.x=0.38;prim.rotation.y=sd*f*0.06}}
+ // long tail diagonal (visible in profile), layered, pale edge
+ const tailG=new THREE.Group();tailG.position.set(0,0.58,-0.55);g.add(tailG);tailG.rotation.x=mode==='sing'?-0.55:-0.30;
+ for(let f=-2;f<=2;f++){const tf=box(0.075,0.024,1.35,f===0?MM.rockD:(f%2?MM.dark:MM.oliveD),f*0.07,0,-0.58,tailG);tf.rotation.y=f*0.07}
+ // neck merging head to body (no separate ball head)
+ const neck=sph(0.20,headM,0,0.82,0.42,g);neck.scale.set(0.62,0.85,0.95);neck.rotation.x=-0.3;
+ const headG=new THREE.Group();headG.position.set(0,0.98,0.56);g.add(headG);
  TARHEADS.push({g:headG,ph:rnd()*6.28});
  if(mode==='nectar')headG.rotation.x=0.85;
- if(mode==='sing')headG.rotation.x=-0.38;
- const head=sph(0.24,headM,0,0.04,0,headG);head.scale.set(0.82,0.92,1.05);
- if(!female){const throat=sph(0.2,MM.black,0,-0.18,0.1,headG);throat.scale.set(0.8,0.9,0.8);
-  for(const sd of[-1,1]){const ear=sph(0.1,MM.white,sd*0.2,0.16,-0.05,headG);ear.scale.set(0.35,0.5,1.3);ear.rotation.x=0.3}}
- else{const crown=sph(0.22,MM.oliveD,0,0.16,-0.06,headG);crown.scale.set(0.8,0.55,1.0)}
- for(const sd of[-1,1]){sph(0.045,MM.eye,sd*0.19,0.1,0.16,headG);
-  const hi=sph(0.015,MM.white,sd*0.19-0.015,0.14,0.2,headG);hi.castShadow=false}
- // slender slightly downcurved bill; open when singing
- limbTube(headG,[[0,0.02,0.22],[0,-0.01,0.44],[0,-0.07,0.62]],0.038,MM.bill);
- const tip=mesh(new THREE.ConeGeometry(0.035,0.2,8),MM.bill,0,-0.09,0.68,headG);tip.rotation.x=Math.PI/2+0.35;
- if(mode==='sing'){limbTube(headG,[[0,-0.1,0.2],[0,-0.2,0.42],[0,-0.3,0.58]],0.028,MM.bill)}
+ if(mode==='sing')headG.rotation.x=-0.34;
+ const head=sph(0.20,headM,0,0.03,0,headG);head.scale.set(0.78,0.90,1.12);
+ if(!female){const throat=sph(0.17,MM.black,0,-0.16,0.08,headG);throat.scale.set(0.72,0.95,0.8);
+  for(const sd of[-1,1]){const ear=sph(0.085,MM.white,sd*0.155,0.13,-0.04,headG);ear.scale.set(0.30,0.38,1.5);ear.rotation.x=0.25}}
+ else{const crown=sph(0.185,MM.oliveD,0,0.13,-0.05,headG);crown.scale.set(0.76,0.5,1.0)}
+ for(const sd of[-1,1]){sph(0.038,MM.eye,sd*0.15,0.08,0.14,headG);
+  const hi=sph(0.013,MM.white,sd*0.15-0.012,0.115,0.175,headG);hi.castShadow=false}
+ // slender pointed downcurved bill, longer/thinner; open when singing
+ limbTube(headG,[[0,0.02,0.20],[0,-0.005,0.46],[0,-0.08,0.68]],0.027,MM.bill);
+ const tip=mesh(new THREE.ConeGeometry(0.026,0.22,8),MM.bill,0,-0.11,0.75,headG);tip.rotation.x=Math.PI/2+0.42;
+ if(mode==='sing'){limbTube(headG,[[0,-0.09,0.18],[0,-0.19,0.42],[0,-0.29,0.62]],0.020,MM.bill)}
  // slim legs + toes wrapping branch + red leg band (ref)
  for(const sd of[-1,1]){
-  limbTube(g,[[sd*0.14,0.34,0.08],[sd*0.15,0.16,0.05],[sd*0.15,0.03,0.02]],0.032,MM.leg);
-  if(sd>0){const band=cyl(0.055,0.055,0.09,MM.red,sd*0.15,0.14,0.05,g,10)}
-  for(const [tx,tz,ta] of [[-0.09,0.13,0.55],[0,0.17,0],[0.09,0.12,-0.55],[0,-0.13,3.14]]){
-   const toe=cyl(0.022,0.028,0.24,MM.leg,sd*0.15+tx,0.015,tz,g,7);
+  limbTube(g,[[sd*0.12,0.32,0.06],[sd*0.13,0.15,0.04],[sd*0.13,0.03,0.02]],0.028,MM.leg);
+  if(sd>0){const band=cyl(0.048,0.048,0.085,MM.red,sd*0.13,0.13,0.04,g,10)}
+  for(const [tx,tz,ta] of [[-0.08,0.12,0.55],[0,0.16,0],[0.08,0.11,-0.55],[0,-0.12,3.14]]){
+   const toe=cyl(0.020,0.025,0.22,MM.leg,sd*0.13+tx,0.015,tz,g,7);
    toe.rotation.x=Math.PI/2;toe.rotation.y=ta}}
  HOPPERS.push({g,x,y,ph:rnd()*6.28});
  return g}
@@ -369,8 +381,8 @@ function islandMap(parent,x,y,z,ry=0){const g=new THREE.Group();g.position.set(x
 // SET A x0 island forest hook: male singing on kowhai branch
 const setA=new THREE.Group();scene.add(setA);
 {forest(setA,'camp');
- branch(setA,1.35,1.62,-3.5,-0.25,5.0,true);
- stitchbird(setA,1.35,-3.5,1.55,-1.05,'sing',1.74);
+ branch(setA,1.02,1.48,-3.15,-0.25,5.0,true);
+ stitchbird(setA,1.02,-3.15,1.42,-1.22,'sing',1.60);
  branch(setA,-4.6,2.2,-6.4,0.4,4.2,true);
  stitchbird(setA,-4.6,-6.4,1.05,1.15,'female',2.32);
  branch(setA,5.9,2.6,-7.0,-0.5,4.0,true);
@@ -505,9 +517,9 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(off===120||off===80||li%4===1){place(guide,off+(li%8<4?-3.4:3.4),0.25,li%8<4?0.45:-0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}
   else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   if(li===30||li===33||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
-  if(li===0){place(maya,-0.32,2.35,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.35,2.1,-3.5));panel.visible=false;camHero(t,li,V(0.0,1.2,6.0),V(0.05,1.28,5.4),V(0.35,1.7,-2.7),V(0.4,1.76,-2.9))}
+  if(li===0){place(maya,-0.85,3.18,0.18);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.02,2.05,-3.15));panel.visible=false;camHero(t,li,V(-0.18,1.02,5.95),V(-0.12,1.10,5.42),V(0.22,1.58,-2.6),V(0.28,1.64,-2.8))}
   else if(li===21){camCrane(t,li,V(off-2.2,5.2,7.2),V(off-1.2,4.2,5.2),V(off+0.9,1.2,-4.6),V(off+1.1,1.3,-4.9))}
-  else if(li===15){camSnap(t,li,V(off-3.8,1.85,2.6),V(off-3.5,1.75,2.1),V(off-2.0,0.9,-3.9),V(off-1.95,0.95,-4.0))}
+  else if(li===15){place(maya,off-1.55,1.15,0.30);idle(maya,t);face(maya,'wide');pointAt(maya,V(off-1.8,2.15,-4.0));holdPanel(maya);place(finn,off+1.55,0.55,-0.30);idle(finn,t);face(finn,'wide');holdMagnifier(finn);camSnap(t,li,V(off-0.25,1.72,4.85),V(off-0.42,1.64,4.05),V(off-1.05,1.62,-3.3),V(off-1.12,1.66,-3.5))}
   else if(excursion)camSnap(t,li,V(off-mx*0.6,1.9,3.4),V(off-mx*0.9,1.7,2.6),V(off-mx*2.2,1.3,-3.6),V(off-mx*2.3,1.25,-3.8));
   else if(type==='hero')camHero(t,li,V(off-mx*0.1,0.95,4.7),V(off-mx*0.12,1.08,4.15),V(off+mx*0.1,1.95,-2),V(off+mx*0.12,2.05,-2.3));
   else if(type==='ots')camOTS(t,li,V(off+mx*2.1,1.6,2.9),V(off+mx*1.85,1.55,2.25),V(off-mx*0.5,1.5,-2.2),V(off-mx*0.55,1.55,-2.5));
@@ -569,7 +581,7 @@ function render(t){
  if(glowLayer)glowLayer.material.emissiveIntensity=0.6+0.3*Math.sin(t*1.8);
  for(const h of TARHEADS){h.g.rotation.y=Math.sin(t*0.55+h.ph)*0.13;h.g.rotation.z=Math.sin(t*0.8+h.ph)*0.06}
  for(const lp of LEAPERS){const k=(Math.sin(t*0.9+lp.ph)+1)/2;lp.g.position.x=lp.x+(k-0.5)*2.2;lp.g.position.y=lp.y+Math.sin(k*Math.PI)*0.6;lp.g.rotation.z=(k-0.5)*-0.4}
- for(const hp of HOPPERS){hp.g.position.x=hp.x+Math.sin(t*0.7+hp.ph)*0.22;hp.g.position.y=hp.y+Math.abs(Math.sin(t*2.2+hp.ph))*0.035;hp.g.rotation.z=Math.sin(t*2.2+hp.ph)*0.02}
+ for(const hp of HOPPERS){hp.g.position.x=hp.x+Math.sin(t*0.7+hp.ph)*0.07;hp.g.position.y=hp.y+Math.abs(Math.sin(t*2.2+hp.ph))*0.035;hp.g.rotation.z=Math.sin(t*2.2+hp.ph)*0.02}
  for(const lf of snowflakes){lf.m.position.y=lf.y-((t*0.32+lf.ph)%2.6);lf.m.position.x=lf.x+Math.sin(t*1.3+lf.ph)*0.35}
  const f=focus.clone();const texel=(2*shadowR)/4096;f.x=Math.round(f.x/texel)*texel;f.y=Math.round(f.y/texel)*texel;f.z=Math.round(f.z/texel)*texel; // texel snap: shadow edges must not crawl
  sun.target.position.copy(f);sun.position.copy(f).addScaledVector(SUNDIR,55);
