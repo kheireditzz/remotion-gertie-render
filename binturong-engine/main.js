@@ -202,7 +202,7 @@ const MM={fur:mat('#a8a8ae',0.98,0,texFur),furD:mat('#242428',0.98),furL:mat('#5
  rock:mat('#8a8f94',0.95),rockD:mat('#6e767e',0.95),hill:mat('#3e6038',0.98),hill2:mat('#4e7042',0.98),
  steel:mat('#8a9298',0.3,0.85),alu:mat('#eef2f4',0.32,0.45),asphalt:mat('#3c4044',0.95),
  yellow:mat('#f2cf2c',0.6),red:mat('#c83a2a',0.6),water:mat('#2a6e9e',0.25),water2:mat('#3a8ab8',0.25),
- night:mat('#2e4e63',1),night2:mat('#3a627a',1),moon:new THREE.MeshStandardMaterial({color:'#f4ecd2',emissive:'#c8b888',emissiveIntensity:0.9,roughness:0.6}),
+ night:mat('#527f96',1),night2:mat('#6a9ab2',1),moon:new THREE.MeshStandardMaterial({color:'#f4ecd2',emissive:'#c8b888',emissiveIntensity:0.9,roughness:0.6}),
  glass:new THREE.MeshStandardMaterial({color:'#bfe0ea',transparent:true,opacity:0.32,roughness:0.08}),
  glow:new THREE.MeshStandardMaterial({color:'#ffe36b',emissive:'#c89a1e',emissiveIntensity:0.9,roughness:0.4})};
 const swimmers=[],bubbles=[],snowflakes=[],TARHEADS=[],LEAPERS=[],HOPPERS=[];let glowLayer=null;
