@@ -560,7 +560,7 @@ litAdd('blank',(()=>{const g=new THREE.Group();limbTube(g,[[0,0,0],[0,2.8,0]],0.
  box(1.9,0.5,0.07,MM.white,0,2.55,0,g);textPlane('???',1.7,0.44,'#ffffff','#c83a10',g,0,2.55,0.05);return g})());
 function literal(li,off,t,u){litHide();const eu=eio(u);
  const queue=()=>crowdAt(crowd.slice(1,6),off,t);
- const tourists=()=>{crowdAt(crowd.slice(1,4),off,t);show('suit1',off-1.6,-0.35,0.3);show('suit2',off-0.2,-0.4,-0.2);show('signB',off+0.755,-2.2,-0.15)};
+ const tourists=()=>{crowdAt(crowd.slice(1,4),off+1.05,t);show('suit1',off-1.6,-0.35,0.3);show('suit2',off-0.2,-0.4,-0.2);show('signB',off+0.755,-2.2,-0.15)};
  const mayor=()=>{place(guide,off+1.35,-1.5,-0.25);idle(guide,t);face(guide,'proud');show('podium',off+1.35,-0.85,0,1)};
  switch(li){
   case 0:show('signA',off+1.25,-2.0,-0.12,1.15);break;
@@ -578,8 +578,8 @@ function literal(li,off,t,u){litHide();const eu=eio(u);
   case 12:mayor();show('signA',off-1.55,-2.3,0.15,0.9);break;
   case 13:mayor();show('signA',off-1.6,-2.2,0.2,0.9);show('signB',off+0.4,-2.6,-0.1,0.85);break;
   case 14:mayor();show('signB',off-1.45,-2.1,0.12,1.05);break;
-  case 15:show('van',off+Math.sin(u*6.28)*2.2,-4.9,Math.cos(u*6.28)>0?0:Math.PI,1);break;
-  case 16:show('van',off+1.45,-4.9,-0.35);place(guide,off-1.55,-0.8,0.4);idle(guide,t);face(guide,'confused');pointAt(guide,V(off+1.25,2.2,-2.2));show('signB',off-0.4,-2.5,0,0.9);break;
+  case 15:show('van',off+Math.sin(u*6.28)*1.6,-3.7,Math.cos(u*6.28)>0?0:Math.PI,1.18);break;
+  case 16:show('van',off+0.9,-3.7,-0.2,1.18);place(guide,off-1.55,-0.8,0.4);idle(guide,t);face(guide,'confused');pointAt(guide,V(off+1.25,2.2,-2.2));show('signB',off-0.4,-2.5,0,0.9);break;
   case 17:show('signB',off+1.45,-2.2,-0.12,1.1);show('notebook',off-0.2,-0.2,0.2,1,1.0);break;
   case 18:show('coins',off+1.2,-0.7,0,1.4,0.85);show('table',off+1.2,-0.9,0);queue();break;
   case 19:show('signA',off+0.75,-2.3,-0.15,0.95);show('notebook',off-1.4,-0.6,0.3,1.2,0.9);break;
