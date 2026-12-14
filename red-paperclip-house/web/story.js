@@ -117,10 +117,10 @@ export const flightCam = (tr, f) => {
     // set lama -> terbang menyamping melewati rumah/jalan/lingkungan (strip kota)
     // -> sejajar di depan set tujuan -> masuk lurus lewat sisi terbuka (pintu/
     // jendela depan), TIDAK menyusur dinding samping, TIDAK nembus atap/dinding.
-    const midX = (A.pos[0] + B.pos[0]) / 2, topY = Math.max(A.pos[1], B.pos[1]) + 12;
+    const midX = (A.pos[0] + B.pos[0]) / 2, topY = Math.max(A.pos[1], B.pos[1]) + 7.5; // rendah: rumah/karakter mengisi frame, dilarang tanah kosong (Kondo 03:47)
     const W = [A.pos,
       [A.pos[0], A.pos[1] + 5.5, Math.max(A.pos[2] + 7, 14)],
-      [midX, topY, 19],
+      [midX, topY, 16],
       [B.pos[0], B.pos[1] + 4.5, Math.max(B.pos[2] + 9, 14.5)],
       B.pos];
     // Catmull-Rom mulus lewat semua titik jalur

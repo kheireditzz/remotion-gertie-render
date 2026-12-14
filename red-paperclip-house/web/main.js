@@ -48,6 +48,23 @@ const scene = new THREE.Scene();
     const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 8), bulbMat);
     bulb.position.set(x + 6, 3.5, 6.9); scene.add(bulb);
   } }
+// Deretan rumah latar antar-set (z=-13): frame terbang selalu penuh rumah/
+// lingkungan, TIDAK PERNAH tanah/dinding kosong tanpa karakter/aksi.
+{ const wallCols = ['#e8dcc4', '#dcc7a8', '#e4d4b8', '#d8c4a4'];
+  const roofMat = new THREE.MeshStandardMaterial({ color: '#8e3b2e', roughness: 0.9 });
+  const winMat = new THREE.MeshStandardMaterial({ color: '#33404e', roughness: 0.3 });
+  for (let x = -30, i = 0; x <= 810; x += 24, i++) {
+    const h = 4.6 + ((i * 29) % 10) / 4, w = 9 + ((i * 17) % 4);
+    const wall = new THREE.Mesh(new THREE.BoxGeometry(w, h, 6),
+      new THREE.MeshStandardMaterial({ color: wallCols[i % 4], roughness: 0.95 }));
+    wall.position.set(x, h / 2, -13); wall.castShadow = true; wall.receiveShadow = true; scene.add(wall);
+    const roof = new THREE.Mesh(new THREE.ConeGeometry(w * 0.72, 2.2, 4), roofMat);
+    roof.position.set(x, h + 1.1, -13); roof.rotation.y = Math.PI / 4; roof.scale.z = 0.62; roof.castShadow = true; scene.add(roof);
+    for (let k = -1; k <= 1; k++) {
+      const win = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.4, 0.1), winMat);
+      win.position.set(x + k * w / 3.2, h * 0.55, -9.95); scene.add(win);
+    }
+  } }
 const camera = new THREE.PerspectiveCamera(42, W / H, 0.08, 900);
 const rx = (a) => a * Math.PI / 180;
 const grad = (() => { const d = new Uint8Array([90, 90, 90, 255, 255, 255, 255, 255]); const t = new THREE.DataTexture(d, 2, 1); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; })();
