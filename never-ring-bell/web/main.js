@@ -358,19 +358,19 @@ function bellTower(g, x, z, s = 1) {
 }
 let turtle = null;
 function giantTurtle(g) {
-  const t = grp(g, 1.5, 0, -9.0);
+  const t = grp(g, 0.5, 0, -8.0);
   // tempurung raksasa = "bukit" di belakang kota, pola segi enam
-  const shell = add(sph(10.5, 36, 22), pbr({ color: '#5c7a3a', roughness: 0.75 }), 0, -3.4, 0, t);
-  shell.scale.set(1.45, 0.78, 1.0);
+  const shell = add(sph(10.5, 36, 22), pbr({ color: '#5c7a3a', roughness: 0.75 }), 0, -1.6, 0, t);
+  shell.scale.set(1.5, 0.95, 1.0);
   const r = P.rng(312);
   for (let i = 0; i < 42; i++) { const a = r() * Math.PI * 2, rr = Math.sqrt(r()) * 0.88;
     const px = Math.cos(a) * rr * 13.5, pz = Math.sin(a) * rr * 8.6;
-    const py = -3.4 + Math.sqrt(Math.max(0, 1 - rr * rr)) * 8.1;
+    const py = -1.6 + Math.sqrt(Math.max(0, 1 - rr * rr)) * 9.9;
     const plate = add(cyl(1.15 + r() * 0.7, 1.3 + r() * 0.7, 0.35, 6),
       pbr({ color: i % 2 ? '#6e8f46' : '#4e6e34', roughness: 0.8 }), px, py, pz, t);
     plate.rotation.set(pz * 0.055, r() * 3, -px * 0.04); }
   // kepala raksasa di kanan, mata membuka saat reveal
-  const head = grp(t, 10.8, 1.4, 5.2);
+  const head = grp(t, -8.2, 1.2, 8.6); head.rotation.y = 0.55;
   const skull = add(sph(2.5, 28, 20), pbr({ color: '#7a9a52', roughness: 0.7 }), 0, 0, 0, head);
   skull.scale.set(1.25, 0.92, 1.0);
   const snout = add(sph(1.55, 22, 16), pbr({ color: '#8aa862', roughness: 0.7 }), 2.2, -0.55, 0.35, head);
@@ -387,7 +387,7 @@ function giantTurtle(g) {
   lid.scale.set(1.05, 0.95, 0.72);
   // kaki raksasa
   const legs = [];
-  for (const [lx, lz] of [[-10.5, 6.5], [10.5, 6.5], [-11.5, -5.5], [11.5, -5.5]]) {
+  for (const [lx, lz] of [[-9.5, 7.5], [9.5, 7.5], [-11.5, -5.5], [11.5, -5.5]]) {
     const leg = grp(t, lx, 0, lz);
     add(cyl(1.55, 1.95, 4.6, 16), pbr({ color: '#7a9a52', roughness: 0.75 }), 0, 0.6, 0, leg);
     const foot = add(sph(1.9, 18, 12), pbr({ color: '#6e8f46', roughness: 0.8 }), 0.5, -1.55, 0.3, leg);
