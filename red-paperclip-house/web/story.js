@@ -198,8 +198,8 @@ function castAt(S, f) {
     case 'yahk': kyle(-0.8, 0.2, { expr: 'grin', R: 'holdUp', L: 'point' });
       ex(11, 0.75, -0.15, { expr: 'smile', L: 'wave', R: 'hold', look: -0.4 });
       skep(1.95, -0.7, { expr: 'shock', L: 'mouth', s: 0.94 }); break;
-    case 'van': kyle(-1.3, 0.95, { expr: 'grin', R: gest(f, 'point', 'hold', 0.15), L: 'hip', look: 0.4 });
-      ex(4, 2.3, -0.1, { expr: 'smile', R: 'thumb', L: 'hang', look: -0.5 }); break;
+    case 'van': kyle(-1.1, 0.95, { expr: 'grin', R: gest(f, 'point', 'hold', 0.15), L: 'hip', look: 0.4 });
+      ex(4, 1.8, -0.1, { expr: 'smile', R: 'thumb', L: 'hang', look: -0.5 }); break;
     case 'studio': kyle(-0.7, 0.25, { expr: 'grin', R: 'holdUp', L: gest(f, 'hold', 'point', 0.2) });
       ex(9, 0.8, -0.25, { expr: 'smile', L: 'hold', R: 'thumb', look: -0.4 }); break;
     case 'record': skep(0.8, 0.3, { expr: 'shock', L: 'mouth', R: 'mouth', blink: 0 });
@@ -208,7 +208,7 @@ function castAt(S, f) {
       ex(11, 0.8, -0.2, { expr: 'smile', L: 'wave', R: 'hold', look: -0.4 });
       ex(0, 2.0, -0.9, { expr: 'grin', R: 'wave', s: 0.94 }); break;
     case 'stage': ex(5, 0.4, -1.7, { expr: 'grin', pose: 'stand', ground: 0.85, R: 'up', L: 'point', s: 1.05 });
-      kyle(-1.15, 0.5, { expr: 'shock', L: 'mouth', R: 'hang', look: 0.5 });
+      kyle(-0.85, 0.5, { expr: 'shock', L: 'mouth', R: 'hang', look: 0.5 });
       ex(7, 2.2, 1.5, { expr: 'laugh', L: 'up', R: 'up', bob: Math.abs(Math.sin(f * 0.3)) * 0.07 });
       ex(10, -2.5, 1.5, { expr: 'grin', R: 'wave', bob: Math.abs(Math.sin(f * 0.28 + 2)) * 0.07 }); break;
     case 'giantclip': kyle(0.15, -0.9, { expr: 'grin', ground: 0.85, R: 'up', L: 'up', bob: Math.abs(Math.sin(f * 0.2)) * 0.05 });
@@ -258,7 +258,7 @@ function castAt(S, f) {
     case 'elbow': skep(0.75, 2.1, { expr: 'smirk', L: gest(f, 'point', 'hold', 0.2), R: 'hip', look: -0.6, tilt: -4 });
       kyle(-0.6, 2.05, { expr: 'grin', R: 'holdUp', L: 'hip', look: 0.4 }); break;
     case 'callback': kyle(-0.48, 1.9, { expr: 'wink', R: 'holdUp', L: gest(f, 'hang', 'wave', 0.12), look: 0.1 });
-      skep(0.95, 1.5, { expr: 'laugh', L: 'up', R: 'up', s: 0.94, bob: Math.abs(Math.sin(f * 0.24)) * 0.06 }); break;
+      skep(0.8, 1.5, { expr: 'laugh', L: 'up', R: 'up', s: 0.94, bob: Math.abs(Math.sin(f * 0.24)) * 0.06 }); break;
     default: kyle(0, 0, { expr: 'grin', R: 'holdUp' });
   }
   return A;
