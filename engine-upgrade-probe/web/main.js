@@ -10,7 +10,7 @@ renderer.setPixelRatio(1); renderer.setSize(W, H, false);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.NoToneMapping; // ACES applied manually in ink pass (linear RT), exposure in GRADE
-const GRADE = { exposure: 1.32, acesMix: 0.62, warm: [1.045, 1.0, 0.94], bloom: 0.38, bloomThresh: 0.72, ao: 0.55, faceGlow: 0.4 };
+const GRADE = { exposure: 1.02, acesMix: 0.72, warm: [1.045, 1.0, 0.94], bloom: 0.32, bloomThresh: 0.72, ao: 0.55, faceGlow: 0.4 }; // probe1 luma 98-156 terlalu terang -> exposure turun
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(40, W / H, 0.08, 1500);
@@ -363,8 +363,8 @@ function applyLight(L, f) {
   skyU.top.value.set(L.skyTop); skyU.hor.value.set(L.skyHor); skyU.sunCol.value.set(L.sunDisc || '#000'); skyU.sunSize.value = L.sunSize || 0;
   inkU.sat.value = L.sat; inkU.gain.value.set(L.gain || '#ffffff'); inkU.lift.value.set(L.lift || '#000000');
   waterU.deep.value.set(L.waterDeep); waterU.shal.value.set(L.waterShal); waterU.glint.value.set(L.glint);
-  rim.color.set(L.rim || '#cfe4ff'); rim.intensity = L.rimI ?? 1.15;
-  bounce.color.set(L.bounce || '#ffd9b0'); bounce.intensity = L.bounceI ?? 0.55;
+  rim.color.set(L.rim || '#cfe4ff'); rim.intensity = L.rimI ?? 0.9;
+  bounce.color.set(L.bounce || '#ffd9b0'); bounce.intensity = L.bounceI ?? 0.4;
 }
 function placeSun(L, focus) {
   // sun direction from azimuth/elevation in world space
