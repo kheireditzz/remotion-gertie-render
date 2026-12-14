@@ -358,7 +358,7 @@ const setA=new THREE.Group();scene.add(setA);
 {forest(setA,'day');
  bigTree(setA,5.2,-6.2,0.95);bigTree(setA,-5.6,-6.8,0.85);
  drift(setA,1.4,-4.4,1.5);drift(setA,-3.4,-3.4,1.1);drift(setA,4.4,-2.8,0.9);
- manul(setA,0.55,0.14,-3.1,1.18,1.35,'ground');
+ manul(setA,-0.05,0.14,-3.2,1.08,1.35,'ground');
  pika(setA,-1.7,0.05,-3.1,1.5,-1.2);
  tracks(setA,2.6,-1.6,0.5);
  board('THICKEST COAT?!',-6.9,5.4,-4.2,0.18,0.9,setA,"PALLAS'S CAT");
