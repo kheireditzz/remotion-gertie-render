@@ -14,7 +14,7 @@ renderer.setPixelRatio(1); renderer.setSize(W, H, false);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.NoToneMapping;
-const GRADE = { exposure: 0.86, acesMix: 0.72, warm: [1.045, 1.0, 0.94], bloom: 0.32, bloomThresh: 0.72, ao: 0.55 };
+const GRADE = { exposure: 0.74, acesMix: 0.72, warm: [1.045, 1.0, 0.94], bloom: 0.32, bloomThresh: 0.72, ao: 0.55 };
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(42, W / H, 0.08, 900);
 const rx = (a) => a * Math.PI / 180;
@@ -886,7 +886,7 @@ swapHats('home', ['soup'], 'chef', '#ffffff', 'top', '#24222a', -0.8, 0.9, 0.45)
 swapHats('office', ['office','fired'], 'fedora', '#24222a', 'cap', '#d92b2b', -0.95, 0.75, 0.2);
 swapHats('clinic', ['clinic','machine','patient','result','rich2','rich3','lonely2','fine','wings'], 'cap', '#159a8c', 'crown', '#e8bc4e', -0.9, 0.85, 0.4);
 swapHats('clinicout', ['queue','queue2'], 'straw', '#e9c86f', 'fedora', '#7a5230', -1.6, 1.6, 0.6, 1.15);
-swapHats('mansion', ['rich','lonely'], 'crown', '#e8bc4e', 'top', '#24222a', -0.7, 1.3, 0.7, 1.2);
+swapHats('mansion', ['rich','lonely'], 'crown', '#e8bc4e', 'top', '#24222a', -0.25, 1.35, 0.7, 1.2);
 swapHats('sky', ['fly','laugh'], 'crown', '#e8bc4e', 'bonnet', '#f2a8c8', -0.8, 0.8, 0.5, 1.25);
 
 // ---------- benda di tangan (grip 3D menutup mitten) ----------
