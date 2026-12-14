@@ -91,11 +91,11 @@ function camRaw(S, f) {
 }
 // Transisi JALUR KAMERA BENAR (Kondo 15 Des 02:25 burik + 02:31 jalur benar):
 // AKAR burik lama: lerp fisik 60 unit/15 frame menatap tanah -> frame kosong.
-// Sekarang kamera TERBANG kontinu 30 frame (15 sebelum + 15 sesudah batas shot):
+// Sekarang kamera TERBANG kontinu 40 frame (20 sebelum + 20 sesudah batas shot):
 // naik + mundur ke sisi terbuka (pintu/jendela depan set interior, bukan nembus
 // dinding samping/atap), arc tinggi di atas kota menatap tujuan, turun masuk lewat
 // sisi terbuka ke framing shot berikut. No teleport, no nembus dinding, no burik.
-export const TRANS = 30;
+export const TRANS = 40; // 1,33 dtk: flight pelan elegan ala film (Kondo 02:57 jangan terlalu cepat)
 export const transAt = (f) => {
   for (let i = 1; i < SHOTS.length; i++) {
     const S = SHOTS[i];
