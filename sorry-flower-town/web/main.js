@@ -394,7 +394,7 @@ function buildShopfront() {
 }
 function buildShopin() {
   const g = setGroup('shopin');
-  interior(g, texM(P.plaster(81, 330), 3, 2, '#f6dce8'), M.plank);
+  interior(g, texM(P.plaster(81, 36), 3, 2, '#f2e4d4'), M.plank);
   sign(g, ['SORRY FLOWERS'], 4.8, 0.9, 0, 5.35, -4.4, { bg: '#b8285c', fg: '#ffffff', border: '#ffffff' });
   sign(g, ['EXPRESS REMORSE'], 3.2, 0.68, -4.3, 3.9, -4.4, { bg: '#fdfaf2', fg: '#b8285c', border: '#b8285c' });
   sign(g, ['MEAN IT!'], 2.6, 0.68, 4.35, 3.9, -4.4, { bg: '#24222a', fg: '#ffd94e', border: '#ffd94e' });

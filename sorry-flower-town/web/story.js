@@ -15,7 +15,7 @@ const blinkAt = (f, seed) => { const per = 41 + (seed * 17) % 29, ph = (f + seed
 export const LIGHTS = {
   day:    { az: 135, el: 48, sky: '#c4d6f2', ground: '#8a8262', hemi: 0.98, sun: '#fff1dc', sunI: 2.2, fog: '#cadcf0', fogNear: 55, fogFar: 420, skyTop: '#3f80d4', skyHor: '#c3daf2', sat: 1.12, vig: 0.27, shadowExt: 15, rimI: 1.15, bounceI: 0.4 },
   golden: { az: 25, el: 20, sky: '#b8a8d8', ground: '#7a5c48', hemi: 0.92, sun: '#ffb46c', sunI: 2.45, fog: '#f0c49c', fogNear: 50, fogFar: 400, skyTop: '#6f7fc0', skyHor: '#ffc98e', sunDisc: '#fff0c8', sunSize: 0.0035, sat: 1.14, vig: 0.3, shadowExt: 15, rimI: 1.25, bounceI: 0.45 },
-  indoor: { az: 120, el: 55, sky: '#ffe6c4', ground: '#8a6a4e', hemi: 1.02, sun: '#ffe2b8', sunI: 1.95, fog: '#e8d8bc', fogNear: 30, fogFar: 220, skyTop: '#8a6a4e', skyHor: '#e8d0a8', sat: 1.1, vig: 0.32, shadowExt: 11, rimI: 0.95, bounceI: 0.55 },
+  indoor: { az: 120, el: 55, sky: '#ffe6c4', ground: '#8a6a4e', hemi: 0.92, sun: '#ffe2b8', sunI: 1.8, fog: '#e8d8bc', fogNear: 30, fogFar: 220, skyTop: '#8a6a4e', skyHor: '#e8d0a8', sat: 1.1, vig: 0.32, shadowExt: 11, rimI: 0.95, bounceI: 0.55 },
   dusk:   { az: 200, el: 30, sky: '#a89ac8', ground: '#6e5c68', hemi: 0.95, sun: '#ffd0e0', sunI: 1.85, fog: '#9a8ab8', fogNear: 40, fogFar: 320, skyTop: '#4c4a8a', skyHor: '#e8b4c8', sat: 1.05, vig: 0.32, shadowExt: 14, rimI: 1.35, rim: '#ff9ad5', bounceI: 0.4, bounce: '#ff8a5c' },
 };
 export const lightFor = (S) => ({ ...LIGHTS[S.light] });
@@ -128,7 +128,7 @@ function castAt(S, f) {
         bob: Math.abs(Math.sin(f * 0.24 + i * 1.3)) * 0.05 }); };
   switch (S.id) {
     case 'hook': hero(-0.38, 0.75, { expr: 'shock', R: 'holdUp', L: 'mouth', look: 0.2, blink: 0 });
-      skep(0.72, 0.25, { expr: 'shock', L: 'mouth', R: 'point', s: 0.9, look: -0.5 }); break;
+      skep(0.58, 0.25, { expr: 'shock', L: 'mouth', R: 'point', s: 0.9, look: -0.5 }); break;
     case 'rudest': skep(0.55, 0.2, { expr: 'stern', L: gest(f, 'point', 'hang', 0.18), R: 'hip', tilt: -4 });
       hero(-0.95, -0.35, { expr: 'smirk', L: 'cross', R: 'cross', s: 0.95, look: 0.6 }); break;
     case 'because': hero(-0.65, 0.3, { expr: 'grin', R: 'holdUp', L: gest(f, 'hang', 'point', 0.14), look: 0.3 });
@@ -189,7 +189,7 @@ function castAt(S, f) {
     case 'shade': hero(-0.75, 0.45, { expr: 'grin', R: 'holdUp', L: 'wave' });
       skep(0.85, 0.2, { expr: 'stern', L: 'cross', R: 'point', look: -0.4 }); crowd(4, -1.5); break;
     case 'callback': hero(-0.4, 0.7, { expr: 'wink', R: 'holdUp', L: gest(f, 'hang', 'wave', 0.12), look: 0.1 });
-      skep(0.7, 0.3, { expr: 'laugh', L: 'up', R: 'up', s: 0.92, bob: Math.abs(Math.sin(f * 0.24)) * 0.06 }); break;
+      skep(0.58, 0.3, { expr: 'laugh', L: 'up', R: 'up', s: 0.92, bob: Math.abs(Math.sin(f * 0.24)) * 0.06 }); break;
     default: hero(0, 0, { expr: 'grin', R: 'holdUp' });
   }
   return A;
