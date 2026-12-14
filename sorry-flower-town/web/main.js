@@ -14,7 +14,7 @@ renderer.setPixelRatio(1); renderer.setSize(W, H, false);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.NoToneMapping;
-const GRADE = { exposure: 0.94, acesMix: 0.72, warm: [1.045, 1.0, 0.94], bloom: 0.32, bloomThresh: 0.72, ao: 0.55 };
+const GRADE = { exposure: 0.88, acesMix: 0.72, warm: [1.045, 1.0, 0.94], bloom: 0.32, bloomThresh: 0.72, ao: 0.55 };
 const scene = new THREE.Scene();
 { const gnd = new THREE.Mesh(new THREE.PlaneGeometry(1100, 90), new THREE.MeshStandardMaterial({ color: '#7fae56', roughness: 1 }));
   gnd.rotation.x = -Math.PI / 2; gnd.position.set(390, -0.03, 0); gnd.receiveShadow = true; scene.add(gnd); }
@@ -333,10 +333,10 @@ function shopBuilding(g, x, z, w, h, wallCol, signLines, signBg, awnCol, opts = 
   const awn = grp(b, -w * 0.08, 2.62, 0.55); awn.rotation.x = 0.42;
   for (let i = 0; i < 8; i++) add(box(w * 0.86 / 8, 0.05, 1.25),
     toon({ color: i % 2 ? '#fdfaf2' : awnCol }), -w * 0.43 + (i + 0.5) * w * 0.86 / 8, 0, 0, awn);
-  sign(b, signLines, Math.min(w * 0.92, 5.6), 0.85, 0, h - 0.55, 0.08, { bg: signBg, fg: '#ffffff', border: '#ffffff' });
+  sign(b, signLines, Math.min(w * 0.92, 5.6), 0.8, 0, 3.42, 0.08, { bg: signBg, fg: '#ffffff', border: '#ffffff' });
   for (const wx of [-w * 0.3, w * 0.05, w * 0.34]) {
-    add(box(0.85, 1.1, 0.08), M.woodD, wx, h - 1.85, 0.03, b, { cast: false });
-    add(box(0.68, 0.94, 0.05), emissive('#ffe2a8', 0.8), wx, h - 1.85, 0.06, b, { cast: false }); }
+    add(box(0.85, 1.1, 0.08), M.woodD, wx, h - 1.15, 0.03, b, { cast: false });
+    add(box(0.68, 0.94, 0.05), emissive('#ffe2a8', 0.8), wx, h - 1.15, 0.06, b, { cast: false }); }
   return b;
 }
 function townBase(g, seed, signText) {
@@ -455,7 +455,7 @@ function buildMarket() {
   for (const lx of [-0.3, 0.3]) for (const lz of [-0.16, 0.16])
     add(cyl(0.055, 0.065, 0.42, 8), toon({ color: '#b8895a' }), lx, 0.21, lz, dog);
   const tail = add(cyl(0.04, 0.06, 0.5, 8), toon({ color: '#c89a62' }), -0.52, 0.62, 0, dog); tail.rotation.z = 0.8;
-  anim((W2, f) => { tail.rotation.x = Math.sin(f * 0.35) * 0.45; dog.position.y = Math.abs(Math.sin(f * 0.16)) * 0.03; });
+  anim((W2, f) => { tail.rotation.x = Math.sin(f * 0.35) * 0.45; dog.position.y = Math.abs(Math.sin(f * 0.16)) * 0.03; dog.visible = W2.shot === 'dogcat'; });
   const df = flowerHead('#e2453c', 0.7); df.position.set(0.72, 0.42, 0.12); df.rotation.z = -0.7; dog.add(df);
   const cat = grp(g, 0.75, 0, 1.75); cat.rotation.y = -0.8;
   const cb = add(sph(0.26, 16, 12), toon({ color: '#5c5c6e' }), 0, 0.34, 0, cat); cb.scale.set(1.3, 0.85, 0.8);
@@ -465,19 +465,19 @@ function buildMarket() {
   for (const lx of [-0.22, 0.22]) for (const lz of [-0.12, 0.12])
     add(cyl(0.042, 0.05, 0.34, 8), toon({ color: '#4e4e5e' }), lx, 0.17, lz, cat);
   const ctail = add(cyl(0.032, 0.045, 0.62, 8), toon({ color: '#5c5c6e' }), -0.42, 0.55, 0, cat); ctail.rotation.z = 0.55;
-  anim((W2, f) => { ctail.rotation.x = Math.sin(f * 0.22 + 2) * 0.4; });
+  anim((W2, f) => { ctail.rotation.x = Math.sin(f * 0.22 + 2) * 0.4; cat.visible = W2.shot === 'dogcat'; });
   flowerBeds(g, 331);
 }
 function buildWedding() {
   const g = setGroup('wedding'); townBase(g, 340, null);
   const arch = grp(g, 0, 0, -2.6);
-  for (const sx of [-1, 1]) { add(cyl(0.09, 0.11, 3.6, 10), M.white, sx * 1.85, 1.8, 0, arch);
+  for (const sx of [-1, 1]) { add(cyl(0.09, 0.11, 2.9, 10), M.white, sx * 1.85, 1.45, 0, arch);
     for (let i = 0; i < 5; i++) { const f = flowerHead(PETALS[i % 6], 0.8);
-      f.position.set(sx * 1.85 + (i % 2 ? 0.16 : -0.16), 0.7 + i * 0.68, 0.14); arch.add(f); } }
-  const top = add(new THREE.TorusGeometry(1.85, 0.09, 10, 32, Math.PI), M.white, 0, 3.6, 0, arch);
+      f.position.set(sx * 1.85 + (i % 2 ? 0.16 : -0.16), 0.55 + i * 0.55, 0.14); arch.add(f); } }
+  const top = add(new THREE.TorusGeometry(1.85, 0.09, 10, 32, Math.PI), M.white, 0, 2.9, 0, arch);
   for (let i = 0; i < 9; i++) { const a = i / 8 * Math.PI;
     const f = flowerHead(PETALS[i % 6], 0.85);
-    f.position.set(Math.cos(a) * 1.85, 3.6 + Math.sin(a) * 1.85, 0.14); arch.add(f); }
+    f.position.set(Math.cos(a) * 1.85, 2.9 + Math.sin(a) * 1.85, 0.14); arch.add(f); }
   sign(g, ['40 SORRIES', 'BEFORE NOON'], 3.6, 1.25, 0, 6.1, -3.4, { bg: '#fdfaf2', fg: '#b8285c', border: '#b8285c' });
   for (const rx of [-2.6, 2.6]) for (let i = 0; i < 3; i++) chair(g, rx, -0.6 + i * 1.05, rx < 0 ? 0.35 : -0.35, M.white);
   bucket(g, -3.4, 0.9, ['#ffffff', '#e86a9a']); bucket(g, 3.5, 0.9, ['#ffffff', '#f2c14e']);
@@ -563,7 +563,7 @@ function buildSquare() {
 buildStreet(); buildShopfront(); buildShopin(); buildMarket(); buildWedding(); buildFountain(); buildRival(); buildSquare();
 // ---------- benda di tangan ----------
 const HELD_PROPS = {
-  bouquet: () => bouquet(5), flower: () => flowerHead('#e2453c', 1.25),
+  bouquet: () => { const b = bouquet(5); b.scale.setScalar(0.88); return b; }, flower: () => flowerHead('#e2453c', 1.25),
   rose: () => flowerHead('#c22e5c', 1.3), thorn: () => bouquet(5, true),
   coin: () => coinProp(),
 };
@@ -575,7 +575,7 @@ function placeHeld(obj, info, f) {
   const toCam = new THREE.Vector3(Math.sin(yaw), 0, Math.cos(yaw));
   const s = info.s || 1;
   obj.position.set(info.x, info.ground, info.z)
-    .addScaledVector(right, info.side * (info.hx + 0.06) * s)
+    .addScaledVector(right, info.side * (info.hx + 0.14) * s)
     .addScaledVector(toCam, 0.2 * s);
   obj.position.y += info.hy * s + Math.abs(Math.sin(f * 0.09)) * 0.018;
   obj.rotation.set(0, yaw, Math.sin(f * 0.05) * 0.07);
