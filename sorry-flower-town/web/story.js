@@ -69,19 +69,13 @@ function camRaw(S, f) {
 }
 export const camAt = (f) => {
   const S = shotAt(f), i = SHOTS.indexOf(S), c = camRaw(S, f);
-  const TRANS = 12;
+  const TRANS = 16; // QA perketat 15Des: whip-orbit pelan di tempat set baru, tanpa terbang ruang kosong/nembus dinding
   if (i > 0 && f - S.a < TRANS) {
-    const p = camRaw(SHOTS[i - 1], SHOTS[i - 1].b), t = smooth((f - S.a + 1) / TRANS);
-    const arcPos = lerp3(p.pos, c.pos, t);
-    const dist = Math.hypot(p.pos[0] - c.pos[0], p.pos[2] - c.pos[2]);
-    arcPos[1] += Math.sin(t * Math.PI) * Math.min(11, dist * 0.16);
-    const arcLook = lerp3(p.look, c.look, t);
-    const w = Math.pow(Math.sin(t * Math.PI), 0.7) * Math.min(1, dist / 40);
-    arcLook[0] = arcLook[0] * (1 - w) + arcPos[0] * w; arcLook[1] = arcLook[1] * (1 - w);
-    arcLook[2] = arcLook[2] * (1 - w) + (arcPos[2] + 3) * w;
-    return { pos: arcPos, look: arcLook,
-      fov: lerp(p.fov, c.fov, t) + Math.sin(t * Math.PI) * 16, roll: lerp(p.roll, c.roll, t) + Math.sin(t * Math.PI) * 5,
-      shadowAt: lerp3(p.shadowAt, c.shadowAt, t), whip: Math.sin(t * Math.PI) };
+    const prev = SHOTS[i - 1], p = camRaw(prev, prev.b), pF = focusOf(prev), F = focusOf(S), t = smooth((f - S.a + 1) / TRANS);
+    const relPrev = p.pos.map((v, j) => v - pF[j]), relCur = c.pos.map((v, j) => v - F[j]);
+    const pos = lerp3(relPrev, relCur, t).map((v, j) => v + F[j]);
+    return { pos, look: c.look, fov: lerp(p.fov, c.fov, t) + Math.sin(t * Math.PI) * 6,
+      roll: lerp(p.roll, c.roll, t) + Math.sin(t * Math.PI) * 3, shadowAt: F, whip: Math.sin(t * Math.PI) };
   }
   return c;
 };
