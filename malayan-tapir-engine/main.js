@@ -137,6 +137,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 
+
 // ===== Video 269 sets ref ref-photos/: tapir Malaya profil hitam depan + saddle pucat 2/3 belakang,
 // belalai pendek fleksibel melengkung, telinga tepi putih, kuku 4 depan 3 belakang, anak semangka =====
 const texGrassW=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#527a3c';g.fillRect(0,0,w,h);
@@ -230,8 +231,8 @@ function tapir(parent,x,z,s=1,ry=0,mode='stand',y=0){
  const jaw=sph(0.3,calf?MM.calfD:MM.black2,0,-0.3,0.3,headG);jaw.scale.set(0.62,0.55,1.1);
  // ears: small round, white rim
  for(const sd of[-1,1]){
-  const rim=sph(0.14,MM.white,sd*0.24,0.42,-0.18,headG);rim.scale.set(0.55,1,0.85);
-  const ear=sph(0.115,calf?MM.calfD:MM.black,sd*0.27,0.42,-0.16,headG);ear.scale.set(0.45,0.95,0.8);
+  const rim=sph(0.112,MM.white,sd*0.23,0.4,-0.2,headG);rim.scale.set(0.5,0.95,0.8);
+  const ear=sph(0.1,calf?MM.calfD:MM.black,sd*0.26,0.4,-0.17,headG);ear.scale.set(0.42,0.9,0.75);
   // small dark eye + highlight
   sph(0.045,MM.eye,sd*0.27,0.1,0.34,headG);
   const hi=sph(0.016,MM.white,sd*0.3,0.14,0.37,headG);hi.castShadow=false;
@@ -250,9 +251,9 @@ function tapir(parent,x,z,s=1,ry=0,mode='stand',y=0){
   for(let i=0;i<7;i++){const lf=sph(0.16,[MM.leaf,MM.leaf2,MM.leaf3][i%3],0.72+i*0.09,-0.12+i*0.07,1.22+((i*29)%3)*0.08,headG);
    lf.scale.set(1.25,0.28,0.7);lf.rotation.set(0.3,i*0.8,0.4)}
  }else{
-  limbTube(headG,[[0,-0.05,0.55],[0,-0.38,0.78],[0,-0.68,0.8],[0,-0.88,0.66]],0.13,pMat);
-  sph(0.135,pMat,0,-0.9,0.63,headG).scale.set(0.9,0.75,0.9);
-  for(const sd of[-1,1]){const n=sph(0.033,MM.eye,sd*0.055,-0.98,0.62,headG);n.castShadow=false}
+  limbTube(headG,[[0,-0.05,0.55],[0,-0.32,0.76],[0,-0.56,0.78],[0,-0.72,0.64]],0.13,pMat);
+  sph(0.135,pMat,0,-0.74,0.61,headG).scale.set(0.9,0.75,0.9);
+  for(const sd of[-1,1]){const n=sph(0.033,MM.eye,sd*0.055,-0.82,0.6,headG);n.castShadow=false}
  }
  if(swim){
   // ripples around body
@@ -322,7 +323,7 @@ function forest(parent,kind='day'){
 // SET A x0 riverbank hook: tapir berenang profil belalai snorkel tegak
 const setA=new THREE.Group();scene.add(setA);
 {forest(setA,'river');
- tapir(setA,1.7,-4.9,1.25,-1.25,'swim',0.05);
+ tapir(setA,2.05,-4.15,1.38,-1.25,'swim',0.05);
  tapir(setA,-5.4,-7.6,1.0,1.15,'stand',0);
  tapir(setA,6.4,-8.0,0.85,-1.1,'browse',0);
  board('SNORKEL NOSE?!',-6.9,5.4,-4.2,0.18,0.95,setA,'MALAYAN TAPIR');
@@ -465,7 +466,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(off===120||off===80||li%4===1){place(guide,off+(li%8<4?-3.4:3.4),0.25,li%8<4?0.45:-0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}
   else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   if(li===30||li===33||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
-  if(li===0){place(maya,-0.32,2.35,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.6,1.15,-4.6));panel.visible=false;camHero(t,li,V(0.05,1.0,7.2),V(0.1,1.08,6.5),V(0.35,1.35,-2.6),V(0.4,1.4,-2.8))}
+  if(li===0){place(maya,-0.72,3.05,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.6,1.15,-4.6));panel.visible=false;camHero(t,li,V(0.05,1.0,7.2),V(0.1,1.08,6.5),V(0.35,1.35,-2.6),V(0.4,1.4,-2.8))}
   else if(li===21){camCrane(t,li,V(off-2.2,5.2,7.2),V(off-1.2,4.2,5.2),V(off+0.9,1.2,-4.6),V(off+1.1,1.3,-4.9))}
   else if(li===15){camSnap(t,li,V(off-5.7,2.9,4.7),V(off-5.2,2.6,3.9),V(off-1.9,0.8,-3.9),V(off-1.85,0.85,-4.0))}
   else if(excursion)camSnap(t,li,V(off-mx*0.6,1.9,3.4),V(off-mx*0.9,1.7,2.6),V(off-mx*2.2,1.3,-3.6),V(off-mx*2.3,1.25,-3.8));
