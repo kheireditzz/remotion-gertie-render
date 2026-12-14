@@ -1,0 +1,26 @@
+name: Probe MF03 Lemon Stills
+on:
+  workflow_dispatch:
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: mf03-lemon-engine/package-lock.json
+      - name: Install + stills
+        working-directory: mf03-lemon-engine
+        run: |
+          npm ci --no-audit --no-fund
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1200 node render.cjs out/still.mp4 540 960 30 1.11 4.01 7.09 10.58 13.79 16.24 18.58 21.15 23.91 26.41 28.77 31.42 34.01 36.58 39.33 42.09 44.72 47.35 50.07 52.76 55.51 58.2 60.7 63.14 65.74 68.24 70.85 73.69 76.48 79.16 82.19 85.07 87.57 89.99
+          ls -lh out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mf03-lemon-stills
+          path: mf03-lemon-engine/out/still-*.jpg
+          retention-days: 2
