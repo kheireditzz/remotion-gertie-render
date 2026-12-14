@@ -10,13 +10,20 @@ export const WORDS = [["hero", 0.0, 0.128], ["hero", 0.128, 0.577], ["hero", 0.5
 const talkAt=(who,f)=>{const t=f/FPS;for(const w of WORDS){if(w[0]!==who)continue;if(t>=w[1]&&t<=w[2])return ((t-w[1])*9)%1<0.55?1:0.25;if(w[1]>t)break;}return 0;};
 const blinkAt=(f,seed)=>{const per=41+(seed*17)%29,ph=(f+seed*13)%per;return ph<3?1:0;};
 export const LIGHTS={
- day:{az:135,el:48,sky:'#c4d6f2',ground:'#5c6a42',hemi:1.02,sun:'#fff1dc',sunI:2.25,fog:'#cadcf0',fogNear:55,fogFar:420,skyTop:'#3f80d4',skyHor:'#c3daf2',sat:1.12,vig:0.27,shadowExt:15,rimI:1.15,bounceI:0.42},
+ day:{az:135,el:48,sky:'#a9c2e2',ground:'#4c5a36',hemi:0.92,sun:'#ffe8c8',sunI:2.0,fog:'#a3bcd6',fogNear:55,fogFar:420,skyTop:'#356fae',skyHor:'#97b8da',sat:1.12,vig:0.27,shadowExt:15,rimI:1.15,bounceI:0.42},
  forest:{az:110,el:42,sky:'#bfe0c8',ground:'#3e5230',hemi:1.05,sun:'#ffe9b8',sunI:2.3,fog:'#b8d8bc',fogNear:45,fogFar:380,skyTop:'#4a90c8',skyHor:'#d8ecc8',sat:1.14,vig:0.3,shadowExt:14,rimI:1.25,bounceI:0.45},
- golden:{az:25,el:22,sky:'#b8a8d8',ground:'#5c4a34',hemi:0.98,sun:'#ffb46c',sunI:2.45,fog:'#f0c49c',fogNear:50,fogFar:400,skyTop:'#6f7fc0',skyHor:'#ffc98e',sunDisc:'#fff0c8',sunSize:0.0035,sat:1.12,vig:0.3,shadowExt:15,rimI:1.25,bounceI:0.45},
- indoor:{az:120,el:55,sky:'#ffe6c4',ground:'#6a5a42',hemi:0.9,sun:'#ffe2b8',sunI:1.65,fog:'#e8d8bc',fogNear:30,fogFar:220,skyTop:'#8a6a4e',skyHor:'#e8d0a8',sat:1.08,vig:0.32,shadowExt:11,rimI:0.95,bounceI:0.55},
+ golden:{az:25,el:22,sky:'#9d8fc2',ground:'#4e3e2a',hemi:0.9,sun:'#f2a35e',sunI:2.15,fog:'#d3a276',fogNear:50,fogFar:400,skyTop:'#5d6ca8',skyHor:'#e2a468',sunDisc:'#fff0c8',sunSize:0.0035,sat:1.12,vig:0.3,shadowExt:15,rimI:1.25,bounceI:0.45},
+ indoor:{az:120,el:55,sky:'#e2c49c',ground:'#584a36',hemi:0.84,sun:'#f2d2a0',sunI:1.45,fog:'#c3ab84',fogNear:30,fogFar:220,skyTop:'#75573e',skyHor:'#c8a878',sat:1.08,vig:0.32,shadowExt:11,rimI:0.95,bounceI:0.55},
  night:{az:200,el:40,sky:'#7a8ac8',ground:'#2e3a34',hemi:1.12,sun:'#b8c8ff',sunI:1.95,fog:'#4a5a8a',fogNear:38,fogFar:320,skyTop:'#243060',skyHor:'#6a7ab8',sat:1.16,vig:0.3,shadowExt:14,rimI:1.35,rim:'#9ad5ff',bounceI:0.4,bounce:'#ffb46c'},
 };
-export const lightFor=S=>({...LIGHTS[S.light]});
+const hexRgb=h=>{const n=parseInt(h.slice(1),16);return[n>>16&255,n>>8&255,n&255];};
+const rgbHex=c=>'#'+c.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
+export const lightFor=(S,f)=>{const cur={...LIGHTS[S.light]};const i=SHOTS.indexOf(S);
+ if(f===undefined||i<=0||f-S.a>=14)return cur;const prev=LIGHTS[SHOTS[i-1].light],t=smooth((f-S.a+1)/14);
+ for(const k of Object.keys(cur)){const a=prev[k],b2=cur[k];
+  if(typeof a==='number'&&typeof b2==='number')cur[k]=lerp(a,b2,t);
+  else if(typeof a==='string'&&a[0]==='#'&&typeof b2==='string'&&b2[0]==='#')cur[k]=rgbHex(hexRgb(a).map((v,j)=>lerp(v,hexRgb(b2)[j],t)));}
+ return cur;}; // repair307: cahaya menyatu 14 frame, bukan switch mendadak
 const SH=(id,a,b,set,light,focus,cam,extra={})=>({id,a:Math.round(a*FPS),b:Math.round(b*FPS)-1,set,light,focus,cam,...extra});
 // 37 shot = 37 baris, median ~2,37 dtk, 9 sub-lokasi, sudut berganti tiap shot
 export const SHOTS=[
@@ -66,13 +73,12 @@ function camRaw(S,f){const t=smooth(clamp((f-S.a)/Math.max(1,S.b-S.a)));const F=
  return{pos:[F[0]+Math.sin(ang)*r+drift,h+bob,F[2]+Math.cos(ang)*r],
   look:[F[0]+Math.sin(f*0.013)*0.04,F[1]+Math.sin(f*0.019)*0.02,F[2]],
   fov:lerp(c.fov[0],c.fov[1],t),roll:lerp((c.roll||[0,0])[0],(c.roll||[0,0])[1],t)+Math.sin(f*0.015)*0.7,shadowAt:F};}
-export const camAt=f=>{const S=shotAt(f),i=SHOTS.indexOf(S),c=camRaw(S,f);const TRANS=12;
- if(i>0&&f-S.a<TRANS){const p=camRaw(SHOTS[i-1],SHOTS[i-1].b),t=smooth((f-S.a+1)/TRANS);
-  const arcPos=lerp3(p.pos,c.pos,t);arcPos[1]+=Math.sin(t*Math.PI)*2.8;
-  const arcLook=lerp3(p.look,c.look,t);const w=Math.pow(Math.sin(t*Math.PI),0.7)*0.35;
-  arcLook[0]=arcLook[0]*(1-w)+arcPos[0]*w;arcLook[1]=arcLook[1]*(1-w);arcLook[2]=arcLook[2]*(1-w)+(arcPos[2]+3)*w;
-  return{pos:arcPos,look:arcLook,fov:lerp(p.fov,c.fov,t)+Math.sin(t*Math.PI)*14,roll:lerp(p.roll,c.roll,t)+Math.sin(t*Math.PI)*4,shadowAt:lerp3(p.shadowAt,c.shadowAt,t),whip:Math.sin(t*Math.PI)};}
- return c;};
+export const camAt=f=>{const S=shotAt(f),i=SHOTS.indexOf(S),c=camRaw(S,f);const TRANS=14;
+ if(i>0&&f-S.a<TRANS){const prev=SHOTS[i-1],p=camRaw(prev,prev.b),pF=focusOf(prev),F=focusOf(S),t=smooth((f-S.a+1)/TRANS);
+  const relPrev=p.pos.map((v,j)=>v-pF[j]),relCur=c.pos.map((v,j)=>v-F[j]);
+  const pos=lerp3(relPrev,relCur,t).map((v,j)=>v+F[j]); // whip-orbit di tempat, set baru terlihat penuh
+  return{pos,look:c.look,fov:lerp(p.fov,c.fov,t)+Math.sin(t*Math.PI)*6,roll:lerp(p.roll,c.roll,t)+Math.sin(t*Math.PI)*3,shadowAt:F,whip:Math.sin(t*Math.PI)};}
+ return c;}; // repair307: tanpa terbang melintasi ruang kosong antar-set (spike uap/sky putih)
 export const dofAt=f=>{const S=shotAt(f),C=camAt(f),F=focusOf(S);
  return{focus:Math.hypot(C.pos[0]-F[0],C.pos[1]-F[1],C.pos[2]-F[2]),cinf:C.whip?0:(S.dof??5),near:1};};
 export const worldAt=f=>{const S=shotAt(f);return{shot:S.id,set:S.set,t:f/FPS,lt:(f-S.a)/FPS,k:clamp((f-S.a)/Math.max(1,S.b-S.a))};};

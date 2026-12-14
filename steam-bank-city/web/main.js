@@ -14,7 +14,7 @@ renderer.setPixelRatio(1); renderer.setSize(W, H, false);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.NoToneMapping;
-const GRADE = { exposure: 1.22, acesMix: 0.72, warm: [1.045, 1.0, 0.94], bloom: 0.32, bloomThresh: 0.72, ao: 0.42 };
+const GRADE = { exposure: 1.04, acesMix: 0.78, warm: [1.045, 1.0, 0.94], bloom: 0.16, bloomThresh: 0.82, ao: 0.46 }; // repair307: luma median 135.9->target 115-125
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(42, W / H, 0.08, 900);
 const rx = (a) => a * Math.PI / 180;
@@ -36,9 +36,9 @@ const M = {
   redMetal: pbr({ color: '#d92b2b', roughness: 0.3, metalness: 0.45, envMapIntensity: 1.1 }),
   window: pbr({ color: '#33404e', roughness: 0.12, metalness: 0.35, envMapIntensity: 1.4 }),
   glass: pbr({ color: '#cfe8f8', roughness: 0.06, metalness: 0.1, transparent: true, opacity: 0.32, envMapIntensity: 1.6 }),
-  white: toon({ color: '#f6f2ea' }), cream: toon({ color: '#f2e2c4' }), black: toon({ color: '#24222a' }),
+  white: toon({ color: '#d9d0be' }), cream: toon({ color: '#d8c096' }), black: toon({ color: '#24222a' }),
   red: toon({ color: '#c22e2e' }), darkRed: toon({ color: '#8e2222' }), teal: toon({ color: '#159a8c' }),
-  wood: toon({ color: '#8a6238' }), woodD: toon({ color: '#5a3d22' }), paper: toon({ color: '#fdfaf2' }),
+  wood: toon({ color: '#8a6238' }), woodD: toon({ color: '#5a3d22' }), paper: toon({ color: '#e2d4b4' }),
 };
 const emissive = (c, i = 1) => new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(i) });
 const ndMat = new THREE.ShaderMaterial({
@@ -61,7 +61,7 @@ const tbox = (w, h, d, t = 2) => { const g = box(w, h, d), uv = g.attributes.uv;
   return g; };
 const grp = (parent, x = 0, y = 0, z = 0, ry = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = ry; parent.add(g); return g; };
 const ANIM = []; const anim = (fn) => ANIM.push(fn);
-function textTex(lines, { w = 512, h = 256, bg = '#fdfaf2', fg = '#24222a', border = '#24222a' } = {}) {
+function textTex(lines, { w = 512, h = 256, bg = '#e6d9bc', fg = '#24222a', border = '#24222a' } = {}) {
   const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
   g.fillStyle = bg; g.fillRect(0, 0, w, h);
   if (border) { g.strokeStyle = border; g.lineWidth = 14; g.strokeRect(8, 8, w - 16, h - 16); }
@@ -101,7 +101,7 @@ const clouds = [];
   for (let i = 0; i < 16; i++) {
     const c = document.createElement('canvas'); c.width = 600; c.height = 400; const pen = new T.Pen(c.getContext('2d')); pen.ol = 0;
     pen.g.translate(300, 200); pen.g.scale(1.4, 1.2); pen.g.translate(-300, -200); T.fxCloud(pen, i + 1);
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 0.667), new THREE.MeshBasicMaterial({ map: P.tex(c), transparent: true, fog: false, depthWrite: false }));
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 0.667), new THREE.MeshBasicMaterial({ map: P.tex(c), color: '#aebfd2', transparent: true, opacity: 0.55, fog: false, depthWrite: false }));
     const a = r() * Math.PI * 2, d = 380 + r() * 160; m.position.set(390 + Math.cos(a) * d, 90 + r() * 90, Math.sin(a) * d); m.scale.setScalar(110 + r() * 90);
     m.userData.ndSkip = true; m.renderOrder = -1; scene.add(m); clouds.push(m); } }
 
@@ -266,7 +266,7 @@ function forestBase(name,seed,signLines){
  for(let i=0;i<70;i++){const lf=add(sph(0.20,8,5),toon({color:['#a8642e','#7a4a22','#c8863a','#5c7a34'][i%4]}),(r()-0.5)*17,0.035,-3.5+r()*8,g,{cast:false});lf.scale.set(1.6,0.14,0.9);lf.rotation.y=r()*3;}
  // foreground fronds (parallax)
  fern(g,-4.6,4.6,1.5,seed+99);fern(g,4.8,4.9,1.35,seed+101);
- if(signLines){add(box(0.12,1.5,0.12),M.woodD,-3.4,0.75,-2.6,g);sign(g,signLines,2.1,0.95,-3.4,1.75,-2.55,{bg:'#fdfaf2',fg:'#24222a'});}
+ if(signLines){add(box(0.12,1.5,0.12),M.woodD,-3.4,0.75,-2.6,g);sign(g,signLines,2.1,0.95,-3.4,1.75,-2.55,{bg:'#e6d9bc',fg:'#24222a'});}
  return g;
 }
 function buildLog(){const g=forestBase('log',11,['NGAOKEOKE','VELVET WORM']);
@@ -286,7 +286,7 @@ function buildMap(){const g=setGroup('map');ground(g,texM(P.grass(6),22,22),52,3
  for(let i=0;i<9;i++)tree(g,-12+i*3,-8-(i%3),1.3,i%3===0,60+i);
  grassTufts(g,80,77,11,-1);fern(g,-5,3.8,1.3,71);fern(g,5.2,4.1,1.2,72);
  const board=grp(g,0,0,-3.2);add(box(7.6,4.4,0.18),M.woodD,0,2.7,0,board);
- sign(board,['VELVET WORM MAP'],6.8,0.8,0,4.35,0.12,{bg:'#fdfaf2',fg:'#24222a'});
+ sign(board,['VELVET WORM MAP'],6.8,0.8,0,4.35,0.12,{bg:'#e6d9bc',fg:'#24222a'});
  const lands=[['AOTEAROA NZ',-2.5,2.1,'#2e7a5c'],['AUSTRALIA',-0.4,2.9,'#e0a81c'],['AMERICAS',2.4,2.3,'#3fa8d8'],['MOIST FORESTS',0.2,1.25,'#7a5fd0']];
  for(const[t,x,y,c]of lands){const blob=add(sph(0.85,16,12),toon({color:c}),x,y,0.16,board,{cast:false});blob.scale.set(1.25,0.75,0.18);
   sign(board,[t],1.85,0.42,x,y,0.34,{bg:'#ffffff',fg:'#24222a',border:null});}
@@ -301,14 +301,14 @@ function buildLab(){const g=setGroup('lab');interior(g,texM(P.plaster(8),3,3,'#b
   add(cyl(0.25,0.25,0.08,16),M.teal,0.7+i*0.62,1.62,-1.9,g);}
  const dish=add(cyl(0.55,0.48,0.10,22),M.glass,0.2,1.02,-1.15,g,{cast:false});dish.userData.ndSkip=true;
  velvetWorm(g,0.15,1.06,-1.15,0.3,0.42,{});glueNet(g,1.15,1.0,-1.15,0.45);
- sign(g,['SLIME = PROTEIN','SALTS + SHEAR'],3.4,1.25,-3.8,3.6,-4.35,{bg:'#fdfaf2',fg:'#24222a'});
+ sign(g,['SLIME = PROTEIN','SALTS + SHEAR'],3.4,1.25,-3.8,3.6,-4.35,{bg:'#e6d9bc',fg:'#24222a'});
  sign(g,['NO MUSIC','VOICE + SFX'],2.2,0.95,4.1,3.4,-4.35,{bg:'#ffe9b0',fg:'#5c3a12'});}
 function buildGondwana(){const g=setGroup('gondwana');ground(g,texM(P.dirt(9),14,14,'#8a7a52'),56,40);
  mountains(g,5,false,-24);
  for(let i=0;i<10;i++)tree(g,-14+i*3,-7-(i%3)*2,1.5,i%2===0,80+i);
  grassTufts(g,90,88,12,-1);
  const plate=add(cyl(4.6,5.0,0.35,28),texM(P.stone(4),3,3,'#9a8a68'),0,0.17,-3.4,g);plate.scale.z=0.62;
- sign(g,['GONDWANA?','ANCIENT MAP'],3.6,1.35,0,3.1,-4.6,{bg:'#fdfaf2',fg:'#24222a'});
+ sign(g,['GONDWANA?','ANCIENT MAP'],3.6,1.35,0,3.1,-4.6,{bg:'#e6d9bc',fg:'#24222a'});
  add(box(0.14,2.4,0.14),M.woodD,0,1.2,-4.65,g);
  velvetWorm(g,-1.6,0.36,-2.6,0.35,0.95,{walk:true});velvetWorm(g,2.2,0.36,-3.4,-2.7,0.8,{walk:true});
  fern(g,-5,3.6,1.4,91);fern(g,5.2,3.9,1.3,92);}
@@ -323,7 +323,7 @@ function buildCallback(){const g=forestBase('callback',66,['FACE GLUE','RECYCLED
 
 // ---- Vaporia steam-bank city (pivot 307) ----
 function steamCloud(g,x,y,z,s=1,seed=1){const c=grp(g,x,y,z);c.scale.setScalar(s);const r=P.rng(seed*17+3);
- const sm=new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:0.52});
+ const sm=new THREE.MeshBasicMaterial({color:'#c9d6e2',transparent:true,opacity:0.30,depthWrite:false}); // repair307 steam
  for(let i=0;i<9;i++){const b=add(sph(0.28+r()*0.25,14,10),sm,(r()-0.5)*1.1,(r()-0.5)*0.45,(r()-0.5)*0.5,c,{cast:false});b.userData.ndSkip=true;b.scale.y=0.72;}
  anim((W2,f)=>{c.position.y=y+Math.sin(f*0.045+seed)*0.10;c.rotation.y=Math.sin(f*0.02+seed)*0.12;});return c;}
 function steamJar(g,x,y,z,s=1,gold=false){const j=grp(g,x,y,z);j.scale.setScalar(s);
@@ -336,18 +336,18 @@ function cityHouse(g,x,z,w,h,col,seed){const b=grp(g,x,0,z);add(tbox(w,h,3.2,2),
  add(box(0.55,1.15,0.55),M.stone,w*0.28,h+0.75,-0.5,b);steamCloud(b,w*0.28,h+1.65,-0.5,0.85,seed);
  for(let i=0;i<3;i++)for(let j=0;j<2;j++)add(box(0.55,0.75,0.07),emissive('#ffe2a8',0.95),-w/2+0.7+i*(w-1.4)/2,1.15+j*1.45,1.64,b,{cast:false});
  add(box(0.82,1.55,0.09),M.woodD,0,0.78,1.64,b,{cast:false});return b;}
-function cityBase(name,seed,signLines){const g=setGroup(name);ground(g,texM(P.dirt(seed),16,16,'#a89068'),54,40);
- const cols=['#f2d8b8','#d8e4f0','#f0c8c0','#d8ecc8','#e8d8f0'];
+function cityBase(name,seed,signLines){const g=setGroup(name);ground(g,texM(P.dirt(seed),16,16,'#86714c'),54,40);
+ const cols=['#d9ac7c','#93aec6','#cf9a84','#93b184','#ac94c2'];
  for(let i=0;i<7;i++)cityHouse(g,-12+i*4,-7.5-(i%2)*1.6,3.1,3.6+(i%3)*0.9,cols[i%5],seed+i);
  for(let i=0;i<6;i++){tree(g,-10+i*4.2,-4.4,1.05,false,seed*2+i);lampPost(g,-8.5+i*3.6,2.9,true);bush(g,-9+i*3.8,-3.4,0.8);}
  grassTufts(g,55,seed*13,11,0);
  // plaza paving + steam jars foreground
  for(let i=0;i<5;i++)steamJar(g,-4.4+i*2.2,0,3.15,0.72,i%2===0);
  steamCloud(g,-3.2,2.9,-2.8,0.8,seed+3);steamCloud(g,3.4,3.3,-3.1,0.9,seed+7);
- if(signLines){add(box(0.13,1.7,0.13),M.woodD,-3.5,0.85,-2.7,g);sign(g,signLines,2.5,1.05,-3.5,2.05,-2.62,{bg:'#fdfaf2',fg:'#24222a'});}
+ if(signLines){add(box(0.13,1.7,0.13),M.woodD,-3.5,0.85,-2.7,g);sign(g,signLines,2.5,1.05,-3.5,2.05,-2.62,{bg:'#e6d9bc',fg:'#24222a'});}
  return g;}
 function bankBuilding(g,x,z,s=1){const b=grp(g,x,0,z);b.scale.setScalar(s);
- add(tbox(6.8,4.6,3.6,2.2),texM(P.plaster(21,24),3,2,'#f4ead2'),0,2.3,0,b);
+ add(tbox(6.8,4.6,3.6,2.2),texM(P.plaster(21,24),3,2,'#dcc79e'),0,2.3,0,b);
  add(box(7.4,0.45,4.1),M.teal,0,4.85,0,b);
  for(let i=0;i<5;i++){add(cyl(0.24,0.28,3.7,12),M.white,-2.7+i*1.35,1.95,1.95,b);}
  sign(b,['STEAM BANK'],4.6,0.95,0,4.05,1.86,{bg:'#123a3a',fg:'#ffd94e',border:'#ffd94e'});
@@ -361,11 +361,11 @@ function buildStreet(){const g=cityBase('litter',22,['STEAM','FOR SALE']);
   const awn=add(box(2.6,0.09,1.5),toon({color:['#c22e2e','#159a8c','#e0a81c','#7a5fd0'][i]}),0,2.05,0,st);awn.rotation.x=0.28;
   for(const sx of[-1,1])add(cyl(0.045,0.045,2.0,8),M.woodD,sx*1.15,1.0,0.45,st);
   steamJar(st,-0.55,0.93,0,0.62,i%2);steamJar(st,0.45,0.93,0.1,0.52,false);}}
-function buildBank(){const g=setGroup('head');interior(g,texM(P.plaster(8),3,3,'#d8c8a8'),texM(P.planks(1),8,8,'#a8845c'),19,7.0);
+function buildBank(){const g=setGroup('head');interior(g,texM(P.plaster(8),3,3,'#b7a37e'),texM(P.planks(1),8,8,'#8a6a42'),19,7.0);
  table(g,0,-1.6,6.2,1.8,0.95);chair(g,-2.6,-0.2,0.4);chair(g,2.7,-0.3,-0.4);
  for(let i=0;i<7;i++)steamJar(g,-2.7+i*0.9,0.99,-1.75,0.66,i%3===0);
  sign(g,['DEPOSIT A YAWN','WITHDRAW TWO'],4.2,1.35,-3.9,3.9,-4.35,{bg:'#123a3a',fg:'#ffd94e'});
- sign(g,['STEAM BANK'],3.0,0.95,4.2,3.8,-4.35,{bg:'#fdfaf2',fg:'#24222a'});
+ sign(g,['STEAM BANK'],3.0,0.95,4.2,3.8,-4.35,{bg:'#e6d9bc',fg:'#24222a'});
  steamCloud(g,0,3.0,-2.6,1.35,53);}
 function buildVault(){const g=setGroup('legs');interior(g,texM(P.stone(4),3,3,'#8a94a2'),texM(P.planks(2),8,8,'#7a6a52'),19,7.0);
  const door=add(cyl(1.85,1.85,0.28,32),M.steel,0,2.45,-4.25,g);door.rotation.x=Math.PI/2;
@@ -376,11 +376,11 @@ function buildVault(){const g=setGroup('legs');interior(g,texM(P.stone(4),3,3,'#
  steamCloud(g,-2.8,3.6,-2.5,1.2,61);steamCloud(g,3.0,3.9,-2.7,1.35,67);}
 function buildMarket(){const g=cityBase('map',33,['STEAM MARKET','PRICES FALL']);
  for(let i=0;i<5;i++)steamJar(g,-4.8+i*2.4,0,-1.8,0.95,i===2);
- sign(g,['1 YAWN = 10 COINS'],4.4,0.95,2.8,3.15,-3.4,{bg:'#fdfaf2',fg:'#24222a'});add(box(0.13,2.5,0.13),M.woodD,2.8,1.25,-3.45,g);}
-function buildCouncil(){const g=setGroup('lab');interior(g,texM(P.plaster(14),3,3,'#c8b8d8'),texM(P.planks(1),8,8,'#9a7a52'),19,7.0);
+ sign(g,['1 YAWN = 10 COINS'],4.4,0.95,2.8,3.15,-3.4,{bg:'#e6d9bc',fg:'#24222a'});add(box(0.13,2.5,0.13),M.woodD,2.8,1.25,-3.45,g);}
+function buildCouncil(){const g=setGroup('lab');interior(g,texM(P.plaster(14),3,3,'#9d88b4'),texM(P.planks(1),8,8,'#7d5f3c'),19,7.0);
  table(g,0,-2.0,7.2,1.7,1.0);
  for(let i=0;i<6;i++){chair(g,-3+i*1.2,-0.7,0);steamCloud(g,-3+i*1.2,2.05,-1.15,0.62,71+i);}
- sign(g,['COUNCIL','VERY BORING'],3.4,1.25,0,4.25,-4.35,{bg:'#fdfaf2',fg:'#24222a'});}
+ sign(g,['COUNCIL','VERY BORING'],3.4,1.25,0,4.25,-4.35,{bg:'#e6d9bc',fg:'#24222a'});}
 function buildFactory(){const g=cityBase('gondwana',44,['KETTLE','FACTORY?']);
  const k=grp(g,2.6,0,-2.7);const body=add(sph(1.05,24,18),M.steel,0,1.15,0,k);body.scale.set(1.15,0.92,0.95);
  const spout=add(cyl(0.16,0.30,1.25,12),M.steel,1.15,1.55,0,k);spout.rotation.z=-0.85;
@@ -403,7 +403,7 @@ function torchProp(){const g=new THREE.Group();const b=add(cyl(0.07,0.085,0.42,1
  add(sph(0.085,12,10),emissive('#ffe9a8',1.8),0.22,0.27,0,g,{cast:false});return g;}
 function notebookProp(){const g=new THREE.Group();add(box(0.46,0.60,0.045),toon({color:'#2e7a5c'}),0,0,0,g);
  add(box(0.40,0.54,0.05),M.paper,0.02,0,0.005,g);
- sign(g,['FIELD','NOTES'],0.36,0.30,0.02,0.05,0.035,{bg:'#fdfaf2',fg:'#24222a',border:null});return g;}
+ sign(g,['FIELD','NOTES'],0.36,0.30,0.02,0.05,0.035,{bg:'#e6d9bc',fg:'#24222a',border:null});return g;}
 function magnifierProp(){const g=new THREE.Group();const ring=add(new THREE.TorusGeometry(0.24,0.035,10,28),M.brass,0,0.18,0,g);
  const lens=add(cyl(0.23,0.23,0.02,24),M.glass,0,0.18,0,g,{cast:false});lens.rotation.x=Math.PI/2;lens.userData.ndSkip=true;
  const h=add(cyl(0.035,0.045,0.42,10),M.woodD,0.12,-0.18,0,g);h.rotation.z=0.45;return g;}
@@ -556,7 +556,7 @@ function applyLight(L) {
   scene.fog.color.set(L.fog); scene.fog.near = L.fogNear; scene.fog.far = L.fogFar;
   skyU.top.value.set(L.skyTop); skyU.hor.value.set(L.skyHor);
   skyU.sunCol.value.set(L.sunDisc || '#000'); skyU.sunSize.value = L.sunSize || 0;
-  inkU.sat.value = L.sat; inkU.gain.value.setScalar(0.88); inkU.lift.value.setRGB(0.035,0.03,0.025);
+  inkU.sat.value = L.sat; inkU.gain.value.setScalar(0.78); inkU.lift.value.setRGB(0.018,0.015,0.012); // repair307 gain/lift
   inkU.vig.value = L.vig ?? 0.22;
   rim.color.set(L.rim || '#cfe4ff'); rim.intensity = L.rimI ?? 0.9;
   bounce.color.set(L.bounce || '#ffd9b0'); bounce.intensity = L.bounceI ?? 0.4;
@@ -592,7 +592,7 @@ const swapForNd = (on) => {
 };
 window.renderFrame = (f) => {
   const S = shotAt(f), L = lightFor(S), C = camAt(f), W2 = worldAt(f);
-  applyLight(L);
+  applyLight(lightFor(S, f));
   camera.position.set(...C.pos); camera.up.set(0, 1, 0); camera.lookAt(...C.look); camera.rotateZ(rx(C.roll || 0));
   camera.fov = C.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   // culling set jauh (SwiftShader): hanya set dekat kamera / shot aktif
