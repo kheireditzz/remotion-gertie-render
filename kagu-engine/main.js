@@ -415,12 +415,13 @@ const TYPES=["hero", "whip", "snap", "crane", "ots", "dolly", "hero", "whip", "o
 const TYPES2=["hero","whip","snap","crane","ots","dolly","hero","ots","whip","crane","snap","hero","dolly","whip","crane","ots"];
 for(let si=0;si<BOUNDS.length;si++){const li=lineAt(BOUNDS[si]+0.02),off=OFFS[li],type=si===0?"hero":TYPES2[si%TYPES2.length],vx=(si%2?0.38:-0.38);
  shot(BOUNDS[si],t=>{hideAll();const sp=SPEAKER[lineAt(t)];
-  duo(off-0.95+vx,0.45,off+1.1+vx,-0.35,0.1,-0.16);if(li===15)duo(off-0.6,0.3,off+0.66,-0.05,0.08,-0.12);idle(maya,t);idle(finn,t);if(off===120||off===80){place(guide,off-3.4,0.25,0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
+  duo(off-0.95+vx,0.45,off+1.1+vx,-0.35,0.1,-0.16);if(li===15)duo(off-0.6,0.3,off+0.66,-0.05,0.08,-0.12);if(li===0)duo(off-0.72,0.15,off+1.4,-0.7,0.1,-0.16);if(li===35)duo(off-1.25,0.25,off+0.95,-0.45,0.1,-0.16);idle(maya,t);idle(finn,t);if(off===120||off===80){place(guide,off-3.4,0.25,0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   face(maya,sp==='maya'?'grin':'wide');face(finn,sp==='finn'?'wide':'calm');
   if(li===35){wave(maya,t);face(maya,'grin');face(finn,'grin')}else{pointAt(maya,V(off+0.4,2.2,-4.5));}
   holdPanel(maya);if(li!==35)holdMagnifier(finn);
   if(li===33||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
-  if(type==='hero')camHero(t,si,V(off-0.1,0.95,5.4),V(off-0.12,1.08,4.7),V(off+0.1,1.95,-2),V(off+0.12,2.05,-2.3));
+  if(si===0)camHero(t,si,V(off-0.15,1.15,6.6),V(off-0.18,1.25,5.8),V(off-0.25,1.75,-2.6),V(off-0.28,1.82,-2.9));
+  else if(type==='hero')camHero(t,si,V(off-0.1,0.95,5.4),V(off-0.12,1.08,4.7),V(off+0.1,1.95,-2),V(off+0.12,2.05,-2.3));
   else if(type==='ots')camOTS(t,si,V(off+2.1,1.6,2.9),V(off+1.85,1.55,2.25),V(off-0.5,1.5,-2.2),V(off-0.55,1.55,-2.5));
   else if(type==='snap')camSnap(t,si,V(off+1.0,2.2,5.8),V(off+0.7,2.05,4.4),V(off+0.1,1.85,-3.2),V(off+0.12,1.9,-3.5));
   else if(type==='crane'&&li===15)camCrane(t,si,V(off+0.12,2.45,5.7),V(off-0.1,1.9,4.85),V(off+0.02,1.45,-1.1),V(off-0.02,1.42,-1.35));
