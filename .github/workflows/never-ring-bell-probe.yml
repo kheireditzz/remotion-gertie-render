@@ -1,0 +1,32 @@
+name: Probe stills never-ring-bell
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: never-ring-bell
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 26 shot + seq hook
+        working-directory: never-ring-bell
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "27,178,321,465,591,718,828,955,1073,1192,1302,1437,1546,1665,1791,1910,2020,2147,2265,2383,2510,2612,2730,2849"
+          timeout 900 node render.mjs seq "40-69"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: never-ring-bell-stills
+          path: |
+            never-ring-bell/stills
+            never-ring-bell/seq
+          retention-days: 3
