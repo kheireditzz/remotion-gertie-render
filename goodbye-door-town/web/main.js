@@ -1058,7 +1058,7 @@ const swapForNd = (on) => {
   });
 };
 window.renderFrame = (f) => {
-  const S = shotAt(f), L = lightFor(S), C = camAt(f), W2 = worldAt(f);
+  const S = shotAt(f), L = lightFor(S, f), C = camAt(f), W2 = worldAt(f);
   applyLight(L);
   camera.position.set(...C.pos); camera.up.set(0, 1, 0); camera.lookAt(...C.look); camera.rotateZ(rx(C.roll || 0));
   camera.fov = C.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();

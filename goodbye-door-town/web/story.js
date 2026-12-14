@@ -18,8 +18,28 @@ export const LIGHTS = {
   indoor: { az: 120, el: 55, sky: '#ffe6c4', ground: '#8a6a4e', hemi: 0.88, sun: '#ffe2b8', sunI: 1.7, fog: '#e8d8bc', fogNear: 30, fogFar: 220, skyTop: '#8a6a4e', skyHor: '#e8d0a8', sat: 1.08, vig: 0.32, shadowExt: 11, rimI: 0.95, bounceI: 0.55 },
   clinic: { az: 120, el: 55, sky: '#e8f4ff', ground: '#9ab8c8', hemi: 0.68, sun: '#ffffff', sunI: 1.3, fog: '#dceef8', fogNear: 30, fogFar: 220, skyTop: '#7ab8d8', skyHor: '#e8f4fa', sat: 1.08, vig: 0.26, shadowExt: 11, rimI: 1.0, bounceI: 0.5 },
   night:  { az: 200, el: 38, sky: '#5a6aa8', ground: '#3c3450', hemi: 1.3, sun: '#b8c8ff', sunI: 2.2, fog: '#3a4470', fogNear: 35, fogFar: 300, skyTop: '#1c2450', skyHor: '#5a5a94', sat: 1.14, vig: 0.3, shadowExt: 14, rimI: 1.3, rim: '#ff9ad5', bounceI: 0.35, bounce: '#ff8a5c' },
+  // repair 311: mansion malam (lonely) — indoor pale di set outdoor bikin luma melonjak 168;
+  // dusk menurunkan exposure/sky/fog supaya setara clinic sebelumnya, tetap hangat sinematik.
+  dusk:   { az: 25, el: 18, sky: '#8a86b8', ground: '#5c4638', hemi: 0.7, sun: '#ff9a58', sunI: 1.8, fog: '#c99a76', fogNear: 42, fogFar: 340, skyTop: '#4c5a96', skyHor: '#e09a68', sunDisc: '#ffe0b8', sunSize: 0.0035, sat: 1.12, vig: 0.34, shadowExt: 14, rimI: 1.2, bounceI: 0.4 },
 };
-export const lightFor = (S) => ({ ...LIGHTS[S.light] });
+// repair 311 akar exposure: preset cahaya TIDAK boleh ganti instan di batas shot saat kamera
+// masih whip di koridor antar-set — blend preset lama->baru selama jendela transisi shot.
+const hexLerp = (a, b, t) => { const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16));
+  const pb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16));
+  return '#' + pa.map((v, i) => Math.round(lerp(v, pb[i], t)).toString(16).padStart(2, '0')).join(''); };
+const blendLight = (A, B, t) => { const out = { ...B };
+  for (const k of Object.keys(B)) { const a = A[k], b = B[k];
+    if (typeof b === 'number' && typeof a === 'number') out[k] = lerp(a, b, t);
+    else if (typeof b === 'string' && b[0] === '#' && typeof a === 'string' && a[0] === '#') out[k] = hexLerp(a, b, t); }
+  if (A.sunDisc && !B.sunDisc) { out.sunDisc = hexLerp(A.sunDisc, '#000000', t); out.sunSize = lerp(A.sunSize || 0, 0, t); }
+  if (!A.sunDisc && B.sunDisc) { out.sunDisc = hexLerp('#000000', B.sunDisc, t); out.sunSize = lerp(0, B.sunSize || 0, t); }
+  return out; };
+export const lightFor = (S, f) => { const cur = { ...LIGHTS[S.light] };
+  if (f === undefined) return cur;
+  const i = SHOTS.indexOf(S); if (i <= 0) return cur;
+  const TRANS = S.trans ?? 12;
+  if (f - S.a >= TRANS) return cur;
+  return blendLight(LIGHTS[SHOTS[i - 1].light], cur, smooth((f - S.a + 1) / TRANS)); };
 const SH = (id, a, b, set, light, focus, cam, extra = {}) => ({ id, a: Math.round(a * FPS), b: Math.round(b * FPS) - 1, set, light, focus, cam, ...extra });
 export const SHOTS = [
   SH('hook',0.00,1.48,'street','day',[0,1.3,0.8],{r:[4.35,3.95],ang:[-15,7],h:[1.65,1.5],fov:[42,41]},{dof:8}),
@@ -55,7 +75,10 @@ export const SHOTS = [
   SH('rich',70.55,73.72,'mansion','golden',[0,1.6,-0.6],{r:[10.5,9.0],ang:[-22,10],h:[3.4,2.5],fov:[47,45]},{dof:3}),
   SH('rich2',73.72,75.76,'clinic','clinic',[0.5,1.4,0],{r:[4.8,4.1],ang:[15,-7],h:[1.75,1.6],fov:[43,41]},{dof:7}),
   SH('rich3',75.76,78.37,'clinic','clinic',[0,1.45,-0.2],{r:[6.8,5.8],ang:[-18,10],h:[2.2,1.85],fov:[45,43]},{dof:5}),
-  SH('lonely',78.37,80.97,'mansion','indoor',[0,1.35,0.4],{r:[8.6,7.4],ang:[20,-12],h:[2.8,2.1],fov:[46,44]},{dof:4}),
+  // repair 311: dusk (bukan indoor pale), framing ketat karakter besar (kurangi dinding/stone pucat),
+  // whip koridor clinic->mansion lebih panjang+rendah (arc 2.6, fovKick 7) supaya koridor
+  // clinicout yang berdandan tetap di frame, bukan tanah kosong dari arc tinggi.
+  SH('lonely',78.37,80.97,'mansion','dusk',[-0.25,1.35,0.55],{r:[6.6,5.8],ang:[18,-10],h:[2.3,1.9],fov:[45,43]},{dof:5,trans:21,arc:2.6,fovKick:7}),
   SH('lonely2',80.97,83.30,'clinic','clinic',[0,1.4,0],{r:[5.4,4.6],ang:[-16,8],h:[1.9,1.7],fov:[44,42]},{dof:6}),
   SH('fine',83.30,85.07,'clinic','clinic',[-0.3,1.5,0.3],{r:[3.6,3.0],ang:[10,-4],h:[1.68,1.62],fov:[42,38]},{dof:10}),
   SH('wings',85.07,87.95,'clinic','clinic',[0,2.3,0],{r:[6.8,8.6],ang:[-18,10],h:[2.2,4.0],fov:[44,47],roll:[0,3]},{dof:5}),
@@ -78,12 +101,12 @@ function camRaw(S, f) {
 }
 export const camAt = (f) => {
   const S = shotAt(f), i = SHOTS.indexOf(S), c = camRaw(S, f);
-  const TRANS = 12;
+  const TRANS = S.trans ?? 12;
   if (i > 0 && f - S.a < TRANS) {
     const p = camRaw(SHOTS[i - 1], SHOTS[i - 1].b), t = smooth((f - S.a + 1) / TRANS);
-    const arcPos = lerp3(p.pos, c.pos, t); arcPos[1] += Math.sin(t * Math.PI) * 7.5;
+    const arcPos = lerp3(p.pos, c.pos, t); arcPos[1] += Math.sin(t * Math.PI) * (S.arc ?? 7.5);
     return { pos: arcPos, look: lerp3(p.look, c.look, t),
-      fov: lerp(p.fov, c.fov, t) + Math.sin(t * Math.PI) * 16, roll: lerp(p.roll, c.roll, t) + Math.sin(t * Math.PI) * 5,
+      fov: lerp(p.fov, c.fov, t) + Math.sin(t * Math.PI) * (S.fovKick ?? 16), roll: lerp(p.roll, c.roll, t) + Math.sin(t * Math.PI) * 5,
       shadowAt: lerp3(p.shadowAt, c.shadowAt, t), whip: Math.sin(t * Math.PI) };
   }
   return c;
