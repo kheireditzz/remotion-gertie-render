@@ -556,7 +556,7 @@ function applyLight(L) {
   scene.fog.color.set(L.fog); scene.fog.near = L.fogNear; scene.fog.far = L.fogFar;
   skyU.top.value.set(L.skyTop); skyU.hor.value.set(L.skyHor);
   skyU.sunCol.value.set(L.sunDisc || '#000'); skyU.sunSize.value = L.sunSize || 0;
-  inkU.sat.value = L.sat; inkU.gain.value.setScalar(1.15); inkU.lift.value.setRGB(0.035,0.03,0.025);
+  inkU.sat.value = L.sat; inkU.gain.value.setScalar(0.95); inkU.lift.value.setRGB(0.035,0.03,0.025);
   inkU.vig.value = L.vig ?? 0.22;
   rim.color.set(L.rim || '#cfe4ff'); rim.intensity = L.rimI ?? 0.9;
   bounce.color.set(L.bounce || '#ffd9b0'); bounce.intensity = L.bounceI ?? 0.4;
