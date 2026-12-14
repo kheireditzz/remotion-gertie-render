@@ -30,7 +30,7 @@ const hemi=new THREE.HemisphereLight('#bcd2f0','#6b4a30',1.22);scene.add(hemi);
 const sun=new THREE.DirectionalLight('#ffd29a',3.4);sun.castShadow=true;
 sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=0.03;sun.shadow.radius=4;scene.add(sun,sun.target);
 const SUNDIR=V(-0.45,0.75,0.55).normalize();
-const fill=new THREE.PointLight('#ffb36b',18,14,1.8);fill.position.set(0,3.1,1.6);scene.add(fill);
+const fill=new THREE.PointLight('#ffb36b',26,15,1.8);fill.position.set(0,3.1,1.6);scene.add(fill);
 const cool=new THREE.PointLight('#9fd4ff',7,10,1.8);cool.position.set(3.4,2.4,0.6);scene.add(cool);
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
@@ -60,7 +60,7 @@ const face=(c,m)=>{c.faceMesh.material.map=FT[m]||FT.calm};
 // ---------- cast ----------
 const base={headCol:'#ffffff',headR:0.3,bodyW:0.82,headInk:0.004,headInkClean:true,capBack:true,inkPx:4.5,headLift:0.78,headFwd:0.55,flatHead:true,bodyInk:0.02,headShape:'rround',roundBottom:true,limbK:1.22,head:'ball',face:()=>{},rick:true,shoe:'#111',sole:'#111',armCol:'#3a2418',legCol:'#4a3049',shoeCol:'#2e211c',flatCloth:true};
 const hero=SR.build({...base,jacket:'#ee7a10',jacket2:'#b85a08',style:'tunic',details:['buttons','belt'],btn:'#6a3208',beltCol:'#3a2416',pattern:['plaid','#c95f06']});
-const skep=SR.build({...base,jacket:'#1f8a8c',jacket2:'#14666b',style:'tunic',details:['buttons','belt'],btn:'#0d3d42',beltCol:'#3a2416',pattern:['stripes','#ffffff'],hat:'cap',hatCol:'#14666b'});
+const skep=SR.build({...base,jacket:'#1f8a8c',jacket2:'#14666b',style:'tunic',details:['buttons','belt'],btn:'#0d3d42',beltCol:'#3a2416',pattern:['plaid','#0f5257'],hat:'cap',hatCol:'#14666b'});
 const ALL=[hero,skep];
 ALL.forEach((c,i)=>{c.root.scale.setScalar(0.88);c.phase=i*0.37;c.root.rotation.order='YXZ';face(c,'calm')});
 // chef hat merah/oranye on hero head + aprons
@@ -249,11 +249,11 @@ function skinHalf(side){const g=new THREE.Group();potato.add(g);
  const geo=new THREE.SphereGeometry(0.218,30,22,0,Math.PI);
  const m=mesh(geo,new THREE.MeshStandardMaterial({map:texSkin,roughness:0.92,side:THREE.DoubleSide}),0,0,0,g);
  m.scale.set(1,1.45,1);m.rotation.z=side>0?-Math.PI/2:Math.PI/2; // long axis -> x, half toward side
- for(let i=0;i<6;i++){const a=rnd()*Math.PI*2,xx=side*(0.10+rnd()*0.18);
-  const e=sph(0.026,mat('#6e4c28',0.95),xx,Math.cos(a)*0.19,Math.sin(a)*0.19,g);e.scale.set(0.7,0.45,0.7);}
+ for(let i=0;i<6;i++){const a=rnd()*Math.PI*2,xx=side*(0.05+rnd()*0.20);
+  const e=sph(0.018,mat('#5c3d20',0.95),xx,Math.cos(a)*0.165,Math.sin(a)*0.165,g);e.scale.set(0.7,0.45,0.7);}
  return g}
 const skinL=skinHalf(-1),skinR=skinHalf(1);
-const ringCut=mesh(new THREE.TorusGeometry(0.215,0.014,8,40),mat('#5c3d20',0.9),0,0,0,potato);ringCut.rotation.y=Math.PI/2;
+const ringCut=mesh(new THREE.TorusGeometry(0.215,0.008,8,40),mat('#7d5a34',0.9),0,0,0,potato);ringCut.rotation.y=Math.PI/2;
 function setPotato(pos,scale,peel,ry=0,rz=0){potato.visible=true;potato.position.copy(pos);potato.scale.setScalar(scale);
  potato.rotation.set(0,ry,rz);const p=clamp(peel);
  skinL.position.set(-0.235*p,-0.10*p*p,0.03*p);skinL.rotation.z=0.30*p;skinL.rotation.y=-0.18*p;
@@ -356,7 +356,7 @@ function stage(t,li){
  if(mode==='heroR'||mode==='orbit'){sx=cx+0.58;sry=-0.30;ox=cx-1.0;ory=0.48;}
  if(mode==='close2'||mode==='payoff'){sx=cx-0.56;sz=-0.58;ox=cx+0.58;oz=-0.62;ory=-0.34;}
  if(mode==='wide'||mode==='crane'){sx=cx-1.15;sz=-0.95;sry=0.5;sAct='walk';ox=cx+1.2;oz=-1.25;ory=-0.55;oAct='walk';}
- if(mode==='work'){sx=cx-0.15;sz=-0.85;sry=0.85;ox=cx+1.05;oz=-0.75;ory=-0.6;}
+ if(mode==='work'){sx=cx+0.38;sz=-0.85;sry=0.95;ox=cx+1.05;oz=-0.75;ory=-0.6;}
  if(mode==='profile'){sx=cx-0.9+u*1.5;sz=-0.7;sry=1.05;sAct='walk';ox=cx+1.15;oz=-1.2;}
  if(mode==='ecu'||mode==='snap'){sx=cx-0.42;sz=-0.5;sry=0.24;ox=cx+1.05;oz=-1.3;}
  if(mode==='insert'){sx=cx-0.45;sz=-0.62;sry=0.5;ox=cx+1.3;oz=-1.55;}
@@ -370,11 +370,11 @@ function stage(t,li){
  face(skep,sp==='skep'?'shout':(li<10?'smug':li<21?'wide':'wide'));
  // ---- potato state + grip ----
  const holdPos=(c,dy=1.14)=>Lw(c,0,dy,0.60);
- const gripSides=(c,pos,s)=>{arm(c,'Left',pos.clone().add(V(0.27*s,-0.09*s,0.17*s)),dirW(c,1,-0.5,0.2));
-   arm(c,'Right',pos.clone().add(V(-0.27*s,-0.09*s,0.17*s)),dirW(c,-1,-0.5,0.2));};
+ const gripSides=(c,pos,s)=>{arm(c,'Left',pos.clone().add(V(0.345*s,-0.02*s,0.10*s)),dirW(c,1,-0.5,0.2));
+   arm(c,'Right',pos.clone().add(V(-0.345*s,-0.02*s,0.10*s)),dirW(c,-1,-0.5,0.2));};
  if(pstate==='peelHold'||pstate==='holdH'){
    const c=pstate==='holdH'?hero:S;const pos=holdPos(c,1.16);
-   const peel=pstate==='holdH'?0:(li===0?0.12+0.78*eu:li===2?0.35+0.3*eu:li===21?0.55+0.45*eu:li===26?0.15+0.85*eu:li===34?0.05+0.92*eu:1);
+   const peel=pstate==='holdH'?0:(li===0?0.45+0.55*eu:li===2?0.35+0.3*eu:li===21?0.55+0.45*eu:li===26?0.15+0.85*eu:li===34?0.05+0.92*eu:1);
    setPotato(pos,1.06,peel,c.root.rotation.y*0.4,Math.sin(t*2.2)*0.05);gripSides(c,pos,1.06);
    if(c!==S)pointAt(S,pos); else if(O.root.visible&&li!==35)pointAt(O,pos,'Left');
  }else if(pstate==='holdS'){
@@ -398,9 +398,9 @@ function stage(t,li){
    const drop=pstate==='potDrop'?ease(clamp(u*1.6)):1;
    const pos=V(ST.stove+0.90,lerp(2.05,1.52,drop),-1.92);
    setPotato(pos,0.98,0,0.4);ringCut.visible=true;
-   if(act==='spoon'){const sp2=V(pos.x-0.52,1.78,-1.78);setProp(spoon,sp2,0,0.55,-0.35,1.05);
+   if(act==='spoon'){const sp2=V(pos.x-0.52,1.78,-1.78);setProp(spoon,sp2,0,0.55,-0.95,1.05);
      arm(hero,'Right',sp2.clone().add(V(-0.24,0.05,0.1)),dirW(hero,-1,-0.3,0.3));}
-   else if(act==='fork'){const fp=V(pos.x-0.42,1.86,-1.8);setProp(fork,fp,0,0.5,-0.62+Math.sin(u*Math.PI*2)*0.1,1.1);
+   else if(act==='fork'){const fp=V(pos.x-0.42,1.86,-1.8);setProp(fork,fp,0,0.5,-0.62+Math.sin(u*Math.PI*2)*0.1,1.45);
      arm(hero,'Right',fp.clone().add(V(-0.16,0.04,0.08)),dirW(hero,-1,-0.3,0.3));}
    else pointAt(S,pos);
  }else if(pstate==='bowl'||pstate==='bowlPeel'||pstate==='pinch'||pstate==='air'){
@@ -409,7 +409,7 @@ function stage(t,li){
    if(pstate==='air'){const a=ease(u);pos=V(lerp(ST.stove+0.90,bowlPos.x,a),1.85+Math.sin(a*Math.PI)*0.45,lerp(-1.92,bowlPos.z,a));}
    if(pstate==='pinch'){pos=holdPos(hero,1.18);}
    setPotato(pos,pstate==='pinch'?1.06:0.98,peel,0.3);ringCut.visible=peel<0.5;
-   if(act==='spoon'){const sp2=pos.clone().add(V(-0.55,0.28,0.22));setProp(spoon,sp2,0,0.4,-0.3,1.05);
+   if(act==='spoon'){const sp2=pos.clone().add(V(-0.55,0.28,0.22));setProp(spoon,sp2,0,0.4,-0.85,1.05);
      arm(hero,'Right',sp2.clone().add(V(-0.24,0.05,0.08)),dirW(hero,-1,-0.3,0.3));}
    else if(act==='pinch'){gripSides(hero,pos,1.06);pointAt(skep,pos,'Left');}
    else pointAt(S,pos);
@@ -419,7 +419,7 @@ function stage(t,li){
  }
  if(act==='point'&&pstate!=='plate')pointAt(S,potato.position);
  if(act==='wave'){wave(hero,t);wave(skep,t+0.4);
-   const pos=holdPos(hero,1.02);setPotato(pos,1.02,1,0.2);}
+   setPotato(V(ST.sink-0.55,1.40,-1.7),0.98,1,0.2);}
  // ---- animated set dressing (deterministik dari t) ----
  flames.forEach((f,i)=>{f.scale.set(1,0.85+0.3*Math.sin(t*17+i*1.7),1);f.visible=li>=10&&li<=28;});
  bubbles.forEach(b=>{const yy=0.50+0.02*Math.sin(t*6+b.ph);
