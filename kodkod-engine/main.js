@@ -149,6 +149,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 
+
 // ===== Video 281 sets ref ref-photos/: kodkod profil spot hitam rapat, telinga bulat,
 // mata besar, ekor tebal pendek ber-ring, varian melanistik hitam, hutan Valdivian bambu/pakis =====
 const texMoss=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#4e6e38';g.fillRect(0,0,w,h);
@@ -384,7 +385,7 @@ function chileMap(parent,x,y,z,ry=0){const g=new THREE.Group();g.position.set(x,
 // SET A x0 Valdivian stream+bamboo hook: kodkod diagonal alert
 const setA=new THREE.Group();scene.add(setA);
 {forest(setA,'stream');
- kodkod(setA,1.45,-2.95,1.38,-0.85,'alert',0);
+ kodkod(setA,1.18,-3.05,1.30,-0.85,'alert',0);
  logMoss(setA,-4.5,-5.8,0.5,1.0);
  kodkod(setA,-4.9,-6.9,0.95,0.55,'stalk',0);
  kodkod(setA,6.1,-7.0,0.9,-0.9,'alert',0);
@@ -513,7 +514,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(off===120||off===80||li%4===1){place(guide,off+(li%8<4?-3.4:3.4),0.25,li%8<4?0.45:-0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}
   else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   if(li===30||li===33||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
-  if(li===0){place(maya,-0.28,2.45,0.18);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.45,0.9,-2.95));panel.visible=false;camHero(t,li,V(-0.10,1.0,6.5),V(-0.05,1.05,6.05),V(0.12,1.10,-2.6),V(0.16,1.12,-2.8))}
+  if(li===0){place(maya,-0.28,2.45,0.18);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.18,0.9,-3.05));panel.visible=false;camHero(t,li,V(-0.10,1.0,6.5),V(-0.05,1.05,6.05),V(0.12,1.10,-2.6),V(0.16,1.12,-2.8))}
   else if(li===21){camCrane(t,li,V(off-2.2,5.2,7.2),V(off-1.2,4.2,5.2),V(off+0.9,1.2,-4.6),V(off+1.1,1.3,-4.9))}
   else if(li===15){place(maya,off-1.35,1.25,0.30);idle(maya,t);face(maya,'wide');pointAt(maya,V(off-1.5,0.9,-3.6));holdPanel(maya);place(finn,off+1.35,0.75,-0.30);idle(finn,t);face(finn,'wide');holdMagnifier(finn);camSnap(t,li,V(off-0.15,1.62,5.6),V(off-0.30,1.55,4.8),V(off-0.85,1.02,-3.3),V(off-0.90,1.05,-3.5))}
   else if(excursion)camSnap(t,li,V(off-mx*0.6,1.9,3.4),V(off-mx*0.9,1.7,2.6),V(off-mx*2.2,1.3,-3.6),V(off-mx*2.3,1.25,-3.8));
