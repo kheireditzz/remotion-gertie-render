@@ -153,6 +153,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 
+
 // ===== Video 284 sets ref ref-photos/ref-1: bay cat profil chestnut polos, kaki panjang,
 // ekor sangat panjang pucat-bawah, telinga bulat kecil, strip wajah samar, varian abu, hutan Borneo =====
 const texMoss=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#4e6e38';g.fillRect(0,0,w,h);
@@ -216,7 +217,7 @@ const layerTex=canvasTex(512,640,(g,w,h)=>{
  for(const dy of[-8,0,8]){g.beginPath();g.moveTo(492,374+dy);g.lineTo(512,368+dy*2);g.stroke()}
  g.textAlign='center';g.font='86px Anton, sans-serif';g.fillStyle='#14161a';g.fillText('BAY CAT',w/2,h*0.905);
  g.font='44px Anton, sans-serif';g.fillStyle='#c83a10';g.fillText('ONLY ONE ISLAND?!',w/2,h*0.968);});
-const MM={fur:mat('#ffffff',0.98,0,texSpot),furD:mat('#ffffff',0.98,0,texSpotDark),furP:mat('#8a4a26',0.98),
+const MM={fur:mat('#a87f63',0.98,0,texSpot),furD:mat('#ffffff',0.98,0,texSpotDark),furP:mat('#8a4a26',0.98),
  dark:mat('#241812',0.95),white:mat('#ffffff',0.9),cream:mat('#e8d0a8',0.9),pale:mat('#d8b98a',0.95),
  eye:mat('#0e0c0a',0.25),iris:mat('#c89a3a',0.3),nose:mat('#8a4a3a',0.4),
  moss:mat('#ffffff',1,0,texMoss),soil:mat('#ffffff',1,0,texSoil2),bark:mat('#ffffff',0.95,0,texBark2),barkD:mat('#4a3826',0.98),
@@ -252,7 +253,7 @@ function baycat(parent,x,z,s=1,ry=0,mode='alert',y=0){
  const headG=new THREE.Group();headG.position.set(0,by+0.24,0.78);g.add(headG);
  TARHEADS.push({g:headG,ph:rnd()*6.28});
  if(stalk)headG.rotation.x=0.30;
- const head=sph(0.32,FUR,0,0,0,headG);head.scale.set(0.88,0.86,0.92);
+ const head=sph(0.285,FUR,0,0,0,headG);head.scale.set(0.88,0.86,0.92);
  for(const sd of[-1,1]){
   const cheek=sph(0.13,black?PLAIN:MM.cream,sd*0.10,-0.13,0.22,headG);cheek.scale.set(0.9,0.75,0.9);
   const ear=sph(0.095,PLAIN,sd*0.19,0.27,-0.06,headG);ear.scale.set(1,1,0.45);ear.rotation.z=sd*-0.15;
@@ -367,7 +368,7 @@ function borneoMap(parent,x,y,z,ry=0){const g=new THREE.Group();g.position.set(x
 // SET A x0 sungai dipterocarp Borneo hook: bay cat diagonal alert
 const setA=new THREE.Group();scene.add(setA);
 {forest(setA,'stream');
- baycat(setA,1.18,-3.05,1.30,-0.85,'alert',0);
+ baycat(setA,1.62,-2.85,1.30,-0.85,'alert',0);
  logMoss(setA,-4.5,-5.8,0.5,1.0);
  baycat(setA,-4.9,-6.9,0.95,0.55,'stalk',0);
  baycat(setA,6.1,-7.0,0.9,-0.9,'alert',0);
