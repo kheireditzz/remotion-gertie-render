@@ -1,0 +1,25 @@
+name: Probe Binturong Stills 268
+on:
+  workflow_dispatch:
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: binturong-engine/package-lock.json
+      - name: Install + stills
+        working-directory: binturong-engine
+        run: |
+          npm ci --no-audit --no-fund
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          timeout 1200 node render.cjs out/still.mp4 540 960 30 0.83 2.52 4.6 7.35 10.44 13.52 16.94 20.06 23.03 27.13 30.56 32.99 35.92 38.72 41.02 43.88 46.69 49.1 52.78 56.31 59.01 62.29 65.3 68.18 71.74 74.71 77.64 81.59 84.53 87.21 91.03 94.15 96.84 100.31 103.35 105.98
+          ls -lh out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: binturong-stills
+          path: binturong-engine/out/still-*.jpg
+          retention-days: 2
