@@ -122,6 +122,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 
+
 // ===== Video 255 sets ref ref-photos/: badan abu pucat, sayap+paha hitam, kaki pink-abu sangat
 // panjang, wajah oranye-merah, paruh melengkung pucat, jambul bulu hitam kipas, ekor panjang =====
 const texSav=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#b89a58';g.fillRect(0,0,w,h);
@@ -165,7 +166,7 @@ const MM={feather:mat('#ffffff',0.95,0,texFeather),grey:mat('#a7b0b4',0.95),pale
  wood:mat('#7a5630',0.92),wood2:mat('#966e3c',0.92),soil:mat('#9a7a4a',0.98),soilD:mat('#7d5f36',0.98),
  rock:mat('#9a8f80',0.95),steel:mat('#8a9298',0.35,0.8),alu:mat('#c8ccd0',0.3,0.85),
  red:mat('#c83a2a',0.6),yellow:mat('#f2cf2c',0.6),teal:mat('#0e7a6e',0.6),olive:mat('#6a7a3a',0.85),
- snake:mat('#7a7a3e',0.8),snakeD:mat('#4e5226',0.8),snakeB:mat('#cbb98a',0.85),
+ snake:mat('#5e6428',0.8),snakeD:mat('#2e3316',0.8),snakeB:mat('#cbb98a',0.85),
  glass:new THREE.MeshStandardMaterial({color:'#bfe0ea',transparent:true,opacity:0.32,roughness:0.08}),
  glow:new THREE.MeshStandardMaterial({color:'#ffe36b',emissive:'#c89a1e',emissiveIntensity:0.8,roughness:0.4})};
 const swimmers=[],bubbles=[],snowflakes=[],TARHEADS=[],LEAPERS=[],HOPPERS=[];let glowLayer=null;
@@ -301,7 +302,7 @@ function savanna(parent,edge=false){
 const setA=new THREE.Group();scene.add(setA);
 {savanna(setA);
  secBird(setA,-1.55,-4.7,1.22,1.18,'kick',0);
- snake(setA,1.0,-3.7,1.55,0.9);
+ snake(setA,1.6,-2.15,1.65,0.9);
  secBird(setA,-5.0,-6.2,1.0,1.25,'walk',0);
  secBird(setA,5.6,-7.0,0.85,-1.15,'stand',0);
  board('KICKS SNAKES?!',-6.9,5.4,-4.2,0.18,0.95,setA,'ON FOOT!');
