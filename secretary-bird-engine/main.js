@@ -120,6 +120,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 
+
 // ===== Video 255 sets ref ref-photos/: badan abu pucat, sayap+paha hitam, kaki pink-abu sangat
 // panjang, wajah oranye-merah, paruh melengkung pucat, jambul bulu hitam kipas, ekor panjang =====
 const texSav=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#b89a58';g.fillRect(0,0,w,h);
@@ -178,7 +179,7 @@ function secBird(parent,x,z,s=1,ry=0,mode='stand',y=0){
  for(const sd of[-1,1]){
   const spread=(mode==='kick'||mode==='fly');
   const wg=new THREE.Group();wg.position.set(sd*0.36,bodyY+0.24,0.12);g.add(wg);
-  wg.rotation.z=spread?sd*-1.15:sd*0.08; if(spread)wg.rotation.y=sd*-0.2;
+  wg.rotation.z=spread?sd*-0.72:sd*0.08; if(spread)wg.rotation.y=sd*-0.2;
   const cov=sph(0.5,MM.blackSoft,sd*0.17,-0.3,-0.38,wg);cov.scale.set(0.36,1.0,1.55);cov.rotation.x=0.35;
   for(let f=0;f<6;f++){const prim=box(0.19,0.045,1.3,MM.black,sd*(0.24+f*0.1),-0.66-f*0.06,-0.84-f*0.07,wg);
    prim.rotation.x=0.45;prim.rotation.y=sd*f*0.1}}
@@ -194,8 +195,8 @@ function secBird(parent,x,z,s=1,ry=0,mode='stand',y=0){
  const head=sph(0.24,MM.pale,0,0.02,-0.04,headG);head.scale.set(0.74,0.86,1.28);
  const crown=sph(0.2,MM.grey,0,0.13,-0.1,headG);crown.scale.set(0.7,0.62,1.15);
  const faceM=sph(0.19,MM.face,0,0.0,0.14,headG);faceM.scale.set(0.82,1.0,0.82);
- for(const sd of[-1,1]){const cheek=sph(0.13,MM.face2,sd*0.13,-0.03,0.12,headG);cheek.scale.set(0.55,0.95,0.9);
-  const brow=box(0.16,0.05,0.24,MM.face,sd*0.12,0.16,0.14,headG);brow.rotation.z=sd*-0.25;brow.rotation.x=-0.2}
+ for(const sd of[-1,1]){const cheek=sph(0.12,MM.face2,sd*0.13,-0.03,0.12,headG);cheek.scale.set(0.42,0.85,0.85);
+  const brow=box(0.13,0.035,0.2,MM.face,sd*0.12,0.15,0.14,headG);brow.rotation.z=sd*-0.25;brow.rotation.x=-0.2}
  // crest: black paddle feathers fanning behind head
  for(let i=0;i<11;i++){const a=Math.PI*(0.04+0.92*i/10);
   const cx=Math.cos(a)*0.42,cy=0.04+Math.sin(a)*0.44;
@@ -298,8 +299,8 @@ function savanna(parent,edge=false){
 // SET A x0 savanna kick hook
 const setA=new THREE.Group();scene.add(setA);
 {savanna(setA);
- secBird(setA,-1.15,-3.55,1.32,1.18,'kick',0);
- snake(setA,1.15,-3.05,1.45,0.9);
+ secBird(setA,-1.55,-4.7,1.22,1.18,'kick',0);
+ snake(setA,1.0,-3.7,1.55,0.9);
  secBird(setA,-5.0,-6.2,1.0,1.25,'walk',0);
  secBird(setA,5.6,-7.0,0.85,-1.15,'stand',0);
  board('KICKS SNAKES?!',-6.9,5.4,-4.2,0.18,0.95,setA,'ON FOOT!');
@@ -333,13 +334,13 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 {savanna(setC);
  acacia(setC,1.35,-5.4,1.5);
- const nest=new THREE.Group();nest.position.set(1.35,6.35,-5.4);setC.add(nest);
+ const nest=new THREE.Group();nest.position.set(1.35,7.05,-5.4);setC.add(nest);
  for(let i=0;i<34;i++){const tw=cyl(0.05,0.07,4.4,MM.wood2,(rnd()-0.5)*1.1,(i%4)*0.11,(rnd()-0.5)*1.1,nest,7);
   tw.rotation.z=Math.PI/2+(rnd()-0.5)*0.3;tw.rotation.y=rnd()*3.14}
  cyl(2.05,1.35,0.55,MM.wood,0,-0.1,0,nest,20);
  for(let i=0;i<16;i++){const a=i/16*6.28;const rim=cyl(0.045,0.06,1.5,MM.wood2,Math.cos(a)*1.85,0.32,Math.sin(a)*1.85,nest,7);
   rim.rotation.z=Math.PI/2;rim.rotation.y=-a}
- secBird(setC,0.85,-5.05,1.6,1.05,'nest',6.55);
+ secBird(setC,0.85,-5.05,1.6,1.05,'nest',7.25);
  secBird(setC,-4.4,-5.2,1.05,1.2,'walk',0);
  snake(setC,4.9,-3.6,0.8,-0.6);
  board('NEST ATOP ACACIA',-6.9,5.5,-4.2,0.18,0.92,setC,'FLAT-CROWNED TREE');
