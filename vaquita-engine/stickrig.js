@@ -171,7 +171,7 @@ function build(o, pos = new THREE.Vector3(), ry = 0) {
     { const j = mesh(new THREE.SphereGeometry(0.019, 10, 8), jm); j.position.copy(P(sd + 'Arm')); B(sd + 'Arm').attach(j); }
     const cuff = seg(P(sd + 'Hand').lerp(P(sd + 'ForeArm'), 0.12), P(sd + 'Hand').lerp(P(sd + 'ForeArm'), 0.02), 0.021, jd, 7); B(sd + 'ForeArm').attach(cuff); }
     const hand = new THREE.Group(); const handM = RK && o.mitten ? toon(o.mitten === true ? '#fbfaf6' : o.mitten, { rim: 0, kick: 0, flat2: true }) : black;
-    const palm = mesh(new THREE.SphereGeometry(RK ? 0.048 * (0.5 + 0.5 * LK) * (o.mitten ? 1.15 : 1) : 0.032, 16, 12), handM); palm.scale.set(1.1, 0.9, 0.85); hand.add(palm);
+    const palm = mesh(new THREE.SphereGeometry(RK ? 0.048 * (0.5 + 0.5 * LK) * (o.mitten ? 1.34 : 1) : 0.032, 16, 12), handM); palm.scale.set(1.1, 0.9, 0.85); hand.add(palm);
     const th = mesh(new THREE.SphereGeometry(o.mitten ? 0.017 : 0.013, 10, 8), handM); th.position.set(0, o.mitten ? 0.01 : 0.006, o.mitten ? 0.03 : 0.024); hand.add(th);
     if (RK && o.mitten && o.inkPx) for (const m of [palm, th]) m.add(new THREE.Mesh(m.geometry, inkPx(o.inkPx * 0.8)));   // white mitten + outline (RicksClips hands)
     hand.position.copy(P(sd + 'Hand').lerp(P(sd + 'HandMiddle1'), 0.6)); B(sd + 'Hand').attach(hand);
@@ -180,7 +180,7 @@ function build(o, pos = new THREE.Vector3(), ry = 0) {
     { const j = mesh(new THREE.SphereGeometry(0.014, 8, 6), black); j.position.copy(P(sd + 'Leg')); B(sd + 'Leg').attach(j); }
     // sneaker: coloured upper + contrasting sole, pointing from the ankle to the toe
     const f0 = P(sd + 'Foot'), f1 = P(sd + 'ToeBase'); const shoe = new THREE.Group(); const dir = f1.clone().sub(f0); dir.y = 0; const len = dir.length() + 0.09;
-    if (RK) { const sh = mesh(new THREE.SphereGeometry(0.07, 14, 10), shoeM); if (o.shoeCol) ink(sh, 0.012); sh.scale.set(0.85, 0.6, len / 0.11); sh.position.set(0, 0.028, 0.02); shoe.add(sh); shoe.position.set(f0.x + dir.x * 0.35, 0, f0.z + dir.z * 0.35); shoe.rotation.y = Math.atan2(dir.x, dir.z); B(sd + 'Foot').attach(shoe); const ank = new THREE.Object3D(); ank.position.set(0, 0.05, -0.01); shoe.add(ank); dyn.push({ side: sd, kind: 'shin', r: 0.03 * LK, from: B(sd + 'Leg'), to: ank }); continue; }
+    if (RK) { const sh = mesh(new THREE.SphereGeometry(0.088, 14, 10), shoeM); if (o.shoeCol) ink(sh, 0.014); sh.scale.set(1.08, 0.74, len / 0.098); sh.position.set(0, 0.038, 0.03); const sole = mesh(new THREE.SphereGeometry(0.09, 14, 10), shoeM); sole.scale.set(1.12, 0.3, len / 0.092); sole.position.set(0, 0.008, 0.032); shoe.add(sole); shoe.add(sh); shoe.position.set(f0.x + dir.x * 0.35, 0, f0.z + dir.z * 0.35); shoe.rotation.y = Math.atan2(dir.x, dir.z); B(sd + 'Foot').attach(shoe); const ank = new THREE.Object3D(); ank.position.set(0, 0.05, -0.01); shoe.add(ank); dyn.push({ side: sd, kind: 'shin', r: 0.03 * LK, from: B(sd + 'Leg'), to: ank }); continue; }
     const up = mesh(new THREE.SphereGeometry(0.06, 16, 10), toon(o.shoe, { rim: 0.6 }), { ink: 0.004 }); up.scale.set(0.85, 0.75, len / 0.12); up.position.set(0, 0.035, 0);
     if (o.boot === 'sandal') { up.scale.set(0.8, 0.12, len / 0.12); up.position.y = 0.012; for (const zz of [0.03, -0.02]) { const st = mesh(new THREE.TorusGeometry(0.035, 0.006, 6, 12, Math.PI), toon('#2a2622', { rim: 0.4 })); st.position.set(0, 0.012, zz); shoe.add(st); } }
     if (o.boot === 'boot') { const sh = mesh(new THREE.CylinderGeometry(0.03, 0.034, 0.13, 10), toon(o.shoe, { rim: 0.6 }), { ink: 0.004 }); sh.position.set(0, 0.09, -0.03); shoe.add(sh); }
