@@ -86,7 +86,7 @@ function mesh(geo,material,x=0,y=0,z=0,parent=scene){const m=new THREE.Mesh(geo,
 const box=(w,h,d,material,x,y,z,parent)=>mesh(new THREE.BoxGeometry(w,h,d),material,x,y,z,parent);
 const cyl=(r1,r2,h,material,x,y,z,parent,seg=16)=>mesh(new THREE.CylinderGeometry(r1,r2,h,seg),material,x,y,z,parent);
 const sph=(r,material,x,y,z,parent)=>mesh(new THREE.SphereGeometry(r,20,15),material,x,y,z,parent);
-{const skyTex=canvasTex(64,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#3e7a8e');gr.addColorStop(0.55,'#7fb8a8');gr.addColorStop(1,'#f2c898');g.fillStyle=gr;g.fillRect(0,0,w,h)});
+{const skyTex=canvasTex(64,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#2e6a7e');gr.addColorStop(0.55,'#6aa88e');gr.addColorStop(1,'#e8c898');g.fillStyle=gr;g.fillRect(0,0,w,h)});
  const sky=new THREE.Mesh(new THREE.SphereGeometry(180,24,16),new THREE.MeshBasicMaterial({map:skyTex,side:THREE.BackSide,fog:false}));sky.position.y=10;scene.add(sky);
  for(let i=0;i<0;i++){const cl=new THREE.Group();cl.position.set(-60+rnd()*120,17+rnd()*10,-55-rnd()*30);scene.add(cl);
   for(let k=0;k<5;k++){const s=sph(1.6+rnd()*1.8,mat('#ffffff',1),k*1.7-3.4,rnd()*0.7,rnd()*1.2,cl);s.scale.y=0.45;s.castShadow=false}}}
@@ -167,13 +167,13 @@ function limbTube(parent,pts,r,material){const curve=new THREE.CatmullRomCurve3(
 function eagle(parent,x,z,s=1,ry=0,mode='perch',y=0){
  const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);g.rotation.y=ry;parent.add(g);
  const body=sph(0.55,MM.wingE,0,0.78,-0.08,g);body.scale.set(0.85,0.95,1.15);
- const breast=sph(0.46,MM.white,0,0.66,0.3,g);breast.scale.set(0.78,0.95,0.75);
- const throat=sph(0.34,MM.white,0,1.08,0.38,g);throat.scale.set(0.8,0.9,0.7);
+ const breast=sph(0.42,MM.white,0,0.62,0.3,g);breast.scale.set(0.6,0.9,0.68);
+ const throat=sph(0.3,MM.white,0,1.06,0.36,g);throat.scale.set(0.68,0.85,0.62);
  for(const sd of[-1,1]){
   const spread=mode==='fly';
   const wg=new THREE.Group();wg.position.set(sd*0.42,1.05,0.05);g.add(wg);
-  wg.rotation.z=spread?sd*-1.25:sd*0.22; if(spread)wg.rotation.y=sd*-0.25;
-  const w1=sph(0.5,MM.wingE,sd*0.28,-0.3,-0.3,wg);w1.scale.set(0.5,1.15,1.35);w1.rotation.x=0.3;
+  wg.rotation.z=spread?sd*-1.25:sd*0.1; if(spread)wg.rotation.y=sd*-0.25;
+  const w1=sph(0.48,MM.wingE,sd*0.2,-0.3,-0.3,wg);w1.scale.set(0.42,1.1,1.3);w1.rotation.x=0.3;
   const under=sph(0.44,MM.white,sd*0.24,-0.34,-0.18,wg);under.scale.set(0.44,1.0,1.15);under.rotation.x=0.3;
   for(let f=0;f<4;f++){const prim=box(0.13,0.05,0.95,MM.darkBrown,sd*(0.3+f*0.09),-0.78-f*0.05,-0.72-f*0.1,wg);
    prim.rotation.x=0.42;prim.rotation.y=sd*f*0.09}}
@@ -182,7 +182,7 @@ function eagle(parent,x,z,s=1,ry=0,mode='perch',y=0){
   tf.rotation.x=0.3;tf.rotation.y=i*0.06;
   const tb=box(0.15,0.055,0.2,MM.cream,i*0.15,0.44,-1.5,g);tb.rotation.x=0.3}
  // head: buff crest spikes + grey-blue face + huge hooked beak + blue-grey eyes
- const headG=new THREE.Group();headG.position.set(0,1.34,0.5);g.add(headG);TARHEADS.push({g:headG,ph:rnd()*6.28});
+ const headG=new THREE.Group();headG.position.set(0,1.32,0.48);headG.scale.setScalar(1.18);g.add(headG);TARHEADS.push({g:headG,ph:rnd()*6.28});
  if(mode==='hunt')headG.rotation.x=0.35;
  const head=sph(0.34,MM.cream,0,0.02,0,headG);head.scale.set(0.9,0.95,0.95);
  const faceM=sph(0.26,MM.beak,0,0.0,0.16,headG);faceM.scale.set(0.78,0.9,0.72);
@@ -192,8 +192,8 @@ function eagle(parent,x,z,s=1,ry=0,mode='perch',y=0){
   spike.rotation.z=a-Math.PI/2;spike.rotation.x=-0.35}
  for(let i=0;i<9;i++){const spike=mesh(new THREE.ConeGeometry(0.05,0.5,6),MM.buff,
    (i-4)*0.09,0.02-Math.abs(i-4)*0.04,-0.34,headG);spike.rotation.x=1.15;spike.rotation.z=(i-4)*0.16}
- limbTube(headG,[[0,0.14,0.3],[0,0.02,0.52],[0,-0.2,0.58],[0,-0.42,0.46]],0.11,MM.beak);
- const btip=mesh(new THREE.ConeGeometry(0.08,0.34,10),MM.beakTip,0,-0.5,0.42,headG);btip.rotation.x=2.85;
+ limbTube(headG,[[0,0.16,0.28],[0,0.04,0.46],[0,-0.14,0.5],[0,-0.34,0.4]],0.13,MM.beak);
+ const btip=mesh(new THREE.ConeGeometry(0.085,0.3,10),MM.beakTip,0,-0.42,0.38,headG);btip.rotation.x=2.85;
  limbTube(headG,[[0,-0.16,0.3],[0,-0.26,0.44],[0,-0.32,0.42]],0.065,MM.beakTip);
  for(const sd of[-1,1]){
   sph(0.062,MM.eyeBlue,sd*0.19,0.1,0.27,headG);
@@ -248,19 +248,19 @@ function perchBranch(parent,x,y,z,ry=0){const g=new THREE.Group();g.position.set
 // SET A x0 rainforest perch hook
 const setA=new THREE.Group();scene.add(setA);
 {forestFloor(setA);
- perchBranch(setA,2.7,1.55,-4.3,-0.25);
- eagle(setA,2.7,-4.3,1.5,-0.35,'perch',1.72);
- eagle(setA,-4.9,-6.2,0.95,0.5,'perch',1.15);
- perchBranch(setA,-4.9,0.98,-6.2,0.4);
+ perchBranch(setA,2.0,1.05,-3.5,-0.25);
+ eagle(setA,2.0,-3.5,1.35,-0.35,'perch',1.22);
+ eagle(setA,-4.9,-6.2,0.95,0.5,'perch',0.85);
+ perchBranch(setA,-4.9,0.68,-6.2,0.4);
  board('ONE CHICK / 2 YEARS?!',-6.9,5.4,-4.2,0.18,0.95,setA,'BOTH PARENTS ALL-IN');
  board('PHILIPPINE EAGLE',7.0,5.4,-4.2,-0.18,0.95,setA,'NATIONAL BIRD');
  board('ENDEMIC FORESTS',0,8.2,-11.0,0,1.02,setA,'ONLY THE PHILIPPINES')}
 // SET B x+40 canopy hunt
 const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 {forestFloor(setB);
- eagle(setB,0.4,-4.6,1.55,-0.15,'fly',2.5);
- eagle(setB,-4.6,-5.8,1.0,0.45,'hunt',1.3);
- perchBranch(setB,-4.6,1.12,-5.8,0.3);
+ eagle(setB,0.4,-4.6,1.45,-0.15,'fly',1.9);
+ eagle(setB,-4.6,-5.8,1.0,0.45,'hunt',0.95);
+ perchBranch(setB,-4.6,0.78,-5.8,0.3);
  for(let i=0;i<5;i++){const prey=new THREE.Group();prey.position.set(4.6+i*0.85,2.6+((i*37)%3)*0.55,-6.4-i*0.4);setB.add(prey);
   const pb=sph(0.2,i%2?MM.teal:MM.yellow,0,0,0,prey);pb.scale.set(0.8,0.75,1.25);
   sph(0.13,MM.white,0,0.14,0.24,prey);
@@ -278,17 +278,17 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
   tw.rotation.z=Math.PI/2+(rnd()-0.5)*0.35;tw.rotation.y=rnd()*3.14}
  const bowl=cyl(1.25,0.8,0.42,MM.wood,0,2.28,0,nest,18);
  eagle(setC,1.1,-5.0,1.4,-0.3,'nest',2.52);
- eagle(setC,-3.9,-5.6,1.15,0.45,'perch',1.5);
- perchBranch(setC,-3.9,1.32,-5.6,0.35);
+ eagle(setC,-3.9,-5.6,1.1,0.45,'perch',1.05);
+ perchBranch(setC,-3.9,0.88,-5.6,0.35);
  board('MONOGAMOUS PAIR',-6.9,5.5,-4.2,0.18,0.95,setC,'LONG-TERM BOND');
  board('YEAR 1 ... YEAR 2',6.9,5.5,-4.2,-0.18,0.92,setC,'ONE OFFSPRING');
  board('FLEDGE 4-5 MONTHS',0,8.2,-11.0,0,1.0,setC,'THEN 1.5 YEARS NEARBY')}
 // SET D x+120 forest edge + estimates + guards
 const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 {forestFloor(setD,true);
- eagle(setD,3.4,-4.4,1.45,-0.2,'perch',1.6);
- perchBranch(setD,3.4,1.42,-4.4,-0.2);
- eagle(setD,-5.2,-6.4,0.9,0.5,'fly',2.7);
+ eagle(setD,3.2,-4.2,1.35,-0.2,'perch',1.15);
+ perchBranch(setD,3.2,0.98,-4.2,-0.2);
+ eagle(setD,-5.2,-6.4,0.9,0.5,'fly',2.0);
  const mapTex=canvasTex(640,768,(g,w,h)=>{g.fillStyle='#2e7aa8';g.fillRect(0,0,w,h);
   g.fillStyle='#5e9440';
   g.beginPath();g.ellipse(360,180,72,150,0.35,0,7);g.fill();
@@ -391,7 +391,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(off===120||off===80||li%4===1){place(guide,off+(li%8<4?-3.4:3.4),0.25,li%8<4?0.45:-0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}
   else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   if(li===30||li===33||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
-  if(excursion)camSnap(t,li,V(off-mx*0.6,1.9,3.4),V(off-mx*0.9,1.7,2.6),V(off-mx*2.2,1.3,-3.6),V(off-mx*2.3,1.25,-3.8));
+  if(excursion)camSnap(t,li,V(off-mx*0.6,2.3,3.6),V(off-mx*0.9,2.1,2.8),V(off-mx*1.6,2.0,-3.6),V(off-mx*1.7,1.95,-3.8));
   else if(type==='hero')camHero(t,li,V(off-mx*0.1,0.95,5.4),V(off-mx*0.12,1.08,4.7),V(off+mx*0.1,1.95,-2),V(off+mx*0.12,2.05,-2.3));
   else if(type==='ots')camOTS(t,li,V(off+mx*2.1,1.6,2.9),V(off+mx*1.85,1.55,2.25),V(off-mx*0.5,1.5,-2.2),V(off-mx*0.55,1.55,-2.5));
   else if(type==='snap')camSnap(t,li,V(off+mx*1.0,2.5,5.8),V(off+mx*0.7,2.35,4.4),V(off+mx*0.3,2.7,-3.2),V(off+mx*0.32,2.75,-3.5));
