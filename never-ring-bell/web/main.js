@@ -358,7 +358,7 @@ function bellTower(g, x, z, s = 1) {
 }
 let turtle = null;
 function giantTurtle(g) {
-  const t = grp(g, 0.5, 0, -8.0);
+  const t = grp(g, 0.5, 0, -16.5);
   // tempurung raksasa = "bukit" di belakang kota, pola segi enam
   const shell = add(sph(10.5, 36, 22), pbr({ color: '#5c7a3a', roughness: 0.75 }), 0, -1.6, 0, t);
   shell.scale.set(1.5, 0.95, 1.0);
@@ -370,7 +370,7 @@ function giantTurtle(g) {
       pbr({ color: i % 2 ? '#6e8f46' : '#4e6e34', roughness: 0.8 }), px, py, pz, t);
     plate.rotation.set(pz * 0.055, r() * 3, -px * 0.04); }
   // kepala raksasa di kanan, mata membuka saat reveal
-  const head = grp(t, -8.2, 1.2, 8.6); head.rotation.y = 0.55;
+  const head = grp(g, -7.4, 1.2, 0.9); head.rotation.y = 0.55;
   const skull = add(sph(2.5, 28, 20), pbr({ color: '#7a9a52', roughness: 0.7 }), 0, 0, 0, head);
   skull.scale.set(1.25, 0.92, 1.0);
   const snout = add(sph(1.55, 22, 16), pbr({ color: '#8aa862', roughness: 0.7 }), 2.2, -0.55, 0.35, head);
@@ -387,8 +387,8 @@ function giantTurtle(g) {
   lid.scale.set(1.05, 0.95, 0.72);
   // kaki raksasa
   const legs = [];
-  for (const [lx, lz] of [[-9.5, 7.5], [9.5, 7.5], [-11.5, -5.5], [11.5, -5.5]]) {
-    const leg = grp(t, lx, 0, lz);
+  for (const [lx, lz] of [[-8.8, -0.6], [8.8, -0.6], [-11.5, -21], [11.5, -21]]) {
+    const leg = grp(g, lx, 0, lz);
     add(cyl(1.55, 1.95, 4.6, 16), pbr({ color: '#7a9a52', roughness: 0.75 }), 0, 0.6, 0, leg);
     const foot = add(sph(1.9, 18, 12), pbr({ color: '#6e8f46', roughness: 0.8 }), 0.5, -1.55, 0.3, leg);
     foot.scale.set(1.2, 0.55, 1.05);
@@ -403,7 +403,7 @@ function giantTurtle(g) {
     const rise = awake ? Math.min(1, (W2.shot === 'hillmove' ? W2.lt / 1.8 : 1)) : 0;
     t.position.y = rise * 1.5 + (walking ? Math.abs(Math.sin(f * 0.11)) * 0.35 : Math.sin(f * 0.03) * 0.06);
     t.position.x = walking ? Math.sin(f * 0.008) * 1.6 : 0;
-    head.position.y = 1.4 + rise * 2.1 + Math.sin(f * 0.045) * 0.16;
+    head.position.y = 1.2 + rise * 2.1 + Math.sin(f * 0.045) * 0.16;
     head.rotation.z = -0.08 + rise * 0.14 + (W2.shot === 'yawn' ? Math.sin(Math.min(1, W2.lt / 1.4) * Math.PI) * 0.3 : 0);
     lid.scale.y = awake ? Math.max(0.08, 0.95 - rise * 1.1) : 0.95;
     lid.position.y = 0.12 + (awake ? rise * 0.55 : 0);
