@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.62;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.56;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -170,15 +170,15 @@ function limbTube(parent,pts,r,material){const curve=new THREE.CatmullRomCurve3(
 function secBird(parent,x,z,s=1,ry=0,mode='stand',y=0){
  const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);g.rotation.y=ry;parent.add(g);
  const bodyY=mode==='nest'?0.95:1.62;
- const body=sph(0.52,MM.feather,0,bodyY,0,g);body.scale.set(0.78,0.82,1.25);body.rotation.x=0.18;
- const breast=sph(0.4,MM.pale,0,bodyY-0.14,0.34,g);breast.scale.set(0.62,0.9,0.7);
+ const body=sph(0.52,MM.feather,0,bodyY,0,g);body.scale.set(0.68,0.74,1.38);body.rotation.x=0.18;
+ const breast=sph(0.4,MM.pale,0,bodyY-0.14,0.34,g);breast.scale.set(0.54,0.82,0.66);
  // wings: grey coverts + black primaries
  for(const sd of[-1,1]){
   const spread=(mode==='kick'||mode==='fly');
   const wg=new THREE.Group();wg.position.set(sd*0.36,bodyY+0.24,0.12);g.add(wg);
   wg.rotation.z=spread?sd*-1.15:sd*0.08; if(spread)wg.rotation.y=sd*-0.2;
-  const cov=sph(0.46,MM.grey,sd*0.16,-0.26,-0.34,wg);cov.scale.set(0.4,1.0,1.35);cov.rotation.x=0.35;
-  for(let f=0;f<5;f++){const prim=box(0.12,0.045,1.0,MM.black,sd*(0.22+f*0.1),-0.62-f*0.07,-0.78-f*0.08,wg);
+  const cov=sph(0.46,MM.grey,sd*0.16,-0.26,-0.34,wg);cov.scale.set(0.34,0.92,1.45);cov.rotation.x=0.35;
+  for(let f=0;f<5;f++){const prim=box(0.17,0.045,1.18,MM.black,sd*(0.26+f*0.11),-0.62-f*0.07,-0.78-f*0.08,wg);
    prim.rotation.x=0.45;prim.rotation.y=sd*f*0.1}}
  // long tail black with white streamers
  for(let i=-2;i<=2;i++){const tf=box(0.13,0.04,1.25,MM.black,i*0.11,bodyY-0.22,-1.05,g);
@@ -259,7 +259,7 @@ function savanna(parent,edge=false){
  const ground=box(30,0.4,18,MM.sav,0,-0.22,-3.5,parent);ground.castShadow=false;
  for(let i=0;i<90;i++){const tx=-13+rnd()*26,tz=-9+rnd()*11.5;
   if(Math.abs(tx)<3.8&&tz>-3.0)continue;
-  const tu=mesh(new THREE.ConeGeometry(0.26+rnd()*0.22,0.55+rnd()*0.55,7),i%3?MM.dry:MM.leaf3,tx,0.26,tz,parent);
+  const tu=mesh(new THREE.ConeGeometry(0.19+rnd()*0.16,0.4+rnd()*0.42,7),i%3?MM.dry:MM.leaf3,tx,0.26,tz,parent);
   tu.rotation.z=(rnd()-0.5)*0.35}
  for(let i=0;i<16;i++){const r=sph(0.18+rnd()*0.4,i%2?MM.rock:MM.soil,-12+rnd()*24,0.08,-2.6-rnd()*6,parent);r.scale.y=0.55}
  for(let i=0;i<7;i++){const sh=sph(0.5+rnd()*0.5,i%2?MM.leaf:MM.leaf2,-11+i*3.7+(rnd()-0.5),0.4,-8.6-rnd()*2.2,parent);sh.scale.y=0.62}
@@ -279,8 +279,8 @@ function savanna(parent,edge=false){
 // SET A x0 savanna kick hook
 const setA=new THREE.Group();scene.add(setA);
 {savanna(setA);
- secBird(setA,0.1,-4.5,1.32,-0.25,'kick',0);
- snake(setA,1.85,-3.15,1.05,0.5);
+ secBird(setA,-0.5,-4.7,1.18,-0.35,'kick',0);
+ snake(setA,1.55,-2.95,1.18,0.5);
  secBird(setA,-4.7,-6.4,0.95,0.55,'walk',0);
  secBird(setA,5.4,-7.2,0.8,-0.6,'stand',0);
  board('KICKS SNAKES?!',-6.9,5.4,-4.2,0.18,0.95,setA,'ON FOOT!');
@@ -293,7 +293,7 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
  box(2.3,0.06,1.7,MM.alu,1.15,0.19,-3.7,setB);
  for(const [px,pz] of [[0.05,-4.5],[2.25,-4.5],[0.05,-2.9],[2.25,-2.9]])cyl(0.07,0.07,0.1,MM.red,px,0.24,pz,setB,10);
  snake(setB,1.35,-3.55,0.92,0.4,true);
- secBird(setB,-0.55,-4.7,1.28,0.35,'kick',0);
+ secBird(setB,-1.0,-4.9,1.15,0.35,'kick',0);
  secBird(setB,-5.2,-6.6,0.9,0.6,'stand',0);
  const gaugeTex=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#f6ecd2';g.fillRect(0,0,w,h);
   g.strokeStyle='#2a1c10';g.lineWidth=10;g.strokeRect(5,5,w-10,h-10);
@@ -318,7 +318,7 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
  for(let i=0;i<20;i++){const tw=cyl(0.04,0.055,3.0,MM.wood2,(rnd()-0.5)*0.8,(i%3)*0.09,(rnd()-0.5)*0.8,nest,7);
   tw.rotation.z=Math.PI/2+(rnd()-0.5)*0.3;tw.rotation.y=rnd()*3.14}
  cyl(1.45,0.95,0.4,MM.wood,0,-0.08,0,nest,18);
- secBird(setC,1.15,-5.3,1.05,-0.3,'nest',5.55);
+ secBird(setC,1.15,-5.3,1.28,-0.3,'nest',5.55);
  secBird(setC,-4.2,-5.4,1.0,0.5,'walk',0);
  snake(setC,4.9,-3.6,0.8,-0.6);
  board('NEST ATOP ACACIA',-6.9,5.5,-4.2,0.18,0.92,setC,'FLAT-CROWNED TREE');
