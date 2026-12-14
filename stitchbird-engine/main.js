@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.74;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.86;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -135,6 +135,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 
+
 // ===== Video 262 sets ref ref-photos/: hihi jantan kepala hitam, jambul telinga+bahu putih,
 // dada/sisi kuning emas, perut pucat bergaris, ekor panjang tegak; betina olive-cokelat garis sayap putih =====
 const texGrassW=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#5e7a3e';g.fillRect(0,0,w,h);
@@ -200,7 +201,7 @@ const swimmers=[],bubbles=[],snowflakes=[],TARHEADS=[],LEAPERS=[],HOPPERS=[];let
 function limbTube(parent,pts,r,material){const curve=new THREE.CatmullRomCurve3(pts.map(p=>V(...p)));
  const m=mesh(new THREE.TubeGeometry(curve,16,r,7),material,0,0,0,parent);return m}
 function kowhai(parent,x,y,z,s=1){const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);parent.add(g);
- for(let i=0;i<6;i++){const fx=(i%3-1)*0.34,fy=-Math.floor(i/3)*0.42,fz=((i*37)%3-1)*0.16;
+ for(let i=0;i<4;i++){const fx=(i%2-0.5)*0.44,fy=-Math.floor(i/2)*0.42,fz=((i*37)%3-1)*0.16;
   limbTube(g,[[0,0.3,0],[fx*0.6,0.12,fz],[fx,fy+0.18,fz]],0.022,MM.leaf2);
   const bell=mesh(new THREE.ConeGeometry(0.13,0.42,10),MM.flower,fx,fy,fz,g);bell.rotation.x=Math.PI;
   const cup=sph(0.12,MM.goldD,fx,fy+0.2,fz,g);cup.scale.set(1,0.7,1);
@@ -211,7 +212,7 @@ function branch(parent,x,y,z,ry=0,len=4.6,flowers=true){const g=new THREE.Group(
  limbTube(g,[[-len/2,-0.25,0],[-len/6,0.05,0.1],[len/6,0.12,-0.08],[len/2,0.4,0]],0.09,MM.bark);
  limbTube(g,[[-len/4,0,0],[-len/4-0.7,0.55,0.3]],0.05,MM.bark);
  limbTube(g,[[len/5,0.1,0],[len/5+0.8,0.7,-0.3]],0.045,MM.bark);
- if(flowers){kowhai(g,-len/3,-0.35,0.25,1.0);kowhai(g,len/3.2,-0.2,-0.2,0.85);kowhai(g,0.2,-0.55,0.35,0.75)}
+ if(flowers){kowhai(g,-len/3,-0.3,0.25,0.8);kowhai(g,len/3.2,-0.15,-0.2,0.7)}
  for(let i=0;i<8;i++){const lf=sph(0.16,[MM.leaf,MM.leaf2,MM.leaf3][i%3],-len/2+0.4+i*(len-0.8)/7,0.32+((i*41)%3)*0.14,((i*29)%3-1)*0.3,g);
   lf.scale.set(1.25,0.4,0.8);lf.rotation.y=i*0.7}
  return g}
@@ -220,8 +221,8 @@ function stitchbird(parent,x,z,s=1,ry=0,mode='male',y=1.6){
  const female=(mode==='female'||mode==='nectar');
  const bodyM=female?MM.olive:MM.streak, headM=female?MM.olive:MM.black;
  const body=sph(0.44,bodyM,0,0.58,0,g);body.scale.set(0.76,0.88,1.18);body.rotation.x=-0.32;
- const breast=sph(0.34,female?MM.cream:MM.gold,0,0.52,0.3,g);breast.scale.set(0.68,0.95,0.72);breast.rotation.x=-0.25;
- if(!female)for(const sd of[-1,1]){const side=sph(0.26,MM.gold,sd*0.26,0.66,0.12,g);side.scale.set(0.45,0.9,1.0)}
+ const breast=sph(0.3,female?MM.cream:MM.streak,0,0.5,0.3,g);breast.scale.set(0.6,0.85,0.65);breast.rotation.x=-0.25;
+ if(!female)for(const sd of[-1,1]){const side=sph(0.22,MM.gold,sd*0.27,0.7,0.14,g);side.scale.set(0.4,0.8,0.95)}
  const back=sph(0.4,female?MM.oliveD:MM.dark,0,0.82,-0.14,g);back.scale.set(0.72,0.55,1.05);back.rotation.x=-0.3;
  // folded wings + bold white shoulder tuft / wing bar
  for(const sd of[-1,1]){
@@ -232,13 +233,13 @@ function stitchbird(parent,x,z,s=1,ry=0,mode='male',y=1.6){
    prim.rotation.x=0.45;prim.rotation.y=sd*f*0.07}}
  // long tail cocked up (ref male) layered
  const tailG=new THREE.Group();tailG.position.set(0,0.62,-0.48);g.add(tailG);tailG.rotation.x=mode==='sing'?-0.95:-0.62;
- for(let f=-2;f<=2;f++){const tf=box(0.11,0.028,0.95,f%2?MM.dark:MM.oliveD,f*0.085,0,-0.44,tailG);tf.rotation.y=f*0.09}
+ for(let f=-2;f<=2;f++){const tf=box(0.09,0.028,1.15,f%2?MM.dark:MM.oliveD,f*0.085,0,-0.44,tailG);tf.rotation.y=f*0.09}
  // head
  const headG=new THREE.Group();headG.position.set(0,1.02,0.4);g.add(headG);
  TARHEADS.push({g:headG,ph:rnd()*6.28});
  if(mode==='nectar')headG.rotation.x=0.85;
  if(mode==='sing')headG.rotation.x=-0.38;
- const head=sph(0.27,headM,0,0.04,0,headG);head.scale.set(0.82,0.92,1.05);
+ const head=sph(0.24,headM,0,0.04,0,headG);head.scale.set(0.82,0.92,1.05);
  if(!female){const throat=sph(0.2,MM.black,0,-0.18,0.1,headG);throat.scale.set(0.8,0.9,0.8);
   for(const sd of[-1,1]){const ear=sph(0.1,MM.white,sd*0.2,0.16,-0.05,headG);ear.scale.set(0.35,0.5,1.3);ear.rotation.x=0.3}}
  else{const crown=sph(0.22,MM.oliveD,0,0.16,-0.06,headG);crown.scale.set(0.8,0.55,1.0)}
