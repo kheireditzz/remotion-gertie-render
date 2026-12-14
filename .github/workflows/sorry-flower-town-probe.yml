@@ -20,7 +20,7 @@ jobs:
         run: |
           export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
           echo "CHROME=$CHROME"
-          timeout 1500 node render.mjs stills "0,40,122,690,1118,1846,2550,2677,2818,2880"
+          timeout 1500 node render.mjs stills "295,298,301,304,307,40"
           timeout 900 node render.mjs seq "40-69"
           ls stills | wc -l; ls seq | wc -l
       - uses: actions/upload-artifact@v4
