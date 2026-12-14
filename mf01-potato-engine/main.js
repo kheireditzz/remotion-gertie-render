@@ -356,7 +356,7 @@ function stage(t,li){
  if(mode==='heroR'||mode==='orbit'){sx=cx+0.58;sry=-0.30;ox=cx-1.0;ory=0.48;}
  if(mode==='close2'||mode==='payoff'){sx=cx-0.56;sz=-0.58;ox=cx+0.58;oz=-0.62;ory=-0.34;}
  if(mode==='wide'||mode==='crane'){sx=cx-1.15;sz=-0.95;sry=0.5;sAct='walk';ox=cx+1.2;oz=-1.25;ory=-0.55;oAct='walk';}
- if(mode==='work'){sx=cx+0.38;sz=-0.85;sry=0.95;ox=cx+1.05;oz=-0.75;ory=-0.6;}
+ if(mode==='work'){sx=cx-0.18;sz=-0.85;sry=0.72;ox=cx+1.05;oz=-0.75;ory=-0.6;}
  if(mode==='profile'){sx=cx-0.9+u*1.5;sz=-0.7;sry=1.05;sAct='walk';ox=cx+1.15;oz=-1.2;}
  if(mode==='ecu'||mode==='snap'){sx=cx-0.42;sz=-0.5;sry=0.24;ox=cx+1.05;oz=-1.3;}
  if(mode==='insert'){sx=cx-0.45;sz=-0.62;sry=0.5;ox=cx+1.3;oz=-1.55;}
@@ -370,8 +370,8 @@ function stage(t,li){
  face(skep,sp==='skep'?'shout':(li<10?'smug':li<21?'wide':'wide'));
  // ---- potato state + grip ----
  const holdPos=(c,dy=1.14)=>Lw(c,0,dy,0.60);
- const gripSides=(c,pos,s)=>{arm(c,'Left',pos.clone().add(V(0.345*s,-0.02*s,0.10*s)),dirW(c,1,-0.5,0.2));
-   arm(c,'Right',pos.clone().add(V(-0.345*s,-0.02*s,0.10*s)),dirW(c,-1,-0.5,0.2));};
+ const gripSides=(c,pos,s)=>{arm(c,'Left',pos.clone().add(V(0.33*s,-0.04*s,0.20*s)),dirW(c,1,-0.5,0.2));
+   arm(c,'Right',pos.clone().add(V(-0.33*s,-0.04*s,0.20*s)),dirW(c,-1,-0.5,0.2));};
  if(pstate==='peelHold'||pstate==='holdH'){
    const c=pstate==='holdH'?hero:S;const pos=holdPos(c,1.16);
    const peel=pstate==='holdH'?0:(li===0?0.45+0.55*eu:li===2?0.35+0.3*eu:li===21?0.55+0.45*eu:li===26?0.15+0.85*eu:li===34?0.05+0.92*eu:1);
@@ -435,13 +435,13 @@ function stage(t,li){
  if(mode==='ecu'){pa=[-0.15,1.62,2.75];pb=[-0.02,1.52,2.28];ta=[-0.28,1.32,-0.65];tb=[-0.2,1.3,-0.65];fov=40;}
  else if(mode==='snap'){pa=[0.55,1.7,3.3];pb=[0.38,1.58,2.7];ta=[-0.25,1.34,-0.7];tb=[-0.2,1.32,-0.7];
    const snap=u<0.16?lerp(1.22,0.84,1-Math.pow(1-u/0.16,3)):0.84+0.05*eu;fov=44*snap;}
- else if(mode==='whip'){pa=[-0.2,1.66,3.85];pb=[-0.12,1.58,3.3];ta=[-0.3,1.38,-0.7];tb=[-0.25,1.36,-0.7];fov=43;
+ else if(mode==='whip'){pa=[-0.38,1.66,4.05];pb=[-0.3,1.58,3.5];ta=[-0.48,1.38,-0.7];tb=[-0.44,1.36,-0.7];fov=43;
    const w=clamp((u-0.42)/0.16);yaw=-0.16*(1-eio(w))-0.03*(1-eu);roll=Math.sin(Math.PI*eio(w))*0.04;}
  else if(mode==='hero'){pa=[-0.55,0.78,3.6];pb=[-0.42,0.92,3.05];ta=[-0.35,1.45,-0.75];tb=[-0.3,1.42,-0.75];fov=42;}
  else if(mode==='heroR'){pa=[0.55,0.78,3.6];pb=[0.42,0.92,3.05];ta=[0.35,1.45,-0.75];tb=[0.3,1.42,-0.75];fov=42;}
  else if(mode==='ots'){pa=[1.05,1.85,2.95];pb=[0.88,1.76,2.5];ta=[-0.5,1.4,-0.85];tb=[-0.48,1.38,-0.85];fov=42;}
  else if(mode==='close2'){pa=[0,1.7,4.0];pb=[0.06,1.62,3.42];ta=[0,1.4,-0.7];tb=[0,1.38,-0.7];fov=44;}
- else if(mode==='work'){pa=[-2.25,1.52,2.65];pb=[-1.95,1.42,2.3];ta=[-0.1,1.22,-1.1];tb=[0,1.2,-1.15];fov=44;}
+ else if(mode==='work'){pa=[-1.65,1.62,3.15];pb=[-1.42,1.52,2.75];ta=[-0.3,1.26,-1.05];tb=[-0.25,1.24,-1.1];fov=44;}
  else if(mode==='insert'){pa=[1.25,1.98,2.95];pb=[1.05,1.86,2.5];ta=[-0.2,1.3,-1.0];tb=[-0.22,1.28,-1.05];fov=42;}
  else if(mode==='dutch'){pa=[0.35,1.55,4.15];pb=[0.48,1.42,3.35];ta=[-0.2,1.4,-0.75];tb=[-0.15,1.38,-0.75];fov=52;fovB=40;roll=0.085;}
  else if(mode==='crane'||mode==='wide'){pa=[-0.4,4.7,7.0];pb=[-0.15,3.15,5.7];ta=[0,1.05,-1.3];tb=[0,1.15,-1.25];fov=50;}
