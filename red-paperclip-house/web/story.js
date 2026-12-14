@@ -110,24 +110,44 @@ export const flightCam = (tr, f) => {
   const A = camRaw(prev, cur.a - TRANS / 2), B = camRaw(cur, cur.a + TRANS / 2);
   const dist = Math.hypot(B.pos[0] - A.pos[0], B.pos[2] - A.pos[2]);
   const far = dist > 20;
-  const ctrl = [(A.pos[0] + B.pos[0]) / 2,
-    Math.max(A.pos[1], B.pos[1]) + (far ? 15 : 3.2),
-    Math.max(A.pos[2], B.pos[2]) + (far ? 17 : 2.2)];
-  const e = smooth(p), u = 1 - e;
-  const pos = [0, 1, 2].map((i) => u * u * A.pos[i] + 2 * u * e * ctrl[i] + e * e * B.pos[i]);
+  const e = smooth(p);
+  let pos;
+  if (far) {
+    // JALUR BENAR 4 titik (Kondo 02:31 + 03:02): mundur+naik keluar sisi terbuka
+    // set lama -> terbang menyamping melewati rumah/jalan/lingkungan (strip kota)
+    // -> sejajar di depan set tujuan -> masuk lurus lewat sisi terbuka (pintu/
+    // jendela depan), TIDAK menyusur dinding samping, TIDAK nembus atap/dinding.
+    const midX = (A.pos[0] + B.pos[0]) / 2, topY = Math.max(A.pos[1], B.pos[1]) + 12;
+    const W = [A.pos,
+      [A.pos[0], A.pos[1] + 5.5, Math.max(A.pos[2] + 7, 14)],
+      [midX, topY, 19],
+      [B.pos[0], B.pos[1] + 4.5, Math.max(B.pos[2] + 9, 14.5)],
+      B.pos];
+    // Catmull-Rom mulus lewat semua titik jalur
+    const seg = Math.min(W.length - 2, Math.floor(e * (W.length - 1)));
+    const t = e * (W.length - 1) - seg;
+    const P0 = W[Math.max(0, seg - 1)], P1 = W[seg], P2 = W[seg + 1], P3 = W[Math.min(W.length - 1, seg + 2)];
+    pos = [0, 1, 2].map((i) => 0.5 * ((2 * P1[i]) + (-P0[i] + P2[i]) * t +
+      (2 * P0[i] - 5 * P1[i] + 4 * P2[i] - P3[i]) * t * t +
+      (-P0[i] + 3 * P1[i] - 3 * P2[i] + P3[i]) * t * t * t));
+  } else {
+    const ctrl = [(A.pos[0] + B.pos[0]) / 2,
+      Math.max(A.pos[1], B.pos[1]) + 3.2, Math.max(A.pos[2], B.pos[2]) + 2.2];
+    const u = 1 - e;
+    pos = [0, 1, 2].map((i) => u * u * A.pos[i] + 2 * u * e * ctrl[i] + e * e * B.pos[i]);
+  }
   const FA = focusOf(prev), FB = focusOf(cur);
-  // ARAH pandang di-slerp (bukan titik fokus di-lerp): lerp titik = menatap tanah
-  // kosong di tengah antar-set (burik hijau). Slerp arah: awal menatap shot lama,
-  // berputar mulus, tengah penerbangan menatap TUJUAN (bangunan+karakter tujuan
-  // selalu di tengah frame), akhir persis framing shot baru.
+  // ARAH pandang di-slerp cepat ke tujuan (selesai ~60% penerbangan): menatap
+  // titik tengah antar-set = tanah kosong burik; menatap tujuan = rumah+jalan+
+  // karakter tujuan selalu mengisi frame selama terbang.
   const dir = (F) => { const v = [F[0] - pos[0], F[1] - pos[1], F[2] - pos[2]];
     const L = Math.hypot(...v) || 1; return v.map((x) => x / L); };
-  const dA = dir(FA), dB = dir(FB), q = smooth(clamp((p - 0.04) / 0.92));
+  const dA = dir(FA), dB = dir(FB), q = smooth(clamp((p - 0.08) / 0.52));
   let d = dA.map((x, i) => x + (dB[i] - x) * q);
   const DL = Math.hypot(...d) || 1; d = d.map((x) => x / DL);
   const look = pos.map((x, i) => x + d[i] * 12);
-  return { pos, look, fov: lerp(A.fov, B.fov, e) + Math.sin(p * Math.PI) * (far ? 9 : 5),
-    roll: lerp(A.roll, B.roll, e) + Math.sin(p * Math.PI) * 3.5 * Math.sign(B.pos[0] - A.pos[0] || 1),
+  return { pos, look, fov: lerp(A.fov, B.fov, e) + Math.sin(p * Math.PI) * (far ? 7 : 5),
+    roll: lerp(A.roll, B.roll, e) + Math.sin(p * Math.PI) * 3.0 * Math.sign(B.pos[0] - A.pos[0] || 1),
     shadowAt: lerp3(FA, FB, e), flight: Math.sin(p * Math.PI) };
 };
 export const camAt = (f) => camRaw(shotAt(f), f);
