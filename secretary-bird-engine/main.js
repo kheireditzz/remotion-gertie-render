@@ -280,7 +280,7 @@ function savanna(parent,edge=false){
 const setA=new THREE.Group();scene.add(setA);
 {savanna(setA);
  secBird(setA,-0.5,-4.7,1.18,-0.35,'kick',0);
- snake(setA,1.55,-2.95,1.18,0.5);
+ snake(setA,2.35,-2.5,1.3,0.5);
  secBird(setA,-4.7,-6.4,0.95,0.55,'walk',0);
  secBird(setA,5.4,-7.2,0.8,-0.6,'stand',0);
  board('KICKS SNAKES?!',-6.9,5.4,-4.2,0.18,0.95,setA,'ON FOOT!');
