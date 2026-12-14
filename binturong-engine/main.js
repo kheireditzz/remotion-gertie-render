@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.94;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=1.04;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -140,6 +140,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 
+
 // ===== Video 268 sets ref ref-photos/: binturong profil di cabang, bulu shaggy hitam-abu ujung pucat,
 // kumis putih panjang, telinga berjambul, mata amber, ekor bushy prehensil melilit cabang =====
 const texGrassW=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#4e7038';g.fillRect(0,0,w,h);
@@ -191,7 +192,7 @@ const layerTex=canvasTex(512,640,(g,w,h)=>{
   g.beginPath();g.arc(x,y,r,0,7);g.arc(x+r*0.7,y+8,r*0.7,0,7);g.arc(x-r*0.7,y+10,r*0.65,0,7);g.fill();g.stroke()}
  g.textAlign='center';g.font='74px Anton, sans-serif';g.fillStyle='#2c2c30';g.fillText('BINTURONG',w/2,h*0.90);
  g.font='46px Anton, sans-serif';g.fillStyle='#c83a10';g.fillText('SMELLS LIKE POPCORN?!',w/2,h*0.97);});
-const MM={fur:mat('#ffffff',0.98,0,texFur),furD:mat('#242428',0.98),furL:mat('#5a5a5e',0.98),
+const MM={fur:mat('#6e6e72',0.98,0,texFur),furD:mat('#242428',0.98),furL:mat('#3d3d42',0.98),
  muzzle:mat('#6e6e68',0.95),cream:mat('#e8e2d2',0.9),nose:mat('#141416',0.45),
  eyeA:new THREE.MeshStandardMaterial({color:'#c8862a',emissive:'#6e4208',emissiveIntensity:0.5,roughness:0.25}),
  eye:mat('#14100c',0.25),white:mat('#ffffff',0.85),black:mat('#22262a',0.8),
@@ -237,12 +238,12 @@ function binturong(parent,x,z,s=1,ry=0,mode='climb',y=0){
  const shoulder=sph(0.46,MM.fur,0.55,0.08,0,bodyG);shoulder.scale.set(1.0,0.85,0.78);
  const hip=sph(0.48,MM.fur,-0.58,0.05,0,bodyG);hip.scale.set(1.0,0.88,0.8);
  const back=sph(0.5,MM.furL,-0.05,0.24,0,bodyG);back.scale.set(1.55,0.5,0.66);
- for(let i=0;i<12;i++){const fr=box(0.09,0.34,0.5,i%2?MM.furD:MM.furL,-0.78+i*0.145,-0.38,0,bodyG);fr.rotation.z=(i%3-1)*0.14}
+ for(let i=0;i<12;i++){const fr=box(0.09,0.2,0.46,i%2?MM.furD:MM.furL,-0.78+i*0.145,-0.34,0,bodyG);fr.rotation.z=(i%3-1)*0.14}
  // short legs, flat paws + claws gripping branch
  const legPos=[[0.62,0.26],[0.62,-0.26],[-0.62,0.27],[-0.62,-0.27]];
  legPos.forEach(([lx,lz],i)=>{
   const reach=(mode==='reach'&&i===0);
-  const leg=cyl(0.11,0.13,0.52,MM.fur,lx+(reach?0.34:0),-0.42+(reach?0.18:0),lz,bodyG,10);
+  const leg=cyl(0.14,0.16,0.52,MM.fur,lx+(reach?0.34:0),-0.42+(reach?0.18:0),lz,bodyG,10);
   if(reach)leg.rotation.z=-0.95;
   const paw=sph(0.15,MM.furD,lx+(reach?0.62:0.05),-0.68+(reach?0.42:0),lz,bodyG);paw.scale.set(1.25,0.55,0.95);
   for(let c=0;c<3;c++){const claw=mesh(new THREE.ConeGeometry(0.028,0.14,7),MM.cream,
@@ -250,16 +251,16 @@ function binturong(parent,x,z,s=1,ry=0,mode='climb',y=0){
  // bushy prehensile tail: down from hip, wrapping right around the branch
  const tailPts=[[-0.95,0.12,0],[-1.35,-0.05,0.08],[-1.55,-0.42,0.18]];
  for(let i=0;i<=8;i++){const a=i/8*Math.PI*1.85+0.5;
-  tailPts.push([-1.62+Math.sin(a)*0.06,-0.48+Math.cos(a)*0.34,Math.sin(a)*0.34])}
+  tailPts.push([-1.62+Math.sin(a)*0.06,-0.48+Math.cos(a)*0.42,0.3+Math.sin(a)*0.42])}
  tailPts.push([-1.45,-0.15,0.3],[-1.25,0.02,0.34]);
- limbTube(bodyG,tailPts,0.155,MM.fur);
+ limbTube(bodyG,tailPts,0.19,MM.fur);
  limbTube(bodyG,tailPts.map(p=>[p[0],p[1]+0.07,p[2]]),0.09,MM.furL);
  // head wedge, muzzle, amber eyes, tufted ears, white whiskers
  const headG=new THREE.Group();headG.position.set(1.02,0.18,0);bodyG.add(headG);
  TARHEADS.push({g:headG,ph:rnd()*6.28});
  if(mode==='scent')headG.rotation.z=-0.38;
  if(mode==='sleep')headG.rotation.z=-0.3;
- const head=sph(0.36,MM.fur,0,0,0,headG);head.scale.set(1.05,0.88,0.82);
+ const head=sph(0.42,MM.fur,0,0,0,headG);head.scale.set(1.05,0.9,0.85);
  const cheek=sph(0.3,MM.furL,0.08,-0.12,0,headG);cheek.scale.set(1.0,0.75,0.85);
  const muzzle=sph(0.2,MM.muzzle,0.36,-0.1,0,headG);muzzle.scale.set(1.15,0.72,0.78);
  sph(0.075,MM.nose,0.56,-0.05,0,headG);
@@ -267,11 +268,11 @@ function binturong(parent,x,z,s=1,ry=0,mode='climb',y=0){
  for(const sd of[-1,1]){
   const ear=sph(0.13,MM.furD,-0.12,0.3,sd*0.2,headG);ear.scale.set(0.8,1.0,0.55);
   const inner=sph(0.07,MM.cream,-0.08,0.3,sd*0.27,headG);inner.scale.set(0.7,0.9,0.4);
-  limbTube(headG,[[-0.14,0.38,sd*0.2],[-0.24,0.62,sd*0.24],[-0.3,0.82,sd*0.26]],0.028,MM.furD);
+  limbTube(headG,[[-0.14,0.38,sd*0.2],[-0.22,0.56,sd*0.24],[-0.27,0.7,sd*0.26]],0.04,MM.furD);
   if(mode==='sleep'){const lid=box(0.16,0.03,0.05,MM.furD,0.24,0.08,sd*0.26,headG);lid.rotation.y=sd*0.5}
   else{sph(0.062,MM.eyeA,0.24,0.08,sd*0.26,headG);sph(0.03,MM.eye,0.28,0.08,sd*0.3,headG);
    const hi=sph(0.014,MM.white,0.29,0.12,sd*0.32,headG);hi.castShadow=false}
-  for(let wI=0;wI<5;wI++)limbTube(headG,[[0.42,-0.12+wI*0.03,sd*0.1],[0.72,-0.16+wI*0.07,sd*0.34],[0.98,-0.2+wI*0.1,sd*0.52]],0.008,MM.white);
+  for(let wI=0;wI<5;wI++)limbTube(headG,[[0.42,-0.12+wI*0.03,sd*0.1],[0.72,-0.16+wI*0.07,sd*0.34],[0.88,-0.2+wI*0.09,sd*0.46]],0.008,MM.white);
  }
  if(mode==='scent')scentPuffs(g,-1.3,branchY+0.5,0.4);
  if(mode==='reach')figCluster(g,1.95,branchY+0.75,0.35,1.05);
@@ -331,7 +332,7 @@ function forest(parent,kind='day'){
 // SET A x0 day canopy hook: binturong profil ekor melilit cabang
 const setA=new THREE.Group();scene.add(setA);
 {forest(setA,'day');
- binturong(setA,1.6,-3.7,1.3,0.42,'climb',0);
+ binturong(setA,1.85,-3.7,1.45,0.42,'climb',0);
  binturong(setA,-5.4,-6.6,0.95,0.7,'sleep',0);
  binturong(setA,6.2,-6.9,0.85,-0.6,'climb',0);
  popcornBucket(setA,-3.4,-2.4,0.9);
@@ -470,11 +471,11 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(ak!==1&&li!==35)holdPanel(maya);
   if(li!==35&&ak!==6)holdMagnifier(finn);
   if(off===120||off===80||li%4===1){place(guide,off+(li%8<4?-3.4:3.4),0.25,li%8<4?0.45:-0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}
-  else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
-  if(li===30||li===33||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
-  if(li===0){place(maya,-0.15,2.55,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.6,2.4,-3.7));panel.visible=false;camHero(t,li,V(0.05,1.0,7.2),V(0.1,1.08,6.5),V(0.35,1.35,-2.6),V(0.4,1.4,-2.8))}
+  else if(li===35){guide.root.visible=false;stick.visible=false}
+  if(li===30||li===33){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
+  if(li===0){place(maya,-0.15,2.55,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.6,2.4,-3.7));panel.visible=false;camHero(t,li,V(0.2,1.05,6.6),V(0.25,1.1,6.0),V(0.7,1.5,-3.2),V(0.75,1.55,-3.4))}
   else if(li===21){camCrane(t,li,V(off-2.2,5.2,7.2),V(off-1.2,4.2,5.2),V(off+0.9,1.2,-4.6),V(off+1.1,1.3,-4.9))}
-  else if(li===15){camSnap(t,li,V(off-5.7,2.9,4.7),V(off-5.2,2.6,3.9),V(off-1.9,0.8,-3.9),V(off-1.85,0.85,-4.0))}
+  else if(li===15){camSnap(t,li,V(off+0.1,2.7,3.8),V(off+0.4,2.5,3.0),V(off+1.0,2.1,-3.8),V(off+1.05,2.15,-3.9))}
   else if(excursion)camSnap(t,li,V(off-mx*0.6,1.9,3.4),V(off-mx*0.9,1.7,2.6),V(off-mx*2.2,1.3,-3.6),V(off-mx*2.3,1.25,-3.8));
   else if(type==='hero')camHero(t,li,V(off-mx*0.1,0.95,4.7),V(off-mx*0.12,1.08,4.15),V(off+mx*0.1,1.95,-2),V(off+mx*0.12,2.05,-2.3));
   else if(type==='ots')camOTS(t,li,V(off+mx*2.1,1.6,2.9),V(off+mx*1.85,1.55,2.25),V(off-mx*0.5,1.5,-2.2),V(off-mx*0.55,1.55,-2.5));
