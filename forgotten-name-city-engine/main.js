@@ -713,6 +713,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
 window.__variasi=VARIASI;
 // REBUILD flight kontinu: pose akhir tiap shot dihitung dulu, kamera terbang smooth
 // dari pose sebelumnya (arc naik menyorot rumah) ke pose shot ini, tanpa hard-cut.
+const CHARMAP={maya,finn}; // rebuild: POSES/dialogueFrame butuh sebelum definisi lama
 const POSES=SHOTS.map((s,i)=>{const te=i<35?L(i+1)-0.09:DUR-0.05;s.fn(te);dialogueFrame(te);
  return{p:camera.position.clone(),tg:focus.clone(),fov:camera.fov,roll:(window.__cam&&window.__cam.roll)||0}});
 function flightBlend(t){const li=lineAt(t);if(li===0)return;const a=L(li)-0.08,dt=t-a;
@@ -738,7 +739,7 @@ function cardDraw(t){if(!cardAt)return;const[text,y,sz,colr]=cardAt;const S=WW/1
 function bangDraw(t){if(!bangAt)return;const p=bangAt.clone().project(camera);if(p.z>1)return;const x=(p.x+1)/2*WW,y=(1-p.y)/2*HH,S=WW/1080,s=1+0.08*Math.sin(t*30);
  og.save();og.translate(x,y);og.scale(S*s,S*s);og.font='120px Anton, sans-serif';og.textAlign='center';og.textBaseline='middle';og.lineWidth=18;og.strokeStyle='#000';og.strokeText('!',0,0);og.fillStyle='#ffe14d';og.fillText('!',0,0);og.restore()}
 // Gerbang dialog 02:38: pembicara medium-closeup, wajah utuh margin aman.
-const CHARMAP={maya,finn};
+/* CHARMAP didefinisikan di atas (rebuild) */
 function dialogueFrame(t){const li=lineAt(t),sp=SPEAKER[li],c=CHARMAP[sp];window.__speaker=null;if(!c||!c.root.visible)return;
  c.root.updateMatrixWorld(true);const head=headC(c);const cam0=camera.position.clone(),fov=camera.fov;
  const tanF=Math.tan(fov*Math.PI/360),dNeed=0.82/(0.25*2*tanF*(WW/HH));
