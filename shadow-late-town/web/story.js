@@ -93,7 +93,7 @@ export const dofAt = (f) => { const S = shotAt(f), C = camAt(f), F = focusOf(S);
 export const worldAt = (f) => { const S = shotAt(f);
   return { shot: S.id, set: S.set, t: f / FPS, lt: (f - S.a) / FPS, k: clamp((f - S.a) / Math.max(1, S.b - S.a)) }; };
 const MILO = { hat: 'cap', hatCol: '#d92b2b', outfit: 'hoodie', top: '#159a8c', pants: '#2e3a5c', shoes: '#2b2b33' };
-const MILO_DOC = { hat: 'cap', hatCol: '#159a8c', outfit: 'lab', shirt: '#159a8c', pants: '#2e3a5c', shoes: '#2b2b33' };
+const MILO_DOC = { hat: 'cap', hatCol: '#d92b2b', outfit: 'hoodie', top: '#159a8c', pants: '#2e3a5c', shoes: '#2b2b33' };
 const NEIGH = { hat: 'beanie', hatCol: '#e8762b', outfit: 'tee', top: '#7a5fd0', pants: '#333a4a', glasses: 'round', shoes: '#333' };
 const BOSS = { hat: 'fedora', hatCol: '#24222a', band: '#b8282b', outfit: 'suit', top: '#2b2f3d', shirt: '#f6f3ee', tie: '#b8282b', moustache: '#3a2a22', shoes: '#2b2118' };
 const STUDENT = { kid: true, hat: 'cap', hatCol: '#2e9a5c', outfit: 'school', top: '#ffffff', pants: '#3b5b9a', backpack: '#e8762b', shoes: '#222' };
@@ -216,17 +216,17 @@ function castAt(S, f) {
       neigh(1.0, -0.05, { expr: 'smile', ear: 0.62, look: -0.5, s: 0.95 }); break;
     case 'wings': { const lift = smooth(clamp((lt - 0.75) / 1.7));
       doc(0, 0.25, { expr: 'shock', ear: grow(lt, 1.15, 3.15, 0.35, 1.15), earFlap: Math.sin(f * 0.42) * 0.65,
-        ground: lift * 2.6, L: 'up', R: 'up', blink: 0, bob: Math.sin(f * 0.42) * 0.05, s: 1.05 });
+        ground: 0, L: 'up', R: 'up', blink: 0, bob: Math.sin(f * 0.42) * 0.05, s: 1.05 });
       neigh(1.75, 0.55, { expr: 'shock', ear: 0.62, L: 'mouth', R: 'mouth', blink: 0 }); break; }
     case 'fly': doc(lerp(-2.4, 2.2, smooth(k)), 0, { expr: 'laugh', ear: 3.2, earFlap: Math.sin(f * 0.38) * 0.8,
-        ground: 4.7 + Math.sin(f * 0.1) * 0.25, L: 'up', R: 'up', bob: 0, roll: Math.sin(f * 0.08) * 0.08, s: 1.12 }); break;
-    case 'laugh': doc(0, 0, { expr: 'laugh', ear: 3.2, earFlap: Math.sin(f * 0.34) * 0.75, ground: 5.25 + Math.sin(f * 0.12) * 0.2,
+        ground: 0, L: 'up', R: 'up', bob: 0, roll: Math.sin(f * 0.08) * 0.08, s: 1.12 }); break;
+    case 'laugh': doc(0, 0, { expr: 'laugh', ear: 3.2, earFlap: Math.sin(f * 0.34) * 0.75, ground: 0,
         L: 'up', R: 'wave', bob: 0, s: 1.22 }); break;
     case 'callback': { const down = smooth(clamp(k / 0.85));
-      doc(-0.55, 0.85, { expr: 'laugh', ear: 3.05, earFlap: Math.sin(f * 0.3) * 0.55, ground: lerp(2.9, 0.15, down),
+      doc(-0.55, 0.85, { expr: 'laugh', ear: 3.05, earFlap: Math.sin(f * 0.3) * 0.55, ground: 0,
         L: 'up', R: 'point', bob: 0, s: 1.1 });
       neigh(0.95, 0.4, { expr: 'shock', ear: grow(lt, 0.62, 2.3, 1.35, 0.85), L: 'mouth', R: 'holdUp', blink: 0 }); break; }
-    case 'cta': doc(-0.55, 0.8, { expr: 'wink', ear: 2.9, earFlap: Math.sin(f * 0.18) * 0.3, ground: 0.12, R: 'wave', L: 'thumb', s: 1.1 });
+    case 'cta': doc(-0.55, 0.8, { expr: 'wink', ear: 2.9, earFlap: Math.sin(f * 0.18) * 0.3, ground: 0, R: 'wave', L: 'thumb', s: 1.1 });
       neigh(0.72, 0.35, { expr: 'laugh', ear: 2.45, L: 'up', R: 'up', bob: Math.abs(Math.sin(f * 0.26)) * 0.06 }); break;
     default: milo(0, 0, { expr: 'grin', R: 'up' });
   }

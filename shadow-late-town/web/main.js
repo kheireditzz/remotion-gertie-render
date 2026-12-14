@@ -264,11 +264,21 @@ function chair(g, x, z, ry = 0, mat = M.wood) {
 
 
 // bayangan terlambat: siluet gelap memanjang di tanah, bergerak tertinggal (ref office-wall-clock)
-function lateShadow(g,x,z,s=1,seed=1){const sh=grp(g,x,0.03,z);const m=new THREE.MeshBasicMaterial({color:'#14102a',transparent:true,opacity:0.55});
- const body=add(sph(0.55,16,10),m,0,0,0.9,sh,{cast:false});body.scale.set(0.85,0.06,2.6);body.userData.ndSkip=true;
- const head=add(sph(0.42,16,10),m,0,0,2.35,sh,{cast:false});head.scale.set(1,0.06,1.15);head.userData.ndSkip=true;
- for(const sx of[-1,1]){const arm=add(sph(0.3,12,8),m,sx*0.62,0,1.15,sh,{cast:false});arm.scale.set(0.5,0.06,1.9);arm.rotation.y=sx*0.5;arm.userData.ndSkip=true;}
- sh.scale.setScalar(s);anim((W2,f)=>{sh.position.x=x+Math.sin(f*0.018+seed*2.1)*0.85;sh.position.z=z+Math.cos(f*0.014+seed)*0.35;sh.rotation.y=Math.sin(f*0.011+seed)*0.45;});
+function lateShadow(g,x,z,s=1,seed=1){const sh=grp(g,x,0,z);const m=new THREE.MeshBasicMaterial({color:'#17122e',transparent:true,opacity:0.82});
+ const body=add(sph(0.52,18,14),m,0,1.02,0,sh,{cast:false});body.scale.set(0.92,1.55,0.32);body.userData.ndSkip=true;
+ const head=add(sph(0.46,20,16),m,0,2.12,0,sh,{cast:false});head.scale.set(1,1.08,0.34);head.userData.ndSkip=true;
+ const cap=add(new THREE.ConeGeometry(0.34,0.62,12),new THREE.MeshBasicMaterial({color:'#2b4a8c',transparent:true,opacity:0.9}),0.14,2.72,0,sh,{cast:false});cap.rotation.z=-0.5;cap.scale.z=0.4;cap.userData.ndSkip=true;
+ for(const sx of[-1,1]){const arm=add(cyl(0.09,0.07,1.05,8),m,sx*0.62,1.25,0,sh,{cast:false});arm.rotation.z=sx*0.55;arm.scale.z=0.4;arm.userData.ndSkip=true;
+  const leg=add(cyl(0.09,0.07,0.95,8),m,sx*0.24,0.42,0,sh,{cast:false});leg.rotation.z=sx*0.22;leg.scale.z=0.4;leg.userData.ndSkip=true;
+  const eye=add(sph(0.055,10,8),new THREE.MeshBasicMaterial({color:'#ffe9a8'}),sx*0.16,2.2,0.17,sh,{cast:false});eye.userData.ndSkip=true;}
+ const blob=add(sph(0.7,16,10),new THREE.MeshBasicMaterial({color:'#14102a',transparent:true,opacity:0.4}),0,0.03,0.25,sh,{cast:false});blob.scale.set(1.15,0.06,0.75);blob.userData.ndSkip=true;
+ sh.scale.setScalar(s);
+ anim((W2,f)=>{const dance=['wings','fly','laugh','callback','cta','queue','queue2'].includes(W2.shot);
+  const walk=Math.sin(f*0.09+seed*2.1);
+  sh.position.x=x+walk*(dance?0.55:0.8);sh.position.z=z+Math.cos(f*0.07+seed)*0.22;
+  sh.position.y=dance?Math.abs(Math.sin(f*0.24+seed))*0.34:Math.abs(Math.sin(f*0.09+seed*2.1))*0.07;
+  sh.rotation.z=dance?Math.sin(f*0.24+seed)*0.22:Math.sin(f*0.05+seed)*0.07;
+  sh.rotation.y=Math.sin(f*0.04+seed)*0.35;});
  return sh;}
 function clockTower(g,x,z){const t=grp(g,x,0,z);add(tbox(2.2,7.5,2.2,2),texM(P.plaster(61,12),2,4,'#d8c8b0'),0,3.75,0,t);
  const roof=add(new THREE.ConeGeometry(2.0,1.9,4),toon({color:'#7a3a6a'}),0,8.45,0,t);roof.rotation.y=Math.PI/4;
@@ -504,10 +514,31 @@ function wideHatStand(g, x, z) { // rak topi lebar (ref wide-hat.jpg)
     add(cyl(0.2, 0.24, 0.22, 18), toon({ color: cols[i] }), hx, y + 0.12, hz, s); }
   return s; }
 
+
+function cityRow(g,seed=1){const mats=[M.plaster,M.plaster2,texM(P.plaster(61,12),2,2,'#e8c8a8'),texM(P.plaster(71,200),2,2,'#b8cce0'),texM(P.plaster(81,330),2,2,'#e8b8c8')];
+ for(let i=0;i<7;i++){bgBuilding(g,-15+i*5,-11.5-(i%2)*2.5,4.2,6+(i*seed)%5,4,mats[i%5],'#ffe2a8',0.55,i+seed);}
+ for(let i=0;i<5;i++){tree(g,-9+i*4.6,-3.4+(i%2)*1.2,1.0+(i%3)*0.18,i%2===0,seed+i);lampPost(g,-7.5+i*3.8,3.1,true);}}
+function gearKey(g,x,z){const t=grp(g,x,0,z);
+ for(const [gx,gy,gr,col] of [[-0.9,2.6,0.85,'#c8a83c'],[0.55,3.3,0.62,'#8a8f9a'],[0.75,1.9,0.5,'#b87333']]){
+  const gear=grp(t,gx,gy,0);const disc=add(cyl(gr,gr,0.16,24),pbr({color:col,roughness:0.35,metalness:0.75,envMapIntensity:1.2}),0,0,0,gear);disc.rotation.x=Math.PI/2;
+  for(let i=0;i<10;i++){const a=i/10*6.283;const tooth=add(box(0.2,0.3,0.16),disc.material,Math.cos(a)*(gr+0.12),Math.sin(a)*(gr+0.12),0,gear,{cast:false});tooth.rotation.z=a;}
+  add(cyl(0.18,0.18,0.24,16),M.iron,0,0,0,gear,{cast:false}).rotation.x=Math.PI/2;
+  anim((W2,f)=>{gear.rotation.z=f*(['machine','patient','result','queue','queue2'].includes(W2.shot)?-0.045:0.012)*(gr>0.7?1:-1.4);});}
+ const key=grp(t,1.7,1.5,0.4);const ring=add(new THREE.TorusGeometry(0.42,0.09,10,24),pbr({color:'#e0a81c',roughness:0.25,metalness:0.85,envMapIntensity:1.4}),0,0.55,0,key);
+ add(cyl(0.07,0.07,1.5,10),ring.material,0,-0.45,0,key);
+ add(box(0.42,0.16,0.1),ring.material,0.2,-1.05,0,key,{cast:false});add(box(0.32,0.16,0.1),ring.material,0.15,-0.72,0,key,{cast:false});
+ anim((W2,f)=>{key.rotation.z=Math.sin(f*0.06)*0.28;key.position.y=1.5+Math.sin(f*0.09)*0.12;});
+ sign(t,['WINDING TIME'],2.4,0.55,0,4.6,0.2,{bg:'#24222a',fg:'#ffd94e',border:'#ffd94e'});return t;}
+function lanterns(g,seed=1){const cols=['#e2453c','#f2c14e','#3fa8d8','#4f9a5c','#e86a9a'];
+ for(let i=0;i<11;i++){const x=-6+i*1.2,y=4.3-Math.sin(i/10*Math.PI)*0.7;
+  const l=add(sph(0.17,12,10),emissive(cols[(i+seed)%5],1.15),x,y,2.6,g,{cast:false});l.scale.y=1.2;l.userData.ndSkip=true;
+  anim((W2,f)=>{l.position.y=y+Math.sin(f*0.05+i*1.3)*0.06;});}}
+
 // ---------- 10 sub-lokasi ----------
 function buildStreet() {
   const g = setGroup('street');
-  lateShadow(g,-1.2,1.9,1.15,1);lateShadow(g,2.6,0.9,0.95,2);clockTower(g,-7.8,-4.6);
+  cityRow(g,3);lanterns(g,3);
+  lateShadow(g,-1.2,1.9,1.15,1);lateShadow(g,2.6,0.9,0.95,2);clockTower(g,5.9,-5.2);
   ground(g, M.grass);
   const road = add(new THREE.PlaneGeometry(46, 5.5), M.asphalt, 0, 0.0, 5.6, g, { cast: false }); road.rotation.x = -Math.PI / 2;
   const walk = add(new THREE.PlaneGeometry(46, 3.6), M.stone, 0, 0.01, 1.2, g, { cast: false }); walk.rotation.x = -Math.PI / 2;
@@ -570,6 +601,7 @@ function buildSchool() {
 }
 function buildMarket() {
   const g = setGroup('market');
+  cityRow(g,7);lanterns(g,7);
   lateShadow(g,-1.6,1.4,1.05,5);lateShadow(g,2.8,0.7,0.9,6);
   ground(g, M.grass);
   const plaza = add(new THREE.PlaneGeometry(30, 13), M.stone, 0, 0.005, 0.5, g, { cast: false }); plaza.rotation.x = -Math.PI / 2;
@@ -598,6 +630,7 @@ function buildMarket() {
 }
 function buildRally() {
   const g = setGroup('rally');
+  cityRow(g,11);lanterns(g,11);
   lateShadow(g,-0.4,2.2,1.2,7);lateShadow(g,3.0,1.2,0.95,8);
   ground(g, M.grass);
   const plaza = add(new THREE.PlaneGeometry(28, 12), M.stone, 0, 0.005, 1.2, g, { cast: false }); plaza.rotation.x = -Math.PI / 2;
@@ -676,7 +709,8 @@ function buildHome() {
 }
 function buildOffice() {
   const g = setGroup('office');
-  clockTower(g,5.6,-3.2);lateShadow(g,-1.6,1.6,1.05,11);lateShadow(g,2.2,0.8,0.9,12);
+  gearKey(g,-4.6,-2.4);
+  clockTower(g,4.4,-3.6);lateShadow(g,-1.6,1.6,1.05,11);lateShadow(g,2.2,0.8,0.9,12);
   interior(g, texM(P.plaster(81, 205), 3, 2, '#d8e2ea'), texM(P.stone(181, 210, 12, 72, 64, 64), 10, 10));
   sign(g, ['LIBRARY', 'NO QUESTIONS'], 4.4, 1.5, 0, 5.0, -4.42, { bg: '#1c3a5c', fg: '#7dffb0', border: '#7dffb0' });
   const deskUnit = (x, z, ry = 0) => { const d = grp(g, x, 0, z, ry);
@@ -702,7 +736,8 @@ function buildOffice() {
 }
 function buildClinic() {
   const g = setGroup('clinic');
-  clockTower(g,-5.4,-2.6);lateShadow(g,0.6,1.8,1.15,13);lateShadow(g,3.0,0.8,0.9,14);
+  gearKey(g,-3.4,-2.2);
+  clockTower(g,4.6,-3.4);lateShadow(g,0.6,1.8,1.15,13);lateShadow(g,3.0,0.8,0.9,14);
   interior(g, texM(P.plaster(91, 185), 3, 2, '#eef6f4'), texM(P.stone(181, 190, 40, 72, 64, 64), 10, 10));
   sign(g, ['CLOCK TOWER'], 5.2, 0.95, 0, 5.25, -4.42, { bg: '#0c5a50', fg: '#ffffff', border: '#7dffb0' });
   sign(g, ['SHADOW', 'CHART'], 1.25, 1.7, -5.5, 3.6, -4.4, { bg: '#ffffff', fg: '#c0453e', border: '#159a8c' });
@@ -741,7 +776,8 @@ function buildClinic() {
 }
 function buildClinicOut() {
   const g = setGroup('clinicout');
-  clockTower(g,6.4,-3.4);lateShadow(g,-1.8,1.8,1.1,15);lateShadow(g,2.6,1.0,0.95,16);
+  cityRow(g,17);lanterns(g,17);
+  clockTower(g,5.2,-4.2);lateShadow(g,-1.8,1.8,1.1,15);lateShadow(g,2.6,1.0,0.95,16);
   ground(g, M.grass);
   const road = add(new THREE.PlaneGeometry(46, 5.5), M.asphalt, 0, 0.0, 6.0, g, { cast: false }); road.rotation.x = -Math.PI / 2;
   const walk = add(new THREE.PlaneGeometry(46, 4.2), M.stone, 0, 0.01, 1.4, g, { cast: false }); walk.rotation.x = -Math.PI / 2;
@@ -780,6 +816,7 @@ function buildClinicOut() {
 }
 function buildMansion() {
   const g = setGroup('mansion');
+  cityRow(g,23);lanterns(g,23);
   lateShadow(g,-1.4,2.0,1.15,17);lateShadow(g,2.8,1.0,0.95,18);
   ground(g, M.grass);
   const drive = add(new THREE.PlaneGeometry(13, 12), M.stone, 1.5, 0.005, 2.2, g, { cast: false }); drive.rotation.x = -Math.PI / 2;
@@ -816,7 +853,8 @@ function buildMansion() {
 }
 function buildSky() {
   const g = setGroup('sky');
-  clockTower(g,-6.2,-2.8);lateShadow(g,0.4,2.2,1.3,19);lateShadow(g,3.4,1.2,1.0,20);
+  cityRow(g,29);lanterns(g,29);
+  clockTower(g,4.8,-3.6);lateShadow(g,0.4,2.2,1.3,19);lateShadow(g,3.4,1.2,1.0,20);
   ground(g, M.grass, 70, 50);
   const road = add(new THREE.PlaneGeometry(60, 4.5), M.asphalt, 0, 0.0, 3.5, g, { cast: false }); road.rotation.x = -Math.PI / 2;
   const road2 = add(new THREE.PlaneGeometry(4.5, 40), M.asphalt, -6, 0.005, -4, g, { cast: false }); road2.rotation.x = -Math.PI / 2;
