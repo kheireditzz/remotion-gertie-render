@@ -37,7 +37,7 @@ const blendLight = (A, B, t) => { const out = { ...B };
 export const lightFor = (S, f) => { const cur = { ...LIGHTS[S.light] };
   if (f === undefined) return cur;
   const i = SHOTS.indexOf(S); if (i <= 0) return cur;
-  const TRANS = S.trans ?? 12;
+  const TRANS = S.trans ?? 15;
   if (f - S.a >= TRANS) return cur;
   return blendLight(LIGHTS[SHOTS[i - 1].light], cur, smooth((f - S.a + 1) / TRANS)); };
 const SH = (id, a, b, set, light, focus, cam, extra = {}) => ({ id, a: Math.round(a * FPS), b: Math.round(b * FPS) - 1, set, light, focus, cam, ...extra });
@@ -78,7 +78,7 @@ export const SHOTS = [
   // repair 311: dusk (bukan indoor pale), framing ketat karakter besar (kurangi dinding/stone pucat),
   // whip koridor clinic->mansion lebih panjang+rendah (arc 2.6, fovKick 7) supaya koridor
   // clinicout yang berdandan tetap di frame, bukan tanah kosong dari arc tinggi.
-  SH('lonely',78.37,80.97,'mansion','dusk',[-0.25,1.35,0.55],{r:[6.6,5.8],ang:[18,-10],h:[2.3,1.9],fov:[45,43]},{dof:5,trans:21,arc:2.6,fovKick:7}),
+  SH('lonely',78.37,80.97,'mansion','dusk',[-0.25,1.35,0.55],{r:[6.6,5.8],ang:[18,-10],h:[2.3,1.9],fov:[45,43]},{dof:5,trans:21,fovKick:7}),
   SH('lonely2',80.97,83.30,'clinic','clinic',[0,1.4,0],{r:[5.4,4.6],ang:[-16,8],h:[1.9,1.7],fov:[44,42]},{dof:6}),
   SH('fine',83.30,85.07,'clinic','clinic',[-0.3,1.5,0.3],{r:[3.6,3.0],ang:[10,-4],h:[1.68,1.62],fov:[42,38]},{dof:10}),
   SH('wings',85.07,87.95,'clinic','clinic',[0,2.3,0],{r:[6.8,8.6],ang:[-18,10],h:[2.2,4.0],fov:[44,47],roll:[0,3]},{dof:5}),
@@ -101,12 +101,17 @@ function camRaw(S, f) {
 }
 export const camAt = (f) => {
   const S = shotAt(f), i = SHOTS.indexOf(S), c = camRaw(S, f);
-  const TRANS = S.trans ?? 12;
+  const TRANS = S.trans ?? 15;
   if (i > 0 && f - S.a < TRANS) {
     const p = camRaw(SHOTS[i - 1], SHOTS[i - 1].b), t = smooth((f - S.a + 1) / TRANS);
-    const arcPos = lerp3(p.pos, c.pos, t); arcPos[1] += Math.sin(t * Math.PI) * (S.arc ?? 7.5);
-    return { pos: arcPos, look: lerp3(p.look, c.look, t),
-      fov: lerp(p.fov, c.fov, t) + Math.sin(t * Math.PI) * (S.fovKick ?? 16), roll: lerp(p.roll, c.roll, t) + Math.sin(t * Math.PI) * 5,
+    // repair 311 akar koridor: naik CEPAT melewati dinding samping interior (h6.4) sebelum
+    // melintasi void antar-set, turun lambat di tujuan; look diangkat ke horizon kota
+    // penghubung (bukan menunduk ke tanah kosong). Koridor didandani di main.js buildCorridor.
+    const lift = Math.pow(Math.sin(t * Math.PI), 0.55);
+    const arcPos = lerp3(p.pos, c.pos, t); arcPos[1] += lift * (S.arc ?? 8.5);
+    const look = lerp3(p.look, c.look, t); look[1] += lift * 2.4;
+    return { pos: arcPos, look,
+      fov: lerp(p.fov, c.fov, t) + Math.sin(t * Math.PI) * (S.fovKick ?? 10), roll: lerp(p.roll, c.roll, t) + Math.sin(t * Math.PI) * 5,
       shadowAt: lerp3(p.shadowAt, c.shadowAt, t), whip: Math.sin(t * Math.PI) };
   }
   return c;

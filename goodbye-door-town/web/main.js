@@ -828,6 +828,48 @@ function buildSky() {
 }
 buildStreet(); buildSchool(); buildMarket(); buildRally(); buildHome();
 buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
+// ---------- repair 311: KORIDOR kota penghubung antar-set (akar tanah kosong whip) ----------
+// Set berjarak 60-120 unit; dulu whip melintasi void (tanah/langit pucat, luma ~196-217)
+// dan menembus dinding samping interior. Koridor ini mendandani seluruh lintasan:
+// tanah+jalan menerus, deretan rumah/atap/jendela menyala di utara, pohon+lampu di selatan.
+function buildCorridor() {
+  const g = grp(scene, 0, 0, 0);
+  const base = add(new THREE.PlaneGeometry(760, 90), texM(P.grass(6), 120, 16), 270, -0.06, -6, g, { cast: false });
+  base.rotation.x = -Math.PI / 2;
+  const road = add(new THREE.PlaneGeometry(760, 5.6), M.asphalt, 270, -0.03, 8.6, g, { cast: false });
+  road.rotation.x = -Math.PI / 2;
+  const walk = add(new THREE.PlaneGeometry(760, 2.6), M.stone, 270, -0.025, 4.6, g, { cast: false });
+  walk.rotation.x = -Math.PI / 2;
+  for (let x = -70; x < 640; x += 4) add(box(1.8, 0.02, 0.26), M.white, x, -0.01, 8.6, g, { cast: false });
+  const wallCols = ['#e8d8b8', '#d8b898', '#b8c8d8', '#e0b8a8', '#c8d8b0', '#f0e0c0', '#d0a8b8'];
+  const roofCols = ['#b8564e', '#7a5fd0', '#159a8c', '#e0a81c', '#3f7a8c', '#c0453e'];
+  const r = P.rng(311);
+  for (let i = 0, x = -64; x < 640; x += 11 + r() * 3, i++) {
+    // deret utara (latar whip + skyline di atas dinding interior)
+    const h = 4.6 + r() * 3.4, w = 7 + r() * 3;
+    const b = grp(g, x, 0, -15.5 - (i % 2) * 3.5);
+    add(tbox(w, h, 5, 2.4), texM(P.plaster(40 + i, 60 + i * 7), 3, 2, wallCols[i % wallCols.length]), 0, h / 2, 0, b);
+    const rf = add(new THREE.ConeGeometry(w * 0.72, 1.9, 4), toon({ color: roofCols[i % roofCols.length] }), 0, h + 0.92, 0, b);
+    rf.rotation.y = Math.PI / 4; rf.scale.z = 0.72;
+    for (let wx = -w / 2 + 1.1; wx < w / 2 - 0.6; wx += 1.7)
+      for (let wy = 1.4; wy < h - 0.7; wy += 1.8)
+        add(box(0.85, 1.1, 0.07), r() < 0.55 ? emissive('#ffe2a8', 1.0) : M.window, wx, wy, 2.53, b, { cast: false });
+    add(box(1.05, 2.1, 0.1), toon({ color: roofCols[(i + 2) % roofCols.length] }), (r() - 0.5) * w * 0.5, 1.05, 2.53, b, { cast: false });
+    // deret selatan lebih rendah (foreground whip, di belakang kamera shot normal)
+    if (i % 2 === 0) { const h2 = 3.4 + r() * 1.8, w2 = 6 + r() * 2.5;
+      const b2 = grp(g, x + 5, 0, 17.5);
+      add(tbox(w2, h2, 4.6, 2.4), texM(P.plaster(90 + i, 30 + i * 5), 3, 2, wallCols[(i + 3) % wallCols.length]), 0, h2 / 2, 0, b2);
+      const rf2 = add(new THREE.ConeGeometry(w2 * 0.72, 1.6, 4), toon({ color: roofCols[(i + 1) % roofCols.length] }), 0, h2 + 0.78, 0, b2);
+      rf2.rotation.y = Math.PI / 4; rf2.scale.z = 0.7;
+      for (let wx = -w2 / 2 + 1; wx < w2 / 2 - 0.6; wx += 1.6)
+        add(box(0.8, 1.0, 0.07), r() < 0.5 ? emissive('#ffe2a8', 1.0) : M.window, wx, 1.7, -2.33, b2, { cast: false }); }
+    tree(g, x + 4.6, -9.5 - (i % 3), 1.05 + (i % 3) * 0.14, i % 4 === 0, 400 + i);
+    if (i % 2) tree(g, x - 3.4, 12.6, 0.95 + (i % 2) * 0.2, i % 5 === 0, 500 + i);
+    bush(g, x + 2.2, -8.2, 1.0); lampPost(g, x + 6.2, 5.9, true);
+  }
+  return g;
+}
+buildCorridor();
 // ---------- PINTU GOODBYE: muncul di dinding terdekat tiap kata goodbye ----------
 function goodbyeDoor(setName, x, z, ry, color, shots, delay=0.45, scale=1, y0=0) {
   const g = grp(SETS[setName], x, y0, z, ry);
