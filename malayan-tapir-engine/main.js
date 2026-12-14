@@ -139,6 +139,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 
+
 // ===== Video 269 sets ref ref-photos/: tapir Malaya profil hitam depan + saddle pucat 2/3 belakang,
 // belalai pendek fleksibel melengkung, telinga tepi putih, kuku 4 depan 3 belakang, anak semangka =====
 const texGrassW=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#527a3c';g.fillRect(0,0,w,h);
@@ -324,7 +325,7 @@ function forest(parent,kind='day'){
 // SET A x0 riverbank hook: tapir berenang profil belalai snorkel tegak
 const setA=new THREE.Group();scene.add(setA);
 {forest(setA,'river');
- tapir(setA,2.05,-4.15,1.38,-1.25,'swim',0.05);
+ tapir(setA,2.25,-4.15,1.38,-1.25,'swim',0.05);
  tapir(setA,-5.4,-7.6,1.0,1.15,'stand',0);
  tapir(setA,6.4,-8.0,0.85,-1.1,'browse',0);
  board('SNORKEL NOSE?!',-6.9,5.4,-4.2,0.18,0.95,setA,'MALAYAN TAPIR');
@@ -467,7 +468,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(off===120||off===80||li%4===1){place(guide,off+(li%8<4?-3.4:3.4),0.25,li%8<4?0.45:-0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}
   else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   if(li===30||li===33||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
-  if(li===0){place(maya,-0.38,2.88,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.6,1.15,-4.6));panel.visible=false;camHero(t,li,V(0.05,1.0,7.2),V(0.1,1.08,6.5),V(0.35,1.35,-2.6),V(0.4,1.4,-2.8))}
+  if(li===0){place(maya,-0.52,2.88,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.6,1.15,-4.6));panel.visible=false;camHero(t,li,V(0.05,1.0,7.2),V(0.1,1.08,6.5),V(0.35,1.35,-2.6),V(0.4,1.4,-2.8))}
   else if(li===21){camCrane(t,li,V(off-2.2,5.2,7.2),V(off-1.2,4.2,5.2),V(off+0.9,1.2,-4.6),V(off+1.1,1.3,-4.9))}
   else if(li===15){camSnap(t,li,V(off-5.7,2.9,4.7),V(off-5.2,2.6,3.9),V(off-1.9,0.8,-3.9),V(off-1.85,0.85,-4.0))}
   else if(excursion)camSnap(t,li,V(off-mx*0.6,1.9,3.4),V(off-mx*0.9,1.7,2.6),V(off-mx*2.2,1.3,-3.6),V(off-mx*2.3,1.25,-3.8));
