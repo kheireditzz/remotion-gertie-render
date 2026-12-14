@@ -14,7 +14,7 @@ renderer.setPixelRatio(1); renderer.setSize(W, H, false);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.NoToneMapping;
-const GRADE = { exposure: 0.94, acesMix: 0.72, warm: [1.045, 1.0, 0.94], bloom: 0.32, bloomThresh: 0.72, ao: 0.55 };
+const GRADE = { exposure: 0.86, acesMix: 0.72, warm: [1.045, 1.0, 0.94], bloom: 0.32, bloomThresh: 0.72, ao: 0.55 };
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(42, W / H, 0.08, 900);
 const rx = (a) => a * Math.PI / 180;
@@ -855,18 +855,18 @@ function goodbyeDoor(setName, x, z, ry, color, shots, delay=0.45, scale=1, y0=0)
   });
   return g;
 }
-goodbyeDoor('street', 1.9, -3.55, 0, '#c0392b', ['hook','hook2','twist','because','hats','hats2','milo','tiny','library','library2','broke','idea','idea2','callback','cta'], 0.35, 1.15);
-goodbyeDoor('street', -3.2, -3.55, 0, '#159a8c', ['hats','idea','queue2'], 0.8, 0.95);
-goodbyeDoor('school', 2.9, -4.25, 0, '#2e5aa8', ['school','school2'], 0.5, 1.05);
-goodbyeDoor('market', 1.8, -3.1, 0, '#7a3a9a', ['market','market2'], 0.5, 1.1);
+goodbyeDoor('street', -1.7, -3.3, 0, '#c0392b', ['hook','hook2','twist','because','hats','hats2','milo','tiny','library','library2','broke','idea','idea2','callback','cta'], 0.35, 1.15);
+goodbyeDoor('street', 2.6, -3.3, 0, '#159a8c', ['hats','idea','queue2'], 0.8, 0.95);
+goodbyeDoor('school', -3.1, -4.25, 0, '#2e5aa8', ['school','school2'], 0.5, 1.05);
+goodbyeDoor('market', -2.6, -2.9, 0, '#7a3a9a', ['market','market2'], 0.5, 1.1);
 goodbyeDoor('rally', 1.7, -2.6, 0, '#e8762b', ['rally','rally2'], 0.6, 1.15);
-goodbyeDoor('home', 2.7, -4.25, 0, '#4f9a5c', ['soup','soup2'], 0.7, 1.0);
-goodbyeDoor('office', 2.8, -4.25, 0, '#24222a', ['office','office2','fired'], 0.6, 1.05);
-goodbyeDoor('clinic', 2.6, -4.25, 0, '#d9a441', ['clinic','machine','patient','result','rich2','rich3','lonely2','fine','wings'], 0.45, 1.12);
+goodbyeDoor('home', -3.0, -4.25, 0, '#4f9a5c', ['soup','soup2'], 0.7, 1.0);
+goodbyeDoor('office', -3.2, -4.25, 0, '#24222a', ['office','office2','fired'], 0.6, 1.05);
+goodbyeDoor('clinic', 1.5, -4.25, 0, '#d9a441', ['clinic','machine','patient','result','rich2','rich3','lonely2','fine','wings'], 0.45, 1.12);
 goodbyeDoor('clinic', -2.9, -4.25, 0, '#159a8c', ['machine','result','rich3'], 0.9, 0.62);
-goodbyeDoor('clinicout', 3.4, -2.2, 0, '#c0392b', ['queue','queue2'], 0.5, 1.1);
-goodbyeDoor('mansion', 2.9, -2.4, 0, '#d9a441', ['rich','lonely'], 0.6, 1.15);
-goodbyeDoor('sky', 1.9, -1.6, 0, '#e86a9a', ['fly','laugh'], 0.3, 1.25);
+goodbyeDoor('clinicout', -3.2, -2.2, 0, '#c0392b', ['queue','queue2'], 0.5, 1.1);
+goodbyeDoor('mansion', -3.0, -2.4, 0, '#d9a441', ['rich','lonely'], 0.6, 1.15);
+goodbyeDoor('sky', 1.6, -1.2, 0, '#e86a9a', ['fly','laugh'], 0.3, 1.25);
 
 
 // ---------- benda di tangan (grip 3D menutup mitten) ----------

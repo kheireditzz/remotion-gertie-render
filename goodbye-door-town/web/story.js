@@ -59,7 +59,7 @@ export const SHOTS = [
   SH('lonely2',80.97,83.30,'clinic','clinic',[0,1.4,0],{r:[5.4,4.6],ang:[-16,8],h:[1.9,1.7],fov:[44,42]},{dof:6}),
   SH('fine',83.30,85.07,'clinic','clinic',[-0.3,1.5,0.3],{r:[3.6,3.0],ang:[10,-4],h:[1.68,1.62],fov:[42,38]},{dof:10}),
   SH('wings',85.07,87.95,'clinic','clinic',[0,2.3,0],{r:[6.8,8.6],ang:[-18,10],h:[2.2,4.0],fov:[44,47],roll:[0,3]},{dof:5}),
-  SH('fly',87.95,90.84,'sky','golden',[0,4.6,0],{r:[8.2,9.6],ang:[-24,16],h:[6.2,7.8],fov:[46,48]},{dof:3}),
+  SH('fly',87.95,90.84,'sky','golden',[0,1.5,0],{r:[5.2,4.4],ang:[-24,16],h:[2.2,1.9],fov:[46,48]},{dof:3}),
   SH('laugh',90.84,93.44,'sky','golden',[0,5.2,0],{r:[7.2,6.0],ang:[18,-10],h:[6.8,6.0],fov:[45,42]},{dof:5}),
   SH('callback',93.44,96.05,'street','golden',[0,2.2,0.6],{r:[6.2,4.6],ang:[-14,8],h:[3.4,2.2],fov:[45,42]},{dof:6}),
   SH('cta',96.05,98.34,'street','golden',[0,1.45,0.7],{r:[4.4,3.7],ang:[12,-9],h:[1.9,1.65],fov:[43,41]},{dof:8}),
@@ -254,7 +254,7 @@ export const fxAt = (f, T) => {
   const sparkle = (n, cx, cy, cz, spread = 1.6) => { for (let i = 0; i < n; i++) {
     const t = ((f * 0.02 + i / n) % 1), a = i * 2.4 + f * 0.01;
     out.push(FX('star' + q(t, 1), (p) => T.fxStars(p, t), [X + cx + Math.cos(a) * spread, cy + Math.sin(t * 6.28) * 0.5, cz + Math.sin(a) * 0.7], 0.34)); } };
-  if (['idea2', 'result', 'rich', 'wings', 'laugh', 'cta'].includes(S.id)) sparkle(6, 0, S.id === 'laugh' ? 6.4 : 2.3, 0);
+  if (['idea2', 'result', 'rich', 'wings', 'laugh', 'cta'].includes(S.id)) sparkle(6, 0, 2.3, 0);
   if (['queue', 'queue2', 'rich', 'cta'].includes(S.id)) {
     for (let i = 0; i < 14; i++) { const t = ((f * 0.008 + i / 14) % 1), cols = ['#e2453c', '#f2c14e', '#3fa8d8', '#4f9a5c'];
       out.push(FX('conf' + (i % 4), (p) => { p.poly([[260, 420], [340, 420], [340, 470], [260, 470]], cols[i % 4], 8); },
