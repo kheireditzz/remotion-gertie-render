@@ -134,6 +134,8 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 
+
+
 // ===== Video 261 sets ref ref-photos/: weka cokelat kaya mottled hitam-abu, garis alis pucat,
 // paruh panjang meruncing cokelat kemerahan, sayap tereduksi, ekor runcing, kaki kokoh =====
 const texGrassW=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#5e7a3e';g.fillRect(0,0,w,h);
@@ -143,7 +145,7 @@ const texFeather=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#6e4a2c';g.fillRect(0,
  for(let rI=0;rI<14;rI++)for(let cI=0;cI<10;cI++){const x=cI*54+(rI%2)*27,y=rI*38;
   g.fillStyle=['#7d5636','#5d3e24','#8a653e','#4e3420','#96754c'][(rI*3+cI)%5];
   g.beginPath();g.ellipse(x,y,30,24,0.35,0,7);g.fill();
-  g.strokeStyle='#33241a';g.lineWidth=4;g.beginPath();g.moveTo(x-18,y-14);g.lineTo(x+16,y+16);g.stroke();
+  g.strokeStyle='#5d4630';g.lineWidth=2;g.beginPath();g.moveTo(x-18,y-14);g.lineTo(x+16,y+16);g.stroke();
   g.strokeStyle='#a8885e';g.lineWidth=2;g.beginPath();g.ellipse(x,y,30,24,0.35,0.2,2.8);g.stroke()}},5,5);
 const texBarkW=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#4e3a28';g.fillRect(0,0,w,h);
  for(let i=0;i<800;i++){g.fillStyle=['#3e2c1c','#5f4830','#6e5a3c','#2e2014'][i%4];g.globalAlpha=0.5;
@@ -329,7 +331,7 @@ function road(parent){const g=new THREE.Group();parent.add(g);
 // SET A x0 campsite forest edge hook: weka bawa sendok
 const setA=new THREE.Group();scene.add(setA);
 {forest(setA,'camp');
- weka(setA,1.15,-3.6,1.35,-1.12,'spoon',0);
+ weka(setA,1.55,-3.7,1.35,-0.5,'spoon',0);
  weka(setA,-5.0,-6.2,1.0,-1.2,'walk',0);
  weka(setA,5.8,-6.6,0.9,1.15,'feed',0);
  picnic(setA,-3.4,-4.6,0.35);tent(setA,6.8,-7.6,-0.4);
@@ -388,7 +390,7 @@ const panel=new THREE.Group();scene.add(panel);let panelFace=null;
 function holdPanel(c){panel.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
  const P=c.root.position.clone().addScaledVector(f,0.4).addScaledVector(sd,0.62);P.y=1.0;
  panel.scale.setScalar(0.46);panel.position.copy(P);panel.rotation.set(0.05,c.root.rotation.y,0.05);
- arm(c,'Left',P.clone().addScaledVector(sd,-0.27).addScaledVector(f,0.13).add(V(0,-0.3,0)),dirW(c,1,-0.4,0.3))}
+ arm(c,'Left',P.clone().addScaledVector(sd,-0.27).addScaledVector(f,0.22).add(V(0,-0.08,0)),dirW(c,1,-0.4,0.3))}
 // kamera digenggam Tom (var magnifier)
 const magnifier=new THREE.Group();scene.add(magnifier);
 {box(0.78,0.52,0.34,MM.black,0,0.05,0,magnifier);
@@ -401,8 +403,8 @@ const magnifier=new THREE.Group();scene.add(magnifier);
 function holdMagnifier(c){magnifier.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
  const P=c.root.position.clone().addScaledVector(f,0.46).addScaledVector(sd,-0.36);P.y=1.08;
  magnifier.scale.setScalar(0.52);magnifier.position.copy(P);magnifier.rotation.set(-0.15,c.root.rotation.y,-0.1);
- arm(c,'Right',P.clone().addScaledVector(sd,0.25).addScaledVector(f,0.05).add(V(0,-0.06,0)),dirW(c,-1,-0.3,0.4));
- arm(c,'Left',P.clone().addScaledVector(sd,-0.16).addScaledVector(f,0.13).add(V(0,-0.3,0)),dirW(c,1,-0.4,0.3))}
+ arm(c,'Right',P.clone().addScaledVector(sd,0.28).addScaledVector(f,0.18).add(V(0,-0.02,0)),dirW(c,-1,-0.3,0.4));
+ arm(c,'Left',P.clone().addScaledVector(sd,-0.2).addScaledVector(f,0.22).add(V(0,-0.26,0)),dirW(c,1,-0.4,0.3))}
 // tongkat ukur ranger
 const stick=new THREE.Group();scene.add(stick);
 {cyl(0.035,0.045,2.5,MM.alu,0,0,0,stick,10);sph(0.075,MM.red,0,1.28,0,stick);
