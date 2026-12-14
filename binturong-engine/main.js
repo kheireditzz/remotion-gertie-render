@@ -236,7 +236,7 @@ function binturong(parent,x,z,s=1,ry=0,mode='climb',y=0){
  const body=sph(0.55,MM.fur,0,0,0,bodyG);body.scale.set(1.62,0.78,0.72);
  const shoulder=sph(0.46,MM.fur,0.55,0.08,0,bodyG);shoulder.scale.set(1.0,0.85,0.78);
  const hip=sph(0.48,MM.fur,-0.58,0.05,0,bodyG);hip.scale.set(1.0,0.88,0.8);
- const back=sph(0.5,MM.furL,-0.05,0.24,0,bodyG);back.scale.set(1.55,0.5,0.66);
+ const back=sph(0.5,MM.fur,-0.05,0.24,0,bodyG);back.scale.set(1.55,0.5,0.66);
  for(let i=0;i<12;i++){const fr=box(0.09,0.2,0.46,i%2?MM.furD:MM.furL,-0.78+i*0.145,-0.34,0,bodyG);fr.rotation.z=(i%3-1)*0.14}
  // short legs, flat paws + claws gripping branch
  const legPos=[[0.62,0.26],[0.62,-0.26],[-0.62,0.27],[-0.62,-0.27]];
