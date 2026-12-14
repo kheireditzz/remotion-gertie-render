@@ -442,7 +442,7 @@ function houseRow(){const g=new THREE.Group();scene.add(g);
  for(let x=-10;x<64;x+=8){limbTube(g,[[x,0,-2.6],[x,3.1,-2.6],[x+0.7,3.35,-2.3]],0.05,MM.black);
   const lamp=sph(0.16,new THREE.MeshStandardMaterial({color:'#ffe9a8',emissive:'#ffca4a',emissiveIntensity:0.85,roughness:0.4}),x+0.78,3.22,-2.28,g);lamp.castShadow=false;
   mesh(new THREE.ConeGeometry(0.27,0.22,12),MM.black,x+0.78,3.42,-2.28,g);
-  tree(g,x+4,-3.4,0.95);}
+  tree(g,x+4,-5.6,0.8);}
  return g}
 houseRow();
 function makeUmbrella(col='#1e3a6e',s=1){const g=new THREE.Group();g.scale.setScalar(s);
@@ -540,7 +540,7 @@ function makeCoins(n=8){const g=new THREE.Group();for(let i=0;i<n;i++){const c=c
 const LIT={};function litAdd(name,obj){obj.visible=false;scene.add(obj);LIT[name]=obj;return obj}
 function litHide(){for(const k in LIT)LIT[k].visible=false}
 function show(name,x,z,ry=0,s=1,y=0){const o=LIT[name];o.visible=true;o.position.set(x,y,z);o.rotation.set(0,ry,0);o.scale.setScalar(s);return o}
-function crowdAt(list,off,t){list.forEach((c,i)=>{place(c,off-3.4+i*1.55,-1.15-(i%2)*0.55,0.12);idle(c,t+i*0.3);face(c,i%2?'wide':'grin')})}
+function crowdAt(list,off,t){list.forEach((c,i)=>{place(c,off-2.1+i*1.08,-1.25-(i%2)*0.5,0.12);idle(c,t+i*0.3);face(c,i%2?'wide':'grin')})}
 
 
 litAdd('signA',makeSignpost(['TIO STREET','DOGWOOD AVE','MAYOR ST','GERALD'],3.6));
@@ -560,47 +560,47 @@ litAdd('blank',(()=>{const g=new THREE.Group();limbTube(g,[[0,0,0],[0,2.8,0]],0.
  box(1.9,0.5,0.07,MM.white,0,2.55,0,g);textPlane('???',1.7,0.44,'#ffffff','#c83a10',g,0,2.55,0.05);return g})());
 function literal(li,off,t,u){litHide();const eu=eio(u);
  const queue=()=>crowdAt(crowd.slice(1,6),off,t);
- const tourists=()=>{crowdAt(crowd.slice(1,4),off,t);show('suit1',off-3.2,-0.35,0.3);show('suit2',off-0.2,-0.4,-0.2);show('signB',off+3.1,-2.2,-0.15)};
- const mayor=()=>{place(guide,off+2.7,-1.5,-0.25);idle(guide,t);face(guide,'proud');show('podium',off+2.7,-0.85,0,1)};
+ const tourists=()=>{crowdAt(crowd.slice(1,4),off,t);show('suit1',off-1.6,-0.35,0.3);show('suit2',off-0.2,-0.4,-0.2);show('signB',off+0.755,-2.2,-0.15)};
+ const mayor=()=>{place(guide,off+1.35,-1.5,-0.25);idle(guide,t);face(guide,'proud');show('podium',off+1.35,-0.85,0,1)};
  switch(li){
-  case 0:show('signA',off+2.5,-2.0,-0.12,1.15);break;
-  case 1:show('signA',off+2.6,-2.1,0.1);break;
-  case 2:show('signA',off-3.0,-2.2,0.15);show('signB',off+3.2,-2.4,-0.15,0.9);break;
-  case 3:show('signA',off+2.4,-1.9,-0.1,0.55+0.55*eu);break;
-  case 4:show('signA',off+2.7,-2.0,-0.08,1.1);break;
-  case 5:show('table',off+2.5,-1.2,0.1);show('teapot2',off+2.2,-1.2,0,0.9,0.87);show('cake',off+2.95,-1.2,0,0.55,0.87);break;
-  case 6:show('signA',off-2.6,-1.8,0.2,0.5+0.5*eu);show('signB',off+0.2,-2.3,0,0.5+0.5*eu);show('signC',off+2.9,-1.8,-0.2,0.5+0.5*eu);break;
-  case 7:show('signB',off+2.8,-2.1,-0.1);show('table',off-3.0,-1.4,0.2,0.8);break;
-  case 8:show('signC',off+2.6,-1.9,-0.12,0.35+0.75*eu);show('signA',off-3.1,-2.3,0.18,0.35+0.6*eu);break;
-  case 9:show('dog',off+2.5,-0.9,-0.5,1.15);show('signA',off-3.0,-2.2,0.15);break;
-  case 10:show('dog',off-2.9,-0.9,0.5);tourists();break;
+  case 0:show('signA',off+1.25,-2.0,-0.12,1.15);break;
+  case 1:show('signA',off+1.3,-2.1,0.1);break;
+  case 2:show('signA',off-1.5,-2.2,0.15);show('signB',off+1.6,-2.4,-0.15,0.9);break;
+  case 3:show('signA',off+1.2,-1.9,-0.1,0.55+0.55*eu);break;
+  case 4:show('signA',off+1.35,-2.0,-0.08,1.1);break;
+  case 5:show('table',off+1.25,-1.2,0.1);show('teapot2',off+1.1,-1.2,0,0.9,0.87);show('cake',off+0.75,-1.2,0,0.55,0.87);break;
+  case 6:show('signA',off-1.3,-1.8,0.2,0.5+0.5*eu);show('signB',off+0.2,-2.3,0,0.5+0.5*eu);show('signC',off+1.45,-1.8,-0.2,0.5+0.5*eu);break;
+  case 7:show('signB',off+1.4,-2.1,-0.1);show('table',off-1.5,-1.4,0.2,0.8);break;
+  case 8:show('signC',off+1.3,-1.9,-0.12,0.35+0.75*eu);show('signA',off-1.55,-2.3,0.18,0.35+0.6*eu);break;
+  case 9:show('dog',off+1.25,-0.9,-0.5,1.15);show('signA',off-1.5,-2.2,0.15);break;
+  case 10:show('dog',off-1.45,-0.9,0.5);tourists();break;
   case 11:tourists();break;
-  case 12:mayor();show('signA',off-3.1,-2.3,0.15,0.9);break;
-  case 13:mayor();show('signA',off-3.2,-2.2,0.2,0.9);show('signB',off+0.4,-2.6,-0.1,0.85);break;
-  case 14:mayor();show('signB',off-2.9,-2.1,0.12,1.05);break;
-  case 15:show('van',off+Math.sin(u*6.28)*2.6,2.9,Math.cos(u*6.28)>0?0:Math.PI,1);break;
-  case 16:show('van',off+2.9,2.7,-0.35);place(guide,off-3.1,-0.8,0.4);idle(guide,t);face(guide,'confused');pointAt(guide,V(off+2.5,2.2,-2.2));show('signB',off-0.4,-2.5,0,0.9);break;
-  case 17:show('signB',off+2.9,-2.2,-0.12,1.1);show('notebook',off-0.2,-0.2,0.2,1,1.0);break;
-  case 18:show('coins',off+2.4,-0.7,0,1.4,0.85);show('table',off+2.4,-0.9,0);queue();break;
-  case 19:show('signA',off+3.0,-2.3,-0.15,0.95);show('notebook',off-2.8,-0.6,0.3,1.2,0.9);break;
+  case 12:mayor();show('signA',off-1.55,-2.3,0.15,0.9);break;
+  case 13:mayor();show('signA',off-1.6,-2.2,0.2,0.9);show('signB',off+0.4,-2.6,-0.1,0.85);break;
+  case 14:mayor();show('signB',off-1.45,-2.1,0.12,1.05);break;
+  case 15:show('van',off+Math.sin(u*6.28)*2.2,-4.9,Math.cos(u*6.28)>0?0:Math.PI,1);break;
+  case 16:show('van',off+1.45,-4.9,-0.35);place(guide,off-1.55,-0.8,0.4);idle(guide,t);face(guide,'confused');pointAt(guide,V(off+1.25,2.2,-2.2));show('signB',off-0.4,-2.5,0,0.9);break;
+  case 17:show('signB',off+1.45,-2.2,-0.12,1.1);show('notebook',off-0.2,-0.2,0.2,1,1.0);break;
+  case 18:show('coins',off+1.2,-0.7,0,1.4,0.85);show('table',off+1.2,-0.9,0);queue();break;
+  case 19:show('signA',off+0.75,-2.3,-0.15,0.95);show('notebook',off-1.4,-0.6,0.3,1.2,0.9);break;
   case 20:{const nb=show('notebook',0,0,0,1);const f=dirW(maya,0,0,1),sd=dirW(maya,1,0,0);
     nb.position.copy(maya.root.position).addScaledVector(f,0.52).addScaledVector(sd,0.3);nb.position.y=1.05;nb.rotation.set(-0.2,maya.root.rotation.y,0);
     arm(maya,'Left',nb.position.clone().add(V(0,-0.28,0)),dirW(maya,1,-0.4,0.3));break}
-  case 21:show('table',off+2.5,-1.1,0.05);show('teapot',off+2.1,-1.1,0,1,0.87);show('notebook',off+3.0,-1.0,0.4,0.9,1.05);break;
-  case 22:show('table',off+2.5,-1.1,0);show('teapot',off+1.9,-1.1,0,0.85,0.87);show('teapot2',off+2.9,-1.05,0.5,1,0.87);break;
-  case 23:show('table',off+2.5,-1.0,0);show('teapot',off+2.5,-1.0,0,1.35,0.87);pointAt(maya,V(off+2.5,1.5,-1.0));break;
-  case 24:queue();show('signB',off+3.3,-2.4,-0.15,0.95);break;
-  case 25:queue();show('notebook',off+2.6,-0.8,0.2,1.1,0.95);break;
-  case 26:show('table',off+2.6,-1.2,0);show('cake',off+2.6,-1.2,0,0.9,0.87);show('dog',off-3.0,-0.9,0.5);place(guide,off-1.6,-1.3,0.2);idle(guide,t);face(guide,'grin');wave(guide,t);break;
-  case 27:show('car',off-2.5+u*5.5,3.1,0,0.92);show('signC',off+3.2,-2.4,-0.15,0.8);break;
-  case 28:queue();show('signB',off+3.3,-2.4,-0.12);break;
-  case 29:show('blank',off+2.8,-2.0,-0.1);break;
-  case 30:show('blank',off+2.6,-1.9,-0.08,1.15);break;
+  case 21:show('table',off+1.25,-1.1,0.05);show('teapot',off+1.05,-1.1,0,1,0.87);show('notebook',off+0.75,-1.0,0.4,0.9,1.05);break;
+  case 22:show('table',off+1.25,-1.1,0);show('teapot',off+0.95,-1.1,0,0.85,0.87);show('teapot2',off+1.45,-1.05,0.5,1,0.87);break;
+  case 23:show('table',off+1.25,-1.0,0);show('teapot',off+1.25,-1.0,0,1.35,0.87);pointAt(maya,V(off+1.25,1.5,-1.0));break;
+  case 24:queue();show('signB',off+1.65,-2.4,-0.15,0.95);break;
+  case 25:queue();show('notebook',off+1.3,-0.8,0.2,1.1,0.95);break;
+  case 26:show('table',off+1.3,-1.2,0);show('cake',off+1.3,-1.2,0,0.9,0.87);show('dog',off-1.5,-0.9,0.5);place(guide,off-1.6,-1.3,0.2);idle(guide,t);face(guide,'grin');wave(guide,t);break;
+  case 27:show('car',off-1.4+u*5.6,-4.9,0,0.92);show('signC',off+1.6,-2.4,-0.15,0.8);break;
+  case 28:queue();show('signB',off+1.65,-2.4,-0.12);break;
+  case 29:show('blank',off+1.4,-2.0,-0.1);break;
+  case 30:show('blank',off+1.3,-1.9,-0.08,1.15);break;
   case 31:show('giant',off+0.4,-2.6,0,0.6+0.4*eu,2.2+1.1*eu);break;
-  case 32:show('giant',off+0.4,-2.6,0,1,3.3);show('blank',off-3.2,-2.0,0.15,0.85);break;
+  case 32:show('giant',off+0.4,-2.6,0,1,3.3);show('blank',off-1.6,-2.0,0.15,0.85);break;
   case 33:show('giant',off+0.4,-2.7,0,1.12,3.45);break;
   case 34:show('giant',off+0.4,-2.7,0,1.05,3.4);tourists();break;
-  case 35:show('giant',off+0.6,-2.8,0,1.05,3.4);crowdAt(crowd.slice(1,5),off,t);show('dog',off+3.2,-0.8,-0.4);break;
+  case 35:show('giant',off+0.6,-2.8,0,1.05,3.4);crowdAt(crowd.slice(1,5),off,t);show('dog',off+1.6,-0.8,-0.4);break;
  }}
 
 // panel forgotten-name-city digenggam Nadia
@@ -689,7 +689,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   panel.visible=false; // grip hanya prop literal
   magnifier.visible=false; // Bram/Nina tidak memegang kamera terus
   if(off===48||off===32||li%4===1){place(guide,off+(li%8<4?-3.4:3.4),0.25,li%8<4?0.45:-0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}
-  else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
+  else if(li===35){place(guide,off+1.255,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   if(li===30||li===33){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
   literal(li,off,t,u);
   if(li===0){place(maya,0.02,3.15,0.16);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.55,1.7,-3.2));panel.visible=false;camHero(t,li,V(0.18,1.18,7.0),V(0.22,1.24,6.55),V(0.28,1.28,-2.2),V(0.32,1.32,-2.4))}
