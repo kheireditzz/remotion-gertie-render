@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=1.12;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=1.02;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -181,8 +181,8 @@ const layerTex=canvasTex(512,640,(g,w,h)=>{
  g.fillStyle='#e8dcc0';for(const sd of[-1,1]){g.beginPath();g.ellipse(w/2+sd*34,268,13,20,0,0,7);g.fill()}
  g.textAlign='center';g.font='58px Anton, sans-serif';g.fillStyle='#ffffff';g.fillText('KIWA HIRSUTA',w/2,h*0.90);
  g.font='52px Anton, sans-serif';g.fillStyle='#ffe36b';g.fillText('HAIRY FARMER?!',w/2,h*0.97);});
-const MM={shell:mat('#ffffff',0.85,0,texShell),pale:mat('#f6efdc',0.85),paleD:mat('#e0d2ae',0.9),
- setae:mat('#f8ecc9',0.95),setaeD:mat('#e8d29a',0.95),cream:mat('#fffaf0',0.9),white:mat('#ffffff',0.85),
+const MM={shell:mat('#ffffff',0.85,0,texShell),pale:mat('#ecd9ae',0.85),paleD:mat('#cdb27e',0.9),
+ setae:mat('#dcb978',0.95),setaeD:mat('#b98f4e',0.95),cream:mat('#fffaf0',0.9),white:mat('#ffffff',0.85),
  dark:mat('#22262a',0.8),black:mat('#2a2622',0.95),eye:mat('#e8dcc0',0.6),claw:mat('#cbb98e',0.6),
  basalt:mat('#ffffff',0.98,0,texBasalt),basaltD:mat('#2e565e',0.98),chimney:mat('#ffffff',0.98,0,texChimney),
  rock:mat('#5f7f86',0.95),rockD:mat('#3d5a62',0.95),hill:mat('#2a5a72',0.98),hill2:mat('#356a82',0.98),
@@ -198,7 +198,7 @@ function limbTube(parent,pts,r,material){const curve=new THREE.CatmullRomCurve3(
  const m=mesh(new THREE.TubeGeometry(curve,16,r,7),material,0,0,0,parent);return m}
 function setaeTuft(parent,x,y,z,n=14,len=0.34,spread=0.16){
  for(let i=0;i<n;i++){const a=rnd()*6.28,tilt=0.5+rnd()*0.8;
-  const c=mesh(new THREE.ConeGeometry(0.014,len*(0.7+rnd()*0.6),5),i%3?MM.setae:MM.setaeD,
+  const c=mesh(new THREE.ConeGeometry(0.022,len*(0.7+rnd()*0.6),5),i%3?MM.setae:MM.setaeD,
    x+Math.cos(a)*spread*rnd(),y+len*0.32,z+Math.sin(a)*spread*rnd(),parent);
   c.rotation.set(Math.sin(a)*tilt,0,Math.cos(a)*tilt);c.castShadow=false}}
 function yeticrab(parent,x,z,s=1,ry=0,coat='wild',pose='stand',y=0){
@@ -223,9 +223,9 @@ function yeticrab(parent,x,z,s=1,ry=0,coat='wild',pose='stand',y=0){
   const palm=sph(0.17,MM.pale,sd*0.52,0.7+lift,2.08,g);palm.scale.set(0.75,0.6,1.5);
   for(const fg of[-1,1]){const fin=mesh(new THREE.ConeGeometry(0.055,0.34,8),MM.claw,
     sd*0.52+fg*0.06,0.7+lift,2.42,g);fin.rotation.x=Math.PI/2+fg*0.16}
-  setaeTuft(g,sd*0.6,0.62+lift*0.5,1.0,16,0.4,0.13);
-  setaeTuft(g,sd*0.57,0.7+lift,1.55,16,0.42,0.12);
-  setaeTuft(g,sd*0.52,0.78+lift,2.05,12,0.34,0.1);
+  setaeTuft(g,sd*0.6,0.62+lift*0.5,1.0,34,0.52,0.15);
+  setaeTuft(g,sd*0.57,0.7+lift,1.55,34,0.54,0.14);
+  setaeTuft(g,sd*0.52,0.78+lift,2.05,24,0.44,0.12);
   // bacteria glow dots in setae
   for(let i=0;i<7;i++){const b=sph(0.028,MM.bact,sd*(0.5+rnd()*0.16),0.72+lift*(0.5+rnd()*0.5),1.0+rnd()*1.1,g);b.castShadow=false}
  }
@@ -235,7 +235,7 @@ function yeticrab(parent,x,z,s=1,ry=0,coat='wild',pose='stand',y=0){
   limbTube(g,[[sd*0.44,0.48,hz],[sd*0.92,0.62,hz-0.1],[sd*1.12,0.06,hz+stride]],0.065,MM.pale);
   const foot=mesh(new THREE.ConeGeometry(0.045,0.22,7),MM.claw,sd*1.14,0.05,hz+stride+0.08,g);
   foot.rotation.x=Math.PI/2+0.4;
-  setaeTuft(g,sd*0.9,0.6,hz-0.08,8,0.3,0.1)}
+  setaeTuft(g,sd*0.9,0.6,hz-0.08,16,0.38,0.12)}
  HOPPERS.push({g,x,y,ph:rnd()*6.28});
  return g}
 function smoker(parent,x,z,s=1,active=true){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);parent.add(g);
@@ -257,7 +257,7 @@ function tubeWorms(parent,x,z,n=18){const g=new THREE.Group();g.position.set(x,0
   cyl(0.035,0.05,wh,MM.worm,wx,wh/2,wz,g,7);
   const tip=sph(0.07,MM.wormTip,wx,wh+0.05,wz,g);tip.scale.y=0.7}
  return g}
-function alvin(parent,x,z,ry=0){const g=new THREE.Group();g.position.set(x,1.15,z);g.rotation.y=ry;parent.add(g);
+function alvin(parent,x,z,ry=0){const g=new THREE.Group();g.position.set(x,1.35,z);g.rotation.y=ry;g.scale.setScalar(1.3);parent.add(g);
  const hull=sph(1.05,MM.white,0,0,0,g);hull.scale.set(1.0,0.92,1.55);
  const sail=box(0.9,0.62,1.1,MM.orange,0,0.92,-0.15,g);
  box(1.5,0.34,2.2,MM.orange,0,-0.82,0,g);
@@ -270,7 +270,7 @@ function alvin(parent,x,z,ry=0){const g=new THREE.Group();g.position.set(x,1.15,
   box(0.3,0.12,0.42,MM.dark,sd*0.7,-0.88,2.4,g)}
  const prop=cyl(0.5,0.5,0.14,MM.dark,0,0,-1.72,g,18);prop.rotation.x=Math.PI/2;
  for(let i=0;i<3;i++){const bl=box(0.12,0.95,0.05,MM.steel,0,0,-1.82,g);bl.rotation.z=i*2.09}
- swimmers.push({g,y:1.15,ph:rnd()*6.28,fish:false});
+ swimmers.push({g,y:1.35,ph:rnd()*6.28,fish:false});
  return g}
 function deep(parent,kind='vent'){
  const ground=box(32,0.4,19,MM.basalt,0,-0.22,-3.5,parent);ground.castShadow=false;
@@ -291,10 +291,10 @@ function deep(parent,kind='vent'){
   lf.castShadow=false;snowflakes.push({m:lf,ph:rnd()*6.28,y:lf.position.y,x:lf.position.x})}
  for(let i=0;i<10;i++){const b=sph(0.03+rnd()*0.045,MM.glass,-7+rnd()*14,0.6+rnd()*3.4,-4.5-rnd()*3,parent);
   b.castShadow=false;bubbles.push({m:b,y:b.position.y,ph:rnd()*6.28})}
- if(kind==='vent'){smoker(parent,-6.4,-7.6,1.05,true);smoker(parent,7.2,-8.6,0.8,true);
+ if(kind==='vent'){smoker(parent,-4.9,-6.9,1.05,true);smoker(parent,5.7,-7.5,0.85,true);
   musselBed(parent,-3.6,-5.2,30);musselBed(parent,4.8,-5.8,24);tubeWorms(parent,2.6,-6.4,20);tubeWorms(parent,-5.4,-4.4,14)}
  if(kind==='alvin'){smoker(parent,6.8,-8.2,0.9,false);smoker(parent,-7.6,-9.0,0.65,true);
-  alvin(parent,-4.6,-6.2,0.55);musselBed(parent,3.8,-5.4,26);tubeWorms(parent,-1.8,-6.8,16)}
+  alvin(parent,-3.5,-5.4,0.55);musselBed(parent,3.8,-5.4,26);tubeWorms(parent,-1.8,-6.8,16)}
  if(kind==='ecu'){smoker(parent,-7.0,-8.4,0.75,true);tubeWorms(parent,-3.4,-4.6,26);
   tubeWorms(parent,4.2,-5.0,22);musselBed(parent,0.6,-6.6,30);
   // giant setae strands foreground sides (ECU garden feel)
@@ -326,7 +326,7 @@ function rangerPost(parent,x,z,ry=0){const g=new THREE.Group();g.position.set(x,
 // SET A x0 vent hook: yeti crab utuh kanan cheliped berbulu + smoker
 const setA=new THREE.Group();scene.add(setA);
 {deep(setA,'vent');
- yeticrab(setA,1.75,-3.35,1.28,-1.12,'wild','stand',0);
+ yeticrab(setA,1.85,-3.5,1.42,-0.55,'wild','stand',0);
  yeticrab(setA,-4.6,-5.9,0.85,1.15,'wild','walk',0);
  yeticrab(setA,6.1,-6.6,0.7,-1.0,'wild','stand',0);
  cameraTrap(setA,-3.2,-4.3,0.5);cameraTrap(setA,4.7,-5.2,-0.6);
@@ -336,7 +336,7 @@ const setA=new THREE.Group();scene.add(setA);
 // SET B x+40 Alvin discovery 2005
 const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 {deep(setB,'alvin');
- yeticrab(setB,-1.9,-3.9,1.22,-1.05,'wild','stand',0);
+ yeticrab(setB,-1.9,-3.9,1.34,-0.5,'wild','stand',0);
  yeticrab(setB,4.7,-5.7,0.8,1.2,'wild','walk',0);
  yeticrab(setB,-5.9,-6.7,0.65,-1.1,'wild','stand',0);
  cameraTrap(setB,2.8,-4.5,-0.5);
@@ -346,7 +346,7 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 // SET C x+80 ECU setae bakteri + mata tereduksi
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 {deep(setC,'ecu');
- yeticrab(setC,0.95,-3.55,1.38,-1.08,'wild','stand',0);
+ yeticrab(setC,0.95,-3.55,1.5,-0.5,'wild','stand',0);
  yeticrab(setC,4.5,-5.4,0.78,1.15,'wild','walk',0);
  yeticrab(setC,-4.1,-5.6,0.62,-0.9,'wild','stand',0);
  cameraTrap(setC,-2.6,-3.3,0.6);
@@ -356,7 +356,7 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 // SET D x+120 seep puravida dancing + protect
 const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 {deep(setD,'seep');
- yeticrab(setD,2.1,-4.2,1.18,-1.12,'wild','wave',0);
+ yeticrab(setD,2.1,-4.2,1.3,-0.55,'wild','wave',0);
  yeticrab(setD,-4.8,-6.0,0.8,1.2,'wild','wave',0);
  yeticrab(setD,5.9,-6.4,0.62,-0.9,'wild','stand',0);
  rangerPost(setD,6.0,-6.6,-0.4);cameraTrap(setD,-2.4,-3.1,0.5);
@@ -423,7 +423,7 @@ function camWhip(t,li,pa,pb,ta,tb){const u=prog(t,li),w0=0.40,w1=w0+0.28/shotDur
 function camDollyZoom(t,li,pa,pb,ta,tb){const u=camU(t,li);dofAp=0.007;look(vl(pa,pb,u),vl(ta,tb,u),lerp(47,32,u),0.055)}
 function hideAll(){ALL.forEach(c=>c.root.visible=false);bangAt=null;cardAt=null;stick.visible=false;panel.visible=false;magnifier.visible=false}
 function duo(x1,z1,x2,z2,ry1,ry2){place(maya,x1,z1,ry1);place(finn,x2,z2,ry2)}
-const CARDS=[["HAIRY FARMER?!", 303, 58, "#ffe36b"], ["ARMS ARE A FARM?!", 303, 56, "#ffffff"], ["BECAUSE: BACTERIA", 303, 60, "#7ff2e2"], ["2,200 METRES DOWN", 303, 58, "#ffe36b"], ["NO SUNLIGHT?!", 303, 66, "#ffffff"], ["VENTS FEED LIFE", 303, 62, "#7ff2e2"], ["FOUND IN 2005", 303, 64, "#ffe36b"], ["NEW FAMILY?!", 303, 66, "#ffffff"], ["NEVER SEEN BEFORE", 303, 58, "#ff9a5a"], ["SOUTH OF EASTER ISLAND", 303, 48, "#ffe36b"], ["15 CM FUR COAT?", 303, 60, "#ffffff"], ["NOT FUR: SETAE", 303, 62, "#ff9a5a"], ["REDUCED EYES", 303, 64, "#7ff2e2"], ["BASICALLY BLIND?", 303, 58, "#ffffff"], ["THOUGHT TO BE", 303, 64, "#ffe36b"], ["VENT CHEMICALS", 303, 62, "#7ff2e2"], ["CHEMOSYNTHESIS?!", 303, 58, "#ffffff"], ["CHEMICAL ENERGY", 303, 60, "#ffe36b"], ["COUSIN WAVES CLAWS", 303, 54, "#7ff2e2"], ["DANCING FOR DINNER?!", 303, 52, "#ffffff"], ["FEED THE GARDEN", 303, 60, "#ff9a5a"], ["COMB MOUTHPARTS", 303, 60, "#ffe36b"], ["COMBS ITS LUNCH?!", 303, 56, "#ffffff"], ["MAIN FOOD: BACTERIA", 303, 52, "#ff9a7a"], ["STILL BEING TESTED", 303, 54, "#7ff2e2"], ["DO NOT OVERSELL", 303, 58, "#ffffff"], ["LIKELY, NOT PROVEN", 303, 56, "#ffe36b"], ["FIVE KIWA SPECIES", 303, 56, "#7ff2e2"], ["ANTARCTICA TO COSTA RICA", 303, 44, "#ffffff"], ["VENTS + SEEPS", 303, 64, "#ffe36b"], ["NOT EVALUATED", 303, 62, "#ff9a5a"], ["UNKNOWN = SAFE?", 303, 62, "#ffffff"], ["MINING THREAT", 303, 64, "#ff9a7a"], ["PROTECT THE VENTS", 303, 56, "#7ff2e2"], ["HAIRY FARMER BELOW", 303, 54, "#ffffff"], ["SHARE THE YETI CRAB", 303, 54, "#ffe36b"]]
+const CARDS=[["HAIRY FARMER?!", 165, 58, "#ffe36b"], ["ARMS ARE A FARM?!", 165, 56, "#ffffff"], ["BECAUSE: BACTERIA", 165, 60, "#7ff2e2"], ["2,200 METRES DOWN", 165, 58, "#ffe36b"], ["NO SUNLIGHT?!", 165, 66, "#ffffff"], ["VENTS FEED LIFE", 165, 62, "#7ff2e2"], ["FOUND IN 2005", 165, 64, "#ffe36b"], ["NEW FAMILY?!", 165, 66, "#ffffff"], ["NEVER SEEN BEFORE", 165, 58, "#ff9a5a"], ["SOUTH OF EASTER ISLAND", 165, 48, "#ffe36b"], ["15 CM FUR COAT?", 165, 60, "#ffffff"], ["NOT FUR: SETAE", 165, 62, "#ff9a5a"], ["REDUCED EYES", 165, 64, "#7ff2e2"], ["BASICALLY BLIND?", 165, 58, "#ffffff"], ["THOUGHT TO BE", 165, 64, "#ffe36b"], ["VENT CHEMICALS", 165, 62, "#7ff2e2"], ["CHEMOSYNTHESIS?!", 165, 58, "#ffffff"], ["CHEMICAL ENERGY", 165, 60, "#ffe36b"], ["COUSIN WAVES CLAWS", 165, 54, "#7ff2e2"], ["DANCING FOR DINNER?!", 165, 52, "#ffffff"], ["FEED THE GARDEN", 165, 60, "#ff9a5a"], ["COMB MOUTHPARTS", 165, 60, "#ffe36b"], ["COMBS ITS LUNCH?!", 165, 56, "#ffffff"], ["MAIN FOOD: BACTERIA", 165, 52, "#ff9a7a"], ["STILL BEING TESTED", 165, 54, "#7ff2e2"], ["DO NOT OVERSELL", 165, 58, "#ffffff"], ["LIKELY, NOT PROVEN", 165, 56, "#ffe36b"], ["FIVE KIWA SPECIES", 165, 56, "#7ff2e2"], ["ANTARCTICA TO COSTA RICA", 165, 44, "#ffffff"], ["VENTS + SEEPS", 165, 64, "#ffe36b"], ["NOT EVALUATED", 165, 62, "#ff9a5a"], ["UNKNOWN = SAFE?", 165, 62, "#ffffff"], ["MINING THREAT", 165, 64, "#ff9a7a"], ["PROTECT THE VENTS", 165, 56, "#7ff2e2"], ["HAIRY FARMER BELOW", 165, 54, "#ffffff"], ["SHARE THE YETI CRAB", 165, 54, "#ffe36b"]]
 const OFFS=[0, 0, 40, 0, 0, 80, 40, 40, 120, 40, 40, 0, 80, 80, 120, 80, 80, 40, 120, 120, 0, 120, 120, 80, 0, 0, 120, 40, 40, 0, 80, 80, 120, 120, 0, 0]
 const TYPES=["hero", "whip", "snap", "crane", "ots", "dolly", "hero", "snap", "ots", "crane", "hero", "snap", "dolly", "ots", "hero", "snap", "whip", "snap", "crane", "hero", "ots", "crane", "whip", "hero", "ots", "whip", "hero", "crane", "ots", "hero", "crane", "whip", "dolly", "crane", "hero", "crane"]
 // ===== ANTI-MONOTON VARIASI (Kondo 14 Des 2026 03:41 WIB) — SHOT-PLAN-TEMPLATE.md =====
