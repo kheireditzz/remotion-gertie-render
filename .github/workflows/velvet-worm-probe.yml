@@ -1,0 +1,32 @@
+name: Probe stills velvet-worm
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: velvet-worm
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 37 shot + frame 0 + 30 frame berurutan hook
+        working-directory: velvet-worm
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,35,180,330,540,760,980,1140,1320,1500,1700,1900,2100,2300,2500,2680,2749"
+          timeout 900 node render.mjs seq "40-69"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: velvet-worm-stills
+          path: |
+            velvet-worm/stills
+            velvet-worm/seq
+          retention-days: 3
