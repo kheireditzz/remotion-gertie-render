@@ -1,0 +1,32 @@
+name: Probe stills sorry-flower-town
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: sorry-flower-town
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 26 shot + seq hook
+        working-directory: sorry-flower-town
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "40,122,200,266,324,381,439,496,579,690,777,838,904,968,1029,1089,1147,1208,1274,1365,1480,1599,1727,1846,1957,2077,2192,2303,2422,2550,2677,2818"
+          timeout 900 node render.mjs seq "40-69"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sorry-flower-town-stills
+          path: |
+            sorry-flower-town/stills
+            sorry-flower-town/seq
+          retention-days: 3
