@@ -836,7 +836,7 @@ window.renderFrame = (f) => {
   camera.fov = C.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   // culling set jauh (SwiftShader): hanya set dekat kamera / shot aktif
   for (const [name, g] of Object.entries(SETS))
-    g.visible = name === S.set || Math.abs(SETX[name] - camera.position.x) < 48;
+    g.visible = name === 'shopin' ? S.set === 'shopin' : (name === S.set || Math.abs(SETX[name] - camera.position.x) < 48); // interior hanya saat shot-nya, kamera tidak nembus dinding pink
   for (const fn of ANIM) fn(W2, f);
   placeSun(L, new THREE.Vector3(...(C.shadowAt || C.look)));
   drawActors([...actorsAt(f, TT), ...fxAt(f, TT)], camera);

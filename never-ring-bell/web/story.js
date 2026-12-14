@@ -88,16 +88,16 @@ export const camAt = (f) => {
   if (i > 0) {
     const p = camRaw(SHOTS[i - 1], SHOTS[i - 1].b);
     const dist = Math.hypot(c.pos[0]-p.pos[0], c.pos[2]-p.pos[2]);
-    const TRANS = dist > 25 ? 19 : 14; // jauh: terbang pelan menyorot rumah sepanjang jalan; dekat: biasa
+    const TRANS = dist > 25 ? 16 : 13; // jauh: terbang pelan menyorot rumah sepanjang jalan; dekat: biasa
     if (f - S.a < TRANS) {
       const t = smooth((f - S.a + 1) / TRANS), bell = Math.sin(t * Math.PI);
       // jalur bezier lewat atas jalan tujuan (naik, terbang di atas rumah, turun ke karakter)
       const wp = [c.pos[0], Math.max(c.pos[1] + 4.5, 6.5), c.pos[2] + 3.5];
       const arcPos = [0,1,2].map(k => (1-t)*(1-t)*p.pos[k] + 2*(1-t)*t*wp[k] + t*t*c.pos[k]);
       // DILARANG kamera ke tanah/dinding kosong (Kondo 03:49): look cepat pindah ke karakter tujuan
-      const arcLook = lerp3(p.look, c.look, smooth(Math.min(1, t * 2.4))); arcLook[1] = Math.max(arcLook[1], 1.6);
+      const arcLook = lerp3(p.look, c.look, smooth(Math.min(1, t * 3.6))); arcLook[1] = Math.max(arcLook[1], 1.6);
       return { pos: arcPos, look: arcLook,
-        fov: lerp(p.fov, c.fov, t) + bell * 3, roll: lerp(p.roll, c.roll, t) + bell * 2.2,
+        fov: lerp(p.fov, c.fov, t) - bell * 5, roll: lerp(p.roll, c.roll, t) + bell * 2.2,
         shadowAt: lerp3(p.shadowAt, c.shadowAt, t), whip: bell };
     }
   }
