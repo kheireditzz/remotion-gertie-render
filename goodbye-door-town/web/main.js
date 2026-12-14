@@ -847,7 +847,7 @@ function buildCorridor() {
   for (let i = 0, x = -64; x < 640; x += 11 + r() * 3, i++) {
     // deret utara (latar whip + skyline di atas dinding interior)
     const h = 4.6 + r() * 3.4, w = 7 + r() * 3;
-    const b = grp(g, x, 0, -15.5 - (i % 2) * 3.5);
+    const b = grp(g, x, 0, -12 - (i % 2) * 2.5);
     add(tbox(w, h, 5, 2.4), texM(P.plaster(40 + i, 60 + i * 7), 3, 2, wallCols[i % wallCols.length]), 0, h / 2, 0, b);
     const rf = add(new THREE.ConeGeometry(w * 0.72, 1.9, 4), toon({ color: roofCols[i % roofCols.length] }), 0, h + 0.92, 0, b);
     rf.rotation.y = Math.PI / 4; rf.scale.z = 0.72;
@@ -863,9 +863,9 @@ function buildCorridor() {
       rf2.rotation.y = Math.PI / 4; rf2.scale.z = 0.7;
       for (let wx = -w2 / 2 + 1; wx < w2 / 2 - 0.6; wx += 1.6)
         add(box(0.8, 1.0, 0.07), r() < 0.5 ? emissive('#ffe2a8', 1.0) : M.window, wx, 1.7, -2.33, b2, { cast: false }); }
-    tree(g, x + 4.6, -9.5 - (i % 3), 1.05 + (i % 3) * 0.14, i % 4 === 0, 400 + i);
+    tree(g, x + 4.6, -7.8 - (i % 3) * 0.8, 1.05 + (i % 3) * 0.14, i % 4 === 0, 400 + i);
     if (i % 2) tree(g, x - 3.4, 12.6, 0.95 + (i % 2) * 0.2, i % 5 === 0, 500 + i);
-    bush(g, x + 2.2, -8.2, 1.0); lampPost(g, x + 6.2, 5.9, true);
+    bush(g, x + 2.2, -6.2, 1.1); bush(g, x - 2.6, -5.4, 0.9); lampPost(g, x + 6.2, 5.9, true);
   }
   return g;
 }

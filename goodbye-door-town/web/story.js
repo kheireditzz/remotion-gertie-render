@@ -109,7 +109,7 @@ export const camAt = (f) => {
     // penghubung (bukan menunduk ke tanah kosong). Koridor didandani di main.js buildCorridor.
     const lift = Math.pow(Math.sin(t * Math.PI), 0.55);
     const arcPos = lerp3(p.pos, c.pos, t); arcPos[1] += lift * (S.arc ?? 8.5);
-    const look = lerp3(p.look, c.look, t); look[1] += lift * 2.4;
+    const look = lerp3(p.look, c.look, t); look[1] += lift * 3.2; look[2] -= lift * 5.5;
     return { pos: arcPos, look,
       fov: lerp(p.fov, c.fov, t) + Math.sin(t * Math.PI) * (S.fovKick ?? 10), roll: lerp(p.roll, c.roll, t) + Math.sin(t * Math.PI) * 5,
       shadowAt: lerp3(p.shadowAt, c.shadowAt, t), whip: Math.sin(t * Math.PI) };
