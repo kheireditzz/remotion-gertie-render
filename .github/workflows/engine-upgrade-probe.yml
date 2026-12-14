@@ -1,0 +1,34 @@
+# Probe still engine-upgrade (shadow 4096/ACES/bloom/AO/PBR) — 1 job, scene Soldier
+name: Engine Upgrade Probe
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    name: Probe stills + timing
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core + ffmpeg
+        working-directory: engine-upgrade-probe
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+      - name: Render stills + 60 frame berurutan (ukur s/frame)
+        working-directory: engine-upgrade-probe
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1200 node render.mjs stills "0,30,120,200,300,420,500,580"
+          timeout 1200 node render.mjs seq "90-149"
+          ls -lh stills seq | head -n 30
+          for f in stills/*.jpg; do echo -n "$f YAVG="; ffmpeg -v info -i "$f" -vf signalstats -f null - 2>&1 | grep -o "YAVG:[0-9.]*" | tail -1; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: engine-upgrade-probe-stills
+          path: engine-upgrade-probe/stills
+          retention-days: 3
