@@ -187,12 +187,12 @@ function eagle(parent,x,z,s=1,ry=0,mode='perch',y=0){
  const head=sph(0.34,MM.cream,0,0.02,0,headG);head.scale.set(0.9,0.95,0.95);
  const faceM=sph(0.22,MM.beak,0,0.02,0.14,headG);faceM.scale.set(0.55,0.72,0.55);
  for(let i=0;i<22;i++){const a=Math.PI*(0.02+0.96*i/21);
-  const spike=mesh(new THREE.ConeGeometry(0.055,0.42,6),i%2?MM.crest:MM.buff,
+  const spike=mesh(new THREE.ConeGeometry(0.05,0.3,6),i%2?MM.crest:MM.buff,
    Math.cos(a)*0.34,0.1+Math.sin(a)*0.34,-0.1,headG);
   spike.rotation.z=a-Math.PI/2;spike.rotation.x=-0.35}
  for(let i=0;i<9;i++){const spike=mesh(new THREE.ConeGeometry(0.05,0.5,6),MM.buff,
    (i-4)*0.09,0.02-Math.abs(i-4)*0.04,-0.34,headG);spike.rotation.x=1.15;spike.rotation.z=(i-4)*0.16}
- limbTube(headG,[[0,0.16,0.26],[0,0.05,0.42],[0,-0.1,0.45],[0,-0.3,0.36]],0.16,MM.beak);
+ limbTube(headG,[[0,0.16,0.26],[0,0.05,0.42],[0,-0.1,0.45],[0,-0.3,0.36]],0.085,MM.beak);
  const btip=mesh(new THREE.ConeGeometry(0.09,0.28,10),MM.beakTip,0,-0.38,0.34,headG);btip.rotation.x=2.85;
  limbTube(headG,[[0,-0.16,0.3],[0,-0.26,0.44],[0,-0.32,0.42]],0.065,MM.beakTip);
  for(const sd of[-1,1]){
