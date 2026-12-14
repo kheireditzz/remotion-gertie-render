@@ -142,6 +142,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 
+
 // ===== Video 262 sets ref ref-photos/: hihi jantan kepala hitam, jambul telinga+bahu putih,
 // dada/sisi kuning emas, perut pucat bergaris, ekor panjang tegak; betina olive-cokelat garis sayap putih =====
 const texGrassW=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#5e7a3e';g.fillRect(0,0,w,h);
@@ -235,7 +236,7 @@ function stitchbird(parent,x,z,s=1,ry=0,mode='male',y=1.6){
  const back=sph(0.38,female?MM.oliveD:MM.dark,0,0.74,-0.12,g);back.scale.set(0.58,0.42,1.35);back.rotation.x=-0.20;
  if(!female){
   // gold chest band: flattened sweep under black throat + thin flank streaks
-  const chest=sph(0.26,MM.gold,0,0.58,0.46,g);chest.scale.set(0.62,0.95,0.55);chest.rotation.x=-0.35;
+  const chest=sph(0.26,MM.gold,0,0.56,0.40,g);chest.scale.set(0.50,0.88,0.42);chest.rotation.x=-0.35;
   for(const sd of[-1,1]){const sweep=sph(0.20,MM.gold,sd*0.215,0.62,0.20,g);
    sweep.scale.set(0.20,0.52,1.65);sweep.rotation.x=-0.28}}
  else for(const sd of[-1,1]){const wash=sph(0.18,MM.goldD,sd*0.21,0.58,0.28,g);
@@ -244,12 +245,12 @@ function stitchbird(parent,x,z,s=1,ry=0,mode='male',y=1.6){
  for(const sd of[-1,1]){
   const wg=new THREE.Group();wg.position.set(sd*0.24,0.74,0.10);g.add(wg);wg.rotation.z=sd*0.10;
   const cov=sph(0.28,female?MM.oliveD:MM.dark,sd*0.04,-0.10,-0.26,wg);cov.scale.set(0.24,0.52,1.55);cov.rotation.x=0.28;
-  const tuft=sph(0.15,MM.white,sd*0.10,0.03,-0.02,wg);tuft.scale.set(0.26,0.34,1.7);tuft.rotation.x=0.25;
+  const tuft=sph(0.15,MM.white,sd*0.10,0.03,-0.02,wg);tuft.scale.set(0.24,0.24,1.35);tuft.rotation.x=0.25;
   for(let f=0;f<4;f++){const prim=box(0.10,0.025,0.85,f%2?MM.dark:MM.oliveD,sd*(0.07+f*0.035),-0.30-f*0.03,-0.58-f*0.04,wg);
    prim.rotation.x=0.38;prim.rotation.y=sd*f*0.06}}
  // long tail diagonal (visible in profile), layered, pale edge
  const tailG=new THREE.Group();tailG.position.set(0,0.58,-0.55);g.add(tailG);tailG.rotation.x=mode==='sing'?-0.55:-0.30;
- for(let f=-2;f<=2;f++){const tf=box(0.075,0.024,1.35,f===0?MM.rockD:(f%2?MM.dark:MM.oliveD),f*0.07,0,-0.58,tailG);tf.rotation.y=f*0.07}
+ for(let f=-2;f<=2;f++){const tf=box(0.095,0.024,1.22,f===0?MM.rockD:(f%2?MM.dark:MM.oliveD),f*0.042,0,-0.52,tailG);tf.rotation.y=f*0.035}
  // neck merging head to body (no separate ball head)
  const neck=sph(0.20,headM,0,0.82,0.42,g);neck.scale.set(0.62,0.85,0.95);neck.rotation.x=-0.3;
  const headG=new THREE.Group();headG.position.set(0,0.98,0.56);g.add(headG);
@@ -383,8 +384,8 @@ function islandMap(parent,x,y,z,ry=0){const g=new THREE.Group();g.position.set(x
 // SET A x0 island forest hook: male singing on kowhai branch
 const setA=new THREE.Group();scene.add(setA);
 {forest(setA,'camp');
- branch(setA,0.58,1.42,-3.15,-0.25,5.0,true);
- stitchbird(setA,0.58,-3.15,1.28,-1.22,'sing',1.54);
+ branch(setA,0.95,1.42,-3.0,-0.25,5.0,true);
+ stitchbird(setA,0.95,-3.0,1.18,-0.88,'sing',1.54);
  branch(setA,-4.6,2.2,-6.4,0.4,4.2,true);
  stitchbird(setA,-4.6,-6.4,1.05,1.15,'female',2.32);
  branch(setA,5.9,2.6,-7.0,-0.5,4.0,true);
@@ -496,7 +497,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
  const st=li%6,ak=li%8,mx=li%2?-1:1;
  const fokus=li===0?'karakter+hewan-hook':excursion?'hewan/benda-insert':(type==='crane'?'lingkungan-wide':(type==='ots'||type==='snap')?'benda/hewan':'karakter');
  VARIASI.push({shot:li+1,lokasi:off,sudut:excursion?'ECU-insert':type,staging:st,aksi:AKSI[ak],fokus});
- shot(li,t=>{hideAll();maya.root.scale.setScalar(li===0?0.94:0.8);const sp=SPEAKER[li];const u=prog(t,li),eu=eio(u);
+ shot(li,t=>{hideAll();maya.root.scale.setScalar(li===0?0.84:0.8);maya.root.scale.setScalar(li===0?0.94:0.8);const sp=SPEAKER[li];const u=prog(t,li),eu=eio(u);
   const s=STAGE[st];let x1=off+mx*s[0],z1=s[1],x2=off+mx*s[2],z2=s[3];
   if(ak===3)x1+=(1-eu)*-2.6*mx;
   if(ak===4)x2+=(1-eio(Math.min(1,u*1.8)))*2.8*mx;
@@ -519,9 +520,9 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(off===120||off===80||li%4===1){place(guide,off+(li%8<4?-3.4:3.4),0.25,li%8<4?0.45:-0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}
   else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   if(li===30||li===33||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
-  if(li===0){place(maya,-0.52,3.05,0.18);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(0.58,1.95,-3.15));panel.visible=false;camHero(t,li,V(-0.28,0.92,6.0),V(-0.22,0.98,5.55),V(0.18,1.42,-2.6),V(0.24,1.48,-2.8))}
+  if(li===0){place(maya,-0.42,2.85,0.18);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(0.95,1.95,-3.0));panel.visible=false;camHero(t,li,V(-0.15,0.98,5.95),V(-0.10,1.04,5.52),V(0.22,1.30,-2.6),V(0.28,1.36,-2.8))}
   else if(li===21){camCrane(t,li,V(off-2.2,5.2,7.2),V(off-1.2,4.2,5.2),V(off+0.9,1.2,-4.6),V(off+1.1,1.3,-4.9))}
-  else if(li===15){place(maya,off-1.18,1.25,0.30);idle(maya,t);face(maya,'wide');pointAt(maya,V(off-1.8,2.15,-4.0));panel.visible=false;place(finn,off+1.28,0.85,-0.30);idle(finn,t);face(finn,'wide');holdMagnifier(finn);camSnap(t,li,V(off-0.05,1.82,6.55),V(off-0.22,1.72,5.75),V(off-0.72,1.68,-3.2),V(off-0.78,1.72,-3.4))}
+  else if(li===15){place(maya,off-1.35,1.10,0.30);idle(maya,t);face(maya,'wide');pointAt(maya,V(off-1.8,2.15,-4.0));panel.visible=false;place(finn,off+1.35,0.70,-0.30);idle(finn,t);face(finn,'wide');holdMagnifier(finn);camCrane(t,li,V(off-0.10,2.65,7.7),V(off-0.30,2.25,6.7),V(off-0.60,1.45,-3.2),V(off-0.66,1.50,-3.4))}
   else if(excursion)camSnap(t,li,V(off-mx*0.6,1.9,3.4),V(off-mx*0.9,1.7,2.6),V(off-mx*2.2,1.3,-3.6),V(off-mx*2.3,1.25,-3.8));
   else if(type==='hero')camHero(t,li,V(off-mx*0.1,0.95,4.7),V(off-mx*0.12,1.08,4.15),V(off+mx*0.1,1.95,-2),V(off+mx*0.12,2.05,-2.3));
   else if(type==='ots')camOTS(t,li,V(off+mx*2.1,1.6,2.9),V(off+mx*1.85,1.55,2.25),V(off-mx*0.5,1.5,-2.2),V(off-mx*0.55,1.55,-2.5));
