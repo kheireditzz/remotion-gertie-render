@@ -200,7 +200,7 @@ function limbTube(parent,pts,r,material){const curve=new THREE.CatmullRomCurve3(
 function flatcat(parent,x,y,z,s=1,ry=0,mode='ground'){
  const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);g.rotation.y=ry;parent.add(g);
  const inner=new THREE.Group();g.add(inner);
- if(mode==='dunk'){inner.rotation.x=0.34;inner.position.y=0.18}
+ if(mode==='dunk'){inner.rotation.x=0.2;inner.position.y=0.12}
  if(mode==='grope'){inner.rotation.x=0.16}
  // compact dark-roan body along +z (head +z), short legs, white chest/belly (ref-1/3)
  const body=sph(0.56,MM.coat,0,0.58,-0.08,inner);body.scale.set(0.68,0.72,1.42);
@@ -208,12 +208,13 @@ function flatcat(parent,x,y,z,s=1,ry=0,mode='ground'){
  const hips=sph(0.47,MM.coat,0,0.62,-0.72,inner);hips.scale.set(0.74,0.82,0.9);
  const throat=sph(0.36,MM.white,0,0.42,0.78,inner);throat.scale.set(0.72,0.85,0.75);throat.castShadow=false;
  const belly=sph(0.44,MM.cream,0,0.34,0.0,inner);belly.scale.set(0.52,0.36,1.25);belly.castShadow=false;
+ for(const sd of[-1,1])for(const [pz,py] of [[0.45,0.72],[-0.05,0.62],[-0.55,0.74]]){const fp=sph(0.2,MM.coatD,sd*0.38,py,pz,inner);fp.scale.set(0.18,0.7,1.2);fp.castShadow=false}
  for(let i=0;i<14;i++){const sp=sph(0.045,MM.dark,(i%2?0.2:-0.2),0.3,-0.7+i*0.1,inner);sp.scale.set(1,0.5,1);sp.castShadow=false}
  // LONG narrow head, flattened sloping forehead (profile signature), reddish (ref)
  const headG=new THREE.Group();headG.position.set(0,mode==='dunk'?0.62:0.78,1.18);inner.add(headG);
- if(mode==='dunk')headG.rotation.x=0.85;
+ if(mode==='dunk')headG.rotation.x=0.55;
  TARHEADS.push({g:headG,ph:rnd()*6.28});
- const skull=sph(0.34,MM.red,0,0,0.02,headG);skull.scale.set(0.78,0.72,1.45);
+ const skull=sph(0.4,MM.red,0,0,0.02,headG);skull.scale.set(0.82,0.74,1.5);
  const flatTop=sph(0.3,MM.redD,0,0.17,0.1,headG);flatTop.scale.set(0.72,0.34,1.5);flatTop.rotation.x=0.22;
  const slope=box(0.34,0.1,0.72,MM.red,0,0.1,0.42,headG);slope.rotation.x=0.42;slope.castShadow=false;
  const muzzle=sph(0.21,MM.cream,0,-0.15,0.52,headG);muzzle.scale.set(0.85,0.62,1.15);
@@ -223,8 +224,8 @@ function flatcat(parent,x,y,z,s=1,ry=0,mode='ground'){
   const spot=sph(0.055,MM.white,sd*0.24,0.24,-0.38,headG);spot.scale.set(1,1,0.4);spot.castShadow=false;
   const earIn=sph(0.07,MM.cream,sd*0.24,0.19,-0.22,headG);earIn.scale.set(0.9,1,0.4);
   // close-set forward eyes with pale rings (ref-1)
-  const ring=sph(0.105,MM.white,sd*0.13,0.05,0.4,headG);ring.scale.set(0.85,1.1,0.5);ring.castShadow=false;
-  const eye=sph(0.075,MM.amber,sd*0.13,0.05,0.46,headG);eye.scale.set(0.8,1.15,0.55);
+  const ring=sph(0.13,MM.white,sd*0.14,0.06,0.44,headG);ring.scale.set(0.85,1.1,0.5);ring.castShadow=false;
+  const eye=sph(0.09,MM.amber,sd*0.14,0.06,0.5,headG);eye.scale.set(0.8,1.15,0.55);
   const pupil=sph(0.032,MM.black,sd*0.13,0.05,0.52,headG);pupil.scale.set(0.6,1.6,0.4);
   const tear=box(0.035,0.3,0.03,MM.dark,sd*0.2,-0.14,0.42,headG);tear.rotation.z=sd*0.18;tear.castShadow=false;
   const fang=mesh(new THREE.ConeGeometry(0.028,0.16,8),MM.fang,sd*0.11,-0.3,0.58,headG);fang.rotation.x=Math.PI;
@@ -249,9 +250,9 @@ function flatcat(parent,x,y,z,s=1,ry=0,mode='ground'){
  return g}
 function fish(parent,x,y,z,s=1,ry=0){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;g.scale.setScalar(s);parent.add(g);
  const b=sph(0.3,MM.alu,0,0,0,g);b.scale.set(0.45,0.75,1.7);
- const tail=mesh(new THREE.ConeGeometry(0.2,0.42,4),MM.yellow,0,0,-0.62,g);tail.rotation.x=-Math.PI/2;tail.scale.set(0.25,1,1);
+ const tail=mesh(new THREE.ConeGeometry(0.2,0.42,4),MM.water,0,0,-0.62,g);tail.rotation.x=-Math.PI/2;tail.scale.set(0.25,1,1);
  const eye=sph(0.045,MM.black,0.11,0.08,0.36,g);const eye2=sph(0.045,MM.black,-0.11,0.08,0.36,g);
- const fin=sph(0.16,MM.yellow,0,0.24,-0.05,g);fin.scale.set(0.2,0.7,1.1);
+ const fin=sph(0.16,MM.water,0,0.24,-0.05,g);fin.scale.set(0.2,0.7,1.1);
  HOPPERS.push({g,x,y,ph:rnd()*6.28});return g}
 function frog(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);parent.add(g);
  const b=sph(0.26,MM.fern,0,0.2,0,g);b.scale.set(1.1,0.75,1.25);
@@ -349,8 +350,8 @@ function rangeMap(parent,x,z,ry=0){const g=new THREE.Group();g.position.set(x,0,
 const setA=new THREE.Group();scene.add(setA);
 {forest(setA,'day');
  bigTree(setA,4.6,-5.6,0.92);
- branch(setA,1.2,0.55,-4.9,8.5,0.1);const pondA=box(15,0.1,3.4,MM.peat,0.6,0.04,-5.4,setA);pondA.castShadow=false;fish(setA,2.6,0.22,-4.6,0.9,0.7);fish(setA,0.2,0.18,-6.0,0.7,-0.5);shrimp(setA,3.6,0.16,-5.6,0.9);frog(setA,-3.4,-4.4,0.9);
- flatcat(setA,1.15,0.72,-4.85,0.95,1.5,'dunk');
+ branch(setA,1.2,0.55,-4.9,8.5,0.1);const pondA=box(15,0.1,3.4,MM.peat,0.6,0.04,-5.4,setA);pondA.castShadow=false;fish(setA,3.1,0.2,-3.4,0.8,0.7);fish(setA,0.2,0.18,-6.0,0.7,-0.5);shrimp(setA,3.8,0.14,-5.8,0.7);frog(setA,-3.4,-4.4,0.9);
+ flatcat(setA,1.55,0.5,-3.55,1.18,1.57,'dunk');
  flatcat(setA,-4.8,0.02,-6.4,0.8,1.3,'grope');
  board('HEAD UNDERWATER?!',-6.9,5.4,-4.2,0.18,0.85,setA,'FLAT-HEADED CAT');
  board('BORNEO PEAT SWAMP',7.0,5.4,-4.2,-0.18,0.8,setA,'HUNTS FISH');
