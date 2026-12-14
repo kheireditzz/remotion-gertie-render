@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.58;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=0.54;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -209,7 +209,7 @@ function asiaticCat(parent,x,z,s=1,ry=0,pose='stand',y=0){
  const body=sph(0.52,MM.fur,0,bodyY,0,g);body.scale.set(0.72,0.8,1.3);body.rotation.x=dig?0.34:(sit?-0.45:0.02);
  const chest=sph(0.4,MM.sandyL,0,bodyY-0.06,0.4,g);chest.scale.set(0.66,0.9,0.72);
  const belly=sph(0.42,MM.cream,0,bodyY-0.3,0,g);belly.scale.set(0.6,0.46,1.1);
- for(const sd of[-1,1])for(let si=0;si<9;si++){const sp=sph(0.055,MM.black,sd*0.36,bodyY+0.22-(si%3)*0.2,-0.55+((si/3)|0)*0.42,g);sp.scale.set(0.35,0.8,1.0);sp.castShadow=false}
+ for(const sd of[-1,1])for(let si=0;si<9;si++){const sp=sph(0.04,MM.black,sd*0.36,bodyY+0.22-(si%3)*0.2,-0.55+((si/3)|0)*0.42,g);sp.scale.set(0.35,0.8,1.0);sp.castShadow=false}
  const dorsal=box(0.09,0.05,1.15,MM.black,0,bodyY+0.42,-0.05,g);dorsal.rotation.x=dig?0.3:0.02;
  const rump=sph(0.47,MM.fur,0,bodyY+(dig?0.2:0.06),-0.5,g);rump.scale.set(0.78,0.88,0.9);
  // relatively long tail, black rings + black tip, raised curve
@@ -343,7 +343,7 @@ function rangerPost(parent,x,z,ry=0){const g=new THREE.Group();g.position.set(x,
 // SET A x0 dune hook: asiatic wildcat menggali profil utuh kanan, gerbil di pasir
 const setA=new THREE.Group();scene.add(setA);
 {desert(setA,'dune');
- asiaticCat(setA,1.3,-3.3,1.42,-1.12,'walk',0.02);
+ asiaticCat(setA,0.95,-3.4,1.3,-1.12,'walk',0.02);
  gerbil(setA,3.35,-2.15,1.05,-1.9,0.1);
  gerbil(setA,-4.6,-5.8,0.8,1.2,0);gerbil(setA,5.4,-6.2,0.75,-1.1,0);
  asiaticCat(setA,-5.4,-6.2,1.0,1.2,'walk',0);
@@ -489,7 +489,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(off===120||off===80||li%4===1){place(guide,off+(li%8<4?-3.4:3.4),0.25,li%8<4?0.45:-0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}
   else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   if(li===30||li===33||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
-  if(li===0){place(maya,-0.38,2.4,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.7,0.9,-3.2));panel.visible=false;camHero(t,li,V(-0.05,1.2,8.3),V(0,1.25,7.6),V(0.35,1.5,-2.8),V(0.4,1.55,-3.0))}
+  if(li===0){place(maya,-0.8,2.55,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(1.7,0.9,-3.2));panel.visible=false;camHero(t,li,V(-0.05,1.2,8.3),V(0,1.25,7.6),V(0.35,1.5,-2.8),V(0.4,1.55,-3.0))}
   else if(li===21){camCrane(t,li,V(off-2.2,5.2,7.2),V(off-1.2,4.2,5.2),V(off+0.9,1.2,-4.6),V(off+1.1,1.3,-4.9))}
   else if(li===15){camSnap(t,li,V(off-5.7,2.9,4.7),V(off-5.2,2.6,3.9),V(off-1.9,0.8,-3.9),V(off-1.85,0.85,-4.0))}
   else if(excursion)camSnap(t,li,V(off-mx*0.6,1.9,3.4),V(off-mx*0.9,1.7,2.6),V(off-mx*2.2,1.3,-3.6),V(off-mx*2.3,1.25,-3.8));
