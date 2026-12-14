@@ -1,0 +1,25 @@
+name: Probe Kagu Stills 259
+on:
+  workflow_dispatch:
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: kagu-engine/package-lock.json
+      - name: Install + stills
+        working-directory: kagu-engine
+        run: |
+          npm ci --no-audit --no-fund
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          timeout 1200 node render.cjs out/still.mp4 540 960 30 1.06 3.16 5.22 8.31 11.45 13.70 16.91 20.04 22.25 25.48 28.63 30.94 34.16 37.24 39.44 42.19 45.03 47.24 49.95 52.65 54.86 58.01 60.89 62.95 65.63 68.12 70.20 73.32 76.26 78.46 81.79 84.97 87.13 90.71 94.43 96.92
+          ls -lh out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kagu-stills
+          path: kagu-engine/out/still-*.jpg
+          retention-days: 2
