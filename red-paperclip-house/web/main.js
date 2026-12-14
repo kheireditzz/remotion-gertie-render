@@ -18,6 +18,36 @@ const GRADE = { exposure: 0.94, acesMix: 0.72, warm: [1.045, 1.0, 0.94], bloom: 
 const scene = new THREE.Scene();
 { const gnd = new THREE.Mesh(new THREE.PlaneGeometry(1100, 90), new THREE.MeshStandardMaterial({ color: '#7fae56', roughness: 1 }));
   gnd.rotation.x = -Math.PI / 2; gnd.position.set(390, -0.03, 0); gnd.receiveShadow = true; scene.add(gnd); }
+// Strip kota penghubung antar-set: jalan + trotoar + pohon/lampu sepanjang sumbu x.
+// Terlihat saat kamera TERBANG antar-lokasi (frame tak pernah kosong hijau);
+// di shot biasa strip ini di belakang kamera (z>8) jadi tak mengganggu framing.
+{ const roadMat = new THREE.MeshStandardMaterial({ color: '#5c5148', roughness: 1 });
+  const road = new THREE.Mesh(new THREE.PlaneGeometry(1100, 6.4), roadMat);
+  road.rotation.x = -Math.PI / 2; road.position.set(390, -0.015, 9.6); road.receiveShadow = true; scene.add(road);
+  const walkMat = new THREE.MeshStandardMaterial({ color: '#cbbfa8', roughness: 1 });
+  const walk = new THREE.Mesh(new THREE.PlaneGeometry(1100, 2.2), walkMat);
+  walk.rotation.x = -Math.PI / 2; walk.position.set(390, -0.01, 5.6); walk.receiveShadow = true; scene.add(walk);
+  const dashMat = new THREE.MeshBasicMaterial({ color: '#f2e8c8' });
+  const trunkMat = new THREE.MeshStandardMaterial({ color: '#6a4a32', roughness: 1 });
+  const leafMat = new THREE.MeshStandardMaterial({ color: '#3f7a3a', roughness: 1 });
+  const leaf2Mat = new THREE.MeshStandardMaterial({ color: '#5c9a42', roughness: 1 });
+  const lampMat = new THREE.MeshStandardMaterial({ color: '#2e3238', roughness: 0.6, metalness: 0.6 });
+  const bulbMat = new THREE.MeshBasicMaterial({ color: '#fff2c4' });
+  for (let x = -40; x <= 820; x += 8) {
+    const dash = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.28), dashMat);
+    dash.rotation.x = -Math.PI / 2; dash.position.set(x, 0.0, 9.6); scene.add(dash);
+  }
+  for (let x = -36; x <= 816; x += 12) {
+    const h = 2.6 + ((x * 37) % 10) / 10;
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.2, 1.4, 7), trunkMat);
+    trunk.position.set(x, 0.7, 13.4); trunk.castShadow = true; scene.add(trunk);
+    const crown = new THREE.Mesh(new THREE.ConeGeometry(1.25, h, 9), (x / 12) % 2 ? leafMat : leaf2Mat);
+    crown.position.set(x, 1.4 + h / 2, 13.4); crown.castShadow = true; scene.add(crown);
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 3.4, 7), lampMat);
+    pole.position.set(x + 6, 1.7, 6.9); pole.castShadow = true; scene.add(pole);
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 8), bulbMat);
+    bulb.position.set(x + 6, 3.5, 6.9); scene.add(bulb);
+  } }
 const camera = new THREE.PerspectiveCamera(42, W / H, 0.08, 900);
 const rx = (a) => a * Math.PI / 180;
 const grad = (() => { const d = new Uint8Array([90, 90, 90, 255, 255, 255, 255, 255]); const t = new THREE.DataTexture(d, 2, 1); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; })();

@@ -111,15 +111,24 @@ export const flightCam = (tr, f) => {
   const dist = Math.hypot(B.pos[0] - A.pos[0], B.pos[2] - A.pos[2]);
   const far = dist > 20;
   const ctrl = [(A.pos[0] + B.pos[0]) / 2,
-    Math.max(A.pos[1], B.pos[1]) + (far ? 16 : 3.2),
-    Math.max(A.pos[2], B.pos[2]) + (far ? 12 : 2.2)];
+    Math.max(A.pos[1], B.pos[1]) + (far ? 15 : 3.2),
+    Math.max(A.pos[2], B.pos[2]) + (far ? 17 : 2.2)];
   const e = smooth(p), u = 1 - e;
   const pos = [0, 1, 2].map((i) => u * u * A.pos[i] + 2 * u * e * ctrl[i] + e * e * B.pos[i]);
   const FA = focusOf(prev), FB = focusOf(cur);
-  const look = lerp3(FA, FB, smooth(clamp(p * 1.15)));
+  // ARAH pandang di-slerp (bukan titik fokus di-lerp): lerp titik = menatap tanah
+  // kosong di tengah antar-set (burik hijau). Slerp arah: awal menatap shot lama,
+  // berputar mulus, tengah penerbangan menatap TUJUAN (bangunan+karakter tujuan
+  // selalu di tengah frame), akhir persis framing shot baru.
+  const dir = (F) => { const v = [F[0] - pos[0], F[1] - pos[1], F[2] - pos[2]];
+    const L = Math.hypot(...v) || 1; return v.map((x) => x / L); };
+  const dA = dir(FA), dB = dir(FB), q = smooth(clamp((p - 0.04) / 0.92));
+  let d = dA.map((x, i) => x + (dB[i] - x) * q);
+  const DL = Math.hypot(...d) || 1; d = d.map((x) => x / DL);
+  const look = pos.map((x, i) => x + d[i] * 12);
   return { pos, look, fov: lerp(A.fov, B.fov, e) + Math.sin(p * Math.PI) * (far ? 9 : 5),
     roll: lerp(A.roll, B.roll, e) + Math.sin(p * Math.PI) * 3.5 * Math.sign(B.pos[0] - A.pos[0] || 1),
-    shadowAt: look, flight: Math.sin(p * Math.PI) };
+    shadowAt: lerp3(FA, FB, e), flight: Math.sin(p * Math.PI) };
 };
 export const camAt = (f) => camRaw(shotAt(f), f);
 export const dofFor = (S, C) => { const F = focusOf(S);
