@@ -5,7 +5,7 @@ import * as THREE from './lib/three.module.js';
 import * as T from './toon.js';
 import * as P from './paint.js';
 import { rick } from './rick.js';
-import { SHOTS, TOTAL, SETX, shotAt, camAt, dofAt, lightFor, actorsAt, worldAt, fxAt, heldAt } from './story.js';
+import { SHOTS, TOTAL, SETX, LIGHTS, shotAt, camAt, dofAt, lightFor, actorsAt, worldAt, fxAt, heldAt } from './story.js';
 const TT = { ...T, rick };
 const W = 1080, H = 1920;
 const canvas = document.getElementById('c');
@@ -999,11 +999,12 @@ const fsCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), fsGeo = new THRE
 const fs = (mat) => { const s = new THREE.Scene(); s.add(new THREE.Mesh(fsGeo, mat)); return s; };
 const inkU = { col: { value: rtColor.texture }, nd: { value: rtNd.texture }, res: { value: new THREE.Vector2(W, H) },
   px: { value: 2.5 }, sat: { value: 1.08 }, lift: { value: new THREE.Color(0, 0, 0) }, gain: { value: new THREE.Color(1, 1, 1) },
-  vig: { value: 0.22 }, flash: { value: 0 }, exposure: { value: GRADE.exposure }, acesMix: { value: GRADE.acesMix },
+  vig: { value: 0.22 }, flash: { value: 0 }, dipAmt: { value: 0 }, dipCol: { value: new THREE.Color(0.19, 0.17, 0.15) },
+  exposure: { value: GRADE.exposure }, acesMix: { value: GRADE.acesMix },
   warm: { value: new THREE.Vector3(...GRADE.warm) }, aoAmt: { value: GRADE.ao } };
 const inkScene = fs(new THREE.ShaderMaterial({ uniforms: inkU,
   vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }`,
-  fragmentShader: `uniform sampler2D col, nd; uniform vec2 res; uniform float px, sat, vig, flash, exposure, acesMix, aoAmt;
+  fragmentShader: `uniform sampler2D col, nd; uniform vec2 res; uniform float px, sat, vig, flash, dipAmt, exposure, acesMix, aoAmt; uniform vec3 dipCol;
   uniform vec3 lift, gain, warm; varying vec2 vUv;
   float edgeAt(vec2 uv, float r){
     vec4 c = texture2D(nd, uv); if (dot(c.rgb,c.rgb) < .01) return 0.; float d = c.a; vec3 n = c.rgb*2.-1.;
@@ -1037,6 +1038,7 @@ const inkScene = fs(new THREE.ShaderMaterial({ uniforms: inkU,
     c = c*gain*warm + lift;
     c = mix(c, aces(c*exposure), acesMix);
     vec2 q = vUv-.5; c *= 1. - vig*dot(q*vec2(1.,.75), q*vec2(1.,.75))*2.2;
+    c = mix(c, dipCol, dipAmt);
     c = mix(c, vec3(1.), flash);
     gl_FragColor = vec4(c,1.); }` }));
 const bloomU = { src: { value: rtInk.texture }, res: { value: new THREE.Vector2(W >> 2, H >> 2) },
@@ -1110,9 +1112,26 @@ const swapForNd = (on) => {
     }
   });
 };
+function blendLight(A, B, t) {
+  const out = { ...B };
+  for (const k of new Set([...Object.keys(A), ...Object.keys(B)])) {
+    const a = A[k], b = B[k];
+    if (typeof a === 'number' || typeof b === 'number') out[k] = (a ?? 0) + ((b ?? 0) - (a ?? 0)) * t;
+    else if (typeof a === 'string' && typeof b === 'string')
+      out[k] = new THREE.Color(a).lerp(new THREE.Color(b), t);
+  }
+  if (!A.sunDisc && B.sunDisc) out.sunDisc = new THREE.Color('#000000').lerp(new THREE.Color(B.sunDisc), t);
+  if (A.sunDisc && !B.sunDisc) out.sunDisc = new THREE.Color(A.sunDisc).lerp(new THREE.Color('#000000'), t);
+  return out;
+}
 window.renderFrame = (f) => {
-  const S = shotAt(f), L = lightFor(S), C = camAt(f), W2 = worldAt(f);
+  const S = shotAt(f), C = camAt(f), W2 = worldAt(f);
+  // exposure matching: cahaya di-blend prev->baru selama whip, bukan switch seketika
+  const L = (C.transT !== undefined && C.prevLight && LIGHTS[C.prevLight])
+    ? blendLight(LIGHTS[C.prevLight], LIGHTS[S.light], C.transT) : lightFor(S);
   applyLight(L);
+  inkU.dipAmt.value = (C.dip || 0) * 0.88;
+  inkU.exposure.value = GRADE.exposure * (1 - 0.18 * (C.dip || 0));
   camera.position.set(...C.pos); camera.up.set(0, 1, 0); camera.lookAt(...C.look); camera.rotateZ(rx(C.roll || 0));
   camera.fov = C.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   // culling set jauh (SwiftShader): hanya set dekat kamera / shot aktif

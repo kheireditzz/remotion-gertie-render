@@ -15,14 +15,14 @@ jobs:
         run: |
           npm init -y >/dev/null 2>&1 || true
           npm install --no-audit --no-fund playwright-core@1.49.1
-      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+      - name: Render seq transisi whip (repair luma jump dtk 17/35/93 + kontrol)
         working-directory: whisper-post-town
         run: |
           export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
           echo "CHROME=$CHROME"
-          timeout 1500 node render.mjs stills "0,39,126,212,294,381,472,559,645,737,828,920,1011,1103,1194,1276,1358,1450,1541,1633,1724,1806,1883,1970,2056,2138,2225,2316,2408,2499,2591,2677,2758,2845,2927,3004,3091"
-          timeout 900 node render.mjs seq "0-10"
-          ls stills | wc -l; ls seq | wc -l
+          mkdir -p stills
+          timeout 1500 node render.mjs seq "333-350,516-533,1055-1072,1586-1603,2177-2194,2798-2815"
+          ls seq | wc -l
       - uses: actions/upload-artifact@v4
         with:
           name: whisper-post-town-stills

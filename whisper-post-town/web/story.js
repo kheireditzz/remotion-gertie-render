@@ -75,11 +75,16 @@ export const camAt = (f) => {
   const S = shotAt(f), i = SHOTS.indexOf(S), c = camRaw(S, f);
   const TRANS = 12;
   if (i > 0 && f - S.a < TRANS) {
+    // Exposure-matched whip (repair 15 Des): arc rendah 1,6 (dulu 7,5 -> frame langit/void
+    // luma 198, jump >40 di dtk 17/35/93), fov/roll bump kecil, look diturunkan ke bangunan/
+    // tanah, dip warna tengah + blend cahaya prev->baru di main.js agar luma mulus <=40.
     const p = camRaw(SHOTS[i - 1], SHOTS[i - 1].b), t = smooth((f - S.a + 1) / TRANS);
-    const arcPos = lerp3(p.pos, c.pos, t); arcPos[1] += Math.sin(t * Math.PI) * 7.5;
-    return { pos: arcPos, look: lerp3(p.look, c.look, t),
-      fov: lerp(p.fov, c.fov, t) + Math.sin(t * Math.PI) * 16, roll: lerp(p.roll, c.roll, t) + Math.sin(t * Math.PI) * 5,
-      shadowAt: lerp3(p.shadowAt, c.shadowAt, t), whip: Math.sin(t * Math.PI) };
+    const arcPos = lerp3(p.pos, c.pos, t); arcPos[1] += Math.sin(t * Math.PI) * 1.6;
+    const look = lerp3(p.look, c.look, t); look[1] -= Math.sin(t * Math.PI) * 0.35;
+    return { pos: arcPos, look,
+      fov: lerp(p.fov, c.fov, t) + Math.sin(t * Math.PI) * 6, roll: lerp(p.roll, c.roll, t) + Math.sin(t * Math.PI) * 3,
+      shadowAt: lerp3(p.shadowAt, c.shadowAt, t), whip: Math.sin(t * Math.PI),
+      dip: Math.pow(Math.sin(t * Math.PI), 1.5), transT: t, prevLight: SHOTS[i - 1].light };
   }
   return c;
 };
