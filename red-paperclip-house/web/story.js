@@ -89,11 +89,11 @@ function camRaw(S, f) {
 }
 export const camAt = (f) => {
   const S = shotAt(f), i = SHOTS.indexOf(S), c = camRaw(S, f);
-  const TRANS = 12; // whip-flight antar komposisi: transisi = gerakan kamera, hard cut 0
+  const TRANS = 15; // whip-flight antar komposisi: transisi = gerakan kamera, hard cut 0
   if (i > 0 && f - S.a < TRANS) {
     const p = camRaw(SHOTS[i - 1], SHOTS[i - 1].b), t = smooth((f - S.a + 1) / TRANS);
-    const arcPos = lerp3(p.pos, c.pos, t); arcPos[1] += Math.sin(t * Math.PI) * 11;
-    const arcLook = lerp3(p.look, c.look, t); const w = Math.pow(Math.sin(t * Math.PI), 0.7);
+    const arcPos = lerp3(p.pos, c.pos, t); arcPos[1] += Math.sin(t * Math.PI) * 6.5;
+    const arcLook = lerp3(p.look, c.look, t); const w = Math.pow(Math.sin(t * Math.PI), 1.6) * 0.75;
     arcLook[0] = arcLook[0] * (1 - w) + arcPos[0] * w; arcLook[1] = arcLook[1] * (1 - w);
     arcLook[2] = arcLook[2] * (1 - w) + (arcPos[2] + 3) * w;
     return { pos: arcPos, look: arcLook,
