@@ -832,8 +832,14 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
 // Set berjarak 60-120 unit; dulu whip melintasi void (tanah/langit pucat, luma ~196-217)
 // dan menembus dinding samping interior. Koridor ini mendandani seluruh lintasan:
 // tanah+jalan menerus, deretan rumah/atap/jendela menyala di utara, pohon+lampu di selatan.
+const CORRIDOR_SEGS = [];
 function buildCorridor() {
   const g = grp(scene, 0, 0, 0);
+  // segmen 60 unit di-cull per kamera (SwiftShader) + tanpa cast shadow latar
+  const segFor = (x) => { const cx = Math.round(x / 60) * 60;
+    let seg = CORRIDOR_SEGS.find((q) => q.x === cx);
+    if (!seg) { seg = { x: cx, g: grp(scene, 0, 0, 0) }; CORRIDOR_SEGS.push(seg); }
+    return seg.g; };
   const base = add(new THREE.PlaneGeometry(760, 90), texM(P.grass(6), 120, 16), 270, -0.06, -6, g, { cast: false });
   base.rotation.x = -Math.PI / 2;
   const road = add(new THREE.PlaneGeometry(760, 5.6), M.asphalt, 270, -0.03, 8.6, g, { cast: false });
@@ -847,7 +853,7 @@ function buildCorridor() {
   for (let i = 0, x = -64; x < 640; x += 11 + r() * 3, i++) {
     // deret utara (latar whip + skyline di atas dinding interior)
     const h = 4.6 + r() * 3.4, w = 7 + r() * 3;
-    const b = grp(g, x, 0, -12 - (i % 2) * 2.5);
+    const sg = segFor(x); const b = grp(sg, x, 0, -12 - (i % 2) * 2.5);
     add(tbox(w, h, 5, 2.4), texM(P.plaster(40 + i, 60 + i * 7), 3, 2, wallCols[i % wallCols.length]), 0, h / 2, 0, b);
     const rf = add(new THREE.ConeGeometry(w * 0.72, 1.9, 4), toon({ color: roofCols[i % roofCols.length] }), 0, h + 0.92, 0, b);
     rf.rotation.y = Math.PI / 4; rf.scale.z = 0.72;
@@ -857,16 +863,18 @@ function buildCorridor() {
     add(box(1.05, 2.1, 0.1), toon({ color: roofCols[(i + 2) % roofCols.length] }), (r() - 0.5) * w * 0.5, 1.05, 2.53, b, { cast: false });
     // deret selatan lebih rendah (foreground whip, di belakang kamera shot normal)
     if (i % 2 === 0) { const h2 = 3.4 + r() * 1.8, w2 = 6 + r() * 2.5;
-      const b2 = grp(g, x + 5, 0, 17.5);
+      const b2 = grp(sg, x + 5, 0, 17.5);
       add(tbox(w2, h2, 4.6, 2.4), texM(P.plaster(90 + i, 30 + i * 5), 3, 2, wallCols[(i + 3) % wallCols.length]), 0, h2 / 2, 0, b2);
       const rf2 = add(new THREE.ConeGeometry(w2 * 0.72, 1.6, 4), toon({ color: roofCols[(i + 1) % roofCols.length] }), 0, h2 + 0.78, 0, b2);
       rf2.rotation.y = Math.PI / 4; rf2.scale.z = 0.7;
       for (let wx = -w2 / 2 + 1; wx < w2 / 2 - 0.6; wx += 1.6)
         add(box(0.8, 1.0, 0.07), r() < 0.5 ? emissive('#ffe2a8', 1.0) : M.window, wx, 1.7, -2.33, b2, { cast: false }); }
-    tree(g, x + 4.6, -7.8 - (i % 3) * 0.8, 1.05 + (i % 3) * 0.14, i % 4 === 0, 400 + i);
-    if (i % 2) tree(g, x - 3.4, 12.6, 0.95 + (i % 2) * 0.2, i % 5 === 0, 500 + i);
-    bush(g, x + 2.2, -6.2, 1.1); bush(g, x - 2.6, -5.4, 0.9); lampPost(g, x + 6.2, 5.9, true);
+    tree(sg, x + 4.6, -7.8 - (i % 3) * 0.8, 1.05 + (i % 3) * 0.14, i % 4 === 0, 400 + i);
+    if (i % 2) tree(sg, x - 3.4, 12.6, 0.95 + (i % 2) * 0.2, i % 5 === 0, 500 + i);
+    bush(sg, x + 2.2, -6.2, 1.1); bush(sg, x - 2.6, -5.4, 0.9); lampPost(sg, x + 6.2, 5.9, true);
   }
+  g.traverse((o) => { o.castShadow = false; });
+  for (const seg of CORRIDOR_SEGS) seg.g.traverse((o) => { o.castShadow = false; });
   return g;
 }
 buildCorridor();
@@ -1107,6 +1115,7 @@ window.renderFrame = (f) => {
   // culling set jauh (SwiftShader): hanya set dekat kamera / shot aktif
   for (const [name, g] of Object.entries(SETS))
     g.visible = name === S.set || Math.abs(SETX[name] - camera.position.x) < 78;
+  for (const seg of CORRIDOR_SEGS) seg.g.visible = Math.abs(seg.x - camera.position.x) < 95;
   for (const fn of ANIM) fn(W2, f);
   placeSun(L, new THREE.Vector3(...(C.shadowAt || C.look)));
   drawActors([...actorsAt(f, TT), ...fxAt(f, TT)], camera);
