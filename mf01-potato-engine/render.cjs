@@ -17,7 +17,7 @@ const CHROME=process.env.CHROME||['/opt/meta-chromium/chrome','/usr/bin/google-c
  await page.waitForFunction('window.ready',{timeout:300000});
  fs.mkdirSync(path.join(ROOT,path.dirname(OUT)),{recursive:true});
  if(stills.length){
-  for(const s of stills){const d=await page.evaluate(t=>window.frame(t),+s);const f=path.join(ROOT,path.dirname(OUT),`still-${s}.jpg`);fs.writeFileSync(f,Buffer.from(d.split(',')[1],'base64'));console.log('still',f)}
+  for(const s of stills){const d=await page.evaluate(t=>window.frame(t),+s);const f=path.join(ROOT,path.dirname(OUT),`still-${s}.jpg`);fs.writeFileSync(f,Buffer.from(d.split(',')[1],'base64'));console.log('still',f,JSON.stringify(await page.evaluate(()=>window.__lastAudit)))}
  }else{
   const dur=await page.evaluate(()=>window.DUR),TA=+(process.env.T0||0),TB=+(process.env.T1||dur),n=Math.round((TB-TA)*+fps),t0=Date.now();
   console.log(`render ${TA}-${TB}s ${n} frames ${w}x${h}@${fps}`);
