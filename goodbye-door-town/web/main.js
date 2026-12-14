@@ -860,7 +860,7 @@ goodbyeDoor('street', 2.6, -3.3, 0, '#159a8c', ['hats','idea','queue2'], 0.8, 0.
 goodbyeDoor('school', -3.1, -4.25, 0, '#2e5aa8', ['school','school2'], 0.5, 1.05);
 goodbyeDoor('market', -2.6, -2.9, 0, '#7a3a9a', ['market','market2'], 0.5, 1.1);
 goodbyeDoor('rally', 1.7, -2.6, 0, '#e8762b', ['rally','rally2'], 0.6, 1.15);
-goodbyeDoor('home', -3.0, -4.25, 0, '#4f9a5c', ['soup','soup2'], 0.7, 1.0);
+goodbyeDoor('home', -3.0, -4.25, 0, '#4f9a5c', ['soup','soup2','fly','laugh'], 0.7, 1.0);
 goodbyeDoor('office', -3.2, -4.25, 0, '#24222a', ['office','office2','fired'], 0.6, 1.05);
 goodbyeDoor('clinic', 1.5, -4.25, 0, '#d9a441', ['clinic','machine','patient','result','rich2','rich3','lonely2','fine','wings'], 0.45, 1.12);
 goodbyeDoor('clinic', -2.9, -4.25, 0, '#159a8c', ['machine','result','rich3'], 0.9, 0.62);
