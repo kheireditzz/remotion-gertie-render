@@ -124,6 +124,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 
+
 // ===== Video 255 sets ref ref-photos/: badan abu pucat, sayap+paha hitam, kaki pink-abu sangat
 // panjang, wajah oranye-merah, paruh melengkung pucat, jambul bulu hitam kipas, ekor panjang =====
 const texSav=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#b89a58';g.fillRect(0,0,w,h);
@@ -504,7 +505,7 @@ function dialogueFrame(t){const li=lineAt(t),sp=SPEAKER[li],c=CHARMAP[sp];window
  // with how far the shot camera is from dialogue distance. No snap. (pola svalbard-vault)
  const excess=clamp((dist-dNeed*0.75)/(dNeed*0.35));
  const edge=clamp((Math.abs(hn0.x)-0.42)/0.3);
- const w=eio(clamp(prog(t,li)/0.22))*clamp(Math.max(excess,edge))*0.92;
+ const w=(li===0?0:1)*eio(clamp(prog(t,li)/0.22))*clamp(Math.max(excess,edge))*0.92;
  const need=w>0.02;
  if(need){const pos=head.clone().addScaledVector(dir,Math.min(dist,dNeed));pos.y=Math.max(pos.y,head.y-0.55);
   const upper=head.clone();upper.y-=0.30;look(vl(cam0,pos,w),vl(focus,upper,w),fov,(window.__cam&&window.__cam.roll)||0)}
