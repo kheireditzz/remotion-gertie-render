@@ -325,7 +325,7 @@ function buildStreet() {
   shopHouse(g, -4.6, -3.4, 4.6, 6.2, texM(P.plaster(8), 2, 2, '#e8b8a0'), 'BLINKWICK', '#5a3a6e', '#b8282b', 1);
   shopHouse(g, 0.2, -3.8, 4.8, 7.0, texM(P.plaster(18, 28), 2, 2, '#a8c8e0'), 'HOTEL MOON', '#2e4a6e', '#2e5aa8', 2);
   shopHouse(g, 5.0, -3.4, 4.4, 5.8, texM(P.plaster(8), 2, 2, '#f2d8a0'), 'CAFE LUX', '#7a3a1e', '#e8762b', 3);
-  streetLamp(g, -2.6, 1.9, 1.12); streetLamp(g, 2.4, 1.7, 1.05); streetLamp(g, -6.4, 0.6, 0.95); streetLamp(g, 6.6, 0.4, 0.95);
+  streetLamp(g, -1.85, 0.75, 1.08); streetLamp(g, 2.05, 0.65, 1.0); streetLamp(g, -6.4, 0.6, 0.95); streetLamp(g, 6.6, 0.4, 0.95);
   tree(g, -7.6, -1.2, 1.15, false, 4); tree(g, 7.8, -1.4, 1.05, true, 5); bush(g, -3.4, -1.8, 1); bush(g, 3.6, -1.9, 0.9);
   carProp(g, -5.4, 5.2, 0.06, '#2e5aa8'); carProp(g, 6.2, 5.6, Math.PI + 0.04, '#b8282b');
   sign(g, ['NO BLINKING', 'AFTER DARK!'], 1.7, 1.05, 3.3, 1.55, -0.9, { bg: '#f2c14e', fg: '#24222a' });
@@ -336,7 +336,7 @@ function buildBakery() {
   shopHouse(g, -0.4, -3.6, 6.4, 6.4, texM(P.plaster(8), 2, 2, '#f2cf9e'), 'BAKERY', '#8a4a1e', '#e8762b', 6);
   shopHouse(g, -6.2, -3.2, 4.2, 5.6, texM(P.plaster(18, 28), 2, 2, '#b8d8b0'), 'MILK', '#3f6a3a', '#4f9a5c', 7);
   shopHouse(g, 5.6, -3.2, 4.2, 6.0, texM(P.plaster(8), 2, 2, '#e0a8c0'), 'BOOKS', '#6e2e4a', '#e86a9a', 8);
-  streetLamp(g, -3.0, 1.8, 1.08); streetLamp(g, 3.2, 1.6, 1.0);
+  streetLamp(g, -2.4, 0.8, 1.05); streetLamp(g, 2.7, 0.7, 0.98);
   table(g, 1.9, -0.7, 2.0, 0.95, 0.85);
   for (let i = 0; i < 5; i++) { const b = breadProp(); b.position.set(1.25 + i * 0.34, 1.02, -0.7 + (i % 2) * 0.22); b.scale.setScalar(0.62); g.add(b); }
   for (let i = 0; i < 3; i++) add(cyl(0.3, 0.24, 0.55, 12), toon({ color: '#c98d5a' }), -2.6 + i * 0.75, 0.28, -1.1, g);
@@ -355,7 +355,7 @@ function buildFountain() {
   const jet = add(new THREE.ConeGeometry(0.3, 1.15, 14), pbr({ color: '#bfe8ff', roughness: 0.05, transparent: true, opacity: 0.75 }), 0, 2.85, -1.7, g, { cast: false });
   jet.userData.ndSkip = true;
   anim((W2, f) => { jet.scale.y = 1 + Math.sin(f * 0.22) * 0.1; water.position.y = 0.62 + Math.sin(f * 0.09) * 0.012; });
-  streetLamp(g, -3.4, 1.5, 1.05); streetLamp(g, 3.4, 1.5, 1.05); streetLamp(g, -6.8, -0.6, 0.92); streetLamp(g, 6.8, -0.6, 0.92);
+  streetLamp(g, -3.1, 0.9, 1.02); streetLamp(g, 3.1, 0.9, 1.02); streetLamp(g, -6.8, -0.6, 0.92); streetLamp(g, 6.8, -0.6, 0.92);
   // kios Milo: tenda bergaris + meja kacamata
   const stall = grp(g, -2.7, 0, 0.4);
   for (const [px, pz] of [[-1.1, -0.6], [1.1, -0.6], [-1.1, 0.6], [1.1, 0.6]]) add(cyl(0.045, 0.045, 2.3, 8), M.woodD, px, 1.15, pz, stall);
@@ -391,7 +391,7 @@ function buildShop() {
   shopHouse(g, 6.4, -3.4, 4.4, 6.4, texM(P.plaster(8), 2, 2, '#d8c8f0'), 'CLOCKS', '#4a3a7a', '#7a5fd0', 17);
   const big = glassesProp(3.4, true); big.position.set(0, 5.1, -3.2); g.add(big);
   anim((W2, f) => { big.position.y = 5.1 + Math.sin(f * 0.05) * 0.09; big.rotation.y = Math.sin(f * 0.03) * 0.14; });
-  streetLamp(g, -3.2, 1.7, 1.1); streetLamp(g, 3.2, 1.7, 1.1);
+  streetLamp(g, -2.8, 0.9, 1.05); streetLamp(g, 2.8, 0.9, 1.05);
   for (let i = 0; i < 4; i++) { const gl = glassesProp(1.0); gl.position.set(-1.8 + i * 1.2, 1.15, -0.55); g.add(gl); }
   table(g, 0, -0.55, 4.6, 0.9, 0.85);
   sign(g, ['OPEN ALL NIGHT', 'EYES GUARANTEED'], 2.6, 1.2, 3.9, 1.8, -0.8, { bg: '#f2c14e', fg: '#24222a' });
@@ -417,8 +417,8 @@ function buildTownhall() {
   for (const sx of [-3.4, 3.4]) { const pole = add(cyl(0.035, 0.035, 3.4, 8), M.iron, sx, 6.4, 0.5, t);
     const flag = add(box(1.25, 0.72, 0.04), toon({ color: sx < 0 ? '#f2c14e' : '#159a8c' }), sx + 0.64, 7.65, 0.5, t);
     anim((W2, f) => { flag.rotation.y = Math.sin(f * 0.09 + sx) * 0.22; }); }
-  streetLamp(g, -3.6, 1.6, 1.08); streetLamp(g, 3.6, 1.6, 1.08);
-  for (let i = 0; i < 5; i++) add(box(0.8, 0.55, 0.6), toon({ color: '#c98d5a' }), -3.2 + i * 0.9, 0.28, 2.6, g);
+  streetLamp(g, -3.2, 0.9, 1.05); streetLamp(g, 3.2, 0.9, 1.05);
+  for (let i = 0; i < 5; i++) add(box(0.62, 0.42, 0.5), toon({ color: '#c98d5a' }), 3.4 + (i % 3) * 0.7, 0.21 + Math.floor(i / 3) * 0.44, 1.9, g);
   tree(g, -7.6, -1.4, 1.15, true, 19); tree(g, 7.6, -1.4, 1.1, false, 20);
 }
 function buildFestival() {
@@ -426,7 +426,7 @@ function buildFestival() {
   shopHouse(g, -5.6, -4.4, 4.8, 6.8, texM(P.plaster(8), 2, 2, '#e8b8d8'), 'LANTERNS', '#7a2e5a', '#e86a9a', 21);
   shopHouse(g, 0, -4.8, 5.4, 7.6, texM(P.plaster(18, 28), 2, 2, '#f2e0b0'), 'FESTIVAL', '#8a5a10', '#f2c14e', 22);
   shopHouse(g, 5.6, -4.4, 4.8, 6.4, texM(P.plaster(8), 2, 2, '#b0d8e8'), 'MUSIC', '#1e4a6e', '#3fa8d8', 23);
-  streetLamp(g, -3.4, 1.6, 1.12); streetLamp(g, 3.4, 1.6, 1.12); streetLamp(g, -7.0, -0.4, 0.95); streetLamp(g, 7.0, -0.4, 0.95);
+  streetLamp(g, -3.0, 0.9, 1.08); streetLamp(g, 3.0, 0.9, 1.08); streetLamp(g, -7.0, -0.4, 0.95); streetLamp(g, 7.0, -0.4, 0.95);
   // string lanterns melengkung antar tiang
   const cols = ['#ff6a5c', '#f2c14e', '#3fa8d8', '#4f9a5c', '#e86a9a'];
   for (const [z0, y0] of [[-1.2, 5.0], [1.4, 5.5]]) {
@@ -447,7 +447,7 @@ function buildFestival() {
 buildStreet(); buildBakery(); buildFountain(); buildWorkshop(); buildShop(); buildTownhall(); buildFestival();
 
 // ---------- benda di tangan (grip 3D menutup mitten) ----------
-const HELD_PROPS = { glasses: () => glassesProp(1.55), bread: () => breadProp(), coin: () => coinProp(), brush: () => brushProp() };
+const HELD_PROPS = { glasses: () => glassesProp(1.08), bread: () => breadProp(), coin: () => coinProp(), brush: () => brushProp() };
 const heldObjs = {};
 for (const [name, make] of Object.entries(HELD_PROPS)) { const o = make(); o.visible = false; scene.add(o); heldObjs[name] = o; }
 function placeHeld(obj, info, f) {
