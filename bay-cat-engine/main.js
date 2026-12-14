@@ -152,6 +152,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 
+
 // ===== Video 284 sets ref ref-photos/ref-1: bay cat profil chestnut polos, kaki panjang,
 // ekor sangat panjang pucat-bawah, telinga bulat kecil, strip wajah samar, varian abu, hutan Borneo =====
 const texMoss=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#4e6e38';g.fillRect(0,0,w,h);
@@ -282,7 +283,7 @@ function beechTree(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,
   c.scale.set(1.3,0.48,0.95);c.rotation.y=a}
  const top=sph(1.0,MM.leaf2,0.4,6.55,0,g);top.scale.set(1.4,0.5,1.1);
  return g}
-function beechTree(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);parent.add(g);
+function araucaria(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);parent.add(g);
  cyl(0.16,0.30,5.6,MM.bark,0,2.8,0,g,12);
  for(let tier=0;tier<3;tier++){const ty=4.3+tier*0.85,tr=2.3-tier*0.55;
   for(let i=0;i<8;i++){const a=i/8*6.28+tier*0.4;
