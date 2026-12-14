@@ -1,0 +1,25 @@
+name: Probe BarkSpider Stills 309
+on:
+  workflow_dispatch:
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: bark-spider-engine/package-lock.json
+      - name: Install + stills
+        working-directory: bark-spider-engine
+        run: |
+          npm ci --no-audit --no-fund
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          timeout 1200 node render.cjs out/still.mp4 540 960 30 1.1 3.29 5.53 8.0 10.7 13.45 16.29 18.86 21.07 23.51 26.03 28.41 30.94 33.45 36.26 39.2 41.67 44.28 46.97 49.63 52.4 55.13 57.64 60.05 62.77 65.83 68.85 71.5 73.89 76.37 79.03 81.57 84.53 87.94 91.23 94.66
+          ls -lh out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bark-spider-stills
+          path: bark-spider-engine/out/still-*.jpg
+          retention-days: 2
