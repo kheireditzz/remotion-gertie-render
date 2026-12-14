@@ -184,7 +184,7 @@ const layerTex=canvasTex(512,640,(g,w,h)=>{
  g.textAlign='center';g.font='62px Anton, sans-serif';g.fillStyle='#17301e';g.fillText('FLAT-HEADED CAT',w/2,h*0.13);
  g.font='64px Anton, sans-serif';g.fillStyle='#c83a10';g.fillText('HEAD UNDERWATER?!',w/2,h*0.23);});
 const MM={coat:new THREE.MeshStandardMaterial({map:texCoat,roughness:0.92}),
- coatD:mat('#5a4230',0.95),red:mat('#9a5a30',0.92),redD:mat('#7a4522',0.95),mud:mat('#5e4630',1),peat:new THREE.MeshStandardMaterial({color:'#4a3a26',transparent:true,opacity:0.9,roughness:0.12}),cream:mat('#e8dcc0',0.92),dark:mat('#33261a',0.95),black:mat('#14161a',0.9),
+ coatD:mat('#5a4230',0.95),red:mat('#8a5f3a',0.92),redD:mat('#6e4a2c',0.95),mud:mat('#5e4630',1),peat:new THREE.MeshStandardMaterial({color:'#4a3a26',transparent:true,opacity:0.9,roughness:0.12}),cream:mat('#e8dcc0',0.92),dark:mat('#33261a',0.95),black:mat('#14161a',0.9),
  white:mat('#ffffff',0.85),pink:mat('#c46a6a',0.55),amber:new THREE.MeshStandardMaterial({color:'#e8a33a',emissive:'#7a4a08',emissiveIntensity:0.55,roughness:0.3}),
  fang:mat('#f6efdc',0.32),floor:mat('#ffffff',1,0,texLeafFloor),bark:mat('#ffffff',0.98,0,texBark),
  barkD:mat('#463622',0.98),leaf:mat('#4c8442',0.95),leaf2:mat('#689c54',0.95),leaf3:mat('#3c6c34',0.95),
@@ -208,7 +208,6 @@ function flatcat(parent,x,y,z,s=1,ry=0,mode='ground'){
  const hips=sph(0.47,MM.coat,0,0.62,-0.72,inner);hips.scale.set(0.74,0.82,0.9);
  const throat=sph(0.36,MM.white,0,0.42,0.78,inner);throat.scale.set(0.72,0.85,0.75);throat.castShadow=false;
  const belly=sph(0.44,MM.cream,0,0.34,0.0,inner);belly.scale.set(0.52,0.36,1.25);belly.castShadow=false;
- for(const sd of[-1,1])for(const [pz,py] of [[0.45,0.72],[-0.05,0.62],[-0.55,0.74]]){const fp=sph(0.2,MM.coatD,sd*0.38,py,pz,inner);fp.scale.set(0.18,0.7,1.2);fp.castShadow=false}
  for(let i=0;i<14;i++){const sp=sph(0.045,MM.dark,(i%2?0.2:-0.2),0.3,-0.7+i*0.1,inner);sp.scale.set(1,0.5,1);sp.castShadow=false}
  // LONG narrow head, flattened sloping forehead (profile signature), reddish (ref)
  const headG=new THREE.Group();headG.position.set(0,mode==='dunk'?0.62:0.78,1.18);inner.add(headG);
@@ -351,8 +350,8 @@ const setA=new THREE.Group();scene.add(setA);
 {forest(setA,'day');
  bigTree(setA,4.6,-5.6,0.92);
  branch(setA,1.2,0.55,-4.9,8.5,0.1);const pondA=box(15,0.1,3.4,MM.peat,0.6,0.04,-5.4,setA);pondA.castShadow=false;fish(setA,3.1,0.2,-3.4,0.8,0.7);fish(setA,0.2,0.18,-6.0,0.7,-0.5);shrimp(setA,3.8,0.14,-5.8,0.7);frog(setA,-3.4,-4.4,0.9);
- flatcat(setA,1.55,0.5,-3.55,1.18,1.57,'dunk');
- flatcat(setA,-4.8,0.02,-6.4,0.8,1.3,'grope');
+ flatcat(setA,2.3,0.45,-3.9,1.12,-1.57,'dunk');
+ flatcat(setA,-4.8,0.02,-6.4,0.8,-1.9,'grope');
  board('HEAD UNDERWATER?!',-6.9,5.4,-4.2,0.18,0.85,setA,'FLAT-HEADED CAT');
  board('BORNEO PEAT SWAMP',7.0,5.4,-4.2,-0.18,0.8,setA,'HUNTS FISH');
  board('PRIONAILURUS PLANICEPS',0,8.4,-11.0,0,0.8,setA,'LOWLAND WETLANDS')}
@@ -372,7 +371,7 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 {forest(setC,'night');
  bigTree(setC,-4.8,-7.5,1.0);bigTree(setC,5.2,-8,1.08);
  branch(setC,-2.6,0.6,-6.2,7,0.08);frog(setC,3.4,-4.8,1.0);shrimp(setC,-0.6,0.16,-5.2,1.0);fish(setC,1.2,0.2,-6.4,0.9,-0.6);
- flatcat(setC,-2.4,0.78,-6.2,0.9,1.5,'dunk');
+ flatcat(setC,-1.6,0.7,-6.2,0.95,-1.57,'dunk');
  flatcat(setC,1.9,0.02,-4.3,1.12,-1.55,'grope');
  const stream=box(13,0.08,1.5,MM.water,0,0.03,-7.8,setC);stream.castShadow=false;
  board('FISH FROGS SHRIMP',-6.9,5.9,-4.2,0.18,0.8,setC,'MOSTLY FISH');
@@ -383,8 +382,8 @@ const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 {forest(setD,'day');
  rangeMap(setD,3.9,-5.2,-0.22);
  branch(setD,-2.2,0.65,-5.4,8,-0.08);const pondD=box(14,0.1,3.0,MM.peat,-1,0.04,-5.9,setD);pondD.castShadow=false;fish(setD,-0.4,0.2,-5.0,0.85,0.5);
- flatcat(setD,-1.9,0.83,-5.4,0.95,1.5,'grope');
- flatcat(setD,-5.2,0.02,-4.6,0.82,1.35,'dunk');
+ flatcat(setD,-1.2,0.75,-5.4,0.95,-1.57,'grope');
+ flatcat(setD,-5.2,0.02,-4.6,0.82,-1.9,'dunk');
  board('ENDANGERED',6.9,5.7,-4.2,-0.15,0.9,setD,'UNDER 2500 ADULTS?');
  board('CONNECTED WETLANDS',-6.9,6.1,-4.2,0.15,0.75,setD,'DAYAK + LOCAL LEAD');
  board('NEVER HANDLE ONE',0,8.6,-11.0,0,0.92,setD,'WATCH QUIETLY')}
