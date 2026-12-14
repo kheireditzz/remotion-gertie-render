@@ -30,7 +30,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0003;sun.shadow.normalBias=
 const SUNDIR=V(-0.45,0.75,0.48).normalize();
 const SR=await makeStickRig(scene,'./assets/rigs/Xbot.glb');SR.setInkRes(WW,HH);
 const post=makePost({renderer,scene,camera,W:WW,H:HH});const U=post.grade.uniforms;
-renderer.toneMappingExposure=0.95;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
+renderer.toneMappingExposure=1.04;U.uSat.value=1.18;U.uCon.value=1.16;U.uWarm.value=0.09;U.uVig.value=0.30;U.uTeal.value=0.06;
 post.bloomPass.threshold=0.8;post.bloomPass.strength=0.45;
 const IK='#17141a',EX=82;
 const lidEyes=g=>{for(const sd of[-1,1]){g.save();g.beginPath();g.rect(sd*EX-60,-78,120,120);g.clip();g.fillStyle=IK;g.beginPath();g.ellipse(sd*EX+3,-70,27,32,0,0,7);g.fill();g.restore();g.strokeStyle=IK;g.lineWidth=14;g.beginPath();g.moveTo(sd*EX-36,-78);g.quadraticCurveTo(sd*EX,-84,sd*EX+38,-76);g.stroke();}};
@@ -160,6 +160,7 @@ const MM={wingE:mat('#ffffff',0.95,0,texWingE),crest:mat('#ffffff',0.95,0,texCre
  black:mat('#17141a',0.6),steel:mat('#8a9298',0.35,0.8),alu:mat('#c8ccd0',0.3,0.85),
  red:mat('#c83a2a',0.6),yellow:mat('#f2cf2c',0.6),teal:mat('#0e7a6e',0.6),
  glass:new THREE.MeshStandardMaterial({color:'#bfe0ea',transparent:true,opacity:0.32,roughness:0.08}),
+ cloud:new THREE.MeshBasicMaterial({color:'#f4e9d2'}),
  glow:new THREE.MeshStandardMaterial({color:'#ffe36b',emissive:'#c89a1e',emissiveIntensity:0.8,roughness:0.4})};
 const swimmers=[],bubbles=[],snowflakes=[],TARHEADS=[],LEAPERS=[],HOPPERS=[];let glowLayer=null;
 function limbTube(parent,pts,r,material){const curve=new THREE.CatmullRomCurve3(pts.map(p=>V(...p)));
@@ -167,9 +168,9 @@ function limbTube(parent,pts,r,material){const curve=new THREE.CatmullRomCurve3(
 function eagle(parent,x,z,s=1,ry=0,mode='perch',y=0){
  const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);g.rotation.y=ry;parent.add(g);
  const body=sph(0.55,MM.wingE,0,0.78,-0.08,g);body.scale.set(0.85,0.95,1.15);
- const breast=sph(0.44,MM.white,0,0.6,0.3,g);breast.scale.set(0.7,0.98,0.66);
- const belly=sph(0.38,MM.white,0,0.3,0.26,g);belly.scale.set(0.66,0.8,0.6);
- const throat=sph(0.32,MM.white,0,1.04,0.36,g);throat.scale.set(0.78,0.95,0.66);
+ const breast=sph(0.44,MM.white,0,0.6,0.3,g);breast.scale.set(0.62,0.92,0.62);
+ const belly=sph(0.36,MM.white,0,0.34,0.24,g);belly.scale.set(0.56,0.72,0.56);
+ const throat=sph(0.32,MM.white,0,1.04,0.36,g);throat.scale.set(0.7,0.88,0.62);
  for(const sd of[-1,1]){
   const spread=mode==='fly';
   const wg=new THREE.Group();wg.position.set(sd*0.42,1.05,0.05);g.add(wg);
@@ -198,7 +199,7 @@ function eagle(parent,x,z,s=1,ry=0,mode='perch',y=0){
  for(let i=0;i<9;i++){const spike=mesh(new THREE.ConeGeometry(0.05,0.5,6),MM.buff,
    (i-4)*0.09,0.02-Math.abs(i-4)*0.04,-0.34,headG);spike.rotation.x=1.15;spike.rotation.z=(i-4)*0.16}
  const beakBase=sph(0.16,MM.beak,0,0.14,0.3,headG);beakBase.scale.set(0.72,0.95,0.9);
- limbTube(headG,[[0,0.22,0.28],[0,0.08,0.46],[0,-0.1,0.5],[0,-0.34,0.4]],0.105,MM.beak);
+ limbTube(headG,[[0,0.22,0.28],[0,0.08,0.46],[0,-0.1,0.5],[0,-0.34,0.4]],0.095,MM.beak);
  const btip=mesh(new THREE.ConeGeometry(0.1,0.36,10),MM.beakTip,0,-0.44,0.37,headG);btip.rotation.x=2.85;
  limbTube(headG,[[0,-0.16,0.3],[0,-0.26,0.44],[0,-0.32,0.42]],0.065,MM.beakTip);
  for(const sd of[-1,1]){
@@ -243,9 +244,9 @@ function skyFill(parent){
  // awan berlapis krem (3 kedalaman)
  for(const [cx,cy,cz,cs] of [[-8,9.6,-19,1.25],[0.5,11.2,-21,1.5],[8.5,9.2,-19,1.2],[-5,7.9,-15.5,0.95],[5.5,8.5,-16.5,1.0],[-11,7.2,-14.5,0.85],[11,7.6,-14.5,0.85],[0,8.8,-17,0.9]]){
   const cl=new THREE.Group();cl.position.set(cx,cy,cz);cl.scale.setScalar(cs);parent.add(cl);
-  for(let k=0;k<6;k++){const b=sph(0.85+((k*29)%3)*0.3,MM.white,k*0.95-2.4,((k*41)%3)*0.28-0.25,((k*17)%3)*0.4-0.4,cl);
+  for(let k=0;k<6;k++){const b=sph(0.85+((k*29)%3)*0.3,MM.cloud,k*0.95-2.4,((k*41)%3)*0.28-0.25,((k*17)%3)*0.4-0.4,cl);
    b.scale.set(1.25,0.42,0.8);b.castShadow=false;b.receiveShadow=false}
-  const shade=sph(1.5,MM.cream,0,-0.42,0.2,cl);shade.scale.set(1.7,0.3,0.8);shade.castShadow=false;shade.receiveShadow=false}
+  const shade=sph(1.5,MM.cloud,0,-0.42,0.2,cl);shade.scale.set(1.7,0.3,0.8);shade.castShadow=false;shade.receiveShadow=false}
  // burung jauh siluet V
  for(let i=0;i<6;i++){const bg=new THREE.Group();bg.position.set(-8+i*3.1,6.4+((i*53)%3)*0.8,-13.5-(i%2)*1.6);parent.add(bg);
   for(const sd of[-1,1]){const w=box(0.62,0.045,0.16,MM.darkBrown,sd*0.3,0.08,0,bg);w.rotation.z=sd*0.42;w.castShadow=false}
@@ -340,9 +341,9 @@ const panel=new THREE.Group();scene.add(panel);let panelFace=null;
  box(1.1,1.35,0.06,MM.wood,0,0,-0.05,panel);
  for(const sx of[-0.44,0.44])cyl(0.035,0.035,0.3,MM.wood2,sx,-0.8,-0.02,panel,8)}
 function holdPanel(c){panel.visible=true;const f=dirW(c,0,0,1),sd=dirW(c,1,0,0);
- const P=c.root.position.clone().addScaledVector(f,0.5).addScaledVector(sd,0.4);P.y=1.0;
- panel.scale.setScalar(0.62);panel.position.copy(P);panel.rotation.set(0.05,c.root.rotation.y,0.05);
- arm(c,'Left',P.clone().addScaledVector(sd,-0.27).add(V(0,-0.48,0)),dirW(c,1,-0.4,0.3))}
+ const P=c.root.position.clone().addScaledVector(f,0.48).addScaledVector(sd,0.34);P.y=1.0;
+ panel.scale.setScalar(0.5);panel.position.copy(P);panel.rotation.set(0.05,c.root.rotation.y,0.05);
+ arm(c,'Left',P.clone().addScaledVector(sd,-0.22).add(V(0,-0.4,0)),dirW(c,1,-0.4,0.3))}
 // kamera digenggam Marco (var magnifier)
 const magnifier=new THREE.Group();scene.add(magnifier);
 {box(0.78,0.52,0.34,MM.black,0,0.05,0,magnifier);
@@ -404,7 +405,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(ak===4)x2+=(1-eio(Math.min(1,u*1.8)))*2.8*mx;
   if(ak===5)z1-=eu*1.1;
   duo(x1,z1,x2,z2,mx*s[4],mx*s[5]);
-  if(li===0){place(maya,-0.48,1.25,0.08);finn.root.visible=false}
+  if(li===0){place(maya,-0.38,0.7,0.08);finn.root.visible=false}
   idle(maya,t);idle(finn,t);
   if(ak===3)SR.clipAt(maya,'walk',t*1.5);
   if(ak===4&&u<0.55)SR.clipAt(finn,'run',t*1.8);
@@ -418,11 +419,11 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   else if(ak===0||ak===5)pointAt(maya,V(off-mx*2.6,1.3,-4.2));
   else pointAt(maya,V(off+mx*0.4,2.2,-4.5));
   if(ak!==1&&li!==35)holdPanel(maya);
-  if(li!==35&&ak!==6)holdMagnifier(finn);
+  if(li!==35&&li!==0&&ak!==6)holdMagnifier(finn);
   if(off===120||off===80||li%4===1){place(guide,off+(li%8<4?-3.4:3.4),0.25,li%8<4?0.45:-0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}
   else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   if(li===30||li===33||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
-  if(li===0)camHero(t,li,V(-0.15,1.45,5.3),V(-0.05,1.58,4.75),V(0.05,1.95,-2),V(0.08,2.0,-2.2));
+  if(li===0)camHero(t,li,V(-0.1,1.4,5.3),V(0,1.5,4.85),V(0,1.35,-2),V(0.02,1.42,-2.2));
   else if(excursion)camSnap(t,li,V(off-mx*0.6,1.9,3.4),V(off-mx*0.9,1.7,2.6),V(off-mx*2.2,1.3,-3.6),V(off-mx*2.3,1.25,-3.8));
   else if(type==='hero')camHero(t,li,V(off-mx*0.1,0.95,4.7),V(off-mx*0.12,1.08,4.15),V(off+mx*0.1,1.95,-2),V(off+mx*0.12,2.05,-2.3));
   else if(type==='ots')camOTS(t,li,V(off+mx*2.1,1.6,2.9),V(off+mx*1.85,1.55,2.25),V(off-mx*0.5,1.5,-2.2),V(off-mx*0.55,1.55,-2.5));
@@ -462,10 +463,10 @@ function dialogueFrame(t){const li=lineAt(t),sp=SPEAKER[li],c=CHARMAP[sp];window
  // with how far the shot camera is from dialogue distance. No snap. (pola svalbard-vault)
  const excess=clamp((dist-dNeed*0.75)/(dNeed*0.35));
  const edge=clamp((Math.abs(hn0.x)-0.42)/0.3);
- let w=eio(clamp(prog(t,li)/0.22))*clamp(Math.max(excess,edge))*0.92*[0.5,0.9,0.3,1,0.68][li%5];
+ let w=eio(clamp(prog(t,li)/0.22))*clamp(Math.max(excess,edge))*0.92*[0.65,0.95,0.55,1,0.8][li%5];
  if(li===0)w=0;
- if(li%3===2)w*=0.3;
- if(TYPES[li]==='crane')w*=0.45;
+ if(li%3===2)w=Math.max(w*0.45,0.35);
+ if(TYPES[li]==='crane')w=Math.max(w*0.45,0.4);
  const need=w>0.02;
  if(need){const distK=[1.12,0.92,1.3,0.85,1.05][li%5];
   const pos=head.clone().addScaledVector(dir,Math.min(dist,dNeed)*distK);pos.y=Math.max(pos.y,head.y-0.55);
