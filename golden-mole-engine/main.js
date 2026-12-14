@@ -147,6 +147,7 @@ function railing(parent,x0,x1,y,z){const len=x1-x0;for(const dy of[0,0.42]){cons
 
 
 
+
 // ===== Video 267 sets ref ref-photos/: mole domed pucat emas kilau perak, kepala turun ke pasir
 // oranye-merah, ridge wake; gumuk Namib, rumput gumuk, interdune =====
 const texSand=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#c47a3e';g.fillRect(0,0,w,h);
@@ -212,12 +213,12 @@ function gmole(parent,x,z,s=1,ry=0,mode='swim',y=0){
  const wedge=sph(0.3,MM.fur,0,-0.1,0.42,headG);wedge.scale.set(0.72,0.55,1.0);
  // leathery nose pad, smooth fur where eyes would be (sealed)
  const pad=sph(0.21,MM.nose,0,-0.18,0.74,headG);pad.scale.set(1.0,0.66,0.75);
- for(const sd of[-1,1]){const seal=sph(0.13,MM.furD,sd*0.26,0.12,0.3,headG);seal.scale.set(0.5,0.75,0.9);seal.castShadow=false}
+ 
  // strong forelegs + digging claws (3 prominent + smaller 4th)
  for(const sd of[-1,1]){
   limbTube(g,[[sd*0.36,0.4,0.42],[sd*0.56,0.18,0.6],[sd*0.62,0.08,0.78]],0.14,MM.furD);
   const palm=sph(0.2,MM.paw,sd*0.58,0.1,0.8,g);palm.scale.set(0.9,0.45,1.15);palm.rotation.y=sd*0.35;
-  for(let f=0;f<4;f++){const len=f===3?0.3:0.56;
+  for(let f=0;f<4;f++){const len=f===3?0.26:0.44;
    const claw=mesh(new THREE.ConeGeometry(0.05,len,8),MM.claw,sd*0.66+(f-1.5)*0.13,0.06,1.16,g);
    claw.rotation.x=Math.PI/2.25;claw.rotation.y=(f-1.5)*0.18}}
  // small hind feet, no tail
@@ -319,7 +320,7 @@ function vibRings(parent,x,y,z){const g=new THREE.Group();g.position.set(x,y,z);
 // SET A x0 crest gumuk siang hook: mole diagonal besar kanan ridge pasir
 const setA=new THREE.Group();scene.add(setA);
 {desert(setA,'day');
- gmole(setA,2.0,-3.0,1.45,-0.8,'swim',0.1);
+ gmole(setA,2.35,-3.4,1.35,-1.85,'swim',0.1);
  gmole(setA,-4.9,-6.4,0.85,1.15,'swim',0.08);
  grassTuft(setA,3.6,-2.4,0.85);
  board('SWIMS THROUGH SAND?!',-6.9,5.4,-4.2,0.18,0.85,setA,'GRANT GOLDEN MOLE');
@@ -330,7 +331,7 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 {desert(setB,'day');
  sandWall(setB,0,-8.6,0);
  malleusModel(setB,3.7,-3.9,-0.35);
- gmole(setB,-2.3,-3.8,1.2,-1.0,'swim',0.1);
+ gmole(setB,-2.3,-3.8,1.2,-1.7,'swim',0.1);
  grassTuft(setB,-0.3,-2.5,1.15);
  termite(setB,0.9,0.05,-2.7,1.7,0.6);
  board('SAND TERMITES',-6.9,5.5,-4.2,0.18,0.85,setB,'PSAMMOTERMES');
@@ -339,7 +340,7 @@ const setB=new THREE.Group();setB.position.x=40;scene.add(setB);
 // SET C x+80 gumuk malam head-dip + cincin getaran
 const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 {desert(setC,'night');
- gmole(setC,1.4,-4.2,1.3,-1.05,'dip',0.14);
+ gmole(setC,1.4,-4.2,1.3,-1.8,'dip',0.14);
  vibRings(setC,0.2,0.05,-3.0);
  gmole(setC,-4.7,-6.6,0.82,1.2,'swim',0.08);
  grassTuft(setC,3.8,-3.2,1.2);grassTuft(setC,-6.2,-3.4,1.0);
@@ -350,7 +351,7 @@ const setC=new THREE.Group();setC.position.x=80;scene.add(setC);
 // SET D x+120 konservasi: gumuk utuh + tambang jauh teras + papan
 const setD=new THREE.Group();setD.position.x=120;scene.add(setD);
 {desert(setD,'day');
- gmole(setD,-1.9,-4.0,1.25,-1.05,'swim',0.1);
+ gmole(setD,-1.9,-4.0,1.25,-1.75,'swim',0.1);
  malleusModel(setD,4.3,-4.5,0.3);
  grassTuft(setD,0.7,-2.7,1.1);
  for(let i=0;i<4;i++)box(7-i*1.1,0.55,1.6,i%2?MM.rockD:MM.rock,-8.6,0.28+i*0.55,-10.5-i*0.5,setD);
@@ -446,7 +447,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(off===120||off===80||li%4===1){place(guide,off+(li%8<4?-3.4:3.4),0.25,li%8<4?0.45:-0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}
   else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   if(li===30||li===33){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
-  if(li===0){place(maya,-0.18,2.15,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(0.6,1.0,-1.2));panel.visible=false;camHero(t,li,V(0.0,1.15,6.0),V(0.05,1.22,5.4),V(0.4,1.45,-2.7),V(0.45,1.5,-2.9))}
+  if(li===0){place(maya,-0.42,1.85,0.14);idle(maya,t);face(maya,'grin');finn.root.visible=false;magnifier.visible=false;stick.visible=false;pointAt(maya,V(0.6,1.0,-1.2));panel.visible=false;camHero(t,li,V(0.0,1.15,6.0),V(0.05,1.22,5.4),V(0.4,1.45,-2.7),V(0.45,1.5,-2.9))}
   else if(li===35){place(maya,-0.55,1.6,0.12);idle(maya,t);wave(maya,t);face(maya,'grin');place(finn,0.95,0.9,-0.15);idle(finn,t);face(finn,'grin');holdMagnifier(finn);place(guide,2.1,0.2,-0.4);idle(guide,t);wave(guide,t+0.4);panel.visible=false;stick.visible=false;camHero(t,li,V(0.1,1.25,6.2),V(0.15,1.32,5.6),V(0.25,1.5,-2.4),V(0.3,1.55,-2.6))}
   else if(li===35){place(maya,-0.55,1.6,0.12);idle(maya,t);wave(maya,t);face(maya,'grin');place(finn,0.95,0.9,-0.15);idle(finn,t);face(finn,'grin');holdMagnifier(finn);place(guide,2.1,0.2,-0.4);idle(guide,t);wave(guide,t+0.4);panel.visible=false;stick.visible=false;camHero(t,li,V(0.1,1.25,6.2),V(0.15,1.32,5.6),V(0.25,1.5,-2.4),V(0.3,1.55,-2.6))}
   else if(li===35){place(maya,-0.55,1.6,0.12);idle(maya,t);wave(maya,t);face(maya,'grin');place(finn,0.95,0.9,-0.15);idle(finn,t);face(finn,'grin');holdMagnifier(finn);place(guide,2.1,0.2,-0.4);idle(guide,t);wave(guide,t+0.4);panel.visible=false;stick.visible=false;camHero(t,li,V(0.1,1.25,6.2),V(0.15,1.32,5.6),V(0.25,1.5,-2.4),V(0.3,1.55,-2.6))}
