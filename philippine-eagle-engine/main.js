@@ -279,8 +279,8 @@ function perchBranch(parent,x,y,z,ry=0){const g=new THREE.Group();g.position.set
 // SET A x0 rainforest perch hook
 const setA=new THREE.Group();scene.add(setA);
 {forestFloor(setA);
- perchBranch(setA,0.5,1.15,-4.4,-0.1);
- eagle(setA,0.5,-4.4,1.5,-0.15,'perch',1.32);
+ perchBranch(setA,0.38,1.15,-4.4,-0.1);
+ eagle(setA,0.38,-4.4,1.5,-0.15,'perch',1.32);
  eagle(setA,-4.9,-6.2,0.95,0.5,'perch',0.85);
  perchBranch(setA,-4.9,0.68,-6.2,0.4);
  board('ONE CHICK / 2 YEARS?!',-5.7,4.7,-4.2,0.16,1.3,setA,'BOTH PARENTS ALL-IN');
@@ -405,7 +405,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(ak===4)x2+=(1-eio(Math.min(1,u*1.8)))*2.8*mx;
   if(ak===5)z1-=eu*1.1;
   duo(x1,z1,x2,z2,mx*s[4],mx*s[5]);
-  if(li===0){place(maya,-0.38,0.7,0.08);finn.root.visible=false}
+  if(li===0){place(maya,-0.38,1.05,0.08);finn.root.visible=false}
   idle(maya,t);idle(finn,t);
   if(ak===3)SR.clipAt(maya,'walk',t*1.5);
   if(ak===4&&u<0.55)SR.clipAt(finn,'run',t*1.8);
@@ -423,7 +423,7 @@ for(let li=0;li<36;li++){const anchor=OFFS[li],type=TYPES[li];
   if(off===120||off===80||li%4===1){place(guide,off+(li%8<4?-3.4:3.4),0.25,li%8<4?0.45:-0.45);idle(guide,t);face(guide,'calm');holdStick(guide)}
   else if(li===35){place(guide,off+2.55,0.15,-0.5);idle(guide,t);face(guide,'grin');wave(guide,t+0.4)}
   if(li===30||li===33||li===35){crowd.slice(1).forEach((c,i)=>{place(c,off-3.9+i*1.35,-0.9-(i%2)*0.9,0.12);idle(c,t);face(c,'grin');if(li===35)wave(c,t+i*0.22)})}
-  if(li===0)camHero(t,li,V(-0.1,1.4,5.3),V(0,1.5,4.85),V(0,1.35,-2),V(0.02,1.42,-2.2));
+  if(li===0)camHero(t,li,V(-0.1,1.4,5.3),V(0,1.5,4.85),V(0,1.2,-2),V(0.02,1.27,-2.2));
   else if(excursion)camSnap(t,li,V(off-mx*0.6,1.9,3.4),V(off-mx*0.9,1.7,2.6),V(off-mx*2.2,1.3,-3.6),V(off-mx*2.3,1.25,-3.8));
   else if(type==='hero')camHero(t,li,V(off-mx*0.1,0.95,4.7),V(off-mx*0.12,1.08,4.15),V(off+mx*0.1,1.95,-2),V(off+mx*0.12,2.05,-2.3));
   else if(type==='ots')camOTS(t,li,V(off+mx*2.1,1.6,2.9),V(off+mx*1.85,1.55,2.25),V(off-mx*0.5,1.5,-2.2),V(off-mx*0.55,1.55,-2.5));
@@ -467,6 +467,7 @@ function dialogueFrame(t){const li=lineAt(t),sp=SPEAKER[li],c=CHARMAP[sp];window
  if(li===0)w=0;
  if(li%3===2)w=Math.max(w*0.45,0.35);
  if(TYPES[li]==='crane')w=Math.max(w*0.45,0.4);
+ if(Math.abs(hn0.x)>0.72)w=Math.max(w,0.88); // speaker terpotong tepi wajib ditarik utuh
  const need=w>0.02;
  if(need){const distK=[1.12,0.92,1.3,0.85,1.05][li%5];
   const pos=head.clone().addScaledVector(dir,Math.min(dist,dNeed)*distK);pos.y=Math.max(pos.y,head.y-0.55);
