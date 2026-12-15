@@ -1,0 +1,32 @@
+name: Probe stills campfire-smoke-animal-show
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: campfire-smoke-animal-show
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: campfire-smoke-animal-show
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,42,124,202,281,360,448,536,615,694,772,851,929,1008,1090,1176,1263,1345,1423,1506,1588,1667,1745,1824,1903,1981,2064,2150,2232,2311,2393,2479,2561,2644,2726,2808,2895,94,172,251,329,408,506,585"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: campfire-smoke-animal-show-stills
+          path: |
+            campfire-smoke-animal-show/stills
+            campfire-smoke-animal-show/seq
+          retention-days: 3
