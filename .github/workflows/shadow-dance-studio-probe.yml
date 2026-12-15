@@ -1,0 +1,29 @@
+name: Probe stills shadow-dance-studio
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: shadow-dance-studio
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: shadow-dance-studio
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,1710,1785,1860,2295,2460,2725"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shadow-dance-studio-stills
+          path: |
+            shadow-dance-studio/stills
+          retention-days: 3
