@@ -1123,7 +1123,7 @@ const HELD_PROPS = {
   cake: () => cakeProp(0.92), soup: () => soupProp(), phone: () => { const p = phoneProp(); p.scale.setScalar(0.78); return p; },
   icepack: () => icePackProp(), money: () => moneyProp(),
   homework: () => paperProp(['ATLAS!', 'TOURS!'], '#fdfaf2', '#24222a'),
-  atlas: () => atlasHeldProp(0.58),
+  atlas: () => atlasHeldProp(0.44),
   apple: () => appleProp(),
 };
 const heldObjs = {};
