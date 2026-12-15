@@ -20,7 +20,7 @@ export const LIGHTS = {
   night:  { az: 200, el: 38, sky: '#5a6aa8', ground: '#3c3450', hemi: 1.3, sun: '#b8c8ff', sunI: 2.2, fog: '#3a4470', fogNear: 35, fogFar: 300, skyTop: '#1c2450', skyHor: '#5a5a94', sat: 1.14, vig: 0.3, shadowExt: 14, rimI: 1.3, rim: '#ff9ad5', bounceI: 0.35, bounce: '#ff8a5c' },
   // repair 311: mansion malam (lonely) — indoor pale di set outdoor bikin luma melonjak 168;
   // dusk menurunkan exposure/sky/fog supaya setara clinic sebelumnya, tetap hangat sinematik.
-  dusk:   { az: 25, el: 18, sky: '#8a86b8', ground: '#5c4638', hemi: 0.7, sun: '#ff9a58', sunI: 1.8, fog: '#c99a76', fogNear: 42, fogFar: 340, skyTop: '#4c5a96', skyHor: '#e09a68', sunDisc: '#ffe0b8', sunSize: 0.0035, sat: 1.12, vig: 0.34, shadowExt: 14, rimI: 1.2, bounceI: 0.4 },
+  dusk:   { az: 25, el: 18, sky: '#9690c4', ground: '#66503e', hemi: 0.84, sun: '#ffa468', sunI: 2.05, fog: '#c99a76', fogNear: 42, fogFar: 340, skyTop: '#4c5a96', skyHor: '#e09a68', sunDisc: '#ffe0b8', sunSize: 0.0035, sat: 1.12, vig: 0.34, shadowExt: 14, rimI: 1.2, bounceI: 0.4 },
 };
 // repair 311 akar exposure: preset cahaya TIDAK boleh ganti instan di batas shot saat kamera
 // masih whip di koridor antar-set — blend preset lama->baru selama jendela transisi shot.
