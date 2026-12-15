@@ -1078,7 +1078,7 @@ function applyLight(L) {
   skyU.top.value.set(L.skyTop); skyU.hor.value.set(L.skyHor);
   skyU.sunCol.value.set(L.sunDisc || '#000'); skyU.sunSize.value = L.sunSize || 0;
   inkU.sat.value = L.sat; const _w = window.__whip || 0, _n = L.night || 0;
-  inkU.exposure.value = GRADE.exposure * (L.exp ?? 1) * (1 + _w * (0.10 + 0.38 * _n));
+  inkU.exposure.value = GRADE.exposure * (L.exp ?? 1) * (1 + _w * (0.04 + 0.42 * _n));
   inkU.lift.value.set(L.lift || '#000000').addScalar(_w * _n * 0.05); inkU.gain.value.set(L.gain || '#ffffff');
   inkU.vig.value = L.vig ?? 0.22;
   rim.color.set(L.rim || '#cfe4ff'); rim.intensity = L.rimI ?? 0.9;
