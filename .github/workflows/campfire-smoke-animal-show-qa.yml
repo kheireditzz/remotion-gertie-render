@@ -1,0 +1,45 @@
+name: QA campfire-smoke-animal-show luma contact
+on:
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+      - uses: actions/download-artifact@v4
+        with:
+          name: campfire-smoke-animal-show-1080p-compressed
+          path: in
+          run-id: 49545344900
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Contact hook and per-frame luma around jumps 11s 62s
+        run: |
+          set -euo pipefail
+          SRC="$(ls in/*.mp4 | head -1)"; mkdir -p out
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 "$SRC" | tee out/ffprobe.txt
+          ffmpeg -v error -y -i "$SRC" -vf "select='eq(n,30)+eq(n,300)+eq(n,600)+eq(n,900)+eq(n,1200)+eq(n,1500)+eq(n,1800)+eq(n,2100)+eq(n,2400)+eq(n,2700)',scale=216:384,tile=5x2:margin=4:padding=4" -frames:v 1 -q:v 3 out/contact_sheet.jpg
+          ffmpeg -v error -y -i "$SRC" -vf "select='eq(n,0)+eq(n,15)+eq(n,30)+eq(n,45)+eq(n,60)+eq(n,75)',scale=360:640,tile=3x2:margin=4:padding=4" -frames:v 1 -q:v 3 out/hook_sheet.jpg
+          for W in "10 12" "61 63"; do set -- $W; ffmpeg -v error -y -ss $1 -i "$SRC" -t 2 -vf "fps=5,scale=216:384,tile=5x2:margin=4:padding=4" -frames:v 1 -q:v 3 out/jump-$1-$2.jpg; done
+          python3 - <<'PYEOF'
+          import subprocess
+          src=subprocess.check_output("ls in/*.mp4 | head -1",shell=True,text=True).strip()
+          for a,b in [(10,12),(61,63)]:
+              raw=subprocess.check_output(["ffmpeg","-v","error","-ss",str(a),"-i",src,"-t","2","-vf","scale=135:240,format=gray","-f","rawvideo","-"])
+              fs=135*240; med=[]
+              for i in range(len(raw)//fs):
+                  fr=sorted(raw[i*fs:(i+1)*fs]); med.append(fr[len(fr)//2])
+              print(a,b,"frames",len(med),"medians",med)
+              print(a,b,"max frame jump",max((abs(med[i]-med[i-1]),i) for i in range(1,len(med))))
+              open(f"out/luma-{a}-{b}.txt","w").write(str(med))
+          PYEOF
+          ls -l out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: campfire-smoke-animal-show-qa
+          path: out/
+          retention-days: 3
