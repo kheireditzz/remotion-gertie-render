@@ -858,8 +858,6 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
           const ray = add(new THREE.ConeGeometry(r * 0.16, r * (i % 2 ? 0.85 : 1.25), 8), emissive('#ffb03a', 1.15),
             Math.cos(a) * r * 1.45, Math.sin(a) * r * 1.45, 0, rays, { cast: false });
           ray.rotation.z = a - Math.PI / 2; }
-        const glow = add(sph(r * 1.55, 20, 14), new THREE.MeshBasicMaterial({ color: '#ffdf8a', transparent: true, opacity: 0.16, depthWrite: false }), 0, 0, -0.05, g, { cast: false });
-        glow.renderOrder = 4;
       } else { [[-0.35,0.25,0.85,0.20],[0.30,-0.15,0.90,0.26],[0.05,0.48,0.82,0.15],[-0.15,-0.45,0.86,0.17]].forEach((c) => {
           const cr = add(sph(r * c[3], 14, 10), pbr({ color: '#c3cbdb', roughness: 0.85 }), c[0] * r, c[1] * r, c[2] * r, g, { cast: false }); cr.scale.set(1, 1, 0.35); }); }
       [-0.32, 0.32].forEach((ex) => add(sph(r * 0.09, 10, 8), toon({ color: '#5a3a14' }), ex * r, r * 0.12, r * 0.92, g, { cast: false }));
