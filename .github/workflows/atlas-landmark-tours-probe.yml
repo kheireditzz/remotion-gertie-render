@@ -1,0 +1,32 @@
+name: Probe stills atlas-landmark-tours
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: atlas-landmark-tours
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: atlas-landmark-tours
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,38,116,199,285,367,446,524,603,682,770,858,937,1015,1098,1180,1259,1337,1416,1498,1581,1659,1738,1820,1903,1981,2070,2162,2244,2323,2405,2491,2577,2669,2758,2836,2919,86,165,251,337,416,494,573"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlas-landmark-tours-stills
+          path: |
+            atlas-landmark-tours/stills
+            atlas-landmark-tours/seq
+          retention-days: 3
