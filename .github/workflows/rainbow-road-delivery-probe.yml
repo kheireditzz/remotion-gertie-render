@@ -1,0 +1,32 @@
+name: Probe stills rainbow-road-delivery
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: rainbow-road-delivery
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: rainbow-road-delivery
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,38,116,191,267,345,423,498,574,649,724,803,881,956,1029,1102,1177,1252,1325,1400,1476,1548,1624,1702,1780,1855,1931,2006,2079,2154,2230,2305,2380,2456,2531,2607,2685,86,164,236,315,393,471,544"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rainbow-road-delivery-stills
+          path: |
+            rainbow-road-delivery/stills
+            rainbow-road-delivery/seq
+          retention-days: 3
