@@ -40,7 +40,7 @@ def mix_sigs(*sigs):
 def pop(): return tone(620, 180, 0.14, 0.55, decay=0.05)
 def ding(f=1560): return mix_sigs(tone(f, f, 0.5, 0.34, decay=0.22), tone(f*2.02, f*2.02, 0.35, 0.14, decay=0.14))
 def whoosh(): return noise(0.55, 0.5, lp=0.06, decay=0.3, sweep=0.5)
-def knock(): return tone(900, 1600, 0.16, 0.3, decay=0.08)
+def squeak(): return tone(900, 1600, 0.16, 0.3, decay=0.08)
 def knock(): return mix_sigs(tone(180, 90, 0.16, 0.7, decay=0.06), noise(0.08, 0.3, lp=0.4, decay=0.04))
 def thud(): return mix_sigs(tone(110, 55, 0.3, 0.8, decay=0.14), noise(0.18, 0.35, lp=0.15, decay=0.1))
 def ignite(): return mix_sigs(noise(0.5, 0.55, lp=0.1, decay=0.35, sweep=0.4), tone(140, 320, 0.4, 0.25, decay=0.25))
@@ -50,11 +50,11 @@ def engine(dur=1.1):
     w = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.32 + np.sin(2 * np.pi * np.cumsum(f * 2) / SR) * 0.18
     return (w * np.minimum(1, t / 0.06) * np.exp(-np.maximum(0, t - dur + 0.3) / 0.18)).astype(np.float32)
 def buzz(): return tone(120, 120, 0.7, 0.16, kind="square", decay=0.5)
-def pop(): return noise(0.9, 0.42, lp=0.5, decay=0.55)
-def ding(1320): return mix_sigs(noise(0.45, 0.6, lp=0.45, decay=0.28, sweep=-0.3), tone(520, 140, 0.3, 0.35, decay=0.12))
+def spray(): return noise(0.9, 0.42, lp=0.5, decay=0.55)
+def splash(): return mix_sigs(noise(0.45, 0.6, lp=0.45, decay=0.28, sweep=-0.3), tone(520, 140, 0.3, 0.35, decay=0.12))
 def boom(): return mix_sigs(noise(0.85, 0.55, lp=0.05, decay=0.5, sweep=0.75), tone(300, 900, 0.7, 0.16, decay=0.4))
 def catch(): return mix_sigs(knock(), ding(1244))
-def tinkle(): return noise(1.6, 0.30, lp=0.55, decay=1.2)
+def rain(): return noise(1.6, 0.30, lp=0.55, decay=1.2)
 def slip(): return mix_sigs(tone(700, 240, 0.32, 0.32, decay=0.2), thud())
 def cheer(dur=1.2):
     x = noise(dur, 0.5, lp=0.35, decay=2.5)
