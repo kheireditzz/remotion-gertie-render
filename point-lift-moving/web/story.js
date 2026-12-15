@@ -236,7 +236,7 @@ const WHO_OF = (kind) => kind === 'milo' || kind === 'doc' ? 'hero' : kind === '
 export const actorsAt = (f, T) => { const S = shotAt(f);
   return castAt(S, f).map(([kind, dx, dz, o], i) =>
     actor(T, f, OUTFIT_OF(kind), WHO_OF(kind), S.set, dx, dz, { seed: 3 + i * 7, ...o })); };
-const HELD = { rich3: ['money','doc','R','holdUp'], school: ['homework','student','R','holdUp'], market: ['crate','seller','R','holdUp'], clinic: ['sofa','doc','R','holdUp'], machine: ['crate','doc','R','point'], queue2: ['sofa','doc','R','holdUp'], callback: ['crate','doc','R','point'], cta: ['sofa','doc','R','holdUp'] };
+const HELD = { rich3: ['money','doc','R','holdUp'], school: ['homework','student','R','holdUp'], market: ['crate','seller','R','holdUp'], clinic: ['sofa','doc','R','holdUp'], machine: ['crate','doc','R','point'], queue2: ['sofa','doc','R','holdUp'], callback: ['crate','doc','R','point'], cta: ['crate','doc','R','holdUp'] };
 const HAND = { holdUp: [0.30, 1.28], hold: [0.11, 1.08], point: [0.55, 1.32], up: [0.30, 1.78], hang: [0.34, 0.92] };
 export const heldAt = (f) => { const S = shotAt(f), h = HELD[S.id]; if (!h) return null;
   const cast = castAt(S, f).find(([kind]) => kind === h[1]); if (!cast) return null;

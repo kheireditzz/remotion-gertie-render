@@ -999,7 +999,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         items.push({ o, baseY: 0, phase, amp, blob, bs });
         return o;
       };
-      const heroSofa = reg(sofaProp(0.95), 1.65, 0.35, -0.30, 1.0, 0, 1.7);
+      const heroSofa = reg(sofaProp(0.88), 2.05, -0.85, 0.18, 1.0, 0, 1.7);
       const heroFridge = reg(fridgeProp(1.0), -2.25, 0.05, 0.28, 1.0, 1.4, 0.9);
       reg(pianoProp(1.0), 3.6, -2.5, -0.35, 1.0, 2.6, 1.3);
       reg(wardrobeProp(0.95), -4.1, -2.2, 0.30, 1.0, 3.8, 1.1);
