@@ -1,0 +1,32 @@
+name: Probe stills point-lift-moving
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: point-lift-moving
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: point-lift-moving
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,38,121,205,283,367,450,534,623,712,796,874,952,1030,1108,1192,1276,1351,1426,1502,1577,1655,1734,1812,1890,1974,2057,2141,2224,2303,2386,2470,2548,2626,2704,2783,2861,86,175,253,331,420,498,587"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: point-lift-moving-stills
+          path: |
+            point-lift-moving/stills
+            point-lift-moving/seq
+          retention-days: 3
