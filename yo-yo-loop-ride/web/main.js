@@ -919,7 +919,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
     }
     function loopRoadProp(scale=1,opts={}){
       const g=new THREE.Group();
-      const asphalt=pbr({color:'#4a5568',roughness:0.92,envMapIntensity:0.35});
+      const asphalt=pbr({color:'#5f7089',roughness:0.92,envMapIntensity:0.35});
       const teal=pbr({color:'#159a8c',roughness:0.4,metalness:0.35,envMapIntensity:0.9});
       const orange=pbr({color:'#e8762b',roughness:0.55,metalness:0.2,envMapIntensity:0.6});
       const CY=1.66,R=1.30;
@@ -934,7 +934,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         const ramp=add(box(1.15,0.13,1.0),asphalt,s*1.28,0.42,0,g); ramp.rotation.z=-s*0.62;
       }
       // loop jalan vertikal: cincin aspal lebar + rel teal dua sisi (ref loop2.jpg)
-      const loop=add(new THREE.TorusGeometry(R,0.30,16,56),asphalt,0,CY,0,g);
+      const loop=add(new THREE.TorusGeometry(R,0.24,16,56),asphalt,0,CY,0,g);
       loop.scale.z=1.55;
       for(const s of [-1,1]){
         const rail=add(new THREE.TorusGeometry(R,0.05,9,56),teal,0,CY,s*0.47,g,{cast:false});
@@ -942,23 +942,21 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       }
       // marka kuning putus-putus mengikuti loop di muka jalan
       for(let i=0;i<18;i++){ const a=i/18*Math.PI*2;
-        const dash=add(box(0.30,0.09,0.04),pbr({color:'#ffd94e',roughness:0.6,emissive:'#ffca3e',emissiveIntensity:0.3}),
+        const dash=add(box(0.36,0.12,0.04),pbr({color:'#ffd94e',roughness:0.6,emissive:'#ffca3e',emissiveIntensity:0.3}),
           Math.cos(a)*R,CY+Math.sin(a)*R,0.48,g,{cast:false});
         dash.rotation.z=a+Math.PI/2; }
       // tiang penyangga oranye + brace silang (ref loop2.jpg)
       for(const sx of [-1.05,1.05]) for(const sz of [-0.42,0.42]){
         add(cyl(0.07,0.09,2.5,10),orange,sx,1.25,sz,g);
         add(box(0.34,0.14,0.34),pbr({color:'#9aa3ad',roughness:0.9}),sx,0.07,sz,g,{cast:false}); }
-      for(const s of [-1,1]){ const brace=add(cyl(0.04,0.04,2.9,8),orange,s*0.55,1.35,0.42,g,{cast:false});
-        brace.rotation.z=s*0.72;
-        const brace2=add(cyl(0.04,0.04,2.9,8),orange,s*0.55,1.35,-0.42,g,{cast:false});
-        brace2.rotation.z=-s*0.72; }
+      for(const s of [-1,1]) for(const sz of [-0.42,0.42]){ const brace=add(cyl(0.035,0.035,1.5,8),orange,s*1.32,0.85,sz,g,{cast:false});
+        brace.rotation.z=s*0.55; }
       add(cyl(0.06,0.08,CY,10),orange,0,CY/2,-0.42,g,{cast:false});
       // kereta penumpang/paket berputar aman di dalam loop
       const carts=[];
       const n=opts.carts??2;
       for(let i=0;i<n;i++){
-        const c=cartProp(0.78,{rider:i%2===0,parcel:i%2===1,col:i%2?'#2e5aa8':'#d92323',
+        const c=cartProp(0.86,{rider:i%2===0,parcel:i%2===1,col:i%2?'#2e5aa8':'#d92323',
           riderCol:['#2e5aa8','#e8762b'][i%2]});
         c.userData.off=i/Math.max(1,n); g.add(c); carts.push(c);
       }
@@ -1018,10 +1016,10 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const flood=reg(loopRoadProp(1.10,{carts:3}),0.5,-0.80,-0.06,2.5,0.10);
       const home=reg(loopRoadProp(0.50,{carts:1}),1.75,1.05,-0.30,1.2,0.42);
       // yo-yo raksasa walikota berputar di atas loop raksasa
-      const giant=reg(yoyoProp(1.9,{}),2.35,0.6,0.35,1.4,2.55);
+      const giant=reg(yoyoProp(1.45,{}),1.55,1.25,0.35,1.4,2.30);
       const giantStreet=reg(loopRoadProp(1.16,{carts:3}),-0.2,-2.05,0.10,2.6,0.10);
       // callback: loop mungil + kereta mini dari saku tokoh (foreground, terbaca)
-      const pocketLoop=reg(loopRoadProp(0.46,{carts:1}),0.15,1.65,-0.30,0.8,0.80);
+      const pocketLoop=reg(loopRoadProp(0.40,{carts:1}),0.55,1.95,-0.30,0.8,0.95);
       const pocketYoyo=reg(yoyoProp(0.85,{}),0.55,1.85,0.30,0.8,0.55);
       reg((()=>{ const t=new THREE.Group();
         add(cyl(0.09,0.14,1.1,10),pbr({color:'#7a5230',roughness:0.95}),0,0.55,0,t);
@@ -1080,11 +1078,11 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         animLoop(street3,f,3); animLoop(giantStreet,f,4); animLoop(home,f,5);
         animLoop(pocketLoop,f,6);
         home.position.y=0.42+Math.sin(f*0.06+off)*0.04; home.rotation.z=Math.sin(f*0.05+off)*0.03;
-        pocketLoop.position.y=0.80+Math.sin(f*0.07+off)*0.05; pocketLoop.rotation.z=Math.sin(f*0.06+off)*0.05;
+        pocketLoop.position.y=0.95+Math.sin(f*0.07+off)*0.05; pocketLoop.rotation.z=Math.sin(f*0.06+off)*0.05;
         pocketYoyo.rotation.z=Math.sin(f*0.09+off)*0.35;
         pocketYoyo.position.y=0.55+Math.abs(Math.sin(f*0.09+off))*0.18;
         giant.rotation.z=f*0.05+off;
-        giant.position.y=2.55+Math.sin(f*0.05+off)*0.12;
+        giant.position.y=2.30+Math.sin(f*0.05+off)*0.12;
         lean.position.y=0.05+Math.abs(Math.sin(f*0.09+off))*0.04; lean.rotation.z=0.03+Math.sin(f*0.09+off)*0.03;
         dust.visible=!calm;
         if(dust.visible) dustList.forEach((p,i)=>{ const u=(f*0.018+i/24)%1;
@@ -1109,7 +1107,7 @@ const HELD_PROPS = {
   cake: () => cakeProp(0.92), soup: () => soupProp(), phone: () => { const p = phoneProp(); p.scale.setScalar(0.78); return p; },
   icepack: () => icePackProp(), money: () => moneyProp(),
   homework: () => paperProp(['YO-YO!', 'LOOPS!'], '#fdfaf2', '#24222a'),
-  yoyo: () => yoyoHeldProp(0.55),
+  yoyo: () => yoyoHeldProp(0.65),
   apple: () => appleProp(),
 };
 const heldObjs = {};
