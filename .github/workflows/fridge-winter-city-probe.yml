@@ -1,0 +1,42 @@
+name: Probe stills fridge-winter-city
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core + pillow
+        working-directory: fridge-winter-city
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+          pip install -q pillow numpy
+      - name: Render stills + sheet + luma
+        working-directory: fridge-winter-city
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          timeout 1500 node render.mjs stills "0,38,121,202,283,366,445,523,601,679,757,836,914,992,1070,1148,1227,1302,1377,1453,1528,1606,1684,1763,1841,1919,1997,2073,2148,2223,2304,2388,2466,2544,2622,2701,2779,86,175,247,336,415,493,571"
+          ls stills | wc -l
+          python3 - <<'EOF'
+          from PIL import Image
+          import os,statistics
+          fs=sorted(os.listdir('stills'))
+          ims=[Image.open(f'stills/{f}').convert('RGB') for f in fs]
+          lumas=[sum(i.convert('L').resize((54,96)).getdata())/(54*96) for i in ims]
+          print('stills',len(fs),'luma median',round(statistics.median(lumas),1),'min',round(min(lumas),1),'max',round(max(lumas),1))
+          print('luma per still',[round(x) for x in lumas])
+          cols=6;rows=(len(ims)+cols-1)//cols;tw,th=270,480
+          sheet=Image.new('RGB',(cols*tw,rows*th),(20,20,20))
+          for i,im in enumerate(ims):sheet.paste(im.resize((tw,th)),((i%cols)*tw,(i//cols)*th))
+          sheet.save('probe-sheet.jpg',quality=82);print('sheet',sheet.size)
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fridge-winter-city-probe-sheet
+          path: fridge-winter-city/probe-sheet.jpg
+          retention-days: 2
