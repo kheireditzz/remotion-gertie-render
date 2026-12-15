@@ -1,0 +1,32 @@
+name: Probe stills planet-juggling-show
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: planet-juggling-show
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: planet-juggling-show
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,39,126,213,300,393,486,578,671,764,851,932,1019,1112,1199,1286,1378,1465,1547,1634,1721,1813,1911,2004,2097,2190,2277,2358,2439,2526,2619,2712,2804,2897,2984,3065,3152,89,182,263,356,448,541,634"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: planet-juggling-show-stills
+          path: |
+            planet-juggling-show/stills
+            planet-juggling-show/seq
+          retention-days: 3
