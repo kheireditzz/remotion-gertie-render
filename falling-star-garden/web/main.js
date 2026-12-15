@@ -9,7 +9,7 @@ const renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuf
 renderer.setPixelRatio(1); renderer.setSize(1080,1920,false);
 renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
-renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.02;
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=0.90;
 const scene=new THREE.Scene(); scene.fog=new THREE.Fog(0x46508a,42,125);
 const camera=new THREE.PerspectiveCamera(43,1080/1920,0.08,400);
 const rnd=(i)=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);};
@@ -101,9 +101,12 @@ function tree(x,z,s=1,pine=false){const g=new THREE.Group();g.position.set(x,0,z
  cyl(g,.16,.24,1.7,M.trunk,0,.85,0,8);
  if(pine){cone(g,1.25,2.6,M.pine,0,2.9,0,12);cone(g,.9,2,M.pine,0,4.2,0,12);}
  else{sph(g,1.35,M.leaf,0,2.8,0);sph(g,.95,M.leaf2,-.85,2.25,.3);sph(g,.9,M.leaf,.85,2.35,-.25);}}
+const camPts=[];for(const s of SHOTS){camPts.push(s.cam);camPts.push(s.look);for(const c of s.cast)camPts.push([c[1],0,c[2]]);}
 for(let i=0;i<54;i++){const a=rnd(i+21)*6.283,r=13+rnd(i+31)*30;const x=Math.cos(a)*r,z=Math.sin(a)*r*.8;
- if(Math.abs(x)<9&&Math.abs(z)<7)continue;tree(x,z,.85+rnd(i)*.8,i%3==0);}
-tree(-6.6,-4.6,1.15);tree(6.8,4.4,1.0);tree(-9,7.5,1.1,true);tree(13,-11,1.05);
+ if(Math.abs(x)<9&&Math.abs(z)<7)continue;
+ if(camPts.some(p=>Math.hypot(p[0]-x,p[2]-z)<5))continue;
+ tree(x,z,.85+rnd(i)*.8,i%3==0);}
+tree(-6.6,-4.6,1.15);tree(7.6,-5.2,1.0);tree(-13.5,6.5,1.1,true);tree(15,-9,1.05);
 function lamp(x,z){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
  cyl(g,.06,.09,2.7,M.iron,0,1.35,0,8);sph(g,.24,M.lamp,0,2.85,0,false);cone(g,.4,.35,M.iron,0,3.18,0,10);glow(g,2.1,0,2.85,0,.55);}
 for(let i=0;i<16;i++){const a=i/16*6.283;lamp(Math.cos(a)*11.5,Math.sin(a)*10.5-2);}
