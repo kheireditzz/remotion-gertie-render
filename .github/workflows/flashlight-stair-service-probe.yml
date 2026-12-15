@@ -1,0 +1,32 @@
+name: Probe stills flashlight-stair-service
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: flashlight-stair-service
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: flashlight-stair-service
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,38,116,195,277,360,438,517,595,674,762,851,929,1008,1090,1173,1255,1337,1420,1506,1592,1674,1753,1835,1918,1996,2079,2165,2247,2329,2415,2502,2588,2670,2749,2827,2910,86,165,243,329,408,487,565"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flashlight-stair-service-stills
+          path: |
+            flashlight-stair-service/stills
+            flashlight-stair-service/seq
+          retention-days: 3
