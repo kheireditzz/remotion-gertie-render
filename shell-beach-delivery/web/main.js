@@ -865,7 +865,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
     }
     function beachRoadProp(scale=1,big=false,tiny=false){
       const g=new THREE.Group();
-      add(box(4.6,0.14,1.7),pbr({color:'#f6dd9e',roughness:1,envMapIntensity:0.35}),0,0,0.35,g,{cast:false});
+      add(box(4.6,0.14,1.7),pbr({color:'#eed49a',roughness:1,envMapIntensity:0.35}),0,0,0.35,g,{cast:false});
       add(box(4.6,0.10,0.55),pbr({color:'#e8c98a',roughness:0.65,envMapIntensity:0.6}),0,0.03,-0.55,g,{cast:false});
       add(box(4.6,0.16,1.15),pbr({color:'#1fb6c9',roughness:0.18,envMapIntensity:1.4,transparent:true,opacity:0.94}),0,0.05,-1.25,g,{cast:false});
       add(box(4.6,0.10,0.5),pbr({color:'#37d0dd',roughness:0.15,envMapIntensity:1.5,transparent:true,opacity:0.9}),0,0.10,-0.85,g,{cast:false});
@@ -944,7 +944,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const beach3=reg(beachRoadProp(0.70),3.9,-2.3,-0.28,1.5,0.10);
       const soaked=reg(beachRoadProp(1.08,true),0.5,-0.85,-0.06,2.3,0.12);
       const pocket=reg(beachRoadProp(0.52,false,true),1.75,1.15,-0.30,1.1,0.55);
-      const giant=reg(conchProp(1.55,'#f7c9d4'),-1.55,-1.75,0.35,1.2,2.15); giant.rotation.z=0.35;
+      const giant=reg(conchProp(1.35,'#f7c9d4'),-1.15,-1.75,0.35,1.2,1.80); giant.rotation.z=0.35;
       const giantBeach=reg(beachRoadProp(1.22,true),-0.2,-2.05,0.10,2.5,0.12);
       reg(lifeguardTowerProp(0.95),-4.35,0.55,0.25,0.9);
       reg(lifeguardTowerProp(0.8),4.55,0.85,-0.25,0.8);
@@ -1016,7 +1016,7 @@ const HELD_PROPS = {
   cake: () => cakeProp(0.92), soup: () => soupProp(), phone: () => { const p = phoneProp(); p.scale.setScalar(0.78); return p; },
   icepack: () => icePackProp(), money: () => moneyProp(),
   homework: () => paperProp(['SHELL!', 'BEACH!'], '#fdfaf2', '#24222a'),
-  shell: () => conchProp(0.55),
+  shell: () => conchProp(0.50),
   apple: () => appleProp(),
 };
 const heldObjs = {};
