@@ -448,7 +448,7 @@ function clinicMachine(g, x, z) { // mesin Ear-Down: kabinet + layar + dial + se
   add(tbox(1.25, 2.3, 0.85, 1.6), teal, 0, 1.15, 0, s);
   add(tbox(1.35, 0.18, 0.95, 1), M.steel, 0, 2.38, 0, s);
   add(box(0.85, 0.62, 0.06), M.black, 0, 1.85, 0.45, s, { cast: false });
-  sign(s, ['+10 SECONDS', '100%'], 0.78, 0.54, 0, 1.85, 0.49, { bg: '#0c2a3a', fg: '#7dffb0', border: null });
+  sign(s, ['FLAME JUMPS', '100%'], 0.78, 0.54, 0, 1.85, 0.49, { bg: '#0c2a3a', fg: '#7dffb0', border: null });
   const dials = [];
   for (let i = 0; i < 3; i++) { const d = grp(s, -0.36 + i * 0.36, 1.32, 0.46);
     add(cyl(0.13, 0.13, 0.05, 20), M.white, 0, 0, 0, d, { cast: false }).rotation.x = Math.PI / 2;
@@ -518,7 +518,7 @@ function buildStreet() {
   bush(g, -3.8, -2.7, 1); bush(g, 4.9, -2.8, 1.1); grassTufts(g, 80, 33, 12, -2.2);
   lampPost(g, -4.6, 2.9, true); lampPost(g, 4.8, 2.9, true);
   fence(g, -8.5, -5.4, 2.9); fence(g, 5.6, 8.5, 2.9);
-  sign(g, ['+10 SECONDS', 'AHEAD!'], 2.0, 1.0, -5.2, 2.5, 2.4, { bg: '#24222a', fg: '#ffd94e', border: '#ffd94e', ry: 0.3 });
+  sign(g, ['FLAME JUMPS', 'AHEAD!'], 2.0, 1.0, -5.2, 2.5, 2.4, { bg: '#24222a', fg: '#ffd94e', border: '#ffd94e', ry: 0.3 });
   add(cyl(0.05, 0.05, 2.5, 8), M.iron, -5.2, 1.25, 2.38, g);
 }
 function buildSchool() {
