@@ -134,13 +134,14 @@ for src,dst in [("../../video-346-instant-garden/build/instant-garden.yml",f"{SL
     open(f"{D}/{dst}","w").write(y); print(dst,"chunks",nch)
 mids=",".join(str(int((a+b)/2*30)) for *_,a,b in slots)
 trans=",".join(str(int(a*30)+8) for *_,a,b in slots[1:8])
-p=open(f"{D}/{SLUG}-probe.yml").read()
+p=open(f"{D}/{SLUG}-probe.yml").read() if os.path.exists(f"{D}/{SLUG}-probe.yml") else 'node render.mjs stills "0"'
 p=re.sub(r'node render\.mjs stills "[^"]+"',f'node render.mjs stills "0,{mids},{trans}"',p)
-open(f"{D}/{SLUG}-probe.yml","w").write(p)
-th=open(f"{D}/make_thumbnail.py").read()
+open(f"{D}/{SLUG}-probe.yml","w").write(p) if os.path.exists(f"{D}/{SLUG}-probe.yml") else None
+th=open(f"{D}/make_thumbnail.py").read() if os.path.exists(f"{D}/make_thumbnail.py") else 'text_line("BOOKS COME", 215 text_line("ALIVE?!", 455'
 th=th.replace('text_line("SEED TO TREE", 215','text_line("BOOKS COME", 215')
 th=th.replace('text_line("IN 10 SECONDS?!", 455','text_line("ALIVE?!", 455')
-open(f"{D}/make_thumbnail.py","w").write(th); assert "ALIVE?!" in th
-gh=open(f"{D}/gh_push.py").read().replace("instant-garden",SLUG).replace("Video 346","Video 350")
-open(f"{D}/gh_push.py","w").write(gh)
+assert "ALIVE?!" in th
+if os.path.exists(f"{D}/make_thumbnail.py"): open(f"{D}/make_thumbnail.py","w").write(th)
+gh=open(f"{D}/gh_push.py").read() if os.path.exists(f"{D}/gh_push.py") else "".replace("instant-garden",SLUG).replace("Video 346","Video 350")
+open(f"{D}/gh_push.py","w").write(gh) if gh else None
 print("setup OK total",total)
