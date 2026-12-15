@@ -208,7 +208,7 @@ window.renderFrame=(f)=>{
  const t=Math.min(f/30,DUR-.001);const s=shotAt(t);const idx=SHOTS.indexOf(s);
  const k=clamp((t-s.a)/Math.max(.01,s.b-s.a));
  let pose=camPose(s,k);
- if(idx>0&&t-s.a<.6){const u=smooth((t-s.a)/.6);const prev=camPose(SHOTS[idx-1],1);
+ if(idx>0&&t-s.a<.45){const u=smooth((t-s.a)/.45);const prev=camPose(SHOTS[idx-1],1);
   const dist=Math.hypot(pose.pos[0]-prev.pos[0],pose.pos[2]-prev.pos[2]);
   const p=lerp3(prev.pos,pose.pos,u);p[1]+=Math.sin(u*Math.PI)*Math.min(4.6,dist*.34);
   p[1]=Math.max(p[1],3.0);pose={pos:p,look:lerp3(prev.look,pose.look,u)};}
