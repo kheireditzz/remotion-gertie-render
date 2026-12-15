@@ -1080,13 +1080,13 @@ dofScene.children[0].material.toneMapped = false;
 
 // ---------- per-frame ----------
 const tmpV = new THREE.Vector3();
-function applyLight(L) {
+function applyLight(L, whip = 0) {
   hemi.color.set(L.sky); hemi.groundColor.set(L.ground); hemi.intensity = L.hemi;
   sun.color.set(L.sun); sun.intensity = L.sunI;
   scene.fog.color.set(L.fog); scene.fog.near = L.fogNear; scene.fog.far = L.fogFar;
   skyU.top.value.set(L.skyTop); skyU.hor.value.set(L.skyHor);
   skyU.sunCol.value.set(L.sunDisc || '#000'); skyU.sunSize.value = L.sunSize || 0;
-  inkU.sat.value = L.sat; inkU.exposure.value = GRADE.exposure * (L.exp ?? 1); inkU.gain.value.set(L.gain || '#ffffff'); inkU.lift.value.set(L.lift || '#000000');
+  inkU.sat.value = L.sat; inkU.exposure.value = GRADE.exposure * (L.exp ?? 1) * (1 + whip * 0.16); // REPAIR 329d kompensasi exposure tengah flight (dip jalan gelap dtk85, pelajaran 317) inkU.gain.value.set(L.gain || '#ffffff'); inkU.lift.value.set(L.lift || '#000000');
   inkU.vig.value = L.vig ?? 0.22;
   rim.color.set(L.rim || '#cfe4ff'); rim.intensity = L.rimI ?? 0.9;
   bounce.color.set(L.bounce || '#ffd9b0'); bounce.intensity = L.bounceI ?? 0.4;
@@ -1122,7 +1122,7 @@ const swapForNd = (on) => {
 };
 window.renderFrame = (f) => {
   const S = shotAt(f), L = lightAt(f), C = camAt(f), W2 = worldAt(f);
-  applyLight(L);
+  applyLight(L, C.whip || 0);
   camera.position.set(...C.pos); camera.up.set(0, 1, 0); camera.lookAt(...C.look); camera.rotateZ(rx(C.roll || 0));
   camera.fov = C.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   // culling set jauh (SwiftShader): hanya set dekat kamera / shot aktif
