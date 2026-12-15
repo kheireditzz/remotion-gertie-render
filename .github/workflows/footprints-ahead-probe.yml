@@ -1,0 +1,32 @@
+name: Probe stills footprints-ahead
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: footprints-ahead
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: footprints-ahead
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,38,120,202,281,360,438,517,595,674,762,851,933,1015,1098,1180,1259,1337,1416,1498,1581,1659,1738,1820,1903,1981,2060,2138,2217,2299,2385,2472,2558,2640,2719,2797,2880,86,172,251,329,408,487,565"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: footprints-ahead-stills
+          path: |
+            footprints-ahead/stills
+            footprints-ahead/seq
+          retention-days: 3
