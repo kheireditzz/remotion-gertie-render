@@ -847,7 +847,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       add(box(0.16,0.05,0.09),pbr({color:'#e2453c',roughness:0.5}),0.02,0.125,0,g,{cast:false}); // saklar geser merah
       const tail=add(cyl(0.09,0.10,0.08,16),dark,-0.35,0,0,g,{cast:false}); tail.rotation.z=Math.PI/2;
       const strap=add(new THREE.TorusGeometry(0.16,0.018,8,22),dark,-0.48,-0.10,0,g,{cast:false}); strap.rotation.x=0.5;
-      const beam=add(new THREE.ConeGeometry(0.62,2.3,24,1,true),
+      const beam=add(new THREE.ConeGeometry(0.45,1.8,24,1,true),
         new THREE.MeshBasicMaterial({color:'#ffe98a',transparent:true,opacity:0.30,depthWrite:false,side:THREE.DoubleSide}),
         1.72,0,0,g,{cast:false}); beam.rotation.z=Math.PI/2;
       const glow=add(sph(0.30,16,12),new THREE.MeshBasicMaterial({color:'#fff2b0',transparent:true,opacity:0.55,depthWrite:false}),0.62,0,0,g,{cast:false});
@@ -912,8 +912,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const stair2=reg(lightStairProp(0.85),-3.1,-1.7,0.25,0,1.35);
       const stair3=reg(lightStairProp(0.75),4.0,-2.2,-0.3,0,1.25);
       const curved=reg(lightStairProp(1.15,true),0.4,-0.9,-0.1,0,1.6);
-      const pocket=reg(lightStairProp(0.42,false,true),2.35,0.55,-0.35,0,0.95);
-      const giant=reg(flashlightProp(2.1,'#7a2e8f'),-0.7,-2.7,0.5,1.1,3.1);
+      const pocket=reg(lightStairProp(0.58,false,true),1.9,0.95,-0.35,0,0.95);
+      const giant=reg(flashlightProp(1.7,'#7a2e8f'),-1.7,-1.9,0.5,1.1,2.55);
       giant.rotation.z=0.55;
       const giantStair=reg(lightStairProp(1.45),-0.4,-2.0,0.15,0,2.0);
       const lamp1=reg(lampPostProp(1.0),-4.4,0.6,0,0.5);
@@ -986,7 +986,7 @@ const HELD_PROPS = {
   cake: () => cakeProp(0.92), soup: () => soupProp(), phone: () => { const p = phoneProp(); p.scale.setScalar(0.78); return p; },
   icepack: () => icePackProp(), money: () => moneyProp(),
   homework: () => paperProp(['LIGHT!', 'STAIRS!'], '#fdfaf2', '#24222a'),
-  flashlight: () => flashlightProp(0.72),
+  flashlight: () => flashlightProp(0.55),
   apple: () => appleProp(),
 };
 const heldObjs = {};
