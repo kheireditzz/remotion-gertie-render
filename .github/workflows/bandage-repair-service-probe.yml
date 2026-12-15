@@ -1,0 +1,32 @@
+name: Probe stills bandage-repair-service
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: bandage-repair-service
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: bandage-repair-service
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,38,118,198,278,358,438,518,596,675,754,834,914,994,1074,1154,1234,1312,1391,1471,1551,1629,1708,1787,1866,1944,2024,2104,2184,2264,2344,2424,2503,2583,2663,2743,2823,87,167,247,327,407,487,567"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bandage-repair-service-stills
+          path: |
+            bandage-repair-service/stills
+            bandage-repair-service/seq
+          retention-days: 3
