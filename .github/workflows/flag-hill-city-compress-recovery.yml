@@ -1,0 +1,60 @@
+name: Compress flag-hill-city CRF26 recovery
+on:
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  compress:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Install ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          ffmpeg -version | head -1
+      - uses: actions/download-artifact@v4
+        with:
+          name: flag-hill-city-1080p
+          path: dl
+          run-id: 49509636682
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Verify source utuh (ukuran+CRC32)
+        run: |
+          ls -la dl
+          python3 - <<'EOF'
+          import binascii, hashlib, os, sys
+          p = "dl/flag-hill-city-1080p-final-subbed.mp4"
+          size = os.path.getsize(p); crc = 0; sha = hashlib.sha256()
+          with open(p, "rb") as f:
+              while True:
+                  b = f.read(4*1024*1024)
+                  if not b: break
+                  crc = binascii.crc32(b, crc); sha.update(b)
+          crc &= 0xffffffff
+          print(f"SOURCE size={size} crc32={crc:08x} sha256={sha.hexdigest()}")
+          assert size == 104009601, size
+          assert crc == 0xf8eddd6c, f"{crc:08x}"
+          print("SOURCE UTUH OK")
+          EOF
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate,channels -of default=noprint_wrappers=1 dl/flag-hill-city-1080p-final-subbed.mp4
+      - name: Compress CRF26 audio-copy (fallback CRF30 bila >80MB)
+        run: |
+          ffmpeg -v error -y -i dl/flag-hill-city-1080p-final-subbed.mp4 -map 0:v:0 -map 0:a:0 -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p -c:a copy -movflags +faststart flag-hill-city-1080p-final-subbed.mp4
+          SZ=$(stat -c%s flag-hill-city-1080p-final-subbed.mp4)
+          echo "CRF26 size=$SZ"
+          echo "CRF_USED=26" >> "$GITHUB_ENV"
+          if [ "$SZ" -gt 80000000 ]; then
+            ffmpeg -v error -y -i dl/flag-hill-city-1080p-final-subbed.mp4 -map 0:v:0 -map 0:a:0 -c:v libx264 -preset slow -crf 30 -pix_fmt yuv420p -c:a copy -movflags +faststart flag-hill-city-1080p-final-subbed.mp4
+            echo "CRF30 size=$(stat -c%s flag-hill-city-1080p-final-subbed.mp4)"
+            echo "CRF_USED=30" >> "$GITHUB_ENV"
+          fi
+          ls -la flag-hill-city-1080p-final-subbed.mp4
+          sha256sum flag-hill-city-1080p-final-subbed.mp4
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate,channels -of default=noprint_wrappers=1 flag-hill-city-1080p-final-subbed.mp4
+          ffmpeg -v error -i flag-hill-city-1080p-final-subbed.mp4 -f null - && echo "DECODE BERSIH"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flag-hill-city-1080p-compressed
+          path: flag-hill-city-1080p-final-subbed.mp4
+          retention-days: 3
