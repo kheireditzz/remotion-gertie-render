@@ -999,8 +999,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         items.push({ o, baseY: 0, phase, amp, blob, bs });
         return o;
       };
-      const heroSofa = reg(sofaProp(1.08), 2.15, 1.55, -0.30, 1.0, 0, 1.7);
-      const heroFridge = reg(fridgeProp(1.0), -2.85, 0.45, 0.28, 1.0, 1.4, 0.9);
+      const heroSofa = reg(sofaProp(0.95), 1.65, 0.35, -0.30, 1.0, 0, 1.7);
+      const heroFridge = reg(fridgeProp(1.0), -2.25, 0.05, 0.28, 1.0, 1.4, 0.9);
       reg(pianoProp(1.0), 3.6, -2.5, -0.35, 1.0, 2.6, 1.3);
       reg(wardrobeProp(0.95), -4.1, -2.2, 0.30, 1.0, 3.8, 1.1);
       [[-3.4, 2.9, 'FRAGILE'], [1.9, 3.1, 'BOOKS'], [4.6, 1.9, 'DISHES'], [-5.3, 0.4, 'TOYS']].forEach(([lx, lz, lab], i) => {
@@ -1072,7 +1072,7 @@ const HELD_PROPS = {
   cake: () => cakeProp(0.92), soup: () => soupProp(), phone: () => { const p = phoneProp(); p.scale.setScalar(0.78); return p; },
   icepack: () => icePackProp(), money: () => moneyProp(),
   homework: () => paperProp(['QUIZ', 'TODAY'], '#fdfaf2', '#24222a'),
-  sofa: () => sofaProp(0.42), crate: () => crateProp(0.62, 'FRAGILE'),
+  sofa: () => sofaProp(0.30), crate: () => crateProp(0.62, 'FRAGILE'),
   apple: () => appleProp(),
 };
 const heldObjs = {};
