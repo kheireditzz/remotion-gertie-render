@@ -1,0 +1,32 @@
+name: Probe stills flag-hill-city
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: flag-hill-city
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: flag-hill-city
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,38,116,191,272,356,434,512,596,679,757,833,908,984,1059,1137,1215,1291,1366,1444,1522,1598,1673,1752,1830,1908,1986,2062,2134,2209,2288,2366,2444,2522,2598,2673,2751,86,164,236,326,404,482,560"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flag-hill-city-stills
+          path: |
+            flag-hill-city/stills
+            flag-hill-city/seq
+          retention-days: 3
