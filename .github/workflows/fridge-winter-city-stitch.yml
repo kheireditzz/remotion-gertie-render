@@ -20,9 +20,15 @@ jobs:
           python3 - <<'EOF'
           import json,os,urllib.request,zipfile,io
           tok=os.environ['GH_TOKEN'];run=os.environ['SRC_RUN']
+          class RC(Exception):
+              def __init__(s,loc):s.location=loc
+          class NR(urllib.request.HTTPRedirectHandler):
+              def _c(s,req,fp,code,msg,h):raise RC(h.get('Location'))
+              http_error_301=_c;http_error_302=_c;http_error_303=_c;http_error_307=_c;http_error_308=_c
           def get(url):
               req=urllib.request.Request(url);req.add_header('Authorization',f'Bearer {tok}');req.add_header('Accept','application/vnd.github+json')
-              return urllib.request.urlopen(req,timeout=300)
+              try:return urllib.request.build_opener(NR()).open(req,timeout=300)
+              except RC as e:return urllib.request.urlopen(e.location,timeout=300)
           d=json.load(get(f'https://api.github.com/repos/kheireditzz/remotion-gertie-render/actions/runs/{run}/artifacts?per_page=100'))
           arts=[a for a in d['artifacts'] if a['name'].startswith('fridge-winter-city-chunk-')]
           print('chunks',len(arts));assert len(arts)==16
