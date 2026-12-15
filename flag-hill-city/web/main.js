@@ -950,13 +950,13 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const r = P.rng(88);
       for (let i = 0; i < 16; i++) {
         const a = r() * 6.28, rad = r() * 0.34;
-        const leaf = add(sph(0.13, 12, 9), leafM, Math.cos(a) * rad, 0.88 + r() * 0.22, Math.sin(a) * rad, g, { cast: false });
+        const leaf = add(sph(0.10, 12, 9), leafM, Math.cos(a) * rad, 0.88 + r() * 0.22, Math.sin(a) * rad, g, { cast: false });
         leaf.scale.set(1.25, 0.55, 0.8); leaf.rotation.y = a;
       }
       const cols = ['#e2453c', '#ff8fb2', '#ffd94e', '#b07fe8'];
       for (let i = 0; i < 10; i++) {
         const a = r() * 6.28, rad = 0.12 + r() * 0.28;
-        add(sph(0.085, 12, 9), pbr({ color: cols[i % 4], roughness: 0.55 }),
+        add(sph(0.065, 12, 9), pbr({ color: cols[i % 4], roughness: 0.55 }),
           Math.cos(a) * rad, 1.02 + r() * 0.24, Math.sin(a) * rad, g, { cast: false }).scale.y = 0.8;
       }
       let flag = null;
@@ -993,11 +993,11 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const heroHill = reg(hillProp(1.18, '#d92b2b'), 1.85, -0.85, -0.12, 2.1);
       const hill2 = reg(hillProp(0.82, '#2e6ea8'), -3.1, -2.2, 0.35, 1.5);
       const hill3 = reg(hillProp(0.62, '#e8a81c'), 4.3, -3.4, -0.3, 1.15);
-      const hallHill = reg(hillProp(1.35, '#2e6ea8', false), -1.9, -4.9, 0.1, 2.4);
-      const hall = reg(townHallProp(0.92), -1.9, -4.9, 0.08, 1.5); hall.position.y = 1.18;
+      const hallHill = reg(hillProp(1.35, '#2e6ea8', false), -3.3, -4.3, 0.1, 2.4);
+      const hall = reg(townHallProp(1.08), -3.3, -4.3, 0.08, 1.6); hall.position.y = 1.18;
       const theo = reg(theodoliteProp(1.05), -1.85, 2.05, 0.65, 0.7);
-      const pot = reg(flowerPotProp(1.15), -0.85, 2.35, 0.2, 0.65);
-      const pot2 = reg(flowerPotProp(0.85, false), 3.1, 2.5, -0.4, 0.5);
+      const pot = reg(flowerPotProp(0.78), -1.75, 1.55, 0.2, 0.5);
+      const pot2 = reg(flowerPotProp(0.65, false), 3.3, 2.2, -0.4, 0.42);
       const flagA = reg(flagProp(1.0, '#159a8c'), -4.4, 0.9, 0.3, 0.4);
       const flagB = reg(flagProp(0.9, '#e8762b'), 4.7, 0.6, -0.35, 0.4);
       // bunting festival antar tiang (segitiga 3D tipis bervolume)
@@ -1055,7 +1055,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         hill3.scale.set(0.62, 0.62 * (crazy ? 1.22 : 1), 0.62);
         hallHill.scale.set(1.35, 1.35 * (crazy ? 1.14 : rise), 1.35);
         hall.position.y = 1.18 * (crazy ? 1.14 : rise);
-        pot.scale.setScalar(1.15 * (['fine', 'wings', 'fly', 'laugh', 'callback'].includes(W2.shot)
+        pot.scale.setScalar(0.78 * (['fine', 'wings', 'fly', 'laugh', 'callback'].includes(W2.shot)
           ? 1.10 + 0.05 * Math.sin(f * 0.14) : 1));
         theo.userData.head.rotation.y = Math.sin(f * 0.045 + off) * 0.38;
         allFlags.forEach((fl, i) => {
