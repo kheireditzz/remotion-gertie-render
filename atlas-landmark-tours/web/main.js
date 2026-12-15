@@ -875,7 +875,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
     }
     function atlasHeldProp(scale=1){
       const g=new THREE.Group(); const inner=atlasProp(1,{parcel:true,flag:true});
-      inner.rotation.x=-1.02; inner.position.y=0.30; g.add(inner); g.scale.setScalar(scale); return g;
+      inner.rotation.x=-0.72; inner.position.y=0.22; g.add(inner); g.scale.setScalar(scale); return g;
     }
     function legs(g,w=0.30){
       for(const s of [-1,1]){ add(cyl(0.045,0.055,0.34,8),pbr({color:'#2b2230',roughness:0.8}),s*w,0.17,0,g,{cast:false});
@@ -1039,7 +1039,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const giant=reg(clockTowerProp(1.55,{legs:true,parcel:true,rider:true}),2.35,-1.75,0.35,1.4,0.10); giant.rotation.z=0.03;
       const giantStreet=reg(landmarkStreetProp(1.18,{giant:true}),-0.2,-2.05,0.10,2.6,0.10);
       // callback: menara mungil di topi tokoh (foreground, terbaca)
-      const hatTower=reg(clockTowerProp(0.62,{parcel:true}),0.85,2.05,-0.45,0.8,1.62);
+      const hatTower=reg(clockTowerProp(0.50,{parcel:true}),0.55,0.95,-0.45,0.8,2.02);
       const hatAtlas=reg(atlasProp(0.95,{flag:true}),0.55,1.85,0.30,0.8,0.30); hatAtlas.rotation.x=-0.45;
       reg((()=>{ const t=new THREE.Group();
         add(cyl(0.09,0.14,1.1,10),pbr({color:'#7a5230',roughness:0.95}),0,0.55,0,t);
@@ -1097,7 +1097,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         animStreet(street,f,0); animStreet(flood,f,1); animStreet(street2,f,2);
         animStreet(street3,f,3); animStreet(giantStreet,f,4); animStreet(home,f,5);
         home.position.y=0.42+Math.sin(f*0.06+off)*0.04; home.rotation.z=Math.sin(f*0.05+off)*0.03;
-        hatTower.position.y=1.62+Math.sin(f*0.07+off)*0.05; hatTower.rotation.z=Math.sin(f*0.06+off)*0.05;
+        hatTower.position.y=2.02+Math.sin(f*0.07+off)*0.05; hatTower.rotation.z=Math.sin(f*0.06+off)*0.05;
         giant.position.y=0.10+Math.abs(Math.sin(f*0.08+off))*0.06; giant.rotation.z=0.03+Math.sin(f*0.08+off)*0.03;
         lean.position.y=0.05+Math.abs(Math.sin(f*0.09+off))*0.04; lean.rotation.z=0.03+Math.sin(f*0.09+off)*0.03;
         dust.visible=!calm;
