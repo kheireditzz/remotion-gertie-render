@@ -146,7 +146,7 @@ telescope(4.5,-17.8,1.1,.9);telescope(12,-14.2,-1.0,.9);telescope(-7,-6,.7,.9);t
 function starMesh(s,glowOp=.30){const sh=new THREE.Shape();for(let i=0;i<10;i++){const a=i/10*6.283-Math.PI/2,r=i%2?0.46:1;
  const x=Math.cos(a)*r,y=Math.sin(a)*r;i?sh.lineTo(x,y):sh.moveTo(x,y);}sh.closePath();
  const g=new THREE.Group();const m=add(g,new THREE.ExtrudeGeometry(sh,{depth:.22,bevelEnabled:true,bevelSize:.05,bevelThickness:.05}),M.star,0,0,-.11);
- g.scale.setScalar(s);g.userData.base=s;glow(g,2.6,0,0,.2,glowOp);scene.add(g);return g;}
+ g.scale.setScalar(s);g.userData.base=s;glow(g,glowOp<.1?1.9:2.6,0,0,.2,glowOp);scene.add(g);return g;}
 const star1=starMesh(.62,.38);
 const gardenStars=[];
 const gsPos=[[-4.5,1.0,3.6],[-2.2,.9,4.3],[3.4,.95,4.2],[5.6,1.05,2.8],[-5.8,.9,-2.5],[5.9,.9,-3.4],[2.6,.85,-4.6],[-3.6,.85,-4.4]];
@@ -155,7 +155,7 @@ const lanterns=[];
 for(let i=0;i<8;i++){const x=-6+i*1.75,z=5.0;const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
  cyl(g,.05,.07,1.5,M.iron,0,.75,0,8);box(g,.5,.62,.5,M.glass,0,1.72,0,false);cone(g,.45,.3,M.teal,0,2.18,0,4);
  const st=starMesh(.17);st.position.set(x,1.72,z);lanterns.push(st);}
-const rainStars=[];for(let i=0;i<70;i++){const st=starMesh(.13+rnd(i)*.09,.16);rainStars.push(st);}
+const rainStars=[];for(let i=0;i<70;i++){const st=starMesh(.13+rnd(i)*.09,.07);rainStars.push(st);}
 const jarStars=[];for(let i=0;i<6;i++){const x=5.5+i*1.15;cyl(scene,.3,.3,.62,M.glass,x,.32,-11.6,14,false);
  const st=starMesh(.17);st.position.set(x,.38,-11.6);jarStars.push(st);}
 // bunting festival
@@ -194,7 +194,7 @@ function camPose(s,k){const push=.10*k;const pos=lerp3(s.cam,s.look,push*.55);
  const ang=(k-.5)*.10;const dx=pos[0]-s.look[0],dz=pos[2]-s.look[2];
  const ca=Math.cos(ang),sa=Math.sin(ang);
  return {pos:[s.look[0]+dx*ca-dz*sa,pos[1]+Math.sin(k*3.14)*.22,s.look[2]+dx*sa+dz*ca],look:s.look};}
-const SHOT_EXP_RAW=[0.953, 0.816, 0.619, 0.838, 0.922, 0.677, 0.901, 0.779, 0.48, 1.05, 0.85, 0.85, 0.724, 0.664, 0.862, 0.48, 1.22, 1.22, 0.66, 1.019, 1.293, 1.147, 0.92, 1.0, 0.717, 0.749, 0.759, 1.062, 0.95, 0.968, 0.781, 0.771, 1.45, 1.55, 0.8, 0.859];
+const SHOT_EXP_RAW=[0.953, 0.816, 0.619, 0.838, 0.922, 0.677, 0.901, 0.779, 0.45, 1.0, 0.85, 0.85, 0.724, 0.664, 0.862, 0.48, 1.22, 1.22, 0.66, 1.019, 1.293, 1.147, 0.8, 0.88, 0.8, 0.749, 0.759, 1.062, 0.95, 0.968, 0.781, 0.771, 1.6, 1.75, 0.8, 0.859];
 // PERBAIKAN 355: preset exposure disamakan + blend lintas transisi (lightAt) agar luma jump/dtk <=40.
 // Akar lama: SHOT_EXP ekstrem 0.45 -> 1.6 (shot15->16) + glow bintang .8 pop-in = flash 41-52/dtk.
 const SHOT_EXP=(()=>{const a=SHOT_EXP_RAW.map(v=>Math.max(.48,Math.min(1.45,v)));
