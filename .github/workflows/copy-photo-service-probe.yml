@@ -1,0 +1,32 @@
+name: Probe stills copy-photo-service
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: copy-photo-service
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: copy-photo-service
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,37,114,191,271,351,428,505,585,668,748,828,908,985,1062,1142,1222,1299,1379,1462,1545,1625,1702,1782,1862,1942,2025,2105,2185,2268,2351,2434,2517,2599,2679,2757,2836,85,162,239,322,399,476,553"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: copy-photo-service-stills
+          path: |
+            copy-photo-service/stills
+            copy-photo-service/seq
+          retention-days: 3
