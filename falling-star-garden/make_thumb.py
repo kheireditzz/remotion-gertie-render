@@ -11,6 +11,6 @@ for txt,y,col,size in [("A STAR",70,"white",230),("FELL?!",310,"#ffd21f",250)]:
     d.text((x,y),txt,font=f,fill=col)
 # lingkaran kuning-hitam menyorot bintang (kanan atas tengah)
 d.ellipse([30,1040,540,1550],outline="black",width=26)
-d.ellipse([572,992,968,1388],outline="#ffd21f",width=16)
+d.ellipse([42,1052,528,1538],outline="#ffd21f",width=16)
 im.save("video-355-falling-star-garden-thumbnail.jpg",quality=92)
 print("thumbnail ok")
