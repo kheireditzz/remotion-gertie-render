@@ -896,7 +896,7 @@ function buildClinicOut() {
   bush(g, -5.9, -3.2, 1.05); bush(g, 5.9, -3.2, 1.05); grassTufts(g, 70, 53, 12, -1);
   lampPost(g, -5.4, 3.4, true); lampPost(g, 5.4, 3.4, true);
   bgBuilding(g, -12, -8, 5, 7, 4, M.plaster2, '#ffe2a8', 0.45, 12);
-  bgBuilding(g, 12, -8, 5, 6, 4, M.plaster, '#ffe2a8', 0.45, 14);
+  bgBuilding(g, -16, -11, 5, 6, 4, M.plaster, '#ffe2a8', 0.45, 14);
 }
 function buildMansion() {
   const g = setGroup('mansion');
