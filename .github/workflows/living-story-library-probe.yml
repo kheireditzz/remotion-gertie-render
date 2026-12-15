@@ -1,0 +1,32 @@
+name: Probe stills living-story-library
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: living-story-library
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: living-story-library
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,38,116,195,279,362,441,520,610,700,778,857,935,1014,1093,1171,1255,1339,1417,1501,1585,1663,1747,1831,1915,1998,2077,2155,2234,2313,2391,2475,2559,2637,2716,2794,2873,86,165,243,332,411,489,568"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: living-story-library-stills
+          path: |
+            living-story-library/stills
+            living-story-library/seq
+          retention-days: 3

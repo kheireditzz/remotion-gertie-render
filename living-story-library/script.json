@@ -1,0 +1,221 @@
+{
+ "dur": 97.31,
+ "lines": [
+  {
+   "who": "neighbor",
+   "a": 0.0,
+   "b": 2.55,
+   "text": "Milo, that knight stepped out?!"
+  },
+  {
+   "who": "hero",
+   "a": 2.62,
+   "b": 5.17,
+   "text": "Here, opening stories lets heroes out!"
+  },
+  {
+   "who": "neighbor",
+   "a": 5.24,
+   "b": 7.79,
+   "text": "Wait, the dragon followed him too?!"
+  },
+  {
+   "who": "hero",
+   "a": 7.86,
+   "b": 10.75,
+   "text": "Because every open page becomes a doorway."
+  },
+  {
+   "who": "student",
+   "a": 10.82,
+   "b": 13.37,
+   "text": "My astronaut floated above school today!"
+  },
+  {
+   "who": "seller",
+   "a": 13.44,
+   "b": 15.99,
+   "text": "My pirate ship sailed through market!"
+  },
+  {
+   "who": "boss",
+   "a": 16.06,
+   "b": 18.61,
+   "text": "I opened history. Knights filled stadium!"
+  },
+  {
+   "who": "hero",
+   "a": 18.68,
+   "b": 21.99,
+   "text": "Bakers, dancers, grandmas opened stories before breakfast daily."
+  },
+  {
+   "who": "seller",
+   "a": 22.06,
+   "b": 24.61,
+   "text": "But dragons, pirates, astronauts filled streets!"
+  },
+  {
+   "who": "hero",
+   "a": 24.68,
+   "b": 27.23,
+   "text": "I'm Milo, the quietest librarian alive."
+  },
+  {
+   "who": "neighbor",
+   "a": 27.3,
+   "b": 29.85,
+   "text": "Milo, you whispered even to bookmarks."
+  },
+  {
+   "who": "neighbor",
+   "a": 29.92,
+   "b": 32.47,
+   "text": "You shelved books softly every morning."
+  },
+  {
+   "who": "neighbor",
+   "a": 32.54,
+   "b": 35.09,
+   "text": "Never open that giant storybook, Milo."
+  },
+  {
+   "who": "hero",
+   "a": 35.16,
+   "b": 37.71,
+   "text": "No... I mean yes. Just peek."
+  },
+  {
+   "who": "boss",
+   "a": 37.78,
+   "b": 40.33,
+   "text": "Milo, mayor wants story night today."
+  },
+  {
+   "who": "hero",
+   "a": 40.4,
+   "b": 43.29,
+   "text": "Wait. People would PAY for living stories?"
+  },
+  {
+   "who": "hero",
+   "a": 43.36,
+   "b": 45.91,
+   "text": "Welcome to Milo's Living Story Library!"
+  },
+  {
+   "who": "hero",
+   "a": 45.98,
+   "b": 48.53,
+   "text": "Five coins. One book. Heroes included!"
+  },
+  {
+   "who": "hero",
+   "a": 48.6,
+   "b": 51.49,
+   "text": "Ready? Cover first, pages second, heroes third."
+  },
+  {
+   "who": "hero",
+   "a": 51.56,
+   "b": 54.11,
+   "text": "See? Your knight guards the street!"
+  },
+  {
+   "who": "neighbor",
+   "a": 54.18,
+   "b": 56.73,
+   "text": "My dragon toasted marshmallows for everyone!"
+  },
+  {
+   "who": "neighbor",
+   "a": 56.8,
+   "b": 59.7,
+   "text": "Best library ever! Stories walk beside us!"
+  },
+  {
+   "who": "hero",
+   "a": 59.77,
+   "b": 62.32,
+   "text": "Soon whole town queued with storybooks."
+  },
+  {
+   "who": "hero",
+   "a": 62.39,
+   "b": 65.28,
+   "text": "Dragons circled roofs. Pirates sailed fountains daily."
+  },
+  {
+   "who": "student",
+   "a": 65.35,
+   "b": 67.9,
+   "text": "Our astronaut planted flags on rooftops!"
+  },
+  {
+   "who": "hero",
+   "a": 67.97,
+   "b": 70.52,
+   "text": "I got rich, still whispering everywhere."
+  },
+  {
+   "who": "boss",
+   "a": 70.59,
+   "b": 73.14,
+   "text": "Milo, every book opened at once!"
+  },
+  {
+   "who": "hero",
+   "a": 73.21,
+   "b": 75.76,
+   "text": "Then heroes played scenes across town."
+  },
+  {
+   "who": "hero",
+   "a": 75.83,
+   "b": 78.38,
+   "text": "Knights, dragons, pirates, astronauts everywhere together."
+  },
+  {
+   "who": "neighbor",
+   "a": 78.45,
+   "b": 81.0,
+   "text": "Milo, only YOU started this. Help!"
+  },
+  {
+   "who": "hero",
+   "a": 81.07,
+   "b": 83.96,
+   "text": "So I opened my very first book."
+  },
+  {
+   "who": "hero",
+   "a": 84.03,
+   "b": 86.58,
+   "text": "It closed gently, all by itself."
+  },
+  {
+   "who": "hero",
+   "a": 86.65,
+   "b": 89.2,
+   "text": "Because some heroes choose home themselves."
+  },
+  {
+   "who": "neighbor",
+   "a": 89.27,
+   "b": 91.82,
+   "text": "Milo! He stayed as second librarian!"
+  },
+  {
+   "who": "hero",
+   "a": 91.89,
+   "b": 94.44,
+   "text": "Milo, that knight stepped out?!"
+  },
+  {
+   "who": "hero",
+   "a": 94.51,
+   "b": 97.06,
+   "text": "Subscribe, like, share, then read kindly!"
+  }
+ ]
+}
