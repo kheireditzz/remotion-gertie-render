@@ -1034,7 +1034,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       heroSpoon.rotation.z = -0.85;
       const heroPlate = reg(breakfastPlateProp(1.35), -2.15, -1.35, 0.3, 0, 2.35);
       heroPlate.rotation.z = Math.PI; // sarapan terbalik di langit-langit hook
-      const mayorCake = reg(cakeSliceProp(1.6), 0.15, -1.7, 0.2, 0, 3.05);
+      const mayorCake = reg(cakeSliceProp(1.15), 0.15, -1.7, 0.2, 0, 3.05);
       mayorCake.rotation.z = Math.PI;
       const clock = reg(townClockProp(1.25), -3.9, -3.6, 0.15, 0, 3.1);
       // sarapan melayang berputar pelan (gravitasi flip di tengah ruangan)
@@ -1102,7 +1102,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
           mayorCake.position.set(x + 0.15 - e * 0.4, 3.05 - e * 1.55, z - 1.7 + e * 1.9);
         } else if (W2.shot === 'laugh') {
           mayorCake.rotation.z = Math.sin(f * 0.06) * 0.04;
-          mayorCake.position.set(x - 0.25, 1.50 + Math.abs(Math.sin(f * 0.12)) * 0.04, z + 0.2);
+          mayorCake.position.set(x + 1.05, 1.35 + Math.abs(Math.sin(f * 0.12)) * 0.04, z + 0.2);
         } else {
           mayorCake.rotation.z = Math.PI + Math.sin(f * 0.05) * 0.05;
           mayorCake.position.set(x + 0.15, 3.05 + Math.sin(f * 0.06) * 0.06, z - 1.7);
