@@ -1,0 +1,32 @@
+name: Probe stills future-mirror-salon
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: future-mirror-salon
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: future-mirror-salon
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,38,121,205,283,361,439,518,601,690,774,852,930,1008,1087,1165,1243,1318,1391,1466,1545,1623,1701,1779,1857,1935,2014,2092,2170,2254,2337,2415,2494,2572,2650,2725,2801,86,175,253,331,409,488,566"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: future-mirror-salon-stills
+          path: |
+            future-mirror-salon/stills
+            future-mirror-salon/seq
+          retention-days: 3
