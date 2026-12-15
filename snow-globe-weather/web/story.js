@@ -13,10 +13,10 @@ const talkAt = (who, f) => { const t = f / FPS;
   return 0; };
 const blinkAt = (f, seed) => { const per = 41 + (seed * 17) % 29, ph = (f + seed * 13) % per; return ph < 3 ? 1 : 0; };
 export const LIGHTS = {
-  day:    { az: 135, el: 48, sky: '#c4d6f2', ground: '#8a8262', hemi: 1.02, sun: '#fff1dc', sunI: 2.3, fog: '#cadcf0', fogNear: 55, fogFar: 420, skyTop: '#4a8ad8', skyHor: '#c3daf2', sat: 1.1, vig: 0.27, shadowExt: 15, rimI: 1.15, bounceI: 0.4, exp: 1.00 },
-  golden: { az: 25, el: 20, sky: '#b8a8d8', ground: '#7a5c48', hemi: 0.96, sun: '#ffb46c', sunI: 2.3, fog: '#f0c49c', fogNear: 50, fogFar: 400, skyTop: '#6f7fc0', skyHor: '#ffc98e', sunDisc: '#fff0c8', sunSize: 0.0035, sat: 1.12, vig: 0.3, shadowExt: 15, rimI: 1.25, bounceI: 0.45, exp: 0.96 },
-  indoor: { az: 120, el: 55, sky: '#ffe6c4', ground: '#8a6a4e', hemi: 0.98, sun: '#ffe2b8', sunI: 1.85, fog: '#e8d8bc', fogNear: 30, fogFar: 220, skyTop: '#8a6a4e', skyHor: '#e2c9a2', sat: 1.08, vig: 0.32, shadowExt: 11, rimI: 0.95, bounceI: 0.55, exp: 0.78 },
-  clinic: { az: 120, el: 55, sky: '#e8f4ff', ground: '#9ab8c8', hemi: 0.86, sun: '#ffffff', sunI: 1.55, fog: '#dceef8', fogNear: 30, fogFar: 220, skyTop: '#7ab8d8', skyHor: '#dcecf4', sat: 1.08, vig: 0.26, shadowExt: 11, rimI: 1.0, bounceI: 0.5, exp: 0.74 },
+  day:    { az: 135, el: 48, sky: '#c4d6f2', ground: '#8a8262', hemi: 1.02, sun: '#fff1dc', sunI: 2.3, fog: '#cadcf0', fogNear: 55, fogFar: 420, skyTop: '#4a8ad8', skyHor: '#c3daf2', sat: 1.1, vig: 0.27, shadowExt: 15, rimI: 1.15, bounceI: 0.4, exp: 0.97 },
+  golden: { az: 25, el: 20, sky: '#b8a8d8', ground: '#7a5c48', hemi: 0.96, sun: '#ffb46c', sunI: 2.3, fog: '#f0c49c', fogNear: 50, fogFar: 400, skyTop: '#6f7fc0', skyHor: '#ffc98e', sunDisc: '#fff0c8', sunSize: 0.0035, sat: 1.12, vig: 0.3, shadowExt: 15, rimI: 1.25, bounceI: 0.45, exp: 0.93 },
+  indoor: { az: 120, el: 55, sky: '#ffe6c4', ground: '#8a6a4e', hemi: 0.98, sun: '#ffe2b8', sunI: 1.85, fog: '#e8d8bc', fogNear: 30, fogFar: 220, skyTop: '#8a6a4e', skyHor: '#e2c9a2', sat: 1.08, vig: 0.32, shadowExt: 11, rimI: 0.95, bounceI: 0.55, exp: 0.75 },
+  clinic: { az: 120, el: 55, sky: '#e8f4ff', ground: '#9ab8c8', hemi: 0.86, sun: '#ffffff', sunI: 1.55, fog: '#dceef8', fogNear: 30, fogFar: 220, skyTop: '#7ab8d8', skyHor: '#dcecf4', sat: 1.08, vig: 0.26, shadowExt: 11, rimI: 1.0, bounceI: 0.5, exp: 0.71 },
   night:  { exp: 1.0, az: 200, el: 38, sky: '#5a6aa8', ground: '#3c3450', hemi: 1.08, sun: '#b8c8ff', sunI: 1.85, fog: '#3a4470', fogNear: 35, fogFar: 300, skyTop: '#1c2450', skyHor: '#5a5a94', sat: 1.14, vig: 0.3, shadowExt: 14, rimI: 1.3, rim: '#ff9ad5', bounceI: 0.35, bounce: '#ff8a5c' },
 };
 export const lightFor = (S) => ({ ...LIGHTS[S.light] });
