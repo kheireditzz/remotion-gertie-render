@@ -1,0 +1,39 @@
+name: Compress flying-letter-post 1080p CRF30
+on:
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  compress:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Download final artifact from render run 49500309511
+        uses: actions/download-artifact@v4
+        with:
+          name: flying-letter-post-1080p
+          path: in
+          run-id: 49500309511
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Compress CRF30 audio-copy
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          ls -lah in
+          SRC="$(find in -name '*.mp4' | head -1)"
+          echo "SRC=$SRC $(stat -c%s "$SRC") bytes"
+          ffmpeg -v error -y -i "$SRC" -map 0:v:0 -map 0:a:0 -c:v libx264 -preset slow -crf 30 -pix_fmt yuv420p -c:a copy -movflags +faststart flying-letter-post-1080p-final-subbed.mp4
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate,codec_type -of default=noprint_wrappers=1 flying-letter-post-1080p-final-subbed.mp4
+          SIZE=$(stat -c%s flying-letter-post-1080p-final-subbed.mp4)
+          echo "SIZE=$SIZE"
+          sha256sum flying-letter-post-1080p-final-subbed.mp4 | tee sha256.txt
+          echo "$SIZE" > size.txt
+          if [ "$SIZE" -ge 35000000 ]; then echo "FAIL >=35MB"; exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flying-letter-post-1080p-compressed
+          path: |
+            flying-letter-post-1080p-final-subbed.mp4
+            sha256.txt
+            size.txt
+          retention-days: 3
