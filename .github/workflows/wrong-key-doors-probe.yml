@@ -1,0 +1,32 @@
+name: Probe stills wrong-key-doors
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: wrong-key-doors
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: wrong-key-doors
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,38,118,198,283,370,452,533,613,693,773,852,932,1013,1094,1176,1257,1337,1417,1497,1576,1656,1737,1818,1905,1992,2072,2152,2233,2315,2396,2478,2557,2636,2715,2793,2873,86,167,246,339,420,501,583"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wrong-key-doors-stills
+          path: |
+            wrong-key-doors/stills
+            wrong-key-doors/seq
+          retention-days: 3
