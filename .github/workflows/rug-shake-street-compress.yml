@@ -1,4 +1,4 @@
-name: Compress rug-shake-street CRF26
+name: Compress rug-shake-street CRF32
 on:
   workflow_dispatch:
 permissions:
@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   compress:
-    name: Compress final CRF26 + QA
+    name: Compress final CRF32 + QA
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -19,13 +19,13 @@ jobs:
           path: in
           run-id: 49540542168
           github-token: ${{ github.token }}
-      - name: Compress CRF26 + QA bukti
+      - name: Compress CRF32 + QA bukti
         run: |
           set -euo pipefail
           SRC="$(ls in/*.mp4 | head -1)"
           mkdir -p out
           ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate,channels -of default=noprint_wrappers=1 "$SRC" | tee out/qa.txt
-          ffmpeg -v error -y -i "$SRC" -map 0:v:0 -map 0:a:0 -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p -c:a copy -movflags +faststart out/rug-shake-street-1080p-final-subbed.mp4
+          ffmpeg -v error -y -i "$SRC" -map 0:v:0 -map 0:a:0 -c:v libx264 -preset slow -crf 32 -pix_fmt yuv420p -c:a copy -movflags +faststart out/rug-shake-street-1080p-final-subbed.mp4
           stat -c 'size=%s' out/rug-shake-street-1080p-final-subbed.mp4 | tee -a out/qa.txt
           ffmpeg -i out/rug-shake-street-1080p-final-subbed.mp4 -af ebur128 -f null - 2>&1 | grep -E "^\s+I:" | tail -1 | tee -a out/qa.txt
           ffmpeg -i out/rug-shake-street-1080p-final-subbed.mp4 -vf "freezedetect=n=0.0005:d=0.4,blackdetect=d=0.05:pix_th=0.10" -an -f null - 2>&1 | grep -E "freeze_start|black_start" >> out/qa.txt || echo "freeze/black bersih" | tee -a out/qa.txt
