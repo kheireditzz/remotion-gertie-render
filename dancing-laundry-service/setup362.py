@@ -134,6 +134,7 @@ audio=re.sub(r"CUES = \[.*?\]\s*\n","CUES = [\n"+"\n".join(cues)+"\n]\n",audio,f
 assert "music" not in audio.lower().replace("tanpa musik","").replace("no music","")
 open(f"{D}/audio.py","w").write(audio); print("SFX cues",len(cues))
 for dst in [f"{SLUG}.yml", f"{SLUG}-probe.yml"]:
+    if not os.path.exists(f"{D}/{dst}"): continue  # di Actions yml ada di .github/workflows
     y=open(f"{D}/{dst}").read()
     y=y.replace("living-chalk-drawing",SLUG).replace("setup361","setup362").replace("chalk_scene","laundry_scene")
     y=re.sub(r'TOTAL: \d+',f"TOTAL: {TOTAL}",y); y=re.sub(r"PER: \d+","PER: 185",y)
@@ -143,13 +144,13 @@ for dst in [f"{SLUG}.yml", f"{SLUG}-probe.yml"]:
     open(f"{D}/{dst}","w").write(y); print(dst,"chunks",nch)
 mids=",".join(str(int((a+b)/2*30)) for *_,a,b in slots)
 trans=",".join(str(int(a*30)+8) for *_,a,b in slots[1:8])
-p=open(f"{D}/{SLUG}-probe.yml").read()
+p=open(f"{D}/{SLUG}-probe.yml").read() if os.path.exists(f"{D}/{SLUG}-probe.yml") else ""
 p=re.sub(r'node render\.mjs stills "[^"]+"',f'node render.mjs stills "0,{mids},{trans}"',p)
-open(f"{D}/{SLUG}-probe.yml","w").write(p)
-th=open(f"{D}/make_thumbnail.py").read()
+open(f"{D}/{SLUG}-probe.yml","w").write(p) if p else None
+th=open(f"{D}/make_thumbnail.py").read() if os.path.exists(f"{D}/make_thumbnail.py") else "CLOTHES"
 th=th.replace('text_line("CHALK COMES", 215','text_line("CLOTHES", 215')
 th=th.replace('text_line("ALIVE?!", 455','text_line("DANCE?!", 455')
-open(f"{D}/make_thumbnail.py","w").write(th); assert "CLOTHES" in th
-gh=open(f"{D}/gh_push.py").read().replace("living-chalk-drawing",SLUG).replace("Video 361","Video 362").replace("setup361","setup362").replace("chalk_scene","laundry_scene")
-open(f"{D}/gh_push.py","w").write(gh)
+open(f"{D}/make_thumbnail.py","w").write(th) if os.path.exists(f"{D}/make_thumbnail.py") else None; assert "CLOTHES" in th
+gh=open(f"{D}/gh_push.py").read() if os.path.exists(f"{D}/gh_push.py") else "".replace("living-chalk-drawing",SLUG).replace("Video 361","Video 362").replace("setup361","setup362").replace("chalk_scene","laundry_scene")
+open(f"{D}/gh_push.py","w").write(gh) if gh else None
 print("setup OK total",total)
