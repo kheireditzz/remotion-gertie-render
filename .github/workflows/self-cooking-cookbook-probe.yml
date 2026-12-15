@@ -1,0 +1,32 @@
+name: Probe stills self-cooking-cookbook
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: self-cooking-cookbook
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: self-cooking-cookbook
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,38,116,195,274,352,431,509,599,688,771,854,938,1021,1099,1178,1257,1335,1414,1492,1571,1650,1728,1807,1885,1964,2043,2121,2200,2278,2357,2436,2514,2593,2671,2750,2833,86,165,243,322,401,479,558"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: self-cooking-cookbook-stills
+          path: |
+            self-cooking-cookbook/stills
+            self-cooking-cookbook/seq
+          retention-days: 3
