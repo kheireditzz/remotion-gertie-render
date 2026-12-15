@@ -138,6 +138,7 @@ audio=re.sub(r"CUES = \[.*?\]\s*\n","CUES = [\n"+"\n".join(cues)+"\n]\n",audio,f
 assert "music" not in audio.lower().replace("tanpa musik","").replace("no music","")
 open(f"{D}/audio.py","w").write(audio); print("SFX cues",len(cues))
 for dst in [f"{SLUG}.yml", f"{SLUG}-probe.yml"]:
+    if not os.path.exists(f"{D}/{dst}"): continue
     y=open(f"{D}/{dst}").read()
     y=y.replace("living-story-library",SLUG).replace("setup350","setup361").replace("library_scene","chalk_scene")
     y=re.sub(r'TOTAL: \d+',f"TOTAL: {TOTAL}",y); y=re.sub(r"PER: \d+","PER: 185",y)
@@ -147,9 +148,10 @@ for dst in [f"{SLUG}.yml", f"{SLUG}-probe.yml"]:
     open(f"{D}/{dst}","w").write(y); print(dst,"chunks",nch)
 mids=",".join(str(int((a+b)/2*30)) for *_,a,b in slots)
 trans=",".join(str(int(a*30)+8) for *_,a,b in slots[1:8])
-p=open(f"{D}/{SLUG}-probe.yml").read()
-p=re.sub(r'node render\.mjs stills "[^"]+"',f'node render.mjs stills "0,{mids},{trans}"',p)
-open(f"{D}/{SLUG}-probe.yml","w").write(p)
+if os.path.exists(f"{D}/{SLUG}-probe.yml"):
+    p=open(f"{D}/{SLUG}-probe.yml").read()
+    p=re.sub(r'node render\.mjs stills "[^"]+"',f'node render.mjs stills "0,{mids},{trans}"',p)
+    open(f"{D}/{SLUG}-probe.yml","w").write(p)
 if os.path.exists(f"{D}/make_thumbnail.py"):
     th=open(f"{D}/make_thumbnail.py").read()
     th=th.replace('text_line("BOOKS COME", 215','text_line("CHALK COMES", 215')
