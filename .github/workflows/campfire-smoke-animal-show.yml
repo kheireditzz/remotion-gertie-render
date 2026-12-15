@@ -43,7 +43,7 @@ jobs:
           path: ${{ env.SLUG }}/chunk-${{ matrix.chunk }}.mp4
           retention-days: 2
   stitch:
-    name: Jahit + loudnorm + caption Anton BESAR
+    name: Jahit + loudnorm + caption Anton BESAR + CRF30 + QA luma
     needs: render
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -56,19 +56,60 @@ jobs:
         with:
           pattern: campfire-smoke-animal-show-chunk-*
           path: chunks
-      - name: Jahit + loudnorm -14 + bakar caption (TANPA MUSIK)
+      - name: Jahit + loudnorm -14 + bakar caption CRF30 (TANPA MUSIK)
         working-directory: ${{ env.SLUG }}
         run: |
           : > concat.txt
           for i in $(seq 0 $((NCHUNK-1))); do echo "file '../chunks/campfire-smoke-animal-show-chunk-$i/chunk-$i.mp4'" >> concat.txt; done
           ffmpeg -v error -y -f concat -safe 0 -i concat.txt -c copy stitched.mp4
           ffmpeg -v error -y -i mix_raw.flac -af "loudnorm=I=-14:TP=-1.5:LRA=7" -ar 48000 -ac 2 mix.wav
-          ffmpeg -v error -y -i stitched.mp4 -i mix.wav -vf "ass=captions.ass:fontsdir=." -map 0:v -map 1:a -c:v libx264 -preset slow -crf 19 -pix_fmt yuv420p -c:a aac -b:a 192k -ar 48000 -ac 2 -shortest -movflags +faststart campfire-smoke-animal-show-1080p-final-subbed.mp4
-          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 campfire-smoke-animal-show-1080p-final-subbed.mp4
-          ffmpeg -i campfire-smoke-animal-show-1080p-final-subbed.mp4 -af ebur128 -f null - 2>&1 | grep -E "^\s+I:" | tail -1
-          ffmpeg -i campfire-smoke-animal-show-1080p-final-subbed.mp4 -vf "freezedetect=n=0.0005:d=0.4,blackdetect=d=0.05:pix_th=0.10" -an -f null - 2>&1 | grep -E "freeze_start|black_start" || echo "freeze/black bersih"
+          ffmpeg -v error -y -i stitched.mp4 -i mix.wav -vf "ass=captions.ass:fontsdir=." -map 0:v -map 1:a -c:v libx264 -preset slow -crf 30 -pix_fmt yuv420p -c:a aac -b:a 192k -ar 48000 -ac 2 -shortest -movflags +faststart campfire-smoke-animal-show-1080p-final-subbed.mp4
+          CRF=30; SZ=$(stat -c%s campfire-smoke-animal-show-1080p-final-subbed.mp4); echo "crf30 size=$SZ"
+          if [ "$SZ" -gt 55000000 ]; then
+            echo "size >55MB, fallback crf31"
+            ffmpeg -v error -y -i stitched.mp4 -i mix.wav -vf "ass=captions.ass:fontsdir=." -map 0:v -map 1:a -c:v libx264 -preset slow -crf 31 -pix_fmt yuv420p -c:a aac -b:a 192k -ar 48000 -ac 2 -shortest -movflags +faststart campfire-smoke-animal-show-1080p-final-subbed.mp4
+            CRF=31; SZ=$(stat -c%s campfire-smoke-animal-show-1080p-final-subbed.mp4); echo "crf31 size=$SZ"
+          fi
+          echo "crf_used=$CRF" > qa.txt
+          echo "size=$SZ" >> qa.txt
+          sha256sum campfire-smoke-animal-show-1080p-final-subbed.mp4 >> qa.txt
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate,sample_rate -of default=noprint_wrappers=1 campfire-smoke-animal-show-1080p-final-subbed.mp4 >> qa.txt
+          cat qa.txt
+      - name: QA LUFS freeze black luma per-frame/per-detik contact
+        working-directory: ${{ env.SLUG }}
+        run: |
+          F=campfire-smoke-animal-show-1080p-final-subbed.mp4
+          ffmpeg -i $F -af ebur128 -f null - 2>ebur.log; grep -E "^\s+(I|Peak):" ebur.log | tail -2 >> qa.txt || true
+          ffmpeg -i $F -vf "freezedetect=n=0.0005:d=0.4,blackdetect=d=0.05:pix_th=0.10" -an -f null - 2>fb.log; grep -E "freeze_start|black_start" fb.log >> qa.txt || echo "freeze/black bersih" >> qa.txt
+          ffmpeg -v info -i $F -vf "scale=270:480,signalstats,metadata=print:key=lavfi.signalstats.YAVG" -an -f null - 2>luma_raw.log
+          python3 - <<'PY'
+          import re, statistics
+          vals=[float(x) for x in re.findall(r"lavfi\.signalstats\.YAVG=([\d.]+)", open('luma_raw.log').read())]
+          lines=[f"frames={len(vals)} luma_min={min(vals):.1f} luma_max={max(vals):.1f}"]
+          jumps=[(abs(vals[i]-vals[i-1]),i,vals[i]-vals[i-1]) for i in range(1,len(vals))]
+          lines.append("perframe_worst " + " ".join(f"f{i}:{d:+.1f}" for _,i,d in sorted(jumps,reverse=True)[:15]))
+          lines.append(f"perframe_max_jump={max(jumps)[0]:.1f} over40={sum(1 for j,_,_ in jumps if j>40)}")
+          med=[statistics.median(vals[s*30:(s+1)*30]) for s in range(len(vals)//30)]
+          sj=[(abs(med[i]-med[i-1]),i,med[i]-med[i-1]) for i in range(1,len(med))]
+          lines.append("persec_median " + " ".join(f"{i}:{m:.0f}" for i,m in enumerate(med)))
+          lines.append("persec_worst " + " ".join(f"s{i}:{d:+.1f}" for _,i,d in sorted(sj,reverse=True)[:10]))
+          lines.append(f"persec_max_jump={max(sj)[0]:.1f} over40={sum(1 for j,_,_ in sj if j>40)}")
+          open('luma.txt','w').write("\n".join(lines)+"\n")
+          print("\n".join(lines))
+          PY
+          cat luma.txt >> qa.txt
+          ffmpeg -v error -y -i $F -vf "select='not(mod(n\,82))',scale=180:320,tile=6x6" -frames:v 1 contact.jpg
+          cat qa.txt
       - uses: actions/upload-artifact@v4
         with:
           name: campfire-smoke-animal-show-1080p
           path: ${{ env.SLUG }}/campfire-smoke-animal-show-1080p-final-subbed.mp4
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: campfire-smoke-animal-show-qa
+          path: |
+            ${{ env.SLUG }}/qa.txt
+            ${{ env.SLUG }}/luma.txt
+            ${{ env.SLUG }}/contact.jpg
           retention-days: 3
