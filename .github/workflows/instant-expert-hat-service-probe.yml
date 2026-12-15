@@ -1,0 +1,32 @@
+name: Probe stills instant-expert-hat-service
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: instant-expert-hat-service
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: instant-expert-hat-service
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,42,124,206,292,378,465,551,637,719,807,896,974,1053,1135,1218,1300,1382,1461,1543,1629,1716,1802,1888,1970,2049,2131,2217,2303,2389,2475,2568,2660,2746,2828,2910,2997,94,172,258,344,431,517,603"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: instant-expert-hat-service-stills
+          path: |
+            instant-expert-hat-service/stills
+            instant-expert-hat-service/seq
+          retention-days: 3
