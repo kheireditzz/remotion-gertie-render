@@ -1,0 +1,65 @@
+name: Compress+QA bandage-repair-service CRF26
+on:
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  compress:
+    name: Compress final CRF26 + QA (no re-render)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Install ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          ffmpeg -version | head -1
+      - uses: actions/download-artifact@v4
+        with:
+          name: bandage-repair-service-1080p
+          path: in
+          run-id: 49551783041
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Compress CRF26 fallback CRF30 audio copy + QA
+        run: |
+          set -euo pipefail
+          ls -l in
+          SRC="$(ls in/*.mp4 | head -1)"
+          mkdir -p out
+          {
+            echo "== SRC ffprobe"; ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate,channels -of default=noprint_wrappers=1 "$SRC"
+            sha256sum "$SRC"
+          } | tee out/qa.txt
+          ffmpeg -v error -y -i "$SRC" -map 0:v:0 -map 0:a:0 -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p -c:a copy -movflags +faststart out/bandage-repair-service-1080p-final-subbed.mp4
+          SIZE=$(stat -c%s out/bandage-repair-service-1080p-final-subbed.mp4); CRF=26
+          if [ "$SIZE" -gt 73400320 ]; then
+            ffmpeg -v error -y -i "$SRC" -map 0:v:0 -map 0:a:0 -c:v libx264 -preset slow -crf 30 -pix_fmt yuv420p -c:a copy -movflags +faststart out/bandage-repair-service-1080p-final-subbed.mp4
+            CRF=30
+          fi
+          OUT=out/bandage-repair-service-1080p-final-subbed.mp4
+          {
+            echo "crf_used=$CRF"; stat -c 'size=%s' "$OUT"; sha256sum "$OUT"
+            echo "== OUT ffprobe"; ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate,channels -of default=noprint_wrappers=1 "$OUT"
+            echo "== loudnorm"; ffmpeg -i "$OUT" -vn -af loudnorm=print_format=json -f null - 2>&1 | tail -15
+            echo "== volumedetect"; ffmpeg -i "$OUT" -vn -af volumedetect -f null - 2>&1 | grep -E "mean_volume|max_volume"
+            echo "== blackdetect"; ffmpeg -i "$OUT" -vf "blackdetect=d=0.1:pix_th=0.10" -an -f null - 2>&1 | grep blackdetect || echo "black: none"
+            echo "== freezedetect"; ffmpeg -i "$OUT" -vf "freezedetect=n=-60dB:d=0.5" -an -f null - 2>&1 | grep freeze || echo "freeze: none"
+            echo "== silence"; ffmpeg -i "$OUT" -vn -af "silencedetect=noise=-50dB:d=1.0" -f null - 2>&1 | grep silence || echo "silence>1s: none"
+          } | tee -a out/qa.txt
+          ffmpeg -v error -i "$OUT" -vf "fps=1,scale=54:96,format=gray" -f rawvideo - | python3 -c "
+          import sys, statistics
+          data = sys.stdin.buffer.read(); n = 54*96
+          vals = [sum(data[i:i+n])/n for i in range(0, len(data)-n+1, n)]
+          jumps = [(abs(vals[i+1]-vals[i]), i) for i in range(len(vals)-1)]
+          print(f'luma/sec n={len(vals)} min={min(vals):.1f} median={statistics.median(vals):.1f} max={max(vals):.1f}')
+          print('jump max', [(round(j,1), t) for j, t in sorted(jumps, reverse=True)[:5]])
+          print('jump>40', [(round(j,1), t) for j, t in jumps if j > 40])
+          " | tee -a out/qa.txt
+          for T in 0.2 1.2 6.5 20.0 45.0 70.0 85.0 91.0 94.5; do ffmpeg -v error -y -ss $T -i "$OUT" -frames:v 1 -q:v 2 out/still-$T.jpg; done
+          ls -l out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bandage-repair-service-1080p-compressed
+          path: out/
+          retention-days: 3
+          if-no-files-found: error
