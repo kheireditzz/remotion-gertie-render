@@ -1,4 +1,4 @@
-// Video 323 double-blink-lamp-service — dunia 3D inked 10 sub-lokasi, bean-head kartu, shader/bayangan upgrade penuh
+// Video 323 double-blink-lamp-service — dunia 3D inked 10 sub-lokasi, bean-head kartu, shader/bayangan upgrade pe
 // (shadow 4096 texel-snap, contact blob ganda, SSAO-lite AO, PBR+IBL prop hero, GI bounce+rim,
 //  ACES, bloom threshold sumber cahaya, MSAA8, DOF per shot). Basis: engine-upgrade Soldier.
 import * as THREE from './lib/three.module.js';
@@ -995,7 +995,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         items.push({ o, blob, ry });
         return o;
       };
-      const heroMirror = reg(mirrorProp(1.12, '#5a3a22', '+10s'), 1.5, -0.55, -0.15, 1.1);
+      const heroMirror = reg(mirrorProp(1.12, '#5a3a22', '+10s'), 1.2, -0.55, -0.15, 1.1);
       const chair = reg(barberChairProp(1.0), -1.9, -0.2, 0.35, 0.85);
       const pole = reg(poleProp(1.0), -3.6, -1.6, 0, 0.55);
       const m2 = reg(mirrorProp(0.85, '#c94f2e', '+10s'), -0.4, -3.4, 0.12, 0.9);
@@ -1244,7 +1244,7 @@ const swapForNd = (on) => {
   });
 };
 window.renderFrame = (f) => {
-  const S = shotAt(f), L = lightFor(S), C = camAt(f), W2 = worldAt(f);
+  const S = shotAt(f), L = lightFor(S, f), C = camAt(f), W2 = worldAt(f);
   applyLight(L);
   camera.position.set(...C.pos); camera.up.set(0, 1, 0); camera.lookAt(...C.look); camera.rotateZ(rx(C.roll || 0));
   camera.fov = C.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();

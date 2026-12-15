@@ -67,6 +67,7 @@ jobs:
           ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 future-mirror-salon-1080p-final-subbed.mp4
           ffmpeg -i future-mirror-salon-1080p-final-subbed.mp4 -af ebur128 -f null - 2>&1 | grep -E "^\s+I:" | tail -1
           ffmpeg -i future-mirror-salon-1080p-final-subbed.mp4 -vf "freezedetect=n=0.0005:d=0.4,blackdetect=d=0.05:pix_th=0.10" -an -f null - 2>&1 | grep -E "freeze_start|black_start" || echo "freeze/black bersih"
+          ffmpeg -v info -i future-mirror-salon-1080p-final-subbed.mp4 -vf fps=1,signalstats,metadata=print:key=lavfi.signalstats.YAVG -f null - 2>&1|grep YAVG|awk -F= '{print"LUMA",NR-1,$2,(NR>1)?$2-p:0;p=$2}'
       - uses: actions/upload-artifact@v4
         with:
           name: future-mirror-salon-1080p
