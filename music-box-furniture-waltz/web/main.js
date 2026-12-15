@@ -1019,7 +1019,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const boxSmall=reg(musicBoxProp(1.0),-0.85,1.55,0.35,0.65);
       const boxGiant=reg(musicBoxProp(2.35),0.9,0.9,-0.15,1.6);
       const boxHome=reg(musicBoxProp(1.15),-1.15,1.35,0.3,0.75);
-      const pocketChair=dance(chairProp(0.74,'#2e7d42'),1.75,1.25,-0.35,0.55,0.7,0.20);
+      const pocketChair=dance(chairProp(0.66,'#2e7d42'),-0.15,2.65,-0.2,0.5,0.7,0.16);
       const dolly=reg(dollyProp(1.05),-3.9,1.35,0.55,0.7);
       const dolly2=reg(dollyProp(0.9),4.15,1.55,-0.5,0.6);
       reg((()=>{ const t=new THREE.Group();
