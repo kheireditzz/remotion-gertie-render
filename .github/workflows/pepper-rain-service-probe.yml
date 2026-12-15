@@ -1,0 +1,32 @@
+name: Probe stills pepper-rain-service
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: pepper-rain-service
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: pepper-rain-service
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,38,124,208,286,366,446,525,602,680,766,851,931,1009,1088,1168,1248,1326,1405,1485,1564,1644,1723,1801,1881,1960,2038,2124,2208,2285,2362,2446,2531,2611,2691,2771,2851,87,179,256,335,415,495,572"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pepper-rain-service-stills
+          path: |
+            pepper-rain-service/stills
+            pepper-rain-service/seq
+          retention-days: 3
