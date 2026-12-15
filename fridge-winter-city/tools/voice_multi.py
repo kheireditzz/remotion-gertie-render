@@ -22,10 +22,10 @@ import subprocess, json, os, sys, wave
 import numpy as np
 
 CAST = {
-    "hero":       ("voice/en_US-amy-medium.onnx", 0.90, 1.0, 1.05),
+    "hero":       ("voice/en_US-amy-medium.onnx", 0.68, 1.0, 1.05),
     "neighbor":   ("voice/en_US-joe-medium.onnx", 0.88, 1.12, 1.0),
     "boss":       ("voice/en_GB-alan-medium.onnx", 0.98, 0.88, 1.05),
-    "student":    ("voice/en_US-amy-medium.onnx", 0.86, 1.28, 1.0),
+    "student":    ("voice/en_US-amy-medium.onnx", 0.66, 1.28, 1.0),
     "seller":     ("voice/en_US-joe-medium.onnx", 0.86, 0.82, 1.0),
     "politician": ("voice/en_GB-alan-medium.onnx", 0.94, 1.08, 1.05),
 }
