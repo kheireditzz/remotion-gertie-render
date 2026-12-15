@@ -1,0 +1,48 @@
+name: QA wrong-key-doors final
+on:
+  workflow_dispatch:
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Install ffmpeg + python PIL
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          pip install -q pillow numpy
+      - uses: actions/download-artifact@v4
+        with:
+          name: wrong-key-doors-1080p
+          path: dl
+          run-id: 49516946085
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: QA ffprobe loudness freeze black luma frames
+        run: |
+          F=dl/wrong-key-doors-1080p-final-subbed.mp4
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate,channels,sample_rate -of default=noprint_wrappers=1 $F
+          ffmpeg -i $F -af ebur128 -f null - 2>&1 | grep -E "^\s+(I|Peak):" | tail -2
+          ffmpeg -i $F -vf "freezedetect=n=0.0005:d=0.4,blackdetect=d=0.05:pix_th=0.10" -an -f null - 2>&1 | grep -E "freeze_start|black_start" || echo "freeze/black bersih"
+          mkdir -p frames
+          ffmpeg -v error -y -i $F -vf fps=1 -q:v 6 frames/s%03d.jpg
+          python3 - <<'PY'
+          from PIL import Image
+          import glob,statistics,os
+          fs=sorted(glob.glob('frames/*.jpg')); lumas=[]
+          for f in fs:
+              im=Image.open(f).convert('L').resize((108,192)); px=list(im.getdata()); lumas.append(round(sum(px)/len(px),1))
+          jumps=[round(abs(lumas[i]-lumas[i-1]),1) for i in range(1,len(lumas))]
+          print('frames',len(fs),'luma median',statistics.median(lumas),'min',min(lumas),'max',max(lumas),'jump maks',max(jumps),'jump>40',sum(1 for j in jumps if j>40))
+          sel=fs[::8][:12]; cols=4; rows=3; tw,th=270,480
+          sheet=Image.new('RGB',(cols*tw,rows*th))
+          for i,f in enumerate(sel): sheet.paste(Image.open(f).convert('RGB').resize((tw,th)),((i%cols)*tw,(i//cols)*th))
+          sheet.save('final-contact.jpg',quality=85)
+          Image.open(fs[0]).save('final-hook.jpg',quality=88)
+          PY
+          ls -la final-contact.jpg final-hook.jpg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wrong-key-doors-qa
+          path: |
+            final-contact.jpg
+            final-hook.jpg
+          retention-days: 3
