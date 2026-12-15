@@ -1,4 +1,4 @@
-name: Probe stills campfire-smoke-animal-show
+name: Probe campfire-smoke-animal-show transisi luma
 on:
   workflow_dispatch:
 jobs:
@@ -10,23 +10,49 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Install playwright-core
+      - name: Install playwright-core + pillow
         working-directory: campfire-smoke-animal-show
         run: |
           npm init -y >/dev/null 2>&1 || true
           npm install --no-audit --no-fund playwright-core@1.49.1
-      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+          python3 -c "import PIL" 2>/dev/null || pip install -q pillow
+      - name: Render mid 36 shot + seq transisi bermasalah, hitung luma
         working-directory: campfire-smoke-animal-show
         run: |
           export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
           echo "CHROME=$CHROME"
-          timeout 1500 node render.mjs stills "0,42,124,202,281,360,448,536,615,694,772,851,929,1008,1090,1176,1263,1345,1423,1506,1588,1667,1745,1824,1903,1981,2064,2150,2232,2311,2393,2479,2561,2644,2726,2808,2895,94,172,251,329,408,506,585"
-          timeout 900 node render.mjs seq "0-10"
-          ls stills | wc -l; ls seq | wc -l
+          timeout 1500 node render.mjs stills "42,124,202,281,360,448,536,615,694,772,851,929,1008,1090,1176,1263,1345,1423,1506,1588,1667,1745,1824,1903,1981,2064,2150,2232,2311,2393,2479,2561,2644,2726,2808,2895,316-345,1622-1650,1780-1805,1858-1888,2102-2130"
+          ls stills | wc -l
+          python3 - <<'PY'
+          from PIL import Image
+          import os
+          def luma(p):
+              im = Image.open(p).convert('L').resize((135,240))
+              px = list(im.getdata()); return sum(px)/len(px)
+          frames = sorted(int(f[1:5]) for f in os.listdir('stills') if f.endswith('.jpg'))
+          vals = {f: luma(f'stills/f{f:04d}.jpg') for f in frames}
+          lines = []
+          for f in frames:
+              d = vals[f]-vals[f-1] if (f-1) in vals else 0
+              lines.append(f"f{f} luma={vals[f]:.1f} d={d:+.1f}")
+          mids=[42,124,202,281,360,448,536,615,694,772,851,929,1008,1090,1176,1263,1345,1423,1506,1588,1667,1745,1824,1903,1981,2064,2150,2232,2311,2393,2479,2561,2644,2726,2808,2895]
+          lines.append("MIDS " + " ".join(f"{m}:{vals[m]:.0f}" for m in mids))
+          worst = sorted(((abs(vals[f]-vals[f-1]), f, vals[f]-vals[f-1]) for f in frames if (f-1) in vals), reverse=True)[:12]
+          lines.append("WORST " + " ".join(f"f{f}:{d:+.1f}" for _,f,d in worst))
+          open('luma.txt','w').write("\n".join(lines)+"\n")
+          print("\n".join(lines))
+          sel=[f for f in frames if f not in mids and f%3==0]
+          cols=8; tw,th=135,240; rows=(len(sel)+cols-1)//cols
+          sheet=Image.new('RGB',(cols*tw,rows*th))
+          for i,f in enumerate(sel):
+              sheet.paste(Image.open(f'stills/f{f:04d}.jpg').resize((tw,th)),((i%cols)*tw,(i//cols)*th))
+          sheet.save('probe_contact.jpg',quality=72)
+          print('contact',sheet.size,len(sel))
+          PY
       - uses: actions/upload-artifact@v4
         with:
-          name: campfire-smoke-animal-show-stills
+          name: campfire-smoke-animal-show-probe-luma
           path: |
-            campfire-smoke-animal-show/stills
-            campfire-smoke-animal-show/seq
+            campfire-smoke-animal-show/luma.txt
+            campfire-smoke-animal-show/probe_contact.jpg
           retention-days: 3
