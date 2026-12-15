@@ -102,8 +102,8 @@ repl=[("shop(1.6, 'INSTANT GARDEN'","shop(1.6, 'STORY LIBRARY'"),
  ("paperProp(['SEEDS!', '1 YEAR']","paperProp(['STORY!', 'HEROES']")]
 for a,b in repl:
     assert a in main or b in main, a; main=main.replace(a,b)
-if "libraryScene" not in main:
-    start=main.index("    // ---------- INSTANT GARDEN"); end=main.index("// ---------- benda di tangan")
+if True:
+    start=main.index("    // ---------- LIVING STORY LIBRARY") if "LIVING STORY LIBRARY" in main else main.index("    // ---------- INSTANT GARDEN"); end=main.index("// ---------- benda di tangan")
     scene=open(f"{D}/library_scene.js").read(); main=main[:start]+scene+"\n"+main[end:]
     main=main.replace("  can: () => wateringCanProp(0.62), trowel: () => trowelProp(0.9),",
      "  book: () => closedBookProp(0.85, '#7a2e8e'),")

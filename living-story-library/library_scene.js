@@ -218,15 +218,15 @@
       const shelfL=reg(shelfProp(1.05,350+off),-3.6,-3.4,0.28,2.0);
       const shelfR=reg(shelfProp(1.05,360+off),3.7,-3.5,-0.28,2.0);
       const shelfC=reg(shelfProp(0.9,370+off),0.1,-5.2,0,1.8);
-      const bigBook=reg(openBookProp(1.35,'#7a2e8e'),1.55,0.9,-0.25,1.9,1.05);
-      const book2=reg(openBookProp(0.85,'#2e5aa8'),-2.9,1.7,0.5,1.25,0.8);
-      const book3=reg(openBookProp(0.8,'#b8282b'),3.3,2.0,-0.55,1.2,0.8);
-      const knight=reg(beanFigure({body:'#c9d1da',trim:'#b8282b',hat:'knight'}),0.55,1.15,0.35,0.75);
-      const pirate=reg(beanFigure({body:'#8e2e2e',trim:'#24222a',hat:'pirate'}),-2.15,2.35,0.55,0.7);
-      const astro=reg(beanFigure({body:'#f2f4f6',trim:'#2e5aa8',hat:'astro'}),3.0,0.7,-0.4,0.7,0.55);
-      const dragon=reg(dragonProp(0.92),-1.5,-1.7,0.5,1.9);
-      const ship=reg(pirateShipProp(0.82),-3.1,-0.6,0.65,2.0,0.15);
-      const rocket=reg(rocketProp(0.95),4.15,-1.5,-0.3,0.95,0.75);
+      const bigBook=reg(openBookProp(0.9,'#7a2e8e'),2.05,-0.55,-0.25,1.3,0.72);
+      const book2=reg(openBookProp(0.7,'#2e5aa8'),-3.0,0.4,0.5,1.0,0.62);
+      const book3=reg(openBookProp(0.65,'#b8282b'),3.6,0.7,-0.55,0.95,0.62);
+      const knight=reg(beanFigure({body:'#c9d1da',trim:'#b8282b',hat:'knight'}),1.85,-1.15,0.35,0.6); knight.scale.setScalar(0.78);
+      const pirate=reg(beanFigure({body:'#8e2e2e',trim:'#24222a',hat:'pirate'}),-2.7,-0.5,0.55,0.55); pirate.scale.setScalar(0.78);
+      const astro=reg(beanFigure({body:'#f2f4f6',trim:'#2e5aa8',hat:'astro'}),3.25,-1.5,-0.4,0.55,0.55); astro.scale.setScalar(0.78);
+      const dragon=reg(dragonProp(1.02),-2.35,-2.35,0.5,1.9);
+      const ship=reg(pirateShipProp(0.68),-3.55,-2.9,0.65,1.7,0.15);
+      const rocket=reg(rocketProp(0.85),4.35,-2.9,-0.3,0.85,0.75);
       const lamp=reg(lampProp(1.1),-4.3,2.3,0.4,0.55);
       const lamp2=reg(lampProp(0.95),4.5,2.6,-0.4,0.5);
       const ladder=reg(ladderProp(1.0),-2.2,-2.9,0.3,0.7);
@@ -239,7 +239,7 @@
           bk.position.set(x+sx+(r()-0.5)*0.12,sy,z+sz+(r()-0.5)*0.12); bk.rotation.y=(r()-0.5)*0.7; bk.rotation.x=-Math.PI/2; bk.rotation.z=(r()-0.5)*0.4;
           stacks.add(bk); sy+=0.14;}
       }
-      const table=grp(g,x-0.4,0,z+3.35);
+      const table=grp(g,x-0.9,0,z+2.55); table.scale.setScalar(0.85);
       add(tbox(2.6,0.14,1.15,1.4),pbr({color:'#7a5230',roughness:0.75,envMapIntensity:0.5}),0,0.82,0,table);
       for(const[lx,lz]of[[-1.15,-0.45],[1.15,-0.45],[-1.15,0.45],[1.15,0.45]])
         add(box(0.13,0.82,0.13),M.woodD,lx,0.41,lz,table);
@@ -291,15 +291,15 @@
         rocket.userData.flame.scale.y=0.8+0.35*Math.sin(f*0.3+off);
         for(const bk of[bigBook,book2,book3,tableBook]){
           bk.userData.pages.forEach(({flip,s},i)=>{
-            flip.rotation.z=s*(magic||crazy?Math.max(0,Math.sin(f*0.045+off+i*2.1))*0.85:0.12+Math.sin(f*0.03+off)*0.05);
+            flip.rotation.z=s*(magic||crazy?Math.max(0,Math.sin(f*0.045+off+i*2.1))*0.45:0.08+Math.sin(f*0.03+off)*0.04);
           });
           bk.userData.glow.material.opacity=magic||crazy?0.3+0.14*Math.sin(f*0.12+off):0.12;
         }
-        bigBook.position.y=1.05+bob;
+        bigBook.position.y=0.72+bob;
         bigBook.rotation.y=-0.25+Math.sin(f*0.04+off)*0.07;
         // buku pertama menutup sendiri di twist akhir (fine/wings)
         const closing=['fine','wings','fly'].includes(W2.shot)?0.55:0;
-        bigBook.scale.setScalar(1.35*(1-closing*0.25));
+        bigBook.scale.setScalar(0.9*(1-closing*0.25));
         bigBook.rotation.z=closing*Math.sin(f*0.05)*0.06;
         globe.userData.ball.rotation.y=f*0.012+off;
         pageMeshes.forEach(({pg,a,rad,h,sp})=>{
