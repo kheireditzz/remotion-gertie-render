@@ -924,7 +924,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         if(i%3===0)add(cyl(0.055,0.055,0.34,8),toon({color:'#7a4a22'}),rx2+0.08,1.35,rz,g,{cast:false});}
       for(let i=0;i<12;i++){const pad=add(cyl(0.32+rr()*0.25,0.32+rr()*0.25,0.035,18),toon({color:i%2?'#4f9a5c':'#67b86a'}),x-6.5+rr()*13,0.07,z-2.6-rr()*5,g,{cast:false});
         pad.scale.z=0.78;if(i%4===0)add(sph(0.11,12,9),pbr({color:'#f6a8c8',roughness:0.45}),pad.position.x,0.16,pad.position.z,g,{cast:false});}
-      for(let i=0;i<10;i++)rock(g,x-6.8+i*1.5+(rr()-0.5)*0.5,z-1.85-(i%2)*0.35,0.55+rr()*0.6);
+      for(let i=0;i<10;i++)rock(g,x-6.8+i*1.5+(rr()-0.5)*0.5,z-2.15-(i%2)*0.35,0.28+rr()*0.3);
       for(let i=0;i<4;i++){const crate=add(tbox(0.72,0.55,0.72,1),M.wood,x-5.8+i*0.82,0.40,z+1.95,g);crate.rotation.y=i*0.3;}
       for(let i=0;i<3;i++){add(cyl(0.34,0.38,0.85,16),pbr({color:['#159a8c','#e8762b','#2e5aa8'][i],roughness:0.45,metalness:0.2}),x+5.4+i*0.8,0.55,z+1.8,g);}
       const ring=add(new THREE.TorusGeometry(0.42,0.14,12,24),toon({color:'#ffffff'}),x+2.75,1.05,z-1.55,g);
@@ -978,20 +978,20 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
           const jx=Math.sin(f*0.35+i*2.39)*0.045, jy=Math.cos(f*0.42+i*1.71)*0.045;
           let px,py,pz=z-1.15;
           if(heart){const t=i/54*Math.PI*2;
-            px=x+0.55+16*Math.pow(Math.sin(t),3)*0.085;
-            py=3.55+(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*0.085;
+            px=x+0.45+16*Math.pow(Math.sin(t),3)*0.072;
+            py=2.95+(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*0.072;
           } else if(wild){const lane=i%3, k=Math.floor(i/3)/18;
-            const dirs=[[1,0.45],[-1,0.55],[0.25,1]], org=[[-3.4,2.5],[3.4,2.3],[-0.4,2.1]];
-            px=x+org[lane][0]+dirs[lane][0]*k*4.6; py=org[lane][1]+dirs[lane][1]*k*2.0;
+            const dirs=[[1,0.35],[-1,0.42],[0.25,0.8]], org=[[-3.4,2.2],[3.4,2.05],[-0.4,1.95]];
+            px=x+org[lane][0]+dirs[lane][0]*k*4.6; py=org[lane][1]+dirs[lane][1]*k*1.7;
             if(k>0.82){const h=(k-0.82)/0.18;px-=dirs[lane][1]*(h-0.5)*0.9;py+=dirs[lane][0]*(h-0.5)*0.9;}
           } else {const k=i/54;
-            if(k<0.62){px=x-1.35+k*4.4;py=2.85+k*1.15;}
+            if(k<0.62){px=x-1.35+k*4.4;py=2.42+k*0.95;}
             else{const h=(k-0.62)/0.38,side=i%2?1:-1;
-              px=x+1.38+h*1.05;py=3.56+side*(0.62-h*0.62)+h*0.28;}
+              px=x+1.38+h*1.05;py=3.01+side*(0.55-h*0.55)+h*0.24;}
           }
           d.position.set(px+jx,py+jy,pz+Math.sin(i*3.1)*0.18);
           d.material.color.set('#ffe98a');d.visible=true;
-          const tw=0.8+0.55*Math.abs(Math.sin(f*0.28+i*1.37));d.scale.setScalar(tw);});
+          const tw=0.55+0.35*Math.abs(Math.sin(f*0.28+i*1.37));d.scale.setScalar(tw);});
         crowns.forEach((cr)=>{cr.visible=false;});});}
     lakeScene('street',['hook','hook2','twist','because','hats','milo','tiny','library','library2','broke','idea','callback','cta'],0,0.55,{off:0});
     lakeScene('school',['school','school2'],0.3,0.2,{off:1});
