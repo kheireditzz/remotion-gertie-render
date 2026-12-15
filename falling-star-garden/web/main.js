@@ -194,7 +194,7 @@ function camPose(s,k){const push=.10*k;const pos=lerp3(s.cam,s.look,push*.55);
  const ang=(k-.5)*.10;const dx=pos[0]-s.look[0],dz=pos[2]-s.look[2];
  const ca=Math.cos(ang),sa=Math.sin(ang);
  return {pos:[s.look[0]+dx*ca-dz*sa,pos[1]+Math.sin(k*3.14)*.22,s.look[2]+dx*sa+dz*ca],look:s.look};}
-const SHOT_EXP=[1.02, 0.9, 0.78, 0.95, 1.0, 0.87, 0.99, 0.92, 0.93, 1.05, 0.9, 0.85, 0.92, 0.83, 0.95, 0.82, 1.15, 1.18, 0.88, 1.06, 1.18, 1.03, 1.0, 0.84, 0.89, 0.92, 0.9, 0.98, 0.88, 0.96, 0.78, 0.94, 1.18, 1.18, 0.9, 0.94];
+const SHOT_EXP=[0.979, 0.864, 0.749, 0.912, 0.96, 0.835, 0.95, 0.883, 0.65, 1.008, 0.864, 0.816, 0.883, 0.797, 0.912, 0.6, 1.25, 0.98, 0.845, 1.018, 1.133, 0.989, 0.96, 0.806, 0.854, 0.883, 0.864, 0.941, 0.845, 0.922, 0.749, 0.902, 1.133, 1.133, 0.864, 0.902];
 window.renderFrame=(f)=>{
  const t=Math.min(f/30,DUR-.001);const s=shotAt(t);const idx=SHOTS.indexOf(s);
  const k=clamp((t-s.a)/Math.max(.01,s.b-s.a));
