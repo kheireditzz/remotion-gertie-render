@@ -1,0 +1,32 @@
+name: Probe stills dancing-laundry-service
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: dancing-laundry-service
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: dancing-laundry-service
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,38,116,195,274,352,431,509,599,689,773,857,935,1019,1103,1181,1265,1349,1433,1522,1605,1684,1768,1856,1945,2029,2108,2186,2265,2344,2422,2506,2590,2668,2747,2825,2904,86,165,243,322,401,479,558"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dancing-laundry-service-stills
+          path: |
+            dancing-laundry-service/stills
+            dancing-laundry-service/seq
+          retention-days: 3
