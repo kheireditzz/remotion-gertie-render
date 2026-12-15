@@ -1,0 +1,30 @@
+name: Compress wrong-key-doors CRF26
+on:
+  workflow_dispatch:
+jobs:
+  compress:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Install ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+      - uses: actions/download-artifact@v4
+        with:
+          name: wrong-key-doors-1080p
+          path: dl
+          run-id: 49516946085
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Compress + QA log
+        run: |
+          ls -la dl
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate,channels -of default=noprint_wrappers=1 dl/wrong-key-doors-1080p-final-subbed.mp4
+          ffmpeg -i dl/wrong-key-doors-1080p-final-subbed.mp4 -af ebur128 -f null - 2>&1 | grep -E "^\s+I:" | tail -1
+          ffmpeg -i dl/wrong-key-doors-1080p-final-subbed.mp4 -vf "freezedetect=n=0.0005:d=0.4,blackdetect=d=0.05:pix_th=0.10" -an -f null - 2>&1 | grep -E "freeze_start|black_start" || echo "freeze/black bersih"
+          ffmpeg -v error -y -i dl/wrong-key-doors-1080p-final-subbed.mp4 -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p -c:a copy -movflags +faststart wrong-key-doors-1080p-final-subbed.mp4
+          ls -la wrong-key-doors-1080p-final-subbed.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wrong-key-doors-1080p-crf26
+          path: wrong-key-doors-1080p-final-subbed.mp4
+          retention-days: 3
