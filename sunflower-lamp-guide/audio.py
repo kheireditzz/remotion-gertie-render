@@ -50,7 +50,6 @@ def engine(dur=1.1):
     w = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.32 + np.sin(2 * np.pi * np.cumsum(f * 2) / SR) * 0.18
     return (w * np.minimum(1, t / 0.06) * np.exp(-np.maximum(0, t - dur + 0.3) / 0.18)).astype(np.float32)
 def buzz(): return tone(120, 120, 0.7, 0.16, kind="square", decay=0.5)
-def pop(): return noise(0.9, 0.42, lp=0.5, decay=0.55)
 def ding_low(): return mix_sigs(noise(0.45, 0.6, lp=0.45, decay=0.28, sweep=-0.3), tone(520, 140, 0.3, 0.35, decay=0.12))
 def boom(): return mix_sigs(noise(0.85, 0.55, lp=0.05, decay=0.5, sweep=0.75), tone(300, 900, 0.7, 0.16, decay=0.4))
 def catch(): return mix_sigs(knock(), ding(1244))
