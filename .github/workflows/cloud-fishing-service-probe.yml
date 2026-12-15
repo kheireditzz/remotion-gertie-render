@@ -1,0 +1,32 @@
+name: Probe stills cloud-fishing-service
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: cloud-fishing-service
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: cloud-fishing-service
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,38,120,202,285,371,453,532,614,697,779,861,940,1018,1101,1183,1266,1348,1430,1516,1599,1677,1760,1846,1928,2007,2089,2171,2250,2332,2418,2505,2587,2665,2744,2823,2905,86,172,251,337,423,502,580"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cloud-fishing-service-stills
+          path: |
+            cloud-fishing-service/stills
+            cloud-fishing-service/seq
+          retention-days: 3
