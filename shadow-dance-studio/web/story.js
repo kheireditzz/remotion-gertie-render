@@ -47,8 +47,8 @@ export const SHOTS = [
   SH('rich2',53.19,55.61,'clinic','clinic',[0.5, 1.4, 0],{r:[4.8, 4.1],ang:[15, -7],h:[1.75, 1.6],fov:[43, 41]},{dof:7}),
   SH('lonely',55.61,58.53,'mansion','night',[0, 1.35, 0.4],{r:[8.6, 7.4],ang:[20, -12],h:[2.8, 2.1],fov:[46, 44]},{dof:4}),
   SH('market2',58.53,60.69,'market','night',[0.3, 1.4, 0],{r:[4.6, 3.8],ang:[18, -6],h:[1.7, 1.85],fov:[43, 40]},{dof:8}),
-  SH('hats',60.69,63.10,'street','night',[0, 1.4, 0.3],{r:[9.6, 8.4],ang:[-26, 14],h:[3.0, 2.3],fov:[47, 45]},{dof:3}),
-  SH('broke',63.10,65.25,'street','night',[0, 1.25, 0.6],{r:[7.6, 6.5],ang:[24, -12],h:[2.7, 2.0],fov:[46, 44]},{dof:4}),
+  SH('hats',60.69,63.10,'street','night',[0, 1.4, 0.3],{r:[9.6, 8.4],ang:[-26, 14],h:[3.0, 2.3],fov:[47, 45]},{dof:3,exp:0.88}),
+  SH('broke',63.10,65.25,'street','night',[0, 1.25, 0.6],{r:[7.6, 6.5],ang:[24, -12],h:[2.7, 2.0],fov:[46, 44]},{dof:4,exp:0.90}),
   SH('library',65.25,68.18,'office','indoor',[0, 1.4, 0.2],{r:[6.6, 5.6],ang:[-20, 10],h:[2.2, 1.8],fov:[45, 43]},{dof:5}),
   SH('school3',68.18,70.34,'school','indoor',[0.1, 1.4, 0.5],{r:[5.0, 4.2],ang:[18, -9],h:[1.8, 1.65],fov:[43, 41]},{dof:7}),
   SH('tiny',70.34,72.75,'street','golden',[-0.2, 1.5, 0.5],{r:[3.3, 2.75],ang:[12, -5],h:[1.7, 1.62],fov:[44, 37]},{dof:10}),
@@ -117,7 +117,9 @@ export const camAt = (f) => {
       // selatan, turun di sisi terbuka set tujuan. Kuadratik lama menurun diagonal
       // menembus atap/dinding interior (dip luma 43 @f1613).
       const topY = Math.max(p.pos[1], c.pos[1]) + lift * 0.72;
-      const p1 = [p.pos[0], topY, p.pos[2] + 9], p2 = [c.pos[0], topY, c.pos[2] + 9];
+      // koridor digeser keluar dari pusat kota: pendekatan tidak menyapu atap set tetangga
+      const out = (x) => Math.abs(x) < 3 ? 0 : Math.sign(x) * 6;
+      const p1 = [p.pos[0] + out(p.pos[0]), topY, p.pos[2] + 9], p2 = [c.pos[0] + out(c.pos[0]), topY, c.pos[2] + 9];
       pos = [0, 1, 2].map((j) => u*u*u*p.pos[j] + 3*u*u*t*p1[j] + 3*u*t*t*p2[j] + t*t*t*c.pos[j]);
     } else {
       const ctrl = [(p.pos[0] + c.pos[0]) / 2, Math.max(p.pos[1], c.pos[1]) + lift,
