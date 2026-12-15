@@ -14,11 +14,11 @@ const talkAt = (who, f) => { const t = f / FPS;
   return 0; };
 const blinkAt = (f, seed) => { const per = 41 + (seed * 17) % 29, ph = (f + seed * 13) % per; return ph < 3 ? 1 : 0; };
 export const LIGHTS = {
-  day:    { az: 135, el: 48, sky: '#c4d6f2', ground: '#8a8262', hemi: 0.98, sun: '#fff1dc', sunI: 2.2, fog: '#cadcf0', fogNear: 0.32, fogFar: 420, skyTop: '#3f80d4', skyHor: '#c3daf2', sat: 1.1, vig: 0.27, shadowExt: 15, rimI: 1.15, bounceI: 0.4 },
-  golden: { az: 25, el: 20, sky: '#b8a8d8', ground: '#7a5c48', hemi: 0.92, sun: '#ffb46c', sunI: 2.45, fog: '#f0c49c', fogNear: 0.32, fogFar: 400, skyTop: '#6f7fc0', skyHor: '#ffc98e', sunDisc: '#fff0c8', sunSize: 0.0035, sat: 1.12, vig: 0.3, shadowExt: 15, rimI: 1.25, bounceI: 0.45 },
-  indoor: { az: 120, el: 55, sky: '#ffe6c4', ground: '#8a6a4e', hemi: 1.02, sun: '#ffe2b8', sunI: 1.95, fog: '#e8d8bc', fogNear: 0.32, fogFar: 220, skyTop: '#8a6a4e', skyHor: '#e8d0a8', sat: 1.08, vig: 0.32, shadowExt: 11, rimI: 0.95, bounceI: 0.55 },
-  clinic: { az: 120, el: 55, sky: '#e8f4ff', ground: '#9ab8c8', hemi: 1.08, sun: '#ffffff', sunI: 1.9, fog: '#dceef8', fogNear: 0.32, fogFar: 220, skyTop: '#7ab8d8', skyHor: '#e8f4fa', sat: 1.08, vig: 0.26, shadowExt: 11, rimI: 1.0, bounceI: 0.5 },
-  night:  { az: 200, el: 38, sky: '#93a5dd', ground: '#5d5478', hemi: 1.72, sun: '#d8e4ff', sunI: 2.65, fog: '#4c5890', fogNear: 0.32, fogFar: 300, skyTop: '#2c3870', skyHor: '#7a7ab8', sat: 1.14, vig: 0.3, shadowExt: 14, rimI: 1.3, rim: '#ff9ad5', bounceI: 0.35, bounce: '#ff8a5c' },
+  day:    { az: 135, el: 48, sky: '#c4d6f2', ground: '#8a8262', hemi: 0.98, sun: '#fff1dc', sunI: 2.2, fog: '#cadcf0', fogNear: 0.32, fogFar: 420, skyTop: '#3f80d4', skyHor: '#c3daf2', sat: 1.1, vig: 0.27, shadowExt: 15, rimI: 1.15, bounceI: 0.4, exp: 1.0 },
+  golden: { az: 25, el: 20, sky: '#b8a8d8', ground: '#7a5c48', hemi: 0.92, sun: '#ffb46c', sunI: 2.45, fog: '#f0c49c', fogNear: 0.32, fogFar: 400, skyTop: '#6f7fc0', skyHor: '#ffc98e', sunDisc: '#fff0c8', sunSize: 0.0035, sat: 1.12, vig: 0.3, shadowExt: 15, rimI: 1.25, bounceI: 0.45, exp: 1.0 },
+  indoor: { az: 120, el: 55, sky: '#ffe6c4', ground: '#8a6a4e', hemi: 1.02, sun: '#ffe2b8', sunI: 1.95, fog: '#e8d8bc', fogNear: 0.32, fogFar: 220, skyTop: '#8a6a4e', skyHor: '#e8d0a8', sat: 1.08, vig: 0.32, shadowExt: 11, rimI: 0.95, bounceI: 0.55, exp: 0.95 },
+  clinic: { az: 120, el: 55, sky: '#d8ecfa', ground: '#8aa8bc', hemi: 0.95, sun: '#ffffff', sunI: 1.7, fog: '#dceef8', fogNear: 0.32, fogFar: 220, skyTop: '#7ab8d8', skyHor: '#e8f4fa', sat: 1.08, vig: 0.26, shadowExt: 11, rimI: 1.0, bounceI: 0.5, exp: 0.80 },
+  night:  { az: 200, el: 38, sky: '#93a5dd', ground: '#5d5478', hemi: 1.72, sun: '#d8e4ff', sunI: 2.65, fog: '#4c5890', fogNear: 0.32, fogFar: 300, skyTop: '#2c3870', skyHor: '#7a7ab8', sat: 1.14, vig: 0.3, shadowExt: 14, rimI: 1.3, rim: '#ff9ad5', bounceI: 0.35, bounce: '#ff8a5c', exp: 1.0 },
 };
 export const lightFor = (S) => ({ ...LIGHTS[S.light] });
 const SH = (id, a, b, set, light, focus, cam, extra = {}) => ({ id, a: Math.round(a * FPS), b: Math.round(b * FPS) - 1, set, light, focus, cam, ...extra });
@@ -53,7 +53,7 @@ export const SHOTS = [
   SH('school3',68.18,70.34,'school','indoor',[0.1, 1.4, 0.5],{r:[5.0, 4.2],ang:[18, -9],h:[1.8, 1.65],fov:[43, 41]},{dof:7}),
   SH('tiny',70.34,72.75,'street','golden',[-0.2, 1.5, 0.5],{r:[3.3, 2.75],ang:[12, -5],h:[1.7, 1.62],fov:[44, 37]},{dof:10}),
   SH('idea2',72.75,75.17,'street','golden',[-0.2, 1.45, 0.5],{r:[4.6, 3.9],ang:[16, -8],h:[1.75, 1.95],fov:[43, 40]},{dof:8}),
-  SH('wings',75.17,77.83,'clinic','night',[0, 2.0, 0],{r:[6.8, 8.6],ang:[-18, 10],h:[2.2, 4.0],fov:[44, 47]},{dof:5}),
+  SH('wings',75.17,77.83,'clinic','night',[0, 2.0, 0],{r:[6.8, 8.6],ang:[-18, 10],h:[2.2, 4.0],fov:[44, 47]},{dof:5,exp:0.84}),
   SH('fly',77.83,80.75,'street','golden',[0, 1.4, 0.5],{r:[7.2, 5.8],ang:[-24, 16],h:[3.0, 2.2],fov:[46, 48]},{dof:3}),
   SH('callback',80.75,82.65,'street','golden',[0, 1.8, 0.6],{r:[6.2, 4.6],ang:[-14, 8],h:[3.4, 2.2],fov:[45, 42]},{dof:6}),
   SH('laugh',82.65,85.57,'street','golden',[0, 1.45, 0.6],{r:[5.6, 4.6],ang:[18, -10],h:[2.2, 1.8],fov:[45, 42]},{dof:5}),
@@ -61,6 +61,29 @@ export const SHOTS = [
   SH('cta',88.49,90.87,'street','day',[0, 1.45, 0.7],{r:[4.4, 3.7],ang:[12, -9],h:[1.9, 1.65],fov:[43, 41]},{dof:8}),
 ];
 export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
+// REPAIR 317: cahaya di-blend sepanjang jendela flight kamera (dulu ganti instan di
+// batas shot -> jump luma 49,9 siang->malam). Semua field numerik + warna hex di-lerp.
+const _hex = (h) => { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+const _mixHex = (a, b, t) => { const A = _hex(a), B = _hex(b);
+  return '#' + A.map((v, i) => Math.round(lerp(v, B[i], t)).toString(16).padStart(2, '0')).join(''); };
+const _lightOf = (S) => ({ ...LIGHTS[S.light], exp: S.exp ?? LIGHTS[S.light].exp ?? 1,
+  rim: LIGHTS[S.light].rim || '#cfe4ff', bounce: LIGHTS[S.light].bounce || '#ffd9b0',
+  sunDisc: LIGHTS[S.light].sunDisc || '#000000', sunSize: LIGHTS[S.light].sunSize || 0,
+  gain: LIGHTS[S.light].gain || '#ffffff', lift: LIGHTS[S.light].lift || '#000000' });
+export const lightAt = (f) => {
+  for (let i = 0; i < SHOTS.length - 1; i++) {
+    const b = SHOTS[i].b, T0 = b - 10, T1 = b + 26;
+    if (f < T0 || f > T1) continue;
+    const A = _lightOf(SHOTS[i]), B = _lightOf(SHOTS[i + 1]);
+    if (SHOTS[i].light === SHOTS[i + 1].light && A.exp === B.exp) return A;
+    const t = smooth((f - T0) / (T1 - T0)), out = {};
+    for (const k of Object.keys(B)) out[k] = typeof B[k] === 'number' ? lerp(A[k] ?? B[k], B[k], t)
+      : (typeof B[k] === 'string' && B[k][0] === '#') ? _mixHex(A[k] || B[k], B[k], t) : B[k];
+    return out;
+  }
+  return _lightOf(shotAt(f));
+};
+
 const focusOf = (S) => [SETPOS[S.set][0] + S.focus[0], S.focus[1], SETPOS[S.set][1] + S.focus[2]];
 function camRaw(S, f) {
   const t = smooth(clamp((f - S.a) / Math.max(1, S.b - S.a)));
@@ -84,8 +107,12 @@ export const camAt = (f) => {
     const dist = Math.hypot(c.pos[0] - p.pos[0], c.pos[2] - p.pos[2]);
     if (dist < 0.01) break;
     const t = smooth((f - T0) / (T1 - T0)), u = 1 - t;
-    const ctrl = [(p.pos[0] + c.pos[0]) / 2, Math.max(p.pos[1], c.pos[1]) + 2.2 + dist * 0.30,
-                  Math.max(p.pos[2], c.pos[2]) + 4.5];
+    // REPAIR 317: antar-set ctrl lebih tinggi + lebih selatan (sisi terbuka) supaya
+    // jalur tidak menembus atap/dinding cityRow & kanopi pohon set perantara
+    // (dulu idea2->wings menembus dinding ungu clinicout ~88,5 dtk).
+    const lift = dist > 8 ? 3.2 + dist * 0.56 : 2.2 + dist * 0.30;
+    const ctrl = [(p.pos[0] + c.pos[0]) / 2, Math.max(p.pos[1], c.pos[1]) + lift,
+                  Math.max(p.pos[2], c.pos[2]) + (dist > 8 ? 7.5 : 4.5)];
     const pos = [0, 1, 2].map((j) => u * u * p.pos[j] + 2 * u * t * ctrl[j] + t * t * c.pos[j]);
     const midLook = [(p.look[0] + c.look[0]) / 2, 1.1, (p.look[2] + c.look[2]) / 2];
     const look = [0, 1, 2].map((j) => u * u * p.look[j] + 2 * u * t * midLook[j] + t * t * c.look[j]);
