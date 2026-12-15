@@ -20,6 +20,7 @@ jobs:
         run: |
           set -eux
           ls -lh input
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           IN=$(find input -name '*.mp4' | head -n 1)
           test -n "$IN"
           ffmpeg -version | head -n 1
