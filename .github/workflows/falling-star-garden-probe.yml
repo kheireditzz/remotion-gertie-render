@@ -1,4 +1,4 @@
-name: Probe stills falling-star-garden
+name: Probe falling-star-garden luma+thumb
 on: {workflow_dispatch: {}}
 jobs:
   probe:
@@ -8,34 +8,53 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: '24'}
-      - name: Audio Piper + stills + luma
+      - name: Render still per detik + transisi + thumbnail
         working-directory: falling-star-garden
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          pip install -q piper-tts pillow
-          python3 make_audio.py
           npm init -y >/dev/null 2>&1 || true
           npm install --no-audit --no-fund playwright-core@1.49.1
+          pip install -q pillow
           export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
-          FRAMES=$(python3 -c "import json; s=json.load(open('shots.json')); print(','.join(str(int((x['a']+x['b'])/2*30)) for x in s))")
-          echo "frames $FRAMES"
-          timeout 1500 node render.mjs stills "$FRAMES"
-          timeout 600 node render.mjs seq "0-10"
+          FRAMES=$(python3 -c "print(','.join(str(f) for f in list(range(0,3079,30))+[915,945,975,1365,1395,1425,1935,1965,1995,1996,2025]))")
+          timeout 1500 node render.mjs probe "$FRAMES" 1 0.85
+          node render_thumb.mjs
           python3 - << 'EOF'
-          from PIL import Image
-          import os, statistics
-          lumas=[]
-          for fn in sorted(os.listdir('stills')):
-              im=Image.open('stills/'+fn).convert('L').resize((135,240))
-              px=list(im.getdata()); l=sum(px)/len(px); lumas.append(l); print(fn, round(l,1))
-          print('LUMA median',round(statistics.median(lumas),1),'min',round(min(lumas),1),'max',round(max(lumas),1))
-          print('JUMP max',round(max(abs(b-a) for a,b in zip(lumas,lumas[1:])),1))
+          from PIL import Image, ImageDraw
+          import glob, statistics, os
+          ls=[]
+          for sec in range(103):
+              fn=f'probe/f{sec*30:04d}.jpg'
+              im=Image.open(fn).convert('L').resize((135,240)); px=list(im.getdata()); ls.append(sum(px)/len(px))
+          jumps=[(round(abs(b-a),1),i+1) for i,(a,b) in enumerate(zip(ls,ls[1:]))]
+          print('LUMA median',round(statistics.median(ls),1),'min',round(min(ls),1),'max',round(max(ls),1))
+          print('LUMA/dtk',[round(x) for x in ls])
+          print('JUMP max',max(jumps),'JUMP>40',[j for j in jumps if j[0]>40])
+          print('JUMP transisi 31/46/65/66',[jumps[i-1] for i in (31,46,65,66)])
+          with open('luma.txt','w') as f:
+              f.write(f"median {statistics.median(ls):.1f} min {min(ls):.1f} max {max(ls):.1f}\n")
+              f.write('luma '+str([round(x) for x in ls])+'\n')
+              f.write('jumps>40 '+str([j for j in jumps if j[0]>40])+'\n')
+          # contact sheet per detik
+          cols,tw,th=9,180,320; rows=(103+cols-1)//cols
+          sheet=Image.new('RGB',(cols*tw,rows*(th+22)),(20,20,30)); d=ImageDraw.Draw(sheet)
+          for i in range(103):
+              im=Image.open(f'probe/f{i*30:04d}.jpg').resize((tw,th))
+              x,y=(i%cols)*tw,(i//cols)*(th+22); sheet.paste(im,(x,y+22)); d.text((x+6,y+4),f'{i}s L{ls[i]:.0f}',fill=(255,255,120))
+          sheet.save('probe-contact.jpg',quality=82)
+          # strip transisi
+          names=[915,945,975,1365,1395,1425,1935,1965,1995,2025]
+          strip=Image.new('RGB',(len(names)*216,384+22),(20,20,30)); d=ImageDraw.Draw(strip)
+          for i,fr in enumerate(names):
+              im=Image.open(f'probe/f{fr:04d}.jpg').resize((216,384)); strip.paste(im,(i*216,22)); d.text((i*216+6,4),f'f{fr} {fr/30:.1f}s',fill=(255,255,120))
+          strip.save('probe-transitions.jpg',quality=85)
+          print('probe artifacts ok')
           EOF
-          ffprobe -v error -show_entries format=duration -of csv=p=0 mix_raw.flac
       - uses: actions/upload-artifact@v4
         with:
-          name: falling-star-garden-stills
+          name: falling-star-garden-probe
           path: |
-            falling-star-garden/stills
-            falling-star-garden/seq
-          retention-days: 2
+            falling-star-garden/probe-contact.jpg
+            falling-star-garden/probe-transitions.jpg
+            falling-star-garden/video-355-falling-star-garden-thumbnail.jpg
+            falling-star-garden/luma.txt
+          retention-days: 3
