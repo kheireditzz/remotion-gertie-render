@@ -5,7 +5,7 @@ env:
   SLUG: umbrella-rain-rental
   TOTAL: 3108
   PER: 192
-  NCHUNK: 16
+  NCHUNK: 17
 jobs:
   render:
     name: Render chunk ${{ matrix.chunk }}
@@ -13,7 +13,7 @@ jobs:
     timeout-minutes: 90
     strategy:
       matrix:
-        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
       fail-fast: false
     steps:
       - uses: actions/checkout@v4

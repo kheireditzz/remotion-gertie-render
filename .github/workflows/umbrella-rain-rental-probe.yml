@@ -20,9 +20,9 @@ jobs:
         run: |
           export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
           echo "CHROME=$CHROME"
-          timeout 1500 node render.mjs stills "0,37,225,400,664,928,1188,1453,1712,1968,2223,2479,2734,2981,3061"
+          timeout 1500 node render.mjs stills "0,372,553,801,1253,1584,1858,1924,2093,2266,2623,2650,3100"
           timeout 900 node render.mjs seq "0-76"
-          timeout 900 node render.mjs seq2 "2607-2645"
+          timeout 900 node render.mjs seq2 "2597-2660"
       - uses: actions/upload-artifact@v4
         with:
           name: umbrella-rain-rental-stills

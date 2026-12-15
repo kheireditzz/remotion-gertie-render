@@ -21,6 +21,24 @@ export const LIGHTS = {
   night:  { az: 200, el: 38, sky: '#7a8ac8', ground: '#4c4460', hemi: 1.38, sun: '#c8d8ff', sunI: 2.25, fog: '#3a4470', fogNear: 0.32, fogFar: 300, skyTop: '#1c2450', skyHor: '#5a5a94', sat: 1.14, vig: 0.3, shadowExt: 14, rimI: 1.3, rim: '#ff9ad5', bounceI: 0.35, bounce: '#ff8a5c' },
 };
 export const lightFor = (S) => ({ ...LIGHTS[S.light] });
+const hexRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const mixHex = (a, b, t) => '#' + hexRgb(a).map((v, i) => Math.round(lerp(v, hexRgb(b)[i], t)).toString(16).padStart(2, '0')).join('');
+export const lightAt = (f) => {
+  for (let i = 0; i < SHOTS.length - 1; i++) {
+    const b = SHOTS[i].b, T0 = b - 10, T1 = b + 26;
+    if (f < T0 || f > T1) continue;
+    const A = LIGHTS[SHOTS[i].light], B = LIGHTS[SHOTS[i + 1].light];
+    if (A === B) return { ...A };
+    const t = smooth((f - T0) / (T1 - T0)), out = { ...B };
+    for (const k of Object.keys(B)) {
+      if (typeof B[k] === 'number' && typeof A[k] === 'number') out[k] = lerp(A[k], B[k], t);
+      else if (typeof B[k] === 'string' && B[k][0] === '#' && typeof A[k] === 'string') out[k] = mixHex(A[k], B[k], t);
+    }
+    if (t < 0.5 && A.sunDisc) { out.sunDisc = A.sunDisc; out.sunSize = A.sunSize; }
+    return out;
+  }
+  return lightFor(shotAt(f));
+};
 const SH = (id, a, b, set, light, focus, cam, extra = {}) => ({ id, a: Math.round(a * FPS), b: Math.round(b * FPS) - 1, set, light, focus, cam, ...extra });
 export const SHOTS = [
   SH('hook',0.00,2.54,'street','day',[0, 1.3, 0.8],{r:[4.35, 3.95],ang:[-15, 7],h:[1.65, 1.5],fov:[42, 41]},{dof:8}),
@@ -53,7 +71,7 @@ export const SHOTS = [
   SH('school3',78.42,81.26,'school','indoor',[0.1, 1.4, 0.5],{r:[5.0, 4.2],ang:[18, -9],h:[1.8, 1.65],fov:[43, 41]},{dof:7}),
   SH('tiny',81.26,84.09,'street','golden',[-0.2, 1.5, 0.5],{r:[3.3, 2.75],ang:[12, -5],h:[1.7, 1.62],fov:[44, 37]},{dof:10}),
   SH('idea2',84.09,86.93,'street','golden',[-0.2, 1.45, 0.5],{r:[4.6, 3.9],ang:[16, -8],h:[1.75, 1.95],fov:[43, 40]},{dof:8}),
-  SH('wings',86.93,89.77,'clinic','night',[0, 2.0, 0],{r:[6.8, 8.6],ang:[-18, 10],h:[2.2, 4.0],fov:[44, 47]},{dof:5}),
+  SH('wings',86.93,89.77,'clinicout','golden',[0, 2.0, 0],{r:[7.5, 9.5],ang:[-18, 10],h:[2.4, 4.2],fov:[44, 47]},{dof:5}),
   SH('fly',89.77,92.61,'street','golden',[0, 1.4, 0.5],{r:[7.2, 5.8],ang:[-24, 16],h:[3.0, 2.2],fov:[46, 48]},{dof:3}),
   SH('callback',92.61,95.15,'street','golden',[0, 1.8, 0.6],{r:[6.2, 4.6],ang:[-14, 8],h:[3.4, 2.2],fov:[45, 42]},{dof:6}),
   SH('laugh',95.15,97.99,'street','golden',[0, 1.45, 0.6],{r:[5.6, 4.6],ang:[18, -10],h:[2.2, 1.8],fov:[45, 42]},{dof:5}),
@@ -84,10 +102,11 @@ export const camAt = (f) => {
     const dist = Math.hypot(c.pos[0] - p.pos[0], c.pos[2] - p.pos[2]);
     if (dist < 0.01) break;
     const t = smooth((f - T0) / (T1 - T0)), u = 1 - t;
-    const ctrl = [(p.pos[0] + c.pos[0]) / 2, Math.max(p.pos[1], c.pos[1]) + 4.6 + dist * 0.48,
-                  Math.max(p.pos[2], c.pos[2]) + 7.5];
+    const ctrl = [(p.pos[0] + c.pos[0]) / 2, Math.max(p.pos[1], c.pos[1]) + 7.0 + dist * 0.50,
+                  Math.max(p.pos[2], c.pos[2]) + 10.0];
     const pos = [0, 1, 2].map((j) => u * u * p.pos[j] + 2 * u * t * ctrl[j] + t * t * c.pos[j]);
-    const midLook = [(p.look[0] + c.look[0]) / 2, 2.6, (p.look[2] + c.look[2]) / 2];
+    pos[1] += Math.pow(Math.sin(t * Math.PI), 0.5) * (4.0 + dist * 0.18);
+    const midLook = [(p.look[0] + c.look[0]) / 2, 1.8, (p.look[2] + c.look[2]) / 2];
     const look = [0, 1, 2].map((j) => u * u * p.look[j] + 2 * u * t * midLook[j] + t * t * c.look[j]);
     return { pos, look, fov: lerp(p.fov, c.fov, t) + Math.sin(t * Math.PI) * 5,
       roll: lerp(p.roll, c.roll, t) + Math.sin(t * Math.PI) * 1.6,
