@@ -146,7 +146,7 @@ telescope(4.5,-17.8,1.1,.9);telescope(12,-14.2,-1.0,.9);telescope(-7,-6,.7,.9);t
 function starMesh(s,glowOp=.30){const sh=new THREE.Shape();for(let i=0;i<10;i++){const a=i/10*6.283-Math.PI/2,r=i%2?0.46:1;
  const x=Math.cos(a)*r,y=Math.sin(a)*r;i?sh.lineTo(x,y):sh.moveTo(x,y);}sh.closePath();
  const g=new THREE.Group();const m=add(g,new THREE.ExtrudeGeometry(sh,{depth:.22,bevelEnabled:true,bevelSize:.05,bevelThickness:.05}),M.star,0,0,-.11);
- g.scale.setScalar(s);g.userData.base=s;glow(g,glowOp<.1?1.9:2.6,0,0,.2,glowOp);scene.add(g);return g;}
+ g.scale.setScalar(s);g.userData.base=s;g.userData.glow=glow(g,glowOp<.1?1.9:2.6,0,0,.2,glowOp);g.userData.glowOp=glowOp;scene.add(g);return g;}
 const star1=starMesh(.62,.38);
 const gardenStars=[];
 const gsPos=[[-4.5,1.0,3.6],[-2.2,.9,4.3],[3.4,.95,4.2],[5.6,1.05,2.8],[-5.8,.9,-2.5],[5.9,.9,-3.4],[2.6,.85,-4.6],[-3.6,.85,-4.4]];
@@ -224,8 +224,8 @@ window.renderFrame=(f)=>{
  else{const u=smooth((t-riseA)/(riseB-riseA));
   star1.position.set(lerp(1.7,-16,u),lerp(.72,12.6,Math.pow(u,.8))+Math.sin(u*Math.PI)*2.2,lerp(.9,-12,u));}
  star1.rotation.y=t*.7;star1.rotation.z=Math.sin(t*1.7)*.14;
- const pulse=1+Math.sin(t*3.2)*.03;star1.scale.setScalar(.62*pulse);
- gardenStars.forEach((st,i)=>{const u=clamp((t-(SHOTS[7].a+i*2.4))/1.2);st.visible=u>0;st.scale.setScalar(st.userData.base*(.25+.75*smooth(u)));st.rotation.y=t*.8+i;st.position.y=gsPos[i][1]+Math.sin(t*2+i)*.05;});
+ const pulse=1+Math.sin(t*3.2)*.03;star1.scale.setScalar(.62*pulse);star1.userData.glow.material.opacity=star1.userData.glowOp*smooth((camera.position.distanceTo(star1.position)-1.8)/3.2);
+ gardenStars.forEach((st,i)=>{const u=clamp((t-(SHOTS[7].a+i*2.4))/1.2);st.visible=u>0;st.userData.glow.material.opacity=st.userData.glowOp*smooth((camera.position.distanceTo(st.position)-1.8)/3.2);st.scale.setScalar(st.userData.base*(.25+.75*smooth(u)));st.rotation.y=t*.8+i;st.position.y=gsPos[i][1]+Math.sin(t*2+i)*.05;});
  lanterns.forEach((st,i)=>{const u=clamp((t-(SHOTS[14].a+i*.5))/1.0);st.visible=u>0;st.scale.setScalar(st.userData.base*(.25+.75*smooth(u)));st.rotation.y=-t*.9+i;});
  jarStars.forEach((st,i)=>{const u=clamp((t-(SHOTS[26].a+i*.25))/1.2);st.visible=u>0;st.scale.setScalar(st.userData.base*(.25+.75*smooth(u)));st.rotation.y=t+i;});
  const rainRamp=smooth((t-SHOTS[19].a)/1.5)*smooth((SHOTS[29].b-t)/1.5);const raining=rainRamp>.02;
