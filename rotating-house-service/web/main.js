@@ -448,7 +448,7 @@ function clinicMachine(g, x, z) { // mesin Ear-Down: kabinet + layar + dial + se
   add(tbox(1.25, 2.3, 0.85, 1.6), teal, 0, 1.15, 0, s);
   add(tbox(1.35, 0.18, 0.95, 1), M.steel, 0, 2.38, 0, s);
   add(box(0.85, 0.62, 0.06), M.black, 0, 1.85, 0.45, s, { cast: false });
-  sign(s, ['1 PAGE = 1 DOOR', '100%'], 0.78, 0.54, 0, 1.85, 0.49, { bg: '#0c2a3a', fg: '#7dffb0', border: null });
+  sign(s, ['1 KEY = 1 TURN', '90 DEG'], 0.78, 0.54, 0, 1.85, 0.49, { bg: '#0c2a3a', fg: '#7dffb0', border: null });
   const dials = [];
   for (let i = 0; i < 3; i++) { const d = grp(s, -0.36 + i * 0.36, 1.32, 0.46);
     add(cyl(0.13, 0.13, 0.05, 20), M.white, 0, 0, 0, d, { cast: false }).rotation.x = Math.PI / 2;
@@ -921,13 +921,13 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         for(let i=0;i<5;i++) add(sph(0.07*s,8,6),pbr({color:['#e2453c','#f2b733','#ffffff'][i%3],roughness:0.7}),
           x+(r()-0.5)*0.7*s,0.42*s+r()*0.25*s,z+0.3*s,spin,{cast:false});};
       bushAt(-1.55,1.55,1); bushAt(1.6,1.5,0.9); bushAt(-1.7,-0.9,1.1); bushAt(1.75,-1.0,1);
-      const treeG=grp(spin,-1.85,0,-1.55);
+      const treeG=grp(spin,-1.85,0,-1.55); treeG.scale.setScalar(0.78);
       add(cyl(0.09,0.14,1.1,9),M.woodD,0,0.55,0,treeG);
       for(const[tx,ty,tz,ts]of[[0,1.55,0,0.72],[-0.42,1.25,0.15,0.5],[0.42,1.3,-0.1,0.52],[0,1.95,-0.15,0.48]]){
         const lf=add(sph(ts,15,11),M.leaf,tx,ty,tz,treeG); lf.scale.y=0.85;}
       for(let i=0;i<7;i++) add(sph(0.075,9,7),pbr({color:'#e2453c',roughness:0.45}),
         (r()-0.5)*1.1,1.15+r()*0.85,0.45+r()*0.25,treeG,{cast:false});
-      const mail=grp(spin,1.35,0,2.05);
+      const mail=grp(spin,1.62,0,1.55); mail.scale.setScalar(0.68);
       add(box(0.09,0.75,0.09),M.woodD,0,0.38,0,mail);
       add(tbox(0.52,0.34,0.34,1.1),pbr({color:'#2456a8',roughness:0.45,metalness:0.3}),0,0.92,0,mail);
       const mailTop=add(cyl(0.17,0.17,0.52,12),pbr({color:'#2456a8',roughness:0.45,metalness:0.3}),0,1.09,0,mail);
