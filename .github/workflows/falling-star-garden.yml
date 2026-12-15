@@ -10,6 +10,7 @@ jobs:
       - name: Piper voices + SFX (TANPA MUSIK)
         working-directory: falling-star-garden
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -q piper-tts
           python3 make_audio.py
           ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 mix_raw.flac
