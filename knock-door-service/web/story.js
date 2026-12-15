@@ -119,7 +119,7 @@ export const camAt = (f) => {
     // luma151) + library->school3 (f2316 luma167) + dip gelap idea2->wings
     // (dtk85) = rute turun menembus atap/dinding. Rute akar: ctrl jauh lebih
     // tinggi + tenggara (sisi terbuka) untuk 3 transisi ini (pelajaran 317b).
-    if (['hats', 'library', 'idea2'].includes(SHOTS[i].id))
+    if (['hats', 'library', 'idea2', 'milo'].includes(SHOTS[i].id))
       ctrl = [Math.max(p.pos[0], c.pos[0]) + 9.0,
               Math.max(p.pos[1], c.pos[1]) + 15.0 + dist * 0.55,
               Math.max(p.pos[2], c.pos[2]) + 17.0];
