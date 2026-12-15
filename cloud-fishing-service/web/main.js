@@ -1023,7 +1023,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         const squeeze = ['hook', 'hook2', 'twist', 'because', 'broke', 'idea', 'queue', 'queue2', 'callback'].includes(W2.shot);
         const calm = ['milo', 'tiny', 'soup', 'fine', 'wings', 'fly', 'laugh'].includes(W2.shot);
         storm.visible = crazy;
-        cloud2.visible = cloud3.visible = !crazy; // lomba: langit kota kosong biru
+        cloud2.visible = cloud3.visible = !crazy && W2.shot !== 'queue2'; // lomba: langit kota kosong biru
+        if (W2.shot === 'queue2') heroCloud.scale.multiplyScalar(0.55);
         const sq = squeeze ? 1 - 0.10 * (0.5 + 0.5 * Math.sin(f * 0.16 + off)) : 1;
         heroCloud.scale.set(1.25 * (2 - sq) * 0.5 + 0.62, 1.25 * sq, 1.25);
         heroCloud.position.y = 2.75 + Math.sin(f * 0.055 + off) * 0.13;
