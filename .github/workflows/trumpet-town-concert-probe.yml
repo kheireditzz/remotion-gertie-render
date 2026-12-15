@@ -1,0 +1,29 @@
+name: Probe stills trumpet-town-concert
+on:
+  workflow_dispatch:
+env:
+  SLUG: trumpet-town-concert
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - working-directory: ${{ env.SLUG }}
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          timeout 1500 node render.mjs stills "15,45,90,150,200,270,360,540,720,900,1080,1260,1440,1620,1800,1980,2160,2340,2520,2700,2810"
+          pip install -q pillow
+          python3 tools/probe_sheet.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trumpet-town-concert-probe
+          path: |
+            ${{ env.SLUG }}/probe_sheet.jpg
+            ${{ env.SLUG }}/stills/*.jpg
+          retention-days: 1
