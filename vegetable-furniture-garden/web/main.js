@@ -1101,7 +1101,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const giant=reg(pumpkinSofaProp(1.45,{legs:true,rider:true,parcel:true}),2.35,-1.75,0.35,1.4,0.10); giant.rotation.z=0.03;
       const giantStreet=reg(gardenStreetProp(1.18,{giant:true}),-0.2,-2.05,0.10,2.6,0.10);
       // callback: kursi wortel mungil tumbuh dari saku tokoh (foreground, terbaca)
-      const pocketChair=reg(carrotChairProp(0.46,{rider:true}),0.55,0.95,-0.45,0.8,1.12);
+      const pocketChair=reg(carrotChairProp(0.62,{rider:true}),0.15,1.65,-0.30,0.8,0.95);
       const pocketPacket=reg(seedPacketProp(0.85,{sprout:true}),0.55,1.85,0.30,0.8,0.05);
       reg((()=>{ const t=new THREE.Group();
         add(cyl(0.09,0.14,1.1,10),pbr({color:'#7a5230',roughness:0.95}),0,0.55,0,t);
@@ -1162,7 +1162,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         animStreet(street,f,0); animStreet(flood,f,1); animStreet(street2,f,2);
         animStreet(street3,f,3); animStreet(giantStreet,f,4); animStreet(home,f,5);
         home.position.y=0.42+Math.sin(f*0.06+off)*0.04; home.rotation.z=Math.sin(f*0.05+off)*0.03;
-        pocketChair.position.y=1.12+Math.sin(f*0.07+off)*0.05; pocketChair.rotation.z=Math.sin(f*0.06+off)*0.05;
+        pocketChair.position.y=0.95+Math.sin(f*0.07+off)*0.05; pocketChair.rotation.z=Math.sin(f*0.06+off)*0.05;
         giant.position.y=0.10+Math.abs(Math.sin(f*0.08+off))*0.06; giant.rotation.z=0.03+Math.sin(f*0.08+off)*0.03;
         lean.position.y=0.05+Math.abs(Math.sin(f*0.09+off))*0.04; lean.rotation.z=0.03+Math.sin(f*0.09+off)*0.03;
         dust.visible=!calm;

@@ -87,7 +87,7 @@ export const dofAt = (f) => { const S = shotAt(f), C = camAt(f), F = focusOf(S);
   return { focus: Math.hypot(C.pos[0] - F[0], C.pos[1] - F[1], C.pos[2] - F[2]), cinf: C.whip ? 0 : (S.dof ?? 5), near: 1 }; };
 export const worldAt = (f) => { const S = shotAt(f);
   return { shot: S.id, set: S.set, t: f / FPS, lt: (f - S.a) / FPS, k: clamp((f - S.a) / Math.max(1, S.b - S.a)) }; };
-const MILO = { hat: 'cap', hatCol: '#2e7d42', outfit: 'vest', top: '#f3e8c8', pants: '#5c3a24', shoes: '#24222a' };
+const MILO = { hat: 'cap', hatCol: '#2e7d42', outfit: 'tee', top: '#fdf6e0', pants: '#5c3a24', shoes: '#24222a' };
 const MILO_DOC = { hat: 'cap', hatCol: '#ffd94e', outfit: 'hoodie', top: '#7a4fd0', shirt: '#ffffff', tie: '#ffd94e', pants: '#2e3a5c', shoes: '#24222a' };
 const NEIGH = { hat: 'beanie', hatCol: '#e8762b', outfit: 'tee', top: '#7a5fd0', pants: '#333a4a', glasses: 'round', shoes: '#333' };
 const BOSS = { hat: 'fedora', hatCol: '#24222a', band: '#b8282b', outfit: 'suit', top: '#2b2f3d', shirt: '#f6f3ee', tie: '#b8282b', moustache: '#3a2a22', shoes: '#2b2118' };
