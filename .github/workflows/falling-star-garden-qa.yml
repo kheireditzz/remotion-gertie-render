@@ -10,7 +10,7 @@ jobs:
         run: |
           gh api repos/kheireditzz/remotion-gertie-render/actions/artifacts/16891696501/zip > final.zip
           unzip -o final.zip -d final && ls -lh final
-          pip install -q pillow
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q pillow
           F=$(ls final/*.mp4 | head -1); echo "FILE=$F"
           ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,channels -show_entries format=duration,size -of default=noprint_wrappers=1 "$F"
           ffmpeg -v info -i "$F" -af loudnorm=print_format=json -f null - 2>&1 | tail -15
