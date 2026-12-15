@@ -448,7 +448,7 @@ function clinicMachine(g, x, z) { // mesin Ear-Down: kabinet + layar + dial + se
   add(tbox(1.25, 2.3, 0.85, 1.6), teal, 0, 1.15, 0, s);
   add(tbox(1.35, 0.18, 0.95, 1), M.steel, 0, 2.38, 0, s);
   add(box(0.85, 0.62, 0.06), M.black, 0, 1.85, 0.45, s, { cast: false });
-  sign(s, ['ONE METER', '100%'], 0.78, 0.54, 0, 1.85, 0.49, { bg: '#0c2a3a', fg: '#7dffb0', border: null });
+  sign(s, ['CITY', 'OPEN!'], 0.78, 0.54, 0, 1.85, 0.49, { bg: '#0c2a3a', fg: '#7dffb0', border: null });
   const dials = [];
   for (let i = 0; i < 3; i++) { const d = grp(s, -0.36 + i * 0.36, 1.32, 0.46);
     add(cyl(0.13, 0.13, 0.05, 20), M.white, 0, 0, 0, d, { cast: false }).rotation.x = Math.PI / 2;
@@ -859,13 +859,13 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         const w=add(cyl(0.11,0.11,0.07,14),M.black,sx,0.02,sz,g); w.rotation.z=Math.PI/2; }
       // tutup koper terangkat ke belakang (hinge)
       const lid=grp(g,0,0.50,-0.72);
-      add(tbox(2.3,1.45,0.14,1.6),leather,0,0.72,0,lid);
-      add(box(2.14,1.30,0.04),lining,0,0.72,0.09,lid,{cast:false});
-      for(const y of[0.35,1.05]) add(box(2.32,0.03,0.02),toon({color:'#e8c8a0'}),0,y,-0.08,lid,{cast:false});
+      add(tbox(2.3,1.08,0.14,1.6),leather,0,0.54,0,lid);
+      add(box(2.02,0.92,0.04),lining,0,0.54,0.09,lid,{cast:false}); sign(lid,['TINY CITY MAP'],1.35,0.34,0,0.78,0.12,{bg:'#fdfaf2',fg:'#1c6ea8',border:'#1c6ea8'}); for(let i=0;i<4;i++) add(box(0.34,0.24,0.02),toon({color:['#e2453c','#3fa8d8','#f2c14e','#4f9a5c'][i]}),-0.72+i*0.48,0.30,0.12,lid,{cast:false});
+      for(const y of[0.25,0.85]) add(box(2.32,0.03,0.02),toon({color:'#e8c8a0'}),0,y,-0.08,lid,{cast:false});
       [['#4f9a5c',-0.7,0.9],['#e86a9a',0.6,0.55]].forEach(([c,x,y])=>{
         const st=add(cyl(0.15,0.15,0.02,16),toon({color:c}),x,y,-0.09,lid,{cast:false}); st.rotation.x=Math.PI/2; });
-      const lidHandle=add(new THREE.TorusGeometry(0.28,0.04,10,20,Math.PI),leatherD,0,1.48,0,lid);
-      lid.rotation.x=-0.32;
+      const lidHandle=add(new THREE.TorusGeometry(0.28,0.04,10,20,Math.PI),leatherD,0,1.10,0,lid);
+      lid.rotation.x=-0.58;
       // kota mini di dalam: jalan salib + dasbor, bangunan, pohon, lampu, orang kecil, mobil
       const city=grp(g,0,0.23,0);
       add(box(2.05,0.04,0.34),M.asphalt,0,0.02,0.28,city,{cast:false});
@@ -899,7 +899,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       for(const sx of[-0.11,0.11]) for(const sz of[-0.09,0.09]){
         const w=add(cyl(0.045,0.045,0.03,10),M.black,sx,0.045,sz,car,{cast:false}); w.rotation.x=Math.PI/2; }
       anim((W2,f)=>{ const t=f*0.016+seed*2.7;
-        lid.rotation.x=-0.32+Math.sin(t*0.7)*0.045;
+        lid.rotation.x=-0.58+Math.sin(t*0.7)*0.04;
         city.position.y=0.23+Math.sin(t*1.1)*0.018;
         people.forEach((p,i)=>{ const ph=t*(0.55+i*0.07)+i*1.35;
           p.position.set(Math.sin(ph)*0.88,0.04+Math.abs(Math.sin(f*0.22+i*2))*0.02,0.28+((i%3)-1)*0.13);
@@ -920,7 +920,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
     }
     function suitcaseScene(setName,shots,x,z,opts={}){
       const g=grp(SETS[setName],0,0,0); const seed=opts.seed||1;
-      const hero=suitcaseCity(1.05,seed); hero.position.set(x+0.95,0,z+1.15); hero.rotation.y=-0.18; g.add(hero);
+      const hero=suitcaseCity(1.05,seed); hero.position.set(x+1.30,0,z+1.30); hero.rotation.y=-0.18; g.add(hero);
       const second=suitcaseCity(0.72,seed+3); second.position.set(x-2.45,0,z-0.55); second.rotation.y=0.35; g.add(second);
       const third=suitcaseCity(0.58,seed+6); third.position.set(x+3.15,0,z-1.15); third.rotation.y=-0.4; g.add(third);
       const closedCols=['#2e5aa8','#c0453e','#159a8c','#e0a81c'];
@@ -933,9 +933,9 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const s2=suitcaseCity(0.72,seed+12); s2.position.set(0.25,0.85,-0.2); s2.rotation.y=0.3; stack.add(s2);
       const s3=suitcaseCity(0.5,seed+15); s3.position.set(-0.15,1.55,-0.35); s3.rotation.y=-0.25; stack.add(s3);
       // koper raksasa + walikota terjebak melambai (eskalasi)
-      const giant=grp(g,x+1.7,0,z-2.2);
+      const giant=grp(g,x+0.55,0,z-1.55);
       const gc=suitcaseCity(1.65,seed+20); giant.add(gc);
-      const mayor=grp(giant,0,0.95,0.55);
+      const mayor=grp(giant,0,1.25,0.75); mayor.scale.setScalar(1.25);
       add(cyl(0.20,0.28,0.62,12),toon({color:'#1c3a6e'}),0,0.31,0,mayor);
       add(sph(0.30,18,14),M.white,0,0.88,0,mayor);
       add(cyl(0.34,0.36,0.07,16),M.black,0,1.13,0,mayor);
@@ -956,7 +956,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         second.visible=!quiet; third.visible=crazy||['queue','hats','because','clinic','machine'].includes(W2.shot);
         stack.visible=crazy||['queue','rally'].includes(W2.shot);
         giant.visible=['rich3','lonely','lonely2','fine','wings'].includes(W2.shot);
-        mayor.position.y=0.95+Math.abs(Math.sin(f*0.16))*0.10;
+        mayor.position.y=1.25+Math.abs(Math.sin(f*0.16))*0.10;
         armR.rotation.z=Math.sin(f*0.30)*0.55; armL.rotation.z=-Math.sin(f*0.30)*0.55;
         souvenir.visible=['fly','laugh','callback','cta','soup'].includes(W2.shot);
         closeds.forEach((c,i)=>{ c.rotation.z=crazy?Math.sin(f*0.09+i*1.7)*0.045:Math.sin(f*0.03+i)*0.012; });
@@ -979,7 +979,7 @@ const HELD_PROPS = {
   icepack: () => icePackProp(), money: () => moneyProp(),
   homework: () => paperProp(['QUIZ', 'TODAY'], '#fdfaf2', '#24222a'),
   sofa: () => suitcaseCity(0.30, 43), crate: () => closedSuitcase(0.45, '#c0453e'),
-  apple: () => appleProp(), suitcase: () => suitcaseCity(0.34, 42),
+  apple: () => appleProp(), suitcase: () => suitcaseCity(0.20, 42),
 };
 const heldObjs = {};
 for (const [name, make] of Object.entries(HELD_PROPS)) { const o = make(); o.visible = false; scene.add(o); heldObjs[name] = o; }
