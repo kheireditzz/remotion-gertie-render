@@ -1,0 +1,43 @@
+name: QA living-chalk-drawing final
+on:
+  workflow_dispatch:
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: living-chalk-drawing-small
+          path: dl
+          run-id: 49527514998
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: QA ffprobe loudness freeze luma contact
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          F=dl/living-chalk-drawing-1080p-final-subbed.mp4
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate,channels -of default=noprint_wrappers=1 $F
+          ffmpeg -i $F -af ebur128 -f null - 2>&1 | grep -E "^\s+I:|Peak:" | tail -2
+          ffmpeg -i $F -vf "freezedetect=n=0.0005:d=0.4,blackdetect=d=0.05:pix_th=0.10" -an -f null - 2>&1 | grep -E "freeze_start|black_start" || echo "freeze/black bersih"
+          mkdir -p frames
+          ffmpeg -v error -y -i $F -vf "fps=1,scale=135:240" frames/f%03d.jpg
+          pip install -q pillow
+          python3 - <<'PY'
+          from PIL import Image
+          import glob, statistics
+          fs=sorted(glob.glob("frames/*.jpg")); lumas=[]
+          for f in fs:
+              im=Image.open(f).convert("L"); px=list(im.getdata()); lumas.append(round(sum(px)/len(px),1))
+          print("frames",len(fs),"luma median",statistics.median(lumas),"min",min(lumas),"max",max(lumas))
+          jumps=[(abs(lumas[i]-lumas[i-1]),i) for i in range(1,len(lumas))]
+          print("jump maks",max(jumps),"jump>40",[j for j in jumps if j[0]>40])
+          cols=10; tw,th=135,240; rows=(len(fs)+cols-1)//cols
+          sheet=Image.new("RGB",(cols*tw,rows*th),"white")
+          for i,f in enumerate(fs): sheet.paste(Image.open(f).convert("RGB"),((i%cols)*tw,(i//cols)*th))
+          sheet.save("final-contact.jpg",quality=80); print("contact",sheet.size)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: living-chalk-drawing-qa
+          path: final-contact.jpg
+          retention-days: 3
