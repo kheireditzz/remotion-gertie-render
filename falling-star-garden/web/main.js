@@ -62,12 +62,12 @@ for(let i=0;i<16;i++){box(scene,.12,1,.12,M.wood,-7.5+i,0.5,5.6);box(scene,.12,1
 box(scene,16,.14,.12,M.wood,0,.82,5.6);box(scene,16,.14,.12,M.wood,0,.82,-5.6);
 for(let i=0;i<7;i++){box(scene,.12,1,.12,M.wood,-7.5,0.5,-4.5+i*1.5);box(scene,.12,1,.12,M.wood,7.5,0.5,-4.5+i*1.5);}
 const flowerCols=[0xe86a9a,0xffd94e,0xe2453c,0x9a7ae8,0xffffff];
-{const inst=new THREE.InstancedMesh(new THREE.SphereGeometry(.11,8,6),mat(0xffffff,.8),260);const d=new THREE.Object3D();const col=new THREE.Color();
- for(let i=0;i<260;i++){const inG=i<170;d.position.set(inG?-7+rnd(i)*14:-30+rnd(i)*62,.22,inG?-5+rnd(i+40)*10:-26+rnd(i+40)*46);
-  d.scale.setScalar(.8+rnd(i+7));d.updateMatrix();inst.setMatrixAt(i,d.matrix);inst.setColorAt(i,col.setHex(flowerCols[i%5]));}
+{const inst=new THREE.InstancedMesh(new THREE.SphereGeometry(.065,8,6),mat(0xffffff,.8),260);const d=new THREE.Object3D();const col=new THREE.Color();
+ for(let i=0;i<260;i++){const inG=i<170;d.position.set(inG?-7+rnd(i)*14:-30+rnd(i)*62,.13,inG?-5+rnd(i+40)*10:-26+rnd(i+40)*46);
+  d.scale.setScalar(.7+rnd(i+7)*.6);d.updateMatrix();inst.setMatrixAt(i,d.matrix);inst.setColorAt(i,col.setHex(flowerCols[i%5]));}
  inst.castShadow=false;scene.add(inst);
- const grassI=new THREE.InstancedMesh(new THREE.ConeGeometry(.09,.42,5),M.leaf2,500);
- for(let i=0;i<500;i++){d.position.set(-34+rnd(i+300)*70,.2,-30+rnd(i+700)*58);d.scale.setScalar(.8+rnd(i)*1.3);d.rotation.set((rnd(i)-.5)*.3,0,(rnd(i+2)-.5)*.3);d.updateMatrix();grassI.setMatrixAt(i,d.matrix);}
+ const grassI=new THREE.InstancedMesh(new THREE.ConeGeometry(.055,.3,5),M.leaf2,500);
+ for(let i=0;i<500;i++){d.position.set(-34+rnd(i+300)*70,.14,-30+rnd(i+700)*58);d.scale.setScalar(.8+rnd(i)*1.3);d.rotation.set((rnd(i)-.5)*.3,0,(rnd(i+2)-.5)*.3);d.updateMatrix();grassI.setMatrixAt(i,d.matrix);}
  scene.add(grassI);}
 for(let i=0;i<6;i++){const x=-5.5+i*1.15;cyl(scene,.035,.035,1.7,M.wood,x,.85,-4.2,6);
  for(let j=0;j<5;j++){sph(scene,.3,M.leaf,x+(rnd(i*9+j)-.5)*.6,.6+j*.28,-4.2+(rnd(j+i)-.5)*.4);sph(scene,.11,mat(0xe2453c,.55),x+.28,.7+j*.26,-3.95,false);}}
@@ -109,8 +109,8 @@ for(let i=0;i<54;i++){const a=rnd(i+21)*6.283,r=13+rnd(i+31)*30;const x=Math.cos
 tree(-6.6,-4.6,1.15);tree(7.6,-5.2,1.0);tree(-13.5,6.5,1.1,true);tree(15,-9,1.05);
 function lamp(x,z){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
  cyl(g,.06,.09,2.7,M.iron,0,1.35,0,8);sph(g,.24,M.lamp,0,2.85,0,false);cone(g,.4,.35,M.iron,0,3.18,0,10);glow(g,2.1,0,2.85,0,.55);}
-for(let i=0;i<16;i++){const a=i/16*6.283;lamp(Math.cos(a)*11.5,Math.sin(a)*10.5-2);}
-lamp(-8,5);lamp(8,5);lamp(3,-8);lamp(13,-12);
+for(let i=0;i<16;i++){const a=i/16*6.283;const lx=Math.cos(a)*11.5,lz=Math.sin(a)*10.5-2;if(camPts.some(p=>Math.hypot(p[0]-lx,p[2]-lz)<4.2))continue;lamp(lx,lz);}
+lamp(-8.5,-6.5);lamp(9.5,7.5);lamp(-3,-9);lamp(14,-11);
 for(let i=0;i<26;i++){const r=sph(scene,.3+rnd(i)*.55,M.stone,-30+rnd(i+80)*62,.18,-26+rnd(i+90)*48);r.scale.y=.55;}
 // teleskop refraktor equatorial (ref: tabung, objektif+dew shield, finder, diagonal+eyepiece, rings, mount, counterweight, tripod+tray)
 function telescope(x,z,ry,s=1){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;g.scale.setScalar(s);scene.add(g);
@@ -194,6 +194,7 @@ function camPose(s,k){const push=.10*k;const pos=lerp3(s.cam,s.look,push*.55);
  const ang=(k-.5)*.10;const dx=pos[0]-s.look[0],dz=pos[2]-s.look[2];
  const ca=Math.cos(ang),sa=Math.sin(ang);
  return {pos:[s.look[0]+dx*ca-dz*sa,pos[1]+Math.sin(k*3.14)*.22,s.look[2]+dx*sa+dz*ca],look:s.look};}
+const SHOT_EXP=[1.02, 0.9, 0.78, 0.95, 1.0, 0.87, 0.99, 0.92, 0.93, 1.05, 0.9, 0.85, 0.92, 0.83, 0.95, 0.82, 1.15, 1.18, 0.88, 1.06, 1.18, 1.03, 1.0, 0.84, 0.89, 0.92, 0.9, 0.98, 0.88, 0.96, 0.78, 0.94, 1.18, 1.18, 0.9, 0.94];
 window.renderFrame=(f)=>{
  const t=Math.min(f/30,DUR-.001);const s=shotAt(t);const idx=SHOTS.indexOf(s);
  const k=clamp((t-s.a)/Math.max(.01,s.b-s.a));
@@ -203,11 +204,13 @@ window.renderFrame=(f)=>{
   const p=lerp3(prev.pos,pose.pos,u);p[1]+=Math.sin(u*Math.PI)*Math.min(3.2,dist*.20);
   p[1]=Math.max(p[1],2.1);pose={pos:p,look:lerp3(prev.look,pose.look,u)};}
  camera.position.set(...pose.pos);camera.lookAt(...pose.look);
+ let exp=SHOT_EXP[idx];if(idx>0&&t-s.a<.6)exp=lerp(SHOT_EXP[idx-1],exp,smooth((t-s.a)/.6));
+ renderer.toneMappingExposure=0.85*exp;
  camera.fov=42+(idx%4);camera.updateProjectionMatrix();camera.updateMatrixWorld();
  heroScope.rotation.y=.5+Math.sin(t*.35)*.07;
  // bintang pertama: jatuh -> taman -> naik jadi penunjuk observatorium
  const riseA=SHOTS[30].a,riseB=SHOTS[33].b;
- if(t<3.6){const u=smooth(t/3.6);star1.position.set(lerp(-7,1.7,u),lerp(13.5,.72,u*u),lerp(-7,.9,u));}
+ if(t<3.6){const u=smooth(t/3.6);star1.position.set(lerp(-3.2,1.7,u),lerp(6.8,.72,u*u),lerp(-4.5,.9,u));}
  else if(t<riseA){star1.position.set(1.7,.72+Math.abs(Math.sin(t*2.1))*.07,.9);}
  else{const u=smooth((t-riseA)/(riseB-riseA));
   star1.position.set(lerp(1.7,-16,u),lerp(.72,12.6,Math.pow(u,.8))+Math.sin(u*Math.PI)*2.2,lerp(.9,-12,u));}
