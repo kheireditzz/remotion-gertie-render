@@ -931,7 +931,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         if(i%3===0)add(cyl(0.055,0.055,0.34,8),toon({color:'#7a4a22'}),rx2+0.08,1.35,rz,g,{cast:false});}
       for(let i=0;i<12;i++){const pad=add(cyl(0.32+rr()*0.25,0.32+rr()*0.25,0.035,18),toon({color:i%2?'#4f9a5c':'#67b86a'}),x-6.5+rr()*13,0.07,z-2.6-rr()*5,g,{cast:false});
         pad.scale.z=0.78;if(i%4===0)add(sph(0.11,12,9),pbr({color:'#f6a8c8',roughness:0.45}),pad.position.x,0.16,pad.position.z,g,{cast:false});}
-      for(let i=0;i<10;i++)rock(g,x-6.8+i*1.5+(rr()-0.5)*0.5,z-1.85-(i%2)*0.35,0.55+rr()*0.6);
+      for(let i=0;i<10;i++)rock(g,x-6.8+i*1.5+(rr()-0.5)*0.5,z-2.15-(i%2)*0.35,0.28+rr()*0.3);
       for(let i=0;i<4;i++){const crate=add(tbox(0.72,0.55,0.72,1),M.wood,x-5.8+i*0.82,0.40,z+1.95,g);crate.rotation.y=i*0.3;}
       for(let i=0;i<3;i++){add(cyl(0.34,0.38,0.85,16),pbr({color:['#159a8c','#e8762b','#2e5aa8'][i],roughness:0.45,metalness:0.2}),x+5.4+i*0.8,0.55,z+1.8,g);}
       const ring=add(new THREE.TorusGeometry(0.42,0.14,12,24),toon({color:'#ffffff'}),x+2.75,1.05,z-1.55,g);
@@ -982,8 +982,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         glints.forEach(({gl,ph})=>{gl.material.opacity=1;gl.scale.x=0.7+0.5*Math.abs(Math.sin(f*0.05+ph));});
         ripples.forEach((rp,i)=>{const ph=((W2.lt*0.85+i/8)%1);
           rp.position.set(x-1.05+ph*2.6,1.95,z-0.45);rp.rotation.set(0,0.35,0);
-          const rs=0.35+ph*2.1;rp.scale.set(rs,rs,1);rp.material.color.set('#ffd94e');
-          rp.material.opacity=0.65*(1-ph)*Math.max(0.25,amp);});
+          const rs=0.30+ph*1.35;rp.scale.set(rs,rs,1);rp.material.color.set('#ffd94e');
+          rp.material.opacity=0.30*(1-ph)*Math.max(0.25,amp);});
         drops.forEach((d,i)=>{const ph=((f*0.02+i*0.37)%1);
           d.position.set(x-5.2+(i%13)*0.85,3.6-ph*2.9,z-2.4-(i%4)*0.5);
           d.material.color.set('#ffd94e');d.visible=amp>0.2;});

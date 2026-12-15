@@ -50,8 +50,8 @@ export const SHOTS = [
   SH('school2',62.72,65.25,'school','indoor',[0.2,1.25,0],{r:[8.2,7.0],ang:[24,-14],h:[2.6,2.0],fov:[47,45]},{dof:4}),
   SH('rich',65.32,67.86,'mansion','golden',[0,1.6,-0.6],{r:[10.5,9.0],ang:[-22,10],h:[3.4,2.5],fov:[47,45]},{dof:3}),
   SH('rich2',67.93,70.28,'clinic','clinic',[0.5,1.4,0],{r:[4.8,4.1],ang:[15,-7],h:[1.75,1.6],fov:[43,41]},{dof:7}),
-  SH('rich3',70.35,72.88,'clinic','clinic',[0,1.45,-0.2],{r:[6.8,5.8],ang:[-18,10],h:[2.2,1.85],fov:[45,43]},{dof:5}),
-  SH('lonely',72.95,75.30,'mansion','night',[0,1.35,0.4],{r:[8.6,7.4],ang:[20,-12],h:[2.8,2.1],fov:[46,44]},{dof:4}),
+  SH('rich3',70.35,72.88,'clinic','clinic',[0.4,1.95,-0.2],{r:[6.8,5.8],ang:[-18,10],h:[2.2,1.85],fov:[45,43]},{dof:5}),
+  SH('lonely',72.95,75.30,'mansion','night',[0.3,1.95,0.4],{r:[8.6,7.4],ang:[20,-12],h:[2.8,2.1],fov:[46,44]},{dof:4}),
   SH('lonely2',75.37,78.27,'clinic','clinic',[0,1.4,0],{r:[5.4,4.6],ang:[-16,8],h:[1.9,1.7],fov:[44,42]},{dof:6}),
   SH('fine',78.34,80.88,'clinic','clinic',[-0.3,1.5,0.3],{r:[3.6,3.0],ang:[10,-4],h:[1.68,1.62],fov:[42,38]},{dof:10}),
   SH('wings',80.95,83.49,'clinic','clinic',[0,2.3,0],{r:[6.8,8.6],ang:[-18,10],h:[2.2,4.0],fov:[44,47],roll:[0,3]},{dof:5}),
@@ -65,7 +65,7 @@ const focusOf = (S) => [SETX[S.set] + S.focus[0], S.focus[1], S.focus[2]];
 function camRaw(S, f) {
   const t = smooth(clamp((f - S.a) / Math.max(1, S.b - S.a)));
   const F = focusOf(S), c = S.cam;
-  const r = lerp(c.r[0], c.r[1], t), ang = lerp(c.ang[0], c.ang[1], t) * Math.PI / 180, h = lerp(c.h[0], c.h[1], t);
+  const r = lerp(c.r[0], c.r[1], t) * 1.18, ang = lerp(c.ang[0], c.ang[1], t) * Math.PI / 180, h = lerp(c.h[0], c.h[1], t);
   const drift = Math.sin(f * 0.021) * 0.05, bob = Math.sin(f * 0.017 + 1.3) * 0.035;
   return { pos: [F[0] + Math.sin(ang) * r + drift, h + bob, F[2] + Math.cos(ang) * r],
     look: [F[0] + Math.sin(f * 0.013) * 0.04, F[1] + Math.sin(f * 0.019) * 0.02, F[2]],
@@ -203,9 +203,9 @@ function castAt(S, f) {
       neigh(1.35, 0.1, { expr: 'shock', ear: 0.35, L: 'mouth', R: 'wave' }); ex(2, -2.7, -0.6, { ear: 0.35 }); ex(5, 3.1, -0.7, { ear: 0.35 }); break;
     case 'rich2': boss(0.6, 0.25, { expr: 'nervous', ear: 0.35, L: 'mouth', R: 'hang', tilt: 5, look: -0.5 });
       doc(-1.05, 0.45, { expr: 'smirk', L: 'cross', R: 'cross', look: 0.5 }); break;
-    case 'rich3': doc(-0.7, 0.4, { expr: 'grin', R: 'holdUp', L: 'hip', look: 0.4 }); A.push(['poli', 2.55, -3.05, { expr: 'laugh', ear: 0.35, ground: 2.92, L: 'up', R: 'wave', s: 0.88, bob: Math.abs(Math.sin(f * 0.3)) * 0.09 }]);
+    case 'rich3': doc(-0.7, 0.4, { expr: 'grin', R: 'holdUp', L: 'hip', look: 0.4 }); A.push(['poli', 1.8, -3.35, { expr: 'laugh', ear: 0.35, ground: 2.72, L: 'up', R: 'wave', s: 0.80, bob: Math.abs(Math.sin(f * 0.3)) * 0.09 }]);
       boss(0.95, -0.1, { expr: 'shock', ear: 0.35, L: 'mouth', R: 'mouth', blink: 0 }); break;
-    case 'lonely': milo(-0.9, 0.7, { expr: 'shock', ear: 0.35, L: 'mouth', R: 'point', s: 1.05 }); A.push(['poli', 2.55, -3.05, { expr: 'laugh', ear: 0.35, ground: 2.92, L: 'up', R: 'up', s: 0.88, bob: Math.abs(Math.sin(f * 0.3)) * 0.09 }]); crowd(4, 0.9, 7.5, 1.8); break;
+    case 'lonely': milo(-0.9, 0.7, { expr: 'shock', ear: 0.35, L: 'mouth', R: 'point', s: 1.05 }); A.push(['poli', 1.8, -3.35, { expr: 'laugh', ear: 0.35, ground: 2.72, L: 'up', R: 'up', s: 0.80, bob: Math.abs(Math.sin(f * 0.3)) * 0.09 }]); crowd(4, 0.9, 7.5, 1.8); break;
     case 'lonely2': neigh(0.85, 0.1, { expr: 'smile', ear: 0.35, R: 'point', L: 'hip', look: -0.5 });
       doc(-0.85, 0.45, { expr: 'think', L: 'chin', R: 'cross', look: 0.4 }); break;
     case 'fine': doc(-0.4, 0.5, { expr: 'nervous', ear: 0.35, L: 'mouth', R: 'hang', s: 1.07, blink: 0 });
@@ -214,7 +214,7 @@ function castAt(S, f) {
       doc(0, 0.25, { expr: 'shock', ear: 0.35, earFlap: 0,
         ground: 0, L: 'up', R: 'up', blink: 0, bob: Math.sin(f * 0.42) * 0.05, s: 1.05 });
       neigh(1.75, 0.55, { expr: 'shock', ear: 0.35, L: 'mouth', R: 'mouth', blink: 0 }); break; }
-    case 'fly': doc(lerp(-1.6, 0.6, smooth(k)), 0.3, { expr: 'laugh', ear: 0.35, earFlap: 0,
+    case 'fly': doc(lerp(-0.55, 0.25, smooth(k)), 0.3, { expr: 'laugh', ear: 0.35, earFlap: 0,
         ground: 0, L: 'up', R: 'up', bob: 0, roll: Math.sin(f * 0.08) * 0.08, s: 1.12 }); break;
     case 'laugh': neigh(0.72, 0.35, { expr: 'smile', R: 'point', L: 'hip', look: -0.5 }); doc(-0.55, 0.3, { expr: 'laugh', ear: 0.35, earFlap: 0, ground: 0,
         L: 'up', R: 'wave', bob: 0, s: 1.22 }); break;
