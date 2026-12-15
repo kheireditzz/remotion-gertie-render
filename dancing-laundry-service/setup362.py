@@ -112,7 +112,7 @@ if True:
     end=main.index("// ---------- benda di tangan")
     scene=open(f"{D}/laundry_scene.js").read(); main=main[:start]+scene+"\n"+main[end:]
     main=main.replace("  chalk: () => chalkStickProp(1.15, '#ffffff'), chalkbox: () => chalkBoxProp(0.8),",
-     "  pin: () => clothespinProp(1.5, '#e2453c'), basketmini: () => basketProp(0.62, '#2e7fd9'),")
+     "  pin: () => clothespinProp(1.5, '#e2453c'), basketmini: () => basketProp(0.45, '#2e7fd9'),")
     assert "pin: () => clothespinProp" in main
     assert "chalkScene" not in main and "CHALK" not in main and "PIA" not in main
 open(f"{D}/web/main.js","w").write(main)

@@ -1088,7 +1088,7 @@ const HELD_PROPS = {
   cake: () => cakeProp(0.92), soup: () => soupProp(), phone: () => { const p = phoneProp(); p.scale.setScalar(0.78); return p; },
   icepack: () => icePackProp(), money: () => moneyProp(),
   homework: () => paperProp(['LAUNDRY!', 'DANCES!'], '#fdfaf2', '#24222a'),
-  pin: () => clothespinProp(1.5, '#e2453c'), basketmini: () => basketProp(0.62, '#2e7fd9'),
+  pin: () => clothespinProp(1.5, '#e2453c'), basketmini: () => basketProp(0.45, '#2e7fd9'),
   apple: () => appleProp(),
 };
 const heldObjs = {};
