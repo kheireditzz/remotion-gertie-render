@@ -1,0 +1,47 @@
+name: Probe stills button-bloom-garden
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core + ffmpeg
+        working-directory: button-bloom-garden
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+      - name: Render frame per detik + seq transisi kritis (repair luma)
+        working-directory: button-bloom-garden
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,39,120,200,280,362,443,525,612,699,778,857,937,1024,1111,1192,1274,1354,1434,1515,1596,1676,1756,1838,1925,2010,2090,2172,2253,2334,2416,2497,2584,2671,2752,2834,2915,89,170,249,330,412,493,574,667,748"
+          timeout 900 node render.mjs seq "0-10,158-173,1472-1487"
+          ls stills | wc -l; ls seq | wc -l
+          python3 - <<'PY'
+          import subprocess, glob, statistics, os
+          def luma(p):
+              d=subprocess.run(['ffmpeg','-v','error','-i',p,'-vf','scale=54:96,format=gray','-f','rawvideo','-'],capture_output=True).stdout
+              return sum(d)/len(d)
+          files=sorted(glob.glob('stills/f*.jpg'))
+          vals=[(int(os.path.basename(p)[1:5])//30, luma(p)) for p in files]
+          vs=[v for _,v in vals]
+          print(f"PROBE luma/detik n={len(vs)} median={statistics.median(vs):.1f} min={min(vs):.1f} max={max(vs):.1f}")
+          for j,t,a,b in sorted(((abs(vals[i][1]-vals[i-1][1]),vals[i][0],vals[i-1][1],vals[i][1]) for i in range(1,len(vals))),reverse=True)[:8]:
+              print(f"PROBE jump {j:.1f} t={t-1}->{t} {a:.1f}->{b:.1f}")
+          for p in sorted(glob.glob('seq/f*.jpg')):
+              print('SEQ', os.path.basename(p), round(luma(p),1))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: button-bloom-garden-stills
+          path: |
+            button-bloom-garden/stills
+            button-bloom-garden/seq
+          retention-days: 3
