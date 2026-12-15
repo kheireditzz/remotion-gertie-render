@@ -1081,7 +1081,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         if (cb) {
           crackKit.position.set(x - 0.95, 0.42, z + 0.95); crackKit.rotation.y = 0.35;
           const slide = W2.shot === 'fine' ? Math.min(1, k * 1.3) : 1;
-          firstBand.position.set(x - 0.95 + (1 - slide) * 1.0, 0.66 + (1 - slide) * 0.80 + Math.sin(slide * Math.PI) * 0.18, z + 1.22 - (1 - slide) * 0.80);
+          firstBand.position.set(x - 0.95 + (1 - slide) * 1.0, 0.88 + (1 - slide) * 0.62 + Math.sin(slide * Math.PI) * 0.18, z + 1.22 - (1 - slide) * 0.80);
           firstBand.rotation.set(0, 0.35, -0.5 + slide * 0.15 + Math.sin(f * 0.06) * 0.04);
         }
         items.forEach((it) => { it.blob.visible = it.o.visible; });
