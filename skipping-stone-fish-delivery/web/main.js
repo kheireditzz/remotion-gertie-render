@@ -874,7 +874,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const glints=[];const gr=P.rng(358+off*13);
       for(let i=0;i<42;i++){const gl=add(box(0.5+gr()*0.9,0.015,0.07),emissive('#dff6ff',1.15),x-8+gr()*16,0.055,z-2.2-gr()*9,g,{cast:false});
         gl.userData.ndSkip=true;glints.push({gl,ph:gr()*6.28});}
-      for(let i=0;i<15;i++){const px=x-7+i*1.0;const plank=add(tbox(0.92,0.12,4.6,1.4),i%2?M.plank:M.wood,px,0.06,z+0.55,g);plank.rotation.y=(i%3-1)*0.012;}
+      for(let i=0;i<11;i++){const pz=z-1.55+i*0.46;const plank=add(tbox(14,0.12,0.40,1.4),i%2?M.plank:M.wood,x,0.06,pz,g);plank.rotation.y=(i%3-1)*0.004;}
       for(const px of[-6.4,-3.2,0,3.2,6.4])for(const pz of[-1.45,2.45])add(cyl(0.14,0.17,1.1,10),M.woodD,x+px,-0.35,z+pz,g);
       // papan nama jasa
       for(const sx of[-1,1])add(cyl(0.06,0.07,2.6,8),M.woodD,x-3.55+sx*1.05,1.3,z-1.75,g);
@@ -904,9 +904,9 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       // batu hero + ikan pengikut + splash fisik (droplet + crown + ripple)
       const stone=stoneProp(1.15);g.add(stone);
       const fishCols=['#3f9ec4','#f28c3c','#67b86a','#e86aa8','#f2c14e','#7a9ae8'];
-      const fishes=[];for(let i=0;i<12;i++){const fsh=fishProp(0.85+(i%3)*0.16,fishCols[i%6]);g.add(fsh);fishes.push(fsh);}
+      const fishes=[];for(let i=0;i<12;i++){const fsh=fishProp(1.18+(i%3)*0.20,fishCols[i%6]);g.add(fsh);fishes.push(fsh);}
       const giant=fishProp(2.6,'#2e7ab8','#eaf6f2');g.add(giant);
-      const bucket=bucketProp(1.05);bucket.position.set(x+1.85,0.12,z+1.55);g.add(bucket);
+      const bucket=bucketProp(1.25);bucket.position.set(x+1.35,0.12,z+0.95);g.add(bucket);
       const ripples=[];for(let i=0;i<8;i++){const rp=add(new THREE.TorusGeometry(0.4,0.035,8,28),
         new THREE.MeshBasicMaterial({color:'#eafaff',transparent:true,opacity:0.75}),0,0.09,0,g,{cast:false});
         rp.rotation.x=Math.PI/2;rp.userData.ndSkip=true;rp.renderOrder=3;ripples.push(rp);}
@@ -919,12 +919,12 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       anim((W2,f)=>{const on=shots.includes(W2.shot);g.visible=on;if(!on)return;
         const n=FISHN[W2.shot]??5;const cyc=((W2.lt*0.42+off*0.17)%1);
         const callback=['fly','laugh','callback','cta'].includes(W2.shot);
-        const dir=callback?-1:1;const sx=x+dir*(-2.6+cyc*5.2),sz=z-2.35-Math.sin(cyc*Math.PI)*0.9;
+        const dir=callback?-1:1;const sx=x+dir*(-2.6+cyc*5.2),sz=z-1.85-Math.sin(cyc*Math.PI)*0.7;
         const bounce=Math.abs(Math.sin(cyc*Math.PI*4));
         stone.position.set(sx,0.22+bounce*0.85,sz);stone.rotation.y=f*0.22*dir;stone.rotation.z=Math.sin(cyc*25)*0.25;
         fishes.forEach((fsh,i)=>{const show=i<n&&!(callback&&i>0);fsh.visible=show;if(!show)return;
           const lag=i*0.055,fc=((cyc-lag)%1+1)%1;
-          const fx=x+dir*(-2.6+fc*5.2)+(i%3-1)*0.55,fz=z-2.35-Math.sin(fc*Math.PI)*0.9-(i%4)*0.38;
+          const fx=x+dir*(-2.6+fc*5.2)+(i%3-1)*0.55,fz=z-1.85-Math.sin(fc*Math.PI)*0.7-(i%4)*0.30;
           const leap=Math.abs(Math.sin(fc*Math.PI*3+i*0.7));
           fsh.position.set(fx,0.30+leap*(0.75+(i%3)*0.22),fz);
           fsh.rotation.set(0,dir>0?0:Math.PI,dir*Math.cos(fc*Math.PI*3+i*0.7)*0.55);
@@ -939,15 +939,15 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         boat.position.y=0.12+Math.sin(f*0.045+off)*0.045;boat.rotation.z=Math.sin(f*0.04+off)*0.025;
         glints.forEach(({gl,ph})=>{gl.material.opacity=1;gl.scale.x=0.7+0.5*Math.abs(Math.sin(f*0.05+ph));gl.position.x+=Math.sin(f*0.01+ph)*0.002;});
         ripples.forEach((rp,i)=>{const fc=((cyc-i*0.09)%1+1)%1;const rx3=x+dir*(-2.6+fc*5.2);
-          rp.position.set(rx3,0.09,z-2.35-Math.sin(fc*Math.PI)*0.9-(i%3)*0.35);
+          rp.position.set(rx3,0.09,z-1.85-Math.sin(fc*Math.PI)*0.7-(i%3)*0.3);
           const rs=0.55+((f*0.02+i*0.23)%1)*1.5;rp.scale.set(rs,rs*0.72,1);rp.material.opacity=0.75*(1-((f*0.02+i*0.23)%1));});
         drops.forEach((d,i)=>{const srcI=i%6,fc=((cyc-srcI*0.08)%1+1)%1;
-          const bx=x+dir*(-2.6+fc*5.2),bz=z-2.35-Math.sin(fc*Math.PI)*0.9;
+          const bx=x+dir*(-2.6+fc*5.2),bz=z-1.85-Math.sin(fc*Math.PI)*0.7;
           const ph=((f*0.045+i*0.37)%1),ang=i*2.4;
           d.position.set(bx+Math.cos(ang)*ph*0.55,0.18+Math.sin(ph*Math.PI)*(0.55+(i%4)*0.14),bz+Math.sin(ang)*ph*0.4);
           d.visible=n>1;});
         crowns.forEach((cr,i)=>{const fc=((cyc-i*0.11)%1+1)%1;
-          cr.position.set(x+dir*(-2.6+fc*5.2),0.32,z-2.35-Math.sin(fc*Math.PI)*0.9);
+          cr.position.set(x+dir*(-2.6+fc*5.2),0.32,z-1.85-Math.sin(fc*Math.PI)*0.7);
           const cs=0.7+0.5*Math.abs(Math.sin(f*0.14+i));cr.scale.set(cs,cs,cs);cr.visible=n>2;});});}
     lakeScene('street',['hook','hook2','twist','because','hats','milo','tiny','library','library2','broke','idea','callback','cta'],0,0.55,{off:0});
     lakeScene('school',['school','school2'],0.3,0.2,{off:1});
@@ -965,7 +965,7 @@ const HELD_PROPS = {
   cake: () => cakeProp(0.92), soup: () => soupProp(), phone: () => { const p = phoneProp(); p.scale.setScalar(0.78); return p; },
   icepack: () => icePackProp(), money: () => moneyProp(),
   homework: () => paperProp(['QUIZ', 'TODAY'], '#fdfaf2', '#24222a'),
-  stone: () => stoneProp(1.25), fish: () => fishProp(0.95,'#f28c3c','#fff2dc'), bucket: () => bucketProp(0.8),
+  stone: () => stoneProp(0.52), fish: () => fishProp(0.55,'#f28c3c','#fff2dc'), bucket: () => bucketProp(0.8),
   apple: () => appleProp(),
 };
 const heldObjs = {};
