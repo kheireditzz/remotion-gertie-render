@@ -1,32 +1,18 @@
-name: Probe stills living-story-library
-on:
-  workflow_dispatch:
+name: Probe living-story-library
+on: workflow_dispatch
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-      - name: Install playwright-core
-        working-directory: living-story-library
-        run: |
-          npm init -y >/dev/null 2>&1 || true
-          npm install --no-audit --no-fund playwright-core@1.49.1
-      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
-        working-directory: living-story-library
-        run: |
-          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
-          echo "CHROME=$CHROME"
-          timeout 1500 node render.mjs stills "0,38,116,195,279,362,441,520,610,700,778,857,935,1014,1093,1171,1255,1339,1417,1501,1585,1663,1747,1831,1915,1998,2077,2155,2234,2313,2391,2475,2559,2637,2716,2794,2873,86,165,243,332,411,489,568"
-          timeout 900 node render.mjs seq "0-10"
-          ls stills | wc -l; ls seq | wc -l
+        with: {node-version: '24'}
+      - run: |
+          cd living-story-library;npm init -y>/dev/null 2>&1||true;npm i --no-audit --no-fund playwright-core@1.49.1
+          command -v ffmpeg||(sudo apt-get update -qq&&sudo apt-get install -y -qq ffmpeg)
+          export CHROME="$(which google-chrome||which chromium)"
+          node render.mjs stills "0,38,77,79,155,157,234,236,323,325,401,403,480,482,558,560,660,662,738,740,817,819,896,898,974,976,1053,1055,1131,1133,1210,1212,1299,1301,1377,1379,1456,1458,1545,1547,1623,1625,1702,1704,1791,1793,1870,1872,1958,1960,2037,2039,2116,2118,2194,2196,2273,2275,2352,2354,2430,2432,2519,2521,2528,2536,2598,2600,2676,2678,2755,2757,2833,2835"
+          for f in stills/*.jpg;do echo "$f $(ffmpeg -v info -i $f -vf signalstats,metadata=print -an -f null - 2>&1|grep -om1 'YAVG=[0-9.]*')">>luma.txt;done;cat luma.txt
+          ffmpeg -v error -y -pattern_type glob -i 'stills/*.jpg' -vf scale=180:320,tile=8x10 -frames:v 1 contact.jpg
       - uses: actions/upload-artifact@v4
-        with:
-          name: living-story-library-stills
-          path: |
-            living-story-library/stills
-            living-story-library/seq
-          retention-days: 3
+        with: {name: living-story-library-stills, path: living-story-library/contact.jpg, retention-days: 3}
