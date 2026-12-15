@@ -15,7 +15,7 @@ jobs:
           npm install --no-audit --no-fund playwright-core@1.49.1
           pip install -q pillow
           export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
-          FRAMES=$(python3 -c "print(','.join(str(f) for f in list(range(0,3079,30))+[915,945,975,1365,1395,1425,1935,1965,1995,1996,2025]))")
+          FRAMES=$(python3 -c "print(','.join(str(f) for f in list(range(15,3079,30))+[915,945,975,1365,1395,1425,1935,1965,1995,1996,2025]))")
           timeout 1500 node render.mjs probe "$FRAMES" 1 0.85
           node render_thumb.mjs
           python3 - << 'EOF'
@@ -23,7 +23,7 @@ jobs:
           import glob, statistics, os
           ls=[]
           for sec in range(103):
-              fn=f'probe/f{sec*30:04d}.jpg'
+              fn=f'probe/f{sec*30+15:04d}.jpg'
               im=Image.open(fn).convert('L').resize((135,240)); px=list(im.getdata()); ls.append(sum(px)/len(px))
           jumps=[(round(abs(b-a),1),i+1) for i,(a,b) in enumerate(zip(ls,ls[1:]))]
           print('LUMA median',round(statistics.median(ls),1),'min',round(min(ls),1),'max',round(max(ls),1))
@@ -38,7 +38,7 @@ jobs:
           cols,tw,th=9,180,320; rows=(103+cols-1)//cols
           sheet=Image.new('RGB',(cols*tw,rows*(th+22)),(20,20,30)); d=ImageDraw.Draw(sheet)
           for i in range(103):
-              im=Image.open(f'probe/f{i*30:04d}.jpg').resize((tw,th))
+              im=Image.open(f'probe/f{i*30+15:04d}.jpg').resize((tw,th))
               x,y=(i%cols)*tw,(i//cols)*(th+22); sheet.paste(im,(x,y+22)); d.text((x+6,y+4),f'{i}s L{ls[i]:.0f}',fill=(255,255,120))
           sheet.save('probe-contact.jpg',quality=82)
           # strip transisi
