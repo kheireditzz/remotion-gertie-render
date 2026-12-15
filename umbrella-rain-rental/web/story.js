@@ -108,7 +108,7 @@ export const camAt = (f) => {
     pos[1] += Math.pow(Math.sin(t * Math.PI), 0.5) * (4.0 + dist * 0.18);
     const midLook = [(p.look[0] + c.look[0]) / 2, 1.8, (p.look[2] + c.look[2]) / 2];
     const look = [0, 1, 2].map((j) => u * u * p.look[j] + 2 * u * t * midLook[j] + t * t * c.look[j]);
-    return { pos, look, fov: lerp(p.fov, c.fov, t) + Math.sin(t * Math.PI) * 5,
+    return { pos, look, sets: [SHOTS[i].set, SHOTS[i + 1].set], fov: lerp(p.fov, c.fov, t) + Math.sin(t * Math.PI) * 5,
       roll: lerp(p.roll, c.roll, t) + Math.sin(t * Math.PI) * 1.6,
       shadowAt: lerp3(p.shadowAt, c.shadowAt, t), whip: Math.sin(t * Math.PI) };
   }

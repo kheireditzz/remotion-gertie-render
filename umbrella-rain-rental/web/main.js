@@ -1186,7 +1186,8 @@ window.renderFrame = (f) => {
   camera.fov = C.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   // culling set jauh (SwiftShader): hanya set dekat kamera / shot aktif
   for (const [name, g] of Object.entries(SETS))
-    g.visible = name === S.set || Math.hypot(SETPOS[name][0] - camera.position.x, SETPOS[name][1] - camera.position.z) < 44;
+    g.visible = C.sets ? C.sets.includes(name)
+      : name === S.set || Math.hypot(SETPOS[name][0] - camera.position.x, SETPOS[name][1] - camera.position.z) < 44;
   for (const fn of ANIM) fn(W2, f);
   placeSun(L, new THREE.Vector3(...(C.shadowAt || C.look)));
   drawActors([...actorsAt(f, TT), ...fxAt(f, TT)], camera);
