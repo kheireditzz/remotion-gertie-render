@@ -963,13 +963,13 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       reg(houseProp(0.92,'#e2f2dc','#2e7d42'),4.5,-3.5,-0.12,1.5);
       // benda mungil -> asli: taksi mainan, kunci raksasa, jembatan, kue saku
       const taxi=grow(taxiProp(1.0),1.35,-0.85,-0.35,1.6,1.05,0);
-      const key=grow(bigKeyProp(1.0),2.75,-1.55,0.25,0.8,1.25,2.0);
-      const bridge=grow(bridgeProp(1.0),-2.6,-0.6,-0.25,1.8,0.85,4.0);
-      const cake=grow(cakeSliceProp(1.0),1.35,1.25,-0.3,0.9,1.45,1.0);
+      const key=grow(bigKeyProp(1.0),2.0,1.55,0.25,0.8,1.35,2.0);
+      const bridge=grow(bridgeProp(1.0),-1.9,1.35,-0.25,1.8,0.8,4.0);
+      const cake=grow(cakeSliceProp(1.0),0.85,1.75,-0.3,0.9,1.6,1.0);
       const key2=grow(bigKeyProp(1.0),-3.3,0.55,0.5,0.7,0.9,3.0);
       const taxi2=grow(taxiProp(1.0),-3.1,-1.9,0.3,1.3,0.8,5.0);
       const bug=reg(ladybugProp(1.3),-1.9,1.35,0.6,0.55);
-      const glassSmall=reg(magnifierProp(0.8),-1.75,1.15,0.3,0.5);
+      const glassSmall=reg(magnifierProp(0.8),-2.6,0.6,0.3,0.5);
       glassSmall.rotation.z=0.35;
       const glassGiant=reg(magnifierProp(1.9),2.35,-1.1,-0.15,1.1);
       glassGiant.rotation.z=0.3;
