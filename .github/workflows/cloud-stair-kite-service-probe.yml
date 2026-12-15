@@ -1,0 +1,32 @@
+name: Probe stills cloud-stair-kite-service
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: cloud-stair-kite-service
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: cloud-stair-kite-service
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,38,120,202,285,367,446,524,603,682,770,862,944,1023,1105,1188,1270,1356,1442,1528,1614,1697,1775,1858,1940,2019,2101,2187,2269,2352,2438,2524,2610,2692,2771,2850,2932,86,172,251,337,416,494,573"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cloud-stair-kite-service-stills
+          path: |
+            cloud-stair-kite-service/stills
+            cloud-stair-kite-service/seq
+          retention-days: 3
