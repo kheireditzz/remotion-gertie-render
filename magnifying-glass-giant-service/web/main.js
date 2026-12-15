@@ -910,7 +910,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const water=add(box(3.6,0.06,1.5),pbr({color:'#3e9fd8',roughness:0.15,metalness:0.1,envMapIntensity:1.4,transparent:true,opacity:0.85}),0,0.04,0,g,{cast:false});
       g.scale.setScalar(scale); return g;
     }
-    function cakeProp(scale=1){
+    function cakeSliceProp(scale=1){
       const g=new THREE.Group();
       add(cyl(0.72,0.6,0.07,28),pbr({color:'#ffffff',roughness:0.35,envMapIntensity:0.9}),0,0.05,0,g);
       const sponge=pbr({color:'#f2c879',roughness:0.85});
@@ -965,7 +965,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const taxi=grow(taxiProp(1.0),1.35,-0.85,-0.35,1.6,1.05,0);
       const key=grow(bigKeyProp(1.0),-1.7,-1.15,0.25,0.8,1.15,2.0);
       const bridge=grow(bridgeProp(1.0),2.9,0.75,-0.25,1.8,0.95,4.0);
-      const cake=grow(cakeProp(1.0),0.95,0.95,-0.3,0.8,1.0,1.0);
+      const cake=grow(cakeSliceProp(1.0),0.95,0.95,-0.3,0.8,1.0,1.0);
       const key2=grow(bigKeyProp(1.0),-3.3,0.55,0.5,0.7,0.9,3.0);
       const taxi2=grow(taxiProp(1.0),-3.1,-1.9,0.3,1.3,0.8,5.0);
       const bug=reg(ladybugProp(0.9),-2.5,1.15,0.6,0.45);
