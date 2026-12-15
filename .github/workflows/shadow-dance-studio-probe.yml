@@ -20,7 +20,7 @@ jobs:
         run: |
           export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
           echo "CHROME=$CHROME"
-          timeout 1500 node render.mjs stills "0,680,688,695,705,1100,1335,1630,1658,1668,1678,1695,1710,1860,2245,2255,2265,2280,2295,2725"
+          timeout 1500 node render.mjs stills "680,688,695,705,1100,1335,1658,1668,1678,2245,2255,2265,2280,2295"
       - uses: actions/upload-artifact@v4
         with:
           name: shadow-dance-studio-stills
