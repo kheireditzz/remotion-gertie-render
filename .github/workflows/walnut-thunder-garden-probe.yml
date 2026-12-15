@@ -1,0 +1,32 @@
+name: Probe stills walnut-thunder-garden
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: walnut-thunder-garden
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: walnut-thunder-garden
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,38,116,195,277,363,446,524,607,689,777,866,944,1023,1105,1188,1270,1352,1435,1521,1603,1682,1764,1850,1933,2011,2094,2180,2266,2352,2438,2524,2606,2685,2764,2842,2925,86,165,243,329,416,494,573"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: walnut-thunder-garden-stills
+          path: |
+            walnut-thunder-garden/stills
+            walnut-thunder-garden/seq
+          retention-days: 3
