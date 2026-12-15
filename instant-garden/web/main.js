@@ -1047,15 +1047,15 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         return o;
       };
       const heroTree = reg(appleTreeProp(1.12, 16), 1.7, -0.7, -0.15, 1.7);
-      const sprout = reg(sproutProp(1.5), -0.4, 2.3, 0.2, 0.65);
+      const sprout = reg(sproutProp(0.95), -0.9, 1.9, 0.2, 0.5);
       const hedge = reg(hedgeProp(1.15), -2.7, -1.5, 0.35, 1.6);
       const hedge2 = reg(hedgeProp(0.95, false), 4.1, -3.1, -0.3, 1.3);
-      const sun1 = reg(sunflowerProp(1.05), -3.9, 0.6, 0.25, 0.5);
+      const sun1 = reg(sunflowerProp(1.25), -3.3, 1.7, 0.25, 0.55);
       const sun2 = reg(sunflowerProp(0.85), 3.6, 1.5, -0.3, 0.45);
       const can = reg(wateringCanProp(1.25), -1.9, 2.2, 0.55, 0.65);
       const can2 = reg(wateringCanProp(0.95, '#c0392b'), 2.9, 2.7, -0.7, 0.55);
-      const roots = reg(rootsRoadProp(1.1), 0.6, -4.3, 0.1, 1.7);
-      const treehouse = reg(treehouseProp(0.92), -0.9, -5.6, 0.12, 1.8);
+      const roots = reg(rootsRoadProp(1.3), 1.9, -3.3, 0.1, 1.9);
+      const treehouse = reg(treehouseProp(1.08), -1.7, -4.4, 0.12, 2.0);
       const pumpkin = reg(pumpkinProp(1.0), 3.1, -1.2, 0.4, 0.75);
       const tree2 = reg(appleTreeProp(0.8, 10), -4.8, -3.8, 0.4, 1.3);
       // baris bunga + rumput berbilah foreground/midground (HARUS BANYAK)
@@ -1079,11 +1079,11 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const dropM = pbr({ color: '#4db8e8', roughness: 0.08, metalness: 0.1, envMapIntensity: 1.8, emissive: '#2e8fc4', emissiveIntensity: 0.35 });
       const dropMeshes = [];
       for (let i = 0; i < 16; i++) {
-        const d = add(sph(0.045, 10, 8), dropM, 0, 0, 0, drops, { cast: false });
+        const d = add(sph(0.028, 10, 8), dropM, 0, 0, 0, drops, { cast: false });
         d.scale.y = 1.5; dropMeshes.push(d);
       }
       // kanopi kota menutup langit (eskalasi) — daun raksasa di atas
-      const canopyTop = grp(g, x, 6.4, z - 3.4);
+      const canopyTop = grp(g, x, 5.7, z - 3.2);
       const greens = ['#2e7d32', '#388e3c', '#43a047'];
       [[-3.6, 0, 0, 1.9], [-1.2, 0.5, -0.5, 2.2], [1.4, 0.4, 0.2, 2.1], [3.8, -0.1, -0.4, 1.8], [0.2, 1.0, -1.0, 1.9]]
         .forEach(([cx, cy, cz, cs], i) => leafBall(canopyTop, cx, cy, cz, cs, greens[i % 3]));
@@ -1102,7 +1102,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         heroTree.userData.canopy.rotation.z = Math.sin(f * 0.045 + off) * (crazy ? 0.035 : 0.016);
         heroTree.userData.apples.position.y = Math.sin(f * 0.09 + off) * 0.035;
         tree2.userData.canopy.rotation.z = Math.sin(f * 0.04 + 2 + off) * 0.018;
-        sprout.scale.setScalar(1.5 * (grow ? 1 + 0.10 * (0.5 + 0.5 * Math.sin(f * 0.14)) : 1));
+        sprout.scale.setScalar(0.95 * (grow ? 1 + 0.10 * (0.5 + 0.5 * Math.sin(f * 0.14)) : 1));
         sprout.rotation.z = Math.sin(f * 0.08 + off) * 0.05;
         hedge.scale.setScalar(1.15 * (crazy ? 1.14 + 0.02 * Math.sin(f * 0.12) : 1));
         hedge2.scale.setScalar(0.95 * (crazy ? 1.18 : 1));
@@ -1120,12 +1120,12 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         drops.visible = watering;
         if (watering) dropMeshes.forEach((d, i) => {
           const u = ((f * 0.028 + i / 16) % 1);
-          d.position.set(x - 1.05 + u * 0.75 + Math.sin(i * 7.3) * 0.09,
+          d.position.set(x - 1.05 + u * 0.35 + Math.sin(i * 7.3) * 0.09,
             1.55 - u * u * 1.05 + Math.sin(u * 3.14) * 0.28,
-            z + 2.25 + Math.cos(i * 5.1) * 0.10);
+            z + 1.95 + Math.cos(i * 5.1) * 0.10);
           d.scale.setScalar(0.8 + u * 0.5); d.scale.y *= 1.5;
         });
-        if (canopyTop.visible) canopyTop.position.y = 6.4 + Math.sin(f * 0.04 + off) * 0.14;
+        if (canopyTop.visible) canopyTop.position.y = 5.7 + Math.sin(f * 0.04 + off) * 0.14;
         items.forEach((it) => { it.blob.visible = it.o.visible; });
       });
     }
