@@ -954,7 +954,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       });
       const heroPlanet = reg(planetProp(1.65, '#e8b04e', '#c47a2e', '#f2d894', true, true), 1.85, -1.15, -0.15, 0, 2.55); // hook: planet bercincin raksasa
       const sunBig = reg(sunProp(1.55), 0.3, -2.2, 0.1, 0, 3.35); // walikota jadi matahari
-      const firstBall = reg(juggleBallProp(1.7, ['#d92b2b', '#ffd94e', '#2e5aa8']), -1.7, -1.5, 0.18, 0, 2.7); // bola pertama callback
+      const firstBall = reg(juggleBallProp(1.35, ['#d92b2b', '#ffd94e', '#2e5aa8']), -1.7, -1.5, 0.18, 0, 2.7); // bola pertama callback
       reg(crateProp(1.25), 2.9, 1.9, 0.3, 0.85);
       reg(crateProp(0.95), -3.1, 2.1, -0.4, 0.7);
       // panggung papan + tirai merah sirkus
@@ -979,9 +979,9 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       // garis orbit miring mengelilingi penjugle
       const orbitLines = [];
       for (const [rr, tilt, cc] of [[2.9, 0.32, '#ffd94e'], [3.45, -0.22, '#7dd8ff']]) {
-        const line = add(new THREE.TorusGeometry(rr, 0.018, 6, 72),
-          new THREE.MeshStandardMaterial({ color: cc, emissive: new THREE.Color(cc), emissiveIntensity: 0.85, roughness: 0.4, transparent: true, opacity: 0.75 }),
-          x, 2.35, z - 0.4, g, { cast: false });
+        const line = add(new THREE.TorusGeometry(rr, 0.010, 6, 72),
+          new THREE.MeshStandardMaterial({ color: cc, emissive: new THREE.Color(cc), emissiveIntensity: 0.6, roughness: 0.4, transparent: true, opacity: 0.42 }),
+          x, 2.62, z - 0.4, g, { cast: false });
         line.rotation.x = Math.PI / 2 + tilt; line.userData.ndSkip = true; orbitLines.push(line);
       }
       // planet-planet mengorbit penjugle seperti planet kecil
@@ -1049,7 +1049,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
           const speed = crazy ? 0.016 : 0.0075;
           const a = f * speed * (i % 2 ? -1 : 1) + i * (Math.PI * 2 / 6) + off;
           const rad = (crazy ? 3.35 : 2.9) + (i % 3) * 0.38;
-          o.position.set(x + Math.cos(a) * rad, 2.35 + Math.sin(a * 1.0 + i) * (crazy ? 0.95 : 0.62), z - 0.4 + Math.sin(a) * rad * 0.52);
+          o.position.set(x + Math.cos(a) * rad, 2.58 + Math.sin(a * 1.0 + i) * (crazy ? 0.9 : 0.55), z - 0.55 + Math.sin(a) * rad * 0.40);
           o.rotation.y = f * 0.03 + i;
           o.rotation.z = Math.sin(f * 0.04 + i * 1.7) * 0.18;
         });
