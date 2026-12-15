@@ -1,0 +1,32 @@
+name: Probe stills living-chalk-drawing
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: living-chalk-drawing
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: living-chalk-drawing
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,38,116,195,274,352,431,514,610,700,783,867,946,1024,1103,1181,1265,1354,1443,1532,1615,1694,1778,1867,1962,2052,2130,2214,2298,2376,2455,2539,2623,2706,2790,2869,2947,86,165,243,322,401,479,568"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: living-chalk-drawing-stills
+          path: |
+            living-chalk-drawing/stills
+            living-chalk-drawing/seq
+          retention-days: 3
