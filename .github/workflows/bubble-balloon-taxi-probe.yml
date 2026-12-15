@@ -1,0 +1,32 @@
+name: Probe stills bubble-balloon-taxi
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: bubble-balloon-taxi
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: bubble-balloon-taxi
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,39,126,213,300,387,468,550,637,729,816,896,982,1075,1162,1243,1325,1405,1485,1566,1647,1728,1810,1897,1989,2076,2158,2239,2321,2402,2483,2570,2663,2750,2830,2910,2997,89,182,263,356,437,518,600"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bubble-balloon-taxi-stills
+          path: |
+            bubble-balloon-taxi/stills
+            bubble-balloon-taxi/seq
+          retention-days: 3
