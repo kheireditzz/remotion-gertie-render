@@ -128,7 +128,9 @@ export const camAt = (f) => {
               Math.max(p.pos[1], c.pos[1]) + 21.0 + dist * 0.65,
               Math.max(p.pos[2], c.pos[2]) + 22.0];
     const pos = [0, 1, 2].map((j) => u * u * p.pos[j] + 2 * u * t * ctrl[j] + t * t * c.pos[j]);
-    const midLook = [(p.look[0] + c.look[0]) / 2, 1.1, (p.look[2] + c.look[2]) / 2];
+    const midLook = [(p.look[0] + c.look[0]) / 2,
+      SHOTS[i].set !== SHOTS[i + 1].set && dist > 8 ? 1.1 + dist * 0.17 : 1.1,
+      (p.look[2] + c.look[2]) / 2]; // REPAIR 329c tatapan flight ke skyline, bukan top-down jalan gelap (pelajaran 317b)
     let look = [0, 1, 2].map((j) => u * u * p.look[j] + 2 * u * t * midLook[j] + t * t * c.look[j]);
     if (SHOTS[i].set !== SHOTS[i + 1].set) { const lt2 = smooth(clamp((t - 0.15) / 0.55));
       look = [0, 1, 2].map((j) => lerp(look[j], c.look[j], lt2)); }
