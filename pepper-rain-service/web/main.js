@@ -448,7 +448,7 @@ function clinicMachine(g, x, z) { // mesin Ear-Down: kabinet + layar + dial + se
   add(tbox(1.25, 2.3, 0.85, 1.6), teal, 0, 1.15, 0, s);
   add(tbox(1.35, 0.18, 0.95, 1), M.steel, 0, 2.38, 0, s);
   add(box(0.85, 0.62, 0.06), M.black, 0, 1.85, 0.45, s, { cast: false });
-  sign(s, ['TUNE 1 STRING', 'TOWN LEANS!'], 0.78, 0.54, 0, 1.85, 0.49, { bg: '#0c2a3a', fg: '#7dffb0', border: null });
+  sign(s, ['SHAKE PEPPER', 'CLOUD SNEEZES!'], 0.78, 0.54, 0, 1.85, 0.49, { bg: '#0c2a3a', fg: '#7dffb0', border: null });
   const dials = [];
   for (let i = 0; i < 3; i++) { const d = grp(s, -0.36 + i * 0.36, 1.32, 0.46);
     add(cyl(0.13, 0.13, 0.05, 20), M.white, 0, 0, 0, d, { cast: false }).rotation.x = Math.PI / 2;
@@ -507,7 +507,7 @@ function buildStreet() {
     for (let i = 0; i < 6; i++) add(box(0.42, 0.09, 1.27), M.white, -1.9 + i * 0.76, 2.56, 1.05, s, { cast: false }).rotation.x = 0.34;
     return s; };
   shop(-3.4, 'BAKERY', '#7a3a1e', '#ffd94e', '#c0453e');
-  shop(1.6, 'CLOUD TAILOR', '#1c3a5c', '#ffffff', '#159a8c');
+  shop(1.6, 'PEPPER RAIN', '#1c3a5c', '#ffffff', '#159a8c');
   shop(6.2, 'LIBRARY', '#1e6a3e', '#ffffff', '#e0a81c');
   wideHatStand(g, 3.6, -2.2); wideHatStand(g, -0.6, -2.5);
   // meja kue foreground hook
@@ -607,7 +607,7 @@ function buildRally() {
   sign(podium, ['★'], 0.5, 0.5, 0, 0.62, 0.35, { bg: '#2e5aa8', fg: '#ffd94e', border: '#ffd94e' });
   const mic = add(cyl(0.02, 0.02, 0.55, 8), M.iron, 0.18, 1.28, 0.2, podium); mic.rotation.z = -0.5;
   add(sph(0.07, 10, 8), M.black, 0.32, 1.5, 0.2, podium, { cast: false });
-  sign(g, ['TOWN LEANS!'], 5.6, 0.95, -0.4, 4.35, -0.4, { bg: '#2e5aa8', fg: '#ffffff', border: '#ffd94e' });
+  sign(g, ['PEPPER RAIN DAY!'], 5.6, 0.95, -0.4, 4.35, -0.4, { bg: '#2e5aa8', fg: '#ffffff', border: '#ffd94e' });
   for (const sx of [-1, 1]) add(cyl(0.05, 0.05, 4.3, 8), M.iron, -0.4 + sx * 2.9, 2.15, -0.45, g);
   // bunting
   const bcols = ['#e2453c', '#f2c14e', '#3fa8d8', '#4f9a5c'];
@@ -661,7 +661,7 @@ function buildOffice() {
     add(tbox(2.3, 0.8, 0.95, 1.4), toon({ color: '#5c6b7a' }), 0, 0.42, 0, d);
     const mon = grp(d, -0.45, 0.9, -0.28); mon.rotation.y = 0.18;
     add(tbox(0.95, 0.62, 0.06, 1), M.black, 0, 0.48, 0, mon);
-    sign(mon, ['LEANS ↑'], 0.84, 0.5, 0, 0.48, 0.04, { bg: '#0c2a3a', fg: '#7dffb0', border: null });
+    sign(mon, ['RAIN ↓'], 0.84, 0.5, 0, 0.48, 0.04, { bg: '#0c2a3a', fg: '#7dffb0', border: null });
     add(box(0.12, 0.34, 0.12), M.iron, 0, 0.08, 0, mon);
     for (let r2 = 0; r2 < 3; r2++) for (let c2 = 0; c2 < 8; c2++)
       add(box(0.07, 0.025, 0.07), M.black, -0.75 + c2 * 0.095, 0.93, 0.22 + r2 * 0.1, d, { cast: false });
@@ -889,7 +889,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       for (const yy of [0.14, 0.36, 0.58]) add(box(1.86, 0.09, 1.16), woodL, 0, yy, 0, g, { cast: false });
       sign(g, ['PEPPER RAIN'], 1.55, 0.34, 0, 0.34, 0.60, { bg: '#fdfaf2', fg: '#c0392b', border: '#2e9e5b' });
       [[-0.55, -0.22], [0, 0.18], [0.55, -0.22]].forEach(([bx, bz]) => {
-        const b = needleProp(0.72); b.position.set(bx, 0.60, bz); g.add(b); });
+        const b = needleProp(0.48); b.position.set(bx, 0.60, bz); g.add(b); });
       const cols = ['#2e9e5b', '#e8762b', '#e86a9a', '#f2c14e'];
       cols.forEach((c, i) => { const pk = add(tbox(0.34, 0.48, 0.04, 1),
         pbr({ color: c, roughness: 0.6 }), -0.68 + i * 0.45, 0.82, 0.42, g, { cast: false }); pk.rotation.x = -0.28; });
@@ -1063,7 +1063,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const stage = reg(stageProp2(0.9), 0.1, -6.2, 0, 2.6);
       // kotak jahit terbuka foreground kiri + spool raksasa kanan
       const box1 = reg(sewingBox(1.15), -2.45, -0.55, 0.35, 1.3);
-      const bigSpool = reg(needleProp(1.9), 2.9, -0.9, 0, 0.8);
+      const bigSpool = reg(needleProp(1.35), 3.1, -1.1, 0, 0.8);
       const spool2 = reg(spoolProp('#e86a9a', 1.3), 3.65, -0.2, 0, 0.6);
       const pocket = reg(pocketPatch(1.25), -3.15, 0.75, 0.3, 0.9);
       // genangan hujan bocor di jalan
@@ -1148,7 +1148,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
           t.scale.setScalar(1 - i / 30);
         });
         box1.rotation.y = 0.35 + Math.sin(f * 0.025 + off) * 0.05;
-        bigSpool.rotation.y = Math.sin(f * 0.03 + off) * 0.22; bigSpool.rotation.z = chaos ? Math.PI + Math.sin(f * 0.05) * 0.12 : Math.sin(f * 0.02) * 0.05; bigSpool.position.y = chaos ? 2.45 : 0;
+        bigSpool.rotation.y = Math.sin(f * 0.03 + off) * 0.22; bigSpool.rotation.z = chaos ? Math.PI + Math.sin(f * 0.05) * 0.12 : Math.sin(f * 0.02) * 0.05; bigSpool.position.y = chaos ? 1.78 : 0;
         spool2.rotation.y = -f * 0.02;
         pocket.visible = calm || ['hook', 'callback'].includes(W2.shot);
         buildings.forEach((b, i) => { b.rotation.z = Math.sin(f * 0.02 + i + off) * 0.006; });
@@ -1173,7 +1173,7 @@ const HELD_PROPS = {
   cake: () => cakeProp(0.92), soup: () => soupProp(), phone: () => { const p = phoneProp(); p.scale.setScalar(0.78); return p; },
   icepack: () => icePackProp(), money: () => moneyProp(),
   homework: () => paperProp(['PEPPER RAIN', '5 COINS'], '#fdfaf2', '#24222a'),
-  needle: () => needleProp(0.78), sheet: () => paperProp(['PEPPER RAIN', '5 COINS'], '#fdfaf2', '#24222a'),
+  needle: () => needleProp(0.42), sheet: () => paperProp(['PEPPER RAIN', '5 COINS'], '#fdfaf2', '#24222a'),
   ticket: () => paperProp(['PEPPER RAIN', '5 COINS'], '#ffe9a8', '#7a3a1e'),
   apple: () => appleProp(),
 };
