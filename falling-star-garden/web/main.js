@@ -194,7 +194,7 @@ function camPose(s,k){const push=.10*k;const pos=lerp3(s.cam,s.look,push*.55);
  const ang=(k-.5)*.10;const dx=pos[0]-s.look[0],dz=pos[2]-s.look[2];
  const ca=Math.cos(ang),sa=Math.sin(ang);
  return {pos:[s.look[0]+dx*ca-dz*sa,pos[1]+Math.sin(k*3.14)*.22,s.look[2]+dx*sa+dz*ca],look:s.look};}
-const SHOT_EXP_RAW=[0.953, 0.816, 0.619, 0.838, 0.922, 0.677, 0.901, 0.779, 0.42, 1.25, 0.85, 0.85, 0.724, 0.664, 0.862, 0.48, 1.22, 1.22, 0.66, 1.019, 1.293, 1.147, 0.8, 0.88, 0.8, 0.749, 0.759, 1.062, 0.95, 0.968, 0.781, 0.771, 1.6, 1.75, 0.8, 0.859];
+const SHOT_EXP_RAW=[0.953, 0.816, 0.619, 0.838, 0.922, 0.677, 0.901, 0.779, 0.38, 1.5, 1.05, 0.85, 0.724, 0.664, 0.862, 0.48, 1.22, 1.22, 0.66, 1.019, 1.293, 1.147, 0.8, 0.88, 0.8, 0.749, 0.759, 1.062, 0.95, 0.968, 0.781, 0.771, 1.6, 1.75, 0.8, 0.859];
 // PERBAIKAN 355: preset exposure disamakan + blend lintas transisi (lightAt) agar luma jump/dtk <=40.
 // Akar lama: SHOT_EXP ekstrem 0.45 -> 1.6 (shot15->16) + glow bintang .8 pop-in = flash 41-52/dtk.
 const SHOT_EXP=(()=>{const a=SHOT_EXP_RAW.map(v=>Math.max(.48,Math.min(1.45,v)));
@@ -224,8 +224,8 @@ window.renderFrame=(f)=>{
  else{const u=smooth((t-riseA)/(riseB-riseA));
   star1.position.set(lerp(1.7,-16,u),lerp(.72,12.6,Math.pow(u,.8))+Math.sin(u*Math.PI)*2.2,lerp(.9,-12,u));}
  star1.rotation.y=t*.7;star1.rotation.z=Math.sin(t*1.7)*.14;
- const pulse=1+Math.sin(t*3.2)*.03;star1.scale.setScalar(.62*pulse);star1.userData.glow.material.opacity=star1.userData.glowOp*smooth((camera.position.distanceTo(star1.position)-1.8)/3.2);
- gardenStars.forEach((st,i)=>{const u=clamp((t-(SHOTS[7].a+i*2.4))/1.2);st.visible=u>0;st.userData.glow.material.opacity=st.userData.glowOp*smooth((camera.position.distanceTo(st.position)-1.8)/3.2);st.scale.setScalar(st.userData.base*(.25+.75*smooth(u)));st.rotation.y=t*.8+i;st.position.y=gsPos[i][1]+Math.sin(t*2+i)*.05;});
+ const pulse=1+Math.sin(t*3.2)*.03;star1.scale.setScalar(.62*pulse);star1.userData.glow.material.opacity=star1.userData.glowOp*smooth((camera.position.distanceTo(star1.position)-2.5)/6.0);
+ gardenStars.forEach((st,i)=>{const u=clamp((t-(SHOTS[7].a+i*2.4))/1.2);st.visible=u>0;st.userData.glow.material.opacity=st.userData.glowOp*smooth((camera.position.distanceTo(st.position)-2.5)/6.0);st.scale.setScalar(st.userData.base*(.25+.75*smooth(u)));st.rotation.y=t*.8+i;st.position.y=gsPos[i][1]+Math.sin(t*2+i)*.05;});
  lanterns.forEach((st,i)=>{const u=clamp((t-(SHOTS[14].a+i*.5))/1.0);st.visible=u>0;st.scale.setScalar(st.userData.base*(.25+.75*smooth(u)));st.rotation.y=-t*.9+i;});
  jarStars.forEach((st,i)=>{const u=clamp((t-(SHOTS[26].a+i*.25))/1.2);st.visible=u>0;st.scale.setScalar(st.userData.base*(.25+.75*smooth(u)));st.rotation.y=t+i;});
  const rainRamp=smooth((t-SHOTS[19].a)/1.5)*smooth((SHOTS[29].b-t)/1.5);const raining=rainRamp>.02;
