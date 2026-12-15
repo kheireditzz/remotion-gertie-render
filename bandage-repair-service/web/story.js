@@ -59,7 +59,7 @@ export const SHOTS = [
   SH('callback',90.16,92.75,'street','golden',[0,2.2,0.6],{r:[6.2,4.6],ang:[-14,8],h:[3.4,2.2],fov:[45,42]},{dof:6}),
   SH('cta',92.82,95.41,'street','golden',[0,1.45,0.7],{r:[4.4,3.7],ang:[12,-9],h:[1.9,1.65],fov:[43,41]},{dof:8}),
 ];
-export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
+export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || [...SHOTS].reverse().find((s) => f > s.b) || SHOTS[0]; // tahan shot sebelumnya di gap antar-shot, jangan flash cta
 const focusOf = (S) => [SETX[S.set] + S.focus[0], S.focus[1], S.focus[2]];
 function camRaw(S, f) {
   const t = smooth(clamp((f - S.a) / Math.max(1, S.b - S.a)));
