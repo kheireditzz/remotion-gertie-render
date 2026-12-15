@@ -607,7 +607,7 @@ function buildRally() {
   sign(podium, ['★'], 0.5, 0.5, 0, 0.62, 0.35, { bg: '#2e5aa8', fg: '#ffd94e', border: '#ffd94e' });
   const mic = add(cyl(0.02, 0.02, 0.55, 8), M.iron, 0.18, 1.28, 0.2, podium); mic.rotation.z = -0.5;
   add(sph(0.07, 10, 8), M.black, 0.32, 1.5, 0.2, podium, { cast: false });
-  sign(g, ['CLOCKS SPIN!'], 5.6, 0.95, -0.4, 4.35, -0.4, { bg: '#2e5aa8', fg: '#ffffff', border: '#ffd94e' });
+  sign(g, ['MIRRORS PEEK!'], 5.6, 0.95, -0.4, 4.35, -0.4, { bg: '#2e5aa8', fg: '#ffffff', border: '#ffd94e' });
   for (const sx of [-1, 1]) add(cyl(0.05, 0.05, 4.3, 8), M.iron, -0.4 + sx * 2.9, 2.15, -0.45, g);
   // bunting
   const bcols = ['#e2453c', '#f2c14e', '#3fa8d8', '#4f9a5c'];
@@ -995,7 +995,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         items.push({ o, blob, ry });
         return o;
       };
-      const heroMirror = reg(mirrorProp(1.05, '#5a3a22', '+10s'), 2.0, -0.9, -0.15, 1.1);
+      const heroMirror = reg(mirrorProp(1.12, '#5a3a22', '+10s'), 1.5, -0.55, -0.15, 1.1);
       const chair = reg(barberChairProp(1.0), -1.9, -0.2, 0.35, 0.85);
       const pole = reg(poleProp(1.0), -3.6, -1.6, 0, 0.55);
       const m2 = reg(mirrorProp(0.85, '#c94f2e', '+10s'), -0.4, -3.4, 0.12, 0.9);
@@ -1058,8 +1058,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
 const HELD_PROPS = {
   cake: () => cakeProp(0.92), soup: () => soupProp(), phone: () => { const p = phoneProp(); p.scale.setScalar(0.78); return p; },
   icepack: () => icePackProp(), money: () => moneyProp(),
-  homework: () => paperProp(['QUIZ', 'TODAY'], '#fdfaf2', '#24222a'),
-  scissors: () => scissorsProp(0.85), comb: () => combProp(1.05),
+  homework: () => paperProp(['GOAL!', '+10s'], '#fdfaf2', '#24222a'),
+  scissors: () => scissorsProp(0.85), comb: () => combProp(0.68),
   apple: () => appleProp(),
 };
 const heldObjs = {};
