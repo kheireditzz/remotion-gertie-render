@@ -15,7 +15,7 @@ renderer.setPixelRatio(1); renderer.setSize(W, H, false);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.NoToneMapping;
-const GRADE = { exposure: 0.82, acesMix: 0.72, warm: [1.045, 1.0, 0.94], bloom: 0.32, bloomThresh: 0.72, ao: 0.55 };
+const GRADE = { exposure: 0.96, acesMix: 0.72, warm: [1.045, 1.0, 0.94], bloom: 0.32, bloomThresh: 0.72, ao: 0.55 };
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(42, W / H, 0.08, 900);
 const rx = (a) => a * Math.PI / 180;
@@ -849,13 +849,11 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       for(const sx of[-1,1]){
         const fore=new THREE.Group();fore.position.set(sx*0.06,0.05,0.18);g.add(fore);
         const fw=add(sph(0.5,26,18),wingMat,sx*0.42,0,0.10,fore);fw.scale.set(0.95,0.07,0.62);fw.rotation.y=sx*-0.35;
-        const fe=add(sph(0.5,26,18),edgeMat,sx*0.45,-0.018,0.10,fore,{cast:false});fe.scale.set(1.0,0.05,0.66);fe.rotation.y=sx*-0.35;
-        for(let i=0;i<4;i++){const spot=add(sph(0.055-(i%2)*0.015,12,8),toon({color:i%2?'#ffffff':'#ffd94e'}),sx*(0.30+i*0.17),0.045,0.28-i*0.13,fore,{cast:false});spot.scale.y=0.35;}
+        for(let i=0;i<4;i++){const spot=add(sph(0.055-(i%2)*0.015,12,8),toon({color:i%2?'#ffffff':'#ffd94e'}),sx*(0.30+i*0.17),0.045,0.28-i*0.13,fore,{cast:false});spot.scale.y=0.35;const spot2=spot.clone();spot2.position.y=-0.045;fore.add(spot2);}
         const vein=add(box(0.78,0.015,0.035),edgeMat,sx*0.42,0.045,0.10,fore,{cast:false});vein.rotation.y=sx*-0.35;
         const hind=new THREE.Group();hind.position.set(sx*0.06,0.03,-0.12);g.add(hind);
         const hw=add(sph(0.5,24,16),wingMat,sx*0.36,0,-0.22,hind);hw.scale.set(0.78,0.07,0.58);hw.rotation.y=sx*0.45;
-        const he=add(sph(0.5,24,16),edgeMat,sx*0.39,-0.018,-0.22,hind,{cast:false});he.scale.set(0.82,0.05,0.62);he.rotation.y=sx*0.45;
-        for(let i=0;i<3;i++){const spot=add(sph(0.05,12,8),toon({color:'#ffffff'}),sx*(0.28+i*0.16),0.045,-0.38+i*0.05,hind,{cast:false});spot.scale.y=0.35;}
+        for(let i=0;i<3;i++){const spot=add(sph(0.05,12,8),toon({color:'#ffffff'}),sx*(0.28+i*0.16),0.045,-0.38+i*0.05,hind,{cast:false});spot.scale.y=0.35;const spot2=spot.clone();spot2.position.y=-0.045;fore.add(spot2);}
         wings.push({fore,hind,sx});}
       g.userData.wings=wings; g.scale.setScalar(scale); return g;}
     function stoneProp(scale=1){ // sapu lidi/jerami: gagang kayu panjang + serat menyebar + ikatan (ref broom)
@@ -915,8 +913,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       // batu hero + ikan pengikut + splash fisik (droplet + crown + ripple)
       const stone=stoneProp(1.15);g.add(stone);
       const fishCols=['#3f9ec4','#f28c3c','#67b86a','#e86aa8','#f2c14e','#7a9ae8'];
-      const fishes=[];for(let i=0;i<12;i++){const fsh=fishProp(1.18+(i%3)*0.20,fishCols[i%6]);g.add(fsh);fishes.push(fsh);}
-      const giant=fishProp(2.6,'#2e7ab8','#eaf6f2');g.add(giant);
+      const fishes=[];for(let i=0;i<12;i++){const fsh=fishProp(0.52+(i%3)*0.10,fishCols[i%6]);g.add(fsh);fishes.push(fsh);}
+      const giant=fishProp(1.35,'#2e7ab8','#eaf6f2');g.add(giant);
       const bucket=bucketProp(1.25);bucket.position.set(x+1.35,0.12,z+0.95);g.add(bucket);
       const ripples=[];for(let i=0;i<8;i++){const rp=add(new THREE.TorusGeometry(0.4,0.035,8,28),
         new THREE.MeshBasicMaterial({color:'#eafaff',transparent:true,opacity:0.75}),0,0.09,0,g,{cast:false});
@@ -942,8 +940,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
           if(muralMode){const col=i%4,row=Math.floor(i/4);fsh.position.set(x-1.5+col*1.0,3.1-row*0.85,z-2.55);
             fsh.rotation.set(-1.15,0,0);return;}
           const lag=i*0.055,fc=((cyc-lag)%1+1)%1;
-          const fx=x+Math.sin(W2.lt*0.9+i*2.4)*(1.2+(i%4)*0.75),fz=z-0.4+Math.cos(W2.lt*0.7+i*1.7)*1.15;
-          fsh.position.set(fx,1.15+Math.abs(Math.sin(W2.lt*2.1+i*1.3))*(0.9+(i%3)*0.45),fz);
+          const fx=x+Math.sin(W2.lt*0.9+i*2.4)*(1.6+(i%4)*0.85),fz=z-1.25+Math.cos(W2.lt*0.7+i*1.7)*0.8;
+          fsh.position.set(fx,2.0+Math.abs(Math.sin(W2.lt*2.1+i*1.3))*(0.8+(i%3)*0.4),fz);
           fsh.rotation.set(-0.3,Math.sin(W2.lt*0.9+i*2.4)*1.1,Math.sin(f*0.2+i)*0.25);});
         const chase=['rich2','rich3','lonely','lonely2'].includes(W2.shot);
         giant.visible=chase;
