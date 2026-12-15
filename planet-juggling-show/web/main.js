@@ -1042,7 +1042,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         stands.forEach((pl, i) => { pl.position.y = 2.02 + Math.sin(f * 0.07 + i * 1.3 + off) * 0.04; pl.rotation.y = (i - 2) * 0.3 + f * 0.01; });
         bunt.rotation.z = Math.sin(f * 0.045 + off) * 0.008;
         const orbitOn = !['tiny', 'soup', 'library2', 'fine'].includes(W2.shot);
-        orbitLines.forEach((line, i) => { line.visible = orbitOn; line.rotation.z = f * (crazy ? 0.02 : 0.008) * (i ? -1 : 1); });
+        orbitLines.forEach((line, i) => { line.visible = false; }); // garis orbit memotong wajah di probe2
         orbiters.forEach((o, i) => {
           o.visible = orbitOn;
           if (!orbitOn) return;
