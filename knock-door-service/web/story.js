@@ -55,7 +55,7 @@ export const SHOTS = [
   SH('rally2',22.41,25.54,'rally','day',[0, 1.7, -0.5],{r:[9.2, 7.8],ang:[20, -10],h:[3.2, 2.5],fov:[47, 45]},{dof:3}),
   SH('hats2',25.54,28.08,'street','day',[0.45, 1.45, 0.4],{r:[4.2, 3.5],ang:[14, -8],h:[1.75, 1.6],fov:[42, 39]},{dof:9}),
   SH('milo',28.08,30.92,'street','golden',[-0.2, 1.35, 0.5],{r:[4.8, 4.0],ang:[-14, 9],h:[1.6, 1.8],fov:[43, 41]},{dof:7}),
-  SH('soup',30.92,33.76,'home','indoor',[0, 1.3, 0],{r:[5.8, 4.9],ang:[-18, 8],h:[1.95, 1.7],fov:[44, 42]},{dof:6}),
+  SH('soup',30.92,33.76,'home','indoor',[0, 1.3, 0],{r:[5.8, 4.9],ang:[-18, 8],h:[1.95, 1.7],fov:[44, 42]},{dof:6,exp:0.86}),
   SH('soup2',33.76,36.60,'home','indoor',[-0.3, 1.35, 0.2],{r:[4.4, 3.7],ang:[16, -7],h:[1.7, 1.6],fov:[43, 40]},{dof:8}),
   SH('idea',36.60,39.73,'clinicout','day',[0, 1.45, 0.3],{r:[9.0, 7.6],ang:[-24, 12],h:[3.4, 2.4],fov:[47, 45]},{dof:3}),
   SH('clinic',39.73,42.57,'clinic','clinic',[0, 1.45, -0.5],{r:[7.8, 6.6],ang:[-20, 10],h:[2.5, 1.95],fov:[46, 44]},{dof:4}),
@@ -115,6 +115,14 @@ export const camAt = (f) => {
     // dtk 17.5 (luma 187). Rute akar: tetap di barat, turun ke selatan
     // melewati ujung dinding (z<-14), baru masuk depan market dari selatan.
     if (SHOTS[i].id === 'school2') ctrl = [p.pos[0] - 1.0, 7.8, c.pos[2] - 0.5];
+    // REPAIR 329b: spike 1-frame dinding pucat flight hats->broke (f2152
+    // luma151) + library->school3 (f2316 luma167) + dip gelap idea2->wings
+    // (dtk85) = rute turun menembus atap/dinding. Rute akar: ctrl jauh lebih
+    // tinggi + tenggara (sisi terbuka) untuk 3 transisi ini (pelajaran 317b).
+    if (['hats', 'library', 'idea2'].includes(SHOTS[i].id))
+      ctrl = [Math.max(p.pos[0], c.pos[0]) + 9.0,
+              Math.max(p.pos[1], c.pos[1]) + 15.0 + dist * 0.55,
+              Math.max(p.pos[2], c.pos[2]) + 17.0];
     const pos = [0, 1, 2].map((j) => u * u * p.pos[j] + 2 * u * t * ctrl[j] + t * t * c.pos[j]);
     const midLook = [(p.look[0] + c.look[0]) / 2, 1.1, (p.look[2] + c.look[2]) / 2];
     let look = [0, 1, 2].map((j) => u * u * p.look[j] + 2 * u * t * midLook[j] + t * t * c.look[j]);
