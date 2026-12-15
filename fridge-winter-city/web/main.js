@@ -889,7 +889,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       add(sph(0.13,14,10),pbr({color:'#7fd4f2',roughness:0.6}),0.06,0.28,0.03,g);
       add(cyl(0.018,0.018,0.42,8),pbr({color:'#e2453c',roughness:0.5}),0.14,0.30,0,g).rotation.z=-0.35;
       g.scale.setScalar(scale);return g;}
-    const FREEZE={hook:0.85,hook2:0.9,twist:0.95,because:0.8,school:0.75,market:0.85,rally:0.35,hats:0.7,market2:0.95,milo:0.25,tiny:0.3,soup:0.55,library:0.5,library2:0.8,office:0.45,fired:0.6,broke:0.75,idea:0.85,clinic:0.9,machine:0.95,patient:0.7,result:0.95,queue:0.85,queue2:0.95,school2:1.0,rich:0.8,rich2:0.9,rich3:1.0,lonely:1.0,lonely2:0.95,fine:0.9,wings:0.75,fly:0.35,laugh:0.12,callback:0.55,cta:0.45};
+    const FREEZE={hook:0.85,hook2:0.9,twist:0.95,because:0.8,school:0.75,market:0.85,rally:0.88,hats:0.7,market2:0.95,milo:0.25,tiny:0.3,soup:0.55,library:0.5,library2:0.8,office:0.45,fired:0.6,broke:0.75,idea:0.85,clinic:0.9,machine:0.95,patient:0.7,result:0.95,queue:0.85,queue2:0.95,school2:1.0,rich:0.8,rich2:0.9,rich3:1.0,lonely:1.0,lonely2:0.95,fine:0.9,wings:0.75,fly:0.35,laugh:0.12,callback:0.55,cta:0.45};
     function fridgeScene(setName,shots,x,z,opts={}){
       const g=grp(SETS[setName],0,0,0);const off=opts.off||0;
       const hero=openFridge(1.06);hero.g.position.set(x+0.95,0,z-1.85);hero.g.rotation.y=-0.18;g.add(hero.g);
@@ -901,7 +901,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const snowman2=snowmanProp(0.68);snowman2.position.set(x+2.9,0,z+0.9);snowman2.rotation.y=-0.4;g.add(snowman2);
       const patches=[];const pr=P.rng(353+off*17);
       for(let i=0;i<16;i++){const px=x-5.6+pr()*11.2,pz=z-3.4+pr()*6.4,ps=0.7+pr()*1.5;
-        const p=add(sph(0.62,16,10),M.snow,px,0.015,pz,g,{cast:false});p.scale.set(ps,0.10+pr()*0.08,ps*0.72);
+        const p=add(sph(0.62,16,10),M.snow,px,0.015,pz,g,{cast:false});p.scale.set(ps,0.16+pr()*0.10,ps*0.72);
         patches.push({p,ps,sy:p.scale.y,ph:pr()*6.28});}
       const icicles=[];
       for(let i=0;i<10;i++){const ic=add(new THREE.ConeGeometry(0.055,0.5,8),pbr({color:'#cfeeff',roughness:0.15,metalness:0.1,transparent:true,opacity:0.85,envMapIntensity:1.5}),x-4.5+i*1.0,3.15,z-3.55,g,{cast:false});
@@ -921,9 +921,9 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         if(W2.shot==='callback')doorA=-1.85*ease(Math.min(1,W2.lt/1.6));
         hero.door.rotation.y=doorA+Math.sin(f*0.03)*0.02;side.door.rotation.y=doorA*0.8-0.2;
         row.forEach((fr,i)=>{fr.door.rotation.y=['rich3','lonely','school2','market2'].includes(W2.shot)?-1.9:doorA*(0.55+i*0.12);});
-        [hero,side,...row].forEach((fr,i)=>{fr.mistMat.opacity=0.34*fz;
+        [hero,side,...row].forEach((fr,i)=>{fr.mistMat.opacity=0.13*fz;
           fr.mists.forEach((m,j)=>{const t=((f*0.012+j*0.2+i*0.13)%1);m.position.z=0.65+t*1.15;m.position.y=0.45+j*0.3-t*0.35;
-            const ms=(0.7+t*0.9)*Math.max(0.05,fz);m.scale.set(1.25*ms,0.72*ms,ms);});});
+            const ms=(0.45+t*0.55)*Math.max(0.05,fz);m.scale.set(1.25*ms,0.72*ms,ms);});});
         patches.forEach(({p,ps,sy,ph})=>{const s=Math.max(0.02,fz)*(0.92+0.08*Math.sin(ph));
           p.scale.set(ps*s+0.02,sy*s+0.01,ps*0.72*s+0.02);p.visible=fz>0.06;});
         const smS=Math.max(0.05,fz);snowman.scale.setScalar(0.95*smS);snowman.visible=fz>0.18;
