@@ -859,9 +859,9 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const wings = [];
       for (const s of [-1, 1]) {
         const pivot = grp(g, s * 0.50, 0.10, -0.02);
-        const w = add(box(0.62, 0.34, 0.03), paper2, s * 0.32, 0.05, 0, pivot);
+        const w = add(box(0.44, 0.26, 0.03), paper2, s * 0.24, 0.05, 0, pivot);
         w.rotation.z = s * 0.18;
-        const tip = add(box(0.34, 0.22, 0.028), paper, s * 0.72, 0.14, 0, pivot, { cast: false });
+        const tip = add(box(0.26, 0.18, 0.028), paper, s * 0.52, 0.12, 0, pivot, { cast: false });
         tip.rotation.z = s * 0.38;
         wings.push({ pivot, s });
       }
@@ -929,8 +929,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         boxes.push(reg(mailboxProp(0.92), lx, lz, (i - 2) * 0.10, 0.72));
       }
       const heroBox = reg(mailboxProp(1.28), 1.95, -1.05, -0.14, 0.95); // hook: kotak pos raksasa
-      const heroBird = reg(envelopeBirdProp(1.45), 0.55, -1.35, 0.10, 0, 3.05); // surat-burung hook
-      const replyBird = reg(envelopeBirdProp(1.55, '#fff3d6'), -1.55, -1.35, -0.08, 0, 3.0); // surat pertama kembali
+      const heroBird = reg(envelopeBirdProp(0.98), 0.85, -1.35, 0.10, 0, 2.88); // surat-burung hook
+      const replyBird = reg(envelopeBirdProp(1.05, '#fff3d6'), -1.35, -1.35, -0.08, 0, 2.85); // surat pertama kembali
       reg(satchelProp(1.15), -2.85, 1.95, 0.35, 0.65);
       reg(satchelProp(0.9), 3.05, 2.05, -0.4, 0.55);
       // tumpukan surat di meja sortir festival
@@ -956,7 +956,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       // kawanan burung kertas: selalu ada beberapa, festival = langit penuh
       const tints = ['#ffffff', '#fff3d6', '#e8f2ff', '#ffe8f0', '#eaffea', '#ffffff'];
       const flyers = [];
-      for (let i = 0; i < 18; i++) { const o = envelopeBirdProp(0.62 + (i % 4) * 0.10, tints[i % 6]); o.visible = false; g.add(o); flyers.push(o); }
+      for (let i = 0; i < 18; i++) { const o = envelopeBirdProp(0.36 + (i % 4) * 0.06, tints[i % 6]); o.visible = false; g.add(o); flyers.push(o); }
       // kilau emas alamat
       const sparkM = pbr({ color: '#ffd94e', emissive: '#d8a010', emissiveIntensity: 1.8, roughness: 0.3 });
       const sparks = [];
@@ -985,24 +985,24 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         const heroShot = !replyShot;
         heroBird.visible = heroShot;
         replyBird.visible = replyShot;
-        heroBird.position.y = 3.05 + Math.sin(f * 0.07 + off) * 0.14;
+        heroBird.position.y = 2.88 + Math.sin(f * 0.07 + off) * 0.14;
         heroBird.rotation.z = Math.sin(f * 0.06 + off) * 0.08;
         heroBird.rotation.y = 0.10 + Math.sin(f * 0.045 + off) * 0.14;
         flap(heroBird, f, off);
-        replyBird.position.y = 3.0 + Math.sin(f * 0.065 + off) * 0.13;
+        replyBird.position.y = 2.85 + Math.sin(f * 0.065 + off) * 0.13;
         replyBird.rotation.z = Math.sin(f * 0.055 + off) * 0.07;
         replyBird.rotation.y = -0.08 + Math.sin(f * 0.04 + off) * 0.12;
         flap(replyBird, f, off + 2);
         heroBox.rotation.z = Math.sin(f * 0.05 + off) * 0.012;
         boxes.forEach((b, i) => { b.rotation.z = Math.sin(f * 0.045 + i * 1.2 + off) * 0.010; });
         bunt.rotation.z = Math.sin(f * 0.045 + off) * 0.008;
-        const nFly = festival ? 18 : 7;
+        const nFly = festival ? 14 : 5;
         flyers.forEach((o, i) => {
           o.visible = i < nFly;
           if (!o.visible) return;
           const u = (f * 0.0045 + i / 18) % 1, a = u * Math.PI * 2 + i * 0.7;
           const rad = 2.4 + (i % 5) * 0.55;
-          o.position.set(x + Math.cos(a) * rad, 2.6 + (i % 4) * 0.45 + Math.sin(u * Math.PI * 6 + i) * 0.35, z - 1.4 + Math.sin(a) * 1.6);
+          o.position.set(x + Math.cos(a) * rad, 3.0 + (i % 4) * 0.42 + Math.sin(u * Math.PI * 6 + i) * 0.35, z - 1.4 + Math.sin(a) * 1.6);
           o.rotation.set(Math.sin(f * 0.05 + i) * 0.22, -a + Math.PI / 2, Math.cos(f * 0.04 + i) * 0.20);
           flap(o, f, i * 1.3);
         });
@@ -1033,7 +1033,7 @@ const HELD_PROPS = {
   cake: () => cakeProp(0.92), soup: () => soupProp(), phone: () => { const p = phoneProp(); p.scale.setScalar(0.78); return p; },
   icepack: () => icePackProp(), money: () => moneyProp(),
   homework: () => paperProp(['LETTERS!', 'FLY!'], '#fdfaf2', '#24222a'),
-  envelope: () => envelopeBirdProp(0.72),
+  envelope: () => envelopeBirdProp(0.50),
   apple: () => appleProp(),
 };
 const heldObjs = {};
