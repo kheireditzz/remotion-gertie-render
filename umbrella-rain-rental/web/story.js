@@ -101,7 +101,7 @@ export const worldAt = (f) => { const S = shotAt(f);
   return { shot: S.id, set: S.set, t: f / FPS, lt: (f - S.a) / FPS, k: clamp((f - S.a) / Math.max(1, S.b - S.a)) }; };
 const MILO = { hat: 'beanie', hatCol: '#2456c8', outfit: 'hoodie', top: '#f2b733', pants: '#2456c8', glasses: 'round', shoes: '#3e5a3a' };
 const MILO_DOC = { hat: 'beanie', hatCol: '#2456c8', outfit: 'suit', top: '#1c4a7a', shirt: '#fdf6ec', tie: '#f2b733', glasses: 'round', shoes: '#3e5a3a' };
-const NEIGH = { hat: 'beanie', hatCol: '#e86a9a', outfit: 'tee', top: '#f2b733', pants: '#7a3a6a', shoes: '#e86a9a' };
+const NEIGH = { hat: 'beanie', hatCol: '#e86a9a', outfit: 'tee', top: '#159a8c', pants: '#7a3a6a', shoes: '#e86a9a' };
 const BOSS = { hat: 'fedora', hatCol: '#24222a', band: '#b8282b', outfit: 'suit', top: '#2b2f3d', shirt: '#f6f3ee', tie: '#b8282b', moustache: '#3a2a22', shoes: '#2b2118' };
 const STUDENT = { kid: true, hat: 'cap', hatCol: '#2e9a5c', outfit: 'school', top: '#ffffff', pants: '#3b5b9a', backpack: '#e8762b', shoes: '#222' };
 const SELLER = { hat: 'straw', outfit: 'overalls', top: '#4f9a5c', pants: '#5d86b8', shoes: '#333' };
