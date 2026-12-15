@@ -1,0 +1,32 @@
+name: Probe stills spoon-gravity-breakfast
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: spoon-gravity-breakfast
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: spoon-gravity-breakfast
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,45,138,225,317,415,502,584,671,764,849,928,1013,1100,1182,1263,1344,1424,1504,1586,1667,1748,1830,1917,2010,2102,2189,2269,2355,2442,2523,2604,2686,2767,2848,2935,3028,100,193,274,378,471,552,634"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spoon-gravity-breakfast-stills
+          path: |
+            spoon-gravity-breakfast/stills
+            spoon-gravity-breakfast/seq
+          retention-days: 3
