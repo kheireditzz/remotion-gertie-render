@@ -963,17 +963,17 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       reg(houseProp(0.92,'#e2f2dc','#2e7d42'),4.5,-3.5,-0.12,1.5);
       // benda mungil -> asli: taksi mainan, kunci raksasa, jembatan, kue saku
       const taxi=grow(taxiProp(1.0),1.35,-0.85,-0.35,1.6,1.05,0);
-      const key=grow(bigKeyProp(1.0),-1.7,-1.15,0.25,0.8,1.15,2.0);
-      const bridge=grow(bridgeProp(1.0),2.9,0.75,-0.25,1.8,0.95,4.0);
-      const cake=grow(cakeSliceProp(1.0),0.95,0.95,-0.3,0.8,1.0,1.0);
+      const key=grow(bigKeyProp(1.0),2.75,-1.55,0.25,0.8,1.25,2.0);
+      const bridge=grow(bridgeProp(1.0),-2.6,-0.6,-0.25,1.8,0.85,4.0);
+      const cake=grow(cakeSliceProp(1.0),1.35,1.25,-0.3,0.9,1.45,1.0);
       const key2=grow(bigKeyProp(1.0),-3.3,0.55,0.5,0.7,0.9,3.0);
       const taxi2=grow(taxiProp(1.0),-3.1,-1.9,0.3,1.3,0.8,5.0);
-      const bug=reg(ladybugProp(0.9),-2.5,1.15,0.6,0.45);
-      const glassSmall=reg(magnifierProp(1.15),-0.85,1.45,0.3,0.6);
+      const bug=reg(ladybugProp(1.3),-1.9,1.35,0.6,0.55);
+      const glassSmall=reg(magnifierProp(0.8),-1.75,1.15,0.3,0.5);
       glassSmall.rotation.z=0.35;
-      const glassGiant=reg(magnifierProp(3.1),0.9,0.55,-0.15,1.5);
+      const glassGiant=reg(magnifierProp(1.9),2.35,-1.1,-0.15,1.1);
       glassGiant.rotation.z=0.3;
-      const glassHome=reg(magnifierProp(1.3),-1.15,1.25,0.3,0.7);
+      const glassHome=reg(magnifierProp(0.95),-1.6,1.15,0.3,0.6);
       glassHome.rotation.z=0.35;
       reg((()=>{ const t=new THREE.Group();
         add(cyl(0.09,0.14,1.1,10),pbr({color:'#7a5230',roughness:0.95}),0,0.55,0,t);
@@ -1030,7 +1030,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         for(const gl of [glassSmall,glassGiant,glassHome]){ if(!gl.visible) continue;
           gl.rotation.y=Math.sin(f*0.02+off)*0.18;
           gl.position.y=0.55+Math.sin(f*0.045+off)*0.05; }
-        if(bug.visible){ bug.position.x=x-2.5+Math.sin(f*0.03+off)*0.35;
+        if(bug.visible){ bug.position.x=x-1.9+Math.sin(f*0.03+off)*0.35;
           bug.rotation.y=0.6+Math.cos(f*0.03+off)*0.5; }
         dust.visible=!calm;
         if(dust.visible) dustList.forEach((p,i)=>{ const u=(f*0.012+i/22)%1;
