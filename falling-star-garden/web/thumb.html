@@ -25,13 +25,13 @@ function text(t,y,size,fill){g.font=size+'px Anton';g.strokeStyle='#000';g.lineW
 text('A STAR',250,238,'#ffffff');text('FELL?!',500,272,'#ffd21f');
 // Mara besar outline putih kaget (siluet offset, satu karakter)
 const off=document.createElement('canvas');off.width=760;off.height=1180;const og=off.getContext('2d');
-og.translate(380,1140);og.scale(2.35,2.35);
+og.translate(380,1120);og.scale(1.82,1.82);
 rick(og,{hat:'beanie',hatCol:'#243a7a',outfit:'hoodie',top:'#3a4a9a',shirt:'#ffd94e',pants:'#2e3a5c',glasses:'round',shoes:'#24222a'},
- {expr:'shock',look:-.4,L:'mouth',R:'point',headTilt:-4,blink:0,talk:.7,pose:'stand',weight:1.38});
+ {expr:'shock',look:-.4,L:'mouth',R:'up',headTilt:-4,blink:0,talk:.7,pose:'stand',weight:1.38});
 const sil=document.createElement('canvas');sil.width=760;sil.height=1180;const sg=sil.getContext('2d');
 sg.drawImage(off,0,0);sg.globalCompositeOperation='source-in';sg.fillStyle='#ffffff';sg.fillRect(0,0,760,1180);
-for(let i=0;i<20;i++){const a=i/20*Math.PI*2;g.drawImage(sil,430+Math.cos(a)*15,700+Math.sin(a)*15);}
-g.drawImage(off,430,700);
+for(let i=0;i<20;i++){const a=i/20*Math.PI*2;g.drawImage(sil,405+Math.cos(a)*15,715+Math.sin(a)*15);}
+g.drawImage(off,405,715);
 // bintang close-up + SATU lingkaran kuning-hitam (tidak menimpa teks/wajah)
 const sx=272,sy=1545;
 const glow=g.createRadialGradient(sx,sy,10,sx,sy,300);glow.addColorStop(0,'rgba(255,230,160,.95)');glow.addColorStop(.45,'rgba(255,200,90,.45)');glow.addColorStop(1,'rgba(255,190,80,0)');
