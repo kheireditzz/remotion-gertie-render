@@ -39,7 +39,7 @@ const glowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=12
  g.fillStyle=gr;g.fillRect(0,0,128,128);const t=new THREE.CanvasTexture(c);return t;})();
 function glow(parent,s,x,y,z,op=.85){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,opacity:op,depthWrite:false,blending:THREE.AdditiveBlending}));
  sp.scale.set(s,s,1);sp.position.set(x,y,z);parent.add(sp);return sp;}
-const moon=sph(scene,7,mat(0xfff3d0,.6,0,.9),-62,58,-120,false); glow(scene,34,-62,58,-118,.7);
+const moon=sph(scene,7,mat(0xfff3d0,.6,0,.9),-62,58,-120,false); glow(scene,30,-62,58,-118,.42);
 for(let i=0;i<14;i++){const cl=new THREE.Group();const cm=mat(0x8a90c8,.95);cm.transparent=true;cm.opacity=.75;
  for(let j=0;j<4;j++){const s=sph(cl,2.4+rnd(i*7+j)*2,cm,j*2.6-4,rnd(j+i)*.8,0,false);s.scale.y=.42;}
  cl.position.set(-70+rnd(i+5)*140,34+rnd(i+9)*22,-70-rnd(i)*50);scene.add(cl);}
@@ -146,7 +146,7 @@ telescope(4.5,-17.8,1.1,.9);telescope(12,-14.2,-1.0,.9);telescope(-7,-6,.7,.9);t
 function starMesh(s){const sh=new THREE.Shape();for(let i=0;i<10;i++){const a=i/10*6.283-Math.PI/2,r=i%2?0.46:1;
  const x=Math.cos(a)*r,y=Math.sin(a)*r;i?sh.lineTo(x,y):sh.moveTo(x,y);}sh.closePath();
  const g=new THREE.Group();const m=add(g,new THREE.ExtrudeGeometry(sh,{depth:.22,bevelEnabled:true,bevelSize:.05,bevelThickness:.05}),M.star,0,0,-.11);
- g.scale.setScalar(s);glow(g,4.2,0,0,.2,.8);scene.add(g);return g;}
+ g.scale.setScalar(s);g.userData.base=s;glow(g,3.0,0,0,.2,.42);scene.add(g);return g;}
 const star1=starMesh(.62);
 const gardenStars=[];
 const gsPos=[[-4.5,1.0,3.6],[-2.2,.9,4.3],[3.4,.95,4.2],[5.6,1.05,2.8],[-5.8,.9,-2.5],[5.9,.9,-3.4],[2.6,.85,-4.6],[-3.6,.85,-4.4]];
@@ -194,17 +194,26 @@ function camPose(s,k){const push=.10*k;const pos=lerp3(s.cam,s.look,push*.55);
  const ang=(k-.5)*.10;const dx=pos[0]-s.look[0],dz=pos[2]-s.look[2];
  const ca=Math.cos(ang),sa=Math.sin(ang);
  return {pos:[s.look[0]+dx*ca-dz*sa,pos[1]+Math.sin(k*3.14)*.22,s.look[2]+dx*sa+dz*ca],look:s.look};}
-const SHOT_EXP=[0.967, 0.747, 0.522, 0.863, 0.925, 0.614, 0.917, 0.755, 0.45, 1.101, 0.723, 0.727, 0.772, 0.63, 0.989, 0.45, 1.6, 1.6, 0.706, 1.085, 1.353, 1.056, 0.986, 0.955, 0.773, 0.793, 0.801, 0.94, 0.684, 0.926, 0.709, 0.825, 1.484, 1.523, 0.751, 0.976];
+const SHOT_EXP_RAW=[0.967, 0.747, 0.522, 0.863, 0.925, 0.614, 0.917, 0.755, 0.45, 1.101, 0.723, 0.727, 0.772, 0.63, 0.989, 0.45, 1.6, 1.6, 0.706, 1.085, 1.353, 1.056, 0.986, 0.955, 0.773, 0.793, 0.801, 0.94, 0.684, 0.926, 0.709, 0.825, 1.484, 1.523, 0.751, 0.976];
+// PERBAIKAN 355: preset exposure disamakan + blend lintas transisi (lightAt) agar luma jump/dtk <=40.
+// Akar lama: SHOT_EXP ekstrem 0.45 -> 1.6 (shot15->16) + glow bintang .8 pop-in = flash 41-52/dtk.
+const SHOT_EXP=(()=>{const a=SHOT_EXP_RAW.map(v=>Math.max(.70,Math.min(1.08,v)));
+ for(let p=0;p<3;p++){for(let i=1;i<a.length;i++)a[i]=Math.max(a[i-1]/1.16,Math.min(a[i-1]*1.16,a[i]));
+  for(let i=a.length-2;i>=0;i--)a[i]=Math.max(a[i+1]/1.16,Math.min(a[i+1]*1.16,a[i]));}return a;})();
+function lightAt(t){const s=shotAt(t),idx=SHOTS.indexOf(s);
+ if(idx>0&&t<SHOTS[idx].a+.8)return lerp(SHOT_EXP[idx-1],SHOT_EXP[idx],smooth((t-(SHOTS[idx].a-.8))/1.6));
+ if(idx<SHOTS.length-1&&t>SHOTS[idx].b-.8)return lerp(SHOT_EXP[idx],SHOT_EXP[idx+1],smooth((t-(SHOTS[idx].b-.8))/1.6));
+ return SHOT_EXP[idx];}
 window.renderFrame=(f)=>{
  const t=Math.min(f/30,DUR-.001);const s=shotAt(t);const idx=SHOTS.indexOf(s);
  const k=clamp((t-s.a)/Math.max(.01,s.b-s.a));
  let pose=camPose(s,k);
- if(idx>0&&t-s.a<.6){const u=smooth((t-s.a)/.6);const prev=camPose(SHOTS[idx-1],1);
+ if(idx>0&&t-s.a<.9){const u=smooth((t-s.a)/.9);const prev=camPose(SHOTS[idx-1],1);
   const dist=Math.hypot(pose.pos[0]-prev.pos[0],pose.pos[2]-prev.pos[2]);
   const p=lerp3(prev.pos,pose.pos,u);p[1]+=Math.sin(u*Math.PI)*Math.min(3.2,dist*.20);
   p[1]=Math.max(p[1],2.1);pose={pos:p,look:lerp3(prev.look,pose.look,u)};}
  camera.position.set(...pose.pos);camera.lookAt(...pose.look);
- let exp=SHOT_EXP[idx];if(idx>0&&t-s.a<.6)exp=lerp(SHOT_EXP[idx-1],exp,smooth((t-s.a)/.6));
+ const exp=lightAt(t);
  renderer.toneMappingExposure=0.85*exp;
  camera.fov=42+(idx%4);camera.updateProjectionMatrix();camera.updateMatrixWorld();
  heroScope.rotation.y=.5+Math.sin(t*.35)*.07;
@@ -215,14 +224,14 @@ window.renderFrame=(f)=>{
  else{const u=smooth((t-riseA)/(riseB-riseA));
   star1.position.set(lerp(1.7,-16,u),lerp(.72,12.6,Math.pow(u,.8))+Math.sin(u*Math.PI)*2.2,lerp(.9,-12,u));}
  star1.rotation.y=t*.7;star1.rotation.z=Math.sin(t*1.7)*.14;
- const pulse=1+Math.sin(t*3.2)*.06;star1.scale.setScalar(.62*pulse);
- gardenStars.forEach((st,i)=>{st.visible=t>SHOTS[7].a+i*2.4;st.rotation.y=t*.8+i;st.position.y=gsPos[i][1]+Math.sin(t*2+i)*.05;});
- lanterns.forEach((st,i)=>{st.visible=t>SHOTS[14].a+i*.5;st.rotation.y=-t*.9+i;});
- jarStars.forEach((st,i)=>{st.visible=t>SHOTS[26].a;st.rotation.y=t+i;});
- const raining=t>SHOTS[19].a&&t<SHOTS[29].b;
+ const pulse=1+Math.sin(t*3.2)*.03;star1.scale.setScalar(.62*pulse);
+ gardenStars.forEach((st,i)=>{const u=clamp((t-(SHOTS[7].a+i*2.4))/1.2);st.visible=u>0;st.scale.setScalar(st.userData.base*(.25+.75*smooth(u)));st.rotation.y=t*.8+i;st.position.y=gsPos[i][1]+Math.sin(t*2+i)*.05;});
+ lanterns.forEach((st,i)=>{const u=clamp((t-(SHOTS[14].a+i*.5))/1.0);st.visible=u>0;st.scale.setScalar(st.userData.base*(.25+.75*smooth(u)));st.rotation.y=-t*.9+i;});
+ jarStars.forEach((st,i)=>{const u=clamp((t-(SHOTS[26].a+i*.25))/1.2);st.visible=u>0;st.scale.setScalar(st.userData.base*(.25+.75*smooth(u)));st.rotation.y=t+i;});
+ const rainRamp=smooth((t-SHOTS[19].a)/1.5)*smooth((SHOTS[29].b-t)/1.5);const raining=rainRamp>.02;
  rainStars.forEach((st,i)=>{st.visible=raining;if(!raining)return;
   const fall=((t*(.55+rnd(i+4)*.4)+rnd(i)*11)%11);
-  st.position.set(-14+rnd(i+11)*36,11.5-fall,-20+rnd(i+23)*30);st.rotation.y=t*1.4+i;st.rotation.z=Math.sin(t*2+i)*.3;});
+  st.scale.setScalar(st.userData.base*(.3+.7*rainRamp));st.position.set(-14+rnd(i+11)*36,11.5-fall,-20+rnd(i+23)*30);st.rotation.y=t*1.4+i;st.rotation.z=Math.sin(t*2+i)*.3;});
  // aktor
  let cast=[...s.cast];
  if(s.mode==='festival'||s.mode==='rain'||s.mode==='jars'){
