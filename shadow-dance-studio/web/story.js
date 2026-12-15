@@ -16,7 +16,7 @@ const blinkAt = (f, seed) => { const per = 41 + (seed * 17) % 29, ph = (f + seed
 export const LIGHTS = {
   day:    { az: 135, el: 48, sky: '#c4d6f2', ground: '#8a8262', hemi: 0.98, sun: '#fff1dc', sunI: 2.2, fog: '#cadcf0', fogNear: 0.32, fogFar: 420, skyTop: '#3f80d4', skyHor: '#c3daf2', sat: 1.1, vig: 0.27, shadowExt: 15, rimI: 1.15, bounceI: 0.4, exp: 1.0 },
   golden: { az: 25, el: 20, sky: '#b8a8d8', ground: '#7a5c48', hemi: 0.92, sun: '#ffb46c', sunI: 2.45, fog: '#f0c49c', fogNear: 0.32, fogFar: 400, skyTop: '#6f7fc0', skyHor: '#ffc98e', sunDisc: '#fff0c8', sunSize: 0.0035, sat: 1.12, vig: 0.3, shadowExt: 15, rimI: 1.25, bounceI: 0.45, exp: 1.0 },
-  indoor: { az: 120, el: 55, sky: '#ffe6c4', ground: '#8a6a4e', hemi: 1.02, sun: '#ffe2b8', sunI: 1.95, fog: '#e8d8bc', fogNear: 0.32, fogFar: 220, skyTop: '#8a6a4e', skyHor: '#e8d0a8', sat: 1.08, vig: 0.32, shadowExt: 11, rimI: 0.95, bounceI: 0.55, exp: 0.95 },
+  indoor: { az: 120, el: 55, sky: '#ffe6c4', ground: '#8a6a4e', hemi: 0.90, sun: '#ffe2b8', sunI: 1.95, fog: '#e8d8bc', fogNear: 0.32, fogFar: 220, skyTop: '#8a6a4e', skyHor: '#e8d0a8', sat: 1.08, vig: 0.32, shadowExt: 11, rimI: 0.95, bounceI: 0.55, exp: 0.78 },
   clinic: { az: 120, el: 55, sky: '#d8ecfa', ground: '#8aa8bc', hemi: 0.86, sun: '#ffffff', sunI: 1.55, fog: '#dceef8', fogNear: 0.32, fogFar: 220, skyTop: '#7ab8d8', skyHor: '#e8f4fa', sat: 1.08, vig: 0.26, shadowExt: 11, rimI: 1.0, bounceI: 0.5, exp: 0.60 },
   night:  { az: 200, el: 38, sky: '#93a5dd', ground: '#5d5478', hemi: 1.72, sun: '#d8e4ff', sunI: 2.65, fog: '#4c5890', fogNear: 0.32, fogFar: 300, skyTop: '#2c3870', skyHor: '#7a7ab8', sat: 1.14, vig: 0.3, shadowExt: 14, rimI: 1.3, rim: '#ff9ad5', bounceI: 0.35, bounce: '#ff8a5c', exp: 1.0 },
 };
@@ -41,9 +41,9 @@ export const SHOTS = [
   SH('patient',38.47,40.63,'clinic','clinic',[0.5, 1.4, 0],{r:[4.7, 4.0],ang:[-15, 8],h:[1.75, 1.6],fov:[43, 41]},{dof:7}),
   SH('machine',40.63,43.29,'clinic','clinic',[0.15, 1.35, -0.4],{r:[6.0, 5.0],ang:[20, -10],h:[2.1, 1.75],fov:[45, 43]},{dof:6}),
   SH('result',43.29,45.70,'clinic','clinic',[0.4, 1.45, 0],{r:[4.3, 3.6],ang:[14, -7],h:[1.7, 1.85],fov:[43, 39]},{dof:9}),
-  SH('queue',45.70,48.12,'clinicout','day',[0, 1.4, 0.2],{r:[9.8, 8.6],ang:[-26, 12],h:[3.6, 2.6],fov:[47, 45]},{dof:3}),
-  SH('queue2',48.12,51.03,'clinicout','golden',[0, 1.5, 0],{r:[11.5, 10.0],ang:[22, -14],h:[4.8, 3.4],fov:[48, 46]},{dof:2}),
-  SH('rich',51.03,53.19,'mansion','golden',[0, 1.6, -0.6],{r:[10.5, 9.0],ang:[-22, 10],h:[3.4, 2.5],fov:[47, 45]},{dof:3}),
+  SH('queue',45.70,48.12,'clinicout','day',[0, 1.4, 0.2],{r:[9.8, 8.6],ang:[-26, 12],h:[3.6, 2.6],fov:[47, 45]},{dof:3,exp:0.88}),
+  SH('queue2',48.12,51.03,'clinicout','golden',[0, 1.5, 0],{r:[11.5, 10.0],ang:[22, -14],h:[4.8, 3.4],fov:[48, 46]},{dof:2,exp:0.88}),
+  SH('rich',51.03,53.19,'mansion','golden',[0, 1.6, -0.6],{r:[10.5, 9.0],ang:[-22, 10],h:[3.4, 2.5],fov:[47, 45]},{dof:3,exp:0.92}),
   SH('rich2',53.19,55.61,'clinic','clinic',[0.5, 1.4, 0],{r:[4.8, 4.1],ang:[15, -7],h:[1.75, 1.6],fov:[43, 41]},{dof:7}),
   SH('lonely',55.61,58.53,'mansion','night',[0, 1.35, 0.4],{r:[8.6, 7.4],ang:[20, -12],h:[2.8, 2.1],fov:[46, 44]},{dof:4}),
   SH('market2',58.53,60.69,'market','night',[0.3, 1.4, 0],{r:[4.6, 3.8],ang:[18, -6],h:[1.7, 1.85],fov:[43, 40]},{dof:8}),
@@ -111,9 +111,19 @@ export const camAt = (f) => {
     // jalur tidak menembus atap/dinding cityRow & kanopi pohon set perantara
     // (dulu idea2->wings menembus dinding ungu clinicout ~88,5 dtk).
     const lift = dist > 8 ? Math.min(34, 4.0 + dist * 0.95) : 2.2 + dist * 0.30;
-    const ctrl = [(p.pos[0] + c.pos[0]) / 2, Math.max(p.pos[1], c.pos[1]) + lift,
-                  Math.max(p.pos[2], c.pos[2]) + (dist > 8 ? 12 : 4.5)];
-    const pos = [0, 1, 2].map((j) => u * u * p.pos[j] + 2 * u * t * ctrl[j] + t * t * c.pos[j]);
+    let pos;
+    if (dist > 8) {
+      // REPAIR 317b: kubik — naik di sisi terbuka set asal, melintas tinggi koridor
+      // selatan, turun di sisi terbuka set tujuan. Kuadratik lama menurun diagonal
+      // menembus atap/dinding interior (dip luma 43 @f1613).
+      const topY = Math.max(p.pos[1], c.pos[1]) + lift * 0.72;
+      const p1 = [p.pos[0], topY, p.pos[2] + 9], p2 = [c.pos[0], topY, c.pos[2] + 9];
+      pos = [0, 1, 2].map((j) => u*u*u*p.pos[j] + 3*u*u*t*p1[j] + 3*u*t*t*p2[j] + t*t*t*c.pos[j]);
+    } else {
+      const ctrl = [(p.pos[0] + c.pos[0]) / 2, Math.max(p.pos[1], c.pos[1]) + lift,
+                    Math.max(p.pos[2], c.pos[2]) + 4.5];
+      pos = [0, 1, 2].map((j) => u * u * p.pos[j] + 2 * u * t * ctrl[j] + t * t * c.pos[j]);
+    }
     const midLook = [(p.look[0] + c.look[0]) / 2, dist > 8 ? 1.1 + dist * 0.07 : 1.1,
                      (p.look[2] + c.look[2]) / 2 + (dist > 8 ? 6 : 0)];
     const look = [0, 1, 2].map((j) => u * u * p.look[j] + 2 * u * t * midLook[j] + t * t * c.look[j]);
