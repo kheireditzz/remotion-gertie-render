@@ -152,7 +152,7 @@ const gardenStars=[];
 const gsPos=[[-4.5,1.0,3.6],[-2.2,.9,4.3],[3.4,.95,4.2],[5.6,1.05,2.8],[-5.8,.9,-2.5],[5.9,.9,-3.4],[2.6,.85,-4.6],[-3.6,.85,-4.4]];
 for(const [x,y,z] of gsPos){cyl(scene,.3,.38,.55,mat(0xb85c38,.85),x,.28,z,12);const st=starMesh(.3);st.position.set(x,y,z);gardenStars.push(st);}
 const lanterns=[];
-for(let i=0;i<8;i++){const x=-6+i*1.75,z=i%2?3.4:1.7;const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
+for(let i=0;i<8;i++){const x=-6+i*1.75,z=5.0;const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
  cyl(g,.05,.07,1.5,M.iron,0,.75,0,8);box(g,.5,.62,.5,M.glass,0,1.72,0,false);cone(g,.45,.3,M.teal,0,2.18,0,4);
  const st=starMesh(.17);st.position.set(x,1.72,z);lanterns.push(st);}
 const rainStars=[];for(let i=0;i<70;i++){const st=starMesh(.13+rnd(i)*.09);rainStars.push(st);}
@@ -210,7 +210,7 @@ window.renderFrame=(f)=>{
  heroScope.rotation.y=.5+Math.sin(t*.35)*.07;
  // bintang pertama: jatuh -> taman -> naik jadi penunjuk observatorium
  const riseA=SHOTS[30].a,riseB=SHOTS[33].b;
- if(t<3.6){const u=smooth(t/3.6);star1.position.set(lerp(-3.2,1.7,u),lerp(6.8,.72,u*u),lerp(-4.5,.9,u));}
+ if(t<3.6){const u=smooth(t/3.6);star1.position.set(lerp(3.1,1.7,u),lerp(5.4,.72,u*u),lerp(-3.6,.9,u));}
  else if(t<riseA){star1.position.set(1.7,.72+Math.abs(Math.sin(t*2.1))*.07,.9);}
  else{const u=smooth((t-riseA)/(riseB-riseA));
   star1.position.set(lerp(1.7,-16,u),lerp(.72,12.6,Math.pow(u,.8))+Math.sin(u*Math.PI)*2.2,lerp(.9,-12,u));}
