@@ -6,19 +6,19 @@ permissions:
   actions: read
 jobs:
   compress:
-    name: Transcode CRF30 dari artifact asli run 49534704991 (tanpa render ulang)
+    name: Transcode CRF30 dari artifact CRF26 run 49534704991 (tanpa render ulang)
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
       GH_TOKEN: ${{ github.token }}
       SRC_RUN: "49534704991"
-      SRC_ARTIFACT: living-story-library-1080p
+      SRC_ARTIFACT: living-story-library-1080p-crf26
     steps:
       - name: Install ffmpeg bila perlu
         run: |
           if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
           ffmpeg -version | head -1
-      - name: Unduh artifact asli FIX350 dari run sumber
+      - name: Unduh artifact CRF26 FIX350 dari run sumber
         run: |
           set -euo pipefail
           mkdir -p dl out
@@ -30,13 +30,11 @@ jobs:
           unzip -t artifact.zip
           unzip -o artifact.zip -d dl
           ls -lh dl
-          test -f dl/living-story-library-1080p-final-subbed.mp4
-          sha256sum dl/living-story-library-1080p-final-subbed.mp4
-          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate,avg_frame_rate -of default=noprint_wrappers=1 dl/living-story-library-1080p-final-subbed.mp4
-      - name: Transcode CRF30 preset slow, audio copy (loudnorm utuh, tanpa musik)
+          ls dl; SRC=$(ls dl/*.mp4 | head -1); echo SRC=$SRC; cp "$SRC" dl/src.mp4; sha256sum dl/src.mp4; ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate,avg_frame_rate -of default=noprint_wrappers=1 dl/src.mp4
+      - name: Transcode CRF30 preset veryslow, audio copy (loudnorm utuh, tanpa musik)
         run: |
           set -euo pipefail
-          ffmpeg -v error -stats -y -i dl/living-story-library-1080p-final-subbed.mp4 -map 0:v:0 -map 0:a:0 -c:v libx264 -preset slow -crf 30 -pix_fmt yuv420p -c:a copy -movflags +faststart out/living-story-library-1080p-final-subbed.mp4
+          ffmpeg -v error -stats -y -i dl/src.mp4 -map 0:v:0 -map 0:a:0 -c:v libx264 -preset veryslow -crf 30 -pix_fmt yuv420p -c:a copy -movflags +faststart out/living-story-library-1080p-final-subbed.mp4
           ls -lh out/living-story-library-1080p-final-subbed.mp4
           stat -c 'SIZE_BYTES=%s' out/living-story-library-1080p-final-subbed.mp4
           sha256sum out/living-story-library-1080p-final-subbed.mp4
