@@ -5,7 +5,7 @@ import * as THREE from './lib/three.module.js';
 import * as T from './toon.js';
 import * as P from './paint.js';
 import { rick } from './rick.js';
-import { SHOTS, TOTAL, SETX, shotAt, camAt, dofAt, lightFor, actorsAt, worldAt, fxAt, heldAt } from './story.js';
+import { SHOTS, TOTAL, SETX, shotAt, camAt, dofAt, lightFor, lightAt, actorsAt, worldAt, fxAt, heldAt } from './story.js';
 const TT = { ...T, rick };
 const W = 1080, H = 1920;
 const canvas = document.getElementById('c');
@@ -1027,7 +1027,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const pine2 = reg(miniPine(1.35), -2.9, 0.9, 0, 0.8);
       const palm1 = reg(miniPalm(2.0), 2.8, 1.3, 0, 0.8);
       const patches = {};
-      const patchDefs = { snow: ['#ffffff', 0.92], sand: ['#f2d894', 0.95], leaves: ['#d97a2b', 0.9], puddle: ['#5ab8e8', 0.75] };
+      const patchDefs = { snow: ['#f2f6fa', 0.85], sand: ['#eed9a0', 0.85], leaves: ['#dd8438', 0.85], puddle: ['#6ab8e0', 0.7] };
       for (const [name, [col, op]] of Object.entries(patchDefs)) {
         const mat = new THREE.MeshStandardMaterial({ color: col, roughness: name === 'puddle' ? 0.12 : 0.9,
           transparent: true, opacity: 0, envMapIntensity: name === 'puddle' ? 1.3 : 0.5, depthWrite: false });
@@ -1102,8 +1102,10 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         const on = shots.includes(W2.shot);
         g.visible = on; if (!on) return;
         const wx = WX[W2.shot] || [0.4, 0, 0, 0, 0.6, 'snow'];
-        const fade = Math.min(1, W2.lt / 0.9);
-        const fe = fade * fade * (3 - 2 * fade);
+        const sIdx = SHOTS.findIndex((s) => s.id === W2.shot);
+        const wxPrev = (sIdx > 0 && WX[SHOTS[sIdx - 1].id]) || wx;
+        const bkRaw = Math.min(1, W2.lt / 0.9), bk = bkRaw * bkRaw * (3 - 2 * bkRaw);
+        const wxE = [0, 1, 2, 3, 4].map((i) => wxPrev[i] + (wx[i] - wxPrev[i]) * bk);
         const heroShot = ['hook', 'hook2', 'twist', 'because', 'broke', 'idea', 'clinic', 'machine'].includes(W2.shot);
         const townShot = ['fine', 'wings', 'fly', 'laugh', 'callback'].includes(W2.shot);
         heroGlobe.visible = heroShot || ['rich2', 'rich3', 'lonely'].includes(W2.shot);
@@ -1120,35 +1122,35 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
           });
         }
         shelfGlobes.forEach((gl, i) => { gl.rotation.z = Math.sin(f * 0.22 + i * 1.3) * 0.05; });
-        snowman.visible = wx[0] > 0.25;
-        umbrella1.visible = wx[4] > 0.55; umbrella2.visible = wx[4] > 0.75;
+        snowman.visible = wxE[0] > 0.25;
+        umbrella1.visible = wxE[4] > 0.55; umbrella2.visible = wxE[4] > 0.75;
         surf.visible = ['twist', 'school', 'rich3', 'lonely', 'laugh'].includes(W2.shot);
-        cactus.visible = wx[2] > 0.35;
-        autumnTree.visible = wx[3] > 0.25 || W2.shot === 'market2';
-        palm1.visible = wx[4] > 0.55;
-        pine1.visible = pine2.visible = wx[0] > 0.3;
-        sun.visible = wx[4] > 0.35;
-        sun.scale.setScalar((0.55 + wx[4] * 0.55) * (0.4 + 0.6 * fe));
+        cactus.visible = wxE[2] > 0.35;
+        autumnTree.visible = wxE[3] > 0.25 || W2.shot === 'market2';
+        palm1.visible = wxE[4] > 0.55;
+        pine1.visible = pine2.visible = wxE[0] > 0.3;
+        sun.visible = wxE[4] > 0.35;
+        sun.scale.setScalar(0.55 + wxE[4] * 0.55);
         sun.rotation.z = f * 0.006;
         for (const [name, p] of Object.entries(patches)) {
-          const target = name === wx[5] ? p.op : 0;
-          p.mat.opacity += (target * fe - p.mat.opacity) * 0.08;
+          const from = name === wxPrev[5] ? p.op : 0, to = name === wx[5] ? p.op : 0;
+          p.mat.opacity = from + (to - from) * bk; // crossfade deterministik, aman chunk mana pun
           p.grp.visible = p.mat.opacity > 0.02;
         }
         const fall = (arr, level, speed, sway, yTop = 5.6) => {
           arr.forEach((o, i) => {
-            o.visible = level > 0.05 && (i / arr.length) < level * fe;
+            o.visible = level > 0.05 && (i / arr.length) < level;
             if (!o.visible) return;
             const ph = ((f * speed + i * 0.618) % 1);
             o.position.set(x - 5.2 + ((i * 37 + off * 13) % 104) / 10 + Math.sin(f * 0.05 + i * 1.7) * sway,
               yTop - ph * (yTop - 0.15), z - 4.2 + ((i * 53) % 80) / 10);
           });
         };
-        fall(snowP, wx[0], 0.0045, 0.35);
-        fall(rainP, wx[1], 0.028, 0.05);
-        fall(sandP, wx[2], 0.010, 0.8, 3.4);
+        fall(snowP, wxE[0], 0.0045, 0.35);
+        fall(rainP, wxE[1], 0.028, 0.05);
+        fall(sandP, wxE[2], 0.010, 0.8, 3.4);
         leafP.forEach((o, i) => {
-          o.visible = wx[3] > 0.05 && (i / leafP.length) < wx[3] * fe;
+          o.visible = wxE[3] > 0.05 && (i / leafP.length) < wxE[3];
           if (!o.visible) return;
           const ph = ((f * 0.005 + i * 0.618) % 1);
           o.position.set(x - 5.0 + ((i * 41 + off * 7) % 100) / 10 + Math.sin(f * 0.07 + i * 2.1) * 0.55,
@@ -1335,7 +1337,7 @@ function applyLight(L) {
   skyU.top.value.set(L.skyTop); skyU.hor.value.set(L.skyHor);
   skyU.sunCol.value.set(L.sunDisc || '#000'); skyU.sunSize.value = L.sunSize || 0;
   inkU.sat.value = L.sat; inkU.gain.value.set(L.gain || '#ffffff'); inkU.lift.value.set(L.lift || '#000000');
-  inkU.vig.value = L.vig ?? 0.22;
+  inkU.vig.value = L.vig ?? 0.22; inkU.exposure.value = GRADE.exposure * (L.exp ?? 1);
   rim.color.set(L.rim || '#cfe4ff'); rim.intensity = L.rimI ?? 0.9;
   bounce.color.set(L.bounce || '#ffd9b0'); bounce.intensity = L.bounceI ?? 0.4;
 }
@@ -1369,7 +1371,7 @@ const swapForNd = (on) => {
   });
 };
 window.renderFrame = (f) => {
-  const S = shotAt(f), L = lightFor(S), C = camAt(f), W2 = worldAt(f);
+  const S = shotAt(f), L = lightAt(f), C = camAt(f), W2 = worldAt(f);
   applyLight(L);
   camera.position.set(...C.pos); camera.up.set(0, 1, 0); camera.lookAt(...C.look); camera.rotateZ(rx(C.roll || 0));
   camera.fov = C.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();

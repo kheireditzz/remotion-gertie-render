@@ -10,23 +10,40 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Install playwright-core
+      - name: Install playwright-core + ffmpeg
         working-directory: snow-globe-weather
         run: |
           npm init -y >/dev/null 2>&1 || true
           npm install --no-audit --no-fund playwright-core@1.49.1
-      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+      - name: Render still transisi + tengah shot
         working-directory: snow-globe-weather
         run: |
           export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
           echo "CHROME=$CHROME"
-          timeout 1500 node render.mjs stills "0,38,116,195,275,356,436,516,598,679,759,838,918,999,1080,1161,1243,1324,1406,1487,1568,1650,1731,1812,1899,1986,2066,2146,2228,2309,2390,2472,2553,2634,2716,2796,2876,86,165,243,325,406,485,566"
-          timeout 900 node render.mjs seq "0-10"
-          ls stills | wc -l; ls seq | wc -l
+          timeout 1500 node render.mjs stills "38,195,206,221,235,236,251,266,356,516,610,625,639,640,655,670,679,691,706,720,721,736,751,838,848,863,877,878,893,908,930,945,959,960,975,990,999,1092,1107,1121,1122,1137,1152,1161,1324,1418,1433,1447,1448,1463,1478,1487,1650,1812,1827,1842,1856,1857,1872,1887,1986,2144,2146,2159,2173,2174,2189,2204,2309,2472,2565,2580,2594,2595,2610,2625,2634,2796"
+          ls stills | wc -l
+      - name: Luma still + contact sheet
+        working-directory: snow-globe-weather
+        run: |
+          python3 - << 'PYEOF'
+          import subprocess, glob, statistics, os
+          rows=[]
+          for p in sorted(glob.glob('stills/f*.jpg')):
+              d=subprocess.run(['ffmpeg','-v','error','-i',p,'-vf','scale=54:96,format=gray','-f','rawvideo','-'],capture_output=True).stdout
+              rows.append((int(os.path.basename(p)[1:5]), round(sum(d)/len(d),1)))
+          for f,v in rows: print('LUMA',f,v)
+          vals=[v for _,v in rows]
+          print('LUMA_SUMMARY n',len(vals),'median',round(statistics.median(vals),1),'min',min(vals),'max',max(vals))
+          for a in (236, 640, 721, 878, 960, 1122, 1448, 1857, 2174, 2595):
+              d=dict(rows); print('TRANS',a,'before30',d.get(a-30),'after30',d.get(a+30),'diff',round(abs(d.get(a+30,0)-d.get(a-30,0)),1))
+          PYEOF
+          ffmpeg -v error -y -pattern_type glob -i 'stills/f*.jpg' -vf "scale=180:320,tile=8x10:margin=4:padding=4" -frames:v 1 contact.jpg
+          ls -lh contact.jpg
       - uses: actions/upload-artifact@v4
         with:
           name: snow-globe-weather-stills
           path: |
             snow-globe-weather/stills
-            snow-globe-weather/seq
+            snow-globe-weather/contact.jpg
           retention-days: 3
