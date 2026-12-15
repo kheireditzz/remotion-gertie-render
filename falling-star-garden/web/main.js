@@ -50,7 +50,7 @@ sun.shadow.mapSize.set(4096,4096);sun.shadow.camera.left=-38;sun.shadow.camera.r
 sun.shadow.camera.far=90;sun.shadow.bias=-0.0004;sun.shadow.normalBias=.03;scene.add(sun);scene.add(sun.target);
 const rim=new THREE.DirectionalLight(0x8ab8ff,.75);rim.position.set(24,16,-20);scene.add(rim);
 const warm=(x,y,z,i=55,d=20)=>{const p=new THREE.PointLight(0xffc478,i,d,1.8);p.position.set(x,y,z);scene.add(p);return p;};
-warm(0,3.2,1,60,22);warm(8,4,-15,70,26);warm(-16,6,-12,45,24);warm(16,3.4,12,40,18);warm(-10.5,2.8,5.8,85,20);warm(15.5,3.0,6.8,75,20);
+warm(0,3.2,1,60,22);warm(8,4,-15,70,26);warm(-16,6,-12,45,24);warm(16,3.4,12,40,18);warm(-10.5,2.8,5.8,52,20);warm(15.5,3.0,6.8,46,20);
 // tanah, jalan, plaza, taman
 const ground=add(scene,new THREE.CircleGeometry(78,48),M.grass,0,0,0,false);ground.rotation.x=-Math.PI/2;
 box(scene,58,.06,4.6,M.street,4,.03,5,false);box(scene,4.6,.06,52,M.street,8,.03,-6,false);
@@ -194,7 +194,7 @@ function camPose(s,k){const push=.10*k;const pos=lerp3(s.cam,s.look,push*.55);
  const ang=(k-.5)*.10;const dx=pos[0]-s.look[0],dz=pos[2]-s.look[2];
  const ca=Math.cos(ang),sa=Math.sin(ang);
  return {pos:[s.look[0]+dx*ca-dz*sa,pos[1]+Math.sin(k*3.14)*.22,s.look[2]+dx*sa+dz*ca],look:s.look};}
-const SHOT_EXP_RAW=[0.953, 0.816, 0.619, 0.838, 0.922, 0.677, 0.901, 0.779, 0.55, 0.95, 0.745, 0.78, 0.724, 0.664, 0.862, 0.48, 1.5, 1.5, 0.66, 1.019, 1.293, 1.147, 1.062, 1.033, 0.717, 0.749, 0.759, 1.062, 0.95, 0.968, 0.781, 0.771, 1.45, 1.55, 0.8, 0.859];
+const SHOT_EXP_RAW=[0.953, 0.816, 0.619, 0.838, 0.922, 0.677, 0.901, 0.779, 0.55, 0.95, 0.745, 0.78, 0.724, 0.664, 0.862, 0.48, 1.22, 1.22, 0.66, 1.019, 1.293, 1.147, 1.062, 1.033, 0.717, 0.749, 0.759, 1.062, 0.95, 0.968, 0.781, 0.771, 1.45, 1.55, 0.8, 0.859];
 // PERBAIKAN 355: preset exposure disamakan + blend lintas transisi (lightAt) agar luma jump/dtk <=40.
 // Akar lama: SHOT_EXP ekstrem 0.45 -> 1.6 (shot15->16) + glow bintang .8 pop-in = flash 41-52/dtk.
 const SHOT_EXP=(()=>{const a=SHOT_EXP_RAW.map(v=>Math.max(.48,Math.min(1.45,v)));
