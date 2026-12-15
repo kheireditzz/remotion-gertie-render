@@ -448,7 +448,7 @@ function clinicMachine(g, x, z) { // mesin Ear-Down: kabinet + layar + dial + se
   add(tbox(1.25, 2.3, 0.85, 1.6), teal, 0, 1.15, 0, s);
   add(tbox(1.35, 0.18, 0.95, 1), M.steel, 0, 2.38, 0, s);
   add(box(0.85, 0.62, 0.06), M.black, 0, 1.85, 0.45, s, { cast: false });
-  sign(s, ['1 DROP = 1 YEAR', '100%'], 0.78, 0.54, 0, 1.85, 0.49, { bg: '#0c2a3a', fg: '#7dffb0', border: null });
+  sign(s, ['1 MINUTE', 'SOLID!'], 0.78, 0.54, 0, 1.85, 0.49, { bg: '#0c2a3a', fg: '#7dffb0', border: null });
   const dials = [];
   for (let i = 0; i < 3; i++) { const d = grp(s, -0.36 + i * 0.36, 1.32, 0.46);
     add(cyl(0.13, 0.13, 0.05, 20), M.white, 0, 0, 0, d, { cast: false }).rotation.x = Math.PI / 2;
@@ -1035,7 +1035,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         items.push({ o, blob, ry });
         return o;
       };
-      const bike = reg(bicycleProp(1.18, '#d92b2b'), 1.55, 0.9, -0.35, 1.25);
+      const bike = reg(bicycleProp(0.92, '#d92b2b'), 2.05, 0.35, -0.5, 1.0);
       const bike2 = reg(bicycleProp(0.92, '#2e9bd6'), -3.4, -1.9, 0.5, 1.0);
       const bike3 = reg(bicycleProp(0.85, '#e8b84b'), 4.3, -2.6, -0.8, 0.95);
       const road = reg(rainbowRoadProp(1.0, 8.2, 2.7), 0.2, -2.9, 0.06, 2.6);
