@@ -210,8 +210,8 @@ window.renderFrame=(f)=>{
  let pose=camPose(s,k);
  if(idx>0&&t-s.a<.6){const u=smooth((t-s.a)/.6);const prev=camPose(SHOTS[idx-1],1);
   const dist=Math.hypot(pose.pos[0]-prev.pos[0],pose.pos[2]-prev.pos[2]);
-  const p=lerp3(prev.pos,pose.pos,u);p[1]+=Math.sin(u*Math.PI)*Math.min(3.2,dist*.20);
-  p[1]=Math.max(p[1],2.1);pose={pos:p,look:lerp3(prev.look,pose.look,u)};}
+  const p=lerp3(prev.pos,pose.pos,u);p[1]+=Math.sin(u*Math.PI)*Math.min(4.6,dist*.34);
+  p[1]=Math.max(p[1],3.0);pose={pos:p,look:lerp3(prev.look,pose.look,u)};}
  camera.position.set(...pose.pos);camera.lookAt(...pose.look);
  const exp=lightAt(t);
  renderer.toneMappingExposure=0.85*exp;
