@@ -872,7 +872,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         springs.push(sp);
       }
       const notes = [];
-      for (let i = 0; i < 6; i++) { const n = noteGlyph(0.85, i % 2 ? '#c0392b' : '#24222a'); n.position.set(-0.9 + i * 0.36, 1.15 + i * 0.30, 0.45 - i * 0.45); g.add(n); notes.push(n); }
+      for (let i = 0; i < 6; i++) { const n = noteGlyph(0.52, i % 2 ? '#c0392b' : '#24222a'); n.position.set(-0.9 + i * 0.36, 1.75 + i * 0.30, 0.45 - i * 0.45); g.add(n); notes.push(n); }
       g.userData = { steps, springs, notes };
       g.scale.setScalar(scale); return g;
     }
@@ -970,14 +970,14 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         return o;
       };
       const stairs = reg(pianoStairsProp(1.0), 1.55, -0.35, -0.18, 1.7);
-      const piano = reg(grandPianoProp(0.92), -2.85, -1.15, 0.42, 1.5);
-      const tramp = reg(trampolineProp(0.95), 3.55, 2.15, 0, 1.25);
+      const piano = reg(grandPianoProp(0.92), -2.45, -0.55, 0.55, 1.5);
+      const tramp = reg(trampolineProp(0.82), 3.15, 1.65, 0, 1.25);
       const stage = reg(stageProp(0.92), -0.2, -4.35, 0, 2.6);
       const tower = reg(clockTowerProp(0.86), 5.1, -5.3, -0.15, 1.3);
       const stairs2 = reg(pianoStairsProp(0.72), -4.7, -3.3, 0.55, 1.25);
       const notes = [];
-      for (let i = 0; i < 7; i++) { const n = noteGlyph(0.9 + (i % 3) * 0.25, ['#24222a', '#c0392b', '#2470c8'][i % 3]);
-        n.position.set(x - 3.4 + i * 1.05, 2.5 + (i % 3) * 0.55, z - 1.6 - (i % 2) * 0.8); g.add(n); notes.push(n); }
+      for (let i = 0; i < 7; i++) { const n = noteGlyph(0.55 + (i % 3) * 0.15, ['#24222a', '#c0392b', '#2470c8'][i % 3]);
+        n.position.set(x - 3.4 + i * 1.05, 3.3 + (i % 3) * 0.55, z - 2.2 - (i % 2) * 0.8); g.add(n); notes.push(n); }
       const allStairs = [stairs, stairs2];
       anim((W2, f) => {
         const on = shots.includes(W2.shot);
@@ -992,7 +992,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
           });
           st.userData.springs.forEach((sp, i) => { sp.scale.y = 1 - Math.max(0, Math.sin(f * speed + i)) * 0.35; });
           st.userData.notes.forEach((n, i) => {
-            n.position.y = 1.15 + i * 0.30 + Math.abs(Math.sin(f * 0.09 + i * 1.3 + off)) * (chaos ? 0.42 : 0.22);
+            n.position.y = 1.75 + i * 0.30 + Math.abs(Math.sin(f * 0.09 + i * 1.3 + off)) * (chaos ? 0.42 : 0.22);
             n.rotation.z = Math.sin(f * 0.07 + i * 2.0) * (chaos ? 0.45 : 0.18);
           });
         });
@@ -1003,7 +1003,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         tower.userData.min.rotation.z = -f * (chaos ? 0.05 : 0.008);
         tower.userData.hour.rotation.z = -0.7 - f * (chaos ? 0.004 : 0.0007);
         notes.forEach((n, i) => {
-          n.position.y = 2.5 + (i % 3) * 0.55 + Math.abs(Math.sin(f * 0.08 + i * 1.7 + off)) * (chaos ? 0.65 : 0.30);
+          n.position.y = 3.3 + (i % 3) * 0.55 + Math.abs(Math.sin(f * 0.08 + i * 1.7 + off)) * (chaos ? 0.65 : 0.30);
           n.rotation.z = Math.sin(f * 0.06 + i * 2.3) * (chaos ? 0.6 : 0.22);
           n.rotation.y = Math.sin(f * 0.05 + i) * 0.4;
         });
