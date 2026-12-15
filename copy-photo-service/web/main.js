@@ -1003,8 +1003,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         return o;
       };
       // pasangan asli + salinan PERSIS di sampingnya (inti premis)
-      const keyA = reg(brassKeyProp(1.5), -1.7, 1.9, 0.15, 1.1, 0.55);
-      const keyB = reg(brassKeyProp(1.5), 1.15, 1.9, 0.15, 1.1, 0.55);
+      const keyA = reg(brassKeyProp(0.92), -2.0, 0.55, 0.15, 0.8, 0.62);
+      const keyB = reg(brassKeyProp(0.92), 0.75, 0.55, 0.15, 0.8, 0.62);
       const pizzaA = reg(pizzaProp(1.05), -2.9, -0.9, 0.2, 0.95, 0.62);
       const pizzaB = reg(pizzaProp(1.05), -1.15, -1.15, 0.2, 0.95, 0.62);
       const cakeA = reg(twinCakeProp(1.15), 2.6, -1.2, -0.2, 0.85);
@@ -1026,9 +1026,9 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         add(box(w, 0.09, 1.15), wood, 0, 0.58, 0, t);
         for (const sx of [-1, 1]) for (const sz of [-1, 1]) add(box(0.09, 0.58, 0.09), woodD, sx * (w / 2 - 0.12), 0.29, sz * 0.46, t);
         return t; };
-      table(-0.3, 1.9, 4.6); table(-2.0, -1.0, 3.2); table(-3.4, 0.9, 1.7); table(3.2, 1.6, 1.7);
+      table(-0.6, 0.55, 4.2); table(-2.0, -1.0, 3.2); table(-3.4, 0.9, 1.7); table(3.2, 1.6, 1.7);
       // flash burst bintang 3D di titik salinan muncul
-      const flash = grp(g, x + 1.15, 1.35, z + 2.15);
+      const flash = grp(g, x + 0.75, 1.25, z + 0.85);
       const flashM = emissive('#fff3b0', 2.6);
       for (let i = 0; i < 8; i++) { const a = i / 8 * 6.28;
         const ray = add(new THREE.ConeGeometry(0.055, 0.55, 6), flashM, Math.cos(a) * 0.34, Math.sin(a) * 0.34, 0, flash, { cast: false });
@@ -1063,7 +1063,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         flash.visible = flashShots.includes(W2.shot);
         if (flash.visible) { const u = (f % 42) / 42; flash.scale.setScalar(0.55 + u * 0.9); flash.rotation.z = f * 0.03; }
         keyA.rotation.z = Math.sin(f * 0.06 + off) * 0.05; keyB.rotation.z = keyA.rotation.z;
-        keyB.scale.setScalar(1.5 * (flashShots.includes(W2.shot) ? pop : 1));
+        keyB.scale.setScalar(0.92 * (flashShots.includes(W2.shot) ? pop : 1));
         pizzaB.scale.setScalar(1.05 * pop); cakeB.scale.setScalar(1.15 * (1 + 0.03 * Math.sin(f * 0.18)));
         bikeA.rotation.y = 0.12 + Math.sin(f * 0.04 + off) * 0.03; bikeB.rotation.y = bikeA.rotation.y;
         camA.rotation.y = 0.5 + Math.sin(f * 0.05 + off) * 0.10;
