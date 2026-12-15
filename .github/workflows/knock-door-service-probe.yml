@@ -20,7 +20,7 @@ jobs:
         run: |
           export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
           echo "CHROME=$CHROME"
-          timeout 2400 node render.mjs stills "0,12,30,2100,2115,2130,2145,2160,2175,2190,2205,2220,2235,2250,2265,2280,2295,2310,2325,2340"
+          timeout 2400 node render.mjs stills "2190,2220,2280,2295,2302,2310,2318,2325,2340,2370"
       - uses: actions/upload-artifact@v4
         with:
           name: knock-door-service-stills
