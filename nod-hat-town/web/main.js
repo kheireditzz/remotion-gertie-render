@@ -296,17 +296,17 @@ function lateShadow(g,x,z,s=1,seed=1){const sh=grp(g,x,0,z);
  hookCols.forEach((hc,i)=>{const a2=i*1.57+0.4;const hx=Math.cos(a2)*0.42,hz=Math.sin(a2)*0.42;
   const hook=add(new THREE.TorusGeometry(0.16,0.028,8,18,Math.PI*0.8),M.brass,hx*0.6,1.86,hz*0.6,stand);
   hook.rotation.y=-a2;hook.rotation.z=0.5;
-  const hp=hatProp(hc[0],hc[1],hc[2]);hp.position.set(hx,1.62,hz);hp.scale.setScalar(0.92);stand.add(hp);
+  const hp=hatProp(hc[0],hc[1],hc[2]);hp.position.set(hx,1.62,hz);hp.scale.setScalar(0.68);stand.add(hp);
   nodHats.push({hp,y:1.62,ry:-a2});});
  // deretan topi di tiang pendek mengangguk serempak (bukan terbang)
  const rowCols=[['fedora','#b8282b','#f2b733'],['cap','#159a8c','#ffffff'],['straw','#e8c87a','#2456c8'],['top','#3a3a5a','#ffd94e'],['fedora','#7a4a9a','#ffe9a8']];
- rowCols.forEach((hc,i)=>{const px=-0.55+i*0.62,pz=0.95-(i%2)*0.28;
-  add(cyl(0.04,0.05,1.28,10),M.woodD,px,0.64,pz,sh);
+ rowCols.forEach((hc,i)=>{const px=-0.75+i*0.66,pz=0.15-(i%2)*0.30;
+  add(cyl(0.035,0.045,0.92,10),M.woodD,px,0.46,pz,sh);
   add(cyl(0.20,0.24,0.06,14),M.woodD,px,0.03,pz,sh);
-  const hp=hatProp(hc[0],hc[1],hc[2]);hp.position.set(px,1.30,pz);hp.scale.setScalar(0.95);sh.add(hp);
-  nodHats.push({hp,y:1.30,ry:(i-2)*0.18});});
+  const hp=hatProp(hc[0],hc[1],hc[2]);hp.position.set(px,0.95,pz);hp.scale.setScalar(0.62);sh.add(hp);
+  nodHats.push({hp,y:0.95,ry:(i-2)*0.18});});
  // palu lelang kayu gelap + pita emas + blok suara (ref gavel.jpg)
- const gav=grp(sh,1.55,0,0.55);gav.rotation.y=-0.5;
+ const gav=grp(sh,1.75,0,-0.15);gav.scale.setScalar(0.8);gav.rotation.y=-0.5;
  add(cyl(0.42,0.46,0.14,22),pbr({color:'#5a3420',roughness:0.35}),0,0.07,0,gav);
  add(cyl(0.34,0.34,0.05,22),pbr({color:'#7a4a2a',roughness:0.3}),0,0.16,0,gav);
  const gavel=grp(gav,0,0.42,0);
@@ -317,17 +317,17 @@ function lateShadow(g,x,z,s=1,seed=1){const sh=grp(g,x,0,z);
  const handle=add(cyl(0.045,0.06,0.85,12),pbr({color:'#6a3a22',roughness:0.3}),0.42,-0.22,0,gavel);
  handle.rotation.z=0.85;add(sph(0.075,12,10),pbr({color:'#5a3420',roughness:0.3}),0.74,-0.52,0,gavel);
  // neck brace krem busa + strap velcro putih di stand (ref neck-brace.jpg)
- const brace=grp(sh,2.15,0,-0.55);
+ const brace=grp(sh,2.35,0,-0.75);brace.scale.setScalar(0.8);
  add(cyl(0.04,0.05,1.05,10),M.woodD,0,0.53,0,brace);
  const collar=add(new THREE.TorusGeometry(0.34,0.17,14,26),pbr({color:'#f2ead8',roughness:0.95}),0,1.28,0,brace);
  collar.rotation.x=Math.PI/2;collar.scale.set(1,1.08,1.25);
  add(box(0.34,0.20,0.06),pbr({color:'#ffffff',roughness:0.9}),0,1.24,0.42,brace);
  // checkmark YES hijau besar + panah angguk turun
- const check=grp(sh,0.15,2.75,0.15);
+ const check=grp(sh,0.15,3.05,-0.3);check.scale.setScalar(0.72);
  const cm=pbr({color:'#2e9a5c',roughness:0.4,emissive:'#1a6a3a',emissiveIntensity:0.35});
  const c1=add(box(0.16,0.62,0.16),cm,-0.28,-0.12,0,check);c1.rotation.z=0.7;
  const c2=add(box(0.16,1.05,0.16),cm,0.16,0.10,0,check);c2.rotation.z=-0.62;
- const arrow=grp(sh,1.05,2.55,0.3);
+ const arrow=grp(sh,1.15,2.9,-0.2);arrow.scale.setScalar(0.75);
  add(box(0.16,0.55,0.16),pbr({color:'#ffd94e',roughness:0.45,emissive:'#a87800',emissiveIntensity:0.3}),0,0.18,0,arrow);
  const ahead=add(new THREE.ConeGeometry(0.30,0.45,4),pbr({color:'#ffd94e',roughness:0.45,emissive:'#a87800',emissiveIntensity:0.3}),0,-0.28,0,arrow);
  ahead.rotation.x=Math.PI;ahead.rotation.y=Math.PI/4;
@@ -338,11 +338,11 @@ function lateShadow(g,x,z,s=1,seed=1){const sh=grp(g,x,0,z);
    n.hp.position.y=n.y-Math.max(0,Math.sin(f*0.22+seed))*0.10;});
   gavel.rotation.z=(big?0.30:0.16)*Math.max(0,Math.sin(f*0.22+seed+0.6));
   gavel.position.y=0.42+Math.max(0,Math.sin(f*0.22+seed+0.6))*0.10;
-  check.position.y=2.75+Math.sin(f*0.22+seed)*0.10;check.rotation.y=Math.sin(f*0.03+seed)*0.14;
-  arrow.position.y=2.55-Math.max(0,Math.sin(f*0.22+seed))*0.22;
+  check.position.y=3.05+Math.sin(f*0.22+seed)*0.10;check.rotation.y=Math.sin(f*0.03+seed)*0.14;
+  arrow.position.y=2.9-Math.max(0,Math.sin(f*0.22+seed))*0.22;
   word.position.y=3.55+Math.sin(f*0.05+seed)*0.08;word.rotation.y=Math.sin(f*0.03+seed)*0.12;
   brace.rotation.y=Math.sin(f*0.02+seed)*0.05;});
- sh.scale.setScalar(s*0.95);return sh;}
+ sh.scale.setScalar(s*0.82);return sh;}
 function clockTower(g,x,z){const t=grp(g,x,0,z);add(tbox(2.2,7.5,2.2,2),texM(P.plaster(61,12),2,4,'#d8c8b0'),0,3.75,0,t);
  const roof=add(new THREE.ConeGeometry(2.0,1.9,4),toon({color:'#7a3a6a'}),0,8.45,0,t);roof.rotation.y=Math.PI/4;
  add(cyl(0.85,0.85,0.12,28),M.white,0,6.2,1.14,t,{cast:false}).rotation.x=Math.PI/2;
@@ -602,14 +602,6 @@ function buildStreet() {
   const g = setGroup('street');
   cityRow(g,3);lanterns(g,3);
   lateShadow(g,0.95,-0.35,1.2,1);lateShadow(g,-2.4,-0.9,0.95,2);clockTower(g,5.9,-5.2);
-  // awan kecil persis di depan hidung Nilo saat hook/callback (ref cloud.jpg)
-  const noseC=grp(g,0.12,1.88,1.25);const ncM=pbr({color:'#ffffff',roughness:0.95});
-  const nb1=add(sph(0.3,18,14),ncM,0,0,0,noseC);nb1.scale.set(1.35,0.78,1);
-  const nb2=add(sph(0.22,16,12),ncM,-0.26,0.09,0.04,noseC);const nb3=add(sph(0.2,16,12),ncM,0.27,0.07,-0.03,noseC);
-  const nb4=add(sph(0.17,14,10),ncM,0.02,0.2,0,noseC);
-  anim((W2,f)=>{const on=['hook','hook2','twist','callback','laugh','callback2','cta','tiny','idea2'].includes(W2.shot);
-   noseC.visible=on;noseC.position.y=1.88+Math.sin(f*0.06)*0.07;noseC.position.x=0.12+Math.sin(f*0.04)*0.08;
-   noseC.scale.setScalar(0.92+Math.sin(f*0.08)*0.1);});
   ground(g, M.grass);
   const road = add(new THREE.PlaneGeometry(46, 5.5), M.asphalt, 0, 0.0, 5.6, g, { cast: false }); road.rotation.x = -Math.PI / 2;
   const walk = add(new THREE.PlaneGeometry(46, 3.6), M.stone, 0, 0.01, 1.2, g, { cast: false }); walk.rotation.x = -Math.PI / 2;
