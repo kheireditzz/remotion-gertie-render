@@ -956,8 +956,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         const hat = reg(mk(1.25), lx, lz, (i - 2) * 0.14, 0, 1.78);
         stands.push(hat);
       });
-      const heroChef = reg(chefHatProp(1.55), 1.85, -1.15, -0.15, 0, 2.55); // hook: toque raksasa
-      const babyBig = reg(babyHatProp(1.7), 0.3, -2.2, 0.1, 0, 3.15); // walikota bonnet bayi
+      const heroChef = reg(chefHatProp(1.30), 0.55, -1.35, -0.15, 0, 2.30); // hook: toque raksasa
+      const babyBig = reg(babyHatProp(1.55), 0.1, -2.2, 0.1, 0, 2.80); // walikota bonnet bayi
       const actorBig = reg(actorHatProp(1.6), -1.7, -1.5, 0.18, 0, 2.7); // callback top hat
       const pot = reg(potProp(1.25), 2.9, 1.9, 0.3, 0.75);
       reg(potProp(0.9), -3.1, 2.1, -0.4, 0.6);
@@ -1011,9 +1011,9 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         heroChef.visible = chefShot;
         babyBig.visible = ['rich2', 'lonely'].includes(W2.shot);
         actorBig.visible = actorShot;
-        heroChef.position.y = 2.55 + Math.sin(f * 0.06 + off) * 0.10;
+        heroChef.position.y = 2.30 + Math.sin(f * 0.06 + off) * 0.10;
         heroChef.rotation.z = Math.sin(f * 0.05 + off) * 0.05;
-        babyBig.position.y = 3.15 + Math.abs(Math.sin(f * 0.09)) * 0.16;
+        babyBig.position.y = 2.80 + Math.abs(Math.sin(f * 0.09)) * 0.16;
         babyBig.rotation.z = Math.sin(f * 0.11) * 0.10;
         actorBig.position.y = 2.7 + Math.sin(f * 0.055 + off) * 0.09;
         actorBig.rotation.y = 0.18 + Math.sin(f * 0.04 + off) * 0.12;
