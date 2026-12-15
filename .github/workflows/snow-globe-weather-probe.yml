@@ -1,0 +1,32 @@
+name: Probe stills snow-globe-weather
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: snow-globe-weather
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: snow-globe-weather
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,38,116,195,275,356,436,516,598,679,759,838,918,999,1080,1161,1243,1324,1406,1487,1568,1650,1731,1812,1899,1986,2066,2146,2228,2309,2390,2472,2553,2634,2716,2796,2876,86,165,243,325,406,485,566"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: snow-globe-weather-stills
+          path: |
+            snow-globe-weather/stills
+            snow-globe-weather/seq
+          retention-days: 3
