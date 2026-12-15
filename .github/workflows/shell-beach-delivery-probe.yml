@@ -1,0 +1,32 @@
+name: Probe stills shell-beach-delivery
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: shell-beach-delivery
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: shell-beach-delivery
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,38,120,202,285,367,446,524,603,682,764,846,925,1003,1086,1168,1251,1333,1415,1501,1584,1662,1741,1823,1906,1984,2067,2153,2235,2317,2403,2490,2582,2670,2749,2827,2910,86,172,251,337,416,494,573"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shell-beach-delivery-stills
+          path: |
+            shell-beach-delivery/stills
+            shell-beach-delivery/seq
+          retention-days: 3
