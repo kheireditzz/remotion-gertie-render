@@ -1019,7 +1019,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const boxSmall=reg(musicBoxProp(1.0),-0.85,1.55,0.35,0.65);
       const boxGiant=reg(musicBoxProp(2.35),0.9,0.9,-0.15,1.6);
       const boxHome=reg(musicBoxProp(1.15),-1.15,1.35,0.3,0.75);
-      const pocketChair=dance(chairProp(0.62,'#2e7d42'),0.55,2.05,-0.25,0.5,0.7,0.20);
+      const pocketChair=dance(chairProp(0.74,'#2e7d42'),1.75,1.25,-0.35,0.55,0.7,0.20);
       const dolly=reg(dollyProp(1.05),-3.9,1.35,0.55,0.7);
       const dolly2=reg(dollyProp(0.9),4.15,1.55,-0.5,0.6);
       reg((()=>{ const t=new THREE.Group();
@@ -1050,7 +1050,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         add(sph(0.085,10,8),pbr({color:flowerCols[i%5],roughness:0.55}),fx,0.48,fz,tufts,{cast:false}).scale.y=0.75; }
       // percik emas mungil dari kotak saat diputar (bukan not musik)
       const dust=grp(g,0,0,0); const dustList=[];
-      for(let i=0;i<22;i++){ const p=add(new THREE.OctahedronGeometry(0.055),
+      for(let i=0;i<22;i++){ const p=add(new THREE.OctahedronGeometry(0.038),
         new THREE.MeshBasicMaterial({color:'#ffd94e',transparent:true,opacity:0.85}),0,0,0,dust,{cast:false});
         dustList.push(p); }
       anim((W2,f)=>{ const on=shots.includes(W2.shot); g.visible=on; if(!on) return;
@@ -1082,7 +1082,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         if(dust.visible) dustList.forEach((p,i)=>{ const u=(f*0.012+i/22)%1;
           const src=boxGiant.visible?boxGiant:(homeOn?boxHome:boxSmall);
           p.position.set(src.position.x-1.4+u*2.8+Math.sin(i*7.3)*0.35,0.7+u*2.2,src.position.z+0.4+Math.cos(i*5.1)*0.4);
-          p.rotation.y=f*0.1+i; p.scale.setScalar(0.6+u*0.9); });
+          p.rotation.y=f*0.1+i; p.scale.setScalar(0.35+u*0.5); });
         items.forEach(it=>{ it.blob.visible=it.o.visible;
           if(it.o.visible){ it.blob.position.x=it.o.position.x; it.blob.position.z=it.o.position.z; } }); });
     }
