@@ -1,0 +1,33 @@
+name: Probe stills wink-paper-bird-post
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: wink-paper-bird-post
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Probe transisi 38-42 + 83-87 (step6) + f2076 + frame0
+        working-directory: wink-paper-bird-post
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 900 node render.mjs stills "0,2076"
+          timeout 1500 node render.mjs seq "1140-1260" 6
+          timeout 1500 node render.mjs seq2 "2490-2610" 6
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wink-paper-bird-post-stills
+          path: |
+            wink-paper-bird-post/stills
+            wink-paper-bird-post/seq
+            wink-paper-bird-post/seq2
+          retention-days: 3
