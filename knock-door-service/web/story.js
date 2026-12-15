@@ -74,7 +74,7 @@ export const SHOTS = [
   SH('school3',76.63,79.17,'school','indoor',[0.1, 1.4, 0.5],{r:[5.0, 4.2],ang:[18, -9],h:[1.8, 1.65],fov:[43, 41]},{dof:7,exp:0.80}),
   SH('tiny',79.17,82.30,'street','golden',[-0.2, 1.5, 0.5],{r:[3.3, 2.75],ang:[12, -5],h:[1.7, 1.62],fov:[44, 37]},{dof:10}),
   SH('idea2',82.30,85.14,'street','golden',[-0.2, 1.45, 0.5],{r:[4.6, 3.9],ang:[16, -8],h:[1.75, 1.95],fov:[43, 40]},{dof:8}),
-  SH('wings',85.14,87.98,'clinic','night',[0, 2.0, 0],{r:[6.8, 8.6],ang:[-18, 10],h:[2.2, 4.0],fov:[44, 47]},{dof:5}),
+  SH('wings',85.14,87.98,'clinic','night',[0, 2.0, 0],{r:[6.8, 8.6],ang:[-18, 10],h:[2.2, 4.0],fov:[44, 47]},{dof:5,exp:0.88}),
   SH('fly',87.98,90.52,'street','golden',[0, 1.4, 0.5],{r:[7.2, 5.8],ang:[-24, 16],h:[3.0, 2.2],fov:[46, 48]},{dof:3}),
   SH('callback',90.52,93.36,'street','golden',[0, 1.8, 0.6],{r:[6.2, 4.6],ang:[-14, 8],h:[3.4, 2.2],fov:[45, 42]},{dof:6}),
   SH('laugh',93.36,96.20,'street','golden',[0, 1.45, 0.6],{r:[5.6, 4.6],ang:[18, -10],h:[2.2, 1.8],fov:[45, 42]},{dof:5}),
@@ -123,6 +123,10 @@ export const camAt = (f) => {
       ctrl = [Math.max(p.pos[0], c.pos[0]) + 9.0,
               Math.max(p.pos[1], c.pos[1]) + 15.0 + dist * 0.55,
               Math.max(p.pos[2], c.pos[2]) + 17.0];
+    if (SHOTS[i].id === 'idea2')
+      ctrl = [Math.max(p.pos[0], c.pos[0]) + 13.0,
+              Math.max(p.pos[1], c.pos[1]) + 21.0 + dist * 0.65,
+              Math.max(p.pos[2], c.pos[2]) + 22.0];
     const pos = [0, 1, 2].map((j) => u * u * p.pos[j] + 2 * u * t * ctrl[j] + t * t * c.pos[j]);
     const midLook = [(p.look[0] + c.look[0]) / 2, 1.1, (p.look[2] + c.look[2]) / 2];
     let look = [0, 1, 2].map((j) => u * u * p.look[j] + 2 * u * t * midLook[j] + t * t * c.look[j]);
