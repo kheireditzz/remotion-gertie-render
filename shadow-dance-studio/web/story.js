@@ -110,16 +110,13 @@ export const camAt = (f) => {
     // REPAIR 317: antar-set ctrl lebih tinggi + lebih selatan (sisi terbuka) supaya
     // jalur tidak menembus atap/dinding cityRow & kanopi pohon set perantara
     // (dulu idea2->wings menembus dinding ungu clinicout ~88,5 dtk).
-    const lift = dist > 8 ? Math.min(24, 3.6 + dist * 0.62) : 2.2 + dist * 0.30;
+    const lift = dist > 8 ? Math.min(34, 4.0 + dist * 0.95) : 2.2 + dist * 0.30;
     const ctrl = [(p.pos[0] + c.pos[0]) / 2, Math.max(p.pos[1], c.pos[1]) + lift,
                   Math.max(p.pos[2], c.pos[2]) + (dist > 8 ? 12 : 4.5)];
     const pos = [0, 1, 2].map((j) => u * u * p.pos[j] + 2 * u * t * ctrl[j] + t * t * c.pos[j]);
     const midLook = [(p.look[0] + c.look[0]) / 2, dist > 8 ? 1.1 + dist * 0.07 : 1.1,
                      (p.look[2] + c.look[2]) / 2 + (dist > 8 ? 6 : 0)];
-    // REPAIR 317: look-ahead — tatapan sampai ke set tujuan lebih dulu daripada
-    // posisi, supaya frame tidak diisi atap perantara saat kamera melintas di atasnya.
-    const tl = smooth(clamp(((f - T0) / (T1 - T0)) * 1.55 - 0.08)), ul = 1 - tl;
-    const look = [0, 1, 2].map((j) => ul * ul * p.look[j] + 2 * ul * tl * midLook[j] + tl * tl * c.look[j]);
+    const look = [0, 1, 2].map((j) => u * u * p.look[j] + 2 * u * t * midLook[j] + t * t * c.look[j]);
     return { pos, look, fov: lerp(p.fov, c.fov, t) + Math.sin(t * Math.PI) * 5,
       roll: lerp(p.roll, c.roll, t) + Math.sin(t * Math.PI) * 1.6,
       shadowAt: lerp3(p.shadowAt, c.shadowAt, t), whip: Math.sin(t * Math.PI) };
