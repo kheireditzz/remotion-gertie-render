@@ -1,0 +1,46 @@
+<!doctype html><meta charset="utf-8"><style>@font-face{font-family:Anton;src:url(../Anton.ttf)}body{margin:0}canvas{display:block}</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+import { rick } from './rick.js';
+const c=document.getElementById('c'),g=c.getContext('2d');
+await document.fonts.load('240px Anton');
+// latar malam taman (lukisan, tanpa ghost caption/karakter video)
+const gr=g.createLinearGradient(0,0,0,1920);gr.addColorStop(0,'#2b3a7a');gr.addColorStop(.55,'#5a5fa8');gr.addColorStop(.78,'#c97a4a');gr.addColorStop(1,'#3f7a45');
+g.fillStyle=gr;g.fillRect(0,0,1080,1920);
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+g.fillStyle='#fff2c8';for(let i=0;i<220;i++){g.globalAlpha=.35+rnd()*.65;g.beginPath();g.arc(rnd()*1080,rnd()*1150,1.5+rnd()*2.6,0,7);g.fill();}
+g.globalAlpha=1;g.fillStyle='#fff3d0';g.beginPath();g.arc(150,690,62,0,7);g.fill();
+g.fillStyle='#3a4470';g.beginPath();g.arc(178,672,54,0,7);g.fill();
+// rumah siluet + jendela menyala
+function house(x,y,w,h,col){g.fillStyle=col;g.fillRect(x,y,w,h);g.beginPath();g.moveTo(x-24,y);g.lineTo(x+w/2,y-h*.55);g.lineTo(x+w+24,y);g.closePath();g.fill();
+ g.fillStyle='#ffc46b';for(let i=0;i<4;i++)g.fillRect(x+26+(i%2)*(w-90),y+34+Math.floor(i/2)*74,42,52);}
+house(-40,1080,330,330,'#4a3a5e');house(760,1020,360,390,'#3e4a6e');house(330,1150,300,260,'#54405e');
+g.fillStyle='#3f7a45';g.fillRect(0,1400,1080,520);
+g.fillStyle='#4d9459';g.beginPath();g.ellipse(540,1960,760,430,0,Math.PI,0);g.fill();
+const fc=['#e86a9a','#ffd94e','#e2453c','#ffffff'];
+for(let i=0;i<130;i++){g.fillStyle=fc[i%4];g.beginPath();g.arc(rnd()*1080,1480+rnd()*420,5+rnd()*7,0,7);g.fill();}
+// teks SENDOK AJAIB
+g.textAlign='center';g.lineJoin='round';
+function text(t,y,size,fill){g.font=size+'px Anton';g.strokeStyle='#000';g.lineWidth=26;g.strokeText(t,540,y);g.fillStyle=fill;g.fillText(t,540,y);}
+text('A STAR',250,238,'#ffffff');text('FELL?!',500,272,'#ffd21f');
+// Mara besar outline putih kaget (siluet offset, satu karakter)
+const off=document.createElement('canvas');off.width=760;off.height=1180;const og=off.getContext('2d');
+og.translate(380,1140);og.scale(2.35,2.35);
+rick(og,{hat:'beanie',hatCol:'#243a7a',outfit:'hoodie',top:'#3a4a9a',shirt:'#ffd94e',pants:'#2e3a5c',glasses:'round',shoes:'#24222a'},
+ {expr:'shock',look:-.4,L:'mouth',R:'point',headTilt:-4,blink:0,talk:.7,pose:'stand',weight:1.38});
+const sil=document.createElement('canvas');sil.width=760;sil.height=1180;const sg=sil.getContext('2d');
+sg.drawImage(off,0,0);sg.globalCompositeOperation='source-in';sg.fillStyle='#ffffff';sg.fillRect(0,0,760,1180);
+for(let i=0;i<20;i++){const a=i/20*Math.PI*2;g.drawImage(sil,430+Math.cos(a)*15,700+Math.sin(a)*15);}
+g.drawImage(off,430,700);
+// bintang close-up + SATU lingkaran kuning-hitam (tidak menimpa teks/wajah)
+const sx=272,sy=1545;
+const glow=g.createRadialGradient(sx,sy,10,sx,sy,300);glow.addColorStop(0,'rgba(255,230,160,.95)');glow.addColorStop(.45,'rgba(255,200,90,.45)');glow.addColorStop(1,'rgba(255,190,80,0)');
+g.fillStyle=glow;g.beginPath();g.arc(sx,sy,300,0,7);g.fill();
+g.beginPath();for(let i=0;i<10;i++){const a=i/10*Math.PI*2-Math.PI/2,r=i%2?88:196;const x=sx+Math.cos(a)*r,y=sy+Math.sin(a)*r;i?g.lineTo(x,y):g.moveTo(x,y);}g.closePath();
+g.fillStyle='#ffd94e';g.fill();g.strokeStyle='#7a4a12';g.lineWidth=10;g.stroke();
+g.fillStyle='#2b1f1c';g.beginPath();g.arc(sx-42,sy-18,13,0,7);g.arc(sx+42,sy-18,13,0,7);g.fill();
+g.strokeStyle='#2b1f1c';g.lineWidth=9;g.beginPath();g.arc(sx,sy+22,42,.25,Math.PI-.25);g.stroke();
+g.beginPath();g.arc(sx,sy,238,0,7);g.strokeStyle='#000';g.lineWidth=30;g.stroke();
+g.beginPath();g.arc(sx,sy,238,0,7);g.strokeStyle='#ffd21f';g.lineWidth=17;g.stroke();
+window.ready=true;
+</script>
