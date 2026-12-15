@@ -194,7 +194,7 @@ function camPose(s,k){const push=.10*k;const pos=lerp3(s.cam,s.look,push*.55);
  const ang=(k-.5)*.10;const dx=pos[0]-s.look[0],dz=pos[2]-s.look[2];
  const ca=Math.cos(ang),sa=Math.sin(ang);
  return {pos:[s.look[0]+dx*ca-dz*sa,pos[1]+Math.sin(k*3.14)*.22,s.look[2]+dx*sa+dz*ca],look:s.look};}
-const SHOT_EXP_RAW=[0.953, 0.816, 0.619, 0.838, 0.922, 0.677, 0.901, 0.779, 0.45, 1.0, 0.85, 0.85, 0.724, 0.664, 0.862, 0.48, 1.22, 1.22, 0.66, 1.019, 1.293, 1.147, 0.8, 0.88, 0.8, 0.749, 0.759, 1.062, 0.95, 0.968, 0.781, 0.771, 1.6, 1.75, 0.8, 0.859];
+const SHOT_EXP_RAW=[0.953, 0.816, 0.619, 0.838, 0.922, 0.677, 0.901, 0.779, 0.42, 1.25, 0.85, 0.85, 0.724, 0.664, 0.862, 0.48, 1.22, 1.22, 0.66, 1.019, 1.293, 1.147, 0.8, 0.88, 0.8, 0.749, 0.759, 1.062, 0.95, 0.968, 0.781, 0.771, 1.6, 1.75, 0.8, 0.859];
 // PERBAIKAN 355: preset exposure disamakan + blend lintas transisi (lightAt) agar luma jump/dtk <=40.
 // Akar lama: SHOT_EXP ekstrem 0.45 -> 1.6 (shot15->16) + glow bintang .8 pop-in = flash 41-52/dtk.
 const SHOT_EXP=(()=>{const a=SHOT_EXP_RAW.map(v=>Math.max(.48,Math.min(1.45,v)));
@@ -231,7 +231,7 @@ window.renderFrame=(f)=>{
  const rainRamp=smooth((t-SHOTS[19].a)/1.5)*smooth((SHOTS[29].b-t)/1.5);const raining=rainRamp>.02;
  rainStars.forEach((st,i)=>{st.visible=raining;if(!raining)return;
   const fall=((t*(.55+rnd(i+4)*.4)+rnd(i)*11)%11);
-  st.scale.setScalar(st.userData.base*(.3+.7*rainRamp));st.position.set(-14+rnd(i+11)*36,11.5-fall,-20+rnd(i+23)*30);st.rotation.y=t*1.4+i;st.rotation.z=Math.sin(t*2+i)*.3;});
+  st.position.set(-14+rnd(i+11)*36,11.5-fall,-20+rnd(i+23)*30);const _cd=camera.position.distanceTo(st.position);st.visible=_cd>1.4;st.scale.setScalar(st.userData.base*(.3+.7*rainRamp)*smooth((_cd-1.4)/2.4));st.rotation.y=t*1.4+i;st.rotation.z=Math.sin(t*2+i)*.3;});
  // aktor
  let cast=[...s.cast];
  if(s.mode==='festival'||s.mode==='rain'||s.mode==='jars'){
