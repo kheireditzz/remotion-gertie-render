@@ -999,8 +999,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         items.push({ o, baseY: 0, phase, amp, blob, bs });
         return o;
       };
-      const heroSofa = reg(sofaProp(1.08), -2.35, 1.15, 0.30, 1.0, 0, 1.7);
-      const heroFridge = reg(fridgeProp(1.0), 2.75, 0.55, -0.28, 1.0, 1.4, 0.9);
+      const heroSofa = reg(sofaProp(1.08), 2.15, 1.55, -0.30, 1.0, 0, 1.7);
+      const heroFridge = reg(fridgeProp(1.0), -2.85, 0.45, 0.28, 1.0, 1.4, 0.9);
       reg(pianoProp(1.0), 3.6, -2.5, -0.35, 1.0, 2.6, 1.3);
       reg(wardrobeProp(0.95), -4.1, -2.2, 0.30, 1.0, 3.8, 1.1);
       [[-3.4, 2.9, 'FRAGILE'], [1.9, 3.1, 'BOOKS'], [4.6, 1.9, 'DISHES'], [-5.3, 0.4, 'TOYS']].forEach(([lx, lz, lab], i) => {
@@ -1009,11 +1009,11 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const crateStack = reg(crateProp(0.9, 'PIANO?'), -1.6, -3.6, 0.2, 1.0, 4.4, 0.85);
       const crateTop = crateProp(0.78, 'FRAGILE'); crateTop.position.set(0.08, 0.82, 0); crateTop.rotation.y = 0.3;
       crateStack.add(crateTop);
-      const bus = reg(busProp(0.92), 0.4, -6.4, 0.06, 1.0, 0.9, 2.6);
-      const tower = reg(waterTowerProp(0.78), -5.6, -6.8, 0.15, 1.0, 2.0, 1.9);
-      const clockT = reg(clockTowerProp(0.72), 5.8, -7.0, -0.12, 1.0, 3.1, 1.4);
-      const moon = moonProp(1.35); moon.position.set(x + 3.4, 7.6, z - 10.5); g.add(moon);
-      const moonBaseY = 7.6;
+      const bus = reg(busProp(1.0), 0.2, -5.0, 0.06, 1.0, 0.9, 2.6);
+      const tower = reg(waterTowerProp(0.85), -4.4, -5.6, 0.15, 1.0, 2.0, 1.9);
+      const clockT = reg(clockTowerProp(0.80), 4.6, -5.8, -0.12, 1.0, 3.1, 1.4);
+      const moon = moonProp(1.6); moon.position.set(x + 2.8, 6.4, z - 8.5); g.add(moon);
+      const moonBaseY = 6.4;
       const stairs = grp(g, x - 0.4, 0, z + 4.6);
       for (let i = 0; i < 5; i++) add(tbox(1.7, 0.20, 0.42, 1.4), M.stone, 0, 0.10 + i * 0.20, -i * 0.40, stairs);
       for (const sx of [-0.82, 0.82]) {
@@ -1035,7 +1035,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         const quiet = ['milo', 'tiny', 'soup'].includes(W2.shot);
         const giantOn = ['hook','hook2','twist','rich3','lonely','lonely2','wings','queue2','callback','because','hats','library2','clinic','machine','fine','fly','laugh'].includes(W2.shot);
         bus.visible = giantOn; tower.visible = giantOn; clockT.visible = giantOn;
-        moon.visible = ['fly','laugh','callback','wings','fine','lonely2'].includes(W2.shot);
+        moon.visible = ['fly','laugh','callback','wings','fine','lonely2','cta','hook','rich3','lonely'].includes(W2.shot);
         heroSofa.visible = true; heroFridge.visible = true;
         stairs.visible = ['hook','hook2','twist','because','library','library2','broke','idea','clinic','machine','callback','cta','patient','result'].includes(W2.shot);
         items.forEach((it, i) => {
