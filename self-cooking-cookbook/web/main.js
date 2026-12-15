@@ -1003,7 +1003,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       miniBook.rotation.x = -0.42;
       const flyers = [];
       const mkFly = (o, lx, ly, lz, ph, rad, spin) => {
-        const it = reg(o, lx, ly, lz, 0, 0.45);
+        reg(o, lx, ly, lz, 0, 0.45); const it = items[items.length - 1];
         flyers.push({ it, ph, rad, spin, cx: x + lx, cz: z + lz, cy: ly });
         return it;
       };
