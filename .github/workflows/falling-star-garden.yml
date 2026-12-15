@@ -15,7 +15,10 @@ jobs:
           python3 make_audio.py
           ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 mix_raw.flac
       - uses: actions/upload-artifact@v4
-        with: {name: falling-star-garden-audio, path: falling-star-garden/mix_raw.flac, retention-days: 2}
+        with:
+          name: falling-star-garden-audio
+          path: falling-star-garden/mix_raw.flac
+          retention-days: 2
   render:
     name: Render chunk ${{ matrix.chunk }}
     runs-on: ubuntu-latest
@@ -42,7 +45,10 @@ jobs:
           ls frames | wc -l
           ffmpeg -v error -y -framerate 30 -start_number $A -i frames/f%04d.jpg -c:v libx264 -preset medium -crf 17 -pix_fmt yuv420p chunk-$CHUNK.mp4
       - uses: actions/upload-artifact@v4
-        with: {name: falling-star-garden-chunk-${{ matrix.chunk }}, path: ${{ env.SLUG }}/chunk-${{ matrix.chunk }}.mp4, retention-days: 2}
+        with:
+          name: falling-star-garden-chunk-${{ matrix.chunk }}
+          path: ${{ env.SLUG }}/chunk-${{ matrix.chunk }}.mp4
+          retention-days: 2
   stitch:
     name: Jahit + loudnorm + caption Anton + thumbnail
     needs: [render, audio]
@@ -55,9 +61,13 @@ jobs:
           if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
           pip install -q pillow
       - uses: actions/download-artifact@v4
-        with: {pattern: falling-star-garden-chunk-*, path: chunks}
+        with:
+          pattern: falling-star-garden-chunk-*
+          path: chunks
       - uses: actions/download-artifact@v4
-        with: {name: falling-star-garden-audio, path: falling-star-garden}
+        with:
+          name: falling-star-garden-audio
+          path: falling-star-garden
       - name: Jahit + loudnorm -14 + caption (TANPA MUSIK) + thumbnail SENDOK AJAIB
         working-directory: ${{ env.SLUG }}
         run: |
