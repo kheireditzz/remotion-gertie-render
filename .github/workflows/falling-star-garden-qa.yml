@@ -1,0 +1,43 @@
+name: QA falling-star-garden final
+on: {workflow_dispatch: {}}
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Download final artifact + QA
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          gh api repos/kheireditzz/remotion-gertie-render/actions/artifacts/16891696501/zip > final.zip
+          unzip -o final.zip -d final && ls -lh final
+          pip install -q pillow
+          F=$(ls final/*.mp4 | head -1); echo "FILE=$F"
+          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,channels -show_entries format=duration,size -of default=noprint_wrappers=1 "$F"
+          ffmpeg -v info -i "$F" -af loudnorm=print_format=json -f null - 2>&1 | tail -15
+          ffmpeg -v info -i "$F" -vf blackdetect=d=0.1:pix_th=0.10 -an -f null - 2>&1 | grep -i black || echo "blackdetect: none"
+          mkdir -p frames
+          ffmpeg -v error -i "$F" -vf fps=1 -q:v 6 frames/f%03d.jpg
+          python3 - << 'EOF'
+          from PIL import Image
+          import glob, statistics
+          files=sorted(glob.glob('frames/*.jpg')); ls=[]
+          for fn in files:
+              im=Image.open(fn).convert('L').resize((135,240)); px=list(im.getdata()); ls.append(sum(px)/len(px))
+          jumps=[(round(abs(b-a),1),i+1) for i,(a,b) in enumerate(zip(ls,ls[1:]))]
+          print('frames',len(files))
+          print('LUMA median',round(statistics.median(ls),1),'min',round(min(ls),1),'max',round(max(ls),1))
+          print('LUMA/dtk',[round(x) for x in ls])
+          print('JUMP>40',[j for j in jumps if j[0]>40])
+          cols,tw,th=9,180,320; rows=(len(files)+cols-1)//cols
+          from PIL import ImageDraw
+          sheet=Image.new('RGB',(cols*tw,rows*(th+22)),(20,20,30)); d=ImageDraw.Draw(sheet)
+          for i,fn in enumerate(files):
+              im=Image.open(fn).resize((tw,th)); x,y=(i%cols)*tw,(i//cols)*(th+22)
+              sheet.paste(im,(x,y+22)); d.text((x+6,y+4),f'{i}s L{ls[i]:.0f}',fill=(255,255,120))
+          sheet.save('qa-contact.jpg',quality=82)
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: falling-star-garden-qa
+          path: qa-contact.jpg
+          retention-days: 3
