@@ -37,8 +37,8 @@ scene.add(sky);
 const glowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');
  const gr=g.createRadialGradient(64,64,2,64,64,64);gr.addColorStop(0,'rgba(255,230,160,1)');gr.addColorStop(.35,'rgba(255,200,90,.55)');gr.addColorStop(1,'rgba(255,190,80,0)');
  g.fillStyle=gr;g.fillRect(0,0,128,128);const t=new THREE.CanvasTexture(c);return t;})();
-function glow(parent,s,x,y,z,op=.85){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,opacity:op,depthWrite:false,blending:THREE.AdditiveBlending}));
- sp.scale.set(s,s,1);sp.position.set(x,y,z);parent.add(sp);return sp;}
+const glowReg=[];function glow(parent,s,x,y,z,op=.85){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,opacity:op,depthWrite:false,blending:THREE.AdditiveBlending}));
+ sp.scale.set(s,s,1);sp.position.set(x,y,z);parent.add(sp);glowReg.push([sp,op]);return sp;}
 const moon=sph(scene,7,mat(0xfff3d0,.6,0,.9),-62,58,-120,false); glow(scene,30,-62,58,-118,.42);
 for(let i=0;i<14;i++){const cl=new THREE.Group();const cm=mat(0x8a90c8,.95);cm.transparent=true;cm.opacity=.75;
  for(let j=0;j<4;j++){const s=sph(cl,2.4+rnd(i*7+j)*2,cm,j*2.6-4,rnd(j+i)*.8,0,false);s.scale.y=.42;}
@@ -248,5 +248,5 @@ window.renderFrame=(f)=>{
   c.mesh.visible=true;c.mesh.position.set(x,bob,z);c.mesh.scale.setScalar(sc);
   c.mesh.rotation.set(0,Math.atan2(camera.position.x-x,camera.position.z-z),0);
   c.blob.visible=true;c.blob.position.set(x,.02,z);c.blob.scale.setScalar(sc);});
- renderer.render(scene,camera);return true;};
+ const _gv=new THREE.Vector3();for(const [sp,op] of glowReg){sp.getWorldPosition(_gv);const _d=camera.position.distanceTo(_gv);sp.material.opacity=op*smooth((_d-2.0)/5.0);} renderer.render(scene,camera);return true;};
 window.TOTAL=TOTAL;window.ready=true;
