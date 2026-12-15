@@ -1,0 +1,28 @@
+name: Probe sunrise-egg-breakfast stills
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: sunrise-egg-breakfast
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render stills probe 376
+        working-directory: sunrise-egg-breakfast
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          node render.mjs probe "0,30,60,170,260,340,430,510,800,1300,1500,1850,2050,2140,2220,2380,2470,2550,2630,2700,2780,2830"
+          ls -la probe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sunrise-egg-breakfast-probe
+          path: sunrise-egg-breakfast/probe/*.jpg
+          retention-days: 2
