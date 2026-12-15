@@ -856,9 +856,10 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       globe.userData.ndSkip=true;
       for(let i=0;i<6;i++){const a=i/6*Math.PI*2; // guard wires
         const w=add(cyl(0.011,0.011,0.66,6),metalD,Math.cos(a)*0.27,0.16,Math.sin(a)*0.27,g,{cast:false});}
-      for(const sx of[-1,1]){ // side air tubes melengkung
-        const tube=add(new THREE.TorusGeometry(0.42,0.035,10,24,Math.PI*0.62),metal,sx*0.30,0.28,0,g);
-        tube.rotation.z=sx>0?-0.35:Math.PI+0.35;}
+      for(const sx of[-1,1]){ // side air tubes vertikal + elbow ke hood
+        add(cyl(0.035,0.035,0.95,12),metal,sx*0.34,0.12,0,g);
+        const el=add(new THREE.TorusGeometry(0.14,0.035,10,18,Math.PI/2),metal,sx*0.20,0.60,0,g);
+        el.rotation.z=sx>0?0:Math.PI/2;}
       add(cyl(0.13,0.30,0.26,24),metal,0,0.60,0,g); // hood / chimney cap
       add(cyl(0.15,0.15,0.10,20),metalD,0,0.76,0,g);
       const bail=add(new THREE.TorusGeometry(0.38,0.022,10,32,Math.PI),metalD,0,0.72,0,g); // bail handle
@@ -976,10 +977,10 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         // kunang-kunang: panah cahaya (shaft+head) / festival 3 panah bersilangan / hati callback
         drops.forEach((d,i)=>{
           const jx=Math.sin(f*0.35+i*2.39)*0.045, jy=Math.cos(f*0.42+i*1.71)*0.045;
-          let px,py,pz=z-1.15;
+          let px,py,pz=z-0.75;
           if(heart){const t=i/54*Math.PI*2;
-            px=x+0.45+16*Math.pow(Math.sin(t),3)*0.072;
-            py=2.95+(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*0.072;
+            px=x+0.35+16*Math.pow(Math.sin(t),3)*0.082;
+            py=2.72+(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*0.082;
           } else if(wild){const lane=i%3, k=Math.floor(i/3)/18;
             const dirs=[[1,0.35],[-1,0.42],[0.25,0.8]], org=[[-3.4,2.2],[3.4,2.05],[-0.4,1.95]];
             px=x+org[lane][0]+dirs[lane][0]*k*4.6; py=org[lane][1]+dirs[lane][1]*k*1.7;
@@ -990,8 +991,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
               px=x+1.38+h*1.05;py=3.01+side*(0.55-h*0.55)+h*0.24;}
           }
           d.position.set(px+jx,py+jy,pz+Math.sin(i*3.1)*0.18);
-          d.material.color.set('#ffe98a');d.visible=true;
-          const tw=0.55+0.35*Math.abs(Math.sin(f*0.28+i*1.37));d.scale.setScalar(tw);});
+          d.material.color.set('#ffd94e');d.visible=true;
+          const tw=0.42+0.28*Math.abs(Math.sin(f*0.28+i*1.37));d.scale.setScalar(tw);});
         crowns.forEach((cr)=>{cr.visible=false;});});}
     lakeScene('street',['hook','hook2','twist','because','hats','milo','tiny','library','library2','broke','idea','callback','cta'],0,0.55,{off:0});
     lakeScene('school',['school','school2'],0.3,0.2,{off:1});
