@@ -154,7 +154,7 @@ function castAt(S, f) {
         R: i % 2 ? 'wave' : 'hang', L: i % 3 ? 'hang' : 'mouth', bob: Math.abs(Math.sin(f * 0.16 + i * 1.7)) * 0.045 });
   };
   switch (S.id) {
-    case 'hook': milo(-0.55, 0.95, { expr: 'shock', s: 1.12, R: 'up', L: 'up', blink: 0, });
+    case 'hook': milo(-0.32, 0.95, { expr: 'shock', s: 1.12, R: 'up', L: 'up', blink: 0, });
       neigh(1.25, 0.35, { expr: 'nervous', ear: 0.35, L: 'mouth', R: 'holdUp', look: -0.4 }); break;
     case 'hook2': milo(-0.75, 0.7, { expr: 'grin', R: gest(f, 'point', 'up', 0.14), L: 'hip', });
       neigh(0.85, 0.3, { expr: 'shock', ear: 0.35, L: 'mouth', R: 'mouth', blink: 0 }); ex(2, 2.1, -0.7, { ear: 0.35 }); break;

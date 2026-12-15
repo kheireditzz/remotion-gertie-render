@@ -448,7 +448,7 @@ function clinicMachine(g, x, z) { // mesin Ear-Down: kabinet + layar + dial + se
   add(tbox(1.25, 2.3, 0.85, 1.6), teal, 0, 1.15, 0, s);
   add(tbox(1.35, 0.18, 0.95, 1), M.steel, 0, 2.38, 0, s);
   add(box(0.85, 0.62, 0.06), M.black, 0, 1.85, 0.45, s, { cast: false });
-  sign(s, ['SUNRISE', '100%'], 0.78, 0.54, 0, 1.85, 0.49, { bg: '#0c2a3a', fg: '#7dffb0', border: null });
+  sign(s, ['GLOW', '100%'], 0.78, 0.54, 0, 1.85, 0.49, { bg: '#0c2a3a', fg: '#7dffb0', border: null });
   const dials = [];
   for (let i = 0; i < 3; i++) { const d = grp(s, -0.36 + i * 0.36, 1.32, 0.46);
     add(cyl(0.13, 0.13, 0.05, 20), M.white, 0, 0, 0, d, { cast: false }).rotation.x = Math.PI / 2;
@@ -512,20 +512,20 @@ function buildStreet() {
   wideHatStand(g, 3.6, -2.2); wideHatStand(g, -0.6, -2.5);
   // meja kue foreground hook
   const ct = table(g, 1.55, 1.75, 1.7, 0.95, 0.8, M.white);
-  const ck = cakeProp(1.05); ck.position.set(1.55, 1.18, 1.75); g.add(ck);
+  const ck = cakeProp(1.05); ck.position.set(1.55, 1.18, 1.75); ck.visible=false; g.add(ck);
   anim((W2, f) => { ck.rotation.y = Math.sin(f * 0.03) * 0.25; });
   tree(g, -5.6, -1.6, 1.1, false, 4); tree(g, 8.6, -1.8, 1.15, false, 6); tree(g, -8.2, 1.6, 0.85, true, 8);
   bush(g, -3.8, -2.7, 1); bush(g, 4.9, -2.8, 1.1); grassTufts(g, 80, 33, 12, -2.2);
   lampPost(g, -4.6, 2.9, true); lampPost(g, 4.8, 2.9, true);
   fence(g, -8.5, -5.4, 2.9); fence(g, 5.6, 8.5, 2.9);
-  sign(g, ['CRACK', 'SUN!'], 2.0, 1.0, -5.2, 2.5, 2.4, { bg: '#24222a', fg: '#ffd94e', border: '#ffd94e', ry: 0.3 });
+  sign(g, ['PLANT', 'SEED!'], 2.0, 1.0, -5.2, 2.5, 2.4, { bg: '#24222a', fg: '#ffd94e', border: '#ffd94e', ry: 0.3 });
   add(cyl(0.05, 0.05, 2.5, 8), M.iron, -5.2, 1.25, 2.38, g);
 }
 function buildSchool() {
   const g = setGroup('school');
   interior(g, texM(P.plaster(51, 140), 3, 2, '#dcead2'), M.plank);
   add(box(6.4, 2.5, 0.1), M.woodD, 0, 3.6, -4.42, g, { cast: false });
-  sign(g, ['CRACK EGG?', 'SUN RISES!'], 6.0, 2.2, 0, 3.6, -4.35, { bg: '#1e4a3a', fg: '#ffffff', border: null });
+  sign(g, ['PLANT SEED?', 'LAMP GROWS!'], 6.0, 2.2, 0, 3.6, -4.35, { bg: '#1e4a3a', fg: '#ffffff', border: null });
   sign(g, ['ABC'], 1.3, 1.0, -5.6, 3.9, -4.4, { bg: '#e2453c', fg: '#ffffff', border: '#ffffff' });
   sign(g, ['123'], 1.3, 1.0, 5.6, 3.9, -4.4, { bg: '#2e5aa8', fg: '#ffffff', border: '#ffffff' });
   const clock = grp(g, 4.2, 5.3, -4.4);
@@ -638,7 +638,7 @@ function buildHome() {
     st.position.set(0.2 + Math.sin(t * 8 + i) * 0.14, 1.55 + t * 0.85, -1.25);
     st.scale.setScalar(0.7 + t * 1.6); st.material.opacity = 0.5 * (1 - t); }));
   for (const bx of [-1.5, -0.7, 1.15, 1.8]) { const b = soupProp(); b.position.set(bx, 1.02, -0.85); b.scale.setScalar(0.82); g.add(b); }
-  const ck = cakeProp(0.85); ck.position.set(-2.9, 1.25, -1.2); g.add(ck);
+  const ck = cakeProp(0.85); ck.position.set(-2.9, 1.25, -1.2); ck.visible=false; g.add(ck);
   chair(g, -1.4, 0.15, Math.PI); chair(g, 1.4, 0.15, Math.PI - 0.3); chair(g, -2.9, -2.2, 0.2);
   const shelf = grp(g, 4.9, 0, -4.05);
   add(tbox(2.0, 3.2, 0.42, 1.6), M.wood, 0, 1.6, 0, shelf);
@@ -681,8 +681,8 @@ function buildClinic() {
   const g = setGroup('clinic');
   interior(g, texM(P.plaster(91, 185), 3, 2, '#eef6f4'), texM(P.stone(181, 190, 40, 72, 64, 64), 10, 10));
   sign(g, ['SUNFLOWER'], 5.2, 0.95, 0, 5.25, -4.42, { bg: '#0c5a50', fg: '#ffffff', border: '#7dffb0' });
-  sign(g, ['ONE MINUTE','SUNRISE'], 1.25, 1.7, -5.5, 3.6, -4.4, { bg: '#ffffff', fg: '#c0453e', border: '#159a8c' });
-  sign(g, ['5 COINS','PER EGG!'], 1.5, 1.15, 5.5, 3.7, -4.4, { bg: '#e8f6ff', fg: '#1c6ea8', border: '#1c6ea8' });
+  sign(g, ['ONE SEED','ONE GUIDE'], 1.25, 1.7, -5.5, 3.6, -4.4, { bg: '#ffffff', fg: '#c0453e', border: '#159a8c' });
+  sign(g, ['5 COINS','PER SEED!'], 1.5, 1.15, 5.5, 3.7, -4.4, { bg: '#e8f6ff', fg: '#1c6ea8', border: '#1c6ea8' });
   clinicMachine(g, -0.95, -2.15);
   // kursi perawatan di bawah dome (dome di x mesin+2.05)
   const treat = grp(g, 1.1, 0, -2.0);
@@ -696,7 +696,7 @@ function buildClinic() {
   add(box(1.5, 0.75, 0.06), M.glass, 0, 0.82, 0.51, frz, { cast: false }).userData.ndSkip = true;
   for (let i = 0; i < 6; i++) { const ip = icePackProp(); ip.position.set(-0.5 + (i % 3) * 0.5, 0.62 + Math.floor(i / 3) * 0.42, 0.42);
     ip.scale.setScalar(0.72); frz.add(ip); }
-  sign(frz, ['EGG CARTONS'], 1.4, 0.42, 0, 1.48, 0.3, { bg: '#1c6ea8', fg: '#ffffff', border: '#ffffff' });
+  sign(frz, ['SEED SACKS'], 1.4, 0.42, 0, 1.48, 0.3, { bg: '#1c6ea8', fg: '#ffffff', border: '#ffffff' });
   for (let i = 0; i < 4; i++) chair(g, -4.6 + i * 1.05, 1.15, Math.PI, toon({ color: '#159a8c' }));
   table(g, 4.3, -1.4, 2.0, 0.95, 0.85, M.white);
   const ip2 = icePackProp(); ip2.position.set(3.9, 1.12, -1.4); g.add(ip2);
@@ -740,7 +740,7 @@ function buildClinicOut() {
     if (i < 7) { const nx = -5.6 + (i + 1) * 1.6, nz = 0.9 + Math.sin((i + 1) * 1.1) * 0.75;
       const pts = [new THREE.Vector3(x, 0.92, z), new THREE.Vector3((x + nx) / 2, 0.68, (z + nz) / 2), new THREE.Vector3(nx, 0.92, nz)];
       add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 16, 0.04, 8), toon({ color: '#c0453e' }), 0, 0, 0, g, { cast: false }); } }
-  sign(g, ['EGG LINE','HERE →'], 1.9, 1.0, -6.4, 1.9, 1.6, { bg: '#24222a', fg: '#ffd94e', border: '#ffd94e', ry: 0.35 });
+  sign(g, ['GUIDE LINE','HERE →'], 1.9, 1.0, -6.4, 1.9, 1.6, { bg: '#24222a', fg: '#ffd94e', border: '#ffd94e', ry: 0.35 });
   add(cyl(0.05, 0.05, 1.9, 8), M.iron, -6.4, 0.95, 1.58, g);
   const bcols = ['#e2453c', '#f2c14e', '#3fa8d8', '#4f9a5c', '#e86a9a'];
   for (let i = 0; i < 6; i++) { const b = grp(g, -4.5 + i * 1.8, 0, -2.9 + (i % 2) * 0.4);
@@ -846,8 +846,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
     function sunflower(h = 2.2, glow = 1) {
       const g = new THREE.Group();
       const stem = add(cyl(0.045, 0.07, h, 10), stemMat, 0, h / 2, 0, g); stem.rotation.z = 0.03;
-      for (const sd of [-1, 1]) { const lf = add(sph(0.34, 14, 10), leafMat, sd * 0.34, h * (sd < 0 ? 0.42 : 0.62), 0.05, g);
-        lf.scale.set(1.25, 0.32, 0.62); lf.rotation.z = sd * -0.55; }
+      for (const sd of [-1, 1]) { const lf = add(sph(0.23, 14, 10), leafMat, sd * 0.26, h * (sd < 0 ? 0.42 : 0.62), 0.05, g);
+        lf.scale.set(1.15, 0.30, 0.55); lf.rotation.z = sd * -0.55; }
       const head = new THREE.Group(); head.position.set(0.03 * h, h, 0); g.add(head);
       const disc = add(cyl(0.34, 0.30, 0.14, 26), discMat, 0, 0, 0, head); disc.rotation.x = Math.PI / 2;
       const face = add(sph(0.27, 22, 16), faceMat, 0, 0, 0.06, head, { cast: false }); face.scale.set(1, 1, 0.42);
@@ -887,7 +887,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
     function eggScene(setName, shots, x, z, opts = {}) {
       const g = grp(SETS[setName], 0, 0, 0); const off = opts.off || 0;
       // bangku planter + tanah + penyiram + karung biji
-      const bench = new THREE.Group(); bench.position.set(x + 0.55, 0, z + 0.55); g.add(bench);
+      const bench = new THREE.Group(); bench.position.set(x + 0.95, 0, z + 0.35); g.add(bench);
       add(tbox(2.6, 0.12, 1.15, 1.6), M.wood, 0, 0.86, 0, bench);
       [[-1.15,-0.45],[1.15,-0.45],[-1.15,0.45],[1.15,0.45]].forEach((p) => add(cyl(0.06, 0.07, 0.86, 10), M.wood, p[0], 0.43, p[1], bench));
       add(tbox(2.3, 0.22, 0.9, 1.4), pbr({ color: '#4a3420', roughness: 1 }), 0, 1.0, 0, bench);
@@ -901,7 +901,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       sign(g, ['SUNFLOWER', 'LAMP'], 1.7, 0.95, x - 2.9, 2.15, z + 0.9, { bg: '#24222a', fg: '#ffd94e', border: '#ffd94e' });
       add(cyl(0.04, 0.05, 1.9, 8), toon({ color: '#5a3d22' }), x - 2.9, 0.95, z + 0.82, g);
       // bunga hero di planter: tumbuh seketika tiap shot, kepala berputar ke orang tersesat
-      const hero = sunflower(1.55, 1); hero.position.set(x + 0.55, 1.08, z + 0.55); g.add(hero);
+      const hero = sunflower(1.35, 1); hero.position.set(x + 1.25, 1.08, z + 0.35); g.add(hero);
       // biji pertama kecil di pot (callback akhir)
       const pot = grp(g, x + 1.75, 0, z + 1.15);
       add(cyl(0.30, 0.22, 0.42, 16), pbr({ color: '#b85c38', roughness: 0.8 }), 0, 0.21, 0, pot);
@@ -926,8 +926,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         const targets = { hook: [1.25, 0.35], twist: [0.45, 0.5], rally: [-0.4, -0.85], rich2: [0.6, 0.25], rich3: [0.95, -0.1], lonely: [2.7, -1.5], lonely2: [0.85, 0.1], wings: [0, 0.25], callback: [-0.55, 0.95], cta: [0.72, 0.35] };
         const tg = targets[W2.shot] || [Math.sin(f * 0.01 + off) * 2.2, 0.6];
         const yawTo = (bx, bz) => Math.atan2((x + tg[0]) - bx, (z + tg[1]) - bz);
-        hero.scale.setScalar(0.35 + ease * 0.75);
-        hero.userData.head.rotation.y = yawTo(x + 0.55, z + 0.55) * Math.min(1, lt * 1.4);
+        hero.scale.setScalar(0.30 + ease * 0.58);
+        hero.userData.head.rotation.y = yawTo(x + 1.25, z + 0.35) * Math.min(1, lt * 1.4);
         hero.userData.head.rotation.z = Math.sin(f * 0.05 + off) * 0.06;
         hero.userData.halo.material.opacity = 0.06 + ease * 0.07;
         const tinyOn = ['fine', 'wings', 'fly', 'laugh', 'callback', 'cta'].includes(W2.shot);
@@ -935,15 +935,15 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         tiny.visible = tinyOn; tiny.scale.setScalar(tinyGrow);
         if (tinyOn) { tiny.userData.head.rotation.y = yawTo(x + 1.75, z + 1.15); tiny.userData.halo.material.opacity = W2.shot === 'fine' ? 0.01 : 0.13; }
         giant.visible = ['rally', 'rich', 'rich3', 'lonely', 'lonely2', 'office', 'fired'].includes(W2.shot);
-        if (giant.visible) { giant.scale.setScalar(0.5 + ease * 0.55); giant.userData.head.rotation.y = yawTo(x + 2.7, z - 1.5) * Math.min(1, lt * 1.2); }
+        if (giant.visible) { giant.scale.setScalar(0.42 + ease * 0.45); giant.userData.head.rotation.y = yawTo(x + 2.7, z - 1.5) * Math.min(1, lt * 1.2); }
         const full = ['hats', 'queue', 'queue2', 'school2', 'rich', 'lonely', 'callback', 'cta'].includes(W2.shot);
         field.forEach((o, i) => {
           o.fl.visible = full || i % 2 === 0;
-          o.fl.scale.setScalar((0.45 + ease * 0.6) * (0.9 + (i % 3) * 0.08));
+          o.fl.scale.setScalar((0.38 + ease * 0.5) * (0.9 + (i % 3) * 0.08));
           o.fl.userData.head.rotation.y = yawTo(o.bx, o.bz) * Math.min(1, 0.3 + lt);
           o.fl.rotation.z = Math.sin(f * 0.04 + o.phase * 3) * 0.02;
         });
-        side.forEach((fl, i) => { fl.scale.setScalar(0.6 + ease * 0.45); fl.userData.head.rotation.y = yawTo(fl.position.x, fl.position.z) * Math.min(1, 0.3 + lt); });
+        side.forEach((fl, i) => { fl.scale.setScalar(0.45 + ease * 0.38); fl.userData.head.rotation.y = yawTo(fl.position.x, fl.position.z) * Math.min(1, 0.3 + lt); });
       });
     }
     eggScene('street', ['hook','hook2','twist','because','hats','milo','tiny','library','library2','broke','idea','callback','cta'], 0, 0.55, { off: 0 });
