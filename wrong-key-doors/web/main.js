@@ -984,9 +984,9 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         p.position.set(-1.05 + i * 1.05, 0.18, 0.35); rack.add(p);
       }
       // tiga pintu salah (tengah-kanan latar) + pintu hero besar kanan depan
-      const doorL = reg(doorProp('#2e5aa8'), -1.55, -3.05, 0.14, 1.15); doorL.scale.setScalar(0.92);
-      const doorC = reg(doorProp('#159a8c'), 1.15, -3.35, -0.06, 1.2); doorC.scale.setScalar(1.0);
-      const doorR = reg(doorProp('#c02830'), 3.75, -2.75, -0.30, 1.25); doorR.scale.setScalar(1.12);
+      const doorL = reg(doorProp('#2e5aa8'), -2.15, -3.05, 0.14, 1.15); doorL.scale.setScalar(0.92);
+      const doorC = reg(doorProp('#159a8c'), 0.55, -3.35, -0.06, 1.2); doorC.scale.setScalar(1.0);
+      const doorR = reg(doorProp('#c02830'), 3.15, -2.75, -0.30, 1.25); doorR.scale.setScalar(1.12);
       const doors = [doorL, doorC, doorR];
       // menara jam kecil kiri jauh (walikota terkunci)
       const tower = grp(g, x - 4.9, 0, z - 4.3);
@@ -1065,7 +1065,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
               b.position.y = b.userData.baseY + Math.sin(f * 0.06 + b.userData.ph) * 0.09;
             });
           }
-          const swing = 0.55 + 0.45 * fe + Math.sin(f * 0.05 + di * 1.9 + off) * 0.10;
+          const swing = 1.45 + 0.55 * fe + Math.sin(f * 0.05 + di * 1.9 + off) * 0.08;
           d.userData.pivot.rotation.y = -swing;
         });
         rackKeys.forEach((k, i) => { k.rotation.z = -0.5 + (i % 3) * 0.22 + Math.sin(f * 0.07 + i * 1.4) * 0.06; });
@@ -1097,7 +1097,7 @@ const HELD_PROPS = {
   cake: () => cakeProp(0.92), soup: () => soupProp(), phone: () => { const p = phoneProp(); p.scale.setScalar(0.78); return p; },
   icepack: () => icePackProp(), money: () => moneyProp(),
   homework: () => paperProp(['WRONG!', 'DOOR!'], '#fdfaf2', '#24222a'),
-  key: () => brassKeyProp(0.72),
+  key: () => brassKeyProp(0.55),
   apple: () => appleProp(),
 };
 const heldObjs = {};
