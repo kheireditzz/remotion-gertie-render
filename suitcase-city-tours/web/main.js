@@ -978,7 +978,7 @@ const HELD_PROPS = {
   cake: () => cakeProp(0.92), soup: () => soupProp(), phone: () => { const p = phoneProp(); p.scale.setScalar(0.78); return p; },
   icepack: () => icePackProp(), money: () => moneyProp(),
   homework: () => paperProp(['QUIZ', 'TODAY'], '#fdfaf2', '#24222a'),
-  sofa: () => sofaProp(0.30), crate: () => crateProp(0.62, 'FRAGILE'),
+  sofa: () => suitcaseCity(0.30, 43), crate: () => closedSuitcase(0.45, '#c0453e'),
   apple: () => appleProp(), suitcase: () => suitcaseCity(0.34, 42),
 };
 const heldObjs = {};
