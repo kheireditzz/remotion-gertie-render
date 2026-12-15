@@ -1028,8 +1028,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       for (let i = 0; i < 7; i++) { const b = bandageProp(0.62 + (i % 3) * 0.22); g.add(b); flyers.push(b); }
       const wraps = [];
       for (let i = 0; i < 4; i++) { const b = bandageProp(2.5 - i * 0.35); g.add(b); wraps.push(b); }
-      const firstBand = bandageProp(1.05); g.add(firstBand);
-      const crackKit = aidKitProp(1.2, true); g.add(crackKit);
+      const firstBand = bandageProp(0.58); // fix395: kecil, jangan tutup frame foreground g.add(firstBand);
+      const crackKit = aidKitProp(0.95, true); g.add(crackKit);
       anim((W2, f) => {
         const on = shots.includes(W2.shot); g.visible = on; if (!on) return;
         const chaos = ['rich2', 'rich3', 'lonely', 'rally', 'market2', 'school2', 'queue2'].includes(W2.shot);
@@ -1079,9 +1079,9 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         const cb = ['fine', 'wings', 'callback', 'cta'].includes(W2.shot);
         crackKit.visible = cb; firstBand.visible = cb;
         if (cb) {
-          crackKit.position.set(x - 1.15, 0.52, z + 1.7); crackKit.rotation.y = 0.35;
+          crackKit.position.set(x - 1.35, 0.42, z + 1.15); crackKit.rotation.y = 0.35;
           const slide = W2.shot === 'fine' ? Math.min(1, k * 1.3) : 1;
-          firstBand.position.set(x - 1.15 + (1 - slide) * 1.6, 0.78 + Math.sin(slide * Math.PI) * 0.55, z + 1.95);
+          firstBand.position.set(x - 1.35 + (1 - slide) * 1.15, 0.62 + (1 - slide) * 0.85 + Math.sin(slide * Math.PI) * 0.18, z + 1.42 - (1 - slide) * 0.85);
           firstBand.rotation.set(0, 0.35, -0.5 + slide * 0.15 + Math.sin(f * 0.06) * 0.04);
         }
         items.forEach((it) => { it.blob.visible = it.o.visible; });
@@ -1255,7 +1255,7 @@ function applyLight(L) {
   skyU.top.value.set(L.skyTop); skyU.hor.value.set(L.skyHor);
   skyU.sunCol.value.set(L.sunDisc || '#000'); skyU.sunSize.value = L.sunSize || 0;
   inkU.sat.value = L.sat; inkU.gain.value.set(L.gain || '#ffffff'); inkU.lift.value.set(L.lift || '#000000');
-  inkU.vig.value = L.vig ?? 0.22;
+  inkU.vig.value = L.vig ?? 0.22; inkU.exposure.value = L.exp ?? GRADE.exposure;
   rim.color.set(L.rim || '#cfe4ff'); rim.intensity = L.rimI ?? 0.9;
   bounce.color.set(L.bounce || '#ffd9b0'); bounce.intensity = L.bounceI ?? 0.4;
 }
