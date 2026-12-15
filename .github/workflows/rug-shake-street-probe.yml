@@ -1,0 +1,32 @@
+name: Probe stills rug-shake-street
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: rug-shake-street
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: rug-shake-street
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,37,115,194,273,352,432,512,591,669,749,829,909,989,1069,1148,1228,1307,1385,1465,1545,1625,1705,1785,1864,1944,2024,2103,2181,2261,2341,2421,2501,2581,2661,2739,2818,85,164,242,322,401,481,561"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rug-shake-street-stills
+          path: |
+            rug-shake-street/stills
+            rug-shake-street/seq
+          retention-days: 3
