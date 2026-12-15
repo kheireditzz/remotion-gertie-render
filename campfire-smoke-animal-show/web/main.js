@@ -918,7 +918,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       for(let i=0;i<9;i++){ const a=i*2.4; add(sph(0.07+(i%3)*0.025,8,6),emberM,Math.cos(a)*0.30,0.24,Math.sin(a)*0.30,g,{cast:false}); }
       // api berlapis: luar oranye, tengah kuning, inti putih-kuning (bloom hanya api)
       const flames=[];
-      const layers=[[0.46,1.35,'#ff7a1a','#e65a00',2.2,0.88],[0.33,1.05,'#ffb020','#f08a00',2.6,0.92],[0.20,0.72,'#ffe98a','#ffc81e',3.0,0.95]];
+      const layers=[[0.34,1.25,'#ff7a1a','#e65a00',2.2,0.72],[0.24,0.95,'#ffb020','#f08a00',2.6,0.80],[0.14,0.62,'#ffe98a','#ffc81e',3.0,0.88]];
       layers.forEach(([r,h,c,e,ei,op],li)=>{
         for(let i=0;i<3;i++){ const a=i/3*Math.PI*2+li*0.7;
           const fl=add(new THREE.ConeGeometry(r*(i?0.62:1),h*(i?0.78:1),14),
@@ -947,10 +947,10 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
     }
     function marshmallowStickProp(scale=1){
       const g=new THREE.Group(); // origin di genggaman mitten
-      const stick=add(cyl(0.028,0.038,1.25,8),pbr({color:'#7a5230',roughness:0.9}),0,0.42,0,g); stick.rotation.z=0.5;
-      const mm=add(cyl(0.15,0.15,0.26,16),pbr({color:'#fff6ea',roughness:0.55,envMapIntensity:0.7}),-0.30,0.95,0,g);
-      mm.rotation.z=0.5;
-      const toast=add(cyl(0.152,0.152,0.10,16),pbr({color:'#d89a4e',roughness:0.7}),-0.335,1.02,0,g,{cast:false}); toast.rotation.z=0.5;
+      const stick=add(cyl(0.028,0.038,1.25,8),pbr({color:'#7a5230',roughness:0.9}),0,0.42,0,g); stick.rotation.z=0.32;
+      const mm=add(cyl(0.17,0.17,0.30,18),pbr({color:'#fff6ea',roughness:0.55,envMapIntensity:0.7}),-0.19,0.92,0,g);
+      mm.rotation.z=0.32;
+      const toast=add(cyl(0.172,0.172,0.09,18),pbr({color:'#d89a4e',roughness:0.7}),-0.225,0.99,0,g,{cast:false}); toast.rotation.z=0.32;
       g.scale.setScalar(scale); return g;
     }
     function logPileProp(scale=1){
@@ -976,9 +976,9 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       // barisan api unggun + hero fire besar hook
       const fires=[];
       for(let i=0;i<4;i++) fires.push(reg(campfireProp(0.82),-3.9+i*2.0,-3.1+(i%2)*0.4,(i-1.5)*0.2,0.95));
-      const heroFire=reg(campfireProp(1.45),1.55,-1.15,0.1,1.5);
+      const heroFire=reg(campfireProp(1.18),2.05,-1.25,0.1,1.25);
       fires.push(heroFire);
-      const heroRabbit=reg(smokeAnimal('rabbit',1.25),0.55,-1.35,0.12,0,3.05);
+      const heroRabbit=reg(smokeAnimal('rabbit',1.02),1.15,-1.30,0.12,0,2.55);
       const homeRabbit=reg(smokeAnimal('rabbit',0.85,'#fff3e2'),-0.55,-1.25,-0.1,0,2.15);
       const dragon=reg(smokeAnimal('dragon',1.05,'#e8eef4'),2.3,-2.2,-0.25,0,3.6);
       reg(tentProp(1.05,'#e8762b'),-3.4,0.9,0.45,1.25);
@@ -988,9 +988,9 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       reg(logPileProp(0.85),3.1,2.2,-0.4,0.85);
       // bangku kayu gelondongan mengelilingi hero fire
       const barkM=pbr({color:'#7a5230',roughness:0.92});
-      for(let i=0;i<3;i++){ const a=-0.7+i*0.7; const bench=reg(new THREE.Group(),1.55+Math.sin(a)*2.15,-1.15+Math.cos(a)*1.55,a+Math.PI/2,0.8);
-        const log=add(cyl(0.24,0.24,1.7,14),barkM,0,0.34,0,bench); log.rotation.z=Math.PI/2;
-        for(const s of[-1,1]) add(cyl(0.20,0.22,0.34,10),barkM,s*0.62,0.17,0,bench); }
+      for(let i=0;i<2;i++){ const a=i?0.95:-0.95; const bench=reg(new THREE.Group(),2.05+Math.sin(a)*2.3,-1.25+Math.cos(a)*1.7,a+Math.PI/2,0.65);
+        const log=add(cyl(0.17,0.17,1.35,14),barkM,0,0.30,0,bench); log.rotation.z=Math.PI/2;
+        for(const s of[-1,1]) add(cyl(0.15,0.17,0.30,10),barkM,s*0.48,0.15,0,bench); }
       // panggung festival: papan + tirai malam + sign + lampu emas
       const desk = grp(g, x - 0.2, 0, z - 4.35);
       const plankM = pbr({ color: '#9a7448', roughness: 0.9, envMapIntensity: 0.4 });
@@ -1048,7 +1048,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         homeRabbit.visible = homeShot;
         dragon.visible = festival || W2.shot==='clinic';
         // kelinci asap menari: lompat + putar kecil
-        heroRabbit.position.y = 3.05 + Math.abs(Math.sin(f * 0.11 + off)) * 0.34;
+        heroRabbit.position.y = 2.55 + Math.abs(Math.sin(f * 0.11 + off)) * 0.26;
         heroRabbit.rotation.z = Math.sin(f * 0.09 + off) * 0.13;
         heroRabbit.rotation.y = 0.12 + Math.sin(f * 0.05 + off) * 0.22;
         // kelinci pulang: melompat turun ke kayu hero fire
@@ -1059,7 +1059,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         homeRabbit.rotation.y = -0.1 + Math.sin(f * 0.045 + off) * 0.2;
         // naga asap mengejar walikota (rich2) / melingkari festival
         const da = f * 0.016 + off;
-        dragon.position.set(x + Math.cos(da) * 2.6, 3.55 + Math.sin(f * 0.07 + off) * 0.35, z - 1.6 + Math.sin(da) * 1.3);
+        dragon.position.set(x + Math.cos(da) * 2.6, 3.05 + Math.sin(f * 0.07 + off) * 0.35, z - 1.6 + Math.sin(da) * 1.3);
         dragon.rotation.y = -da + (Math.cos(da) > 0 ? 0.35 : Math.PI - 0.35);
         dragon.rotation.z = Math.sin(f * 0.08 + off) * 0.10;
         // api berkedip realistis + glow bernapas
@@ -1080,7 +1080,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
           if (!o.visible) return;
           const u = (f * 0.0042 + i / 18) % 1, a = u * Math.PI * 2 + i * 0.7;
           const rad = 2.5 + (i % 5) * 0.55;
-          o.position.set(x + Math.cos(a) * rad, 3.15 + (i % 4) * 0.44 + Math.abs(Math.sin(u * Math.PI * 8 + i)) * 0.38, z - 1.4 + Math.sin(a) * 1.6);
+          o.position.set(x + Math.cos(a) * rad, 2.80 + (i % 4) * 0.40 + Math.abs(Math.sin(u * Math.PI * 8 + i)) * 0.38, z - 1.4 + Math.sin(a) * 1.6);
           o.rotation.set(Math.sin(f * 0.06 + i) * 0.18, -a + Math.PI / 2, Math.sin(f * 0.09 + i * 1.3) * 0.22);
         });
         sparks.forEach((s, i) => {
