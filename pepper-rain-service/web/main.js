@@ -1078,7 +1078,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const cRain = reg(colorRain(1.1), -0.8, -3.1, 0, 0, 4.6);
       const tangle = reg(tangledThread(1.15), -0.8, -3.4, 0, 0, 2.6);
       // jarum terbang + jejak benang (bola kecil mengikuti fase tertunda)
-      const needle = needleProp(0.95); g.add(needle);
+      const needle = needleProp(0.55); g.add(needle);
       const trailMat = pbr({ color: '#2b211c', roughness: 0.55, envMapIntensity: 0.7 });
       const trail = [];
       for (let i = 0; i < 22; i++) {
