@@ -1,0 +1,32 @@
+name: Probe stills instant-garden
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: instant-garden
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: instant-garden
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,35,110,186,261,339,417,495,579,663,741,819,897,975,1054,1129,1204,1280,1355,1434,1512,1590,1668,1752,1835,1914,1992,2067,2142,2226,2310,2388,2466,2544,2622,2698,2773,80,158,231,309,387,465,544"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: instant-garden-stills
+          path: |
+            instant-garden/stills
+            instant-garden/seq
+          retention-days: 3
