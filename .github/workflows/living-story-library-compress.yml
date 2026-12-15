@@ -1,0 +1,46 @@
+name: Compress living-story-library CRF26 recovery
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compress:
+    name: Transcode CRF26 dari artifact run 49484895796 (tanpa render ulang)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SRC_RUN: "49484895796"
+      SRC_ARTIFACT: living-story-library-1080p
+    steps:
+      - name: Install ffmpeg bila perlu
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          ffmpeg -version | head -1
+      - name: Unduh artifact asli dari run sumber
+        run: |
+          set -euo pipefail
+          mkdir -p dl out
+          ID=$(gh api "repos/${{ github.repository }}/actions/runs/${SRC_RUN}/artifacts?per_page=100" --jq ".artifacts[] | select(.name==\"${SRC_ARTIFACT}\" and .expired==false) | .id" | head -1)
+          echo "source artifact id=$ID"
+          test -n "$ID"
+          gh api "repos/${{ github.repository }}/actions/artifacts/${ID}/zip" > artifact.zip
+          ls -lh artifact.zip
+          unzip -o artifact.zip -d dl
+          ls -lh dl
+          test -f dl/living-story-library-1080p-final-subbed.mp4
+          sha256sum dl/living-story-library-1080p-final-subbed.mp4
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate,avg_frame_rate -of default=noprint_wrappers=1 dl/living-story-library-1080p-final-subbed.mp4
+      - name: Transcode CRF26 preset slow, audio copy (loudnorm utuh)
+        run: |
+          set -euo pipefail
+          ffmpeg -v error -stats -y -i dl/living-story-library-1080p-final-subbed.mp4 -map 0:v:0 -map 0:a:0 -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p -c:a copy -movflags +faststart out/living-story-library-1080p-final-subbed.mp4
+          ls -lh out/living-story-library-1080p-final-subbed.mp4
+          sha256sum out/living-story-library-1080p-final-subbed.mp4
+          ffprobe -v error -show_entries format=duration,size,bit_rate -show_entries stream=codec_name,width,height,r_frame_rate,avg_frame_rate,nb_frames -of default=noprint_wrappers=1 out/living-story-library-1080p-final-subbed.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: living-story-library-1080p-crf26
+          path: out/living-story-library-1080p-final-subbed.mp4
+          retention-days: 3
