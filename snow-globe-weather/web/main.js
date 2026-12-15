@@ -14,7 +14,7 @@ renderer.setPixelRatio(1); renderer.setSize(W, H, false);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.NoToneMapping;
-const GRADE = { exposure: 0.82, acesMix: 0.72, warm: [1.045, 1.0, 0.94], bloom: 0.32, bloomThresh: 0.72, ao: 0.55 };
+const GRADE = { exposure: 0.75, acesMix: 0.72, warm: [1.045, 1.0, 0.94], bloom: 0.32, bloomThresh: 0.72, ao: 0.55 };
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(42, W / H, 0.08, 900);
 const rx = (a) => a * Math.PI / 180;
@@ -927,8 +927,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
     }
     function globeProp(scale = 1, kind = 'snow', baseCol = '#b8282b') {
       const g = new THREE.Group(); // origin = dasar alas (mitten menutup alas)
-      add(cyl(0.52, 0.68, 0.42, 28), pbr({ color: baseCol, roughness: 0.42, envMapIntensity: 0.9 }), 0, 0.21, 0, g);
-      add(cyl(0.70, 0.74, 0.10, 28), pbr({ color: '#7a1e24', roughness: 0.5 }), 0, 0.05, 0, g);
+      add(cyl(0.40, 0.54, 0.42, 28), pbr({ color: baseCol, roughness: 0.42, envMapIntensity: 0.9 }), 0, 0.21, 0, g);
+      add(cyl(0.56, 0.60, 0.10, 28), pbr({ color: '#7a1e24', roughness: 0.5 }), 0, 0.05, 0, g);
       const rim = add(new THREE.TorusGeometry(0.54, 0.045, 10, 32),
         pbr({ color: '#d8a838', roughness: 0.28, metalness: 0.85, envMapIntensity: 1.4 }), 0, 0.44, 0, g, { cast: false });
       rim.rotation.x = Math.PI / 2;
@@ -976,9 +976,14 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       }
       g.userData.flakes = flakes;
       const glassM = new THREE.MeshStandardMaterial({ color: '#dff2ff', roughness: 0.06, metalness: 0.05,
-        transparent: true, opacity: 0.20, envMapIntensity: 1.6, depthWrite: false });
+        transparent: true, opacity: 0.30, envMapIntensity: 1.6, depthWrite: false });
       const glass = add(sph(0.66, 36, 26), glassM, 0, 1.02, 0, g, { cast: false });
       glass.userData.ndSkip = true; glass.renderOrder = 5;
+      const ringM = new THREE.MeshBasicMaterial({ color: '#bfe6ff', transparent: true, opacity: 0.55, depthWrite: false });
+      const meridian = add(new THREE.TorusGeometry(0.66, 0.012, 6, 48), ringM, 0, 1.02, 0, g, { cast: false });
+      meridian.userData.ndSkip = true; meridian.renderOrder = 6;
+      const equator = add(new THREE.TorusGeometry(0.66, 0.010, 6, 48), ringM, 0, 1.02, 0, g, { cast: false });
+      equator.rotation.x = Math.PI / 2; equator.userData.ndSkip = true; equator.renderOrder = 6;
       const shine = add(sph(0.20, 16, 12), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.35, depthWrite: false }),
         -0.30, 1.38, 0.52, g, { cast: false });
       shine.scale.set(0.55, 1.25, 0.18); shine.rotation.z = 0.5; shine.userData.ndSkip = true; shine.renderOrder = 6;
@@ -998,7 +1003,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         return o;
       };
       const wood = pbr({ color: '#8a6238', roughness: 0.82, envMapIntensity: 0.45 });
-      const shelf = grp(g, x - 3.4, 0, z - 2.7); shelf.rotation.y = 0.35;
+      const shelf = grp(g, x - 2.55, 0, z - 2.7); shelf.rotation.y = 0.35;
       add(box(3.4, 0.12, 0.95), wood, 0, 1.02, 0, shelf);
       add(box(3.4, 0.12, 0.95), wood, 0, 1.95, 0, shelf);
       for (const sx of [-1.55, 1.55]) add(box(0.14, 2.0, 0.85), wood, sx, 1.0, 0, shelf);
@@ -1008,19 +1013,19 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         const gl = globeProp(0.52, kind, ['#b8282b', '#159a8c', '#e0a81c', '#c0453e', '#2e5aa8', '#7a3a6a'][i]);
         gl.position.set(-1.35 + (i % 3) * 1.35, i < 3 ? 1.08 : 2.01, 0); shelf.add(gl); shelfGlobes.push(gl);
       });
-      const heroGlobe = reg(globeProp(1.55, 'beach', '#159a8c'), 2.05, -1.15, -0.3, 1.15, 0.55);
+      const heroGlobe = reg(globeProp(1.35, 'beach', '#159a8c'), 1.85, -1.15, -0.3, 1.15, 0.55);
       const townGlobe = reg(globeProp(1.25, 'town', '#b8282b'), 1.95, -1.0, -0.25, 0.95, 0.75);
       const snowGlobe = reg(globeProp(1.05, 'snow', '#b8282b'), -2.5, -1.6, 0.3, 0.8, 0.35);
-      const snowman = reg(snowmanProp(1.15), -3.1, 0.6, 0.35, 0.85);
-      const umbrella1 = reg(beachUmbrellaProp(1.05), 3.3, 0.7, 0, 1.15);
-      const umbrella2 = reg(beachUmbrellaProp(0.9, '#2e5aa8', '#ffd94e'), -3.9, -0.9, 0, 1.0);
-      const surf = reg(surfboardProp(0.95), 3.9, -1.7, -0.4, 0.55);
+      const snowman = reg(snowmanProp(1.15), -2.15, 0.6, 0.35, 0.85);
+      const umbrella1 = reg(beachUmbrellaProp(1.05), 2.35, 0.7, 0, 1.15);
+      const umbrella2 = reg(beachUmbrellaProp(0.9, '#2e5aa8', '#ffd94e'), -2.7, -0.9, 0, 1.0);
+      const surf = reg(surfboardProp(0.95), 2.65, -1.7, -0.4, 0.55);
       surf.rotation.z = -0.16;
-      const cactus = reg(cactusProp(1.05), 3.6, -3.0, 0.2, 0.7);
-      const autumnTree = reg(autumnTreeProp(1.35), -4.1, -2.9, 0, 1.1);
-      const pine1 = reg(miniPine(1.7), 4.5, -3.4, 0, 0.9);
-      const pine2 = reg(miniPine(1.35), -4.7, 0.9, 0, 0.8);
-      const palm1 = reg(miniPalm(2.0), 4.4, 1.3, 0, 0.8);
+      const cactus = reg(cactusProp(1.05), 2.5, -3.0, 0.2, 0.7);
+      const autumnTree = reg(autumnTreeProp(1.35), -2.6, -2.9, 0, 1.1);
+      const pine1 = reg(miniPine(1.7), 2.95, -3.4, 0, 0.9);
+      const pine2 = reg(miniPine(1.35), -2.9, 0.9, 0, 0.8);
+      const palm1 = reg(miniPalm(2.0), 2.8, 1.3, 0, 0.8);
       const patches = {};
       const patchDefs = { snow: ['#ffffff', 0.92], sand: ['#f2d894', 0.95], leaves: ['#d97a2b', 0.9], puddle: ['#5ab8e8', 0.75] };
       for (const [name, [col, op]] of Object.entries(patchDefs)) {
@@ -1179,7 +1184,7 @@ const HELD_PROPS = {
   cake: () => cakeProp(0.92), soup: () => soupProp(), phone: () => { const p = phoneProp(); p.scale.setScalar(0.78); return p; },
   icepack: () => icePackProp(), money: () => moneyProp(),
   homework: () => paperProp(['WEATHER!', 'SHAKE!'], '#fdfaf2', '#24222a'),
-  globe: () => globeProp(0.62, 'beach', '#159a8c'),
+  globe: () => globeProp(0.44, 'beach', '#159a8c'),
   apple: () => appleProp(),
 };
 const heldObjs = {};
