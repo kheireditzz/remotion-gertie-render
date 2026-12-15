@@ -1016,10 +1016,10 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const flood=reg(loopRoadProp(1.10,{carts:3}),0.5,-0.80,-0.06,2.5,0.10);
       const home=reg(loopRoadProp(0.50,{carts:1}),1.75,1.05,-0.30,1.2,0.42);
       // yo-yo raksasa walikota berputar di atas loop raksasa
-      const giant=reg(yoyoProp(1.45,{}),1.55,1.25,0.35,1.4,2.30);
+      const giant=reg(yoyoProp(1.30,{}),0.85,1.65,0.35,1.4,2.55);
       const giantStreet=reg(loopRoadProp(1.16,{carts:3}),-0.2,-2.05,0.10,2.6,0.10);
       // callback: loop mungil + kereta mini dari saku tokoh (foreground, terbaca)
-      const pocketLoop=reg(loopRoadProp(0.40,{carts:1}),0.55,1.95,-0.30,0.8,0.95);
+      const pocketLoop=reg(loopRoadProp(0.44,{carts:1}),0.10,2.25,-0.30,0.8,1.00);
       const pocketYoyo=reg(yoyoProp(0.85,{}),0.55,1.85,0.30,0.8,0.55);
       reg((()=>{ const t=new THREE.Group();
         add(cyl(0.09,0.14,1.1,10),pbr({color:'#7a5230',roughness:0.95}),0,0.55,0,t);
@@ -1078,11 +1078,11 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         animLoop(street3,f,3); animLoop(giantStreet,f,4); animLoop(home,f,5);
         animLoop(pocketLoop,f,6);
         home.position.y=0.42+Math.sin(f*0.06+off)*0.04; home.rotation.z=Math.sin(f*0.05+off)*0.03;
-        pocketLoop.position.y=0.95+Math.sin(f*0.07+off)*0.05; pocketLoop.rotation.z=Math.sin(f*0.06+off)*0.05;
+        pocketLoop.position.y=1.00+Math.sin(f*0.07+off)*0.05; pocketLoop.rotation.z=Math.sin(f*0.06+off)*0.05;
         pocketYoyo.rotation.z=Math.sin(f*0.09+off)*0.35;
         pocketYoyo.position.y=0.55+Math.abs(Math.sin(f*0.09+off))*0.18;
         giant.rotation.z=f*0.05+off;
-        giant.position.y=2.30+Math.sin(f*0.05+off)*0.12;
+        giant.position.y=2.55+Math.sin(f*0.05+off)*0.12;
         lean.position.y=0.05+Math.abs(Math.sin(f*0.09+off))*0.04; lean.rotation.z=0.03+Math.sin(f*0.09+off)*0.03;
         dust.visible=!calm;
         if(dust.visible) dustList.forEach((p,i)=>{ const u=(f*0.018+i/24)%1;
