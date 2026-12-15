@@ -448,7 +448,7 @@ function clinicMachine(g, x, z) { // mesin Ear-Down: kabinet + layar + dial + se
   add(tbox(1.25, 2.3, 0.85, 1.6), teal, 0, 1.15, 0, s);
   add(tbox(1.35, 0.18, 0.95, 1), M.steel, 0, 2.38, 0, s);
   add(box(0.85, 0.62, 0.06), M.black, 0, 1.85, 0.45, s, { cast: false });
-  sign(s, ['1 BLOW = BEACH', '100%'], 0.78, 0.54, 0, 1.85, 0.49, { bg: '#0c2a3a', fg: '#7dffb0', border: null });
+  sign(s, ['PRINTS FIRST', '100%'], 0.78, 0.54, 0, 1.85, 0.49, { bg: '#0c2a3a', fg: '#7dffb0', border: null });
   const dials = [];
   for (let i = 0; i < 3; i++) { const d = grp(s, -0.36 + i * 0.36, 1.32, 0.46);
     add(cyl(0.13, 0.13, 0.05, 20), M.white, 0, 0, 0, d, { cast: false }).rotation.x = Math.PI / 2;
@@ -886,7 +886,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         add(sph(0.045,8,6),pbr({color:i%3?'#d8c096':'#b89a6c',roughness:1}),px,0.06,pz,g,{cast:false}).scale.y=0.5; }
       const prints=[];
       for(let i=0;i<9;i++){ const px=-2.15+i*0.54, pz=Math.sin((px+2.1)*1.2)*0.28+(i%2?0.17:-0.17);
-        const pr=footprintProp(opts.giant?1.5:0.92, i>=6);
+        const pr=footprintProp(opts.giant?1.7:1.18, i>=5); pr.userData.base=opts.giant?1.7:1.18;
         pr.position.set(px,0.055,pz); pr.rotation.y=-Math.cos((px+2.1)*1.2)*0.22+(i%2?0.10:-0.10);
         g.add(pr); prints.push(pr); }
       if(opts.wet) for(const [px,pz] of [[-1.2,0.55],[0.4,-0.5],[1.7,0.5]]){
@@ -936,12 +936,12 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       reg(townHouseProp(1.2,'#dcecf9','#2e5aa8'),-1.2,-3.9,-0.06,1.6);
       reg(townHouseProp(1.1,'#fde8d8','#e8762b'),1.7,-3.7,0.08,1.55);
       reg(townHouseProp(0.95,'#e2f2dc','#2e7d42'),4.3,-3.3,-0.14,1.4);
-      const trail=reg(trailProp(1.02),0.9,-1.05,-0.10,2.2,0.10);
+      const trail=reg(trailProp(1.12),0.9,-0.95,-0.10,2.2,0.10);
       const trail2=reg(trailProp(0.78),-3.0,-1.8,0.22,1.7,0.08);
       const trail3=reg(trailProp(0.70),3.9,-2.3,-0.28,1.5,0.08);
-      const wet=reg(trailProp(1.08,{wet:true}),0.5,-0.85,-0.06,2.3,0.10);
+      const wet=reg(trailProp(1.15,{wet:true}),0.5,-0.80,-0.06,2.3,0.10);
       const home=reg(trailProp(0.55),1.75,1.15,-0.30,1.1,0.42);
-      const giant=reg(shoeProp(1.9,'#5d3a28'),-1.15,-1.75,0.35,1.2,0.95); giant.rotation.z=0.10;
+      const giant=reg(shoeProp(2.1,'#5d3a28'),2.35,-1.70,0.35,1.2,1.05); giant.rotation.z=0.10;
       const giantTrail=reg(trailProp(1.22,{giant:true}),-0.2,-2.05,0.10,2.5,0.10);
       reg((()=>{ const t=new THREE.Group();
         add(cyl(0.09,0.14,1.1,10),pbr({color:'#7a5230',roughness:0.95}),0,0.55,0,t);
@@ -982,7 +982,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const animTrail=(b,f,ph)=>{ if(!b.visible) return; const u=b.userData;
         u.prints.forEach((pr,i)=>{ const cyc=((f*0.016+off*0.13+ph*0.21-i*0.105)%1+1)%1;
           const pop=cyc<0.16?0.25+0.75*(cyc/0.16):1;
-          const base=pr.scale.x>1.2?1.5:0.92;
+          const base=pr.userData.base||1.18;
           pr.scale.setScalar(base*pop*(1+Math.sin(f*0.10+off+i)*0.03));
           pr.position.y=0.055+Math.max(0,0.10-cyc)*0.55; }); };
       anim((W2,f)=>{ const on=shots.includes(W2.shot); g.visible=on; if(!on) return;
@@ -1021,7 +1021,7 @@ const HELD_PROPS = {
   cake: () => cakeProp(0.92), soup: () => soupProp(), phone: () => { const p = phoneProp(); p.scale.setScalar(0.78); return p; },
   icepack: () => icePackProp(), money: () => moneyProp(),
   homework: () => paperProp(['PRINTS!', 'AHEAD!'], '#fdfaf2', '#24222a'),
-  shoe: () => shoeProp(0.72),
+  shoe: () => shoeProp(0.50),
   apple: () => appleProp(),
 };
 const heldObjs = {};
