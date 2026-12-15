@@ -150,10 +150,11 @@ trans=",".join(str(int(a*30)+8) for *_,a,b in slots[1:8])
 p=open(f"{D}/{SLUG}-probe.yml").read()
 p=re.sub(r'node render\.mjs stills "[^"]+"',f'node render.mjs stills "0,{mids},{trans}"',p)
 open(f"{D}/{SLUG}-probe.yml","w").write(p)
-th=open(f"{D}/make_thumbnail.py").read()
-th=th.replace('text_line("BOOKS COME", 215','text_line("CHALK COMES", 215')
-th=th.replace('text_line("ALIVE?!", 455','text_line("ALIVE?!", 455')
-open(f"{D}/make_thumbnail.py","w").write(th); assert "CHALK COMES" in th
-gh=open(f"{D}/gh_push.py").read().replace("living-story-library",SLUG).replace("Video 350","Video 361").replace("setup350","setup361").replace("library_scene","chalk_scene")
-open(f"{D}/gh_push.py","w").write(gh)
+if os.path.exists(f"{D}/make_thumbnail.py"):
+    th=open(f"{D}/make_thumbnail.py").read()
+    th=th.replace('text_line("BOOKS COME", 215','text_line("CHALK COMES", 215')
+    open(f"{D}/make_thumbnail.py","w").write(th); assert "CHALK COMES" in th
+if os.path.exists(f"{D}/gh_push.py"):
+    gh=open(f"{D}/gh_push.py").read().replace("living-story-library",SLUG).replace("Video 350","Video 361").replace("setup350","setup361").replace("library_scene","chalk_scene")
+    open(f"{D}/gh_push.py","w").write(gh)
 print("setup OK total",total)
