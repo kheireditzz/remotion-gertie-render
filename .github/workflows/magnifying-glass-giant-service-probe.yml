@@ -1,0 +1,32 @@
+name: Probe stills magnifying-glass-giant-service
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: magnifying-glass-giant-service
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: magnifying-glass-giant-service
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,42,128,214,300,386,472,558,640,723,815,903,986,1072,1158,1240,1319,1397,1486,1578,1664,1750,1832,1915,2001,2083,2165,2252,2334,2413,2495,2581,2667,2759,2848,2930,3016,94,180,266,352,438,524,610"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: magnifying-glass-giant-service-stills
+          path: |
+            magnifying-glass-giant-service/stills
+            magnifying-glass-giant-service/seq
+          retention-days: 3
