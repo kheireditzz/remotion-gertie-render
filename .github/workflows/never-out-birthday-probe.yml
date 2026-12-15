@@ -1,0 +1,32 @@
+name: Probe stills never-out-birthday
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: never-out-birthday
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: never-out-birthday
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,38,116,194,272,350,429,507,585,663,741,819,898,976,1054,1132,1210,1289,1367,1445,1523,1601,1680,1758,1841,1925,2003,2081,2160,2238,2316,2400,2483,2561,2640,2718,2796,86,164,242,320,398,477,555"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: never-out-birthday-stills
+          path: |
+            never-out-birthday/stills
+            never-out-birthday/seq
+          retention-days: 3
