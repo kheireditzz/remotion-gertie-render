@@ -1,0 +1,61 @@
+name: QA flying-letter-post compressed
+on:
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: flying-letter-post-1080p-compressed
+          path: in
+          run-id: 49550953605
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: QA ffprobe LUFS freeze black luma contact
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          SRC="$(find in -name '*.mp4' | head -1)"; echo "SRC=$SRC" | tee qa.txt
+          ffprobe -v error -show_entries format=duration,size,bit_rate -show_entries stream=codec_name,codec_type,width,height,r_frame_rate,sample_rate,channels -of default=noprint_wrappers=1 "$SRC" | tee -a qa.txt
+          sha256sum "$SRC" | tee -a qa.txt
+          echo "== LUFS ==" | tee -a qa.txt
+          ffmpeg -i "$SRC" -vn -af ebur128=peak=true -f null - 2>&1 | grep -A4 "Summary" | tee -a qa.txt
+          echo "== freeze/black ==" | tee -a qa.txt
+          ffmpeg -i "$SRC" -vf "freezedetect=n=0.0005:d=0.4,blackdetect=d=0.05:pix_th=0.10" -an -f null - 2>&1 | grep -E "freeze_start|freeze_end|black_start|black_end" | tee -a qa.txt || echo "freeze/black bersih" | tee -a qa.txt
+          ffmpeg -v info -i "$SRC" -vf "signalstats,metadata=print:key=lavfi.signalstats.YAVG" -an -f null - 2> luma_raw.txt
+          python3 - <<'PYEOF' | tee -a qa.txt
+          import re,statistics
+          vals=[]
+          for line in open("luma_raw.txt"):
+              m=re.search(r"frame:(\d+).*pts_time:([0-9.]+)",line)
+              if m: cur=(int(m.group(1)),float(m.group(2)))
+              m2=re.search(r"YAVG=([0-9.]+)",line)
+              if m2: vals.append((cur[0],cur[1],float(m2.group(1))))
+          ys=[v[2] for v in vals]
+          print(f"LUMA frames={len(vals)} median={statistics.median(ys):.2f} mean={statistics.mean(ys):.2f} min={min(ys):.2f} max={max(ys):.2f}")
+          jumps=[(vals[i][0],vals[i][1],vals[i-1][2],vals[i][2],abs(vals[i][2]-vals[i-1][2])) for i in range(1,len(vals)) if abs(vals[i][2]-vals[i-1][2])>40]
+          print(f"LUMA jumps>40 count={len(jumps)}")
+          for j in jumps: print(f"JUMP frame={j[0]} t={j[1]:.3f} {j[2]:.1f}->{j[3]:.1f} d={j[4]:.1f}")
+          with open("luma.txt","w") as f:
+              for v in vals: f.write(f"{v[0]} {v[1]:.3f} {v[2]:.2f}\n")
+          PYEOF
+          ffmpeg -v error -y -i "$SRC" -vf "fps=1/3,scale=216:384,tile=6x6:margin=4:padding=4" -frames:v 1 contact.jpg
+          ffmpeg -v error -y -i "$SRC" -frames:v 1 frame0.jpg
+          ffmpeg -v error -y -ss 1.2 -i "$SRC" -frames:v 1 frame_hook.jpg
+          ffmpeg -v error -y -ss 96 -i "$SRC" -frames:v 1 frame_end.jpg
+          ls -lah contact.jpg frame0.jpg frame_hook.jpg frame_end.jpg qa.txt
+          cat qa.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flying-letter-post-qa
+          path: |
+            qa.txt
+            luma.txt
+            contact.jpg
+            frame0.jpg
+            frame_hook.jpg
+            frame_end.jpg
+          retention-days: 3
