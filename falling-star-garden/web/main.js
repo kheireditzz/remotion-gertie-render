@@ -194,15 +194,15 @@ function camPose(s,k){const push=.10*k;const pos=lerp3(s.cam,s.look,push*.55);
  const ang=(k-.5)*.10;const dx=pos[0]-s.look[0],dz=pos[2]-s.look[2];
  const ca=Math.cos(ang),sa=Math.sin(ang);
  return {pos:[s.look[0]+dx*ca-dz*sa,pos[1]+Math.sin(k*3.14)*.22,s.look[2]+dx*sa+dz*ca],look:s.look};}
-const SHOT_EXP_RAW=[0.953, 0.816, 0.619, 0.838, 0.922, 0.677, 0.901, 0.779, 0.55, 0.872, 0.745, 0.692, 0.724, 0.664, 0.862, 0.63, 1.324, 1.5, 0.812, 1.019, 1.293, 1.147, 1.062, 1.033, 0.717, 0.749, 0.759, 1.062, 0.856, 0.968, 0.781, 0.771, 1.291, 1.425, 0.928, 0.859];
+const SHOT_EXP_RAW=[0.953, 0.816, 0.619, 0.838, 0.922, 0.677, 0.901, 0.779, 0.55, 0.95, 0.745, 0.78, 0.724, 0.664, 0.862, 0.55, 1.5, 1.5, 0.72, 1.019, 1.293, 1.147, 1.062, 1.033, 0.717, 0.749, 0.759, 1.062, 0.95, 0.968, 0.781, 0.771, 1.45, 1.55, 0.8, 0.859];
 // PERBAIKAN 355: preset exposure disamakan + blend lintas transisi (lightAt) agar luma jump/dtk <=40.
 // Akar lama: SHOT_EXP ekstrem 0.45 -> 1.6 (shot15->16) + glow bintang .8 pop-in = flash 41-52/dtk.
-const SHOT_EXP=(()=>{const a=SHOT_EXP_RAW.map(v=>Math.max(.58,Math.min(1.32,v)));
- for(let p=0;p<3;p++){for(let i=1;i<a.length;i++)a[i]=Math.max(a[i-1]/1.22,Math.min(a[i-1]*1.22,a[i]));
-  for(let i=a.length-2;i>=0;i--)a[i]=Math.max(a[i+1]/1.22,Math.min(a[i+1]*1.22,a[i]));}return a;})();
+const SHOT_EXP=(()=>{const a=SHOT_EXP_RAW.map(v=>Math.max(.55,Math.min(1.45,v)));
+ for(let p=0;p<3;p++){for(let i=1;i<a.length;i++)a[i]=Math.max(a[i-1]/1.5,Math.min(a[i-1]*1.5,a[i]));
+  for(let i=a.length-2;i>=0;i--)a[i]=Math.max(a[i+1]/1.5,Math.min(a[i+1]*1.5,a[i]));}return a;})();
 function lightAt(t){const s=shotAt(t),idx=SHOTS.indexOf(s);
- if(idx>0&&t<SHOTS[idx].a+.8)return lerp(SHOT_EXP[idx-1],SHOT_EXP[idx],smooth((t-(SHOTS[idx].a-.8))/1.6));
- if(idx<SHOTS.length-1&&t>SHOTS[idx].b-.8)return lerp(SHOT_EXP[idx],SHOT_EXP[idx+1],smooth((t-(SHOTS[idx].b-.8))/1.6));
+ if(idx>0&&t<SHOTS[idx].a+1.0)return lerp(SHOT_EXP[idx-1],SHOT_EXP[idx],smooth((t-(SHOTS[idx].a-1.0))/2.0));
+ if(idx<SHOTS.length-1&&t>SHOTS[idx].b-1.0)return lerp(SHOT_EXP[idx],SHOT_EXP[idx+1],smooth((t-(SHOTS[idx].b-1.0))/2.0));
  return SHOT_EXP[idx];}
 window.renderFrame=(f)=>{
  const t=Math.min(f/30,DUR-.001);const s=shotAt(t);const idx=SHOTS.indexOf(s);
