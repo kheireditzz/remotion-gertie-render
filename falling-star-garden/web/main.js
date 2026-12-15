@@ -9,7 +9,7 @@ const renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuf
 renderer.setPixelRatio(1); renderer.setSize(1080,1920,false);
 renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
-renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=0.90;
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=0.85;
 const scene=new THREE.Scene(); scene.fog=new THREE.Fog(0x46508a,42,125);
 const camera=new THREE.PerspectiveCamera(43,1080/1920,0.08,400);
 const rnd=(i)=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);};
@@ -29,7 +29,7 @@ const cone=(p,r,h,m,x,y,z,seg=14,c=true)=>add(p,new THREE.ConeGeometry(r,h,seg),
 // langit gradien + bintang + bulan + awan
 const sky=new THREE.Mesh(new THREE.SphereGeometry(180,24,16),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,
  vertexShader:'varying vec3 v; void main(){v=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
- fragmentShader:'varying vec3 v; void main(){float h=normalize(v).y; vec3 top=vec3(.24,.32,.64); vec3 mid=vec3(.46,.49,.79); vec3 hor=vec3(.98,.68,.45); vec3 c=h>.25?mix(mid,top,smoothstep(.25,.85,h)):mix(hor,mid,smoothstep(-.05,.25,h)); gl_FragColor=vec4(c,1.);}'}));
+ fragmentShader:'varying vec3 v; void main(){float h=normalize(v).y; vec3 top=vec3(.30,.38,.70); vec3 mid=vec3(.50,.53,.82); vec3 hor=vec3(.98,.68,.45); vec3 c=h>.25?mix(mid,top,smoothstep(.25,.85,h)):mix(hor,mid,smoothstep(-.05,.25,h)); gl_FragColor=vec4(c,1.);}'}));
 scene.add(sky);
 {const n=900,pos=new Float32Array(n*3);for(let i=0;i<n;i++){const a=rnd(i)*6.283,e=0.18+rnd(i+99)*1.25,r=165;pos.set([Math.cos(a)*Math.cos(e)*r,Math.sin(e)*r,Math.sin(a)*Math.cos(e)*r],i*3);}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
