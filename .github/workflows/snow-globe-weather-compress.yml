@@ -1,4 +1,4 @@
-name: Compress snow-globe-weather CRF24
+name: Compress snow-globe-weather CRF28
 on:
   workflow_dispatch:
 permissions:
@@ -16,7 +16,7 @@ jobs:
           path: input
           github-token: ${{ secrets.GITHUB_TOKEN }}
           run-id: 49516223332
-      - name: Transcode CRF24 (audio copy)
+      - name: Transcode CRF28 (audio copy)
         run: |
           set -eux
           ls -lh input
@@ -24,14 +24,14 @@ jobs:
           IN=$(find input -name '*.mp4' | head -n 1)
           test -n "$IN"
           ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate,sample_rate,channels -of default=noprint_wrappers=1 "$IN"
-          ffmpeg -y -i "$IN" -map 0:v:0 -map 0:a:0 -c:v libx264 -preset slow -crf 24 -maxrate 3500k -bufsize 7000k -pix_fmt yuv420p -c:a copy -movflags +faststart snow-globe-weather-1080p-final-subbed.mp4
+          ffmpeg -y -i "$IN" -map 0:v:0 -map 0:a:0 -c:v libx264 -preset slow -crf 28 -maxrate 1800k -bufsize 3600k -pix_fmt yuv420p -c:a copy -movflags +faststart snow-globe-weather-1080p-final-subbed.mp4
           ls -lh snow-globe-weather-1080p-final-subbed.mp4
           ffprobe -v error -show_entries format=duration,size,bit_rate -show_entries stream=codec_name,width,height,r_frame_rate,sample_rate,channels -of default=noprint_wrappers=1 snow-globe-weather-1080p-final-subbed.mp4
           ffmpeg -i snow-globe-weather-1080p-final-subbed.mp4 -vn -af loudnorm=print_format=json -f null - 2>&1 | tail -n 20
       - name: Upload compressed final
         uses: actions/upload-artifact@v4
         with:
-          name: snow-globe-weather-crf24
+          name: snow-globe-weather-crf28
           path: snow-globe-weather-1080p-final-subbed.mp4
           retention-days: 3
           compression-level: 0
