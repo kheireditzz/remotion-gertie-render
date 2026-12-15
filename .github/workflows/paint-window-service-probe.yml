@@ -1,0 +1,32 @@
+name: Probe stills paint-window-service
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: paint-window-service
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: paint-window-service
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,38,116,195,277,360,438,517,595,674,756,839,917,996,1078,1164,1251,1333,1415,1501,1584,1662,1741,1823,1906,1984,2067,2153,2235,2317,2403,2490,2582,2670,2749,2827,2910,86,165,243,329,408,487,565"
+          timeout 900 node render.mjs seq "0-10"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paint-window-service-stills
+          path: |
+            paint-window-service/stills
+            paint-window-service/seq
+          retention-days: 3
