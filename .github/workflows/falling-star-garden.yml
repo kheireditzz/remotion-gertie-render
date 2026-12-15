@@ -1,6 +1,6 @@
 name: Render falling-star-garden 1080p
 on: {workflow_dispatch: {}}
-env: {SLUG: falling-star-garden, TOTAL: 3105, PER: 207, NCHUNK: 15}
+env: {SLUG: falling-star-garden, TOTAL: 3079, PER: 206, NCHUNK: 15}
 jobs:
   audio:
     runs-on: ubuntu-latest
