@@ -879,7 +879,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       }
       g.userData.arms=arms; g.scale.setScalar(scale); return g;
     }
-    function tvProp(scale=1,label=['CHEF','OUT!'],mode='chef',giant=false){
+    function tvProp(scale=1,label=['CHEF','OUT!'],mode='chef',giant=false,crate=false){
       const g=new THREE.Group(); const bezel=pbr({color:'#1d1f26',roughness:0.42,metalness:0.25,envMapIntensity:0.9});
       add(box(2.45,1.48,0.14),bezel,0,1.32,0,g);
       const screen=add(box(2.28,1.30,0.05),pbr({color:'#aee6f7',roughness:0.22,envMapIntensity:1.2,emissive:'#5fb8d9',emissiveIntensity:0.55}),0,1.32,0.075,g,{cast:false});
@@ -893,10 +893,13 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       add(sph(0.035,8,6),pbr({color:'#7dffb0',roughness:0.4,emissive:'#2e9e4f',emissiveIntensity:1.2}),1.05,0.64,0.09,g,{cast:false});
       for(let i=0;i<5;i++) add(box(0.16,0.035,0.02),pbr({color:'#3a3f4a',roughness:0.6}),-0.75+i*0.22,0.64,0.085,g,{cast:false});
       add(box(0.34,0.42,0.22),bezel,0,0.42,-0.05,g); add(box(1.35,0.09,0.62),bezel,0,0.18,0.02,g);
+      if(crate){ add(box(1.7,0.92,0.95),pbr({color:'#a9743f',roughness:0.9}),0,-0.32,0,g);
+        add(box(1.78,0.10,1.02),pbr({color:'#7a5230',roughness:0.9}),0,0.16,0,g,{cast:false});
+        for(const cx of [-0.6,0,0.6]) add(box(0.09,0.85,0.04),pbr({color:'#7a5230',roughness:0.9}),cx,-0.32,0.50,g,{cast:false}); }
       let fig=null;
       if(mode==='parade'){ fig=new THREE.Group();
         for(let i=0;i<3;i++){ const m=figureProp(0.62,'marcher'); m.position.set(-0.72+i*0.72,0.22,0.55+((i%2)*0.18)); fig.add(m); } g.add(fig);
-      } else if(mode!=='none'){ fig=figureProp(0.78,mode); fig.position.set(-0.18,0.20,0.52); fig.rotation.y=0.12; g.add(fig); }
+      } else if(mode!=='none'){ fig=figureProp(0.90,mode); fig.position.set(-0.38,0.20,0.55); fig.rotation.y=0.12; g.add(fig); }
       const arcs=[];
       for(let i=0;i<3;i++){ const w=add(new THREE.TorusGeometry(0.55+i*0.28,0.035,8,26,Math.PI*0.9),
         new THREE.MeshBasicMaterial({color:'#ffd94e',transparent:true,opacity:0.85,depthWrite:false}),-0.18,1.25,0.55,g,{cast:false});
@@ -1071,9 +1074,9 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       reg(houseProp(1.14,'#dcecf9','#24365e'),-0.9,-4.1,-0.05,1.8);
       reg(houseProp(1.06,'#fde8d8','#e8762b'),1.9,-3.9,0.07,1.7);
       reg(houseProp(0.92,'#e2f2dc','#2e7d42'),4.5,-3.5,-0.12,1.5);
-      const bigTV=reg(tvProp(1.02,['CHEF','OUT!'],'chef'),2.0,-0.85,-0.30,1.2,0.10);
-      const sideTV=reg(tvProp(0.92,['TEACHER','HELP!'],'teacher'),-2.5,-0.85,0.35,1.1,0.10);
-      const giantTV=reg(tvProp(1.22,['PARADE','DAY!'],'parade',true),-1.45,-1.25,0.18,1.6,0.75);
+      const bigTV=reg(tvProp(1.02,['CHEF','OUT!'],'chef',false,true),1.15,-1.55,-0.22,1.2,0.80);
+      const sideTV=reg(tvProp(0.92,['TEACHER','HELP!'],'teacher',false,true),-2.5,-0.85,0.35,1.1,0.72);
+      const giantTV=reg(tvProp(1.22,['PARADE','DAY!'],'parade',true,true),-1.45,-1.25,0.18,1.6,0.95);
       const board=reg(boardProp(0.95),-2.15,-1.15,0.28,1.0);
       const desk=reg(deskProp(0.95),-1.85,-1.35,0.25,1.6);
       const school=reg(schoolProp(0.70),-1.85,-1.95,0.18,1.6);
