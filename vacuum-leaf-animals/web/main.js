@@ -899,7 +899,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const body=add(sph(0.78,22,16),bodyC,-0.55,0.62,0,g); body.scale.set(1.25,0.78,0.92);
       add(box(1.55,0.34,1.02),dark,-0.55,0.26,0,g);
       // transparent dust bin full of autumn leaves (ref canister)
-      const bin=add(cyl(0.32,0.37,0.58,20),new THREE.MeshPhysicalMaterial({color:'#cdeef7',roughness:0.15,transparent:true,opacity:0.28,envMapIntensity:1.2}),-0.30,0.72,0.44,g);
+      const bin=add(cyl(0.32,0.37,0.58,20),new THREE.MeshPhysicalMaterial({color:'#cdeef7',roughness:0.15,transparent:true,opacity:0.16,envMapIntensity:1.2}),-0.30,0.72,0.44,g);
       bin.rotation.z=0.5;
       for(let i=0;i<10;i++) leafPatch(g,-0.38+(i%4)*0.17,0.55+((i/4)|0)*0.24,0.52,0.62,['#f2b705','#e8762b','#c0453e','#7ec850'][i%4],i*0.6);
       add(cyl(0.30,0.34,0.20,18),dark,-0.52,1.16,0.12,g).rotation.z=0.5;
@@ -1076,7 +1076,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       reg(houseProp(0.92,'#e2f2dc','#2e7d42'),4.5,-3.5,-0.12,1.5);
       const bigVac=reg(vacuumProp(0.82,['LEAF','RABBIT!'],'rabbit'),-1.05,-1.45,-0.18,1.7);
       const sideVac=reg(vacuumProp(0.80,['LEAF','BIRD!'],'bird'),-2.7,-0.75,0.35,1.5);
-      const giantVac=reg(vacuumProp(0.98,['LEAF','ELEPHANT!'],'elephant',true),-1.55,-1.45,0.15,2.1);
+      const giantVac=reg(vacuumProp(0.98,['LEAF','ELEPHANT!'],'elephant',true),-2.15,-0.85,0.15,2.1);
       const board=reg(boardProp(0.95),-2.35,-1.15,0.28,1.0);
       const cart=reg(cartProp(0.78),-0.55,-0.65,-0.12,1.9);
       const school=reg(schoolProp(0.70),-1.85,-1.95,0.18,1.6);
