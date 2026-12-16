@@ -868,7 +868,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const legs=[];
       for(const sd of [-1,1]){ const leg=new THREE.Group(); leg.position.set(sd*0.18,0.78,0.10); g.add(leg);
         const thigh=add(cyl(0.075,0.085,0.52,12),pbr({color:'#24365e',roughness:0.85}),0,-0.24,0.02,leg); thigh.rotation.x=sd*0.35;
-        const shoe=velcroShoe(giantShoes?1.55:0.95); shoe.position.set(0,-0.62+ (sd>0?0.30:0),-0.20); shoe.rotation.x=-1.25; leg.add(shoe);
+        const shoe=velcroShoe(giantShoes?1.25:0.95); shoe.position.set(0,-0.62+ (sd>0?0.30:0),-0.20); shoe.rotation.x=-1.25; leg.add(shoe);
         legs.push(leg); }
       const bucket=add(cyl(0.17,0.13,0.30,14),pbr({color:'#2e5aa8',roughness:0.6}),-0.58,0.92,0.30,g);
       add(cyl(0.16,0.16,0.05,14),pbr({color:'#bfe8f7',roughness:0.25,envMapIntensity:1.1}),-0.58,1.08,0.30,g,{cast:false});
@@ -926,7 +926,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       // jalur pad velcro di dinding (kiri-tengah naik ke balkon)
       const pads=[];
       for(let i=0;i<7;i++){ const pad=velcroPad(0.74,0.52); pad.position.set(0.25+Math.sin(i*0.9)*0.38,0.65+i*0.52,0.82); pad.rotation.z=Math.sin(i*0.9)*0.12; g.add(pad); pads.push(pad); }
-      const walker=wallFigure(mode==='main'?1.45:1.30,mode==='main'?'#2b2f3d':'#159a8c','#ffd94e',mode==='main');
+      const walker=wallFigure(mode==='main'?1.18:1.05,mode==='main'?'#2b2f3d':'#159a8c','#ffd94e',mode==='main');
       walker.position.set(0.25,0.55,1.18); g.add(walker);
       const wpc=parcelProp(0.66); wpc.position.set(0.72,1.55,0.35); walker.add(wpc);
       pivot.userData.walker=walker; pivot.userData.pads=pads; pivot.userData.recv=recv;
@@ -962,7 +962,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       g.userData.parcel=parcel; g.userData.shoeBig=shoeBig; g.userData.giant=giant;
       g.scale.setScalar(scale); return g; }
     function velcroHeldProp(scale=1){ const g=new THREE.Group();
-      const sh=velcroShoe(1.45); sh.position.set(0.10,-0.40,0.05); sh.rotation.set(-0.12,-1.30,-0.08); g.add(sh);
+      const sh=velcroShoe(1.45); sh.position.set(0.10,-0.40,0.05); sh.rotation.set(-0.12,1.25,-0.08); g.add(sh);
       const skin=pbr({color:'#ffffff',roughness:0.55,envMapIntensity:0.7});
       add(sph(0.14,16,12),skin,-0.42,-0.58,0.24,g).scale.set(0.95,1.15,0.82);
       for(let i=0;i<4;i++){ const fg=add(cyl(0.045,0.052,0.22,10),skin,-0.56+i*0.10,-0.46,0.34,g,{cast:false}); fg.rotation.z=0.45; fg.rotation.x=-0.35; }
@@ -1051,7 +1051,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         const leap=0.55+0.45*k;
         if(cl.userData.building){ const b=cl.userData.building;
           if(b.userData.walker){ const w=b.userData.walker;
-            w.position.y=0.45+k*2.05;
+            w.position.y=0.40+k*1.65;
             w.position.x=0.25+Math.sin(k*Math.PI*2.2+phase)*0.32;
             w.rotation.z=Math.sin(f*0.11+phase)*0.06*k;
             if(w.userData.legs) w.userData.legs.forEach((leg,i)=>{ leg.rotation.x=Math.sin(f*0.22+phase+i*Math.PI)*0.38*k; }); }
