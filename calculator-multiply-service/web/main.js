@@ -859,14 +859,14 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       // jari menekan tombol X2: telunjuk putih kontak tombol + jari lain melengkung + jempol
       const hand=new THREE.Group(); hand.position.set(0.62,0.55,0.55); g.add(hand); g.userData.hand=hand;
       const skin=pbr({color:'#ffffff',roughness:0.55,envMapIntensity:0.7});
-      const palm=add(sph(0.30,18,14),skin,0.28,0.42,0.10,hand); palm.scale.set(1.1,0.85,0.9);
-      const idx=add(cyl(0.075,0.09,0.72,12),skin,-0.02,0.02,-0.12,hand,{cast:false});
+      const palm=add(sph(0.20,18,14),skin,0.28,0.42,0.10,hand); palm.scale.set(1.1,0.85,0.9);
+      const idx=add(cyl(0.055,0.07,0.62,12),skin,-0.02,0.02,-0.12,hand,{cast:false});
       idx.rotation.z=0.55; idx.rotation.x=0.55;
-      add(sph(0.095,12,9),skin,-0.23,-0.28,-0.34,hand,{cast:false}); // ujung jari di tombol X2
-      for(let i=0;i<3;i++){ const f=add(cyl(0.07,0.085,0.5,10),skin,0.18+i*0.17,0.05,0.22,hand,{cast:false});
+      add(sph(0.075,12,9),skin,-0.23,-0.28,-0.34,hand,{cast:false}); // ujung jari di tombol X2
+      for(let i=0;i<3;i++){ const f=add(cyl(0.05,0.065,0.38,10),skin,0.18+i*0.15,0.05,0.22,hand,{cast:false});
         f.rotation.x=1.15; f.rotation.z=0.25;
-        add(sph(0.085,10,8),skin,0.12+i*0.17,-0.18,0.38,hand,{cast:false}); }
-      const th=add(cyl(0.08,0.095,0.55,10),skin,0.62,0.12,0.28,hand,{cast:false}); th.rotation.z=-0.7; th.rotation.x=0.4;
+        add(sph(0.065,10,8),skin,0.12+i*0.15,-0.14,0.36,hand,{cast:false}); }
+      const th=add(cyl(0.06,0.075,0.42,10),skin,0.55,0.12,0.28,hand,{cast:false}); th.rotation.z=-0.7; th.rotation.x=0.4;
       // kaki penyangga kalkulator raksasa
       if(giant) for(const sx of [-0.42,0.42]) add(box(0.16,0.5,0.5),dark,sx,-0.18,-0.05,g);
       g.scale.setScalar(scale); return g;
@@ -1019,9 +1019,9 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         reg(houseProp(1.06,'#fde8d8','#e8762b'),1.9,-3.9,0.07,1.7),
         reg(houseProp(0.92,'#e2f2dc','#2e7d42'),4.5,-3.5,-0.12,1.5)];
       // kalkulator raksasa utama + jari menekan X2 (hook)
-      const bigCalc=reg(calculatorProp(1.35,true),1.55,0.35,-0.18,1.1,0.35);
+      const bigCalc=reg(calculatorProp(1.05,true),2.25,-0.25,-0.18,1.0,0.30);
       const sideCalc=reg(calculatorProp(1.0,true),-2.3,-0.7,0.30,0.9,0.30);
-      const giantCalc=reg(calculatorProp(1.9,true),-1.9,0.9,0.12,1.5,0.55);
+      const giantCalc=reg(calculatorProp(1.45,true),-2.45,-0.35,0.12,1.3,0.45);
       const desk=reg(deskProp(0.95),-1.9,-1.4,0.25,1.6);
       const school=reg(schoolProp(0.70),-1.9,-1.9,0.18,1.6);
       const hall=reg(townHallProp(0.72),0.25,-2.1,0.02,3.0);
