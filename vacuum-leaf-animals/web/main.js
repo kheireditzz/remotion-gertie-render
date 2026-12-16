@@ -899,7 +899,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const body=add(sph(0.78,22,16),bodyC,-0.55,0.62,0,g); body.scale.set(1.25,0.78,0.92);
       add(box(1.55,0.34,1.02),dark,-0.55,0.26,0,g);
       // transparent dust bin full of autumn leaves (ref canister)
-      const bin=add(cyl(0.44,0.50,0.78,20),new THREE.MeshPhysicalMaterial({color:'#cdeef7',roughness:0.15,transparent:true,opacity:0.42,envMapIntensity:1.2}),-0.18,0.78,0.28,g);
+      const bin=add(cyl(0.32,0.37,0.58,20),new THREE.MeshPhysicalMaterial({color:'#cdeef7',roughness:0.15,transparent:true,opacity:0.28,envMapIntensity:1.2}),-0.30,0.72,0.44,g);
       bin.rotation.z=0.5;
       for(let i=0;i<10;i++) leafPatch(g,-0.38+(i%4)*0.17,0.55+((i/4)|0)*0.24,0.52,0.62,['#f2b705','#e8762b','#c0453e','#7ec850'][i%4],i*0.6);
       add(cyl(0.30,0.34,0.20,18),dark,-0.52,1.16,0.12,g).rotation.z=0.5;
@@ -919,7 +919,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const nozzle=add(box(0.78,0.20,0.42),dark,2.02,2.48,0.50,g); nozzle.rotation.z=-0.35;
       add(box(0.70,0.07,0.34),pbr({color:'#ffd94e',roughness:0.55}),2.06,2.36,0.52,g,{cast:false}).rotation.z=-0.35;
       let animal=null;
-      if(mode!=='none'){ animal=leafAnimal(mode==='elephant'?1.25:0.95,mode); animal.position.set(1.55,0.02,0.95); animal.rotation.y=-0.35; g.add(animal); }
+      if(mode!=='none'){ animal=leafAnimal(mode==='elephant'?1.02:0.95,mode); animal.position.set(1.38,0.02,1.18); animal.rotation.y=-0.35; g.add(animal); }
       // blown leaf stream from nozzle toward animal
       const stream=[];
       for(let i=0;i<12;i++) stream.push(leafPatch(g,2.1,2.45,0.6,0.75,['#f2b705','#e8762b','#7ec850','#c0453e'][i%4],i));
@@ -966,7 +966,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       for(let i=0;i<7;i++){ const aw=add(box(0.34,0.05,1.45),pbr({color:i%2?'#ffffff':'#2e7d32',roughness:0.8}),-1.02+i*0.34,2.42,0.02,g,{cast:false}); aw.rotation.x=0.24; }
       for(const s of [-1,1]){ const shaft=add(cyl(0.04,0.05,1.25,8),wood2,1.55,0.62,s*0.36,g,{cast:false}); shaft.rotation.z=Math.PI/2.25; }
       sign(g,['MARKET CART'],1.45,0.36,0,0.74,0.56,{bg:'#2e7d32',fg:'#ffffff',border:null});
-      const rabbit=leafAnimal(0.92,'rabbit'); rabbit.position.set(2.25,0.02,0.15); rabbit.rotation.y=0.5; g.add(rabbit);
+      const rabbit=leafAnimal(0.92,'rabbit'); rabbit.position.set(1.92,0.02,0.30); rabbit.rotation.y=0.5; g.add(rabbit);
       g.userData.rabbit=rabbit; g.scale.setScalar(scale); return g;
     }
     function stallProp(scale=1){
@@ -1074,11 +1074,11 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       reg(houseProp(1.14,'#dcecf9','#24365e'),-0.9,-4.1,-0.05,1.8);
       reg(houseProp(1.06,'#fde8d8','#e8762b'),1.9,-3.9,0.07,1.7);
       reg(houseProp(0.92,'#e2f2dc','#2e7d42'),4.5,-3.5,-0.12,1.5);
-      const bigVac=reg(vacuumProp(0.92,['LEAF','RABBIT!'],'rabbit'),0.55,-1.35,-0.18,1.7);
+      const bigVac=reg(vacuumProp(0.82,['LEAF','RABBIT!'],'rabbit'),-1.05,-1.45,-0.18,1.7);
       const sideVac=reg(vacuumProp(0.80,['LEAF','BIRD!'],'bird'),-2.7,-0.75,0.35,1.5);
-      const giantVac=reg(vacuumProp(1.18,['LEAF','ELEPHANT!'],'elephant',true),-1.15,-1.15,0.15,2.1);
+      const giantVac=reg(vacuumProp(0.98,['LEAF','ELEPHANT!'],'elephant',true),-1.55,-1.45,0.15,2.1);
       const board=reg(boardProp(0.95),-2.35,-1.15,0.28,1.0);
-      const cart=reg(cartProp(0.82),0.35,-0.55,-0.12,1.9);
+      const cart=reg(cartProp(0.78),-0.55,-0.65,-0.12,1.9);
       const school=reg(schoolProp(0.70),-1.85,-1.95,0.18,1.6);
       const hall=reg(townHallProp(0.72),0.25,-2.15,0.02,3.0);
       const stallBg=reg(stallProp(0.80),1.15,-1.55,-0.22,1.4,0.0);
