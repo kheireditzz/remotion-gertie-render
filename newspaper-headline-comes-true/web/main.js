@@ -901,7 +901,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       // sayap bulu terbang (headline jadi nyata) — kipas bulu putih/teal dua sisi
       const wings=[];
       for(const sz of [-1,1]){ const wg=new THREE.Group(); wg.position.set(-0.1,1.25,sz*0.55); g.add(wg); wings.push(wg);
-        for(let i=0;i<5;i++){ const f=add(box(0.95-i*0.1,0.06,0.20),pbr({color:i%2?'#ffffff':'#bfe8f2',roughness:0.7,emissive:'#9fd4e8',emissiveIntensity:0.15}),-0.15-i*0.06,0.10+i*0.13,sz*(0.35+i*0.16),wg,{cast:false});
+        for(let i=0;i<5;i++){ const f=add(box(0.85-i*0.08,0.03,0.16),pbr({color:'#ffffff',roughness:0.65,emissive:'#d8f2fa',emissiveIntensity:0.25}),-0.10-i*0.05,0.08+i*0.09,sz*(0.30+i*0.13),wg,{cast:false});
           f.rotation.x=sz*(0.35+i*0.14); f.rotation.y=sz*0.25; } }
       sign(g,['FRESH!'],0.85,0.32,0,1.02,0.56,{bg:'#c81e24',fg:'#ffffff',border:null});
       g.userData.wheels=wheels; g.userData.wings=wings; g.scale.setScalar(scale); return g;
@@ -1036,14 +1036,14 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         reg(houseProp(0.92,'#e2f2dc','#2e7d42'),4.5,-3.5,-0.12,1.5)];
       const bigNews=reg(newsProp(0.95,['CART','FLIES!']),2.0,-0.85,-0.30,1.0,0.15);
       const sideNews=reg(newsProp(0.9,['NEWS','TRUE!']),-2.5,-0.85,0.35,0.9,0.15);
-      const giantNews=reg(newsProp(1.25,['NIGHT','MARKET!'],true),-1.85,-0.95,0.18,1.4,0.95);
+      const giantNews=reg(newsProp(1.15,['NIGHT','MARKET!'],true),-1.30,-1.15,0.18,1.4,1.10);
       const board=reg(boardProp(0.95),-2.15,-1.15,0.28,1.0);
       const desk=reg(deskProp(0.95),-1.85,-1.35,0.25,1.6);
       const school=reg(schoolProp(0.70),-1.85,-1.95,0.18,1.6);
       const hall=reg(townHallProp(0.72),0.25,-2.15,0.02,3.0);
       const nightMkt=reg(nightMarketProp(0.95),1.05,0.75,-0.12,2.2);
       const cartFly=reg(cartProp(0.75),0.95,-1.25,-0.30,1.2,1.65);
-      const cartSchool=reg(cartProp(0.85),1.35,0.75,-0.15,1.2,0.35);
+      const cartSchool=reg(cartProp(0.75),1.75,0.15,-0.15,1.2,0.35);
       const pocket=reg(pocketProp(0.72),1.15,0.80,-0.22,0.9);
       const pocketBig=reg(pocketProp(0.68),0.05,1.15,-0.15,0.9);
       const lamp=reg((()=>{ const t=new THREE.Group();
