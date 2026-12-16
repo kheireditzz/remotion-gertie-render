@@ -908,9 +908,9 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       for(const [mx,mz,mr,mh,mm] of [[-1.8,-0.6,2.3,4.6,rock2],[0.4,-0.9,2.9,5.8,rock],[2.6,-0.5,2.0,3.9,rock2]]){
         add(new THREE.ConeGeometry(mr,mh,9),mm,mx,mh/2,mz,g);
         add(new THREE.ConeGeometry(mr*0.38,mh*0.34,9),pbr({color:'#ffffff',roughness:0.85}),mx,mh*0.83,mz,g,{cast:false}); }
-      for(let i=0;i<7;i++){ const seg=add(box(1.55,0.10,0.62),pbr({color:'#3d434c',roughness:0.92}),
-          -2.2+i*0.72,0.45+i*0.52,1.05-Math.abs(i-3)*0.14,g,{cast:false});
-        seg.rotation.z=(i%2? -1:1)*0.34; seg.rotation.y=(i%2? -1:1)*0.35;
+      for(let i=0;i<7;i++){ const seg=add(box(1.02,0.10,0.58),pbr({color:'#3d434c',roughness:0.92}),
+          -2.0+i*0.66,0.40+i*0.44,0.92-Math.abs(i-3)*0.10,g,{cast:false});
+        seg.rotation.z=(i%2? -1:1)*0.20; seg.rotation.y=(i%2? -1:1)*0.22;
         add(box(0.5,0.04,0.10),pbr({color:'#ffffff',roughness:0.6}),seg.position.x,seg.position.y+0.07,seg.position.z+0.1,g,{cast:false}).rotation.copy(seg.rotation); }
       for(let i=0;i<9;i++){ const tx=-3.4+i*0.85;
         add(cyl(0.05,0.08,0.5,8),pbr({color:'#7a5230',roughness:0.95}),tx,0.25,1.55,g,{cast:false});
@@ -982,13 +982,13 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       reg(houseProp(0.92,'#e2f2dc','#2e7d42'),4.5,-3.5,-0.12,1.5);
       const road=reg(roadProp(0.72),0.2,-1.15,0.05,3.2);
       const roadBig=reg(roadProp(0.88),0.15,-1.45,-0.04,3.8);
-      const school=reg(schoolProp(0.82),3.1,-0.55,-0.18,1.8);
-      const mountain=reg(mountainProp(0.78),0.1,-0.85,0.03,3.4);
+      const school=reg(schoolProp(0.72),2.3,-2.0,-0.18,1.6);
+      const mountain=reg(mountainProp(0.66),0.3,-1.55,0.03,3.0);
       const cart=reg(cartProp(0.92),2.45,0.75,-0.35,1.2);
       const cartRoad=reg(cartProp(0.60),0,0,0,0.8);
       const pocket=reg(pocketProp(0.72),1.65,0.75,-0.22,0.9);
-      const pocketBig=reg(pocketProp(0.85),1.15,1.15,-0.18,1.0);
-      const tripod=reg(tripodProp(0.85),-2.35,0.55,0.35,0.9);
+      const pocketBig=reg(pocketProp(0.66),1.85,0.85,-0.18,0.9);
+      const tripod=reg(tripodProp(0.95),-3.05,1.05,0.35,0.9);
       const giantTape=reg(tapeProp(1.05),-2.75,0.45,0.42,1.3);
       const cone=reg((()=>{ const t=new THREE.Group();
         add(box(0.55,0.07,0.55),pbr({color:'#e8762b',roughness:0.7}),0,0.035,0,t);
@@ -1042,15 +1042,15 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
           rd.userData.inner.scale.x=shrink;
           rd.userData.tape.userData.blade.scale.x=0.35+snap*0.75;
           rd.userData.tape.position.x=-3.4*shrink; }
-        if(school.visible){ school.position.x=x+3.1-(1-shrink)*1.5;
+        if(school.visible){ school.position.x=x+2.3-(1-shrink)*1.2;
           school.userData.flag.rotation.y=Math.sin(f*0.09+off)*0.3; }
         if(giantTape.visible) giantTape.userData.blade.scale.x=0.30+snap*0.85;
         if(mountain.visible){ mountain.userData.giant.userData.blade.scale.x=0.30+snap*0.85;
           if(['rich3','lonely'].includes(W2.shot)){ const u=Math.min(1,(f%90)/70);
             const settle=1-Math.pow(1-u,3);
-            mountain.position.x=x+0.1-2.0+settle*2.0;
+            mountain.position.x=x+0.3-1.7+settle*1.7;
             mountain.position.y=Math.sin(u*Math.PI)*0.35; }
-          else { mountain.position.x=x+0.1; mountain.position.y=0; } }
+          else { mountain.position.x=x+0.3; mountain.position.y=0; } }
         if(cartRoad.visible){ const u=(f*0.009+off*0.11)%1;
           const rd=roadBig.visible?roadBig:road; const bs=rd.scale.x;
           cartRoad.position.set(rd.position.x-2.9*bs*shrink+u*5.8*bs*shrink,0.14*bs,rd.position.z);
