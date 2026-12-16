@@ -967,13 +967,13 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
     function pocketProp(scale=1){
       const g=new THREE.Group();
       // panel jaket penjaga + saku besar, patung mungil melambai dari saku (callback)
-      add(box(2.5,2.9,0.28),pbr({color:'#1d4fa1',roughness:0.85,envMapIntensity:0.45}),0,1.45,0,g);
+      add(box(2.0,2.9,0.28),pbr({color:'#1d4fa1',roughness:0.85,envMapIntensity:0.45}),0,1.45,0,g);
       add(box(0.22,2.9,0.06),pbr({color:'#ffd94e',roughness:0.6}),-0.95,1.45,0.16,g,{cast:false});
       for(let i=0;i<4;i++) add(sph(0.09,10,8),pbr({color:'#ffd94e',roughness:0.35,metalness:0.7}),0.95,2.45-i*0.55,0.18,g,{cast:false});
       add(box(1.55,1.15,0.34),pbr({color:'#2e6fc9',roughness:0.85}),0,0.82,0.22,g);
       add(box(1.62,0.20,0.40),pbr({color:'#ffd94e',roughness:0.65}),0,1.42,0.24,g,{cast:false});
       sign(g,['THEO'],0.9,0.34,0,2.62,0.17,{bg:'#ffffff',fg:'#1d4fa1',border:null});
-      const mini=statueProp(0.42,'#a8b8a4','#6e8a72','HI'); mini.position.set(0,1.28,0.30); g.add(mini);
+      const mini=statueProp(0.50,'#a8b8a4','#6e8a72','HI'); mini.position.set(0,1.28,0.30); g.add(mini);
       g.userData.mini=mini; g.scale.setScalar(scale); return g;
     }
     function squareProp(scale=1){
@@ -1019,15 +1019,15 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       reg(houseProp(1.06,'#fde8d8','#e8762b'),1.9,-3.9,0.07,1.7);
       reg(houseProp(0.92,'#e2f2dc','#2e7d42'),4.5,-3.5,-0.12,1.5);
       const museum=reg(museumProp(0.92),-2.55,-1.85,0.28,2.2);
-      const statue=reg(statueProp(0.92),1.55,-0.85,-0.18,1.15);
+      const statue=reg(statueProp(0.74),2.05,-1.55,-0.22,1.0);
       const statue2=reg(statueProp(0.78,'#a8b8a4','#6e8a72','TOUR'),-2.75,0.15,0.30,1.0);
       const giant=reg(statueProp(1.28,'#b08a4e','#7a5c30','MAYOR'),0.35,-1.75,-0.06,1.7);
       const cart=reg(cartProp(0.88),2.55,0.55,-0.38,1.45);
       const stall=reg(stallProp(0.92),-2.85,-0.55,0.32,1.35);
       const desk=reg(deskProp(0.95),-1.95,0.65,0.22,1.5);
       const schoolDesk=reg(deskProp(0.9,true),1.85,0.65,-0.2,1.4);
-      const pocket=reg(pocketProp(0.82),1.25,0.85,-0.14,1.25);
-      const pocketBig=reg(pocketProp(0.86),0.95,0.75,-0.10,1.3);
+      const pocket=reg(pocketProp(0.60),2.15,0.35,-0.18,1.0);
+      const pocketBig=reg(pocketProp(0.66),1.75,0.45,-0.12,1.05);
       const square=reg(squareProp(0.78),-0.15,0.85,0.05,2.2);
       const signB=reg((()=>{ const t=new THREE.Group();
         add(box(1.55,1.95,0.5),pbr({color:'#1d4fa1',roughness:0.7,envMapIntensity:0.5}),0,0.98,0,t);
