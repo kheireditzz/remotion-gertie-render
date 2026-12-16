@@ -1052,7 +1052,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       reg(houseProp(0.92,'#e2f2dc','#2e7d42'),4.5,-3.5,-0.12,1.5);
       const bigScope=reg(stethoProp(0.82,['BUILDING','DOCTOR!'],'house'),-1.05,-1.35,-0.10,1.9);
       const sideScope=reg(stethoProp(0.78,['HEARTBEAT','CHECK!'],'market'),-2.75,-0.75,0.32,1.7);
-      const giantScope=reg(stethoProp(1.0,['TOWN HALL','CHECK!'],'tower',true),-1.55,-0.55,0.10,2.3);
+      const giantScope=reg(stethoProp(1.12,['TOWN HALL','CHECK!'],'tower',true),-1.10,-0.55,0.10,2.3);
       const board=reg(boardProp(0.95),-2.45,-1.10,0.28,1.0);
       const stall=reg(stallProp(0.80),0.95,-1.35,-0.20,1.4);
       const schoolScope=reg(stethoProp(0.70,['SCHOOL','CHECK!'],'school'),-1.55,-1.15,0.08,1.8);
@@ -1152,7 +1152,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
 const HELD_PROPS = {
   cake: () => cakeProp(0.92), soup: () => soupProp(), phone: () => { const p = phoneProp(); p.scale.setScalar(0.78); return p; },
   icepack: () => icePackProp(), money: () => moneyProp(),
-  homework: () => paperProp(['HEART!', 'HEART?!'], '#fdfaf2', '#24222a'),
+  homework: () => paperProp(['HEART!', 'HOUSE?!'], '#fdfaf2', '#24222a'),
   stetho: () => stethoHeldProp(0.62),
   apple: () => appleProp(),
 };
