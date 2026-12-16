@@ -925,9 +925,9 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const bpc=parcelProp(0.62); bpc.position.set(0.95,3.24,1.12); g.add(bpc);
       // jalur pad velcro di dinding (kiri-tengah naik ke balkon)
       const pads=[];
-      for(let i=0;i<7;i++){ const pad=velcroPad(0.58,0.44); pad.position.set(-0.55+Math.sin(i*0.9)*0.42,0.65+i*0.52,0.82); pad.rotation.z=Math.sin(i*0.9)*0.12; g.add(pad); pads.push(pad); }
-      const walker=wallFigure(mode==='main'?1.05:0.95,mode==='main'?'#2b2f3d':'#159a8c','#ffd94e',mode==='main');
-      walker.position.set(-0.55,0.55,1.02); g.add(walker);
+      for(let i=0;i<7;i++){ const pad=velcroPad(0.74,0.52); pad.position.set(0.25+Math.sin(i*0.9)*0.38,0.65+i*0.52,0.82); pad.rotation.z=Math.sin(i*0.9)*0.12; g.add(pad); pads.push(pad); }
+      const walker=wallFigure(mode==='main'?1.45:1.30,mode==='main'?'#2b2f3d':'#159a8c','#ffd94e',mode==='main');
+      walker.position.set(0.25,0.55,1.18); g.add(walker);
       const wpc=parcelProp(0.66); wpc.position.set(0.72,1.55,0.35); walker.add(wpc);
       pivot.userData.walker=walker; pivot.userData.pads=pads; pivot.userData.recv=recv;
       pivot.scale.setScalar(scale); return pivot; }
@@ -946,10 +946,10 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       add(box(5.4,0.16,0.9),pbr({color:'#6e7a8a',roughness:0.9}),0,0.08,1.05,g,{cast:false});
       for(let i=0;i<6;i++) add(box(0.55,0.03,0.14),pbr({color:'#ffffff',roughness:0.8}),-2.2+i*0.88,0.18,1.05,g,{cast:false});
       let building=null;
-      if(mode==='school'){ building=facadeVelcro(0.72,'school','SCHOOL'); building.position.set(0.75,0.1,-2.75); }
-      if(mode==='main'){ building=facadeVelcro(0.88,'main','MAIN MARKET'); building.position.set(0.65,0.1,-3.0); }
-      if(mode==='market'){ building=facadeVelcro(0.78,'market','MARKET WALL'); building.position.set(0.85,0.1,-2.8); }
-      if(mode==='depot'){ building=facadeVelcro(0.82,'market','VELCRO DELIVERY'); building.position.set(0.55,0.1,-2.9); }
+      if(mode==='school'){ building=facadeVelcro(0.72,'school','SCHOOL'); building.position.set(0.75,0.1,-2.45); }
+      if(mode==='main'){ building=facadeVelcro(0.88,'main','MAIN MARKET'); building.position.set(0.65,0.1,-2.65); }
+      if(mode==='market'){ building=facadeVelcro(0.78,'market','MARKET WALL'); building.position.set(0.85,0.1,-2.5); }
+      if(mode==='depot'){ building=facadeVelcro(0.82,'market','VELCRO DELIVERY'); building.position.set(0.55,0.1,-2.55); }
       if(building) g.add(building);
       const dancer=groundFigure(1.15,'#159a8c','#ffd94e'); dancer.position.set(-2.05,0.12,-0.25); g.add(dancer);
       const dancer2=groundFigure(0.85,'#e8762b','#159a8c'); dancer2.position.set(-0.85,0.12,0.85); dancer2.rotation.y=0.3; g.add(dancer2);
@@ -962,10 +962,10 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       g.userData.parcel=parcel; g.userData.shoeBig=shoeBig; g.userData.giant=giant;
       g.scale.setScalar(scale); return g; }
     function velcroHeldProp(scale=1){ const g=new THREE.Group();
-      const sh=velcroShoe(1.15); sh.position.set(0.05,-0.42,0.05); sh.rotation.set(-0.35,-0.45,-0.12); g.add(sh);
+      const sh=velcroShoe(1.45); sh.position.set(0.10,-0.40,0.05); sh.rotation.set(-0.12,-1.30,-0.08); g.add(sh);
       const skin=pbr({color:'#ffffff',roughness:0.55,envMapIntensity:0.7});
-      add(sph(0.17,16,12),skin,-0.28,-0.55,0.28,g).scale.set(0.95,1.15,0.82);
-      for(let i=0;i<4;i++){ const fg=add(cyl(0.052,0.060,0.26,10),skin,-0.44+i*0.12,-0.42,0.38,g,{cast:false}); fg.rotation.z=0.45; fg.rotation.x=-0.35; }
+      add(sph(0.14,16,12),skin,-0.42,-0.58,0.24,g).scale.set(0.95,1.15,0.82);
+      for(let i=0;i<4;i++){ const fg=add(cyl(0.045,0.052,0.22,10),skin,-0.56+i*0.10,-0.46,0.34,g,{cast:false}); fg.rotation.z=0.45; fg.rotation.x=-0.35; }
       const thumb=add(cyl(0.054,0.062,0.24,10),skin,0.02,-0.40,0.36,g,{cast:false}); thumb.rotation.z=-0.85;
       g.userData.shoe=sh; g.scale.setScalar(scale); return g; }
     function spoonHeldProp(scale=1){ const g=new THREE.Group();
@@ -1007,12 +1007,12 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       reg(houseVelcro(1.14,'#dcecf9','#24365e'),-1.3,-4.6,-0.05,1.8);
       reg(houseVelcro(1.06,'#fde8d8','#e8762b'),1.9,-4.4,0.07,1.7);
       reg(houseVelcro(0.92,'#e2f2dc','#2e7d42'),4.6,-3.9,-0.12,1.5);
-      const bigWall=reg(velcroCluster(0.86,['WALK!','WALL!'],'depot'),-0.55,-1.15,-0.06,2.4);
-      const sideWall=reg(velcroCluster(0.78,['MARKET','WALL!'],'market'),-2.45,-0.65,0.30,2.1);
-      const giantWall=reg(velcroCluster(1.08,['MAIN','MARKET!'],'main',true),-0.65,-0.75,0.08,2.7);
+      const bigWall=reg(velcroCluster(0.98,['WALK!','WALL!'],'depot'),-0.55,-1.15,-0.06,2.4);
+      const sideWall=reg(velcroCluster(0.88,['MARKET','WALL!'],'market'),-2.45,-0.65,0.30,2.1);
+      const giantWall=reg(velcroCluster(1.18,['MAIN','MARKET!'],'main',true),-0.65,-0.75,0.08,2.7);
       const board=reg(boardVelcro(0.95),-2.95,-0.55,0.28,1.0);
       const stall=reg(stallVelcro(0.80),1.75,-1.55,-0.20,1.4);
-      const schoolWall=reg(velcroCluster(0.74,['SCHOOL','WALL!'],'school'),-0.85,-1.05,0.06,2.2);
+      const schoolWall=reg(velcroCluster(0.86,['SCHOOL','WALL!'],'school'),-0.85,-1.05,0.06,2.2);
       const stall2=reg(stallVelcro(0.9),2.75,0.35,-0.3,0.9);
       const pocket=reg(pocketVelcro(0.58),1.65,0.85,-0.22,0.9);
       const pocketBig=reg(pocketVelcro(0.52),-0.40,0.80,-0.15,0.9);
@@ -1052,7 +1052,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         if(cl.userData.building){ const b=cl.userData.building;
           if(b.userData.walker){ const w=b.userData.walker;
             w.position.y=0.45+k*2.05;
-            w.position.x=-0.55+Math.sin(k*Math.PI*2.2+phase)*0.34;
+            w.position.x=0.25+Math.sin(k*Math.PI*2.2+phase)*0.32;
             w.rotation.z=Math.sin(f*0.11+phase)*0.06*k;
             if(w.userData.legs) w.userData.legs.forEach((leg,i)=>{ leg.rotation.x=Math.sin(f*0.22+phase+i*Math.PI)*0.38*k; }); }
           if(b.userData.pads) b.userData.pads.forEach((pad,i)=>{ const pk=smoothK(Math.max(0,Math.min(1,k*1.5-i*0.13)));
