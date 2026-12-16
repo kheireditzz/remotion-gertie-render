@@ -847,8 +847,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       // sleeve kertas biru-putih membungkus tengah (ref Staedtler)
       add(box(1.12,0.62,1.0),pbr({color:'#1d4fa1',roughness:0.55,envMapIntensity:0.7}),-0.28,0.43,0,g);
       add(box(1.14,0.16,1.02),pbr({color:'#ffffff',roughness:0.6}),-0.28,0.68,0,g,{cast:false});
-      add(box(0.86,0.30,0.04),pbr({color:'#ffffff',roughness:0.55}),-0.28,0.42,0.52,g,{cast:false});
-      for(let i=0;i<5;i++) add(box(0.11,0.20,0.045),pbr({color:'#1d4fa1',roughness:0.55}),-0.60+i*0.16,0.42,0.525,g,{cast:false});
+      sign(g,['ERASE'],0.92,0.30,-0.28,0.42,0.52,{bg:'#ffffff',fg:'#1d4fa1',border:null});
       // serutan penghapus pink di bawah kontak
       const shavings=[];
       for(let i=0;i<12;i++){ const sx=-1.05+i*0.19, sz=0.55+((i*37)%30)/100;
@@ -970,7 +969,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       add(cyl(0.95,1.1,0.42,24),pbr({color:'#b3aa98',roughness:0.9}),0,0.37,0,g);
       add(cyl(0.82,0.82,0.10,24),pbr({color:'#2e8fc9',roughness:0.18,envMapIntensity:1.2,emissive:'#1c5a8c',emissiveIntensity:0.2}),0,0.56,0,g,{cast:false});
       add(cyl(0.14,0.22,0.9,12),pbr({color:'#b3aa98',roughness:0.9}),0,0.95,0,g,{cast:false});
-      const spray=add(new THREE.ConeGeometry(0.30,0.62,14),pbr({color:'#bfe8ff',roughness:0.25,emissive:'#9fd4e8',emissiveIntensity:0.35}),0,1.62,0,g,{cast:false});
+      const spray=add(new THREE.ConeGeometry(0.20,0.48,14),pbr({color:'#bfe8ff',roughness:0.25,emissive:'#9fd4e8',emissiveIntensity:0.35}),0,1.62,0,g,{cast:false});
       for(const bx of [-1.9,1.9]){ add(box(1.3,0.09,0.42),pbr({color:'#a9743f',roughness:0.88}),bx,0.52,1.15,g,{cast:false});
         add(box(1.3,0.5,0.08),pbr({color:'#a9743f',roughness:0.88}),bx,0.85,1.36,g,{cast:false}); }
       for(const lx of [-2.5,2.5]){ add(cyl(0.05,0.07,2.2,10),pbr({color:'#3a3f46',roughness:0.5,metalness:0.6}),lx,1.1,-1.3,g,{cast:false});
@@ -1013,7 +1012,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const desk=reg(deskProp(0.95),-2.0,0.55,0.22,1.5);
       const schoolDesk=reg(deskProp(0.9,true),1.7,0.55,-0.2,1.4);
       const book=reg(sketchbookProp(0.78),1.35,1.05,-0.18,1.15);
-      const bookBig=reg(sketchbookProp(0.92),0.35,1.2,-0.12,1.35);
+      const bookBig=reg(sketchbookProp(0.80),0.95,0.85,-0.12,1.15);
       const square=reg(squareProp(0.78),0.1,0.55,0.05,2.2);
       const signB=reg((()=>{ const t=new THREE.Group();
         add(box(1.5,1.9,0.55),pbr({color:'#f28bb4',roughness:0.75,envMapIntensity:0.5}),0,0.95,0,t);
