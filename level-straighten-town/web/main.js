@@ -869,7 +869,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       let building=null;
       if(mode==='house'){ building=houseProp(0.78,'#fde8d8','#c0453e','LEANING'); building.position.set(0.55,0,-0.85); g.add(building); }
       if(mode==='school'){ building=schoolProp(0.62); building.position.set(0.45,0,-0.95); g.add(building); }
-      if(mode==='tower'){ building=townHallProp(0.66); building.position.set(0.55,0,-1.15); g.add(building); }
+      if(mode==='tower'){ building=townHallProp(0.82); building.position.set(0.55,0,-1.35); g.add(building); }
       if(mode==='market'){ building=houseProp(0.72,'#e2f2dc','#2e7d42','MARKET'); building.position.set(0.65,0,-0.9); g.add(building); }
       // giant spirit level body: long yellow aluminium beam, black rubber end caps, hand holes
       const beam=new THREE.Group(); beam.position.set(-0.35,0.95,0.55); beam.rotation.z=-0.10; g.add(beam);
@@ -1004,7 +1004,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       add(box(0.82,0.62,0.10),pbr({color:'#d9761e',roughness:0.92}),-0.32,1.18,0.22,g,{cast:false});
       add(box(0.82,0.10,0.12),pbr({color:'#ffd94e',roughness:0.8}),-0.32,1.50,0.24,g,{cast:false});
       const mini=levelHeldProp(0.62); mini.position.set(-0.30,1.42,0.55); mini.rotation.z=0.25; g.add(mini);
-      const frame=frameProp(0.92); frame.position.set(1.28,1.35,0.75); g.add(frame);
+      const frame=frameProp(0.80); frame.position.set(1.02,1.30,0.75); g.add(frame);
       g.userData.mini=mini; g.userData.frame=frame; g.scale.setScalar(scale); return g;
     }
     function levelScene(setName,shots,x,z,opts={}){
@@ -1018,7 +1018,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       reg(houseProp(0.92,'#e2f2dc','#2e7d42'),4.5,-3.5,-0.12,1.5);
       const bigLevel=reg(levelProp(0.82,['LEVEL','STRAIGHTEN!'],'house'),-1.05,-1.35,-0.10,1.9);
       const sideLevel=reg(levelProp(0.78,['LEVEL','UPRIGHT!'],'market'),-2.75,-0.75,0.32,1.7);
-      const giantLevel=reg(levelProp(0.92,['LEVEL','TOWER!'],'tower',true),-1.9,-0.95,0.10,2.3);
+      const giantLevel=reg(levelProp(1.0,['LEVEL','TOWER!'],'tower',true),-1.55,-0.55,0.10,2.3);
       const board=reg(boardProp(0.95),-2.45,-1.10,0.28,1.0);
       const stall=reg(stallProp(0.80),0.95,-1.35,-0.20,1.4);
       const school=reg(schoolProp(0.68),-1.7,-2.0,0.16,1.7);
@@ -1027,7 +1027,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const ladder=reg(ladderProp(0.85),2.85,-0.85,-0.35,0.7);
       const toolbox=reg(toolboxProp(0.9),2.35,0.55,-0.3,0.8);
       const pocket=reg(pocketProp(0.72),1.25,0.80,-0.22,0.9);
-      const pocketBig=reg(pocketProp(0.68),0.05,1.15,-0.15,0.9);
+      const pocketBig=reg(pocketProp(0.55),-0.35,1.05,-0.15,0.9);
       // bricks + traffic cones foreground (builder site, contact shadows)
       const bricks=reg((()=>{ const t=new THREE.Group();
         for(let r2=0;r2<3;r2++) for(let i=0;i<3-r2;i++)
@@ -1061,7 +1061,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         add(cyl(0.016,0.022,0.42,6),pbr({color:'#2e7d32',roughness:0.9}),fx,0.21,fz,tufts,{cast:false});
         add(sph(0.085,10,8),pbr({color:flowerCols[i%5],roughness:0.55}),fx,0.48,fz,tufts,{cast:false}).scale.y=0.75; }
       const glow=grp(g,0,0,0); const glowList=[];
-      for(let i=0;i<12;i++) glowList.push(add(sph(0.07,10,8),pbr({color:'#b8f04d',roughness:0.4,emissive:'#6fbf1e',emissiveIntensity:0.9}),0,0,0,glow,{cast:false}));
+      for(let i=0;i<12;i++) glowList.push(add(sph(0.028,10,8),pbr({color:'#b8f04d',roughness:0.4,emissive:'#6fbf1e',emissiveIntensity:0.9}),0,0,0,glow,{cast:false}));
       const smoothK=(k)=>{ k=Math.max(0,Math.min(1,k)); return k*k*(3-2*k); };
       const levelAnim=(W2,f,lv,phase,tilt=0.16)=>{ if(!lv||!lv.visible) return;
         const k=smoothK(Math.min(1,W2.k*1.35)); // leaning -> upright within the shot, then hold
@@ -1096,7 +1096,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         if(glow.visible) glowList.forEach((p,i)=>{ const u=(f*0.014+i/12)%1;
           const src=giantLevel.visible?giantLevel:(homeOn?pocketBig:bigLevel);
           p.position.set(src.position.x+Math.sin(i*7.3+u*4)*1.9,0.6+u*2.6,src.position.z+1.1+Math.cos(i*5.1)*0.5);
-          p.scale.setScalar(0.7+u*0.8); });
+          p.scale.setScalar(0.6+u*0.7); });
         items.forEach(it=>{ it.blob.visible=it.o.visible;
           if(it.o.visible){ it.blob.position.x=it.o.position.x; it.blob.position.z=it.o.position.z; } }); });
     }
