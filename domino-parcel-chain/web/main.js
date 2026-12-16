@@ -849,8 +849,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         const p=add(sph(0.062,12,10),pipMat,px,cy+py,0.10,g,{cast:false}); p.scale.z=0.35; }
       pivot.userData.tile=g; pivot.scale.setScalar(s); return pivot; }
     function chainProp(s=1,giant=false){ const g=new THREE.Group(); const tiles=[];
-      const cols=['#fdfaf2','#e2453c','#159a8c','#ffd94e','#7a5fd0','#e8762b','#fdfaf2'];
-      for(let i=0;i<7;i++){ const t=dominoTile(giant?1.05:0.88,cols[i],i===0||i===6?'#24222a':'#ffffff',(i%6)+1,((i+3)%6)+1);
+      const cols=['#fdfaf2','#24222a','#e2453c','#fdfaf2','#159a8c','#24222a','#fdfaf2'];
+      for(let i=0;i<7;i++){ const t=dominoTile(giant?0.92:0.78,cols[i],i===0||i===6?'#24222a':'#ffffff',(i%6)+1,((i+3)%6)+1);
         t.position.set(-1.55+i*0.52,0,Math.sin(i*0.7)*0.22); t.rotation.y=-0.12+Math.cos(i*0.7)*0.10; g.add(t); tiles.push(t); }
       sign(g,[giant?'MAYOR DOMINO!':'TIP!'],1.15,0.32,0,1.72,0.35,{bg:'#ffffff',fg:'#c81e24',border:'#c81e24'});
       g.userData.tiles=tiles; g.scale.setScalar(s); return g; }
@@ -933,7 +933,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       if(mode==='stall'){ building=stallDomino(0.78); building.position.set(-2.2,0.1,-2.0); }
       if(mode==='depot'){ building=depotDomino(0.88); building.position.set(-0.4,0.1,-2.9); }
       if(building) g.add(building);
-      const chain=chainProp(giant?1.15:1.0,giant); chain.position.set(0.35,0.12,-0.35); g.add(chain);
+      const chain=chainProp(giant?1.0:0.92,giant); chain.position.set(0.35,0.12,-0.75); g.add(chain);
       const dancer=chainFigure(giant?1.35:1.20); dancer.position.set(-1.95,0.12,-0.30); g.add(dancer);
       const dancer2=chainFigure(0.85,'#e8762b','#159a8c'); dancer2.position.set(-0.75,0.12,0.85); dancer2.rotation.y=0.3; g.add(dancer2);
       const dancer3=chainFigure(0.75,'#159a8c','#e2453c'); dancer3.position.set(2.35,0.12,0.55); dancer3.rotation.y=-0.3; g.add(dancer3);
@@ -1031,11 +1031,11 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         const leap=0.45+0.55*k;
         if(cl.userData.chain){ const ch=cl.userData.chain;
           ch.userData.tiles.forEach((t,i)=>{ const tk=smoothK(Math.max(0,Math.min(1,k*1.55-i*0.11)));
-            t.rotation.x=tk*1.08; t.position.y=Math.sin(tk*Math.PI)*0.05; });
+            t.rotation.x=tk*0.52; t.position.y=Math.sin(tk*Math.PI)*0.05; });
           ch.rotation.y=Math.sin(f*0.03+phase)*0.05; }
         if(cl.userData.parcel){ const px=-1.15+k*3.1;
           cl.userData.parcel.position.x=px;
-          cl.userData.parcel.position.y=0.12+Math.abs(Math.sin(k*Math.PI*6))*0.42*k;
+          cl.userData.parcel.position.y=0.12+Math.abs(Math.sin(k*Math.PI*6))*0.30*k;
           cl.userData.parcel.rotation.z=Math.sin(k*Math.PI*6)*0.14*k; }
         if(cl.userData.dancer){ cl.userData.dancer.scale.setScalar((cl.userData.giant?1.35:1.20)*leap);
           cl.userData.dancer.position.y=0.12+Math.abs(Math.sin(f*0.16+phase))*0.22*k;
