@@ -1,0 +1,32 @@
+name: Probe stills newspaper-headline-comes-true
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: newspaper-headline-comes-true
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: newspaper-headline-comes-true
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,42,128,210,289,367,446,524,603,682,760,839,917,996,1075,1153,1232,1310,1389,1468,1546,1625,1703,1782,1861,1939,2018,2096,2175,2257,2343,2426,2504,2583,2662,2744,2826,94,180,258,337,416,494,573"
+          timeout 900 node render.mjs seq "0-2"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: newspaper-headline-comes-true-stills
+          path: |
+            newspaper-headline-comes-true/stills
+            newspaper-headline-comes-true/seq
+          retention-days: 3
