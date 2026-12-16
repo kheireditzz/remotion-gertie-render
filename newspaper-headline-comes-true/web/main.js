@@ -1005,7 +1005,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const mini=new THREE.Group(); mini.position.set(-0.32,1.78,0.42); mini.rotation.z=-0.08; g.add(mini);
       add(box(1.05,0.62,0.05),pbr({color:'#fdf6e0',roughness:0.88}),0,0,0,mini,{cast:false});
       sign(mini,['SPOON','DANCES!'],0.92,0.48,0,0.02,0.04,{bg:'#fdf6e0',fg:'#c81e24',border:null});
-      const spoon=spoonProp(0.85); spoon.position.set(0.85,0.55,0.55); spoon.rotation.y=-0.2; g.add(spoon);
+      const spoon=spoonProp(1.05); spoon.position.set(1.0,0.55,0.80); spoon.rotation.y=-0.2; g.add(spoon);
       g.userData.mini=mini; g.userData.spoon=spoon; g.scale.setScalar(scale); return g;
     }
     function houseProp(scale=1,wall='#f4e3c2',roof='#c0453e'){
@@ -1034,18 +1034,18 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         reg(houseProp(1.14,'#dcecf9','#24365e'),-0.9,-4.1,-0.05,1.8),
         reg(houseProp(1.06,'#fde8d8','#e8762b'),1.9,-3.9,0.07,1.7),
         reg(houseProp(0.92,'#e2f2dc','#2e7d42'),4.5,-3.5,-0.12,1.5)];
-      const bigNews=reg(newsProp(1.0,['CART','FLIES!']),2.35,-0.55,-0.30,1.0,0.15);
+      const bigNews=reg(newsProp(0.95,['CART','FLIES!']),2.0,-0.85,-0.30,1.0,0.15);
       const sideNews=reg(newsProp(0.9,['NEWS','TRUE!']),-2.5,-0.85,0.35,0.9,0.15);
-      const giantNews=reg(newsProp(1.45,['NIGHT','MARKET!'],true),-2.45,-0.55,0.18,1.4,0.55);
+      const giantNews=reg(newsProp(1.25,['NIGHT','MARKET!'],true),-1.85,-0.95,0.18,1.4,0.95);
       const board=reg(boardProp(0.95),-2.15,-1.15,0.28,1.0);
       const desk=reg(deskProp(0.95),-1.85,-1.35,0.25,1.6);
       const school=reg(schoolProp(0.70),-1.85,-1.95,0.18,1.6);
       const hall=reg(townHallProp(0.72),0.25,-2.15,0.02,3.0);
       const nightMkt=reg(nightMarketProp(0.95),1.05,0.75,-0.12,2.2);
-      const cartFly=reg(cartProp(0.82),2.15,0.85,-0.45,1.2,1.05);
+      const cartFly=reg(cartProp(0.75),0.95,-1.25,-0.30,1.2,1.65);
       const cartSchool=reg(cartProp(0.85),1.35,0.75,-0.15,1.2,0.35);
       const pocket=reg(pocketProp(0.72),1.15,0.80,-0.22,0.9);
-      const pocketBig=reg(pocketProp(0.68),0.35,1.15,-0.15,0.9);
+      const pocketBig=reg(pocketProp(0.68),0.05,1.15,-0.15,0.9);
       const lamp=reg((()=>{ const t=new THREE.Group();
         add(cyl(0.05,0.07,2.5,10),pbr({color:'#2b2f3d',roughness:0.5,metalness:0.6}),0,1.25,0,t);
         add(sph(0.20,16,12),pbr({color:'#ffe9b8',roughness:0.4,emissive:'#ffca3e',emissiveIntensity:0.9}),0,2.65,0,t,{cast:false});
@@ -1112,7 +1112,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         lamp.visible=!homeOn;
         newsAnim(f,bigNews,off*0.7); newsAnim(f,sideNews,off*0.7+1.4); newsAnim(f,giantNews,off*0.4);
         if(desk.visible) newsAnim(f,desk.userData.news,off+0.5);
-        cartAnim(f,cartFly,1.05,off); cartAnim(f,cartSchool,0.35,off+2);
+        cartAnim(f,cartFly,1.65,off); cartAnim(f,cartSchool,0.35,off+2);
         if(pocket.visible) spoonAnim(f,pocket.userData.spoon,off+0.6);
         if(pocketBig.visible) spoonAnim(f,pocketBig.userData.spoon,off+0.3);
         if(school.visible) school.userData.flag.rotation.y=Math.sin(f*0.09+off)*0.3;
