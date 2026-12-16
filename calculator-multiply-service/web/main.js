@@ -914,7 +914,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       // buku ledger terbuka (ref accountant-desk.jpg): dua halaman garis merah/biru
       for(const s of [-1,1]){ const pg=add(box(0.78,0.05,0.95),pbr({color:'#fdf6e3',roughness:0.85}),s*0.40,1.02,0.05,g,{cast:false});
         pg.rotation.z=-s*0.06;
-        for(let i=0;i<5;i++) add(box(0.62,0.015,0.03),pbr({color:i%2?'#c0453e':'#2e5aa8',roughness:0.7}),s*0.40,1.06,-0.30+i*0.17,0,g,{cast:false}); }
+        for(let i=0;i<5;i++) add(box(0.62,0.015,0.03),pbr({color:i%2?'#c0453e':'#2e5aa8',roughness:0.7}),s*0.40,1.06,-0.30+i*0.17,g,{cast:false}); }
       const calc=calculatorProp(0.52); calc.position.set(1.55,0.95,0.25); calc.rotation.y=-0.35; g.add(calc);
       const coins=new THREE.Group(); coins.position.set(-1.45,0.98,0.25); g.add(coins);
       for(let i=0;i<5;i++){ const c=add(cyl(0.20,0.20,0.06,20),pbr({color:'#f2b705',roughness:0.3,metalness:0.85,envMapIntensity:1.2}),0,i*0.07,0,coins,{cast:false}); }
