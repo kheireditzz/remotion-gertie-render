@@ -974,7 +974,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       if(mode==='depot'){ building=facadeTree(0.82,'market','TREE SHADE CO.'); building.position.set(0.65,0.1,-2.7); }
       if(building) g.add(building);
       const yard=shadeYardProp(giant?0.66:0.92); yard.position.set(mode==='school'?1.15:1.85,0.14,giant?0.15:0.55); yard.rotation.y=-0.12; g.add(yard);
-      const bigTree=walkingTree(giant?0.95:0.82,giant);
+      const bigTree=walkingTree(giant?0.72:0.82,giant);
       bigTree.position.set(-0.55,0.20,0.35); bigTree.rotation.y=0.10; g.add(bigTree);
       // pemeluk di samping batang, lengan melingkar kontak batang, ikut berjalan
       const hugger=groundFigure(giant?1.05:0.92,giant?'#24365e':'#2e7d32',giant?'#ffd94e':'#e8762b',true);
@@ -990,11 +990,11 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       g.userData.dancer=dancer; g.userData.dancer2=dancer2; g.userData.dancer3=dancer3; g.userData.giant=giant; g.userData.mode=mode;
       g.scale.setScalar(scale); return g; }
     function treeHeldProp(scale=1){ const g=new THREE.Group();
-      const tr=walkingTree(0.42); tr.position.set(0.05,-0.95,0.02); tr.rotation.set(-0.05,0.25,-0.04); g.add(tr);
+      const tr=walkingTree(0.30); tr.position.set(0.18,-1.28,0.02); tr.rotation.set(-0.05,0.25,-0.04); g.add(tr);
       const skin=pbr({color:'#ffffff',roughness:0.55,envMapIntensity:0.7});
-      add(sph(0.16,16,12),skin,-0.42,-0.55,0.28,g).scale.set(0.95,1.15,0.82);
-      for(let i=0;i<4;i++){ const fg=add(cyl(0.048,0.056,0.26,10),skin,-0.52+i*0.10,-0.44,0.40,g,{cast:false}); fg.rotation.z=0.95; fg.rotation.x=-0.35; }
-      const thumb=add(cyl(0.055,0.063,0.26,10),skin,-0.18,-0.40,0.40,g,{cast:false}); thumb.rotation.z=-0.85;
+      add(sph(0.13,16,12),skin,-0.28,-0.82,0.28,g).scale.set(0.95,1.15,0.82);
+      for(let i=0;i<4;i++){ const fg=add(cyl(0.038,0.044,0.17,10),skin,-0.36+i*0.08,-0.74,0.38,g,{cast:false}); fg.rotation.z=0.95; fg.rotation.x=-0.35; }
+      const thumb=add(cyl(0.044,0.05,0.17,10),skin,-0.08,-0.72,0.38,g,{cast:false}); thumb.rotation.z=-0.85;
       g.userData.tree=tr; g.scale.setScalar(scale); return g; }
     function spoonHeldProp(scale=1){ const g=new THREE.Group();
       const sp=spoonProp(0.95); sp.position.set(0.05,-0.15,0.02); sp.rotation.z=-0.15; g.add(sp);
