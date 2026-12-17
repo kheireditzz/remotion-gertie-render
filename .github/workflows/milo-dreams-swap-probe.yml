@@ -1,0 +1,32 @@
+name: Probe stills milo-dreams-swap
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: milo-dreams-swap
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: milo-dreams-swap
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,42,124,202,285,367,446,524,603,682,760,839,917,996,1075,1153,1232,1310,1389,1468,1546,1625,1703,1782,1861,1939,2018,2096,2179,2261,2340,2418,2497,2575,2654,2736,2819,94,172,251,337,416,494,573"
+          timeout 900 node render.mjs seq "0-2"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: milo-dreams-swap-stills
+          path: |
+            milo-dreams-swap/stills
+            milo-dreams-swap/seq
+          retention-days: 3
