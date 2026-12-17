@@ -970,6 +970,17 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const smile=add(new THREE.TorusGeometry(0.10,0.022,8,18,Math.PI),pbr({color:'#24222a',roughness:0.4}),0,1.40,0.29,g,{cast:false});
       smile.rotation.z=Math.PI;
       g.scale.setScalar(s); return g; }
+    function telescopeProp(s=1,giant=false){ const g=new THREE.Group();
+      const tube=new THREE.Group(); tube.position.set(0.30,0,0.05); g.add(tube);
+      const trail=flowerTrail(giant?1.0:0.9,9); trail.position.set(0.55,0,-0.55); tube.add(trail);
+      const barrow=wheelbarrow3D(giant?1.30:1.0,giant?'#c81e24':'#2e7d42');
+      barrow.position.set(-0.30,giant?0.55:0.30,0.45); barrow.rotation.y=-0.45; tube.add(barrow);
+      const customer=gardenerPerson(1.0,'#dcecf9'); customer.position.set(1.55,0,0.75); customer.rotation.y=-0.35; tube.add(customer);
+      const lens=customer; const foam=[];
+      const op=gardenerPerson(1.0,'#43a047'); op.position.set(-1.55,0,0.70); op.rotation.y=0.55; g.add(op);
+      g.userData.tube=tube; g.userData.lens=lens; g.userData.op=op; g.userData.foam=foam;
+      g.userData.phase=ALLTELES.length*1.37;
+      ALLTELES.push(g); g.scale.setScalar(s); return g; }
     function teleTag(s=1,lines=['GREW','FLOWERS!'],mode='market'){ const g=new THREE.Group();
       const disc=tomorrowProp(0.82,lines,mode); disc.position.set(0.25,0,0); g.add(disc);
       const mini=telescopeProp(0.42); mini.position.set(-0.95,0,0.35); mini.rotation.y=0.85; g.add(mini);
