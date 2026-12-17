@@ -1,0 +1,32 @@
+name: Probe stills egg-dragon-helper
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: egg-dragon-helper
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: egg-dragon-helper
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,38,116,195,283,372,450,529,607,686,765,843,922,1000,1079,1158,1236,1315,1393,1472,1551,1629,1708,1786,1865,1944,2022,2101,2179,2258,2340,2423,2501,2580,2659,2737,2816,86,165,243,341,420,499,577"
+          timeout 900 node render.mjs seq "0-2"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: egg-dragon-helper-stills
+          path: |
+            egg-dragon-helper/stills
+            egg-dragon-helper/seq
+          retention-days: 3
