@@ -1131,12 +1131,12 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       g.userData.dancer=dancer; g.userData.dancer2=dancer2; g.userData.dancer3=dancer3; g.userData.giant=giant; g.userData.mode=mode;
       g.scale.setScalar(scale); return g; }
     function butterflyHeldProp(scale=1){ const g=new THREE.Group();
-      const dz=telescopeProp(0.62); dz.position.set(-0.15,-1.15,0.02); dz.rotation.y=0.85; g.add(dz);
-      const tag=teleTag(0.40,['LIES','FLUTTER!']); tag.position.set(0.95,-0.35,0.05); g.add(tag);
+      const bf=butterfly3D(0.92,'#ffd94e'); bf.position.set(0.08,-0.72,0.08); bf.rotation.y=-0.25; g.add(bf);
+      const card=truthCard(0.55); card.position.set(-0.55,-0.95,0.02); card.rotation.y=0.3; g.add(card);
       const skin=pbr({color:'#ffffff',roughness:0.55,envMapIntensity:0.7});
       const mitten=add(sph(0.15,16,12),skin,-0.10,-0.62,0.26,g); mitten.scale.set(1.05,0.85,0.9);
       const thumb=add(sph(0.075,12,10),skin,0.05,-0.50,0.34,g,{cast:false}); thumb.scale.set(0.8,1.2,0.8);
-      g.userData.dz=dz; g.userData.tag=tag; g.scale.setScalar(scale); return g; }
+      g.scale.setScalar(scale); return g; }
     function spoonHeldProp(scale=1){ const g=new THREE.Group();
       const sp=spoonProp(0.95); sp.position.set(0.05,-0.15,0.02); sp.rotation.z=-0.15; g.add(sp);
       const skin=pbr({color:'#ffffff',roughness:0.55,envMapIntensity:0.7});
