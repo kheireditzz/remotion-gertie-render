@@ -16,6 +16,9 @@ export const LIGHTS = {
   day:    { az: 135, el: 48, sky: '#c4d6f2', ground: '#8a8262', hemi: 0.98, sun: '#fff1dc', sunI: 2.2, fog: '#cadcf0', fogNear: 55, fogFar: 420, skyTop: '#3f80d4', skyHor: '#c3daf2', sat: 1.1, vig: 0.27, shadowExt: 15, rimI: 1.15, bounceI: 0.4 },
   golden: { az: 25, el: 20, sky: '#b8a8d8', ground: '#7a5c48', hemi: 0.92, sun: '#ffb46c', sunI: 2.45, fog: '#f0c49c', fogNear: 50, fogFar: 400, skyTop: '#6f7fc0', skyHor: '#ffc98e', sunDisc: '#fff0c8', sunSize: 0.0035, sat: 1.12, vig: 0.3, shadowExt: 15, rimI: 1.25, bounceI: 0.45 },
   indoor: { az: 120, el: 55, sky: '#ffe6c4', ground: '#8a6a4e', hemi: 1.02, sun: '#ffe2b8', sunI: 1.95, fog: '#e8d8bc', fogNear: 30, fogFar: 220, skyTop: '#8a6a4e', skyHor: '#e8d0a8', sat: 1.08, vig: 0.32, shadowExt: 11, rimI: 0.95, bounceI: 0.55 },
+  // REPAIR 452 (17Des): samakan exposure asal-tujuan transisi tiny->soup 28,82dtk (jump fps2 40,3)
+  goldenBright: { az: 25, el: 20, sky: '#cbb8e0', ground: '#8a6a52', hemi: 1.08, sun: '#ffb46c', sunI: 2.75, fog: '#f5d2a8', fogNear: 50, fogFar: 400, skyTop: '#7d8cc8', skyHor: '#ffd9a0', sunDisc: '#fff0c8', sunSize: 0.0035, sat: 1.12, vig: 0.26, shadowExt: 15, rimI: 1.25, bounceI: 0.5 },
+  indoorWarm: { az: 120, el: 55, sky: '#f0d9b8', ground: '#8a6a4e', hemi: 0.86, sun: '#ffe2b8', sunI: 1.55, fog: '#dfc9a4', fogNear: 30, fogFar: 220, skyTop: '#7a5c40', skyHor: '#dcbf94', sat: 1.08, vig: 0.34, shadowExt: 11, rimI: 0.95, bounceI: 0.45 },
   clinic: { az: 120, el: 55, sky: '#e8f4ff', ground: '#9ab8c8', hemi: 0.8, sun: '#ffffff', sunI: 1.5, fog: '#dceef8', fogNear: 30, fogFar: 220, skyTop: '#7ab8d8', skyHor: '#e8f4fa', sat: 1.08, vig: 0.26, shadowExt: 11, rimI: 1.0, bounceI: 0.5 },
   night:  { az: 200, el: 38, sky: '#5a6aa8', ground: '#3c3450', hemi: 1.08, sun: '#b8c8ff', sunI: 1.85, fog: '#3a4470', fogNear: 35, fogFar: 300, skyTop: '#1c2450', skyHor: '#5a5a94', sat: 1.14, vig: 0.3, shadowExt: 14, rimI: 1.3, rim: '#ff9ad5', bounceI: 0.35, bounce: '#ff8a5c' },
 };
@@ -23,11 +26,18 @@ const _hexLerp = (a, b, t) => { const pa = parseInt(a.slice(1), 16), pb = parseI
   const ch = (sh) => Math.round(((pa >> sh) & 255) + (((pb >> sh) & 255) - ((pa >> sh) & 255)) * t);
   return '#' + [16, 8, 0].map((sh) => ch(sh).toString(16).padStart(2, '0')).join(''); };
 export const lightFor = (S, f = 99999) => { const cur = { ...LIGHTS[S.light] };
-  const i = SHOTS.indexOf(S); if (i <= 0 || f - S.a >= 16) return cur;
-  const prev = LIGHTS[SHOTS[i - 1].light], t = smooth((f - S.a + 1) / 16), out = { ...cur };
-  for (const k of Object.keys(cur)) { if (typeof cur[k] === 'number' && typeof prev[k] === 'number') out[k] = lerp(prev[k], cur[k], t);
-    else if (typeof cur[k] === 'string' && cur[k][0] === '#' && prev[k] && prev[k][0] === '#') out[k] = _hexLerp(prev[k], cur[k], t); }
-  return out; };
+  const i = SHOTS.indexOf(S);
+  const blendTo = (from, to, t) => { const out = { ...to };
+    for (const k of Object.keys(to)) { if (typeof to[k] === 'number' && typeof from[k] === 'number') out[k] = lerp(from[k], to[k], t);
+      else if (typeof to[k] === 'string' && to[k][0] === '#' && from[k] && from[k][0] === '#') out[k] = _hexLerp(from[k], to[k], t); }
+    return out; };
+  // REPAIR 452: pra-blend exposure di akhir tiny menuju indoorWarm (kontinu lintas cut, bukan tambal)
+  if (S.id === 'tiny' && f > S.b - 36) return blendTo(cur, LIGHTS.indoorWarm, smooth((f - (S.b - 36)) / 38) * 0.5);
+  if (i <= 0) return cur;
+  const frames = S.id === 'soup' ? 60 : 16; // soup: blend 2 dtk dari titik tengah pra-blend tiny
+  if (f - S.a >= frames) return cur;
+  const prev = LIGHTS[SHOTS[i - 1].light], t0 = S.id === 'soup' ? 0.5 : 0;
+  return blendTo(prev, cur, t0 + (1 - t0) * smooth((f - S.a + 1) / frames)); };
 const SH = (id, a, b, set, light, focus, cam, extra = {}) => ({ id, a: Math.round(a * FPS), b: Math.round(b * FPS) - 1, set, light, focus, cam, ...extra });
 export const SHOTS = [
   SH('hook',0.00,2.55,'street','day',[0,1.3,0.8],{r:[4.35,3.95],ang:[-15,7],h:[1.65,1.5],fov:[42,41]},{dof:8}),
@@ -40,8 +50,8 @@ export const SHOTS = [
   SH('hats',18.34,20.89,'street','day',[0,1.4,0.3],{r:[9.6,8.4],ang:[-26,14],h:[3.0,2.3],fov:[47,45]},{dof:3}),
   SH('market2',20.96,23.51,'market','day',[0.3,1.4,0],{r:[4.6,3.8],ang:[18,-6],h:[1.7,1.85],fov:[43,40]},{dof:8}),
   SH('milo',23.58,26.13,'street','golden',[-0.2,1.35,0.5],{r:[4.8,4.0],ang:[-14,9],h:[1.6,1.8],fov:[43,41]},{dof:7}),
-  SH('tiny',26.20,28.75,'street','golden',[-0.2,1.5,0.5],{r:[3.3,2.75],ang:[12,-5],h:[1.7,1.62],fov:[44,37]},{dof:10}),
-  SH('soup',28.82,31.37,'home','indoor',[0,1.3,0],{r:[5.8,4.9],ang:[-18,8],h:[1.95,1.7],fov:[44,42]},{dof:6}),
+  SH('tiny',26.20,28.75,'street','goldenBright',[-0.2,1.5,0.5],{r:[3.3,2.75],ang:[12,-5],h:[1.7,1.62],fov:[44,37]},{dof:10}),
+  SH('soup',28.82,31.37,'home','indoorWarm',[0,1.3,0],{r:[5.8,4.9],ang:[-18,8],h:[1.95,1.7],fov:[44,42]},{dof:6}),
   SH('library',31.44,33.99,'street','day',[0,1.4,0.2],{r:[6.6,5.6],ang:[-20,10],h:[2.2,1.8],fov:[45,43]},{dof:5}),
   SH('library2',34.06,36.61,'street','day',[0.1,1.4,0.5],{r:[5.0,4.2],ang:[18,-9],h:[1.8,1.65],fov:[43,41]},{dof:7}),
   SH('office',36.68,39.23,'office','indoor',[0,1.35,-0.3],{r:[6.4,5.4],ang:[-18,9],h:[2.1,1.75],fov:[45,43]},{dof:5}),
@@ -81,7 +91,7 @@ function camRaw(S, f) {
 }
 export const camAt = (f) => {
   const S = shotAt(f), i = SHOTS.indexOf(S), c = camRaw(S, f);
-  const TRANS = 16; // QA perketat 15Des: whip-orbit pelan di tempat set baru, tanpa terbang ruang kosong/nembus dinding
+  const TRANS = S.id === 'soup' ? 30 : 16; // QA perketat 15Des: whip-orbit pelan di tempat set baru, tanpa terbang ruang kosong/nembus dinding; soup 30f koridor anti void/wall + luma naik bertahap (repair 452)
   if (i > 0 && f - S.a < TRANS) {
     const prev = SHOTS[i - 1], p = camRaw(prev, prev.b), pF = focusOf(prev), F = focusOf(S), t = smooth((f - S.a + 1) / TRANS);
     const relPrev = p.pos.map((v, j) => v - pF[j]), relCur = c.pos.map((v, j) => v - F[j]);
