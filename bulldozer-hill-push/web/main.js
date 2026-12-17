@@ -848,8 +848,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const grass=pbr({color:'#5da84e',roughness:0.95,envMapIntensity:0.45});
       const grass2=pbr({color:'#7ec850',roughness:0.95});
       const dirt=pbr({color:'#8a6a44',roughness:1});
-      const mound=add(sph(1.05,28,18),grass,0,0.02,0,g); mound.scale.set(1.25,0.72,1.0);
-      const top=add(sph(0.72,24,16),grass2,-0.12,0.42,-0.05,g,{cast:false}); top.scale.set(1.15,0.62,0.9);
+      const mound=add(new THREE.SphereGeometry(1.05,28,18,0,Math.PI*2,0,Math.PI/2),grass,0,0.10,0,g); mound.scale.set(1.25,0.72,1.0);
+      const top=add(new THREE.SphereGeometry(0.72,24,16,0,Math.PI*2,0,Math.PI/2),grass2,-0.12,0.48,-0.05,g,{cast:false}); top.scale.set(1.15,0.62,0.9);
       const skirt=add(cyl(1.32,1.45,0.16,28),dirt,0,0.05,0,g,{cast:false}); skirt.scale.z=0.82;
       // rumput berbilah + bunga di bukit (ref green-hill)
       const cols=['#ffd94e','#ff8fb2','#ffffff','#e2453c'];
@@ -869,7 +869,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const yellow2=pbr({color:'#d98e04',roughness:0.5,metalness:0.25});
       const dark=pbr({color:'#24272e',roughness:0.6,metalness:0.4});
       const steel=pbr({color:'#4a5058',roughness:0.45,metalness:0.65,envMapIntensity:0.9});
-      const glass=pbr({color:'#9fd4e8',roughness:0.12,metalness:0.1,envMapIntensity:1.4,emissive:'#bfe8ff',emissiveIntensity:0.25});
+      const glass=pbr({color:'#9fd4e8',roughness:0.12,metalness:0.1,envMapIntensity:1.4,emissive:'#bfe8ff',emissiveIntensity:0.25,transparent:true,opacity:0.55});
       // track baja dua sisi: rangka memanjang + roda jalan + tapak
       const wheels=[];
       for(const sd of [-1,1]){
