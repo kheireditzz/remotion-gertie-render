@@ -22,11 +22,23 @@ export const LIGHTS = {
 const _hexLerp = (a, b, t) => { const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16);
   const ch = (sh) => Math.round(((pa >> sh) & 255) + (((pb >> sh) & 255) - ((pa >> sh) & 255)) * t);
   return '#' + [16, 8, 0].map((sh) => ch(sh).toString(16).padStart(2, '0')).join(''); };
+// Repair luma jump wings->fly (83,5->84,0 dtk, 133->87): blend light+exposure
+// DIPERPANJANG 16->40 frame dan dipusatkan di batas shot (20 sebelum + 20 sesudah),
+// plus target exposure per shot (wings 0,88 / fly 1,15) supaya luma dua shot
+// bertetangga itu setara (~110) tanpa menggelapkan keseluruhan video.
 export const lightFor = (S, f = 99999) => { const cur = { ...LIGHTS[S.light] };
-  const i = SHOTS.indexOf(S); if (i <= 0 || f - S.a >= 16) return cur;
-  const prev = LIGHTS[SHOTS[i - 1].light], t = smooth((f - S.a + 1) / 16), out = { ...cur };
-  for (const k of Object.keys(cur)) { if (typeof cur[k] === 'number' && typeof prev[k] === 'number') out[k] = lerp(prev[k], cur[k], t);
-    else if (typeof cur[k] === 'string' && cur[k][0] === '#' && prev[k] && prev[k][0] === '#') out[k] = _hexLerp(prev[k], cur[k], t); }
+  const i = SHOTS.indexOf(S), BLEND = 40;
+  if (f > 90000) { cur.exp = S.exp || 1; return cur; }
+  let from = cur, to = cur, t = 1, expFrom = S.exp || 1, expTo = expFrom;
+  if (i > 0 && f - S.a < BLEND / 2) { from = LIGHTS[SHOTS[i - 1].light]; to = cur;
+    t = smooth((f - S.a + BLEND / 2) / BLEND); expFrom = SHOTS[i - 1].exp || 1; }
+  else if (i < SHOTS.length - 1 && S.b - f < BLEND / 2) { from = cur; to = LIGHTS[SHOTS[i + 1].light];
+    t = smooth((f - (S.b - BLEND / 2)) / BLEND); expTo = SHOTS[i + 1].exp || 1; }
+  else { cur.exp = expFrom; return cur; }
+  const out = { ...to };
+  for (const k of Object.keys(to)) { if (typeof to[k] === 'number' && typeof from[k] === 'number') out[k] = lerp(from[k], to[k], t);
+    else if (typeof to[k] === 'string' && to[k][0] === '#' && from[k] && from[k][0] === '#') out[k] = _hexLerp(from[k], to[k], t); }
+  out.exp = lerp(expFrom, expTo, t);
   return out; };
 const SH = (id, a, b, set, light, focus, cam, extra = {}) => ({ id, a: Math.round(a * FPS), b: Math.round(b * FPS) - 1, set, light, focus, cam, ...extra });
 export const SHOTS = [
@@ -61,8 +73,8 @@ export const SHOTS = [
   SH('lonely',73.36,75.91,'mansion','golden',[0,1.35,0.4],{r:[8.6,7.4],ang:[20,-12],h:[2.8,2.1],fov:[46,44]},{dof:4}),
   SH('lonely2',75.98,78.53,'clinic','day',[0,1.4,0],{r:[5.4,4.6],ang:[-16,8],h:[1.9,1.7],fov:[44,42]},{dof:6}),
   SH('fine',78.60,81.15,'clinic','day',[-0.3,1.5,0.3],{r:[3.6,3.0],ang:[10,-4],h:[1.68,1.62],fov:[42,38]},{dof:10}),
-  SH('wings',81.22,83.77,'clinic','day',[0,2.3,0],{r:[6.8,8.6],ang:[-18,10],h:[2.2,4.0],fov:[44,47],roll:[0,3]},{dof:5}),
-  SH('fly',83.84,86.39,'home','golden',[0,1.5,0],{r:[5.2,4.4],ang:[-24,16],h:[2.2,1.9],fov:[46,48]},{dof:3}),
+  SH('wings',81.22,83.77,'clinic','day',[0,2.3,0],{r:[6.8,8.6],ang:[-18,10],h:[2.2,4.0],fov:[44,47],roll:[0,3]},{dof:5,exp:0.88}),
+  SH('fly',83.84,86.39,'home','golden',[0,1.5,0],{r:[5.2,4.4],ang:[-24,16],h:[2.2,1.9],fov:[46,48]},{dof:3,exp:1.15}),
   SH('laugh',86.46,89.01,'home','day',[0,1.5,0],{r:[5.0,4.3],ang:[18,-10],h:[2.1,1.9],fov:[45,42]},{dof:5}),
   SH('callback',89.08,91.63,'street','golden',[0,2.2,0.6],{r:[6.2,4.6],ang:[-14,8],h:[3.4,2.2],fov:[45,42]},{dof:6}),
   SH('cta',91.70,94.25,'street','golden',[0,1.45,0.7],{r:[4.4,3.7],ang:[12,-9],h:[1.9,1.65],fov:[43,41]},{dof:8}),
