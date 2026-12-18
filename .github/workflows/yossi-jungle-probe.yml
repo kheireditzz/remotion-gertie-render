@@ -15,7 +15,7 @@ jobs:
         run: |
           npm init -y >/dev/null 2>&1 || true
           npm install --no-audit --no-fund playwright-core@1.49.1
-      - name: Probe repair luma: still tiap 15 frame (sampel fps2) + seq hook
+      - name: Probe repair luma still tiap 15 frame (sampel fps2) + seq hook
         working-directory: yossi-jungle
         run: |
           export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
