@@ -878,13 +878,13 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       for(const sd of [-1,1]){ const leaf=add(sph(0.16,14,10),pbr({color:'#43a047',roughness:0.8}),sd*0.16,h*0.42,0.02,g,{cast:false});
         leaf.scale.set(1.25,0.38,0.55); leaf.rotation.z=sd*-0.55; }
       const pm=pbr({color:petal,roughness:0.55,emissive:petal,emissiveIntensity:0.12});
-      for(let ring=0;ring<2;ring++){ const n=ring?6:8, rr=ring?0.13:0.24, ps=ring?0.13:0.19;
+      for(let ring=0;ring<2;ring++){ const n=ring?5:7, rr=ring?0.13:0.24, ps=ring?0.13:0.19;
         for(let i=0;i<n;i++){ const a=i/n*Math.PI*2+ring*0.4;
           const p=add(sph(ps,14,10),pm,Math.cos(a)*rr,h+ring*0.07,Math.sin(a)*rr,g,{cast:false});
           p.scale.set(1.15,0.42,0.8); p.rotation.y=-a; p.rotation.z=Math.cos(a)*0.35; } }
       const c=add(sph(0.14,16,12),pbr({color:center,roughness:0.6,emissive:'#ffca3e',emissiveIntensity:0.35}),0,h+0.08,0,g,{cast:false});
       c.scale.set(1,0.72,1);
-      for(let i=0;i<7;i++){ const a=i/7*Math.PI*2;
+      for(let i=0;i<0;i++){ const a=i/7*Math.PI*2;
         add(sph(0.028,8,6),pbr({color:'#8a5f33',roughness:0.8}),Math.cos(a)*0.08,h+0.17,Math.sin(a)*0.08,g,{cast:false}); }
       g.scale.setScalar(s); return g; }
     function flowerBed(s=1,n=9,spread=1.15){ const g=new THREE.Group();
@@ -977,7 +977,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       for(let i=0;i<4;i++) add(box(0.22,0.30,0.04),pbr({color:'#bfe0f2',roughness:0.25,envMapIntensity:1.1}),-0.52+i*0.35,0.58,0.44,g,{cast:false});
       add(box(0.30,0.55,0.05),pbr({color:'#e2453c',roughness:0.6}),0,0.35,0.44,g,{cast:false});
       sign(g,['SCHOOL'],0.85,0.24,0,1.28,0.30,{bg:'#fdfaf2',fg:'#2e6ad6',border:'#ffd94e'});
-      const bed=flowerBed(0.72,7,0.85); bed.position.set(0,0,0.72); g.add(bed);
+      const bed=flowerBed(0.72,5,0.85); bed.position.set(0,0,0.72); g.add(bed);
       g.scale.setScalar(s); return g; }
     function festival3D(s=1){ const g=new THREE.Group();
       // jalan festival: lapak, bunting, warga tertawa, petak bunga
@@ -986,7 +986,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const st2=stall3D(0.78,'#2e6ad6'); st2.position.set(0.95,0.18,-0.40); st2.rotation.y=-0.3; g.add(st2);
       const bunt=bunting3D(0.95); bunt.position.set(0,0.35,0.45); g.add(bunt);
       const sw=crowdLaugh(0.72,6,0.95); sw.position.set(0,0.18,0.55); g.add(sw);
-      const bed=flowerBed(0.85,9,1.15); bed.position.set(0,0.18,0.95); g.add(bed);
+      const bed=flowerBed(0.85,7,1.15); bed.position.set(0,0.18,0.95); g.add(bed);
       g.scale.setScalar(s); return g; }
     function flowerCard(s=1,col='#fdfaf2'){ const g=new THREE.Group();
       // papan taman LILA: kartu putih, bunga mekar, tulisan LAUGH
@@ -1003,13 +1003,13 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       for(let i=0;i<5;i++) add(box(0.5,0.03,0.12),pbr({color:'#fdf6e0',roughness:0.9}),-1.2+i*0.6,0.21,0.35,g,{cast:false});
       const stall=stall3D(0.88,'#e2453c'); stall.position.set(-0.92,0.20,-0.28); stall.rotation.y=0.30; g.add(stall);
       const sch=school3D(0.80); sch.position.set(0.88,0.20,-0.32); sch.rotation.y=-0.28; g.add(sch);
-      const bed=flowerBed(0.95,10,1.25); bed.position.set(0,0.20,0.62); g.add(bed);
+      const bed=flowerBed(0.95,7,1.25); bed.position.set(0,0.20,0.62); g.add(bed);
       const crowd=crowdLaugh(0.85,7,0.95); crowd.position.set(-0.15,0.20,0.42); g.add(crowd);
       const bunt=bunting3D(0.9); bunt.position.set(0,0.30,-0.65); g.add(bunt);
       g.scale.setScalar(s); return g; }
     function pocketUnit(s=1,col='#e2453c'){ const g=new THREE.Group();
       // petak bunga + bunga raksasa mini + papan LILA foreground
-      const bed=flowerBed(0.85,8,0.95); bed.position.set(-0.25,0,0.10); g.add(bed);
+      const bed=flowerBed(0.85,6,0.95); bed.position.set(-0.25,0,0.10); g.add(bed);
       const big=flower3D(1.25,'#ff8fb3','#ffd94e',1.05); big.position.set(0.62,0,-0.12); g.add(big);
       const card=flowerCard(0.62); card.position.set(-1.02,0.02,0.38); card.rotation.y=0.3; g.add(card);
       const can=wateringCan(0.72); can.position.set(0.18,0,0.55); can.rotation.y=-0.4; g.add(can);
