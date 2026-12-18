@@ -282,7 +282,7 @@ function kiplingHouse(g, x, z, s = 1) { // putih 2 lantai, trim merah, stoop mer
   add(sph(0.055, 10, 8), M.brass, 0.48, 1.5, 2.73, h, { cast: false });
   for (let i = 0; i < 3; i++) add(box(1.7 - i * 0.18, 0.17, 0.42), M.red, 0.15, 0.42 - i * 0.17, 3.0 + i * 0.3, h); // stoop merah
   for (const sx of [-1, 1]) { const rail = add(cyl(0.03, 0.03, 1.15, 8), M.iron, 0.15 + sx * 0.8, 0.75, 3.25, h); rail.rotation.x = 0.5; }
-  sign(h, ['TODAY'], 0.62, 0.34, 1.15, 2.85, 2.68, { bg: '#24222a', fg: '#ffffff', border: '#ffffff' });
+  sign(h, ['HILO'], 0.62, 0.34, 1.15, 2.85, 2.68, { bg: '#24222a', fg: '#ffffff', border: '#ffffff' });
   return h; }
 function colemanStove(g, x, y, z, ry = 0) { // suitcase hijau, lid terbuka, tangki merah (ref 04)
   const s = grp(g, x, y, z, ry); const green = pbr({ color: '#1e6a3e', roughness: 0.4, metalness: 0.35 });
@@ -507,7 +507,7 @@ function buildStreet() {
     for (let i = 0; i < 6; i++) add(box(0.42, 0.09, 1.27), M.white, -1.9 + i * 0.76, 2.56, 1.05, s, { cast: false }).rotation.x = 0.34;
     return s; };
   shop(-3.4, 'BAKERY', '#7a3a1e', '#ffd94e', '#c0453e');
-  shop(1.6, 'TODAY', '#1c3a5c', '#ffffff', '#159a8c');
+  shop(1.6, 'HILO', '#1c3a5c', '#ffffff', '#159a8c');
   shop(6.2, 'LIBRARY', '#1e6a3e', '#ffffff', '#e0a81c');
   wideHatStand(g, 3.6, -2.2); wideHatStand(g, -0.6, -2.5);
   // meja kue foreground hook
@@ -564,7 +564,7 @@ function buildMarket() {
       for (let i = 0; i < 6; i++) add(sph(0.11, 12, 10), pbr({ color: cols[(cI + i) % 5], roughness: 0.3, envMapIntensity: 1.1 }),
         -1.45 + cI * 0.84 + (i % 3) * 0.2, 1.42 + Math.floor(i / 3) * 0.14, 0.15 + (i % 2) * 0.2, s, { cast: false }); }
     return s; };
-  stall(-0.6, -2.6, '#c0453e', 'TODAY');
+  stall(-0.6, -2.6, '#c0453e', 'HILO');
   stall(-5.6, -3.2, '#159a8c', 'FRUIT');
   stall(4.6, -3.2, '#e0a81c', 'FLY SAFE');
   wideHatStand(g, 3.2, -1.2);
@@ -623,7 +623,7 @@ function buildRally() {
 function buildHome() {
   const g = setGroup('home');
   interior(g, texM(P.plaster(51, 24), 3, 2, '#f2dfc2'), M.plank);
-  sign(g, ["TAMI'S", 'TODAY'], 2.6, 1.15, 0, 5.1, -4.42, { bg: '#7a3a1e', fg: '#ffd94e', border: '#ffd94e' });
+  sign(g, ["TAMI'S", 'HILO'], 2.6, 1.15, 0, 5.1, -4.42, { bg: '#7a3a1e', fg: '#ffd94e', border: '#ffd94e' });
   const dt = table(g, 0, -1.15, 4.4, 1.5, 0.85, M.wood);
   const cloth = add(box(4.5, 0.05, 1.6), toon({ color: '#e86a9a' }), 0, 0.92, -1.15, g, { cast: false });
   const pot = grp(g, 0.2, 0.95, -1.25);
@@ -661,7 +661,7 @@ function buildOffice() {
     add(tbox(2.3, 0.8, 0.95, 1.4), toon({ color: '#5c6b7a' }), 0, 0.42, 0, d);
     const mon = grp(d, -0.45, 0.9, -0.28); mon.rotation.y = 0.18;
     add(tbox(0.95, 0.62, 0.06, 1), M.black, 0, 0.48, 0, mon);
-    sign(mon, ['41 DAYSS ↑'], 0.84, 0.5, 0, 0.48, 0.04, { bg: '#0c2a3a', fg: '#7dffb0', border: null });
+    sign(mon, ['HILO ↑'], 0.84, 0.5, 0, 0.48, 0.04, { bg: '#0c2a3a', fg: '#7dffb0', border: null });
     add(box(0.12, 0.34, 0.12), M.iron, 0, 0.08, 0, mon);
     for (let r2 = 0; r2 < 3; r2++) for (let c2 = 0; c2 < 8; c2++)
       add(box(0.07, 0.025, 0.07), M.black, -0.75 + c2 * 0.095, 0.93, 0.22 + r2 * 0.1, d, { cast: false });
@@ -680,7 +680,7 @@ function buildOffice() {
 function buildClinic() {
   const g = setGroup('clinic');
   interior(g, texM(P.plaster(91, 185), 3, 2, '#eef6f4'), texM(P.stone(181, 190, 40, 72, 64, 64), 10, 10));
-  sign(g, ['TODAY'], 5.2, 0.95, 0, 5.25, -4.42, { bg: '#0c5a50', fg: '#ffffff', border: '#7dffb0' });
+  sign(g, ['HILO'], 5.2, 0.95, 0, 5.25, -4.42, { bg: '#0c5a50', fg: '#ffffff', border: '#7dffb0' });
   sign(g, ['HILO', 'HARBOR'], 1.25, 1.7, -5.5, 3.6, -4.4, { bg: '#ffffff', fg: '#c0453e', border: '#159a8c' });
   sign(g, ['5 COINS', 'PER DAY!'], 1.5, 1.15, 5.5, 3.7, -4.4, { bg: '#e8f6ff', fg: '#1c6ea8', border: '#1c6ea8' });
   clinicMachine(g, -0.95, -2.15);
@@ -696,7 +696,7 @@ function buildClinic() {
   add(box(1.5, 0.75, 0.06), M.glass, 0, 0.82, 0.51, frz, { cast: false }).userData.ndSkip = true;
   for (let i = 0; i < 6; i++) { const ip = icePackProp(); ip.position.set(-0.5 + (i % 3) * 0.5, 0.62 + Math.floor(i / 3) * 0.42, 0.42);
     ip.scale.setScalar(0.72); frz.add(ip); }
-  sign(frz, ['TODAY'], 1.4, 0.42, 0, 1.48, 0.3, { bg: '#1c6ea8', fg: '#ffffff', border: '#ffffff' });
+  sign(frz, ['HILO'], 1.4, 0.42, 0, 1.48, 0.3, { bg: '#1c6ea8', fg: '#ffffff', border: '#ffffff' });
   for (let i = 0; i < 4; i++) chair(g, -4.6 + i * 1.05, 1.15, Math.PI, toon({ color: '#159a8c' }));
   table(g, 4.3, -1.4, 2.0, 0.95, 0.85, M.white);
   const ip2 = icePackProp(); ip2.position.set(3.9, 1.12, -1.4); g.add(ip2);
@@ -723,7 +723,7 @@ function buildClinicOut() {
   const clinic = grp(g, 0, 0, -5.2);
   add(tbox(10.5, 6.2, 3.6, 3), texM(P.plaster(91, 185), 4, 3, '#f2faf8'), 0, 3.1, 0, clinic);
   add(box(11.0, 0.45, 4.0), toon({ color: '#159a8c' }), 0, 6.42, 0, clinic);
-  sign(clinic, ['TODAY'], 7.6, 1.25, 0, 5.35, 1.86, { bg: '#0c5a50', fg: '#ffffff', border: '#7dffb0' });
+  sign(clinic, ['HILO'], 7.6, 1.25, 0, 5.35, 1.86, { bg: '#0c5a50', fg: '#ffffff', border: '#7dffb0' });
   add(box(1.7, 2.9, 0.12), M.woodD, 0, 1.45, 1.84, clinic, { cast: false });
   add(box(1.45, 2.65, 0.08), M.glass, 0, 1.42, 1.88, clinic, { cast: false }).userData.ndSkip = true;
   for (const wx of [-3.6, -1.9, 1.9, 3.6]) { add(box(1.35, 1.8, 0.1), toon({ color: '#159a8c' }), wx, 2.5, 1.84, clinic, { cast: false });
@@ -740,7 +740,7 @@ function buildClinicOut() {
     if (i < 7) { const nx = -5.6 + (i + 1) * 1.6, nz = 0.9 + Math.sin((i + 1) * 1.1) * 0.75;
       const pts = [new THREE.Vector3(x, 0.92, z), new THREE.Vector3((x + nx) / 2, 0.68, (z + nz) / 2), new THREE.Vector3(nx, 0.92, nz)];
       add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 16, 0.04, 8), toon({ color: '#c0453e' }), 0, 0, 0, g, { cast: false }); } }
-  sign(g, ['TODAY', 'LINE →'], 1.9, 1.0, -6.4, 1.9, 1.6, { bg: '#24222a', fg: '#ffd94e', border: '#ffd94e', ry: 0.35 });
+  sign(g, ['HILO', 'LINE →'], 1.9, 1.0, -6.4, 1.9, 1.6, { bg: '#24222a', fg: '#ffd94e', border: '#ffd94e', ry: 0.35 });
   add(cyl(0.05, 0.05, 1.9, 8), M.iron, -6.4, 0.95, 1.58, g);
   const bcols = ['#e2453c', '#f2c14e', '#3fa8d8', '#4f9a5c', '#e86a9a'];
   for (let i = 0; i < 6; i++) { const b = grp(g, -4.5 + i * 1.8, 0, -2.9 + (i % 2) * 0.4);
@@ -806,7 +806,7 @@ function buildSky() {
     rf.rotation.y = Math.PI / 4; rf.scale.z = 0.85;
     for (const wx of [-w / 4, w / 4]) add(box(0.42, 0.55, 0.06), emissive('#ffe2a8', 1.0), wx, h * 0.55, w * 0.44, b, { cast: false });
   }
-  sign(g, ['TODAY'], 4.6, 0.85, 5.6, 2.6, -2.2, { bg: '#0c5a50', fg: '#ffffff', border: '#7dffb0', ry: -0.2 });
+  sign(g, ['HILO'], 4.6, 0.85, 5.6, 2.6, -2.2, { bg: '#0c5a50', fg: '#ffffff', border: '#7dffb0', ry: -0.2 });
   for (let i = 0; i < 16; i++) tree(g, -18 + i * 2.4 + (i % 3), -6.5 + (i % 4) * 3.4, 0.75 + (i % 3) * 0.18, i % 3 === 0, 60 + i);
   grassTufts(g, 90, 67, 18, -2);
   // awan 3D melayang
@@ -1137,7 +1137,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const shelfDisc=teleTag(0.42,['OCEAN','STORM!']); shelfDisc.position.set(-0.55,1.55,0.35); g.add(shelfDisc);
       sign(g,['HILO HARBOR'],1.25,0.36,0,0.58,0.53,{bg:'#24365e',fg:'#ffffff',border:null});
       g.userData.shelfTele=shelfTele; g.userData.shelfDisc=shelfDisc; g.scale.setScalar(scale); return g; }
-    function facadeProp(scale=1,mode='market',label='MARKET'){ const pivot=new THREE.Group(); const g=new THREE.Group(); pivot.add(g);
+    function facadeProp(scale=1,mode='market',label='HARBOR'){ const pivot=new THREE.Group(); const g=new THREE.Group(); pivot.add(g);
       const wallCol=mode==='school'?'#a85a48':(mode==='main'?'#e8dcc4':'#f4e3c2');
       add(box(4.3,4.7,1.5),pbr({color:wallCol,roughness:0.92,envMapIntensity:0.4}),0,2.35,0,g);
       add(box(4.55,0.28,1.75),pbr({color:'#9a8a76',roughness:0.95}),0,0.14,0,g,{cast:false});
@@ -1168,9 +1168,9 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       for(const cx of [-2.3,-1.5,2.3]){ add(cyl(0.05,0.07,0.55,10),pbr({color:'#24365e',roughness:0.7}),cx,0.42,1.55,g);
         add(sph(0.13,12,10),pbr({color:'#ffd94e',roughness:0.45,emissive:'#ffca3e',emissiveIntensity:0.7}),cx,0.78,1.55,g,{cast:false}); }
       let building=null;
-      if(mode==='school'){ building=facadeProp(0.72,'school','SCHOOL'); building.position.set(0.85,0.1,-2.6); }
-      if(mode==='main'){ building=facadeProp(0.88,'main','MAIN MARKET'); building.position.set(0.75,0.1,-2.8); }
-      if(mode==='market'){ building=facadeProp(0.78,'market','MARKET'); building.position.set(0.95,0.1,-2.65); }
+      if(mode==='school'){ building=facadeProp(0.72,'school','HILO'); building.position.set(0.85,0.1,-2.6); }
+      if(mode==='main'){ building=facadeProp(0.88,'main','HILO HARBOR'); building.position.set(0.75,0.1,-2.8); }
+      if(mode==='market'){ building=facadeProp(0.78,'market','HARBOR'); building.position.set(0.95,0.1,-2.65); }
       if(mode==='depot'){ building=facadeProp(0.82,'market','TAMI CO'); building.position.set(0.65,0.1,-2.7); }
       if(building) g.add(building);
       // teleskop besar kiri mengintip lingkaran besok kanan: pasar/sekolah besok pagi membantu hari ini
@@ -1246,7 +1246,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       reg(houseProp(0.92,'#e2f2dc','#2e7d42'),4.6,-3.9,-0.12,1.5);
       const bigCl=reg(teleCluster(0.98,['NO','RADIO?!'],'depot'),-0.55,-1.15,-0.06,2.4);
       const sideCl=reg(teleCluster(0.88,['OCEAN','STORM!'],'market'),-2.45,-0.65,0.30,2.1);
-      const giantCl=reg(teleCluster(1.05,['MAIN','MARKET!'],'main',true),-0.65,-0.75,0.08,2.7);
+      const giantCl=reg(teleCluster(1.05,['HILO','HARBOR!'],'main',true),-0.65,-0.75,0.08,2.7);
       const board=reg(boardProp(0.95),-2.95,-0.55,0.28,1.0);
       const stall=reg(stallProp(0.80),1.85,-1.55,-0.20,1.4);
       const schoolCl=reg(teleCluster(0.86,['HILO','HARBOR!'],'school'),-0.85,-1.05,0.06,2.2);
