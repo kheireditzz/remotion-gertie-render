@@ -1,0 +1,32 @@
+name: Probe stills mawson-antarctica
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: mawson-antarctica
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: mawson-antarctica
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,40,124,208,292,376,460,544,628,712,796,880,964,1047,1129,1210,1294,1378,1462,1546,1630,1714,1797,1881,1963,2044,2128,2209,2290,2374,2455,2537,2618,2699,2790,2881,2965,92,175,259,343,427,511,595"
+          timeout 900 node render.mjs seq "0-2"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mawson-antarctica-stills
+          path: |
+            mawson-antarctica/stills
+            mawson-antarctica/seq
+          retention-days: 3
