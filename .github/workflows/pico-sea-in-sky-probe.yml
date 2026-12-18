@@ -1,0 +1,32 @@
+name: Probe stills pico-sea-in-sky
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: pico-sea-in-sky
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: pico-sea-in-sky
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,43,131,219,313,406,494,588,682,770,858,946,1044,1143,1231,1319,1407,1495,1583,1671,1758,1846,1933,2027,2120,2208,2297,2385,2472,2560,2649,2753,2858,2946,3039,3139,3232,92,180,268,367,456,543,643,731"
+          timeout 900 node render.mjs seq "0-2"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pico-sea-in-sky-stills
+          path: |
+            pico-sea-in-sky/stills
+            pico-sea-in-sky/seq
+          retention-days: 3
