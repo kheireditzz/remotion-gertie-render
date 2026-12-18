@@ -1,0 +1,32 @@
+name: Probe stills nara-sky-whale
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: nara-sky-whale
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: nara-sky-whale
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,42,130,223,317,406,493,587,681,769,857,945,1038,1132,1220,1308,1396,1484,1573,1660,1748,1842,1935,2023,2110,2198,2287,2375,2463,2552,2640,2734,2827,2915,3003,3092,3180,91,179,278,367,455,542,642,730"
+          timeout 900 node render.mjs seq "0-2"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nara-sky-whale-stills
+          path: |
+            nara-sky-whale/stills
+            nara-sky-whale/seq
+          retention-days: 3
