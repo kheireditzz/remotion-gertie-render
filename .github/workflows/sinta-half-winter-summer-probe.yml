@@ -1,0 +1,32 @@
+name: Probe stills sinta-half-winter-summer
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: sinta-half-winter-summer
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: sinta-half-winter-summer
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,42,130,218,312,406,493,582,675,769,857,945,1039,1132,1220,1308,1396,1484,1571,1659,1747,1834,1922,2010,2098,2186,2280,2373,2461,2550,2638,2725,2813,2901,2989,3077,3165,91,179,267,367,455,542,631,730"
+          timeout 900 node render.mjs seq "0-2"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sinta-half-winter-summer-stills
+          path: |
+            sinta-half-winter-summer/stills
+            sinta-half-winter-summer/seq
+          retention-days: 3
