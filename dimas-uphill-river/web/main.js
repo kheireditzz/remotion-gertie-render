@@ -353,7 +353,7 @@ function cubeVan(g, x, y, z, ry = 0) { // box truck putih (ref 07)
   const s = grp(g, x, y, z, ry);
   add(tbox(3.4, 2.35, 2.0, 2), M.white, -0.9, 1.72, 0, s); // cargo cube
   add(box(3.44, 0.22, 2.04), M.red, -0.9, 2.72, 0, s, { cast: false });
-  sign(s, ['COMFORT', 'KINDLY'], 2.2, 0.95, -0.9, 1.95, 1.02, { bg: '#f6f2ea', fg: '#b8282b', border: '#b8282b' });
+  sign(s, ['UPHILL', 'RIVER'], 2.2, 0.95, -0.9, 1.95, 1.02, { bg: '#f6f2ea', fg: '#b8282b', border: '#b8282b' });
   const cab = grp(s, 1.55, 0, 0);
   add(tbox(1.5, 1.05, 1.9, 1.6), pbr({ color: '#e8e2d4', roughness: 0.35, metalness: 0.3 }), 0, 0.95, 0, cab);
   add(tbox(1.25, 0.85, 1.84, 1.6), pbr({ color: '#e8e2d4', roughness: 0.35, metalness: 0.3 }), -0.08, 1.85, 0, cab);
@@ -448,7 +448,7 @@ function clinicMachine(g, x, z) { // mesin Ear-Down: kabinet + layar + dial + se
   add(tbox(1.25, 2.3, 0.85, 1.6), teal, 0, 1.15, 0, s);
   add(tbox(1.35, 0.18, 0.95, 1), M.steel, 0, 2.38, 0, s);
   add(box(0.85, 0.62, 0.06), M.black, 0, 1.85, 0.45, s, { cast: false });
-  sign(s, ['SKY LAKE', 'SO STILL'], 0.78, 0.54, 0, 1.85, 0.49, { bg: '#0c2a3a', fg: '#7dffb0', border: null });
+  sign(s, ['SKY LAKE', 'FLOW UP'], 0.78, 0.54, 0, 1.85, 0.49, { bg: '#0c2a3a', fg: '#7dffb0', border: null });
   const dials = [];
   for (let i = 0; i < 3; i++) { const d = grp(s, -0.36 + i * 0.36, 1.32, 0.46);
     add(cyl(0.13, 0.13, 0.05, 20), M.white, 0, 0, 0, d, { cast: false }).rotation.x = Math.PI / 2;
@@ -518,7 +518,7 @@ function buildStreet() {
   bush(g, -3.8, -2.7, 1); bush(g, 4.9, -2.8, 1.1); grassTufts(g, 80, 33, 12, -2.2);
   lampPost(g, -4.6, 2.9, true); lampPost(g, 4.8, 2.9, true);
   fence(g, -8.5, -5.4, 2.9); fence(g, 5.6, 8.5, 2.9);
-  sign(g, ['RIVERS UPHILL', 'UPHILLS DAILY!'], 2.0, 1.0, -5.2, 2.5, 2.4, { bg: '#24222a', fg: '#ffd94e', border: '#ffd94e', ry: 0.3 });
+  sign(g, ['RIVERS UPHILL', 'UPHILL DAILY!'], 2.0, 1.0, -5.2, 2.5, 2.4, { bg: '#24222a', fg: '#ffd94e', border: '#ffd94e', ry: 0.3 });
   add(cyl(0.05, 0.05, 2.5, 8), M.iron, -5.2, 1.25, 2.38, g);
 }
 function buildSchool() {
@@ -661,7 +661,7 @@ function buildOffice() {
     add(tbox(2.3, 0.8, 0.95, 1.4), toon({ color: '#5c6b7a' }), 0, 0.42, 0, d);
     const mon = grp(d, -0.45, 0.9, -0.28); mon.rotation.y = 0.18;
     add(tbox(0.95, 0.62, 0.06, 1), M.black, 0, 0.48, 0, mon);
-    sign(mon, ['GROOVE ↑'], 0.84, 0.5, 0, 0.48, 0.04, { bg: '#0c2a3a', fg: '#7dffb0', border: null });
+    sign(mon, ['RIVER ↑'], 0.84, 0.5, 0, 0.48, 0.04, { bg: '#0c2a3a', fg: '#7dffb0', border: null });
     add(box(0.12, 0.34, 0.12), M.iron, 0, 0.08, 0, mon);
     for (let r2 = 0; r2 < 3; r2++) for (let c2 = 0; c2 < 8; c2++)
       add(box(0.07, 0.025, 0.07), M.black, -0.75 + c2 * 0.095, 0.93, 0.22 + r2 * 0.1, d, { cast: false });
@@ -681,7 +681,7 @@ function buildClinic() {
   const g = setGroup('clinic');
   interior(g, texM(P.plaster(91, 185), 3, 2, '#eef6f4'), texM(P.stone(181, 190, 40, 72, 64, 64), 10, 10));
   sign(g, ['ARCHIVE'], 3.6, 0.80, 0, 5.25, -4.42, { bg: '#0c5a50', fg: '#ffffff', border: '#7dffb0' });
-  sign(g, ['GOLDEN', 'TICKETS'], 1.25, 1.7, -5.5, 3.6, -4.4, { bg: '#ffffff', fg: '#c0453e', border: '#159a8c' });
+  sign(g, ['GOLDEN', 'FISH'], 1.25, 1.7, -5.5, 3.6, -4.4, { bg: '#ffffff', fg: '#c0453e', border: '#159a8c' });
   sign(g, ['600 YEARS', 'OLD!'], 1.5, 1.15, 5.5, 3.7, -4.4, { bg: '#e8f6ff', fg: '#1c6ea8', border: '#1c6ea8' });
   clinicMachine(g, -0.95, -2.15);
   // kursi perawatan di bawah dome (dome di x mesin+2.05)
@@ -761,7 +761,7 @@ function buildMansion() {
   sign(g, ['RIVER', 'CITY'], 2.2, 1.05, -1.6, 6.9, -1.55, { bg: '#24222a', fg: '#ffd94e', border: '#ffd94e' });
   carProp(g, 2.3, 1.15, -0.32);
   // dua klinik cabang mini
-  for (const [x, label] of [[-7.6, 'FAN OFF'], [7.8, 'TAP DRY']]) {
+  for (const [x, label] of [[-7.6, 'TAP DRY'], [7.8, 'TAP DRY']]) {
     const c = grp(g, x, 0, -4.4);
     add(tbox(4.2, 3.6, 3.0, 2.2), texM(P.plaster(91, 185), 3, 2, '#f2faf8'), 0, 1.8, 0, c);
     add(box(4.5, 0.32, 3.3), toon({ color: '#159a8c' }), 0, 3.76, 0, c);
@@ -1235,7 +1235,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       g.userData.tube=tube; g.userData.lens=lens; g.userData.op=op; g.userData.foam=foam;
       g.userData.phase=ALLTELES.length*1.37;
       ALLTELES.push(g); g.scale.setScalar(s); return g; }
-    function teleTag(s=1,lines=['SKY LAKE','SO STILL!'],mode='market'){ const g=new THREE.Group();
+    function teleTag(s=1,lines=['SKY LAKE','FLOW UP!'],mode='market'){ const g=new THREE.Group();
       const disc=tomorrowProp(0.82,lines,mode); disc.position.set(0.25,0,0); g.add(disc);
       const mini=telescopeProp(0.42); mini.position.set(-0.95,0,0.35); mini.rotation.y=0.85; g.add(mini);
       g.userData.mini=mini; g.userData.disc=disc; g.scale.setScalar(s); return g; }
@@ -1304,7 +1304,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       for(const px of [-1.02,1.02]) for(const pz of [-0.48,0.48]) add(cyl(0.045,0.055,1.95,8),wood2,px,0.98,pz,g,{cast:false});
       for(let i=0;i<7;i++){ const aw=add(box(0.36,0.05,1.45),pbr({color:i%2?'#ffffff':'#b85c1e',roughness:0.8}),-1.08+i*0.36,2.08,0.02,g,{cast:false}); aw.rotation.x=0.24; }
       const shelfTele=telescopeProp(0.30); shelfTele.position.set(0.85,0.98,0.30); shelfTele.rotation.y=0.8; g.add(shelfTele);
-      const shelfDisc=teleTag(0.42,['RIVER','TWIRL!']); shelfDisc.position.set(-0.55,1.55,0.35); g.add(shelfDisc);
+      const shelfDisc=teleTag(0.42,['RIVER','UP!']); shelfDisc.position.set(-0.55,1.55,0.35); g.add(shelfDisc);
       sign(g,['RIVER MARKET'],1.25,0.36,0,0.58,0.53,{bg:'#24365e',fg:'#ffffff',border:null});
       g.userData.shelfTele=shelfTele; g.userData.shelfDisc=shelfDisc; g.scale.setScalar(scale); return g; }
     function facadeProp(scale=1,mode='market',label='RIVER STREET'){ const g=new THREE.Group();
@@ -1403,7 +1403,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       reg(houseProp(1.06,'#ffffff','#7a5fd0'),1.9,-4.4,0.07,1.7),
       reg(houseProp(0.92,'#fdf3d8','#43a047'),4.6,-3.9,-0.12,1.5)];
       const bigCl=reg(teleCluster(0.98,['RIVER','RISING!'],'depot'),-0.55,-1.15,-0.06,2.4);
-      const sideCl=reg(teleCluster(0.88,['RIVER','TWIRL!'],'market'),-2.45,-0.65,0.30,2.1);
+      const sideCl=reg(teleCluster(0.88,['RIVER','UP!'],'market'),-2.45,-0.65,0.30,2.1);
       const giantCl=reg(teleCluster(1.05,['GOLD','FISH!'],'main',true),-0.65,-0.75,0.08,2.7);
       const board=reg(boardProp(0.95),-2.95,-0.55,0.28,1.0);
       const stall=reg(stallProp(0.80),1.85,-1.55,-0.20,1.4);
