@@ -61,7 +61,9 @@ const tbox = (w, h, d, t = 2) => { const g = box(w, h, d), uv = g.attributes.uv;
   return g; };
 const grp = (parent, x = 0, y = 0, z = 0, ry = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = ry; parent.add(g); return g; };
 const ANIM = []; const anim = (fn) => ANIM.push(fn);
+const TEXCACHE = new Map();
 function textTex(lines, { w = 512, h = 256, bg = '#fdfaf2', fg = '#24222a', border = '#24222a' } = {}) {
+  const _k = JSON.stringify([lines,w,h,bg,fg,border]); if (TEXCACHE.has(_k)) return TEXCACHE.get(_k);
   const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
   g.fillStyle = bg; g.fillRect(0, 0, w, h);
   if (border) { g.strokeStyle = border; g.lineWidth = 14; g.strokeRect(8, 8, w - 16, h - 16); }
@@ -70,7 +72,7 @@ function textTex(lines, { w = 512, h = 256, bg = '#fdfaf2', fg = '#24222a', bord
   ls.forEach((ln, i) => { let fs = (h * 0.82) / ls.length; g.font = `900 ${fs}px Arial, sans-serif`;
     while (g.measureText(ln).width > w * 0.9 && fs > 10) { fs -= 4; g.font = `900 ${fs}px Arial, sans-serif`; }
     g.fillText(ln, w / 2, h * (i + 0.5) / ls.length + 2); });
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; TEXCACHE.set(_k, t); return t; }
 const sign = (parent, lines, w, h, x, y, z, opts = {}) => {
   const m = add(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: textTex(lines, opts), side: THREE.DoubleSide }),
     x, y, z, parent, { cast: false }); if (opts.ry) m.rotation.y = opts.ry; return m; };

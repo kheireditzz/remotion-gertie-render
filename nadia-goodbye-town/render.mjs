@@ -11,7 +11,7 @@ const b = await chromium.launch({ executablePath: process.env.CHROME || undefine
 const pg = await b.newPage({ viewport: { width: 1080, height: 1920 } });
 pg.on('console', m => console.log('PAGE', m.text())); pg.on('pageerror', e => console.log('ERR', e.message));
 await pg.goto(`http://localhost:${srv.address().port}/index.html${process.env.HASH||""}`, { waitUntil: 'commit', timeout: 120000 });
-await pg.waitForFunction(() => window.ready || window.err, null, { timeout: 180000 });
+await pg.waitForFunction(() => window.ready || window.err, null, { timeout: 420000 });
 if (await pg.evaluate(() => window.err)) { console.log('page error'); process.exit(1); }
 const t0 = Date.now();
 for (const f of frames) {
