@@ -910,7 +910,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       // bergaris, tulisan TODAY, pensil kuning menempel
       add(box(0.56,0.74,0.07),pbr({color:'#159a8c',roughness:0.6}),0,0.37,0,g);
       add(box(0.50,0.68,0.03),pbr({color:'#fdfaf2',roughness:0.9}),0.02,0.37,0.045,g,{cast:false});
-      sign(g,['TODAY'],0.44,0.18,0.02,0.60,0.07,{bg:'#ffffff',fg:'#c1272d',border:'#159a8c'});
+      
       for(let i=0;i<3;i++) add(box(0.38,0.035,0.015),pbr({color:'#9ab8c8',roughness:0.8}),0.02,0.42-i*0.13,0.065,g,{cast:false});
       const pencil=add(cyl(0.028,0.028,0.52,8),pbr({color:'#f2b733',roughness:0.6}),0.36,0.38,0.08,g,{cast:false});
       pencil.rotation.z=0.18;
@@ -938,7 +938,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       mouth.scale.set(0.85,1.1,0.45);
       const bub=add(sph(0.20,18,12),pbr({color:'#ffffff',roughness:0.45,emissive:'#fff2c8',emissiveIntensity:0.35}),0.55,1.95,0.30,g,{cast:false});
       bub.scale.set(1.35,0.82,0.55);
-      sign(g,['AGAIN?!'],0.42,0.16,0.55,1.95,0.44,{bg:'#ffffff',fg:'#c1272d',border:null});
+      
       g.scale.setScalar(s); return g; }
     function crowdTown(s=1,n=6,spread=1.5){ const g=new THREE.Group();
       const cols=['#4ea8d9','#e8762b','#ff8fb3','#7a5fd0','#ffd94e','#43a047','#e2453c','#3fd8c8'];
@@ -971,7 +971,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const roof=add(new THREE.ConeGeometry(0.92,0.52,4),pbr({color:roofCol,roughness:0.72}),0,1.82,0,g);
       roof.rotation.y=Math.PI/4; roof.scale.set(1.15,1,0.78);
       for(let i=0;i<6;i++) add(sph(0.085,12,10),pbr({color:'#f28c28',roughness:0.55}),-0.38+(i%3)*0.34,0.78,-0.14+Math.floor(i/3)*0.28,g,{cast:false});
-      const d=door3D(0.52,'#e2453c','YESTERDAY',-0.7); d.position.set(0.72,0,0.30); d.rotation.y=-0.35; g.add(d);
+      const d=door3D(0.52,'#e2453c',null,-0.7); d.position.set(0.72,0,0.30); d.rotation.y=-0.35; g.add(d);
       g.scale.setScalar(s); return g; }
     function school3D(s=1){ const g=new THREE.Group();
       // sekolah mini (ref school.jpg): gedung biru-putih, deret
@@ -980,7 +980,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       add(box(1.55,0.12,0.95),pbr({color:'#2e6ad6',roughness:0.75}),0,1.03,0,g);
       add(box(1.45,0.16,0.04),pbr({color:'#2e6ad6',roughness:0.7}),0,0.88,0.44,g,{cast:false});
       for(let i=0;i<4;i++) add(box(0.22,0.30,0.04),pbr({color:'#bfe0f2',roughness:0.25,envMapIntensity:1.1}),-0.52+i*0.35,0.58,0.44,g,{cast:false});
-      const d=door3D(0.42,'#e2453c','YESTERDAY',-0.8); d.position.set(0,0,0.52); g.add(d);
+      const d=door3D(0.42,'#e2453c',null,-0.8); d.position.set(0,0,0.52); g.add(d);
       sign(g,['SCHOOL'],0.85,0.24,0,1.28,0.30,{bg:'#fdfaf2',fg:'#2e6ad6',border:'#ffd94e'});
       
       g.scale.setScalar(s); return g; }
@@ -990,7 +990,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const st1=stall3D(0.85,'#e2453c'); st1.position.set(-0.95,0.18,-0.35); st1.rotation.y=0.25; g.add(st1);
       const st2=stall3D(0.78,'#2e6ad6'); st2.position.set(0.95,0.18,-0.40); st2.rotation.y=-0.3; g.add(st2);
       const bunt=bunting3D(0.95); bunt.position.set(0,0.35,0.45); g.add(bunt);
-      const sw=crowdTown(0.72,4,0.95); sw.position.set(0,0.18,0.55); g.add(sw);
+      const sw=crowdTown(0.72,3,0.95); sw.position.set(0,0.18,0.55); g.add(sw);
       const row=doorRow(0.62,2,'YESTERDAY'); row.position.set(0,0.18,0.95); g.add(row);
       g.scale.setScalar(s); return g; }
     function dimasCard(s=1,col='#fdfaf2'){ const g=new THREE.Group();
@@ -1009,7 +1009,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const stall=stall3D(0.88,'#e2453c'); stall.position.set(-0.92,0.20,-0.28); stall.rotation.y=0.30; g.add(stall);
       const sch=school3D(0.80); sch.position.set(0.88,0.20,-0.32); sch.rotation.y=-0.28; g.add(sch);
       const row=doorRow(0.72,2,'YESTERDAY'); row.position.set(0,0.20,0.62); g.add(row);
-      const crowd=crowdTown(0.85,4,0.95); crowd.position.set(-0.15,0.20,0.42); g.add(crowd);
+      const crowd=crowdTown(0.85,3,0.95); crowd.position.set(-0.15,0.20,0.42); g.add(crowd);
       const bunt=bunting3D(0.9); bunt.position.set(0,0.30,-0.65); g.add(bunt);
       g.scale.setScalar(s); return g; }
     function pocketUnit(s=1,col='#e2453c'){ const g=new THREE.Group();
@@ -1017,7 +1017,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const row=doorRow(0.68,1,'YESTERDAY'); row.position.set(-0.25,0,0.10); g.add(row);
       const nb=notebook3D(1.25); nb.position.set(0.72,0,-0.12); nb.rotation.y=-0.3; g.add(nb);
       const card=dimasCard(0.62); card.position.set(-1.02,0.02,0.38); card.rotation.y=0.3; g.add(card);
-      const d=door3D(0.62,'#159a8c','TODAY',-0.35); d.position.set(0.18,0,0.55); d.rotation.y=-0.4; g.add(d);
+      const d=door3D(0.62,'#159a8c',null,-0.35); d.position.set(0.18,0,0.55); d.rotation.y=-0.4; g.add(d);
       g.scale.setScalar(s); return g; }
     function dimasPerson(s=1,topCol='#e8762b',hairCol='#241a14'){ const g=new THREE.Group();
       // Dimas anak pelupa: topi teal, kaus oranye, papan nama
@@ -1196,7 +1196,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       // buku kecil TODAY di tangan (ref notebook.jpg) + pintu mini
       // kemarin + mitten menutup sampul, grip kontak terlihat
       const nb=notebook3D(1.05); nb.position.set(0.10,-1.28,0.02); g.add(nb);
-      const d=door3D(0.52,'#2e6ad6','YESTERDAY',-0.8); d.position.set(-0.62,-1.30,0.22); d.rotation.y=0.35; g.add(d);
+      const d=door3D(0.52,'#2e6ad6',null,-0.8); d.position.set(-0.62,-1.30,0.22); d.rotation.y=0.35; g.add(d);
       sign(g,['DIMAS'],0.44,0.18,-0.52,-0.18,0.30,{bg:'#ffffff',fg:'#24365e',border:'#159a8c'});
       const skin=pbr({color:'#ffffff',roughness:0.55,envMapIntensity:0.7});
       const mitten=add(sph(0.16,16,12),skin,-0.14,-0.82,0.30,g); mitten.scale.set(1.05,0.85,0.9);
