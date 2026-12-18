@@ -661,7 +661,7 @@ function buildOffice() {
     add(tbox(2.3, 0.8, 0.95, 1.4), toon({ color: '#5c6b7a' }), 0, 0.42, 0, d);
     const mon = grp(d, -0.45, 0.9, -0.28); mon.rotation.y = 0.18;
     add(tbox(0.95, 0.62, 0.06, 1), M.black, 0, 0.48, 0, mon);
-    sign(mon, ['SALES ↑'], 0.84, 0.5, 0, 0.48, 0.04, { bg: '#0c2a3a', fg: '#7dffb0', border: null });
+    sign(mon, ['BLOOMS ↑'], 0.84, 0.5, 0, 0.48, 0.04, { bg: '#0c2a3a', fg: '#7dffb0', border: null });
     add(box(0.12, 0.34, 0.12), M.iron, 0, 0.08, 0, mon);
     for (let r2 = 0; r2 < 3; r2++) for (let c2 = 0; c2 < 8; c2++)
       add(box(0.07, 0.025, 0.07), M.black, -0.75 + c2 * 0.095, 0.93, 0.22 + r2 * 0.1, d, { cast: false });
