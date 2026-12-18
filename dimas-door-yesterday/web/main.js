@@ -897,12 +897,12 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       for(const py of [1.58,0.62]) add(box(0.50,0.60,0.02),pbr({color:'#ffffff',roughness:0.6}),0.45,py,0.065,hinge,{cast:false}).material.transparent=true;
       add(sph(0.065,14,10),pbr({color:'#d9a441',roughness:0.3,metalness:0.75,envMapIntensity:1.2}),0.80,1.05,0.09,hinge,{cast:false});
       add(cyl(0.035,0.035,0.06,10),pbr({color:'#b8862e',roughness:0.35,metalness:0.7}),0.80,1.05,0.05,hinge,{cast:false}).rotation.x=Math.PI/2;
-      sign(g,[label],0.92,0.26,0,2.48,0.06,{bg:'#fdfaf2',fg:label==='TOMORROW'?'#1c6ea8':'#c1272d',border:'#ffd94e'});
+      if(label) sign(g,[label],0.92,0.26,0,2.48,0.06,{bg:'#fdfaf2',fg:label==='TOMORROW'?'#1c6ea8':'#c1272d',border:'#ffd94e'});
       g.scale.setScalar(s); return g; }
     function doorRow(s=1,n=3,label='YESTERDAY'){ const g=new THREE.Group();
       const cols=['#2e6ad6','#e2453c','#159a8c','#f2b733'];
       add(box(n*1.35,0.14,0.9),pbr({color:'#c9b896',roughness:0.95}),0,0.07,0.15,g,{cast:false});
-      for(let i=0;i<n;i++){ const d=door3D(0.82,cols[i%4],label,-0.55-((i*37)%10)/18);
+      for(let i=0;i<n;i++){ const d=door3D(0.82,cols[i%4],i===Math.floor(n/2)?label:null,-0.55-((i*37)%10)/18);
         d.position.set((i-(n-1)/2)*1.35,0.14,0); d.rotation.y=((i*41)%10)/10*0.5-0.25; g.add(d); }
       g.scale.setScalar(s); return g; }
     function notebook3D(s=1){ const g=new THREE.Group();
@@ -956,7 +956,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         for(let i=0;i<9;i++){ const u=i/8, x=-1.35+u*2.7, y=y0-Math.sin(u*Math.PI)*sag;
           const flag=add(new THREE.ConeGeometry(0.16,0.36,4),pbr({color:cols[(i+row*3)%7],roughness:0.75}),x,y-0.18,row*0.16,g,{cast:false});
           flag.rotation.x=Math.PI; flag.rotation.y=Math.PI/4; flag.scale.z=0.28; }
-        for(let i=0;i<12;i++){ const u=i/11, x=-1.35+u*2.7, y=y0-Math.sin(u*Math.PI)*sag;
+        for(let i=0;i<8;i++){ const u=i/7, x=-1.35+u*2.7, y=y0-Math.sin(u*Math.PI)*sag;
           add(sph(0.028,8,6),pbr({color:'#fdf6e0',roughness:0.7}),x,y,row*0.16,g,{cast:false}); }
       }
       for(const sd of [-1,1]) add(cyl(0.045,0.055,1.75,10),pbr({color:'#7a5230',roughness:0.9}),sd*1.42,0.82,0.08,g);
@@ -982,7 +982,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       for(let i=0;i<4;i++) add(box(0.22,0.30,0.04),pbr({color:'#bfe0f2',roughness:0.25,envMapIntensity:1.1}),-0.52+i*0.35,0.58,0.44,g,{cast:false});
       const d=door3D(0.42,'#e2453c','YESTERDAY',-0.8); d.position.set(0,0,0.52); g.add(d);
       sign(g,['SCHOOL'],0.85,0.24,0,1.28,0.30,{bg:'#fdfaf2',fg:'#2e6ad6',border:'#ffd94e'});
-      const row=doorRow(0.55,2,'YESTERDAY'); row.position.set(0,0,0.95); g.add(row);
+      
       g.scale.setScalar(s); return g; }
     function festival3D(s=1){ const g=new THREE.Group();
       // jalan festival: lapak, bunting, warga, deret pintu kemarin
@@ -990,8 +990,8 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const st1=stall3D(0.85,'#e2453c'); st1.position.set(-0.95,0.18,-0.35); st1.rotation.y=0.25; g.add(st1);
       const st2=stall3D(0.78,'#2e6ad6'); st2.position.set(0.95,0.18,-0.40); st2.rotation.y=-0.3; g.add(st2);
       const bunt=bunting3D(0.95); bunt.position.set(0,0.35,0.45); g.add(bunt);
-      const sw=crowdTown(0.72,5,0.95); sw.position.set(0,0.18,0.55); g.add(sw);
-      const row=doorRow(0.62,3,'YESTERDAY'); row.position.set(0,0.18,0.95); g.add(row);
+      const sw=crowdTown(0.72,4,0.95); sw.position.set(0,0.18,0.55); g.add(sw);
+      const row=doorRow(0.62,2,'YESTERDAY'); row.position.set(0,0.18,0.95); g.add(row);
       g.scale.setScalar(s); return g; }
     function dimasCard(s=1,col='#fdfaf2'){ const g=new THREE.Group();
       // papan DIMAS: kartu putih, buku kecil TODAY, tulisan TODAY
@@ -1008,13 +1008,13 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       for(let i=0;i<5;i++) add(box(0.5,0.03,0.12),pbr({color:'#fdf6e0',roughness:0.9}),-1.2+i*0.6,0.21,0.35,g,{cast:false});
       const stall=stall3D(0.88,'#e2453c'); stall.position.set(-0.92,0.20,-0.28); stall.rotation.y=0.30; g.add(stall);
       const sch=school3D(0.80); sch.position.set(0.88,0.20,-0.32); sch.rotation.y=-0.28; g.add(sch);
-      const row=doorRow(0.72,3,'YESTERDAY'); row.position.set(0,0.20,0.62); g.add(row);
-      const crowd=crowdTown(0.85,5,0.95); crowd.position.set(-0.15,0.20,0.42); g.add(crowd);
+      const row=doorRow(0.72,2,'YESTERDAY'); row.position.set(0,0.20,0.62); g.add(row);
+      const crowd=crowdTown(0.85,4,0.95); crowd.position.set(-0.15,0.20,0.42); g.add(crowd);
       const bunt=bunting3D(0.9); bunt.position.set(0,0.30,-0.65); g.add(bunt);
       g.scale.setScalar(s); return g; }
     function pocketUnit(s=1,col='#e2453c'){ const g=new THREE.Group();
       // pintu kemarin + buku kecil raksasa mini + papan DIMAS
-      const row=doorRow(0.68,2,'YESTERDAY'); row.position.set(-0.25,0,0.10); g.add(row);
+      const row=doorRow(0.68,1,'YESTERDAY'); row.position.set(-0.25,0,0.10); g.add(row);
       const nb=notebook3D(1.25); nb.position.set(0.72,0,-0.12); nb.rotation.y=-0.3; g.add(nb);
       const card=dimasCard(0.62); card.position.set(-1.02,0.02,0.38); card.rotation.y=0.3; g.add(card);
       const d=door3D(0.62,'#159a8c','TODAY',-0.35); d.position.set(0.18,0,0.55); d.rotation.y=-0.4; g.add(d);
