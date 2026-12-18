@@ -6,7 +6,7 @@ import * as T from './toon.js';
 import * as P from './paint.js';
 import { rick } from './rick.js';
 import { SHOTS, TOTAL, SETX, shotAt, camAt, dofAt, lightFor, actorsAt, worldAt, fxAt, heldAt } from './story.js';
-const TT = { ...T, rick };
+const TT = { ...T, rick }; console.log('CHK1 imports');
 const W = 1080, H = 1920;
 const canvas = document.getElementById('c');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
@@ -1544,7 +1544,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         items.forEach(it=>{ it.blob.visible=it.o.visible;
           if(it.o.visible){ it.blob.position.x=it.o.position.x; it.blob.position.z=it.o.position.z; } }); });
     }
-    teleScene('street',['hook','hook2','twist','because','hats','milo','tiny','library','library2','broke','idea','callback','cta'],0,0.55,{off:0});
+    console.log('CHK2 before teleScene'); teleScene('street',['hook','hook2','twist','because','hats','milo','tiny','library','library2','broke','idea','callback','cta'],0,0.55,{off:0});
     teleScene('school',['school','school2'],0.3,0.2,{off:1});
     teleScene('market',['market','market2'],0.2,-0.1,{off:2});
     teleScene('rally',['rally'],0.4,-0.3,{off:3});
@@ -1779,4 +1779,4 @@ window.renderFrame = (f) => {
   return true;
 };
 window.TOTAL = TOTAL;
-window.ready = true;
+console.log('CHK3 ready'); window.ready = true;
