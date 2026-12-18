@@ -907,13 +907,13 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         gs.rotation.x=0.5;
         sign(g,['GOLD SCALE'],1.15,0.32,0.35,2.55,0.75,{bg:'#ffd94e',fg:'#7a4a00',border:'#7a4a00'}); }
       // leher + kepala menjulur ke depan-kanan kamera
-      const neck=add(cyl(0.20,0.30,0.95,16),skin,1.45,1.28,0.30,body);
+      const neck=add(cyl(0.22,0.32,1.20,16),skin,1.52,1.34,0.38,body);
       neck.rotation.z=-1.05; neck.rotation.y=-0.25;
-      const headG=new THREE.Group(); headG.position.set(1.92,1.52,0.48); body.add(headG);
-      const head=add(sph(0.34,24,18),skin,0,0,0,headG); head.scale.set(1.15,0.92,0.95);
-      add(sph(0.20,18,14),skinD,0.26,-0.10,0.05,headG).scale.set(1.1,0.7,0.9);
+      const headG=new THREE.Group(); headG.position.set(2.10,1.66,0.66); body.add(headG);
+      const head=add(sph(0.43,24,18),skin,0,0,0,headG); head.scale.set(1.15,0.92,0.95);
+      add(sph(0.25,18,14),skinD,0.32,-0.12,0.06,headG).scale.set(1.1,0.7,0.9);
       for(const sd of [-1,1]){
-        add(sph(0.065,12,10),pbr({color:'#1a1a22',roughness:0.35}),0.24,0.12,sd*0.20,headG,{cast:false});
+        add(sph(0.088,12,10),pbr({color:'#1a1a22',roughness:0.35}),0.30,0.15,sd*0.25,headG,{cast:false});
         add(sph(0.022,8,6),pbr({color:'#ffffff',roughness:0.3,emissive:'#ffffff',emissiveIntensity:0.8}),0.29,0.17,sd*0.23,headG,{cast:false});
         const cheek=add(sph(0.075,12,10),pbr({color:'#ff9ad5',roughness:0.7,transparent:true,opacity:0.8}),0.16,-0.08,sd*0.27,headG,{cast:false});
         cheek.scale.set(0.8,0.6,0.4); }
@@ -935,7 +935,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         body.rotation.x=Math.cos(f*0.055+ph)*0.018;
         legs[0].rotation.x=step*0.30; legs[3].rotation.x=step*0.30;
         legs[1].rotation.x=-step*0.30; legs[2].rotation.x=-step*0.30;
-        headG.position.y=1.52+Math.sin(f*0.055+ph+0.8)*0.06;
+        headG.position.y=1.66+Math.sin(f*0.055+ph+0.8)*0.06;
         headG.rotation.y=Math.sin(f*0.03+ph)*0.16;
         tail.rotation.y=Math.sin(f*0.09+ph)*0.35; });
       g.scale.setScalar(s); return g; }
