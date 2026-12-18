@@ -623,7 +623,7 @@ function buildRally() {
 function buildHome() {
   const g = setGroup('home');
   interior(g, texM(P.plaster(51, 24), 3, 2, '#f2dfc2'), M.plank);
-  sign(g, ["EZRA'S", 'MOON TOWN'], 2.6, 1.15, 0, 5.1, -4.42, { bg: '#7a3a1e', fg: '#ffd94e', border: '#ffd94e' });
+  sign(g, ["SARI'S", 'MOON TOWN'], 2.6, 1.15, 0, 5.1, -4.42, { bg: '#7a3a1e', fg: '#ffd94e', border: '#ffd94e' });
   const dt = table(g, 0, -1.15, 4.4, 1.5, 0.85, M.wood);
   const cloth = add(box(4.5, 0.05, 1.6), toon({ color: '#e86a9a' }), 0, 0.92, -1.15, g, { cast: false });
   const pot = grp(g, 0.2, 0.95, -1.25);
