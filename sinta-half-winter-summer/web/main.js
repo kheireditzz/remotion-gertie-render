@@ -1,5 +1,5 @@
 // Video 323 double-blink-lamp-service — dunia 3D inked 10 sub-lokasi, bean-head kartu, shader/bayangan upgrade penuh
-// (season 4096 texel-snap, contact blob ganda, SSAO-lite AO, PBR+IBL prop hero, GI bounce+rim,
+// (shadow 4096 texel-snap, contact blob ganda, SSAO-lite AO, PBR+IBL prop hero, GI bounce+rim,
 //  ACES, bloom threshold sumber cahaya, MSAA8, DOF per shot). Basis: engine-upgrade Soldier.
 import * as THREE from './lib/three.module.js';
 import * as T from './toon.js';
@@ -11,7 +11,7 @@ const W = 1080, H = 1920;
 const canvas = document.getElementById('c');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1); renderer.setSize(W, H, false);
-renderer.seasonMap.enabled = true; renderer.seasonMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.NoToneMapping;
 const GRADE = { exposure: 0.61, acesMix: 0.72, warm: [1.045, 1.0, 0.94], bloom: 0.32, bloomThresh: 0.72, ao: 0.55 };
@@ -85,7 +85,7 @@ const sky = new THREE.Mesh(new THREE.SphereGeometry(700, 32, 16), new THREE.Shad
 sky.userData.sky = true; scene.add(sky);
 const hemi = new THREE.HemisphereLight('#ffffff', '#ffffff', 1); scene.add(hemi);
 const sun = new THREE.DirectionalLight('#ffffff', 2); sun.castShadow = true;
-sun.season.mapSize.set(4096, 4096); sun.season.bias = -0.00018; sun.season.normalBias = 0.02; sun.season.radius = 3;
+sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -0.00018; sun.shadow.normalBias = 0.02; sun.shadow.radius = 3;
 scene.add(sun); scene.add(sun.target);
 const bounce = new THREE.DirectionalLight('#ffd9b0', 0.55); scene.add(bounce); scene.add(bounce.target);
 const rim = new THREE.DirectionalLight('#cfe4ff', 1.15); scene.add(rim); scene.add(rim.target);
@@ -1575,7 +1575,7 @@ function drawActors(list, cam) {
     const s = a.s || 1; c.mesh.scale.set(s, s, s);
     c.mesh.rotation.set(0, Math.atan2(cam.position.x - a.x, cam.position.z - a.z), a.roll || 0);
     c.mat.color.set(a.tint || '#ffffff'); c.mat.opacity = a.alpha ?? 1;
-    c.mesh.castShadow = a.season !== false;
+    c.mesh.castShadow = a.shadow !== false;
     c.mesh.renderOrder = a.order || 2;
     const gy = a.ground ?? 0;
     if (a.blob !== false && gy < 0.05 && Math.abs(a.roll || 0) < 0.3) {
@@ -1680,7 +1680,7 @@ function placeSun(L, focus) {
   const az = rx(L.az), el = rx(L.el);
   tmpV.set(Math.cos(el) * Math.cos(az), Math.sin(el), Math.cos(el) * Math.sin(az));
   skyU.sunDir.value.copy(tmpV);
-  const ext = L.seasonExt || 15, texel = (2 * ext) / 4096;
+  const ext = L.shadowExt || 15, texel = (2 * ext) / 4096;
   const fwd = tmpV.clone().negate();
   const right = new THREE.Vector3(0, 1, 0).cross(fwd).normalize();
   const up2 = fwd.clone().cross(right).normalize();
@@ -1690,7 +1690,7 @@ function placeSun(L, focus) {
   sun.position.copy(snapped).addScaledVector(tmpV, 80); sun.target.position.copy(snapped);
   rim.position.copy(focus).addScaledVector(tmpV, -45).add(new THREE.Vector3(0, 16, 0)); rim.target.position.copy(focus);
   bounce.position.copy(focus).addScaledVector(tmpV, -30).add(new THREE.Vector3(0, -6, 0)); bounce.target.position.copy(focus);
-  const sc = sun.season.camera; sc.left = -ext; sc.right = ext; sc.top = ext; sc.bottom = -ext; sc.near = 1; sc.far = 200; sc.updateProjectionMatrix();
+  const sc = sun.shadow.camera; sc.left = -ext; sc.right = ext; sc.top = ext; sc.bottom = -ext; sc.near = 1; sc.far = 200; sc.updateProjectionMatrix();
 }
 const swapForNd = (on) => {
   scene.traverse((o) => {
@@ -1714,7 +1714,7 @@ window.renderFrame = (f) => {
   for (const [name, g] of Object.entries(SETS))
     g.visible = name === S.set || Math.abs(SETX[name] - camera.position.x) < 78;
   for (const fn of ANIM) fn(W2, f);
-  placeSun(L, new THREE.Vector3(...(C.seasonAt || C.look)));
+  placeSun(L, new THREE.Vector3(...(C.shadowAt || C.look)));
   drawActors([...actorsAt(f, TT), ...fxAt(f, TT)], camera);
   for (const o of Object.values(heldObjs)) o.visible = false;
   const held = heldAt(f);
@@ -1723,10 +1723,10 @@ window.renderFrame = (f) => {
   for (const c of clouds) c.quaternion.copy(camera.quaternion);
   renderer.setRenderTarget(rtColor); renderer.setClearColor(0x000000, 1); renderer.clear(); renderer.render(scene, camera);
   const fog = scene.fog; scene.fog = null;
-  const sm = renderer.seasonMap.enabled; renderer.seasonMap.enabled = false; renderer.seasonMap.autoUpdate = false;
+  const sm = renderer.shadowMap.enabled; renderer.shadowMap.enabled = false; renderer.shadowMap.autoUpdate = false;
   swapForNd(true); renderer.setRenderTarget(rtNd); renderer.setClearColor(0x000000, 0); renderer.clear();
   renderer.render(scene, camera); swapForNd(false);
-  scene.fog = fog; renderer.seasonMap.enabled = sm; renderer.seasonMap.autoUpdate = true;
+  scene.fog = fog; renderer.shadowMap.enabled = sm; renderer.shadowMap.autoUpdate = true;
   const D = dofAt(f);
   inkU.flash.value = C.flash || 0;
   renderer.setRenderTarget(rtInk); renderer.render(inkScene, fsCam);
