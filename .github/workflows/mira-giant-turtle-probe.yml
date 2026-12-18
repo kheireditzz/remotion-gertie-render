@@ -1,0 +1,32 @@
+name: Probe stills mira-giant-turtle
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: mira-giant-turtle
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: mira-giant-turtle
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,43,131,218,312,406,493,581,669,757,845,933,1027,1120,1208,1296,1384,1472,1560,1648,1736,1823,1911,1999,2087,2180,2274,2362,2450,2538,2626,2714,2802,2890,2977,3066,3154,92,180,267,367,455,542,630,718"
+          timeout 900 node render.mjs seq "0-2"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mira-giant-turtle-stills
+          path: |
+            mira-giant-turtle/stills
+            mira-giant-turtle/seq
+          retention-days: 3
