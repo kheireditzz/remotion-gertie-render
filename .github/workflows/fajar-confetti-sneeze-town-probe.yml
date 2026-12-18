@@ -1,0 +1,32 @@
+name: Probe stills fajar-confetti-sneeze-town
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: fajar-confetti-sneeze-town
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: fajar-confetti-sneeze-town
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,42,130,217,306,394,482,570,658,745,833,921,1009,1097,1184,1272,1360,1448,1536,1623,1711,1798,1886,1974,2061,2149,2236,2324,2412,2499,2587,2674,2762,2850,2937,3025,3113,91,179,266,355,443,531,619,707"
+          timeout 900 node render.mjs seq "0-2"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fajar-confetti-sneeze-town-stills
+          path: |
+            fajar-confetti-sneeze-town/stills
+            fajar-confetti-sneeze-town/seq
+          retention-days: 3
