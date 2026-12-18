@@ -882,14 +882,14 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       for(let i=0;i<7;i++){ const ring=add(new THREE.TorusGeometry(0.11,0.028,8,18),pbr({color:'#8a93a3',roughness:0.3,metalness:0.8,envMapIntensity:1.4}),-0.78+i*0.26,2.86,-0.58,g,{cast:false}); ring.rotation.x=0.35; }
       for(let r=0;r<4;r++) for(let c=0;c<5;c++)
         add(box(0.24,0.20,0.03),pbr({color:(r*5+c)%7===3?'#ffd94e':'#e8eef4',roughness:0.7}),-0.62+c*0.31,2.02-r*0.34,-0.55,g,{cast:false});
-      sign(g,['80 -> 79'],1.30,0.42,0,0.72,-0.50,{bg:'#24365e',fg:'#ffd94e',border:'#ffd94e'});
+      sign(g,['80 -> 79'],1.25,0.44,-0.52,0.58,0.68,{bg:'#24365e',fg:'#ffd94e',border:'#ffd94e'});
       const arrow=add(new THREE.TorusGeometry(1.28,0.07,10,36,Math.PI*1.25),pbr({color:'#ffd94e',roughness:0.35,metalness:0.55,envMapIntensity:1.3,emissive:'#ffca3e',emissiveIntensity:0.75}),0,1.70,-0.42,g,{cast:false});
       arrow.rotation.z=Math.PI*0.85;
       const ahead=add(new THREE.ConeGeometry(0.20,0.42,12),pbr({color:'#ffd94e',roughness:0.35,metalness:0.55,emissive:'#ffca3e',emissiveIntensity:0.8}),-1.28,1.02,-0.40,g,{cast:false});
       ahead.rotation.z=2.35;
       const ground=add(cyl(0.90,1.0,0.03,26),pbr({color:'#24365e',roughness:1,transparent:true,opacity:0.30}),0.15,0.02,0.35,g,{cast:false});
       ground.scale.z=0.55;
-      const gran=new THREE.Group(); gran.position.set(0.05,0,0.18); g.add(gran);
+      const gran=new THREE.Group(); gran.position.set(0.48,0,0.22); g.add(gran);
       const skin=pbr({color:'#ffffff',roughness:0.5,envMapIntensity:0.85});
       const body=add(sph(0.40,24,18),pbr({color:'#159a8c',roughness:0.6,envMapIntensity:0.85}),0,1.22,0,gran); body.scale.set(0.95,1.28,0.74);
       add(new THREE.ConeGeometry(0.56,0.72,24,1,true),pbr({color:'#e86a9a',roughness:0.8,side:THREE.DoubleSide}),0,0.86,0,gran);
@@ -916,7 +916,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
         add(box(0.22,0.11,0.42),pbr({color:'#e2453c',roughness:0.5,envMapIntensity:0.9}),sd*0.22,-0.66,0.10,hip);
         add(box(0.24,0.035,0.44),pbr({color:'#ffffff',roughness:0.6}),sd*0.22,-0.72,0.10,hip,{cast:false});
         legs.push(hip); }
-      const cup=new THREE.Group(); cup.position.set(-0.95,0,0.55); g.add(cup);
+      const cup=new THREE.Group(); cup.position.set(-1.08,0,0.72); cup.scale.setScalar(1.45); g.add(cup);
       add(cyl(0.20,0.15,0.24,14),pbr({color:'#c1272d',roughness:0.7}),0,0.12,0,cup);
       const frost=add(sph(0.21,16,12),pbr({color:'#fff3d6',roughness:0.55}),0,0.30,0,cup); frost.scale.y=0.75;
       add(cyl(0.035,0.035,0.34,8),pbr({color:'#ffffff',roughness:0.5}),0,0.55,0,cup,{cast:false});
@@ -948,6 +948,7 @@ buildOffice(); buildClinic(); buildClinicOut(); buildMansion(); buildSky();
       const rotor=new THREE.Group(); rotor.position.set(0,3.05,0.18); g.add(rotor);
       const disc=add(cyl(0.72,0.72,0.07,28),pbr({color:'#dff4ff',roughness:0.08,metalness:0.85,envMapIntensity:1.8,emissive:'#bfe9ff',emissiveIntensity:0.55}),0,0,0,rotor);
       disc.rotation.x=Math.PI/2;
+      sign(rotor,['DATE'],0.85,0.34,0,0,0.14,{bg:'#fdfaf2',fg:'#c1272d',border:'#ffd94e'});
       add(new THREE.TorusGeometry(0.72,0.06,10,32),pbr({color:'#c9962e',roughness:0.35,metalness:0.75,envMapIntensity:1.3}),0,0,0.05,rotor,{cast:false});
       add(sph(0.16,14,10),pbr({color:'#ffd94e',roughness:0.4,emissive:'#ffca3e',emissiveIntensity:0.9}),0,0,0.10,rotor,{cast:false});
       for(let i=0;i<3;i++){ const a=i*Math.PI*2/3;
