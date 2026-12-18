@@ -1,0 +1,32 @@
+name: Probe stills tami-41-days-alone
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: tami-41-days-alone
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: tami-41-days-alone
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,38,116,195,274,352,431,509,588,670,753,831,910,988,1067,1146,1224,1307,1389,1471,1554,1632,1711,1789,1868,1947,2035,2123,2202,2284,2367,2445,2524,2602,2685,2767,2846,86,165,243,322,401,479,558"
+          timeout 900 node render.mjs seq "0-2"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tami-41-days-alone-stills
+          path: |
+            tami-41-days-alone/stills
+            tami-41-days-alone/seq
+          retention-days: 3
