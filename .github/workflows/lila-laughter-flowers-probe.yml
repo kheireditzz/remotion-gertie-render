@@ -1,0 +1,32 @@
+name: Probe stills lila-laughter-flowers
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install playwright-core
+        working-directory: lila-laughter-flowers
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund playwright-core@1.49.1
+      - name: Render still tengah 41 shot + frame 0 + seq hook + seq wings
+        working-directory: lila-laughter-flowers
+        run: |
+          export CHROME="$(which google-chrome || which chromium || which chromium-browser || which google-chrome-stable)"
+          echo "CHROME=$CHROME"
+          timeout 1500 node render.mjs stills "0,38,116,195,277,360,438,517,595,674,753,831,910,988,1067,1146,1224,1303,1381,1460,1539,1617,1696,1774,1853,1932,2010,2089,2167,2246,2325,2403,2482,2560,2639,2718,2796,86,165,243,329,408,487,565"
+          timeout 900 node render.mjs seq "0-2"
+          ls stills | wc -l; ls seq | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lila-laughter-flowers-stills
+          path: |
+            lila-laughter-flowers/stills
+            lila-laughter-flowers/seq
+          retention-days: 3
